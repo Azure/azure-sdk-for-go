@@ -9,7 +9,6 @@ package e2e
 // issue and #27690/#27655 for related follow-up work this map defers to.
 func buildImplementations() []Implementation {
 	const (
-		noChangeFeedAPI   = "change feed is not yet implemented in azcosmos/v2; tracked by #27690."
 		noFaultInjection  = "requires deterministic hosted-emulator fault-injection controls; the pinned emulator exposes topology management actions but no fault-injection capability or endpoint."
 		noTopologyControl = "the pinned emulator exposes region/partition topology controls, but Go has no topology-control client and this implementation pass does not port topology scenarios."
 		deferredScope     = "in scope for this scenario catalog but deferred past this implementation pass for time; no missing Go capability is known."
@@ -36,6 +35,8 @@ func buildImplementations() []Implementation {
 		{ScenarioID: "query.parameterized-filter", Status: StatusActive, Test: "TestQueryParameterizedFilterAndOrder"},
 		{ScenarioID: "query.invalid-syntax", Status: StatusActive, Test: "TestQueryInvalidSyntaxIsNotAnEmptyFeed"},
 		{ScenarioID: "query.pagination-resume", Status: StatusActive, Test: "TestQueryPaginationResumesWithoutLossOrDuplication"},
+		{ScenarioID: "changefeed.pagination-resume", Status: StatusActive, Test: "TestChangeFeedPaginationResumesWithoutLossOrDuplication"},
+		{ScenarioID: "changefeed.all-versions-start-validation", Status: StatusActive, Test: "TestEmulatorChangeFeedAllVersionsStartValidation"},
 		{ScenarioID: "diagnostics.success-and-error", Status: StatusActive, Test: "TestDiagnosticsCoverSuccessAndError"},
 		{ScenarioID: "consistency.session-management", Status: StatusActive, Test: "TestSessionManagement"},
 		{ScenarioID: "consistency.session-staleness", Status: StatusActive, Test: "TestSessionStaleness"},
@@ -53,8 +54,6 @@ func buildImplementations() []Implementation {
 		// registered as certification evidence for this scenario.
 		{ScenarioID: "management.resource-lifecycle", Status: StatusBlocked, Reason: "azcosmos/v2 (as of #27700) has Create/Read/Delete for databases and containers, but no Replace or List/Query API for either; the catalog requires create, read, query, replace, and delete, so the full contract is not yet certifiable through the public API."},
 		{ScenarioID: "bootstrap.backup-fallback", Status: StatusBlocked, Reason: "NewClient/NewClientWithKey accept a single endpoint; azcosmos/v2 has no multi-endpoint/backup-bootstrap API yet."},
-		{ScenarioID: "changefeed.pagination-resume", Status: StatusBlocked, Reason: noChangeFeedAPI},
-		{ScenarioID: "changefeed.all-versions-start-validation", Status: StatusBlocked, Reason: noChangeFeedAPI},
 		{ScenarioID: "diagnostics.handlers-telemetry", Status: StatusBlocked, Reason: "requires confirming azcosmos/v2 exposes diagnostics-handler/OpenTelemetry hooks equivalent to Rust's; not yet verified to exist for v2's native-driver diagnostics surface."},
 		{ScenarioID: "query.feed-ranges", Status: StatusBlocked, Reason: "azcosmos/v2's ContainerClient has no public feed-range API (no equivalent of Rust's read_feed_ranges/feed_range_from_partition_key); only NewQueryItemsPager's partition-key/full-container scopes exist."},
 

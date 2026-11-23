@@ -13,20 +13,12 @@
 
 ### Breaking Changes
 
-- Removed the unreleased `ClientOptions.EnableMTLSPoP` switch. PoP-aware services use
-  `TokenRequestOptions.EnableMTLSPoP`; clients adapt automatically to returned binding certificates.
-  Unauthenticated requests retain the caller's transport rather than using a separate PoP pool.
-
 ### Bugs Fixed
 
 * Fixed negative `policy.RetryOptions.RetryDelay` values using `MaxRetryDelay` instead of retrying without delay.
 * Fixed `ResponseError` allocating memory quadratic in the nesting depth of a deeply nested JSON error body. Bodies nested more than 32 levels deep are now included verbatim instead of pretty-printed.
 
 ### Other Changes
-
-- Authentication and retry policies support SDK-internal response classification. Classified
-  responses bypass authentication challenge resends and use the configured outer retry budget;
-  explicit `RetryOptions.ShouldRetry` callbacks retain precedence.
 
 ## 1.24.0 (2026-11-02)
 

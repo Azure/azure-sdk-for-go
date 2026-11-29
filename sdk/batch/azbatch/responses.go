@@ -32,7 +32,7 @@ type CreateJobResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // CreateJobScheduleResponse contains the response from method Client.CreateJobSchedule.
@@ -56,7 +56,7 @@ type CreateJobScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // CreateNodeUserResponse contains the response from method Client.CreateNodeUser.
@@ -80,7 +80,7 @@ type CreateNodeUserResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // CreatePoolResponse contains the response from method Client.CreatePool.
@@ -104,7 +104,7 @@ type CreatePoolResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // CreateTaskCollectionResponse contains the response from method Client.CreateTaskCollection.
@@ -128,7 +128,7 @@ type CreateTaskCollectionResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // CreateTaskResponse contains the response from method Client.CreateTask.
@@ -152,7 +152,7 @@ type CreateTaskResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DeallocateNodeResponse contains the response from method Client.DeallocateNode.
@@ -176,7 +176,7 @@ type DeallocateNodeResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DeleteJobResponse contains the response from method Client.DeleteJob.
@@ -189,7 +189,7 @@ type DeleteJobResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DeleteJobScheduleResponse contains the response from method Client.DeleteJobSchedule.
@@ -202,7 +202,7 @@ type DeleteJobScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DeleteNodeFileResponse contains the response from method Client.DeleteNodeFile.
@@ -215,7 +215,7 @@ type DeleteNodeFileResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DeleteNodeUserResponse contains the response from method Client.DeleteNodeUser.
@@ -228,7 +228,7 @@ type DeleteNodeUserResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DeletePoolResponse contains the response from method Client.DeletePool.
@@ -241,7 +241,7 @@ type DeletePoolResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DeleteTaskFileResponse contains the response from method Client.DeleteTaskFile.
@@ -254,7 +254,7 @@ type DeleteTaskFileResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DeleteTaskResponse contains the response from method Client.DeleteTask.
@@ -267,7 +267,7 @@ type DeleteTaskResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DisableJobResponse contains the response from method Client.DisableJob.
@@ -291,7 +291,7 @@ type DisableJobResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DisableJobScheduleResponse contains the response from method Client.DisableJobSchedule.
@@ -315,7 +315,7 @@ type DisableJobScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DisableNodeSchedulingResponse contains the response from method Client.DisableNodeScheduling.
@@ -339,7 +339,7 @@ type DisableNodeSchedulingResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // DisablePoolAutoScaleResponse contains the response from method Client.DisablePoolAutoScale.
@@ -363,7 +363,7 @@ type DisablePoolAutoScaleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // EnableJobResponse contains the response from method Client.EnableJob.
@@ -387,7 +387,7 @@ type EnableJobResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // EnableJobScheduleResponse contains the response from method Client.EnableJobSchedule.
@@ -411,7 +411,7 @@ type EnableJobScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // EnableNodeSchedulingResponse contains the response from method Client.EnableNodeScheduling.
@@ -435,7 +435,7 @@ type EnableNodeSchedulingResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // EnablePoolAutoScaleResponse contains the response from method Client.EnablePoolAutoScale.
@@ -459,7 +459,7 @@ type EnablePoolAutoScaleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // EvaluatePoolAutoScaleResponse contains the response from method Client.EvaluatePoolAutoScale.
@@ -486,7 +486,7 @@ type EvaluatePoolAutoScaleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetApplicationResponse contains the response from method Client.GetApplication.
@@ -510,7 +510,7 @@ type GetApplicationResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetJobResponse contains the response from method Client.GetJob.
@@ -534,7 +534,7 @@ type GetJobResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetJobScheduleResponse contains the response from method Client.GetJobSchedule.
@@ -559,7 +559,7 @@ type GetJobScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetJobTaskCountsResponse contains the response from method Client.GetJobTaskCounts.
@@ -583,7 +583,7 @@ type GetJobTaskCountsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetNodeExtensionResponse contains the response from method Client.GetNodeExtension.
@@ -607,7 +607,7 @@ type GetNodeExtensionResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetNodeFilePropertiesResponse contains the response from method Client.GetNodeFileProperties.
@@ -628,22 +628,22 @@ type GetNodeFilePropertiesResponse struct {
 	Lastmodified *time.Time
 
 	// Whether the object represents a directory.
-	Ocpbatchfileisdirectory *bool
+	OCPBatchFileIsDirectory *bool
 
 	// The file mode attribute in octal format.
-	Ocpbatchfilemode *string
+	OCPBatchFileMode *string
 
 	// The URL of the file.
-	Ocpbatchfileurl *string
+	OCPBatchFileURL *string
 
 	// The file creation time.
-	Ocpcreationtime *time.Time
+	OCPCreationTime *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetNodeFileResponse contains the response from method Client.GetNodeFile.
@@ -670,22 +670,22 @@ type GetNodeFileResponse struct {
 	Lastmodified *time.Time
 
 	// Whether the object represents a directory.
-	Ocpbatchfileisdirectory *bool
+	OCPBatchFileIsDirectory *bool
 
 	// The file mode attribute in octal format.
-	Ocpbatchfilemode *string
+	OCPBatchFileMode *string
 
 	// The URL of the file.
-	Ocpbatchfileurl *string
+	OCPBatchFileURL *string
 
 	// The file creation time.
-	Ocpcreationtime *time.Time
+	OCPCreationTime *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetNodeRemoteLoginSettingsResponse contains the response from method Client.GetNodeRemoteLoginSettings.
@@ -709,7 +709,7 @@ type GetNodeRemoteLoginSettingsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetNodeResponse contains the response from method Client.GetNode.
@@ -733,7 +733,7 @@ type GetNodeResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetPoolResponse contains the response from method Client.GetPool.
@@ -757,7 +757,7 @@ type GetPoolResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetTaskFilePropertiesResponse contains the response from method Client.GetTaskFileProperties.
@@ -778,22 +778,22 @@ type GetTaskFilePropertiesResponse struct {
 	Lastmodified *time.Time
 
 	// Whether the object represents a directory.
-	Ocpbatchfileisdirectory *bool
+	OCPBatchFileIsDirectory *bool
 
 	// The file mode attribute in octal format.
-	Ocpbatchfilemode *string
+	OCPBatchFileMode *string
 
 	// The URL of the file.
-	Ocpbatchfileurl *string
+	OCPBatchFileURL *string
 
 	// The file creation time.
-	Ocpcreationtime *time.Time
+	OCPCreationTime *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetTaskFileResponse contains the response from method Client.GetTaskFile.
@@ -820,22 +820,22 @@ type GetTaskFileResponse struct {
 	Lastmodified *time.Time
 
 	// Whether the object represents a directory.
-	Ocpbatchfileisdirectory *bool
+	OCPBatchFileIsDirectory *bool
 
 	// The file mode attribute in octal format.
-	Ocpbatchfilemode *string
+	OCPBatchFileMode *string
 
 	// The URL of the file.
-	Ocpbatchfileurl *string
+	OCPBatchFileURL *string
 
 	// The file creation time.
-	Ocpcreationtime *time.Time
+	OCPCreationTime *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // GetTaskResponse contains the response from method Client.GetTask.
@@ -870,7 +870,7 @@ type GetTaskResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // JobScheduleExistsResponse contains the response from method Client.JobScheduleExists.
@@ -891,7 +891,7 @@ type JobScheduleExistsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListApplicationsResponse contains the response from method Client.NewListApplicationsPager.
@@ -915,7 +915,7 @@ type ListApplicationsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListJobPreparationAndReleaseTaskStatusResponse contains the response from method Client.NewListJobPreparationAndReleaseTaskStatusPager.
@@ -940,7 +940,7 @@ type ListJobPreparationAndReleaseTaskStatusResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListJobSchedulesResponse contains the response from method Client.NewListJobSchedulesPager.
@@ -964,7 +964,7 @@ type ListJobSchedulesResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListJobsFromScheduleResponse contains the response from method Client.NewListJobsFromSchedulePager.
@@ -988,7 +988,7 @@ type ListJobsFromScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListJobsResponse contains the response from method Client.NewListJobsPager.
@@ -1012,7 +1012,7 @@ type ListJobsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListNodeExtensionsResponse contains the response from method Client.NewListNodeExtensionsPager.
@@ -1036,7 +1036,7 @@ type ListNodeExtensionsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListNodeFilesResponse contains the response from method Client.NewListNodeFilesPager.
@@ -1061,7 +1061,7 @@ type ListNodeFilesResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListNodesResponse contains the response from method Client.NewListNodesPager.
@@ -1085,7 +1085,7 @@ type ListNodesResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListPoolNodeCountsResponse contains the response from method Client.NewListPoolNodeCountsPager.
@@ -1109,7 +1109,7 @@ type ListPoolNodeCountsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListPoolsResponse contains the response from method Client.NewListPoolsPager.
@@ -1133,7 +1133,7 @@ type ListPoolsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListSubTasksResponse contains the response from method Client.NewListSubTasksPager.
@@ -1157,7 +1157,7 @@ type ListSubTasksResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListSupportedImagesResponse contains the response from method Client.NewListSupportedImagesPager.
@@ -1181,7 +1181,7 @@ type ListSupportedImagesResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListTaskFilesResponse contains the response from method Client.NewListTaskFilesPager.
@@ -1206,7 +1206,7 @@ type ListTaskFilesResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ListTasksResponse contains the response from method Client.NewListTasksPager.
@@ -1230,7 +1230,7 @@ type ListTasksResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // PoolExistsResponse contains the response from method Client.PoolExists.
@@ -1251,7 +1251,7 @@ type PoolExistsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ReactivateTaskResponse contains the response from method Client.ReactivateTask.
@@ -1275,7 +1275,7 @@ type ReactivateTaskResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // RebootNodeResponse contains the response from method Client.RebootNode.
@@ -1299,7 +1299,7 @@ type RebootNodeResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ReimageNodeResponse contains the response from method Client.ReimageNode.
@@ -1323,7 +1323,7 @@ type ReimageNodeResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // RemoveNodesResponse contains the response from method Client.RemoveNodes.
@@ -1347,7 +1347,7 @@ type RemoveNodesResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ReplaceJobResponse contains the response from method Client.ReplaceJob.
@@ -1371,7 +1371,7 @@ type ReplaceJobResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ReplaceJobScheduleResponse contains the response from method Client.ReplaceJobSchedule.
@@ -1395,7 +1395,7 @@ type ReplaceJobScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ReplaceNodeUserResponse contains the response from method Client.ReplaceNodeUser.
@@ -1419,7 +1419,7 @@ type ReplaceNodeUserResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ReplacePoolPropertiesResponse contains the response from method Client.ReplacePoolProperties.
@@ -1443,7 +1443,7 @@ type ReplacePoolPropertiesResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ReplaceTaskResponse contains the response from method Client.ReplaceTask.
@@ -1467,7 +1467,7 @@ type ReplaceTaskResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // ResizePoolResponse contains the response from method Client.ResizePool.
@@ -1491,7 +1491,7 @@ type ResizePoolResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // StartNodeResponse contains the response from method Client.StartNode.
@@ -1515,7 +1515,7 @@ type StartNodeResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // StopPoolResizeResponse contains the response from method Client.StopPoolResize.
@@ -1539,7 +1539,7 @@ type StopPoolResizeResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // TerminateJobResponse contains the response from method Client.TerminateJob.
@@ -1563,7 +1563,7 @@ type TerminateJobResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // TerminateJobScheduleResponse contains the response from method Client.TerminateJobSchedule.
@@ -1587,7 +1587,7 @@ type TerminateJobScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // TerminateTaskResponse contains the response from method Client.TerminateTask.
@@ -1611,7 +1611,7 @@ type TerminateTaskResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // UpdateJobResponse contains the response from method Client.UpdateJob.
@@ -1635,7 +1635,7 @@ type UpdateJobResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // UpdateJobScheduleResponse contains the response from method Client.UpdateJobSchedule.
@@ -1659,7 +1659,7 @@ type UpdateJobScheduleResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // UpdatePoolResponse contains the response from method Client.UpdatePool.
@@ -1683,7 +1683,7 @@ type UpdatePoolResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }
 
 // UploadNodeLogsResponse contains the response from method Client.UploadNodeLogs.
@@ -1707,5 +1707,5 @@ type UploadNodeLogsResponse struct {
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
 	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
 	// request was made, and the region that Account resides in.
-	Requestid *string
+	RequestID *string
 }

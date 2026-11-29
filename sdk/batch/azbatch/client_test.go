@@ -41,6 +41,7 @@ func TestCreateJobRequest(t *testing.T) {
 	srv.AppendResponse(
 		mock.WithStatusCode(http.StatusCreated),
 		mock.WithHeader("ETag", `"etag"`),
+		mock.WithHeader("request-id", "server-request-id"),
 		mock.WithPredicate(func(req *http.Request) bool {
 			assert.Equal(t, http.MethodPost, req.Method)
 			assert.Equal(t, "/jobs", req.URL.Path)
@@ -70,6 +71,78 @@ func TestCreateJobRequest(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.Equal(t, to.Ptr(azcore.ETag(`"etag"`)), response.ETag)
+	require.Equal(t, to.Ptr("server-request-id"), response.RequestID)
+}
+
+func TestFileResponseHeaders(t *testing.T) {
+	t.Parallel()
+	created := time.Date(2026, time.November, 18, 0, 0, 0, 0, time.UTC)
+	check := func(t *testing.T, requestID *string, directory *bool, mode, url *string, creationTime *time.Time) {
+		t.Helper()
+		assert.Equal(t, to.Ptr("server-request-id"), requestID)
+		assert.Equal(t, to.Ptr(false), directory)
+		assert.Equal(t, to.Ptr("0644"), mode)
+		assert.Equal(t, to.Ptr("https://batch.local/file.txt"), url)
+		require.NotNil(t, creationTime)
+		assert.WithinDuration(t, created, *creationTime, 0)
+	}
+	for _, test := range []struct {
+		name string
+		get  func(*testing.T, *azbatch.Client)
+	}{
+		{
+			name: "NodeFile",
+			get: func(t *testing.T, client *azbatch.Client) {
+				response, err := client.GetNodeFile(ctx, "pool", "node", "file.txt", nil)
+				require.NoError(t, err)
+				defer func() { assert.NoError(t, response.Body.Close()) }()
+				check(t, response.RequestID, response.OCPBatchFileIsDirectory, response.OCPBatchFileMode, response.OCPBatchFileURL, response.OCPCreationTime)
+			},
+		},
+		{
+			name: "NodeFileProperties",
+			get: func(t *testing.T, client *azbatch.Client) {
+				response, err := client.GetNodeFileProperties(ctx, "pool", "node", "file.txt", nil)
+				require.NoError(t, err)
+				check(t, response.RequestID, response.OCPBatchFileIsDirectory, response.OCPBatchFileMode, response.OCPBatchFileURL, response.OCPCreationTime)
+			},
+		},
+		{
+			name: "TaskFile",
+			get: func(t *testing.T, client *azbatch.Client) {
+				response, err := client.GetTaskFile(ctx, "job", "task", "file.txt", nil)
+				require.NoError(t, err)
+				defer func() { assert.NoError(t, response.Body.Close()) }()
+				check(t, response.RequestID, response.OCPBatchFileIsDirectory, response.OCPBatchFileMode, response.OCPBatchFileURL, response.OCPCreationTime)
+			},
+		},
+		{
+			name: "TaskFileProperties",
+			get: func(t *testing.T, client *azbatch.Client) {
+				response, err := client.GetTaskFileProperties(ctx, "job", "task", "file.txt", nil)
+				require.NoError(t, err)
+				check(t, response.RequestID, response.OCPBatchFileIsDirectory, response.OCPBatchFileMode, response.OCPBatchFileURL, response.OCPCreationTime)
+			},
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+			srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+			defer close()
+			srv.SetResponse(
+				mock.WithHeader("request-id", "server-request-id"),
+				mock.WithHeader("ocp-batch-file-isdirectory", "false"),
+				mock.WithHeader("ocp-batch-file-mode", "0644"),
+				mock.WithHeader("ocp-batch-file-url", "https://batch.local/file.txt"),
+				mock.WithHeader("ocp-creation-time", created.Format(http.TimeFormat)),
+			)
+			client, err := azbatch.NewClient("https://batch.local", &fake.TokenCredential{}, &azbatch.ClientOptions{
+				ClientOptions: azcore.ClientOptions{Transport: srv},
+			})
+			require.NoError(t, err)
+			test.get(t, client)
+		})
+	}
 }
 
 func TestApplications(t *testing.T) {

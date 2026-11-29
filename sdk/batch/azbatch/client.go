@@ -156,7 +156,7 @@ func (client *Client) createJobHandleResponse(resp *http.Response, successCodes 
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -235,7 +235,7 @@ func (client *Client) createJobScheduleHandleResponse(resp *http.Response, succe
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -326,7 +326,7 @@ func (client *Client) createNodeUserHandleResponse(resp *http.Response, successC
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -407,7 +407,7 @@ func (client *Client) createPoolHandleResponse(resp *http.Response, successCodes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -493,7 +493,7 @@ func (client *Client) createTaskHandleResponse(resp *http.Response, successCodes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -588,7 +588,7 @@ func (client *Client) createTaskCollectionHandleResponse(resp *http.Response, su
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.CreateTaskCollectionResult); err != nil {
 		return CreateTaskCollectionResponse{}, err
@@ -682,7 +682,7 @@ func (client *Client) deallocateNodeHandleResponse(resp *http.Response, successC
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -770,7 +770,7 @@ func (client *Client) deleteJobHandleResponse(resp *http.Response, successCodes 
 		result.ClientRequestID = &val
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -855,7 +855,7 @@ func (client *Client) deleteJobScheduleHandleResponse(resp *http.Response, succe
 		result.ClientRequestID = &val
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -934,7 +934,7 @@ func (client *Client) deleteNodeFileHandleResponse(resp *http.Response, successC
 		result.ClientRequestID = &val
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1012,7 +1012,7 @@ func (client *Client) deleteNodeUserHandleResponse(resp *http.Response, successC
 		result.ClientRequestID = &val
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1101,7 +1101,7 @@ func (client *Client) deletePoolHandleResponse(resp *http.Response, successCodes
 		result.ClientRequestID = &val
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1188,7 +1188,7 @@ func (client *Client) deleteTaskHandleResponse(resp *http.Response, successCodes
 		result.ClientRequestID = &val
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1267,7 +1267,7 @@ func (client *Client) deleteTaskFileHandleResponse(resp *http.Response, successC
 		result.ClientRequestID = &val
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1370,7 +1370,7 @@ func (client *Client) disableJobHandleResponse(resp *http.Response, successCodes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1461,7 +1461,7 @@ func (client *Client) disableJobScheduleHandleResponse(resp *http.Response, succ
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1553,7 +1553,7 @@ func (client *Client) disableNodeSchedulingHandleResponse(resp *http.Response, s
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1632,7 +1632,7 @@ func (client *Client) disablePoolAutoScaleHandleResponse(resp *http.Response, su
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1728,7 +1728,7 @@ func (client *Client) enableJobHandleResponse(resp *http.Response, successCodes 
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1819,7 +1819,7 @@ func (client *Client) enableJobScheduleHandleResponse(resp *http.Response, succe
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -1904,7 +1904,7 @@ func (client *Client) enableNodeSchedulingHandleResponse(resp *http.Response, su
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -2005,7 +2005,7 @@ func (client *Client) enablePoolAutoScaleHandleResponse(resp *http.Response, suc
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -2092,7 +2092,7 @@ func (client *Client) evaluatePoolAutoScaleHandleResponse(resp *http.Response, s
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.AutoScaleRun); err != nil {
 		return EvaluatePoolAutoScaleResponse{}, err
@@ -2176,7 +2176,7 @@ func (client *Client) getApplicationHandleResponse(resp *http.Response, successC
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Application); err != nil {
 		return GetApplicationResponse{}, err
@@ -2274,7 +2274,7 @@ func (client *Client) getJobHandleResponse(resp *http.Response, successCodes ...
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Job); err != nil {
 		return GetJobResponse{}, err
@@ -2370,7 +2370,7 @@ func (client *Client) getJobScheduleHandleResponse(resp *http.Response, successC
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.JobSchedule); err != nil {
 		return GetJobScheduleResponse{}, err
@@ -2453,7 +2453,7 @@ func (client *Client) getJobTaskCountsHandleResponse(resp *http.Response, succes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.TaskCountsResult); err != nil {
 		return GetJobTaskCountsResponse{}, err
@@ -2541,7 +2541,7 @@ func (client *Client) getNodeHandleResponse(resp *http.Response, successCodes ..
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Node); err != nil {
 		return GetNodeResponse{}, err
@@ -2634,7 +2634,7 @@ func (client *Client) getNodeExtensionHandleResponse(resp *http.Response, succes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.NodeVMExtension); err != nil {
 		return GetNodeExtensionResponse{}, err
@@ -2746,23 +2746,23 @@ func (client *Client) getNodeFileHandleResponse(resp *http.Response, successCode
 		if err != nil {
 			return GetNodeFileResponse{}, err
 		}
-		result.Ocpbatchfileisdirectory = &ocpbatchfileisdirectory
+		result.OCPBatchFileIsDirectory = &ocpbatchfileisdirectory
 	}
 	if val := resp.Header.Get("Ocp-Batch-File-Mode"); val != "" {
-		result.Ocpbatchfilemode = &val
+		result.OCPBatchFileMode = &val
 	}
 	if val := resp.Header.Get("Ocp-Batch-File-Url"); val != "" {
-		result.Ocpbatchfileurl = &val
+		result.OCPBatchFileURL = &val
 	}
 	if val := resp.Header.Get("Ocp-Creation-Time"); val != "" {
 		ocpcreationtime, err := time.Parse(time.RFC1123, val)
 		if err != nil {
 			return GetNodeFileResponse{}, err
 		}
-		result.Ocpcreationtime = &ocpcreationtime
+		result.OCPCreationTime = &ocpcreationtime
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	result.Body = resp.Body
 	return result, nil
@@ -2864,23 +2864,23 @@ func (client *Client) getNodeFilePropertiesHandleResponse(resp *http.Response, s
 		if err != nil {
 			return GetNodeFilePropertiesResponse{}, err
 		}
-		result.Ocpbatchfileisdirectory = &ocpbatchfileisdirectory
+		result.OCPBatchFileIsDirectory = &ocpbatchfileisdirectory
 	}
 	if val := resp.Header.Get("Ocp-Batch-File-Mode"); val != "" {
-		result.Ocpbatchfilemode = &val
+		result.OCPBatchFileMode = &val
 	}
 	if val := resp.Header.Get("Ocp-Batch-File-Url"); val != "" {
-		result.Ocpbatchfileurl = &val
+		result.OCPBatchFileURL = &val
 	}
 	if val := resp.Header.Get("Ocp-Creation-Time"); val != "" {
 		ocpcreationtime, err := time.Parse(time.RFC1123, val)
 		if err != nil {
 			return GetNodeFilePropertiesResponse{}, err
 		}
-		result.Ocpcreationtime = &ocpcreationtime
+		result.OCPCreationTime = &ocpcreationtime
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -2964,7 +2964,7 @@ func (client *Client) getNodeRemoteLoginSettingsHandleResponse(resp *http.Respon
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.NodeRemoteLoginSettings); err != nil {
 		return GetNodeRemoteLoginSettingsResponse{}, err
@@ -3060,7 +3060,7 @@ func (client *Client) getPoolHandleResponse(resp *http.Response, successCodes ..
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Pool); err != nil {
 		return GetPoolResponse{}, err
@@ -3168,7 +3168,7 @@ func (client *Client) getTaskHandleResponse(resp *http.Response, successCodes ..
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Task); err != nil {
 		return GetTaskResponse{}, err
@@ -3280,23 +3280,23 @@ func (client *Client) getTaskFileHandleResponse(resp *http.Response, successCode
 		if err != nil {
 			return GetTaskFileResponse{}, err
 		}
-		result.Ocpbatchfileisdirectory = &ocpbatchfileisdirectory
+		result.OCPBatchFileIsDirectory = &ocpbatchfileisdirectory
 	}
 	if val := resp.Header.Get("Ocp-Batch-File-Mode"); val != "" {
-		result.Ocpbatchfilemode = &val
+		result.OCPBatchFileMode = &val
 	}
 	if val := resp.Header.Get("Ocp-Batch-File-Url"); val != "" {
-		result.Ocpbatchfileurl = &val
+		result.OCPBatchFileURL = &val
 	}
 	if val := resp.Header.Get("Ocp-Creation-Time"); val != "" {
 		ocpcreationtime, err := time.Parse(time.RFC1123, val)
 		if err != nil {
 			return GetTaskFileResponse{}, err
 		}
-		result.Ocpcreationtime = &ocpcreationtime
+		result.OCPCreationTime = &ocpcreationtime
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	result.Body = resp.Body
 	return result, nil
@@ -3398,23 +3398,23 @@ func (client *Client) getTaskFilePropertiesHandleResponse(resp *http.Response, s
 		if err != nil {
 			return GetTaskFilePropertiesResponse{}, err
 		}
-		result.Ocpbatchfileisdirectory = &ocpbatchfileisdirectory
+		result.OCPBatchFileIsDirectory = &ocpbatchfileisdirectory
 	}
 	if val := resp.Header.Get("Ocp-Batch-File-Mode"); val != "" {
-		result.Ocpbatchfilemode = &val
+		result.OCPBatchFileMode = &val
 	}
 	if val := resp.Header.Get("Ocp-Batch-File-Url"); val != "" {
-		result.Ocpbatchfileurl = &val
+		result.OCPBatchFileURL = &val
 	}
 	if val := resp.Header.Get("Ocp-Creation-Time"); val != "" {
 		ocpcreationtime, err := time.Parse(time.RFC1123, val)
 		if err != nil {
 			return GetTaskFilePropertiesResponse{}, err
 		}
-		result.Ocpcreationtime = &ocpcreationtime
+		result.OCPCreationTime = &ocpcreationtime
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -3502,7 +3502,7 @@ func (client *Client) jobScheduleExistsHandleResponse(resp *http.Response, succe
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -3597,7 +3597,7 @@ func (client *Client) listApplicationsHandleResponse(resp *http.Response, succes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.ApplicationListResult); err != nil {
 		return ListApplicationsResponse{}, err
@@ -3710,7 +3710,7 @@ func (client *Client) listJobPreparationAndReleaseTaskStatusHandleResponse(resp 
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.JobPreparationAndReleaseTaskStatusListResult); err != nil {
 		return ListJobPreparationAndReleaseTaskStatusResponse{}, err
@@ -3813,7 +3813,7 @@ func (client *Client) listJobSchedulesHandleResponse(resp *http.Response, succes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.JobScheduleListResult); err != nil {
 		return ListJobSchedulesResponse{}, err
@@ -3921,7 +3921,7 @@ func (client *Client) listJobsFromScheduleHandleResponse(resp *http.Response, su
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.JobListResult); err != nil {
 		return ListJobsFromScheduleResponse{}, err
@@ -4024,7 +4024,7 @@ func (client *Client) listJobsHandleResponse(resp *http.Response, successCodes .
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.JobListResult); err != nil {
 		return ListJobsResponse{}, err
@@ -4131,7 +4131,7 @@ func (client *Client) listNodeExtensionsHandleResponse(resp *http.Response, succ
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.NodeVMExtensionListResult); err != nil {
 		return ListNodeExtensionsResponse{}, err
@@ -4241,7 +4241,7 @@ func (client *Client) listNodeFilesHandleResponse(resp *http.Response, successCo
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.NodeFileListResult); err != nil {
 		return ListNodeFilesResponse{}, err
@@ -4346,7 +4346,7 @@ func (client *Client) listNodesHandleResponse(resp *http.Response, successCodes 
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.NodeListResult); err != nil {
 		return ListNodesResponse{}, err
@@ -4443,7 +4443,7 @@ func (client *Client) listPoolNodeCountsHandleResponse(resp *http.Response, succ
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.ListPoolNodeCountsResult); err != nil {
 		return ListPoolNodeCountsResponse{}, err
@@ -4546,7 +4546,7 @@ func (client *Client) listPoolsHandleResponse(resp *http.Response, successCodes 
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.PoolListResult); err != nil {
 		return ListPoolsResponse{}, err
@@ -4651,7 +4651,7 @@ func (client *Client) listSubTasksHandleResponse(resp *http.Response, successCod
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.TaskListSubtasksResult); err != nil {
 		return ListSubTasksResponse{}, err
@@ -4748,7 +4748,7 @@ func (client *Client) listSupportedImagesHandleResponse(resp *http.Response, suc
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.AccountListSupportedImagesResult); err != nil {
 		return ListSupportedImagesResponse{}, err
@@ -4858,7 +4858,7 @@ func (client *Client) listTaskFilesHandleResponse(resp *http.Response, successCo
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.NodeFileListResult); err != nil {
 		return ListTaskFilesResponse{}, err
@@ -4968,7 +4968,7 @@ func (client *Client) listTasksHandleResponse(resp *http.Response, successCodes 
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.TaskListResult); err != nil {
 		return ListTasksResponse{}, err
@@ -5057,7 +5057,7 @@ func (client *Client) poolExistsHandleResponse(resp *http.Response, successCodes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5160,7 +5160,7 @@ func (client *Client) reactivateTaskHandleResponse(resp *http.Response, successC
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5251,7 +5251,7 @@ func (client *Client) rebootNodeHandleResponse(resp *http.Response, successCodes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5344,7 +5344,7 @@ func (client *Client) reimageNodeHandleResponse(resp *http.Response, successCode
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5442,7 +5442,7 @@ func (client *Client) removeNodesHandleResponse(resp *http.Response, successCode
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5540,7 +5540,7 @@ func (client *Client) replaceJobHandleResponse(resp *http.Response, successCodes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5640,7 +5640,7 @@ func (client *Client) replaceJobScheduleHandleResponse(resp *http.Response, succ
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5737,7 +5737,7 @@ func (client *Client) replaceNodeUserHandleResponse(resp *http.Response, success
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5823,7 +5823,7 @@ func (client *Client) replacePoolPropertiesHandleResponse(resp *http.Response, s
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -5922,7 +5922,7 @@ func (client *Client) replaceTaskHandleResponse(resp *http.Response, successCode
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6024,7 +6024,7 @@ func (client *Client) resizePoolHandleResponse(resp *http.Response, successCodes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6108,7 +6108,7 @@ func (client *Client) startNodeHandleResponse(resp *http.Response, successCodes 
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6205,7 +6205,7 @@ func (client *Client) stopPoolResizeHandleResponse(resp *http.Response, successC
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6311,7 +6311,7 @@ func (client *Client) terminateJobHandleResponse(resp *http.Response, successCod
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6405,7 +6405,7 @@ func (client *Client) terminateJobScheduleHandleResponse(resp *http.Response, su
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6503,7 +6503,7 @@ func (client *Client) terminateTaskHandleResponse(resp *http.Response, successCo
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6601,7 +6601,7 @@ func (client *Client) updateJobHandleResponse(resp *http.Response, successCodes 
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6701,7 +6701,7 @@ func (client *Client) updateJobScheduleHandleResponse(resp *http.Response, succe
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6799,7 +6799,7 @@ func (client *Client) updatePoolHandleResponse(resp *http.Response, successCodes
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	return result, nil
 }
@@ -6891,7 +6891,7 @@ func (client *Client) uploadNodeLogsHandleResponse(resp *http.Response, successC
 		result.Lastmodified = &lastmodified
 	}
 	if val := resp.Header.Get("Request-Id"); val != "" {
-		result.Requestid = &val
+		result.RequestID = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.UploadNodeLogsResult); err != nil {
 		return UploadNodeLogsResponse{}, err

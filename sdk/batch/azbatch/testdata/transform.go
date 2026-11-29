@@ -101,9 +101,11 @@ func main() {
 	}
 	r.Replace([]string{"client.go", "models.go", "models_serde.go", "responses.go"}, `\bEtag\b`, "ETag")
 	for before, after := range map[string]string{
-		"OcpBatchFileIsdirectory":    "OCPBatchFileIsDirectory",
-		"OcpBatchFile((?:Mode|URL))": "OCPBatchFile$1",
-		"OcpCreationTime":            "OCPCreationTime",
+		`\bRequest(?i:id)\b`:               "RequestID",
+		`\bOcp(?i:BatchFileIsdirectory)\b`: "OCPBatchFileIsDirectory",
+		`\bOcp(?i:BatchFileMode)\b`:        "OCPBatchFileMode",
+		`\bOcp(?i:BatchFileURL)\b`:         "OCPBatchFileURL",
+		`\bOcp(?i:CreationTime)\b`:         "OCPCreationTime",
 	} {
 		r.Replace([]string{"client.go", "responses.go"}, before, after)
 	}
@@ -120,8 +122,8 @@ func main() {
 		"$1*azcore.ETag",
 	)
 	for before, after := range map[string]string{
-		`(\*\w+\.If(None)?Match)`: "string($1)",
-		`(\w+\.ETag = )(&\w+)`:    "${1}(*azcore.ETag)($2)",
+		`(\[\]string\{)(\*\w+\.If(?:None)?Match)(\})`: "${1}string(${2})${3}",
+		`(\w+\.ETag = )(&\w+)`:                        "${1}(*azcore.ETag)($2)",
 	} {
 		r.Replace([]string{"client.go"}, before, after)
 	}

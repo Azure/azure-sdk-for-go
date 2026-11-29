@@ -8,7 +8,7 @@
 
 ### Bugs Fixed
 
-- Fixed senders and receivers remaining unusable when connection recovery fails while creating a session or link.
+- Fixed senders and receivers remaining unusable when connection recovery fails while creating a session or link, and prevented retries from closing links recovered by another goroutine.
 
 ### Other Changes
 

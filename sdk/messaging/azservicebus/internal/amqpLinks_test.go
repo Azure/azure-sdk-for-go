@@ -971,14 +971,15 @@ func requireNewLinkNewConn(t *testing.T, oldLWID *LinksWithID, newLWID *LinksWit
 // revisionNS models revision checks on a broken cached connection.
 type revisionNS struct {
 	FakeNS
-	revision            uint64
-	broken, failSession bool
-	recoveries          []uint64
+	revision   uint64
+	broken     bool
+	sessionErr error
+	recoveries []uint64
 }
 
 func (ns *revisionNS) NewAMQPSession(context.Context) (amqpwrap.AMQPSession, uint64, error) {
-	if ns.broken && ns.failSession {
-		return nil, ns.revision, &amqp.ConnError{}
+	if ns.broken && ns.sessionErr != nil {
+		return nil, ns.revision, ns.sessionErr
 	}
 	return &FakeAMQPSession{}, ns.revision, nil
 }
@@ -997,7 +998,10 @@ func TestAMQPLinksRetryFailedInitialization(t *testing.T) {
 	for _, duringRecovery := range []bool{false, true} {
 		for _, failSession := range []bool{false, true} {
 			t.Run(fmt.Sprintf("recovery=%v/session=%v", duringRecovery, failSession), func(t *testing.T) {
-				ns := &revisionNS{revision: 1, failSession: failSession}
+				ns := &revisionNS{revision: 1}
+				if failSession {
+					ns.sessionErr = &amqp.ConnError{}
+				}
 				if !duringRecovery {
 					ns.revision, ns.broken = 2, true
 				}
@@ -1027,4 +1031,64 @@ func TestAMQPLinksRetryFailedInitialization(t *testing.T) {
 			})
 		}
 	}
+}
+
+type recoveryTestError struct {
+	error
+	onError func()
+}
+
+func (e recoveryTestError) Error() string {
+	e.onError()
+	return e.error.Error()
+}
+
+func (e recoveryTestError) Unwrap() error {
+	return e.error
+}
+
+func TestAMQPLinksRetryKeepsFailedRecoveryID(t *testing.T) {
+	ctx := context.Background()
+	recoveryFailed := make(chan struct{})
+	resumeRetry := make(chan struct{})
+	// Recovery formats the session error after releasing the link lock.
+	// Pause there until the other goroutine has finished recovering the link.
+	ns := &revisionNS{revision: 1, sessionErr: recoveryTestError{
+		error: &amqp.ConnError{},
+		onError: sync.OnceFunc(func() {
+			close(recoveryFailed)
+			<-resumeRetry
+		}),
+	}}
+	links := NewAMQPLinks(NewAMQPLinksArgs{
+		NS: ns, EntityPath: "entity", GetRecoveryKindFunc: GetRecoveryKind,
+		CreateLinkFunc: func(context.Context, amqpwrap.AMQPSession) (amqpwrap.AMQPSenderCloser, amqpwrap.AMQPReceiverCloser, error) {
+			return &FakeAMQPSender{}, nil, nil
+		},
+	})
+	t.Cleanup(func() { require.NoError(t, links.Close(ctx, true)) })
+
+	var finalID LinkID
+	retryDone := make(chan error, 1)
+	go func() {
+		retryDone <- links.Retry(ctx, exported.EventConn, "test", func(_ context.Context, lwid *LinksWithID, _ *utils.RetryFnArgs) error {
+			if lwid.ID.Conn == 1 {
+				return &amqp.ConnError{}
+			}
+			finalID = lwid.ID
+			return nil
+		}, exported.RetryOptions{MaxRetries: 3, RetryDelay: time.Millisecond, MaxRetryDelay: time.Millisecond})
+	}()
+
+	select {
+	case <-recoveryFailed:
+	case err := <-retryDone:
+		t.Fatalf("retry completed before the recovery failure: %v", err)
+	}
+	err := links.RecoverIfNeeded(ctx, LinkID{Conn: 2, Link: 1}, &amqp.ConnError{})
+	close(resumeRetry)
+	require.NoError(t, <-retryDone)
+	require.NoError(t, err)
+	require.Equal(t, []uint64{1, 2, 2}, ns.recoveries)
+	require.Equal(t, LinkID{Conn: 3, Link: 2}, finalID)
 }

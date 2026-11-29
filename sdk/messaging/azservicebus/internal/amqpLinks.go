@@ -164,7 +164,7 @@ var errClosed = NewErrNonRetriable("link was closed by user")
 
 // recoverLink will recycle all associated links (mgmt, receiver, sender and session)
 // and recreate them using the link.linkCreator function.
-func (links *AMQPLinksImpl) recoverLink(ctx context.Context, theirLinkRevision LinkID) error {
+func (links *AMQPLinksImpl) recoverLink(ctx context.Context, theirLinkRevision LinkID) (LinkID, error) {
 	links.Writef(exported.EventConn, "Recovering link only")
 
 	links.mu.RLock()
@@ -173,13 +173,13 @@ func (links *AMQPLinksImpl) recoverLink(ctx context.Context, theirLinkRevision L
 	links.mu.RUnlock()
 
 	if closedPermanently {
-		return errClosed
+		return ourLinkRevision, errClosed
 	}
 
 	// cheap check before we do the lock
 	if ourLinkRevision.Link != theirLinkRevision.Link {
 		// we've already recovered past their failure.
-		return nil
+		return theirLinkRevision, nil
 	}
 
 	links.mu.Lock()
@@ -189,25 +189,26 @@ func (links *AMQPLinksImpl) recoverLink(ctx context.Context, theirLinkRevision L
 	// the lock.
 	if links.id.Link != theirLinkRevision.Link {
 		// we've already recovered past their failure.
-		return nil
+		return theirLinkRevision, nil
 	}
 
 	// best effort close, the connection these were built on is gone.
 	_ = links.closeWithoutLocking(ctx, false)
 	err := links.initWithoutLocking(ctx)
-
-	if err != nil {
-		return err
-	}
-
-	return nil
+	return links.id, err
 }
 
 // Recover will recover the links or the connection, depending
 // on the severity of the error.
 func (links *AMQPLinksImpl) RecoverIfNeeded(ctx context.Context, theirID LinkID, origErr error) error {
+	_, err := links.recoverIfNeeded(ctx, theirID, origErr)
+	return err
+}
+
+// recoverIfNeeded returns the revision associated with a recovery error.
+func (links *AMQPLinksImpl) recoverIfNeeded(ctx context.Context, theirID LinkID, origErr error) (LinkID, error) {
 	if origErr == nil || IsCancelError(origErr) {
-		return nil
+		return theirID, nil
 	}
 
 	links.Writef(exported.EventConn, "Recovering link for error %s", origErr.Error())
@@ -218,30 +219,30 @@ func (links *AMQPLinksImpl) RecoverIfNeeded(ctx context.Context, theirID LinkID,
 	case RecoveryKindLink:
 		oldPrefix := links.Prefix()
 
-		if err := links.recoverLink(ctx, theirID); err != nil {
+		if id, err := links.recoverLink(ctx, theirID); err != nil {
 			links.Writef(exported.EventConn, "Error when recovering link for recovery: %s", err)
-			return err
+			return id, err
 		}
 
 		links.Writef(exported.EventConn, "Recovered links (old: %s)", oldPrefix)
-		return nil
+		return theirID, nil
 	case RecoveryKindConn:
 		oldPrefix := links.Prefix()
 
-		if err := links.recoverConnection(ctx, theirID); err != nil {
+		if id, err := links.recoverConnection(ctx, theirID); err != nil {
 			links.Writef(exported.EventConn, "failed to recreate connection: %s", err.Error())
-			return err
+			return id, err
 		}
 
 		links.Writef(exported.EventConn, "Recovered connection and links (old: %s)", oldPrefix)
-		return nil
+		return theirID, nil
 	}
 
 	links.Writef(exported.EventConn, "Recovered, no action needed")
-	return nil
+	return theirID, nil
 }
 
-func (links *AMQPLinksImpl) recoverConnection(ctx context.Context, theirID LinkID) error {
+func (links *AMQPLinksImpl) recoverConnection(ctx context.Context, theirID LinkID) (LinkID, error) {
 	links.Writef(exported.EventConn, "Recovering connection (and links)")
 
 	links.mu.Lock()
@@ -259,7 +260,7 @@ func (links *AMQPLinksImpl) recoverConnection(ctx context.Context, theirID LinkI
 
 	if err != nil {
 		links.Writef(exported.EventConn, "Recover connection failure: %s", err)
-		return err
+		return theirID, err
 	}
 
 	// We'll recreate the link if:
@@ -273,12 +274,11 @@ func (links *AMQPLinksImpl) recoverConnection(ctx context.Context, theirID LinkI
 		// best effort close, the connection these were built on is gone.
 		_ = links.closeWithoutLocking(ctx, false)
 
-		if err := links.initWithoutLocking(ctx); err != nil {
-			return err
-		}
+		err := links.initWithoutLocking(ctx)
+		return links.id, err
 	}
 
-	return nil
+	return theirID, nil
 }
 
 // LinkID is ID that represent our current link and the client used to create it.
@@ -338,11 +338,8 @@ func (links *AMQPLinksImpl) Retry(ctx context.Context, eventName azlog.Event, op
 	}
 
 	return utils.Retry(ctx, eventName, links.Prefix()+"("+operation+")", func(ctx context.Context, args *utils.RetryFnArgs) error {
-		if err := links.RecoverIfNeeded(ctx, lastID, args.LastErr); err != nil {
-			// Recovery can advance the connection revision before link creation fails.
-			links.mu.RLock()
-			lastID = links.id
-			links.mu.RUnlock()
+		if id, err := links.recoverIfNeeded(ctx, lastID, args.LastErr); err != nil {
+			lastID = id
 			return err
 		}
 

@@ -13,9 +13,9 @@
   `ContinuationToken(ctx)`. See [PR 27709](https://github.com/Azure/azure-sdk-for-go/pull/27709).
 * Added management paging, conditional container replacement, and manual/autoscale throughput
   operations ([PR 28094](https://github.com/Azure/azure-sdk-for-go/pull/28094)).
-* Added preview-only feed-range discovery, serialization, and relations, requiring an unpublished
-  native extension ([PR 28094](https://github.com/Azure/azure-sdk-for-go/pull/28094)).
-* Added preview-only range-scoped query and change-feed reads
+* Added feed-range values, serialization, and relations, plus preview-only discovery requiring an
+  unpublished native extension ([PR 28094](https://github.com/Azure/azure-sdk-for-go/pull/28094)).
+* Added preview-only feed-range-scoped query and change-feed reads using the native v0.4.0 ABI
   ([PR 28094](https://github.com/Azure/azure-sdk-for-go/pull/28094)).
 * Added `ContainerClient.NewReadManyItemsPager[T]` for reading many items by `ItemIdentity`
   (ID and partition key, including hierarchical prefixes), with an optional filter predicate.

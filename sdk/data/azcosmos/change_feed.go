@@ -119,6 +119,7 @@ type changeFeedRequest struct {
 	partitionKey  PartitionKey
 	fullContainer bool
 	feedRange     FeedRange
+	rangeScope    bool
 	startFrom     ChangeFeedStartFrom
 	options       ChangeFeedOptions
 }
@@ -126,6 +127,7 @@ type changeFeedRequest struct {
 func newChangeFeedRequest(scope FeedScope, startFrom ChangeFeedStartFrom, options *ChangeFeedOptions) (changeFeedRequest, error) {
 	req := changeFeedRequest{
 		partitionKey: scope.partitionKey, fullContainer: scope.fullContainer, feedRange: scope.feedRange, startFrom: startFrom,
+		rangeScope: scope.rangeScope,
 	}
 	if err := scope.validate(); err != nil {
 		return req, err

@@ -25,7 +25,7 @@ func (c *Client) queryContext(ctx context.Context, options OperationOptions) (co
 
 func (c *Client) openQuery(ctx context.Context, req *queryRequest) (queryCursor, Response, error) {
 	driver, container, setup, err := c.resolveFeedScope(ctx, req.databaseID, req.containerID,
-		req.partitionKey, req.fullContainer || req.feedRange.serialized != "", req.options.Operation)
+		req.partitionKey, req.fullContainer || req.rangeScope, req.options.Operation)
 	if err != nil {
 		return nil, setup, err
 	}
@@ -96,10 +96,16 @@ func (result completionResult) queryPage(setup Response) (queryPage, error) {
 }
 
 func buildNativeQueryRequest(req *queryRequest, options OperationOptions, container *C.cosmos_container_ref_t) (C.cosmos_operation_request_t, func(), C.cosmos_status_code_t) {
-	request, freeFeed, status := buildNativeFeedRequest(req.partitionKey, req.fullContainer || req.feedRange.serialized != "",
+	request, freeFeed, status := buildNativeFeedRequest(req.partitionKey, req.fullContainer || req.rangeScope,
 		req.options.Feed, req.options.SessionToken, options, container)
-	if status == 0 && req.feedRange.serialized != "" {
-		request, freeFeed, status = bindNativeFeedRange(req.feedRange, request, freeFeed)
+	if status == 0 && req.rangeScope {
+		freeRange, rangeStatus := setNativeFeedRange(&request, req.feedRange)
+		releaseFeed := freeFeed
+		freeFeed = func() {
+			freeRange()
+			releaseFeed()
+		}
+		status = rangeStatus
 	}
 	if status != 0 {
 		return request, freeFeed, status
@@ -133,19 +139,11 @@ func buildNativeFeedRequest(partitionKey PartitionKey, fullContainer bool, feed 
 		}
 	}
 	if !fullContainer {
-		components, freeComponents := partitionKey.toNative()
-		releases = append(releases, freeComponents)
-		var pk *C.cosmos_partition_key_t
-		if status := C.cosmos_partition_key_create(components, partitionKey.partitionKeyLen(), &pk); status != 0 { //nolint:gocritic // dupSubExpr targets cgo-generated code.
+		freeScope, status := setNativeFeedPartitionKey(&request, container, partitionKey)
+		releases = append(releases, freeScope)
+		if status != 0 {
 			return request, release, status
 		}
-		releases = append(releases, func() { C.cosmos_partition_key_free(pk) })
-		var feedRange *C.cosmos_feed_range_t
-		if status := C.cosmos_feed_range_for_partition_key(container, pk, &feedRange); status != 0 { //nolint:gocritic // dupSubExpr targets cgo-generated code.
-			return request, release, status
-		}
-		releases = append(releases, func() { C.cosmos_feed_range_free(feedRange) })
-		request.feed_range = feedRange
 	}
 
 	if token := feed.ContinuationToken; token != "" {
@@ -180,6 +178,10 @@ func nativeOptionalBool(value *bool) C.int8_t {
 
 type nativeQueryOptions struct {
 	full          bool
+	hasRange      bool
+	minInclusive  string
+	maxExclusive  string
+	partitionKeys int
 	fanOut        uint32
 	pageSize      int32
 	mode          int32
@@ -194,9 +196,15 @@ func inspectNativeFullQuery(req *queryRequest) (nativeQueryOptions, error) {
 	if status != 0 {
 		return nativeQueryOptions{}, statusError(status, nil, "inspecting query")
 	}
+	hasRange, minInclusive, maxExclusive, err := inspectNativeFeedRange(&request)
+	if err != nil {
+		return nativeQueryOptions{}, err
+	}
 	return nativeQueryOptions{
-		full:   request.feed_range == nil,
-		fanOut: uint32(request.max_fan_out), pageSize: int32(request.max_item_count),
+		full:     !hasRange && request.partition_key_len == 0,
+		hasRange: hasRange, minInclusive: minInclusive, maxExclusive: maxExclusive,
+		partitionKeys: int(request.partition_key_len),
+		fanOut:        uint32(request.max_fan_out), pageSize: int32(request.max_item_count),
 		mode:         int32(request.options.query_plan_mode),
 		indexMetrics: int8(request.populate_index_metrics), queryMetrics: int8(request.populate_query_metrics),
 		timeoutMillis: int64(request.options.end_to_end_timeout_ms),

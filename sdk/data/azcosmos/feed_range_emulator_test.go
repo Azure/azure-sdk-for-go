@@ -74,7 +74,7 @@ func TestEmulatorFeedRangeDisjointReads(t *testing.T) {
 				token, err := feed.ContinuationToken(t.Context())
 				require.NoError(t, err)
 				require.NoError(t, feed.Close())
-				resumed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromNow(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
+				resumed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
 				page, err := resumed.NextPage(t.Context())
 				require.NoError(t, err)
 				for _, body := range page.Items {

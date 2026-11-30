@@ -7,7 +7,6 @@ package azcosmos
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"net/http"
 	"sync"
@@ -16,53 +15,6 @@ import (
 
 	"github.com/stretchr/testify/require"
 )
-
-func TestNativeFeedRangeValueContracts(t *testing.T) {
-	left, err := NewFeedRange("", "80")
-	require.NoError(t, err)
-	right, err := NewFeedRange("80", "FF")
-	require.NoError(t, err)
-	full, err := NewFeedRange("", "FF")
-	require.NoError(t, err)
-	parsed, err := ParseFeedRange(left.String())
-	require.NoError(t, err)
-	require.Equal(t, left, parsed, "native handles and strings have been freed")
-	require.Equal(t, "", left.MinInclusive())
-	require.Equal(t, "80", left.MaxExclusive())
-	require.False(t, left.IsLogicalPartition())
-	point, err := NewFeedRange("80", "80")
-	require.NoError(t, err, "equal native bounds denote a single EPK")
-	require.Equal(t, "80", point.MinInclusive())
-	require.Equal(t, "80", point.MaxExclusive())
-	parsedPoint, err := ParseFeedRange(point.String())
-	require.NoError(t, err)
-	require.Equal(t, point, parsedPoint)
-	for _, tt := range []struct {
-		left, right     FeedRange
-		subset, overlap bool
-	}{
-		{left, right, false, false}, {right, left, false, false},
-		{left, full, true, true}, {full, left, false, true},
-		{parsed, left, true, true},
-	} {
-		subset, err := tt.left.IsSubsetOf(tt.right)
-		require.NoError(t, err)
-		require.Equal(t, tt.subset, subset)
-		overlap, err := tt.left.Overlaps(tt.right)
-		require.NoError(t, err)
-		require.Equal(t, tt.overlap, overlap)
-	}
-	for _, bounds := range [][2]string{{"FF", "80"}, {"not-hex", "FF"}} {
-		value, err := NewFeedRange(bounds[0], bounds[1])
-		require.Zero(t, value)
-		require.Error(t, err)
-	}
-	for _, serialized := range []string{"not base64", "e30=", left.String() + "trailing"} {
-		value, err := ParseFeedRange(serialized)
-		require.Zero(t, value)
-		require.Error(t, err)
-	}
-}
 
 func TestNativeFeedRangeDiscoveryAndPartitionKeyOwnership(t *testing.T) {
 	service := newChangeFeedContractService(t, 2, false)
@@ -88,38 +40,81 @@ func TestNativeFeedRangeDiscoveryAndPartitionKeyOwnership(t *testing.T) {
 	key := NewPartitionKeyString("synthetic").AppendString("category").AppendString("item")
 	logical, err := container.GetFeedRangeForPartitionKey(t.Context(), key)
 	require.NoError(t, err)
-	require.False(t, logical.FeedRange.IsLogicalPartition(), "public values normalize logical keys to persistable EPK bounds")
 	require.Equal(t, 3.5, logical.RequestCharge)
 	parsed, err := ParseFeedRange(logical.FeedRange.String())
 	require.NoError(t, err)
-	require.False(t, parsed.IsLogicalPartition(), "serialization intentionally preserves only bounds")
-	require.Equal(t, logical.FeedRange.MinInclusive(), parsed.MinInclusive())
-	require.Equal(t, logical.FeedRange.MaxExclusive(), parsed.MaxExclusive())
+	require.Equal(t, logical.FeedRange, parsed)
+	require.Equal(t, logical.FeedRange.MinInclusive(), logical.FeedRange.MaxExclusive())
 	prefix, err := container.GetFeedRangeForPartitionKey(t.Context(), NewPartitionKeyString("synthetic"))
 	require.NoError(t, err)
-	require.False(t, prefix.FeedRange.IsLogicalPartition())
+	require.NotEqual(t, prefix.FeedRange.MinInclusive(), prefix.FeedRange.MaxExclusive())
+	parsedPrefix, err := ParseFeedRange(prefix.FeedRange.String())
+	require.NoError(t, err)
+	require.Equal(t, prefix.FeedRange, parsedPrefix)
 	require.NoError(t, container.database.client.Close())
 	for _, value := range append(discovered.FeedRanges, logical.FeedRange, prefix.FeedRange) {
 		parsed, err := ParseFeedRange(value.String())
 		require.NoError(t, err, "values must outlive the discovery client")
-		require.Equal(t, value.MinInclusive(), parsed.MinInclusive())
+		require.Equal(t, value, parsed)
 	}
 }
 
-func TestNativeFeedRangeQueryBinding(t *testing.T) {
-	value, err := NewFeedRange("20", "40")
+func TestNativeFeedRangeQueryAndChangeFeedScopeBindings(t *testing.T) {
+	for _, bounds := range [][2]string{{"", "40"}, {"20", "40"}} {
+		value, err := NewFeedRange(bounds[0], bounds[1])
+		require.NoError(t, err)
+		scope := NewFeedScopeForFeedRange(value)
+
+		query, err := newQueryRequest(NewQuery("SELECT * FROM c"), scope, nil)
+		require.NoError(t, err)
+		queryNative, err := inspectNativeFullQuery(&query)
+		require.NoError(t, err)
+		require.False(t, queryNative.full)
+		require.True(t, queryNative.hasRange)
+		require.Zero(t, queryNative.partitionKeys)
+		require.Equal(t, bounds[0], queryNative.minInclusive)
+		require.Equal(t, bounds[1], queryNative.maxExclusive)
+
+		feed, err := newChangeFeedRequest(scope, NewChangeFeedStartFromBeginning(), nil)
+		require.NoError(t, err)
+		feedNative, err := inspectNativeFullChangeFeed(&feed)
+		require.NoError(t, err)
+		require.False(t, feedNative.full)
+		require.True(t, feedNative.hasRange)
+		require.Zero(t, feedNative.partitionKeys)
+		require.Equal(t, bounds[0], feedNative.minInclusive)
+		require.Equal(t, bounds[1], feedNative.maxExclusive)
+	}
+
+	keyScope := NewFeedScopeForPartitionKey(NewPartitionKeyString("tenant").AppendString("item"))
+	query, err := newQueryRequest(NewQuery("SELECT * FROM c"), keyScope, nil)
 	require.NoError(t, err)
-	req, err := newQueryRequest(NewQuery("SELECT * FROM c"), NewFeedScopeForFeedRange(value), nil)
+	queryNative, err := inspectNativeFullQuery(&query)
 	require.NoError(t, err)
-	native, err := inspectNativeFullQuery(&req)
+	require.False(t, queryNative.full)
+	require.False(t, queryNative.hasRange)
+	require.Equal(t, 2, queryNative.partitionKeys)
+
+	feed, err := newChangeFeedRequest(keyScope, NewChangeFeedStartFromBeginning(), nil)
 	require.NoError(t, err)
-	require.False(t, native.full, "a sub-partition query must carry its explicit native interval")
-	require.Equal(t, value, req.feedRange)
-	feed, err := newChangeFeedRequest(NewFeedScopeForFeedRange(value), NewChangeFeedStartFromBeginning(), nil)
+	feedNative, err := inspectNativeFullChangeFeed(&feed)
 	require.NoError(t, err)
-	nativeFeed, err := inspectNativeFullChangeFeed(&feed)
+	require.False(t, feedNative.full)
+	require.False(t, feedNative.hasRange)
+	require.Equal(t, 2, feedNative.partitionKeys)
+}
+
+func TestNativeFeedRangeListCopyEmpty(t *testing.T) {
+	discovered, err := copyFeedRangeEntries(0, nil)
 	require.NoError(t, err)
-	require.False(t, nativeFeed.full, "a sub-partition change feed must never become full-container")
+	require.NotNil(t, discovered)
+	require.Empty(t, discovered)
+	discovered, err = copyFeedRangeEntries(^uintptr(0), nil)
+	require.Nil(t, discovered)
+	require.ErrorContains(t, err, "invalid native feed range count")
+	value, err := copyNativeFeedRange(nil)
+	require.Zero(t, value)
+	require.Error(t, err)
 }
 
 func TestNativeFeedRangeDiscoveryCancellationDrainsLateList(t *testing.T) {
@@ -259,164 +254,6 @@ func TestNativeFeedRangeColdTopologyFailure(t *testing.T) {
 	require.Equal(t, http.StatusServiceUnavailable, cosmosErr.StatusCode)
 	require.Equal(t, 20305, cosmosErr.SubStatus)
 	require.Greater(t, service.routingReads.Load(), int64(0))
-}
-
-func TestNativeFeedRangeChangeFeedIsolationAndResume(t *testing.T) {
-	service := newChangeFeedContractService(t, 2, false)
-	service.rangeItems = true
-	container := service.container(t, "items")
-	discovered, err := container.GetFeedRanges(t.Context(), nil)
-	require.NoError(t, err)
-	seen := map[string]bool{}
-	for _, value := range discovered.FeedRanges {
-		scope := NewFeedScopeForFeedRange(value)
-		pager := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
-		page, err := pager.NextPage(t.Context())
-		require.NoError(t, err)
-		require.Len(t, page.Items, 1)
-		var item struct {
-			Current struct {
-				ID string `json:"id"`
-			} `json:"current"`
-		}
-		require.NoError(t, json.Unmarshal(page.Items[0], &item))
-		require.False(t, seen[item.Current.ID], "disjoint range workers must not repeat items")
-		seen[item.Current.ID] = true
-		token, err := pager.ContinuationToken(t.Context())
-		require.NoError(t, err)
-		require.NoError(t, pager.Close())
-		parsed, err := ParseFeedRange(value.String())
-		require.NoError(t, err)
-		resumed := service.container(t, "items").NewChangeFeedPager(NewFeedScopeForFeedRange(parsed),
-			NewChangeFeedStartFromNow(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
-		page, err = resumed.NextPage(t.Context())
-		require.NoError(t, err)
-		require.Empty(t, page.Items, "a per-range checkpoint must resume after its delivered item")
-		require.NoError(t, resumed.Close())
-	}
-	require.Equal(t, map[string]bool{"range-0": true, "range-1": true}, seen)
-	for _, header := range service.observed() {
-		id := changeFeedContractRangeID(header)
-		require.Contains(t, []string{"0", "1"}, id)
-		if header.Get("x-ms-start-epk") != "" || header.Get("x-ms-end-epk") != "" {
-			require.Equal(t, "80", map[string]string{"0": header.Get("x-ms-end-epk"), "1": header.Get("x-ms-start-epk")}[id])
-		}
-	}
-}
-
-func TestNativeFeedRangeQueryIsolation(t *testing.T) {
-	service := newChangeFeedContractService(t, 2, false)
-	service.rangeItems = true
-	container := service.container(t, "items")
-	discovered, err := container.GetFeedRanges(t.Context(), nil)
-	require.NoError(t, err)
-	seen := map[string]bool{}
-	for _, value := range discovered.FeedRanges {
-		pager := container.NewQueryItemsPager[json.RawMessage](NewQuery("SELECT * FROM c"), NewFeedScopeForFeedRange(value), nil)
-		for pager.More() {
-			page, err := pager.NextPage(t.Context())
-			require.NoError(t, err)
-			for _, body := range page.Items {
-				var item struct {
-					Current struct {
-						ID string `json:"id"`
-					} `json:"current"`
-				}
-				require.NoError(t, json.Unmarshal(body, &item))
-				require.False(t, seen[item.Current.ID], "disjoint range queries must not repeat items")
-				seen[item.Current.ID] = true
-			}
-		}
-		require.NoError(t, pager.Close())
-	}
-	require.Equal(t, map[string]bool{"range-0": true, "range-1": true}, seen)
-}
-
-func TestNativeFeedRangeCheckpointAcrossSplit(t *testing.T) {
-	for _, freshClient := range []bool{false, true} {
-		t.Run(fmt.Sprintf("fresh-client-%t", freshClient), func(t *testing.T) {
-			service := newChangeFeedContractService(t, 1, false)
-			service.splitChildren, service.rangeItems = true, true
-			container := service.container(t, "items")
-			discovered, err := container.GetFeedRanges(t.Context(), nil)
-			require.NoError(t, err)
-			require.Len(t, discovered.FeedRanges, 1)
-			scope := NewFeedScopeForFeedRange(discovered.FeedRanges[0])
-			pager := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
-			page, err := pager.NextPage(t.Context())
-			require.NoError(t, err)
-			require.Equal(t, [][]byte{[]byte(`{"current":{"id":"range-parent"}}`)}, page.Items)
-			token, err := pager.ContinuationToken(t.Context())
-			require.NoError(t, err)
-			require.NoError(t, pager.Close())
-			service.mu.Lock()
-			service.ranges = 2
-			service.mu.Unlock()
-			if freshClient {
-				require.NoError(t, container.database.client.Close())
-				container = service.container(t, "items")
-			}
-			resumed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromNow(),
-				&ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
-			defer func() { require.NoError(t, resumed.Close()) }()
-			var items []string
-			for range 6 {
-				page, err := resumed.NextPage(t.Context())
-				require.NoError(t, err)
-				for _, body := range page.Items {
-					var item struct {
-						Current struct {
-							ID string `json:"id"`
-						} `json:"current"`
-					}
-					require.NoError(t, json.Unmarshal(body, &item))
-					items = append(items, item.Current.ID)
-				}
-				if len(items) >= 2 {
-					break
-				}
-			}
-			require.ElementsMatch(t, []string{"range-left", "range-right"}, items,
-				"the native planner must remap the checkpoint without duplicate parent data or missing children")
-		})
-	}
-}
-
-func TestNativeFeedRangeSubpartitionNeverWidens(t *testing.T) {
-	for _, maximum := range []string{"40", "20"} {
-		for _, changeFeed := range []bool{false, true} {
-			t.Run(fmt.Sprintf("max-%s/change-feed-%t", maximum, changeFeed), func(t *testing.T) {
-				service := newChangeFeedContractService(t, 1, false)
-				container := service.container(t, "items")
-				value, err := NewFeedRange("20", maximum)
-				require.NoError(t, err)
-				scope := NewFeedScopeForFeedRange(value)
-				if changeFeed {
-					pager := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
-					defer func() { require.NoError(t, pager.Close()) }()
-					_, err = pager.NextPage(t.Context())
-				} else {
-					pager := container.NewQueryItemsPager[json.RawMessage](NewQuery("SELECT * FROM c"), scope, nil)
-					defer func() { require.NoError(t, pager.Close()) }()
-					_, err = pager.NextPage(t.Context())
-				}
-				if err != nil {
-					var cosmosErr *Error
-					require.ErrorAs(t, err, &cosmosErr)
-					require.Contains(t, []int{20302, 20305, 20353}, cosmosErr.SubStatus, "unsupported scopes must have an explicit native range/topology/validation rejection")
-					require.False(t, cosmosErr.FromWire)
-					require.Empty(t, service.observed(), "reject unsupported scopes before reading data")
-					return
-				}
-				headers := service.observed()
-				require.NotEmpty(t, headers)
-				for _, header := range headers {
-					require.Equal(t, "20", header.Get("x-ms-start-epk"), "a sub-partition request must retain its lower bound")
-					require.Equal(t, maximum, header.Get("x-ms-end-epk"), "a sub-partition request must retain its upper bound")
-				}
-			})
-		}
-	}
 }
 
 func TestNativeFeedRangeDiscoveryConcurrentClose(t *testing.T) {

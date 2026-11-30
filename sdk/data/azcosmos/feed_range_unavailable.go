@@ -11,18 +11,6 @@ func feedRangeSupportError() error {
 	return &Error{Code: CodeClientError, Message: "azcosmos: feed ranges require the unpublished native feed-range extension and an azcosmos_native_preview build linked to matching artifacts; native v0.3.0 does not expose this contract"}
 }
 
-func newFeedRange(string, string) (FeedRange, error) {
-	return FeedRange{}, feedRangeSupportError()
-}
-
-func parseFeedRange(string) (FeedRange, error) {
-	return FeedRange{}, feedRangeSupportError()
-}
-
-func compareFeedRanges(FeedRange, FeedRange, bool) (bool, error) {
-	return false, feedRangeSupportError()
-}
-
 func (c *ContainerClient) getFeedRanges(context.Context, bool) (GetFeedRangesResponse, error) {
 	return GetFeedRangesResponse{}, feedRangeSupportError()
 }

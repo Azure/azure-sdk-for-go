@@ -230,11 +230,15 @@ type queryRequest struct {
 	partitionKey  PartitionKey
 	fullContainer bool
 	feedRange     FeedRange
+	rangeScope    bool
 	options       QueryOptions
 }
 
 func newQueryRequest(query Query, scope FeedScope, options *QueryOptions) (queryRequest, error) {
-	req := queryRequest{partitionKey: scope.partitionKey, fullContainer: scope.fullContainer, feedRange: scope.feedRange}
+	req := queryRequest{
+		partitionKey: scope.partitionKey, fullContainer: scope.fullContainer,
+		feedRange: scope.feedRange, rangeScope: scope.rangeScope,
+	}
 	var err error
 	req.body, err = query.body()
 	if err != nil {

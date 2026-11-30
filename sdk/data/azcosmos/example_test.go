@@ -103,6 +103,31 @@ func ExampleContainerClient_NewQueryItemsPager() {
 	closeClient()
 }
 
+func ExampleFeedRange_scopedQuery() {
+	container, closeClient := exampleContainer()
+	feedRange, err := azcosmos.NewFeedRange("80", "FF")
+	if err != nil {
+		closeClient()
+		log.Fatalf("ERROR: %s", err)
+	}
+	pager := container.NewQueryItemsPager[json.RawMessage](azcosmos.NewQuery("SELECT * FROM c"),
+		azcosmos.NewFeedScopeForFeedRange(feedRange), nil)
+	for pager.More() {
+		page, err := pager.NextPage(context.TODO())
+		if err != nil {
+			closeErr := pager.Close()
+			closeClient()
+			log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
+		}
+		log.Printf("received %d items for one EPK range", len(page.Items))
+	}
+	if err := pager.Close(); err != nil {
+		closeClient()
+		log.Fatalf("ERROR: %s", err)
+	}
+	closeClient()
+}
+
 func ExampleContainerClient_NewChangeFeedPager() {
 	container, closeClient := exampleContainer()
 	scope := azcosmos.NewFeedScopeForPartitionKey(azcosmos.NewPartitionKeyString("catalog"))

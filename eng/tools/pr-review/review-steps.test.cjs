@@ -4,15 +4,11 @@
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const { test } = require("node:test");
-const { gatherModules } = require("./pr-module-review.cjs");
-const { markReadyForReview } = require("./draft-review.cjs");
-const { checkPipelines } = require("./pipeline-review.cjs");
-const { checkBreakingChanges, moduleVersion, breakingItems } = require("./breaking-change-review.cjs");
-const { checkOnboarding, namespaceEvidence, releasePipeline, serviceToken } = require("./onboarding-review.cjs");
-const { devOpsReader, fetchSpecText, authorization } = require("./azure-devops-read.cjs");
-const { runReviewSteps } = require("./review-steps.cjs");
-const { assertReviewResults, assertAgentOutput, hasBlockers, formatReviewComment, prepareAgentOutput,
-  publishReviewFailure, completePublishedReview } = require("./review-output.cjs");
+const { checkBreakingChanges, moduleVersion, breakingItems, fetchSpecText } = require("./breaking-change-review.cjs");
+const { checkOnboarding, namespaceEvidence, releasePipeline, serviceToken, devOpsReader, authorization } = require("./onboarding-review.cjs");
+const { markReadyForReview, gatherModules, checkPipelines, runReview } = require("./review-steps.cjs");
+const { assertReviewResult, assertAgentOutput, hasBlockers, needsAgent, formatReviewComment, prepareAgentOutput,
+  guardAndPrepareAgentOutput, publishDeterministicReview, completePublishedReview } = require("./review-output.cjs");
 
 const headSHA = "a".repeat(40);
 const baseSHA = "b".repeat(40);
@@ -27,11 +23,10 @@ function fixture(first = false) {
   const state = {
     pr: {
       number: 42, node_id: "PR42", state: "open", draft: false, head: { sha: headSHA },
-      base: { sha: baseSHA, ref: "main" }, changed_files: 1, comments: 0, body: dashboard,
+      base: { sha: baseSHA, ref: "main" }, commits: 1, changed_files: 1, comments: 0, body: dashboard,
       mergeable: true, mergeable_state: "clean",
     },
-    provenance: { status: "pass", pr_number: 42, head_sha: headSHA,
-      base_sha: baseSHA, base_ref: "main", findings: [], errors: [] },
+    commits: [{ sha: headSHA, author: { login: "azure-sdk" }, commit: { author: { name: "azure-sdk" } } }],
     files: [{ filename: `${path}/${first ? "ci.yml" : "version.go"}`, status: first ? "added" : "modified" }],
     comments: [],
     checks: [{ id: 1, name: "go - pullrequest", head_sha: headSHA, status: "completed", conclusion: "success",
@@ -62,6 +57,7 @@ function fixture(first = false) {
     rest: {
       pulls: {
         get: async () => ({ data: structuredClone(state.pr) }),
+        listCommits: async () => ({ data: structuredClone(state.commits) }),
         listFiles: async () => ({ data: structuredClone(state.files) }),
       },
       issues: {
@@ -100,6 +96,8 @@ function fixture(first = false) {
       assert.match(query, /markPullRequestReadyForReview/);
       assert.deepEqual(variables, { id: "PR42" });
       state.writes.push({ mutation: "ready" });
+      state.pr.draft = false;
+      if (state.pr.mergeable_state === "draft") state.pr.mergeable_state = "clean";
       return { markPullRequestReadyForReview: { pullRequest: {
         id: "PR42", isDraft: false, headRefOid: headSHA, baseRefOid: baseSHA, baseRefName: "main",
       } } };
@@ -123,8 +121,8 @@ function fixture(first = false) {
     state.fetched.push(url);
     return { status: 200, text: state.specification };
   };
-  state.run = () => runReviewSteps(state.api, {
-    prNumber: 42, headSHA, provenance: state.provenance, adoRead: state.adoRead, fetchText: state.fetchText,
+  state.run = () => runReview(state.api, {
+    prNumber: 42, headSHA, adoRead: state.adoRead, fetchText: state.fetchText,
   });
   return state;
 }
@@ -157,6 +155,7 @@ test("draft conversion uses the trusted mutation once and checks its returned sn
   state.pr.draft = true;
   assert.equal((await markReadyForReview(state.api, state.pr, headSHA)).converted, true);
   assert.equal(state.writes.length, 1);
+  state.pr.draft = true;
   state.api.github.graphql = async () => ({ markPullRequestReadyForReview: { pullRequest: {
     id: "PR42", isDraft: false, headRefOid: baseSHA, baseRefOid: baseSHA, baseRefName: "main",
   } } });
@@ -262,7 +261,7 @@ for (const [label, yaml, status] of [
     const result = await state.run();
     assert.equal(result.breaking_changes[0].status, status);
     assert.equal(hasBlockers(result), true);
-    assertReviewResults(result, state.provenance);
+    assertReviewResult(result, 42, headSHA);
   });
 }
 
@@ -349,10 +348,11 @@ test("service-token normalization retains the existing single/concatenated rules
 test("new-module naming stays with the agent and excludes installation boilerplate", async () => {
   const state = fixture(true);
   const result = await state.run();
+  assert.equal(result.needs_agent, true);
   assert.equal(result.onboarding[0].readme.status, "semantic-review-required");
   assert.match(result.onboarding[0].readme.text, /Azure Compute/);
   assert.doesNotMatch(result.onboarding[0].readme.text, /Getting started|Template text/);
-  assertReviewResults(result, state.provenance);
+  assertReviewResult(result, 42, headSHA);
   assert.throws(() => assertAgentOutput(result, { items: [{ body: "## PR is ready to merge" }] }), /readiness/);
   assert.doesNotThrow(() => assertAgentOutput(result, { items: [{ body:
     `## PR is ready to merge\nService-name review confirmed for ${path}/README.md.` }] }));
@@ -360,10 +360,13 @@ test("new-module naming stays with the agent and excludes installation boilerpla
 
 test("provenance failures keep the approved fail-fast behavior", async () => {
   const state = fixture();
-  state.provenance.status = "manual-edits";
-  state.provenance.findings = [{ file: "generated.go", sha: headSHA, author: "developer" }];
+  state.pr.draft = true;
+  state.pr.commits = 2;
   const result = await state.run();
+  assert.equal(result.kind, "provenance");
   assert.equal(result.status, "unverifiable");
+  assert.equal(result.needs_agent, false);
+  assert.deepEqual(state.writes, []);
   assert.deepEqual(state.reads, []);
   assert.deepEqual(state.pages, []);
 });
@@ -377,6 +380,7 @@ test("head changes during mechanical review reject the result and clear the old 
   };
   const result = await state.run();
   assert.equal(result.status, "unverifiable");
+  assert.equal(result.needs_agent, false);
   assert.match(result.errors[0], /changed/);
   assert.equal(state.writes[0].name, "mgmt-review-in-progress");
 });
@@ -384,20 +388,20 @@ test("head changes during mechanical review reject the result and clear the old 
 test("publisher validation rejects missing module results and canonical or emoji ready claims with blockers", async () => {
   const state = fixture();
   const result = await state.run();
-  assertReviewResults(result, state.provenance);
+  assertReviewResult(result, 42, headSHA);
   assert.doesNotThrow(() => assertAgentOutput(result, { items: [{ body: "## PR is ready to merge" }] }));
   const missing = { ...result, breaking_changes: [] };
-  assert.throws(() => assertReviewResults(missing, state.provenance), /incomplete/);
+  assert.throws(() => assertReviewResult(missing, 42, headSHA), /incomplete/);
   const blocked = structuredClone(result);
   blocked.breaking_changes[0].status = "unapproved";
   blocked.breaking_changes[0].items[0].status = "Unapproved";
   blocked.breaking_changes[0].items[0].reason = "No exact approval.";
-  assertReviewResults(blocked, state.provenance);
+  assertReviewResult(blocked, 42, headSHA);
   for (const heading of ["## PR is ready to merge", "## ✅ PR is ready to merge"]) {
     assert.throws(() => assertAgentOutput(blocked, { items: [{ arguments: { body: heading } }] }), /readiness/);
   }
   assert.doesNotThrow(() => assertAgentOutput(blocked, { items: [{ body: "## PR is not ready to merge" }] }));
-  assert.throws(() => assertReviewResults({ ...result, base_ref: "release" }, state.provenance), /stale/);
+  assert.throws(() => assertReviewResult({ ...result, pr_number: 43 }, 42, headSHA), /review result/);
 });
 
 test("read clients restrict credential forwarding and preserve HTTP errors", async () => {
@@ -429,7 +433,7 @@ test("an unreadable squash setting does not suppress independent module checks",
   assert.equal(result.breaking_changes[0].status, "approved");
   assert.deepEqual(result.mergeability_errors, ["Repository settings denied."]);
   assert.equal(hasBlockers(result), true);
-  assertReviewResults(result, state.provenance);
+  assertReviewResult(result, 42, headSHA);
 });
 
 test("unknown or blocked mergeability cannot produce merge-ready guidance", async () => {
@@ -438,9 +442,13 @@ test("unknown or blocked mergeability cannot produce merge-ready guidance", asyn
     state.pr.mergeable = value;
     state.pr.mergeable_state = value ? "blocked" : "unknown";
     const result = await state.run();
-    assertReviewResults(result, state.provenance);
+    assertReviewResult(result, 42, headSHA);
     assert.equal(hasBlockers(result), true);
+    assert.equal(result.needs_agent, false);
     assert.throws(() => prepareAgentOutput(result, { items: [{ type: "add_comment", body: "## PR is ready to merge" }] }), /readiness/);
+    await publishDeterministicReview(state.api, { review: result, prNumber: 42, headSHA });
+    assert.match(state.writes[0].body, value ? /Merging Is Blocked/ : /Mergeability Verification/);
+    assert.doesNotMatch(state.writes[0].body, /PR is ready to merge/);
   }
 });
 
@@ -456,7 +464,7 @@ test("trusted rendering retains every approval item and omits skipped releases",
   const state = fixture();
   state.specification = "";
   const result = await state.run();
-  assertReviewResults(result, state.provenance);
+  assertReviewResult(result, 42, headSHA);
   const output = prepareAgentOutput(result, { items: [{ type: "add_comment", body: "<!-- gh-aw-workflow-id: mgmt-review -->\nCI diagnosis." }] });
   const body = output.items[0].body;
   assert.match(body, /\\\*Client\.Delete/);
@@ -493,8 +501,9 @@ test("the publisher combines only outstanding mechanical and semantic onboarding
 test("pending CI is published without the agent and updates only completion labels", async () => {
   const state = fixture();
   state.checks[0].status = "in_progress";
-  const review = await state.run();
-  await publishReviewFailure(state.api, { review, provenance: state.provenance, prNumber: 42, headSHA });
+  const result = await state.run();
+  assert.equal(result.needs_agent, false);
+  await publishDeterministicReview(state.api, { review: result, prNumber: 42, headSHA });
   assert.equal(state.writes.length, 3);
   assert.match(state.writes[0].body, /Pipeline Checks Still Running/);
   assert.doesNotMatch(state.writes[0].body, /Breaking-Change Review|First On-Board|ready to merge/);
@@ -504,25 +513,51 @@ test("pending CI is published without the agent and updates only completion labe
 
 test("a setup failure without results produces explicit manual-review guidance", async () => {
   const state = fixture();
-  await publishReviewFailure(state.api, { review: null, provenance: state.provenance, prNumber: 42, headSHA, jobResult: "failure" });
+  await publishDeterministicReview(state.api, { review: null, prNumber: 42, headSHA, jobResult: "failure" });
   assert.match(state.writes[0].body, /review\\_checks job ended failure/);
   assert.match(state.writes[0].body, /not ready to merge/);
   assert.ok(state.logs.some((message) => message.includes("without producing review results")));
 });
 
-test("pending reporters reject stale snapshots and non-passing provenance", async () => {
+test("deterministic publisher handles ready-to-merge, draft conversion, and stale mergeability", async () => {
+  const ready = fixture();
+  ready.pr.draft = true;
+  ready.pr.mergeable_state = "draft";
+  const result = await ready.run();
+  assert.equal(result.status, "completed");
+  assert.equal(result.needs_agent, false);
+  assert.equal(result.mergeable_state, "clean");
+  await publishDeterministicReview(ready.api, { review: result, prNumber: 42, headSHA });
+  assert.match(ready.writes[1].body, /## PR is ready to merge/);
+  assert.match(ready.writes[1].body, /Breaking-Change Review/);
+  assert.equal(ready.writes[2].name, "mgmt-review-in-progress");
+  assert.deepEqual(ready.writes[3].labels, ["mgmt-review-analyzed"]);
+
+  const stale = fixture();
+  const clean = await stale.run();
+  stale.pr.mergeable_state = "dirty";
+  await assert.rejects(publishDeterministicReview(stale.api, {
+    review: clean, prNumber: 42, headSHA,
+  }), /No review outputs/);
+  assert.equal(stale.writes.filter((item) => item.kind === "comment").length, 0);
+});
+
+test("deterministic reporter rejects stale snapshots and agent-required reviews", async () => {
   const state = fixture();
   state.checks[0].status = "queued";
-  const review = await state.run();
+  const result = await state.run();
   state.pr.base.sha = specSHA;
-  await assert.rejects(publishReviewFailure(state.api, {
-    review, provenance: state.provenance, prNumber: 42, headSHA,
+  await assert.rejects(publishDeterministicReview(state.api, {
+    review: result, prNumber: 42, headSHA,
   }), /No review outputs/);
   assert.equal(state.writes.filter((item) => item.kind === "comment").length, 0);
-  state.provenance.status = "manual-edits";
-  await assert.rejects(publishReviewFailure(state.api, {
-    review, provenance: state.provenance, prNumber: 42, headSHA,
-  }), /passing provenance/);
+
+  const semantic = fixture(true);
+  const needsSemantic = await semantic.run();
+  assert.equal(needsSemantic.needs_agent, true);
+  await assert.rejects(publishDeterministicReview(semantic.api, {
+    review: needsSemantic, prNumber: 42, headSHA,
+  }), /semantic analysis/);
 });
 
 test("malformed approval rows and missing onboarding evidence cannot be published", async () => {
@@ -530,10 +565,10 @@ test("malformed approval rows and missing onboarding evidence cannot be publishe
   const review = await state.run();
   const invalid = structuredClone(review);
   invalid.breaking_changes[0].items[0].status = "Unknown";
-  assert.throws(() => assertReviewResults(invalid, state.provenance), /incomplete or invalid/);
+  assert.throws(() => assertReviewResult(invalid, 42, headSHA), /incomplete or invalid/);
   const missing = structuredClone(review);
   missing.onboarding[0].pipeline.definition_ids = [];
-  assert.throws(() => assertReviewResults(missing, state.provenance), /incomplete or invalid/);
+  assert.throws(() => assertReviewResult(missing, 42, headSHA), /incomplete or invalid/);
 });
 
 test("the prepared output contains only the comment, never independent label actions", async () => {
@@ -555,15 +590,27 @@ test("missing comments and unrelated label actions cannot complete a review", as
   }
 });
 
-test("CI classification follows the existing squash-merge eligibility exception", async () => {
+test("CI classification follows the existing squash-merge eligibility exception and gates agent execution", async () => {
   const state = fixture();
   state.checks[0].conclusion = "failure";
   const eligible = await state.run();
   assert.equal(eligible.pipeline.classification_required, false);
+  assert.equal(eligible.needs_agent, false);
+  assert.equal(needsAgent(eligible), false);
   state.pr.mergeable_state = "blocked";
   const blocked = await state.run();
   assert.equal(blocked.pipeline.classification_required, true);
-  assertReviewResults(blocked, state.provenance);
+  assert.equal(blocked.needs_agent, true);
+  assertReviewResult(blocked, 42, headSHA);
+});
+
+test("guardAndPrepareAgentOutput rejects deterministic-only reviews", async () => {
+  const state = fixture();
+  const result = await state.run();
+  assert.equal(result.needs_agent, false);
+  await assert.rejects(guardAndPrepareAgentOutput(state.api, {
+    review: result, prNumber: 42, headSHA, outputPath: "unused.json",
+  }), /semantic analysis/);
 });
 
 test("module discovery reuses the guarded PR snapshot without another PR request", async () => {
@@ -576,7 +623,7 @@ test("module discovery reuses the guarded PR snapshot without another PR request
   };
   const result = await state.run();
   assert.equal(result.status, "completed");
-  assert.equal(requests, 2);
+  assert.equal(requests, 4);
   assert.deepEqual(result.modules, [{ path, first_onboard: false }]);
 });
 
@@ -594,6 +641,7 @@ test("the final rendered comment rejects plain, formatted, indented, and marker-
   state.specification = "";
   const review = await state.run();
   assert.equal(hasBlockers(review), true);
+  assert.equal(review.needs_agent, false);
   for (const body of [
     "The PR is ready to merge.",
     "## PR is **ready to merge**",
@@ -611,8 +659,9 @@ test("the final rendered comment rejects plain, formatted, indented, and marker-
 });
 
 test("publication completion verifies the reported comment before changing labels", async () => {
-  const state = fixture();
-  await completePublishedReview(state.api, { provenance: state.provenance, prNumber: 42, headSHA, commentId: "123" });
+  const state = fixture(true);
+  const review = await state.run();
+  await completePublishedReview(state.api, { review, prNumber: 42, headSHA, commentId: "123" });
   assert.equal(state.writes.length, 2);
   assert.equal(state.writes[0].name, "mgmt-review-in-progress");
   assert.deepEqual(state.writes[1].labels, ["mgmt-review-analyzed"]);
@@ -625,27 +674,30 @@ test("failed, skipped, unrelated, or unreadable comment publication cannot apply
     (state) => state.publishedComment.body = "Unrelated comment.",
     (state) => state.api.github.rest.issues.getComment = async () => { throw new Error("Comment read failed."); },
   ]) {
-    const state = fixture();
+    const state = fixture(true);
+    const review = await state.run();
     mutate(state);
     await assert.rejects(completePublishedReview(state.api, {
-      provenance: state.provenance, prNumber: 42, headSHA, commentId: "123",
+      review, prNumber: 42, headSHA, commentId: "123",
     }), /comment|Comment/);
     assert.deepEqual(state.writes, []);
   }
   for (const commentId of [undefined, "", "0", "not-an-id"]) {
-    const state = fixture();
+    const state = fixture(true);
+    const review = await state.run();
     await assert.rejects(completePublishedReview(state.api, {
-      provenance: state.provenance, prNumber: 42, headSHA, commentId,
+      review, prNumber: 42, headSHA, commentId,
     }), /successfully published/);
     assert.deepEqual(state.writes, []);
   }
 });
 
 test("completion rejects a changed PR even after its comment was published", async () => {
-  const state = fixture();
+  const state = fixture(true);
+  const review = await state.run();
   state.pr.head.sha = specSHA;
   await assert.rejects(completePublishedReview(state.api, {
-    provenance: state.provenance, prNumber: 42, headSHA, commentId: "123",
+    review, prNumber: 42, headSHA, commentId: "123",
   }), /No review outputs/);
   assert.deepEqual(state.writes.map((write) => write.name), ["mgmt-review-in-progress"]);
 });

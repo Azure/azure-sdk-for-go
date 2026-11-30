@@ -6,7 +6,9 @@ const { createHash } = require("node:crypto");
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
-const { checkProvenance, assertReviewCurrent, publishProvenance } = require("./generated-provenance.cjs");
+const { checkProvenance } = require("./generated-provenance.cjs");
+const { assertReviewCurrent, assertReviewResult, publishDeterministicReview } = require("./review-output.cjs");
+const { runReview } = require("./review-steps.cjs");
 
 const headSHA = "a".repeat(40);
 const parentSHA = "b".repeat(40);
@@ -93,7 +95,7 @@ function fixture(changes = [{ filename: "generated.go", before: source, after: s
   state.run = (rules = {}) => checkProvenance(state.api, {
     prNumber: 42, headSHA, protectedFileMarker: "DO NOT EDIT", filePatterns: ["*.go"], ...rules,
   });
-  state.publish = (result) => publishProvenance(state.api, { result, prNumber: 42, headSHA });
+  state.publish = (result) => publishDeterministicReview(state.api, { review: result, prNumber: 42, headSHA });
   return state;
 }
 
@@ -296,6 +298,7 @@ test("only consistent results bound to the reviewed PR, head, and base can be pu
   const state = fixture();
   state.commits[0].author.login = "azure-sdk";
   const result = await state.run();
+  assertReviewResult(result, 42, headSHA);
   await assertReviewCurrent(state.api, result, 42, headSHA);
   for (const invalid of [
     undefined,
@@ -308,9 +311,9 @@ test("only consistent results bound to the reviewed PR, head, and base can be pu
     { ...result, errors: ["API failure"] },
     { ...result, status: "unverifiable" },
   ]) {
-    await assert.rejects(assertReviewCurrent(state.api, invalid, 42, headSHA), /provenance result/);
+    assert.throws(() => assertReviewResult(invalid, 42, headSHA), /review results|provenance result/);
   }
-  await assert.rejects(state.publish(result), /normal review publisher/);
+  await assert.rejects(state.publish(result), /Passing provenance/);
   assert.deepEqual(state.writes, []);
 });
 
@@ -358,7 +361,7 @@ test("report publication errors surface without applying completion labels", asy
 test("the actual workflow configures Go-only protected-file checking", async () => {
   const workflow = path.resolve(__dirname, "..", "..", "..", ".github", "workflows", "mgmt-review.md");
   const workflowSource = readFileSync(workflow, "utf8").replace(/\r\n/g, "\n");
-  const step = workflowSource.split("      - name: Check generated-file provenance\n")[1].split(/\n  [\w-]+:/)[0];
+  const step = workflowSource.split("      - name: Run deterministic review\n")[1].split(/\n  [\w-]+:/)[0];
   const script = step.split("          script: |\n")[1].split("\n").map((line) => line.slice(12)).join("\n");
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   const checker = new AsyncFunction("require", "github", "context", "core", "process", script);
@@ -367,26 +370,29 @@ test("the actual workflow configures Go-only protected-file checking", async () 
   })));
   const outputs = {};
   await checker((name) => {
-    assert.equal(name, "./eng/tools/pr-review/generated-provenance.cjs");
-    return { checkProvenance };
+    assert.equal(name, "./eng/tools/pr-review/review-steps.cjs");
+    return { runReview };
   }, state.github, state.api.context, {
     ...state.api.core, setOutput: (name, value) => outputs[name] = value,
   }, { env: { REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: headSHA } });
-  assert.equal(outputs.status, "manual-edits");
-  assert.deepEqual(JSON.parse(outputs.result).findings.map((finding) => finding.file), ["generated.go"]);
+  assert.equal(outputs.needs_agent, "false");
+  const parsed = JSON.parse(outputs.result);
+  assert.equal(parsed.kind, "provenance");
+  assert.equal(parsed.status, "manual-edits");
+  assert.deepEqual(parsed.findings.map((finding) => finding.file), ["generated.go"]);
 });
 
 test("the actual trusted reporter publishes blockers and labels regardless of detection verdict", async (t) => {
   const workflow = path.resolve(__dirname, "..", "..", "..", ".github", "workflows", "mgmt-review.md");
   const source = readFileSync(workflow, "utf8").replace(/\r\n/g, "\n");
-  const step = source.split("      - name: Publish generated-file blockers\n")[1].split(/\n  [\w-]+:/)[0];
-  assert.match(step, /REVIEW_PROVENANCE: \$\{\{ needs.provenance.outputs.result \}\}/);
+  const step = source.split("      - name: Publish deterministic review\n")[1].split(/\n  [\w-]+:/)[0];
+  assert.match(step, /REVIEW_CHECKS: \$\{\{ needs.review_checks.outputs.result \}\}/);
   const script = step.split("          script: |\n")[1].split("\n").map((line) => line.slice(12)).join("\n");
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   const reporter = new AsyncFunction("require", "github", "context", "core", "process", script);
   const mockRequire = (name) => {
-    assert.equal(name, "./eng/tools/pr-review/generated-provenance.cjs");
-    return { publishProvenance };
+    assert.equal(name, "./eng/tools/pr-review/review-output.cjs");
+    return { publishDeterministicReview };
   };
   for (const status of ["manual-edits", "unverifiable"]) {
     for (const verdict of ["warning", "failure"]) {
@@ -396,7 +402,7 @@ test("the actual trusted reporter publishes blockers and labels regardless of de
         const result = await state.run();
         assert.equal(result.status, status);
         await reporter(mockRequire, state.github, state.api.context, state.api.core, { env: {
-          REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: headSHA, REVIEW_PROVENANCE: JSON.stringify(result),
+          REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: headSHA, REVIEW_CHECKS: JSON.stringify(result),
           GH_AW_DETECTION_CONCLUSION: verdict,
         } });
         assert.equal(state.writes.length, 3);
@@ -415,18 +421,18 @@ test("the actual trusted reporter publishes blockers and labels regardless of de
   await t.test("failed job without result", async () => {
     const state = fixture();
     await reporter(mockRequire, state.github, state.api.context, state.api.core, { env: {
-      REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: headSHA, REVIEW_PROVENANCE: "", REVIEW_PROVENANCE_JOB_RESULT: "failure",
+      REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: headSHA, REVIEW_CHECKS: "", REVIEW_CHECK_JOB_RESULT: "failure",
     } });
-    assert.match(state.writes[0].body, /provenance job ended failure without producing results/);
+    assert.match(state.writes[0].body, /review\\_checks job ended failure without producing review results/);
     assert.match(state.writes[0].body, /not ready to merge/);
     assert.equal(state.writes.length, 3);
-    assert.ok(state.errors.some((message) => message.includes("without producing results")));
+    assert.ok(state.errors.some((message) => message.includes("without producing review results")));
   });
   await t.test("failed job still rejects a changed head", async () => {
     const state = fixture();
     state.pr.head.sha = parentSHA;
     await assert.rejects(reporter(mockRequire, state.github, state.api.context, state.api.core, { env: {
-      REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: headSHA, REVIEW_PROVENANCE_JOB_RESULT: "failure",
+      REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: headSHA, REVIEW_CHECK_JOB_RESULT: "failure",
     } }), /No review outputs/);
     assert.deepEqual(state.writes.map((write) => write.operation), ["remove-label"]);
   });

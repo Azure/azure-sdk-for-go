@@ -3,7 +3,15 @@
 
 const { parseDocument } = require("yaml");
 const { SemVer } = require("semver");
-const { requireSHA } = require("./github-data.cjs");
+const { requireSHA } = require("./generated-provenance.cjs");
+
+async function fetchSpecText(url, fetchImpl = fetch) {
+  if (new URL(url).origin !== "https://raw.githubusercontent.com") throw new Error("Invalid pinned-spec host.");
+  const response = await fetchImpl(url, { redirect: "error", signal: AbortSignal.timeout(30000) });
+  if (response.status === 404) return { status: 404, text: "" };
+  if (!response.ok) throw new Error(`Pinned specification fetch returned HTTP ${response.status}.`);
+  return { status: response.status, text: await response.text() };
+}
 
 function parseYAML(text, name) {
   const document = parseDocument(text, { uniqueKeys: true });
@@ -78,7 +86,7 @@ function approvals(data, path) {
   return approved;
 }
 
-async function checkBreakingChanges(path, readText, fetchText) {
+async function checkBreakingChanges(path, readText, fetchText = fetchSpecText) {
   const result = { path, status: "unverifiable", version: null, items: [], source_url: null, errors: [] };
   try {
     const version = moduleVersion(await readText(`${path}/version.go`));
@@ -118,4 +126,4 @@ async function checkBreakingChanges(path, readText, fetchText) {
   return result;
 }
 
-module.exports = { checkBreakingChanges, moduleVersion, breakingItems };
+module.exports = { checkBreakingChanges, fetchSpecText, moduleVersion, breakingItems };

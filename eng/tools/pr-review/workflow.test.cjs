@@ -6,8 +6,6 @@ const { readFileSync } = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { routeReviewRequest, prepareReview } = require("./review-request.cjs");
-const { assertReviewCurrent } = require("./generated-provenance.cjs");
-const { assertReviewResults, prepareAgentOutput } = require("./review-output.cjs");
 
 const sha = "a".repeat(40);
 const nextSha = "b".repeat(40);
@@ -390,66 +388,61 @@ test("compiled reviewer retains validated targets in both agent and publisher co
   }
   const safeOutputs = compiled.slice(compiled.indexOf("\n  safe_outputs:\n"));
   assert.ok(safeOutputs.indexOf("Reject stale review outputs") < safeOutputs.indexOf("Process Safe Outputs"));
-  assert.match(safeOutputs, /needs:\n(?:      - [\w-]+\n)*      - provenance\n/);
-  assert.ok(safeOutputs.indexOf("Checkout trusted provenance publisher") < safeOutputs.indexOf("Reject stale review outputs"));
-  assert.match(safeOutputs, /assertReviewCurrent/);
-  assert.match(safeOutputs, /if \(result.status !== 'pass'\)/);
-  assert.match(compiled, /^  agent:\n(?:    name:[^\n]*\n)?    needs:\n(?:      - [\w-]+\n)*      - provenance\n/m);
+  assert.match(safeOutputs, /needs:\n(?:      - [\w-]+\n)*      - review_checks\n/);
+  assert.ok(safeOutputs.indexOf("Checkout trusted review publisher") < safeOutputs.indexOf("Reject stale review outputs"));
+  assert.match(safeOutputs, /guardAndPrepareAgentOutput/);
+  assert.match(compiled, /^  agent:\n(?:    name:[^\n]*\n)?    needs:\n(?:      - [\w-]+\n)*      - review_checks\n/m);
 });
 
-test("compiled blocker reporting is independent of the agent and threat detection", () => {
+test("compiled deterministic reporting skips the agent when no semantic review is needed", () => {
   const source = text("mgmt-review.md");
   const compiled = text("mgmt-review.lock.yml");
-  assert.match(source, /^if: .*needs\.provenance\.outputs\.status == 'pass' && needs\.review_checks\.outputs\.status == 'completed'"?$/m);
-  assert.match(compiled, /^  activation:\n(?:    name:[^\n]*\n)?    needs:\n(?:      - [\w-]+\n)*      - provenance\n/m);
+  assert.match(source, /^if: .*needs\.review_checks\.outputs\.needs_agent == 'true'"?$/m);
+  assert.match(compiled, /^  activation:\n(?:    name:[^\n]*\n)?    needs:\n(?:      - [\w-]+\n)*      - review_checks\n/m);
   const agent = compiled.split("\n  agent:\n")[1].split("\n  conclusion:\n")[0];
   const condition = (job) => job.match(/^    if: ([^\n]*(?:\n      [^\n]+)*)/m)[1]
     .replace(/^>\s*/, "").replace(/\n\s+/g, " ").trim();
   const agentCondition = condition(agent);
-  assert.match(agentCondition, /needs\.provenance\.outputs\.status == 'pass'/);
+  assert.match(agentCondition, /needs\.review_checks\.outputs\.needs_agent == 'true'/);
   assert.match(agentCondition, /!cancelled\(\) && !failure\(\)/);
   const eligible = new Function("needs", "failure", "cancelled", `return ${agentCondition};`);
   const needs = {
     activation: { outputs: { daily_ai_credits_exceeded: "false" } },
     validate_request: { outputs: { ready: "true" } },
-    provenance: { outputs: { status: "pass" } },
-    provenance_report: { result: "skipped" },
-    review_checks: { outputs: { status: "completed" } },
-    review_checks_report: { result: "skipped" },
+    review_checks: { outputs: { needs_agent: "true" } },
+    review_report: { result: "skipped" },
   };
-  assert.equal(eligible(needs, () => false, () => false), true, "skipping the blocker reporter must not skip the agent");
+  assert.equal(eligible(needs, () => false, () => false), true, "skipping the deterministic reporter must not skip the agent");
   assert.equal(eligible(needs, () => true, () => false), false, "upstream failures must still block the agent");
   assert.equal(eligible(needs, () => false, () => true), false, "cancellation must still block the agent");
-  needs.review_checks.outputs.status = "pending";
-  assert.equal(eligible(needs, () => false, () => false), false, "pending CI must use the deterministic reporter");
-  needs.review_checks.outputs.status = "completed";
-  needs.provenance.outputs.status = "manual-edits";
-  assert.equal(eligible(needs, () => false, () => false), false, "non-passing results must not run the agent");
-  const report = compiled.split("\n  provenance_report:\n")[1]?.split(/\n  [\w-]+:\n/)[0];
+  needs.review_checks.outputs.needs_agent = "false";
+  assert.equal(eligible(needs, () => false, () => false), false, "deterministic outcomes must skip the agent");
+  const activation = compiled.split("\n  activation:\n")[1].split("\n  agent:\n")[0];
+  assert.match(condition(activation), /needs\.review_checks\.outputs\.needs_agent == 'true'/);
+  const report = compiled.split("\n  review_report:\n")[1]?.split(/\n  [\w-]+:\n/)[0];
   assert.ok(report, "compiled workflow has a separate trusted reporting job");
   const dependencies = report.match(/^    needs:\n((?:      - [\w-]+\n)+)/m)?.[1];
   assert.ok(dependencies);
   assert.deepEqual([...dependencies.matchAll(/- ([\w-]+)/g)].map((match) => match[1]).sort(),
-    ["provenance", "validate_request"]);
-  assert.match(condition(report), /needs\.provenance\.outputs\.status != 'pass'/);
+    ["review_checks", "validate_request"]);
+  assert.match(condition(report), /needs\.review_checks\.outputs\.needs_agent != 'true'/);
   assert.match(condition(report), /!cancelled\(\)/);
   const reportEligible = new Function("needs", "cancelled", `return ${condition(report)};`);
   assert.equal(reportEligible({
     validate_request: { outputs: { ready: "true" }, result: "success" },
-    provenance: { outputs: {}, result: "failure" },
-  }, () => false), true, "failed provenance setup without outputs still reports");
-  assert.match(report, /publishProvenance/);
+    review_checks: { outputs: {}, result: "failure" },
+  }, () => false), true, "failed review_checks setup without outputs still reports");
+  assert.equal(reportEligible({
+    validate_request: { outputs: { ready: "true" }, result: "success" },
+    review_checks: { outputs: { needs_agent: "false" }, result: "success" },
+  }, () => false), true, "deterministic review results publish without the agent");
+  assert.match(report, /publishDeterministicReview/);
   assert.match(report, /ref: \$\{\{ github.sha \}\}/);
   assert.doesNotMatch(report, /needs\.(agent|activation|detection)|GH_AW_AGENT_OUTPUT|GH_AW_DETECTION/);
-  const mechanicalReport = compiled.split("\n  review_checks_report:\n")[1]?.split(/\n  [\w-]+:\n/)[0];
-  assert.ok(mechanicalReport, "pending CI and execution failures have a trusted reporter");
-  assert.match(condition(mechanicalReport), /!cancelled\(\)/);
-  assert.match(condition(mechanicalReport), /needs\.review_checks\.outputs\.status != 'completed'/);
-  assert.doesNotMatch(mechanicalReport, /needs\.(agent|activation|detection)|GH_AW_AGENT_OUTPUT|GH_AW_DETECTION/);
   const safeOutputs = compiled.split("\n  safe_outputs:\n")[1];
   assert.match(safeOutputs, /REVIEW_CHECKS: \$\{\{ needs.review_checks.outputs.result \}\}/);
   assert.ok(safeOutputs.indexOf("Setup agent output environment variable") < safeOutputs.indexOf("Reject stale review outputs"));
-  assert.match(safeOutputs, /prepareAgentOutput/);
+  assert.match(safeOutputs, /guardAndPrepareAgentOutput/);
   const reviewChecks = compiled.split("\n  review_checks:\n")[1]?.split(/\n  [\w-]+:\n/)[0];
   assert.match(reviewChecks, /AZURE_DEVOPS_PAT: \$\{\{ secrets.AZURE_DEVOPS_PAT \}\}/);
   assert.equal(compiled.split("${{ secrets.AZURE_DEVOPS_PAT }}").length - 1, 1, "ADO credentials belong only to the trusted review step");
@@ -530,30 +523,39 @@ test("collector credentials stay outside the agent and detection environments", 
 });
 
 test("the actual safe-output guard cleans up rejected reviews without consuming new requests", async (t) => {
+  const { guardAndPrepareAgentOutput } = require("./review-output.cjs");
   const source = text("mgmt-review.md");
   const script = source.split("    - name: Reject stale review outputs\n")[1]
     .split("\n  threat-detection:")[0].split("        script: |\n")[1]
     .split("\n").map((line) => line.slice(10)).join("\n");
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   const guard = new AsyncFunction("require", "github", "context", "process", "core", script);
-  const provenance = {
-    status: "pass", pr_number: 42, head_sha: sha, base_sha: nextSha, base_ref: "main", findings: [], errors: [],
-  };
   const review = {
-    pr_number: 42, head_sha: sha, base_sha: nextSha, base_ref: "main", status: "completed",
-    modules: [], onboarding: [], breaking_changes: [], mergeability_errors: [], errors: [],
+    kind: "review", pr_number: 42, head_sha: sha, base_sha: nextSha, base_ref: "main",
+    status: "completed", needs_agent: true,
+    modules: [{ path: "sdk/resourcemanager/compute/armcompute", first_onboard: true }],
+    onboarding: [{
+      path: "sdk/resourcemanager/compute/armcompute",
+      pipeline: { status: "satisfied", definition_ids: [10], errors: [] },
+      namespace: { status: "satisfied", issue: "https://github.com/Azure/azure-sdk/issues/1", errors: [] },
+      readme: { status: "semantic-review-required", text: "# Azure Compute", errors: [] },
+    }],
+    breaking_changes: [{ path: "sdk/resourcemanager/compute/armcompute", status: "skipped", items: [], errors: [] }],
+    mergeability_errors: [], errors: [],
     draft: { status: "ready" }, pipeline: { status: "completed", failures: [], classification_required: false },
     mergeable: true, mergeable_state: "clean",
   };
-  const mockRequire = (name) => {
-    if (name === "./eng/tools/pr-review/generated-provenance.cjs") return { assertReviewCurrent };
-    if (name === "./eng/tools/pr-review/review-output.cjs") return { assertReviewResults, prepareAgentOutput };
-    assert.equal(name, "node:fs");
-    return { readFileSync: () => '{"items":[{"type":"add_comment","body":"## PR is ready to merge"}]}', writeFileSync: () => {} };
+  const fsImpl = {
+    readFileSync: () => '{"items":[{"type":"add_comment","body":"## PR is ready to merge\\nConfirmed sdk/resourcemanager/compute/armcompute/README.md."}]}',
+    writeFileSync: () => {},
   };
-  const run = (state, result = provenance) => guard(mockRequire, state.github, state.context, { env: {
-    REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: sha, REVIEW_PROVENANCE: JSON.stringify(result),
-    REVIEW_CHECKS: JSON.stringify(review), GH_AW_AGENT_OUTPUT: "agent_output.json",
+  const mockRequire = (name) => {
+    assert.equal(name, "./eng/tools/pr-review/review-output.cjs");
+    return { guardAndPrepareAgentOutput: (api, options) => guardAndPrepareAgentOutput(api, { ...options, fsImpl }) };
+  };
+  const run = (state, result = review) => guard(mockRequire, state.github, state.context, { env: {
+    REVIEW_PR_NUMBER: "42", REVIEW_HEAD_SHA: sha,
+    REVIEW_CHECKS: JSON.stringify(result), GH_AW_AGENT_OUTPUT: "agent_output.json",
   } }, state.core);
 
   await t.test("current head proceeds without removing labels", async () => {
@@ -590,10 +592,12 @@ test("the actual safe-output guard cleans up rejected reviews without consuming 
     });
   }
 
-  await t.test("non-passing results cannot publish agent outputs", async () => {
+  await t.test("non-passing provenance results cannot publish agent outputs", async () => {
     const state = fixture();
-    await assert.rejects(run(state, { ...provenance, status: "unverifiable", errors: ["API unavailable"] }),
-      /Non-passing provenance/);
+    await assert.rejects(run(state, {
+      kind: "provenance", status: "unverifiable", pr_number: 42, head_sha: sha,
+      base_sha: nextSha, base_ref: "main", findings: [], errors: ["API unavailable"],
+    }), /semantic analysis/);
   });
 
   await t.test("already-absent in-progress label still rejects stale output", async () => {

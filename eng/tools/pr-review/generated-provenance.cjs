@@ -1,8 +1,51 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
+const { createHash } = require("node:crypto");
 const { basename, matchesGlob } = require("node:path").posix;
-const { requireSHA, requireCount, blob, previousBlob } = require("./github-data.cjs");
+
+function requireSHA(value) {
+  if (typeof value !== "string" || !/^[a-f0-9]{40}$/i.test(value)) {
+    throw new Error("Missing or invalid commit/blob SHA.");
+  }
+  return value;
+}
+
+function requireCount(value, name) {
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error(`Missing or invalid ${name}.`);
+  return value;
+}
+
+async function blob(github, repo, sha) {
+  requireSHA(sha);
+  const { data } = await github.rest.git.getBlob({ ...repo, file_sha: sha });
+  if (data.sha !== sha || data.encoding !== "base64" || typeof data.content !== "string") {
+    throw new Error(`Incomplete blob response for ${sha}.`);
+  }
+  const content = Buffer.from(data.content, "base64");
+  const hash = createHash("sha1").update(`blob ${content.length}\0`).update(content).digest("hex");
+  if (content.length !== data.size || hash !== sha) throw new Error(`Truncated or invalid blob ${sha}.`);
+  return content;
+}
+
+async function previousBlob(github, repo, ref, filename) {
+  const { data } = await github.rest.repos.getContent({ ...repo, path: filename, ref });
+  if (Array.isArray(data) || data.type !== "file") {
+    throw new Error(`Cannot read ${filename} at ref ${ref} as a file.`);
+  }
+  return blob(github, repo, data.sha);
+}
+
+function textReader({ github, context }, headSHA) {
+  const files = new Map();
+  return async (filename) => {
+    if (!files.has(filename)) {
+      files.set(filename, previousBlob(github, context.repo, headSHA, filename)
+        .then((content) => new TextDecoder("utf-8", { fatal: true }).decode(content)));
+    }
+    return files.get(filename);
+  };
+}
 
 async function commitFiles(github, repo, sha) {
   const files = [];
@@ -31,7 +74,9 @@ async function commitFiles(github, repo, sha) {
 
 async function checkProvenance({ github, context, core }, { prNumber, headSHA, protectedFileMarker, filePatterns }) {
   const result = {
+    kind: "provenance",
     status: "unverifiable",
+    needs_agent: false,
     pr_number: prNumber,
     head_sha: headSHA,
     base_sha: null,
@@ -104,97 +149,4 @@ async function checkProvenance({ github, context, core }, { prNumber, headSHA, p
   return result;
 }
 
-function markdown(value) {
-  return String(value).replace(/[\\`*_{}[\]()<>!|#]/g, "\\$&").replace(/[\r\n]/g, " ");
-}
-
-function renderProvenance(result) {
-  const lines = ["<!-- gh-aw-workflow-id: mgmt-review -->"];
-  if (result.findings.length > 0) {
-    lines.push("## Manual Edits to Auto-Generated Files Detected", "",
-      "Non-automation commits changed protected files:", "");
-    for (const finding of result.findings) {
-      lines.push(`- ${markdown(finding.file)} - commit ${markdown(finding.sha.slice(0, 12))}, author ${markdown(finding.author)}`);
-    }
-  }
-  if (result.status === "unverifiable") {
-    lines.push("", "## Generated-File Review - Manual Review Required", "",
-      "Generated-file provenance could not be verified:", "");
-    for (const error of result.errors) lines.push(`- ${markdown(error)}`);
-  }
-  lines.push("", "**Action required:** A maintainer must review the listed edits or verification failures. Revert unauthorized generated-file changes or resolve the verification failure, then re-apply `mgmt-review-needed`.",
-    "", "This PR is not ready to merge based on the generated-file provenance check.");
-  return lines.join("\n");
-}
-
-function validateResult(result, prNumber, headSHA) {
-  requireSHA(headSHA);
-  const unknownBase = result?.base_sha === null && result.base_ref === null;
-  if (!Number.isSafeInteger(prNumber) || prNumber <= 0 ||
-      result?.pr_number !== prNumber || result.head_sha !== headSHA ||
-      !["pass", "manual-edits", "unverifiable"].includes(result.status) ||
-      !Array.isArray(result.findings) || !Array.isArray(result.errors) ||
-      (unknownBase && result.status !== "unverifiable") ||
-      (!unknownBase && (typeof result.base_sha !== "string" || !/^[a-f0-9]{40}$/i.test(result.base_sha) ||
-        typeof result.base_ref !== "string" || result.base_ref.length === 0)) ||
-      (result.status === "pass" && (result.findings.length > 0 || result.errors.length > 0)) ||
-      (result.status === "manual-edits" && (result.findings.length === 0 || result.errors.length > 0)) ||
-      (result.status === "unverifiable" && result.errors.length === 0)) {
-    throw new Error("Missing, inconsistent, or stale deterministic provenance result; no review outputs may be published.");
-  }
-}
-
-async function removeInProgress({ github, context, core }, prNumber) {
-  try {
-    await github.rest.issues.removeLabel({
-      ...context.repo, issue_number: prNumber, name: "mgmt-review-in-progress",
-    });
-  } catch (error) {
-    if (error.status !== 404) throw error;
-    core.info("The in-progress label was already removed.");
-  }
-}
-
-async function assertReviewCurrent(api, result, prNumber, headSHA, readiness) {
-  validateResult(result, prNumber, headSHA);
-  const { data: pr } = await api.github.rest.pulls.get({ ...api.context.repo, pull_number: prNumber });
-  if (pr.state !== "open" || pr.head.sha !== headSHA ||
-      (result.base_sha !== null && (pr.base?.sha !== result.base_sha || pr.base?.ref !== result.base_ref)) ||
-      (readiness && (pr.draft !== false || typeof pr.mergeable !== "boolean" ||
-        typeof pr.mergeable_state !== "string" || pr.mergeable_state === "unknown" ||
-        pr.mergeable !== readiness.mergeable || pr.mergeable_state !== readiness.mergeable_state))) {
-    await removeInProgress(api, prNumber);
-    throw new Error("The PR head, base, or readiness changed, readiness is unavailable, or the PR closed. No review outputs were published; request a new review.");
-  }
-  return pr;
-}
-
-async function publishProvenance(api, { result, prNumber, headSHA, jobResult }) {
-  if (!result) {
-    const message = `The trusted provenance job ended ${jobResult} without producing results. Inspect its workflow logs and request a fresh review.`;
-    api.core.error(message);
-    result = {
-      status: "unverifiable", pr_number: prNumber, head_sha: headSHA, base_sha: null, base_ref: null,
-      findings: [], errors: [message],
-    };
-  }
-  await assertReviewCurrent(api, result, prNumber, headSHA);
-  if (result.status === "pass") throw new Error("Passing provenance must use the normal review publisher.");
-  await publishReviewComment(api, prNumber, renderProvenance(result));
-}
-
-async function publishReviewComment(api, prNumber, body) {
-  await api.github.rest.issues.createComment({
-    ...api.context.repo, issue_number: prNumber, body,
-  });
-  await completeReview(api, prNumber);
-}
-
-async function completeReview(api, prNumber) {
-  await removeInProgress(api, prNumber);
-  await api.github.rest.issues.addLabels({
-    ...api.context.repo, issue_number: prNumber, labels: ["mgmt-review-analyzed"],
-  });
-}
-
-module.exports = { checkProvenance, assertReviewCurrent, publishProvenance, renderProvenance, publishReviewComment, completeReview };
+module.exports = { checkProvenance, requireSHA, requireCount, textReader };

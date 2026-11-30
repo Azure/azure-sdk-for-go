@@ -1,5 +1,92 @@
 # Release History
 
+## 3.3.0 (2026-11-30)
+### Features Added
+
+- New value `HciJobTypeConfigureCVM`, `HciJobTypeConfigureLocalAvailabilityZone`, `HciJobTypeGpuCreatePartition` added to enum type `HciJobType`
+- New value `LifecycleOperationStatusSkipped` added to enum type `LifecycleOperationStatus`
+- New value `RemoteSupportProvisioningStatePartiallySucceeded` added to enum type `RemoteSupportProvisioningState`
+- New enum type `CapacityMachineConnectivityStatus` with values `CapacityMachineConnectivityStatusConnected`, `CapacityMachineConnectivityStatusDisconnected`, `CapacityMachineConnectivityStatusExpired`, `CapacityMachineConnectivityStatusUnknown`
+- New enum type `CapacityMachineState` with values `CapacityMachineStateActive`, `CapacityMachineStateDraining`, `CapacityMachineStateExcluded`, `CapacityMachineStateMaintenance`, `CapacityMachineStateReserved`, `CapacityMachineStateUnknown`
+- New enum type `ClusterNodeState` with values `ClusterNodeStateNodeDown`, `ClusterNodeStateNodeJoining`, `ClusterNodeStateNodePaused`, `ClusterNodeStateNodeUp`, `ClusterNodeStateUnknown`
+- New enum type `ConfidentialVMIntent` with values `ConfidentialVMIntentDisable`, `ConfidentialVMIntentEnable`
+- New enum type `ConfidentialVMStatus` with values `ConfidentialVMStatusDisabled`, `ConfidentialVMStatusEnabled`, `ConfidentialVMStatusPartiallyEnabled`
+- New enum type `EdgeMachineGpuJobType` with values `EdgeMachineGpuJobTypeCreatePartition`
+- New enum type `GpuMode` with values `GpuModeDDA`, `GpuModeGPUP`, `GpuModeUnknown`
+- New enum type `IgvmStatus` with values `IgvmStatusDisabled`, `IgvmStatusEnabled`, `IgvmStatusUnknown`
+- New function `NewCapacitySettingsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*CapacitySettingsClient, error)`
+- New function `*CapacitySettingsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, clusterName string, capacitySettingsName string, resource CapacitySetting, options *CapacitySettingsClientBeginCreateOrUpdateOptions) (*runtime.Poller[CapacitySettingsClientCreateOrUpdateResponse], error)`
+- New function `*CapacitySettingsClient.BeginDelete(ctx context.Context, resourceGroupName string, clusterName string, capacitySettingsName string, options *CapacitySettingsClientBeginDeleteOptions) (*runtime.Poller[CapacitySettingsClientDeleteResponse], error)`
+- New function `*CapacitySettingsClient.Get(ctx context.Context, resourceGroupName string, clusterName string, capacitySettingsName string, options *CapacitySettingsClientGetOptions) (CapacitySettingsClientGetResponse, error)`
+- New function `*CapacitySettingsClient.NewListByClustersPager(resourceGroupName string, clusterName string, options *CapacitySettingsClientListByClustersOptions) *runtime.Pager[CapacitySettingsClientListByClustersResponse]`
+- New function `*CapacitySettingsClient.Update(ctx context.Context, resourceGroupName string, clusterName string, capacitySettingsName string, properties CapacitySettingPatch, options *CapacitySettingsClientUpdateOptions) (CapacitySettingsClientUpdateResponse, error)`
+- New function `*ClientFactory.NewCapacitySettingsClient() *CapacitySettingsClient`
+- New function `*ClientFactory.NewEdgeMachineGpuJobsClient() *EdgeMachineGpuJobsClient`
+- New function `*ClientFactory.NewEdgeMachineGpusClient() *EdgeMachineGpusClient`
+- New function `*CreatePartitionGpuJobProperties.GetEdgeMachineGpuJobProperties() *EdgeMachineGpuJobProperties`
+- New function `*EdgeMachineGpuJobProperties.GetEdgeMachineGpuJobProperties() *EdgeMachineGpuJobProperties`
+- New function `NewEdgeMachineGpuJobsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeMachineGpuJobsClient, error)`
+- New function `*EdgeMachineGpuJobsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, resource EdgeMachineGpuJob, options *EdgeMachineGpuJobsClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeMachineGpuJobsClientCreateOrUpdateResponse], error)`
+- New function `*EdgeMachineGpuJobsClient.BeginDelete(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, options *EdgeMachineGpuJobsClientBeginDeleteOptions) (*runtime.Poller[EdgeMachineGpuJobsClientDeleteResponse], error)`
+- New function `*EdgeMachineGpuJobsClient.Get(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, options *EdgeMachineGpuJobsClientGetOptions) (EdgeMachineGpuJobsClientGetResponse, error)`
+- New function `*EdgeMachineGpuJobsClient.NewListPager(resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpuJobsClientListOptions) *runtime.Pager[EdgeMachineGpuJobsClientListResponse]`
+- New function `NewEdgeMachineGpusClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeMachineGpusClient, error)`
+- New function `*EdgeMachineGpusClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGpu, options *EdgeMachineGpusClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeMachineGpusClientCreateOrUpdateResponse], error)`
+- New function `*EdgeMachineGpusClient.BeginDelete(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpusClientBeginDeleteOptions) (*runtime.Poller[EdgeMachineGpusClientDeleteResponse], error)`
+- New function `*EdgeMachineGpusClient.Get(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpusClientGetOptions) (EdgeMachineGpusClientGetResponse, error)`
+- New function `*EdgeMachineGpusClient.NewListPager(resourceGroupName string, edgeMachineName string, options *EdgeMachineGpusClientListOptions) *runtime.Pager[EdgeMachineGpusClientListResponse]`
+- New function `*GpuCreatePartitionJobProperties.GetClusterJobProperties() *ClusterJobProperties`
+- New function `*HciConfigureCvmJobProperties.GetClusterJobProperties() *ClusterJobProperties`
+- New function `*HciConfigureLocalAvailabilityZoneJobProperties.GetClusterJobProperties() *ClusterJobProperties`
+- New struct `AppliedCapacityPolicy`
+- New struct `CapacityCPUSnapshot`
+- New struct `CapacityGpuGroup`
+- New struct `CapacityGpuSnapshot`
+- New struct `CapacityMachineSnapshot`
+- New struct `CapacityMemorySnapshot`
+- New struct `CapacityNetworkingSnapshot`
+- New struct `CapacitySetting`
+- New struct `CapacitySettingListResult`
+- New struct `CapacitySettingPatch`
+- New struct `CapacitySettingPatchProperties`
+- New struct `CapacitySettingProperties`
+- New struct `CapacityStorageSnapshot`
+- New struct `CapacityVolumeSnapshot`
+- New struct `CapacityWorkloadConsumption`
+- New struct `ConfidentialVMProfile`
+- New struct `ConfidentialVMProperties`
+- New struct `CreatePartitionGpuJobProperties`
+- New struct `DdaDetails`
+- New struct `DeploymentCapacityPolicy`
+- New struct `EdgeMachineGpu`
+- New struct `EdgeMachineGpuJob`
+- New struct `EdgeMachineGpuJobListResult`
+- New struct `EdgeMachineGpuProperties`
+- New struct `GpuCreatePartitionJobProperties`
+- New struct `GpuList`
+- New struct `GpuPartitionDetails`
+- New struct `HciConfigureCvmJobProperties`
+- New struct `HciConfigureLocalAvailabilityZoneJobProperties`
+- New struct `IgvmStatusDetail`
+- New struct `LocalAvailabilityZoneConfiguration`
+- New struct `LocalAvailabilityZoneEntry`
+- New struct `MachineCPUCapacity`
+- New struct `MachineGpuCapacity`
+- New struct `MachineMemoryCapacity`
+- New struct `PartitionDetails`
+- New struct `ReportedCapacitySnapshot`
+- New struct `WorkloadDetails`
+- New field `NodeState` in struct `ClusterNode`
+- New field `ConfidentialVMProperties`, `UseManagedIdentityForWitness` in struct `ClusterProperties`
+- New field `LocalAvailabilityZoneCount` in struct `ClusterReportedProperties`
+- New field `UseManagedIdentityForWitness`, `WitnessLunID` in struct `DeploymentCluster`
+- New field `ConfidentialVMProfile` in struct `EdgeMachineReportedProperties`
+- New field `LogicalCoreCount` in struct `HardwareProfile`
+- New field `ConfidentialVMProfile` in struct `HciReportedProperties`
+- New field `CapacityPolicy`, `ConfidentialVMIntent` in struct `OptionalServices`
+- New field `LocalAvailabilityZoneName` in struct `StorageProfile`
+
+
 ## 3.2.0 (2026-10-15)
 ### Features Added
 

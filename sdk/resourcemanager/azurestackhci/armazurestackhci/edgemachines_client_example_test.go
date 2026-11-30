@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/EdgeMachines_CreateOrUpdate.json
+// Generated from example definition: 2027-01-01/EdgeMachines_CreateOrUpdate.json
 func ExampleEdgeMachinesClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -143,6 +143,7 @@ func ExampleEdgeMachinesClient_BeginCreateOrUpdate() {
 	// 				},
 	// 				HardwareProfile: &armazurestackhci.HardwareProfile{
 	// 					CPUCores: to.Ptr[int64](4),
+	// 					LogicalCoreCount: to.Ptr[int64](8),
 	// 					CPUSockets: to.Ptr[int64](14),
 	// 					MemoryCapacityInGb: to.Ptr[int64](25),
 	// 					SerialNumber: to.Ptr("5855-7104-5665-0328-3864-8600-21"),
@@ -181,7 +182,7 @@ func ExampleEdgeMachinesClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachines_Delete.json
+// Generated from example definition: 2027-01-01/EdgeMachines_Delete.json
 func ExampleEdgeMachinesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -202,7 +203,7 @@ func ExampleEdgeMachinesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachines_RefreshApplicableUpdates.json
+// Generated from example definition: 2027-01-01/EdgeMachines_RefreshApplicableUpdates.json
 func ExampleEdgeMachinesClient_BeginRefreshApplicableUpdates() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -223,7 +224,7 @@ func ExampleEdgeMachinesClient_BeginRefreshApplicableUpdates() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachines_RefreshSecuritySettings.json
+// Generated from example definition: 2027-01-01/EdgeMachines_RefreshSecuritySettings.json
 func ExampleEdgeMachinesClient_BeginRefreshSecuritySettings() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -244,7 +245,7 @@ func ExampleEdgeMachinesClient_BeginRefreshSecuritySettings() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachines_Update.json
+// Generated from example definition: 2027-01-01/EdgeMachines_Update.json
 func ExampleEdgeMachinesClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -372,6 +373,7 @@ func ExampleEdgeMachinesClient_BeginUpdate() {
 	// 				},
 	// 				HardwareProfile: &armazurestackhci.HardwareProfile{
 	// 					CPUCores: to.Ptr[int64](4),
+	// 					LogicalCoreCount: to.Ptr[int64](8),
 	// 					CPUSockets: to.Ptr[int64](14),
 	// 					MemoryCapacityInGb: to.Ptr[int64](25),
 	// 					SerialNumber: to.Ptr("5855-7104-5665-0328-3864-8600-21"),
@@ -413,7 +415,7 @@ func ExampleEdgeMachinesClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachines_Validate.json
+// Generated from example definition: 2027-01-01/EdgeMachines_Validate.json
 func ExampleEdgeMachinesClient_BeginValidate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -448,7 +450,7 @@ func ExampleEdgeMachinesClient_BeginValidate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachines_Get.json
+// Generated from example definition: 2027-01-01/EdgeMachines_Get.json
 func ExampleEdgeMachinesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -562,6 +564,7 @@ func ExampleEdgeMachinesClient_Get() {
 	// 				},
 	// 				StorageProfile: &armazurestackhci.StorageProfile{
 	// 					PoolableDisksCount: to.Ptr[int64](4),
+	// 					LocalAvailabilityZoneName: to.Ptr("zone-1"),
 	// 				},
 	// 				OSProfile: &armazurestackhci.OsProfile{
 	// 					BootType: to.Ptr("UEFI"),
@@ -569,6 +572,7 @@ func ExampleEdgeMachinesClient_Get() {
 	// 				},
 	// 				HardwareProfile: &armazurestackhci.HardwareProfile{
 	// 					CPUCores: to.Ptr[int64](4),
+	// 					LogicalCoreCount: to.Ptr[int64](8),
 	// 					CPUSockets: to.Ptr[int64](14),
 	// 					MemoryCapacityInGb: to.Ptr[int64](25),
 	// 					SerialNumber: to.Ptr("5855-7104-5665-0328-3864-8600-21"),
@@ -605,6 +609,24 @@ func ExampleEdgeMachinesClient_Get() {
 	// 						OperationalStatus: to.Ptr("Operational"),
 	// 					},
 	// 				},
+	// 				ConfidentialVMProfile: &armazurestackhci.ConfidentialVMProfile{
+	// 					IgvmStatus: to.Ptr(armazurestackhci.IgvmStatusEnabled),
+	// 					StatusDetails: []*armazurestackhci.IgvmStatusDetail{
+	// 						{
+	// 							Code: to.Ptr("IgvmEnabled"),
+	// 							Message: to.Ptr("Confidential VM capabilities are enabled on the device."),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			LifecycleDetails: &armazurestackhci.LifecycleDetails{
+	// 				LifecycleStages: []*armazurestackhci.LifecycleStage{
+	// 					{
+	// 						Name: to.Ptr("CheckingWorkloads"),
+	// 						Description: to.Ptr("Checking Workloads"),
+	// 						Status: to.Ptr(armazurestackhci.LifecycleOperationStatusSkipped),
+	// 					},
+	// 				},
 	// 			},
 	// 		},
 	// 		Location: to.Ptr("eastus"),
@@ -623,7 +645,7 @@ func ExampleEdgeMachinesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachines_ListByResourceGroup.json
+// Generated from example definition: 2027-01-01/EdgeMachines_ListByResourceGroup.json
 func ExampleEdgeMachinesClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -750,6 +772,7 @@ func ExampleEdgeMachinesClient_NewListByResourceGroupPager() {
 		// 						},
 		// 						HardwareProfile: &armazurestackhci.HardwareProfile{
 		// 							CPUCores: to.Ptr[int64](4),
+		// 							LogicalCoreCount: to.Ptr[int64](8),
 		// 							CPUSockets: to.Ptr[int64](14),
 		// 							MemoryCapacityInGb: to.Ptr[int64](25),
 		// 							SerialNumber: to.Ptr("5855-7104-5665-0328-3864-8600-21"),
@@ -791,7 +814,7 @@ func ExampleEdgeMachinesClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachines_ListBySubscription.json
+// Generated from example definition: 2027-01-01/EdgeMachines_ListBySubscription.json
 func ExampleEdgeMachinesClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -918,6 +941,7 @@ func ExampleEdgeMachinesClient_NewListBySubscriptionPager() {
 		// 						},
 		// 						HardwareProfile: &armazurestackhci.HardwareProfile{
 		// 							CPUCores: to.Ptr[int64](4),
+		// 							LogicalCoreCount: to.Ptr[int64](8),
 		// 							CPUSockets: to.Ptr[int64](14),
 		// 							MemoryCapacityInGb: to.Ptr[int64](25),
 		// 							SerialNumber: to.Ptr("5855-7104-5665-0328-3864-8600-21"),

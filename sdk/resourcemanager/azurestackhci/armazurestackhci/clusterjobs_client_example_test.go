@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/ClusterJobs_CreateOrUpdate_AddServer.json
+// Generated from example definition: 2027-01-01/ClusterJobs_CreateOrUpdate_AddServer.json
 func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateAddServerJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -166,7 +166,299 @@ func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateAddSe
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ClusterJobs_CreateOrUpdate_ConfigureSdnIntegration_Enable.json
+// Generated from example definition: 2027-01-01/ClusterJobs_CreateOrUpdate_ConfigureCVM.json
+func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateConfigureCvmJob() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armazurestackhci.NewClientFactory("fd3c3665-1729-4b7b-9a38-238e83b0f98b", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClusterJobsClient().BeginCreateOrUpdate(ctx, "test-rg", "myCluster", "ConfigureCVM", armazurestackhci.ClusterJob{
+		Properties: &armazurestackhci.HciConfigureCvmJobProperties{
+			JobType:              to.Ptr(armazurestackhci.HciJobTypeConfigureCVM),
+			DeploymentMode:       to.Ptr(armazurestackhci.DeploymentModeDeploy),
+			ConfidentialVMIntent: to.Ptr(armazurestackhci.ConfidentialVMIntentEnable),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armazurestackhci.ClusterJobsClientCreateOrUpdateResponse{
+	// 	ClusterJob: armazurestackhci.ClusterJob{
+	// 		ID: to.Ptr("/subscriptions/fd3c3665-1729-4b7b-9a38-238e83b0f98b/resourceGroups/user-pvtrp-rg/providers/Microsoft.AzureStackHCI/clusters/hciclu3/jobs/ConfigureCVM"),
+	// 		Name: to.Ptr("ConfigureCVM"),
+	// 		Type: to.Ptr("Microsoft.azurestackhci/clusters/jobs"),
+	// 		SystemData: &armazurestackhci.SystemData{
+	// 			CreatedBy: to.Ptr("user@microsoft.com"),
+	// 			CreatedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user@microsoft.com"),
+	// 			LastModifiedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
+	// 		},
+	// 		Properties: &armazurestackhci.HciConfigureCvmJobProperties{
+	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeConfigureCVM),
+	// 			ConfidentialVMIntent: to.Ptr(armazurestackhci.ConfidentialVMIntentEnable),
+	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
+	// 			ReportedProperties: &armazurestackhci.JobReportedProperties{
+	// 				ValidationStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Error"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("Configure CVM Intent"),
+	// 							Description: to.Ptr("Configure CVM Intent."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:08:19"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T04:01:47"),
+	// 							Status: to.Ptr("Error"),
+	// 							Exception: []*string{
+	// 								to.Ptr("exception1"),
+	// 								to.Ptr("exception2"),
+	// 							},
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("Before Cloud Deployment"),
+	// 									Description: to.Ptr("Before Cloud Deployment"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:08:23"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T01:10:10"),
+	// 									Exception: []*string{
+	// 										to.Ptr("exception1"),
+	// 										to.Ptr("exception2"),
+	// 									},
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 				DeploymentStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Error"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("Configure CVM Intent"),
+	// 							Description: to.Ptr("Configure CVM Intent."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:08:19"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T04:01:47"),
+	// 							Status: to.Ptr("Error"),
+	// 							Exception: []*string{
+	// 								to.Ptr("exception1"),
+	// 								to.Ptr("exception2"),
+	// 							},
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("Before Cloud Deployment"),
+	// 									Description: to.Ptr("Before Cloud Deployment"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:08:23"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T01:10:10"),
+	// 									Exception: []*string{
+	// 										to.Ptr("exception1"),
+	// 										to.Ptr("exception2"),
+	// 									},
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),
+	// 			Status: to.Ptr(armazurestackhci.JobStatusNotSpecified),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2027-01-01/ClusterJobs_CreateOrUpdate_ConfigureLocalAvailabilityZone.json
+func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateConfigureLocalAvailabilityZone() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armazurestackhci.NewClientFactory("fd3c3665-1729-4b7b-9a38-238e83b0f98b", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClusterJobsClient().BeginCreateOrUpdate(ctx, "test-rg", "myCluster", "ConfigureLocalAvailabilityZone", armazurestackhci.ClusterJob{
+		Properties: &armazurestackhci.HciConfigureLocalAvailabilityZoneJobProperties{
+			JobType:        to.Ptr(armazurestackhci.HciJobTypeConfigureLocalAvailabilityZone),
+			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
+			LocalAvailabilityZoneConfiguration: &armazurestackhci.LocalAvailabilityZoneConfiguration{
+				Prefix: to.Ptr("Rack"),
+				Zones: []*armazurestackhci.LocalAvailabilityZoneEntry{
+					{
+						Nodes: []*string{
+							to.Ptr("ASRR1N42R13U17"),
+							to.Ptr("ASRR1N42R13U18"),
+						},
+					},
+					{
+						Nodes: []*string{
+							to.Ptr("ASRR1N42R13U19"),
+							to.Ptr("ASRR1N42R13U20"),
+						},
+					},
+					{
+						Nodes: []*string{
+							to.Ptr("ASRR1N42R13U21"),
+							to.Ptr("ASRR1N42R13U22"),
+						},
+					},
+					{
+						Nodes: []*string{
+							to.Ptr("ASRR1N42R13U23"),
+							to.Ptr("ASRR1N42R13U24"),
+						},
+					},
+				},
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armazurestackhci.ClusterJobsClientCreateOrUpdateResponse{
+	// 	ClusterJob: armazurestackhci.ClusterJob{
+	// 		ID: to.Ptr("/subscriptions/fd3c3665-1729-4b7b-9a38-238e83b0f98b/resourceGroups/test-rg/providers/Microsoft.AzureStackHCI/clusters/myCluster/jobs/ConfigureLocalAvailabilityZone"),
+	// 		Name: to.Ptr("ConfigureLocalAvailabilityZone"),
+	// 		Type: to.Ptr("Microsoft.AzureStackHCI/clusters/jobs"),
+	// 		SystemData: &armazurestackhci.SystemData{
+	// 			CreatedBy: to.Ptr("user@microsoft.com"),
+	// 			CreatedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user@microsoft.com"),
+	// 			LastModifiedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
+	// 		},
+	// 		Properties: &armazurestackhci.HciConfigureLocalAvailabilityZoneJobProperties{
+	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeConfigureLocalAvailabilityZone),
+	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
+	// 			LocalAvailabilityZoneConfiguration: &armazurestackhci.LocalAvailabilityZoneConfiguration{
+	// 				Prefix: to.Ptr("Rack"),
+	// 				Zones: []*armazurestackhci.LocalAvailabilityZoneEntry{
+	// 					{
+	// 						Nodes: []*string{
+	// 							to.Ptr("ASRR1N42R13U17"),
+	// 							to.Ptr("ASRR1N42R13U18"),
+	// 						},
+	// 					},
+	// 					{
+	// 						Nodes: []*string{
+	// 							to.Ptr("ASRR1N42R13U19"),
+	// 							to.Ptr("ASRR1N42R13U20"),
+	// 						},
+	// 					},
+	// 					{
+	// 						Nodes: []*string{
+	// 							to.Ptr("ASRR1N42R13U21"),
+	// 							to.Ptr("ASRR1N42R13U22"),
+	// 						},
+	// 					},
+	// 					{
+	// 						Nodes: []*string{
+	// 							to.Ptr("ASRR1N42R13U23"),
+	// 							to.Ptr("ASRR1N42R13U24"),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			ReportedProperties: &armazurestackhci.JobReportedProperties{
+	// 				ValidationStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Error"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("Local Availability Zone Configuration"),
+	// 							Description: to.Ptr("Configure Local Availability Zones."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:08:19"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T04:01:47"),
+	// 							Status: to.Ptr("Error"),
+	// 							Exception: []*string{
+	// 								to.Ptr("exception1"),
+	// 								to.Ptr("exception2"),
+	// 							},
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("Before Cloud Deployment"),
+	// 									Description: to.Ptr("Before Cloud Deployment"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:08:23"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T01:10:10"),
+	// 									Exception: []*string{
+	// 										to.Ptr("exception1"),
+	// 										to.Ptr("exception2"),
+	// 									},
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 				DeploymentStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Error"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("Local Availability Zone Configuration"),
+	// 							Description: to.Ptr("Configure Local Availability Zones."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:08:19"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T04:01:47"),
+	// 							Status: to.Ptr("Error"),
+	// 							Exception: []*string{
+	// 								to.Ptr("exception1"),
+	// 								to.Ptr("exception2"),
+	// 							},
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("Before Cloud Deployment"),
+	// 									Description: to.Ptr("Before Cloud Deployment"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:08:23"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T01:10:10"),
+	// 									Exception: []*string{
+	// 										to.Ptr("exception1"),
+	// 										to.Ptr("exception2"),
+	// 									},
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),
+	// 			Status: to.Ptr(armazurestackhci.JobStatusNotSpecified),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2027-01-01/ClusterJobs_CreateOrUpdate_ConfigureSdnIntegration_Enable.json
 func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateConfigureSdnIntegrationEnable() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -271,7 +563,131 @@ func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateConfi
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ClusterJobs_CreateOrUpdate_RepairServer.json
+// Generated from example definition: 2027-01-01/ClusterJobs_CreateOrUpdate_GpuCreatePartition.json
+func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateGpuCreatePartitionJob() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armazurestackhci.NewClientFactory("fd3c3665-1729-4b7b-9a38-238e83b0f98b", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClusterJobsClient().BeginCreateOrUpdate(ctx, "test-rg", "myCluster", "gpuCreatePartition", armazurestackhci.ClusterJob{
+		Properties: &armazurestackhci.GpuCreatePartitionJobProperties{
+			JobType:        to.Ptr(armazurestackhci.HciJobTypeGpuCreatePartition),
+			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
+			PartitionCount: to.Ptr[int32](4),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armazurestackhci.ClusterJobsClientCreateOrUpdateResponse{
+	// 	ClusterJob: armazurestackhci.ClusterJob{
+	// 		ID: to.Ptr("/subscriptions/fd3c3665-1729-4b7b-9a38-238e83b0f98b/resourceGroups/test-rg/providers/Microsoft.AzureStackHCI/clusters/myCluster/jobs/gpuCreatePartition"),
+	// 		Name: to.Ptr("gpuCreatePartition"),
+	// 		Type: to.Ptr("Microsoft.AzureStackHCI/clusters/jobs"),
+	// 		SystemData: &armazurestackhci.SystemData{
+	// 			CreatedBy: to.Ptr("user@microsoft.com"),
+	// 			CreatedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user@microsoft.com"),
+	// 			LastModifiedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
+	// 		},
+	// 		Properties: &armazurestackhci.GpuCreatePartitionJobProperties{
+	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeGpuCreatePartition),
+	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
+	// 			PartitionCount: to.Ptr[int32](4),
+	// 			ReportedProperties: &armazurestackhci.JobReportedProperties{
+	// 				ValidationStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Succeeded"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("GPU Partition Creation Validation"),
+	// 							Description: to.Ptr("Validate GPU partition creation requirements."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:08:19"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T00:12:47"),
+	// 							Status: to.Ptr("Succeeded"),
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("GPU Resource Validation"),
+	// 									Description: to.Ptr("Check GPU resources and partition limits"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:08:23"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T00:10:10"),
+	// 									Status: to.Ptr("Succeeded"),
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.2"),
+	// 									Name: to.Ptr("Partition Count Validation"),
+	// 									Description: to.Ptr("Validate requested partition count"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:10:15"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T00:12:30"),
+	// 									Status: to.Ptr("Succeeded"),
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 				DeploymentStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Succeeded"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("GPU Partition Creation Deployment"),
+	// 							Description: to.Ptr("Create GPU partitions for virtualization."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:12:50"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T00:20:47"),
+	// 							Status: to.Ptr("Succeeded"),
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("Partition Initialization"),
+	// 									Description: to.Ptr("Initialize GPU partitions"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:12:55"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T00:18:10"),
+	// 									Status: to.Ptr("Succeeded"),
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.2"),
+	// 									Name: to.Ptr("Partition Configuration"),
+	// 									Description: to.Ptr("Configure created partitions"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:18:15"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T00:20:30"),
+	// 									Status: to.Ptr("Succeeded"),
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),
+	// 			Status: to.Ptr(armazurestackhci.JobStatusSucceeded),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2027-01-01/ClusterJobs_CreateOrUpdate_RepairServer.json
 func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateRepairServerJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -423,7 +839,7 @@ func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateRepai
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ClusterJobs_Delete.json
+// Generated from example definition: 2027-01-01/ClusterJobs_Delete.json
 func ExampleClusterJobsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -444,7 +860,7 @@ func ExampleClusterJobsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/ClusterJobs_Get_AddServerJob.json
+// Generated from example definition: 2027-01-01/ClusterJobs_Get_AddServerJob.json
 func ExampleClusterJobsClient_Get_clusterJobsGetAddServerJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -570,7 +986,143 @@ func ExampleClusterJobsClient_Get_clusterJobsGetAddServerJob() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ClusterJobs_Get_ConfigureSdnIntegrationJob.json
+// Generated from example definition: 2027-01-01/ClusterJobs_Get_ConfigureLocalAvailabilityZoneJob.json
+func ExampleClusterJobsClient_Get_clusterJobsGetConfigureLocalAvailabilityZone() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armazurestackhci.NewClientFactory("fd3c3665-1729-4b7b-9a38-238e83b0f98b", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewClusterJobsClient().Get(ctx, "test-rg", "myCluster", "ConfigureLocalAvailabilityZone", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armazurestackhci.ClusterJobsClientGetResponse{
+	// 	ClusterJob: armazurestackhci.ClusterJob{
+	// 		ID: to.Ptr("/subscriptions/fd3c3665-1729-4b7b-9a38-238e83b0f98b/resourceGroups/test-rg/providers/Microsoft.AzureStackHCI/clusters/myCluster/jobs/ConfigureLocalAvailabilityZone"),
+	// 		Name: to.Ptr("ConfigureLocalAvailabilityZone"),
+	// 		Type: to.Ptr("Microsoft.AzureStackHCI/clusters/jobs"),
+	// 		SystemData: &armazurestackhci.SystemData{
+	// 			CreatedBy: to.Ptr("user@microsoft.com"),
+	// 			CreatedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user@microsoft.com"),
+	// 			LastModifiedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
+	// 		},
+	// 		Properties: &armazurestackhci.HciConfigureLocalAvailabilityZoneJobProperties{
+	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeConfigureLocalAvailabilityZone),
+	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
+	// 			LocalAvailabilityZoneConfiguration: &armazurestackhci.LocalAvailabilityZoneConfiguration{
+	// 				Prefix: to.Ptr("Rack"),
+	// 				Zones: []*armazurestackhci.LocalAvailabilityZoneEntry{
+	// 					{
+	// 						Nodes: []*string{
+	// 							to.Ptr("ASRR1N42R13U17"),
+	// 							to.Ptr("ASRR1N42R13U18"),
+	// 						},
+	// 					},
+	// 					{
+	// 						Nodes: []*string{
+	// 							to.Ptr("ASRR1N42R13U19"),
+	// 							to.Ptr("ASRR1N42R13U20"),
+	// 						},
+	// 					},
+	// 					{
+	// 						Nodes: []*string{
+	// 							to.Ptr("ASRR1N42R13U21"),
+	// 							to.Ptr("ASRR1N42R13U22"),
+	// 						},
+	// 					},
+	// 					{
+	// 						Nodes: []*string{
+	// 							to.Ptr("ASRR1N42R13U23"),
+	// 							to.Ptr("ASRR1N42R13U24"),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			ReportedProperties: &armazurestackhci.JobReportedProperties{
+	// 				ValidationStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Error"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("Local Availability Zone Configuration"),
+	// 							Description: to.Ptr("Configure Local Availability Zones."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:08:19"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T04:01:47"),
+	// 							Status: to.Ptr("Error"),
+	// 							Exception: []*string{
+	// 								to.Ptr("exception1"),
+	// 								to.Ptr("exception2"),
+	// 							},
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("Before Cloud Deployment"),
+	// 									Description: to.Ptr("Before Cloud Deployment"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:08:23"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T01:10:10"),
+	// 									Exception: []*string{
+	// 										to.Ptr("exception1"),
+	// 										to.Ptr("exception2"),
+	// 									},
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 				DeploymentStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Error"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("Local Availability Zone Configuration"),
+	// 							Description: to.Ptr("Configure Local Availability Zones."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:08:19"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T04:01:47"),
+	// 							Status: to.Ptr("Error"),
+	// 							Exception: []*string{
+	// 								to.Ptr("exception1"),
+	// 								to.Ptr("exception2"),
+	// 							},
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("Before Cloud Deployment"),
+	// 									Description: to.Ptr("Before Cloud Deployment"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:08:23"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T01:10:10"),
+	// 									Exception: []*string{
+	// 										to.Ptr("exception1"),
+	// 										to.Ptr("exception2"),
+	// 									},
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),
+	// 			Status: to.Ptr(armazurestackhci.JobStatusNotSpecified),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2027-01-01/ClusterJobs_Get_ConfigureSdnIntegrationJob.json
 func ExampleClusterJobsClient_Get_clusterJobsGetConfigureSdnIntegrationJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -678,7 +1230,124 @@ func ExampleClusterJobsClient_Get_clusterJobsGetConfigureSdnIntegrationJob() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ClusterJobs_Get_RepairServerJob.json
+// Generated from example definition: 2027-01-01/ClusterJobs_Get_GpuCreatePartitionJob.json
+func ExampleClusterJobsClient_Get_clusterJobsGetGpuCreatePartitionJob() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armazurestackhci.NewClientFactory("fd3c3665-1729-4b7b-9a38-238e83b0f98b", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewClusterJobsClient().Get(ctx, "test-rg", "myCluster", "gpuCreatePartition", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armazurestackhci.ClusterJobsClientGetResponse{
+	// 	ClusterJob: armazurestackhci.ClusterJob{
+	// 		Properties: &armazurestackhci.GpuCreatePartitionJobProperties{
+	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeGpuCreatePartition),
+	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
+	// 			PartitionCount: to.Ptr[int32](4),
+	// 			ReportedProperties: &armazurestackhci.JobReportedProperties{
+	// 				ValidationStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Succeeded"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("GPU Partition Creation Validation"),
+	// 							Description: to.Ptr("Validate GPU partition creation requirements."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:08:19"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T00:12:47"),
+	// 							Status: to.Ptr("Succeeded"),
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("GPU Resource Validation"),
+	// 									Description: to.Ptr("Check GPU resources and partition limits"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:08:23"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T00:10:10"),
+	// 									Status: to.Ptr("Succeeded"),
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.2"),
+	// 									Name: to.Ptr("Partition Count Validation"),
+	// 									Description: to.Ptr("Validate requested partition count"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:10:15"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T00:12:30"),
+	// 									Status: to.Ptr("Succeeded"),
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 				DeploymentStatus: &armazurestackhci.EceActionStatus{
+	// 					Status: to.Ptr("Succeeded"),
+	// 					Steps: []*armazurestackhci.DeploymentStep{
+	// 						{
+	// 							FullStepIndex: to.Ptr("0"),
+	// 							Name: to.Ptr("GPU Partition Creation Deployment"),
+	// 							Description: to.Ptr("Create GPU partitions for virtualization."),
+	// 							StartTimeUTC: to.Ptr("2023-06-09T00:12:50"),
+	// 							EndTimeUTC: to.Ptr("2023-06-09T00:20:47"),
+	// 							Status: to.Ptr("Succeeded"),
+	// 							Steps: []*armazurestackhci.DeploymentStep{
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.1"),
+	// 									Name: to.Ptr("Partition Initialization"),
+	// 									Description: to.Ptr("Initialize GPU partitions"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:12:55"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T00:18:10"),
+	// 									Status: to.Ptr("Succeeded"),
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 								{
+	// 									FullStepIndex: to.Ptr("0.2"),
+	// 									Name: to.Ptr("Partition Configuration"),
+	// 									Description: to.Ptr("Configure created partitions"),
+	// 									StartTimeUTC: to.Ptr("2023-06-09T00:18:15"),
+	// 									EndTimeUTC: to.Ptr("2023-06-09T00:20:30"),
+	// 									Status: to.Ptr("Succeeded"),
+	// 									Steps: []*armazurestackhci.DeploymentStep{
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),
+	// 			Status: to.Ptr(armazurestackhci.JobStatusSucceeded),
+	// 			JobID: to.Ptr("job-67890-gpu-partition"),
+	// 			StartTimeUTC: to.Ptr(time.Date(2023, time.June, 9, 0, 8, 19, 0, time.UTC)),
+	// 			EndTimeUTC: to.Ptr(time.Date(2023, time.June, 9, 0, 20, 47, 0, time.UTC)),
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/fd3c3665-1729-4b7b-9a38-238e83b0f98b/resourceGroups/test-rg/providers/Microsoft.AzureStackHCI/clusters/myCluster/jobs/gpuCreatePartition"),
+	// 		Name: to.Ptr("gpuCreatePartition"),
+	// 		Type: to.Ptr("Microsoft.AzureStackHCI/clusters/jobs"),
+	// 		SystemData: &armazurestackhci.SystemData{
+	// 			CreatedBy: to.Ptr("user@microsoft.com"),
+	// 			CreatedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2024, time.July, 1, 17, 2, 21, 168000000, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user@microsoft.com"),
+	// 			LastModifiedByType: to.Ptr(armazurestackhci.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2024, time.July, 1, 17, 2, 21, 168000000, time.UTC)),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2027-01-01/ClusterJobs_Get_RepairServerJob.json
 func ExampleClusterJobsClient_Get_clusterJobsGetRepairServerJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -803,7 +1472,7 @@ func ExampleClusterJobsClient_Get_clusterJobsGetRepairServerJob() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ClusterJobs_List.json
+// Generated from example definition: 2027-01-01/ClusterJobs_List.json
 func ExampleClusterJobsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

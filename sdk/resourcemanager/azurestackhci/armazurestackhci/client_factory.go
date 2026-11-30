@@ -40,6 +40,14 @@ func (c *ClientFactory) NewArcSettingsClient() *ArcSettingsClient {
 	}
 }
 
+// NewCapacitySettingsClient creates a new instance of CapacitySettingsClient.
+func (c *ClientFactory) NewCapacitySettingsClient() *CapacitySettingsClient {
+	return &CapacitySettingsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewClusterJobsClient creates a new instance of ClusterJobsClient.
 func (c *ClientFactory) NewClusterJobsClient() *ClusterJobsClient {
 	return &ClusterJobsClient{
@@ -105,6 +113,22 @@ func (c *ClientFactory) NewEdgeMachineDiskPrivilegedJobsClient() *EdgeMachineDis
 // NewEdgeMachineDisksClient creates a new instance of EdgeMachineDisksClient.
 func (c *ClientFactory) NewEdgeMachineDisksClient() *EdgeMachineDisksClient {
 	return &EdgeMachineDisksClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewEdgeMachineGpuJobsClient creates a new instance of EdgeMachineGpuJobsClient.
+func (c *ClientFactory) NewEdgeMachineGpuJobsClient() *EdgeMachineGpuJobsClient {
+	return &EdgeMachineGpuJobsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewEdgeMachineGpusClient creates a new instance of EdgeMachineGpusClient.
+func (c *ClientFactory) NewEdgeMachineGpusClient() *EdgeMachineGpusClient {
+	return &EdgeMachineGpusClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}

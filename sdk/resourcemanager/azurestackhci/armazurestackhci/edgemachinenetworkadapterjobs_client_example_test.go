@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/EdgeMachineNetworkAdapterJobs_CreateOrUpdate_ApplyConfiguration.json
+// Generated from example definition: 2027-01-01/EdgeMachineNetworkAdapterJobs_CreateOrUpdate_ApplyConfiguration.json
 func ExampleEdgeMachineNetworkAdapterJobsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -96,7 +96,7 @@ func ExampleEdgeMachineNetworkAdapterJobsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineNetworkAdapterJobs_Delete.json
+// Generated from example definition: 2027-01-01/EdgeMachineNetworkAdapterJobs_Delete.json
 func ExampleEdgeMachineNetworkAdapterJobsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -117,7 +117,7 @@ func ExampleEdgeMachineNetworkAdapterJobsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineNetworkAdapterJobs_Get.json
+// Generated from example definition: 2027-01-01/EdgeMachineNetworkAdapterJobs_Get.json
 func ExampleEdgeMachineNetworkAdapterJobsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -199,7 +199,7 @@ func ExampleEdgeMachineNetworkAdapterJobsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineNetworkAdapterJobs_List.json
+// Generated from example definition: 2027-01-01/EdgeMachineNetworkAdapterJobs_List.json
 func ExampleEdgeMachineNetworkAdapterJobsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

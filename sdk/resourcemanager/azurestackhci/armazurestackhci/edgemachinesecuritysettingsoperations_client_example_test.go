@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/EdgeMachineSecuritySettingsOperations_CreateOrUpdate.json
+// Generated from example definition: 2027-01-01/EdgeMachineSecuritySettingsOperations_CreateOrUpdate.json
 func ExampleEdgeMachineSecuritySettingsOperationsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -56,7 +56,7 @@ func ExampleEdgeMachineSecuritySettingsOperationsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineSecuritySettingsOperations_Delete.json
+// Generated from example definition: 2027-01-01/EdgeMachineSecuritySettingsOperations_Delete.json
 func ExampleEdgeMachineSecuritySettingsOperationsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -77,7 +77,7 @@ func ExampleEdgeMachineSecuritySettingsOperationsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineSecuritySettingsOperations_Get.json
+// Generated from example definition: 2027-01-01/EdgeMachineSecuritySettingsOperations_Get.json
 func ExampleEdgeMachineSecuritySettingsOperationsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -116,7 +116,7 @@ func ExampleEdgeMachineSecuritySettingsOperationsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineSecuritySettingsOperations_ListByEdgeMachine.json
+// Generated from example definition: 2027-01-01/EdgeMachineSecuritySettingsOperations_ListByEdgeMachine.json
 func ExampleEdgeMachineSecuritySettingsOperationsClient_NewListByEdgeMachinePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

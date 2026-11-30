@@ -61,6 +61,50 @@ type ArcSettingsClientUpdateResponse struct {
 	ArcSetting
 }
 
+// CapacitySettingsClientCreateOrUpdateResponse contains the response from method CapacitySettingsClient.BeginCreateOrUpdate.
+type CapacitySettingsClientCreateOrUpdateResponse struct {
+	// Capacity Settings singleton child resource of a cluster. Exposes placement-oriented
+	// capacity information for Azure Local clusters, including the applied capacity policy
+	// and the latest reported capacity snapshot collated by the service.
+	// The resource is hydrated by the service during cluster deployment with the
+	// conventional singleton name `default`. The v1 API supports GET (single), LIST,
+	// PUT (createOrUpdate), PATCH (for Day N policy edits), and DELETE.
+	CapacitySetting
+}
+
+// CapacitySettingsClientDeleteResponse contains the response from method CapacitySettingsClient.BeginDelete.
+type CapacitySettingsClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// CapacitySettingsClientGetResponse contains the response from method CapacitySettingsClient.Get.
+type CapacitySettingsClientGetResponse struct {
+	// Capacity Settings singleton child resource of a cluster. Exposes placement-oriented
+	// capacity information for Azure Local clusters, including the applied capacity policy
+	// and the latest reported capacity snapshot collated by the service.
+	// The resource is hydrated by the service during cluster deployment with the
+	// conventional singleton name `default`. The v1 API supports GET (single), LIST,
+	// PUT (createOrUpdate), PATCH (for Day N policy edits), and DELETE.
+	CapacitySetting
+}
+
+// CapacitySettingsClientListByClustersResponse contains the response from method CapacitySettingsClient.NewListByClustersPager.
+type CapacitySettingsClientListByClustersResponse struct {
+	// The response of a CapacitySetting list operation.
+	CapacitySettingListResult
+}
+
+// CapacitySettingsClientUpdateResponse contains the response from method CapacitySettingsClient.Update.
+type CapacitySettingsClientUpdateResponse struct {
+	// Capacity Settings singleton child resource of a cluster. Exposes placement-oriented
+	// capacity information for Azure Local clusters, including the applied capacity policy
+	// and the latest reported capacity snapshot collated by the service.
+	// The resource is hydrated by the service during cluster deployment with the
+	// conventional singleton name `default`. The v1 API supports GET (single), LIST,
+	// PUT (createOrUpdate), PATCH (for Day N policy edits), and DELETE.
+	CapacitySetting
+}
+
 // ClusterJobsClientCreateOrUpdateResponse contains the response from method ClusterJobsClient.BeginCreateOrUpdate.
 type ClusterJobsClientCreateOrUpdateResponse struct {
 	// Cluster Jobs resource
@@ -319,6 +363,52 @@ type EdgeMachineDisksClientGetResponse struct {
 type EdgeMachineDisksClientListResponse struct {
 	// The response of a EdgeMachineDisk list operation.
 	EdgeMachineDiskListResult
+}
+
+// EdgeMachineGpuJobsClientCreateOrUpdateResponse contains the response from method EdgeMachineGpuJobsClient.BeginCreateOrUpdate.
+type EdgeMachineGpuJobsClientCreateOrUpdateResponse struct {
+	// Details of a GPU Job on an Edge Machine GPU.
+	EdgeMachineGpuJob
+}
+
+// EdgeMachineGpuJobsClientDeleteResponse contains the response from method EdgeMachineGpuJobsClient.BeginDelete.
+type EdgeMachineGpuJobsClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// EdgeMachineGpuJobsClientGetResponse contains the response from method EdgeMachineGpuJobsClient.Get.
+type EdgeMachineGpuJobsClientGetResponse struct {
+	// Details of a GPU Job on an Edge Machine GPU.
+	EdgeMachineGpuJob
+}
+
+// EdgeMachineGpuJobsClientListResponse contains the response from method EdgeMachineGpuJobsClient.NewListPager.
+type EdgeMachineGpuJobsClientListResponse struct {
+	// The response of a EdgeMachineGpuJob list operation.
+	EdgeMachineGpuJobListResult
+}
+
+// EdgeMachineGpusClientCreateOrUpdateResponse contains the response from method EdgeMachineGpusClient.BeginCreateOrUpdate.
+type EdgeMachineGpusClientCreateOrUpdateResponse struct {
+	// Details of a particular GPU in an EdgeMachine.
+	EdgeMachineGpu
+}
+
+// EdgeMachineGpusClientDeleteResponse contains the response from method EdgeMachineGpusClient.BeginDelete.
+type EdgeMachineGpusClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// EdgeMachineGpusClientGetResponse contains the response from method EdgeMachineGpusClient.Get.
+type EdgeMachineGpusClientGetResponse struct {
+	// Details of a particular GPU in an EdgeMachine.
+	EdgeMachineGpu
+}
+
+// EdgeMachineGpusClientListResponse contains the response from method EdgeMachineGpusClient.NewListPager.
+type EdgeMachineGpusClientListResponse struct {
+	// List of GPUs in Edge Machine.
+	GpuList
 }
 
 // EdgeMachineJobsClientCreateOrUpdateResponse contains the response from method EdgeMachineJobsClient.BeginCreateOrUpdate.

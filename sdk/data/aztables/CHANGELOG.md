@@ -7,6 +7,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+* Fixed `SASSignatureValues.Sign` and `Client.GetTableSASURL` leaving the partition and row key range (`spk`, `srk`, `epk`, `erk`) out of the SAS query parameters, although the range was included in the signature. See [#27957](https://github.com/Azure/azure-sdk-for-go/issues/27957).
 
 ### Other Changes
 * Regenerated code with the latest emitter.

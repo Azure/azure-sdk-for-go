@@ -99,7 +99,16 @@ var nativeSubStatusMappings = []struct {
 }
 
 func TestNativeSubStatusHeaderDrift(t *testing.T) {
-	header, err := os.ReadFile("azurecosmosdriver.h")
+	for _, path := range []string{"azurecosmosdriver_legacy.h", "azurecosmosdriver_preview.h"} {
+		t.Run(path, func(t *testing.T) {
+			checkNativeSubStatusHeader(t, path)
+		})
+	}
+}
+
+func checkNativeSubStatusHeader(t *testing.T, path string) {
+	t.Helper()
+	header, err := os.ReadFile(path)
 	require.NoError(t, err)
 	// Strip comments before parsing so commented-out symbols cannot satisfy the inventory.
 	text := regexp.MustCompile(`(?s)/\*.*?\*/|//[^\n]*`).ReplaceAllString(string(header), "")

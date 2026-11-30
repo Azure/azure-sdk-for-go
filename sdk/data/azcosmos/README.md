@@ -44,10 +44,10 @@ Alpine and other musl-based Linux distributions are not supported yet. The Linux
 is built for glibc, and the build reports that limitation explicitly rather than linking Rust code
 compiled for a different libc ABI.
 
-`azurecosmosdriver.h` is copied byte-for-byte from the pinned driver distribution modules because
-this package's cgo files need the ABI declarations in their own include path. The header version
-and linked library version must both match the pin in `driver.go` before any struct-sensitive ABI
-call during construction. Mismatched versions can otherwise cause incompatible struct layouts.
+`azurecosmosdriver.h` selects the generated legacy or preview header for this package's cgo files.
+The default header and linked library must match the pin in `driver.go`; a preview build requires
+its matching unpublished header and native archive. Versions are checked before any
+struct-sensitive ABI call during construction. Mismatched versions can cause incompatible layouts.
 
 Error mapping tests run with `go test ./...`, including without cgo. The header-drift test
 inventories every declared native synthetic substatus and requires an explicit classification
@@ -573,18 +573,17 @@ exactly-once delivery.
 
 ### Feed ranges (unpublished native extension)
 
-Feed-range discovery requires an unpublished native extension. The default build pins published
-native v0.3.0 and returns a prerequisite error for these APIs. The `azcosmos_native_preview`
+Feed-range discovery and partition-key conversion require an unpublished native extension. The default build pins published
+native v0.3.0 and returns a prerequisite error for these operations. The `azcosmos_native_preview`
 build tag is a local integration path requiring a matching generated header and platform library.
 
 `ContainerClient.GetFeedRanges(ctx, options)` returns copied `FeedRange` values in native order.
 `ForceRefresh` is forwarded to the driver's routing-map cache; Go owns no topology cache.
 A failed forced refresh can return cached success
 ([Azure/azure-sdk-for-rust#5637](https://github.com/Azure/azure-sdk-for-rust/issues/5637)).
-`NewFeedRange(minInclusive, maxExclusive)` validates explicit EPK bounds through native code.
+`NewFeedRange(minInclusive, maxExclusive)` validates explicit EPK bounds without native code.
 `GetFeedRangeForPartitionKey` uses the container's partition definition and returns setup-read
-metadata. Equal-bound point subset and overlap comparisons inherit native limitations
-([Azure/azure-sdk-for-rust#5638](https://github.com/Azure/azure-sdk-for-rust/issues/5638)).
+metadata. Subset and overlap comparisons operate on the copied bounds in Go.
 
 `FeedRange.String()` and `ParseFeedRange` use the driver's opaque representation, which preserves
 EPK bounds, not logical partition-key identity. Equal bounds denote one EPK, not an empty interval.

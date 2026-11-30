@@ -12,12 +12,6 @@ import (
 )
 
 func TestFeedRangesRequireMatchingNativeExtension(t *testing.T) {
-	value, err := NewFeedRange("", "FF")
-	require.Zero(t, value)
-	require.ErrorContains(t, err, "unpublished")
-	value, err = ParseFeedRange("opaque")
-	require.Zero(t, value)
-	require.ErrorContains(t, err, "native v0.3.0")
 	page, err := newTestContainer(t).GetFeedRanges(t.Context(), nil)
 	require.Zero(t, page)
 	require.ErrorContains(t, err, "unpublished")

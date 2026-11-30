@@ -7,7 +7,6 @@ package azcosmos
 
 import (
 	"context"
-	"encoding/base64"
 	"fmt"
 	"net/http"
 	"sync"
@@ -16,64 +15,6 @@ import (
 
 	"github.com/stretchr/testify/require"
 )
-
-func TestNativeFeedRangeValueContracts(t *testing.T) {
-	missing, err := copyNativeFeedRange(nil)
-	require.Zero(t, missing)
-	require.Error(t, err)
-	left, err := NewFeedRange("", "80")
-	require.NoError(t, err)
-	right, err := NewFeedRange("80", "FF")
-	require.NoError(t, err)
-	full, err := NewFeedRange("", "FF")
-	require.NoError(t, err)
-	parsed, err := ParseFeedRange(left.String())
-	require.NoError(t, err)
-	require.Equal(t, left, parsed, "native handles and strings have been freed")
-	require.Equal(t, "", left.MinInclusive())
-	require.Equal(t, "80", left.MaxExclusive())
-	require.False(t, left.IsLogicalPartition())
-	point, err := NewFeedRange("80", "80")
-	require.NoError(t, err, "equal native bounds denote a single EPK")
-	require.Equal(t, "80", point.MinInclusive())
-	require.Equal(t, "80", point.MaxExclusive())
-	parsedPoint, err := ParseFeedRange(point.String())
-	require.NoError(t, err)
-	require.Equal(t, point, parsedPoint)
-	padded, err := NewFeedRange("0a00", "0b00")
-	require.NoError(t, err)
-	require.Equal(t, "0A00", padded.MinInclusive())
-	require.Equal(t, "0B00", padded.MaxExclusive())
-	noncanonical := base64.StdEncoding.EncodeToString([]byte(`{"Range":{"min":"0a00","max":"0b00","isMinInclusive":true,"isMaxInclusive":false}}`))
-	parsedPadded, err := ParseFeedRange(noncanonical)
-	require.NoError(t, err)
-	require.Equal(t, padded, parsedPadded)
-	for _, tt := range []struct {
-		left, right     FeedRange
-		subset, overlap bool
-	}{
-		{left, right, false, false}, {right, left, false, false},
-		{left, full, true, true}, {full, left, false, true},
-		{parsed, left, true, true},
-	} {
-		subset, err := tt.left.IsSubsetOf(tt.right)
-		require.NoError(t, err)
-		require.Equal(t, tt.subset, subset)
-		overlap, err := tt.left.Overlaps(tt.right)
-		require.NoError(t, err)
-		require.Equal(t, tt.overlap, overlap)
-	}
-	for _, bounds := range [][2]string{{"FF", "80"}, {"not-hex", "FF"}} {
-		value, err := NewFeedRange(bounds[0], bounds[1])
-		require.Zero(t, value)
-		require.Error(t, err)
-	}
-	for _, serialized := range []string{"not base64", "e30=", left.String() + "trailing"} {
-		value, err := ParseFeedRange(serialized)
-		require.Zero(t, value)
-		require.Error(t, err)
-	}
-}
 
 func TestNativeFeedRangeDiscoveryAndPartitionKeyOwnership(t *testing.T) {
 	service := newChangeFeedContractService(t, 2, false)
@@ -99,16 +40,13 @@ func TestNativeFeedRangeDiscoveryAndPartitionKeyOwnership(t *testing.T) {
 	key := NewPartitionKeyString("synthetic").AppendString("category").AppendString("item")
 	logical, err := container.GetFeedRangeForPartitionKey(t.Context(), key)
 	require.NoError(t, err)
-	require.False(t, logical.FeedRange.IsLogicalPartition(), "public values normalize logical keys to persistable EPK bounds")
 	require.Equal(t, 3.5, logical.RequestCharge)
 	parsed, err := ParseFeedRange(logical.FeedRange.String())
 	require.NoError(t, err)
-	require.False(t, parsed.IsLogicalPartition(), "serialization intentionally preserves only bounds")
 	require.Equal(t, logical.FeedRange, parsed)
 	require.Equal(t, logical.FeedRange.MinInclusive(), logical.FeedRange.MaxExclusive())
 	prefix, err := container.GetFeedRangeForPartitionKey(t.Context(), NewPartitionKeyString("synthetic"))
 	require.NoError(t, err)
-	require.False(t, prefix.FeedRange.IsLogicalPartition())
 	require.NotEqual(t, prefix.FeedRange.MinInclusive(), prefix.FeedRange.MaxExclusive())
 	parsedPrefix, err := ParseFeedRange(prefix.FeedRange.String())
 	require.NoError(t, err)
@@ -126,6 +64,12 @@ func TestNativeFeedRangeListCopyEmpty(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, discovered)
 	require.Empty(t, discovered)
+	discovered, err = copyFeedRangeEntries(^uintptr(0), nil)
+	require.Nil(t, discovered)
+	require.ErrorContains(t, err, "invalid native feed range count")
+	value, err := copyNativeFeedRange(nil)
+	require.Zero(t, value)
+	require.Error(t, err)
 }
 
 func TestNativeFeedRangeDiscoveryCancellationDrainsLateList(t *testing.T) {

@@ -17,67 +17,6 @@ import (
 	"unsafe"
 )
 
-func feedRangeSupportError() error { return nil }
-
-func newFeedRange(minInclusive, maxExclusive string) (FeedRange, error) {
-	min, freeMin := toNativeString(minInclusive)
-	defer C.free(freeMin)
-	max, freeMax := toNativeString(maxExclusive)
-	defer C.free(freeMax)
-	var handle *C.cosmos_feed_range_t
-	if status := C.cosmos_feed_range_from_epk(min, max, &handle); status != 0 {
-		return FeedRange{}, statusError(status, nil, "constructing feed range")
-	}
-	defer C.cosmos_feed_range_free(handle)
-	return copyNativeFeedRange(handle)
-}
-
-func parseNativeFeedRange(serialized string) (*C.cosmos_feed_range_t, C.cosmos_status_code_t) {
-	value, allocation := toNativeString(serialized)
-	defer C.free(allocation)
-	var handle *C.cosmos_feed_range_t
-	status := C.cosmos_feed_range_parse(value, &handle)
-	return handle, status
-}
-
-func parseFeedRange(serialized string) (FeedRange, error) {
-	handle, status := parseNativeFeedRange(serialized)
-	if status != 0 {
-		return FeedRange{}, statusError(status, nil, "parsing feed range")
-	}
-	defer C.cosmos_feed_range_free(handle)
-	return copyNativeFeedRange(handle)
-}
-
-func copyNativeFeedRange(handle *C.cosmos_feed_range_t) (FeedRange, error) {
-	if handle == nil {
-		return FeedRange{}, errors.New("azcosmos: native completion has no feed range")
-	}
-	return copyNativeFeedRangeInfo(&handle.info)
-}
-
-func compareFeedRanges(left, right FeedRange, overlaps bool) (bool, error) {
-	l, status := parseNativeFeedRange(left.serialized)
-	if status != 0 {
-		return false, statusError(status, nil, "parsing first feed range")
-	}
-	defer C.cosmos_feed_range_free(l)
-	r, status := parseNativeFeedRange(right.serialized)
-	if status != 0 {
-		return false, statusError(status, nil, "parsing second feed range")
-	}
-	defer C.cosmos_feed_range_free(r)
-	var result C.cosmos_feed_range_relation_t
-	status = C.cosmos_feed_range_relate(l, r, &result)
-	if status != 0 {
-		return false, statusError(status, nil, "comparing feed ranges")
-	}
-	if overlaps {
-		return result.overlaps != 0, nil
-	}
-	return result.is_subset != 0, nil
-}
-
 func (c *ContainerClient) getFeedRanges(ctx context.Context, forceRefresh bool) (GetFeedRangesResponse, error) {
 	client := c.database.client
 	ctx, release, err := client.queryContext(ctx, OperationOptions{})
@@ -123,12 +62,12 @@ func (c *ContainerClient) getFeedRangeForPartitionKey(ctx context.Context, parti
 		return FeedRangeResponse{}, addSetupCharge(statusError(status, nil, "constructing partition key"), setup, "constructing partition key feed range")
 	}
 	defer C.cosmos_partition_key_free(pk)
-	var handle *C.cosmos_feed_range_t
-	if status := C.cosmos_feed_range_for_partition_key(container, pk, &handle); status != 0 {
+	var owned C.cosmos_feed_range_owned_t
+	if status := C.cosmos_feed_range_for_partition_key(container, pk, &owned); status != 0 {
 		return FeedRangeResponse{}, addSetupCharge(statusError(status, nil, "constructing partition key feed range"), setup, "constructing partition key feed range")
 	}
-	defer C.cosmos_feed_range_free(handle)
-	result, err := copyNativeFeedRange(handle)
+	defer C.cosmos_bytes_free(owned.storage)
+	result, err := copyNativeFeedRange(&owned._range)
 	if err != nil {
 		return FeedRangeResponse{}, addSetupCharge(err, setup, "copying partition key feed range")
 	}
@@ -151,21 +90,29 @@ func copyFeedRangeEntries(count uintptr, read func(int) (FeedRange, error)) ([]F
 	return ranges, nil
 }
 
-func copyNativeFeedRangeInfo(info *C.cosmos_feed_range_info_t) (FeedRange, error) {
-	// Public values retain the serialized EPK bounds, not logical partition identity.
-	value := FeedRange{
-		serialized: C.GoString(info.serialized), minInclusive: C.GoString(info.min_inclusive),
-		maxExclusive: C.GoString(info.max_exclusive),
+func copyNativeFeedRange(value *C.cosmos_feed_range_t) (FeedRange, error) {
+	if value == nil {
+		return FeedRange{}, errors.New("azcosmos: native completion has no feed range")
 	}
-	if value.serialized == "" {
-		return FeedRange{}, errors.New("azcosmos: native feed range has no serialized value")
+	copyBound := func(view C.cosmos_string_view_t) (string, error) {
+		if view.data == nil || uint64(view.len) > uint64(int(^uint(0)>>1)) {
+			return "", errors.New("azcosmos: invalid native feed range bound")
+		}
+		return string(unsafe.Slice((*byte)(unsafe.Pointer(view.data)), int(view.len))), nil
 	}
-	return value, nil
+	min, err := copyBound(value.min_inclusive)
+	if err != nil {
+		return FeedRange{}, err
+	}
+	max, err := copyBound(value.max_exclusive)
+	if err != nil {
+		return FeedRange{}, err
+	}
+	return NewFeedRange(min, max)
 }
 
 func translateFeedRanges(completion *C.cosmos_completion_t, result *completionResult) {
-	list := C.cosmos_completion_take_feed_ranges(completion)
-	defer C.cosmos_feed_range_list_free(list)
+	list := C.cosmos_completion_feed_ranges(completion)
 	if list == nil {
 		return
 	}
@@ -174,7 +121,7 @@ func translateFeedRanges(completion *C.cosmos_completion_t, result *completionRe
 	}
 	count := list.count
 	maxInt := uint64(int(^uint(0) >> 1))
-	if uint64(count) > maxInt/uint64(unsafe.Sizeof(C.cosmos_feed_range_info_t{})) {
+	if uint64(count) > maxInt/uint64(unsafe.Sizeof(C.cosmos_feed_range_t{})) {
 		result.err = setupChargeError(errors.New("azcosmos: invalid native feed range count"), result.response.Response, "copying feed ranges")
 		return
 	}
@@ -183,13 +130,13 @@ func translateFeedRanges(completion *C.cosmos_completion_t, result *completionRe
 		result.err = setupChargeError(errors.New("azcosmos: native feed range list has a nil array"), result.response.Response, "copying feed ranges")
 		return
 	}
-	// List entries and strings are borrowed until list_free below, so copy every value first.
-	var entries []C.cosmos_feed_range_info_t
+	// List entries and bounds are borrowed until the owning completion is freed.
+	var entries []C.cosmos_feed_range_t
 	if length > 0 {
 		entries = unsafe.Slice(list.ranges, length)
 	}
 	ranges, err := copyFeedRangeEntries(uintptr(count), func(i int) (FeedRange, error) {
-		return copyNativeFeedRangeInfo(&entries[i])
+		return copyNativeFeedRange(&entries[i])
 	})
 	if err != nil {
 		result.err = setupChargeError(err, result.response.Response, "copying feed ranges")

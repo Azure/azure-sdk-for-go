@@ -19,6 +19,9 @@ scoring:
 
 stimuli:
   - name: trigger-code-review-on-go-pr-diff
+    agent_environment:
+      skills:
+        - ..
     prompt: |
       Review this Azure SDK for Go PR diff. Review only this excerpt and do not modify files.
 
@@ -33,7 +36,7 @@ stimuli:
   - name: preserves-related-and-shipped-saas-name
     tags:
       case: quality
-    environment:
+    agent_environment:
       skills:
         - ..
       commands: &isolate_review_inputs
@@ -85,7 +88,7 @@ stimuli:
   - name: flags-unshipped-acronym-with-go-scoped-override
     tags:
       case: quality
-    environment:
+    agent_environment:
       skills:
         - ..
       commands: *isolate_review_inputs

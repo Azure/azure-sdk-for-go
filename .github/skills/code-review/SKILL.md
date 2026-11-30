@@ -33,13 +33,9 @@ Before writing any comment, run through this gate. If any item applies, stay sil
    Files that are generated but intentionally hand-maintained, such as `version.go`, omit this marker so their
    version const can be updated; treat them as regular editable code.
 
-   **The one exception is acronym casing** (see "Naming and file conventions" below). Go uppercases acronyms
-   in exported identifiers while most other languages don't, so these are routinely missed upstream.
-   Flag them on generated code too, for types, struct fields, methods, enum/constant member names,
-   **and function parameters** — `userId string` should be `userID string`. Parameters aren't public surface,
-   but leaving them inconsistent looks sloppy and spreads. Because generated files are overwritten, the comment
-   must say the fix belongs upstream in `azure-rest-api-specs` (via a client-name customization such as
-   `@clientName`), not in this repository. Never suggest editing the generated file directly.
+   **The one exception is acronym casing** (see "Naming and file conventions" below). Go uppercases acronyms in exported identifiers while most other languages don't, so these are routinely missed upstream. Flag them on generated code too, for types, struct fields, methods, enum/constant member names, **and function parameters** — `userId string` should be `userID string`. Parameters aren't public surface, but leaving them inconsistent looks sloppy and spreads.
+
+   Before flagging acronym casing on generated code, apply the [Go acronym naming rules](https://github.com/Azure/azure-rest-api-specs/blob/main/.github/skills/azure-typespec-sdk-naming/references/go-naming.md) in order: (1) **preserve shipped names** (including names already shipped in preview releases — verify against published tags rather than assuming diff additions are new), (2) **follow related names** and existing Go `clientName` overrides with the same term and meaning in the TypeSpec project or SDK module, and (3) **uppercase confirmed acronyms** only in other confirmed-unshipped names. Because generated files are overwritten, the comment must say the fix belongs upstream in `azure-rest-api-specs` via a Go-scoped customization (`@@clientName(..., "...", "go")`) on a real TypeSpec declaration (not synthesized targets like `Classification` interfaces or `Get*` methods), preserving other-language settings and wire values. Never suggest editing the generated file directly.
 
    Raise casing as a low-priority `nit:` (see "Comment style"), and **consolidate**: one comment per file listing
    the identifiers, never one comment per occurrence. A spec-wide casing slip can touch dozens of lines, and a

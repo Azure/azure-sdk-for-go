@@ -252,7 +252,7 @@ func (ns *Namespace) NewRPCLink(ctx context.Context, managementPath string) (amq
 	client, connID, err := ns.GetAMQPClientImpl(ctx)
 
 	if err != nil {
-		return nil, 0, err
+		return nil, connID, err
 	}
 
 	link, err := NewRPCLink(ctx, RPCLinkArgs{

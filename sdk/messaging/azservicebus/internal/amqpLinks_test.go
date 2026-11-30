@@ -1057,7 +1057,11 @@ func TestAMQPLinksRetryKeepsFailedRecoveryID(t *testing.T) {
 		error: &amqp.ConnError{},
 		onError: sync.OnceFunc(func() {
 			close(recoveryFailed)
-			<-resumeRetry
+			select {
+			case <-resumeRetry:
+			case <-time.After(5 * time.Second):
+				t.Error("timed out waiting for the concurrent recovery to finish")
+			}
 		}),
 	}}
 	links := NewAMQPLinks(NewAMQPLinksArgs{
@@ -1084,6 +1088,8 @@ func TestAMQPLinksRetryKeepsFailedRecoveryID(t *testing.T) {
 	case <-recoveryFailed:
 	case err := <-retryDone:
 		t.Fatalf("retry completed before the recovery failure: %v", err)
+	case <-time.After(5 * time.Second):
+		t.Fatal("timed out waiting for the retry to reach the recovery failure")
 	}
 	err := links.RecoverIfNeeded(ctx, LinkID{Conn: 2, Link: 1}, &amqp.ConnError{})
 	close(resumeRetry)

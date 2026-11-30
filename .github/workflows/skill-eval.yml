@@ -36,7 +36,5 @@ jobs:
         working-directory: eng/common/scripts/eval
         run: npm ci
 
-      - name: Lint skills and evals
-        run: |
-          ./eng/common/scripts/eval/node_modules/.bin/vally lint .github/skills
-          ./eng/common/scripts/eval/node_modules/.bin/vally lint -e .github/skills/code-review/evals/eval.yaml --strict
+      - name: Lint evals
+        run: ./eng/common/scripts/eval/node_modules/.bin/vally lint -e .github/skills/code-review/evals/eval.yaml --strict

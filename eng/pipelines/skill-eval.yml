@@ -7,7 +7,7 @@ trigger:
   paths:
     include:
       - .github/skills/**
-      - .github/instructions/go-code.instructions.md
+      - .github/instructions/**
       - eng/pipelines/skill-eval.yml
       - eng/pipelines/templates/steps/eval-mcp-setup.yml
       - eng/common/pipelines/templates/jobs/**

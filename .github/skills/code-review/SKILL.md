@@ -8,8 +8,8 @@ description: Use when reviewing any pull request in the Azure SDK for Go reposit
 Review changes against the Azure SDK for Go
 [design guidelines](https://azure.github.io/azure-sdk/golang_introduction.html) and
 [implementation guidelines](https://azure.github.io/azure-sdk/golang_implementation.html), together with
-[`AGENTS.md`](../../../AGENTS.md), [`CONTRIBUTING.md`](../../../CONTRIBUTING.md), and the repository
-[Copilot instructions](../../copilot-instructions.md).
+`AGENTS.md`, `CONTRIBUTING.md`, and the repository
+Copilot instructions (`.github/copilot-instructions.md`).
 
 **Repository-specific instructions win.** Where this skill or a file under `.github/instructions/` contradicts the
 published guidelines, follow the repository. The published guidelines describe the cross-language ideal; this repo
@@ -24,18 +24,18 @@ Before writing any comment, run through this gate. If any item applies, stay sil
 1. **Generated code.** If the file contains a `DO NOT EDIT.` code-generation marker (emitted by both the
    current Go Code Generator and the retired AutoRest generator), do **not** comment on style, naming,
    doc comments, example values, constants, or any pattern listed in
-   [`.github/instructions/go-code.instructions.md`](../../instructions/go-code.instructions.md).
+   `.github/instructions/go-code.instructions.md`.
    Only report a clear, demonstrable bug not covered by those rules. When in doubt, say nothing —
    the fix belongs in `azure-rest-api-specs` or the emitter, not in this repo. Never suggest editing generated
    output directly; it is overwritten on regeneration. Point the fix at the source spec, the generator inputs
    (e.g. `tsp-location.yaml`), or the generator itself — see
-   [generation guidance](../../../documentation/development/generate.md).
+   `documentation/development/generate.md`.
    Files that are generated but intentionally hand-maintained, such as `version.go`, omit this marker so their
    version const can be updated; treat them as regular editable code.
 
    **The one exception is acronym casing** (see "Naming and file conventions" below). Go uppercases acronyms in exported identifiers while most other languages don't, so these are routinely missed upstream. Flag them on generated code too, for types, struct fields, methods, enum/constant member names, **and function parameters** — `userId string` should be `userID string`. Parameters aren't public surface, but leaving them inconsistent looks sloppy and spreads.
 
-   Before flagging acronym casing on generated code, apply the ordered checks in [`.github/instructions/go-code.instructions.md`](../../instructions/go-code.instructions.md) (Rule 7): preserve shipped names (including previews), follow related names/Go overrides, and only then uppercase confirmed acronyms in unshipped names. Propose upstream `@@clientName(..., "...", "go")` overrides on real TypeSpec declarations (not synthesized targets) while keeping wire values unchanged; never suggest editing generated files directly.
+   Before flagging acronym casing on generated code, apply the ordered checks in `.github/instructions/go-code.instructions.md` (Rule 7): preserve shipped names (including previews), follow related names/Go overrides, and only then uppercase confirmed acronyms in unshipped names. Propose upstream `@@clientName(..., "...", "go")` overrides on real TypeSpec declarations (not synthesized targets) while keeping wire values unchanged; never suggest editing generated files directly.
 
    Raise casing as a low-priority `nit:` (see "Comment style"), and **consolidate**: one comment per file listing
    the identifiers, never one comment per occurrence. A spec-wide casing slip can touch dozens of lines, and a
@@ -53,7 +53,7 @@ Before writing any comment, run through this gate. If any item applies, stay sil
    briefly explaining the risk and a safe remedy. Do not include working payloads, attack steps, credentials,
    live endpoints, or details that could expose a vulnerability in deployed code. If the flaw already affects
    deployed or released code, do not disclose technical details publicly; ask a maintainer to follow the private
-   reporting process in [`AGENTS.md`](../../../AGENTS.md#security-and-compliance). The reviewer cannot send email,
+   reporting process in `AGENTS.md` (Security and Compliance). The reviewer cannot send email,
    so it must not claim to have reported the vulnerability privately or substitute a public issue for that process.
 
 Prefer a few high-confidence comments over broad coverage. Each comment should name the guideline
@@ -189,7 +189,7 @@ Judge the changed behavior, not whether a particular helper name appears in the 
 
 ## Dependencies (`go.mod`)
 
-Per [`.github/instructions/go-mod-standards.instructions.md`](../../instructions/go-mod-standards.instructions.md),
+Per `.github/instructions/go-mod-standards.instructions.md`,
 flag any new direct requirement outside:
 
 - other `github.com/Azure/azure-sdk-for-go/sdk/...` modules
@@ -200,7 +200,7 @@ flag any new direct requirement outside:
 Also flag native (cgo) dependencies, and version bumps that would force a consumer's hand on compatibility.
 
 A module being released must not retain `replace` directives — flag any left in a `go.mod` that a release
-would pick up. See the [release checklist](../../../documentation/development/release.md).
+would pick up. See `documentation/development/release.md`.
 
 ## Tests (`*_test.go`)
 

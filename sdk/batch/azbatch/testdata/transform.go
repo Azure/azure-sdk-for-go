@@ -98,8 +98,20 @@ func main() {
 	} {
 		r.Replace([]string{"models.go", "models_serde.go"}, `\b`+name+`Options\b`, name+"Content")
 		r.Replace([]string{"client.go"}, `(\b\w+ )`+name+`Options([,)])`, "${1}"+name+"Content${2}")
+		r.Replace([]string{"options.go"}, `(\bOptions \*)`+name+`Options\b`, "${1}"+name+"Content")
 	}
 	r.Replace([]string{"client.go", "models.go", "models_serde.go", "responses.go"}, `\bEtag\b`, "ETag")
+	for before, after := range map[string]string{
+		"OsDisk":                     "OSDisk",
+		"ReadIoGiB":                  "ReadIOGiB",
+		"WriteIoGiB":                 "WriteIOGiB",
+		"ReadIops":                   "ReadIOPS",
+		"WriteIops":                  "WriteIOPS",
+		"SkipWithdrawFromVnet":       "SkipWithdrawFromVNet",
+		"DynamicVnetAssignmentScope": "DynamicVNetAssignmentScope",
+	} {
+		r.Replace([]string{"models.go", "models_serde.go"}, `\b`+before+`\b`, after)
+	}
 	for before, after := range map[string]string{
 		`\bRequest(?i:id)\b`:               "RequestID",
 		`\bOcp(?i:BatchFileIsdirectory)\b`: "OCPBatchFileIsDirectory",

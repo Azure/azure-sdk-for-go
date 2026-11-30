@@ -136,7 +136,7 @@ type DeallocateNodeOptions struct {
 	OCPDate *time.Time
 
 	// The options to use for deallocating the Compute Node.
-	Options *DeallocateNodeOptions
+	Options *DeallocateNodeContent
 
 	// Whether the server should return the client-request-id in the response.
 	ReturnClientRequestID *bool
@@ -469,7 +469,7 @@ type DisableNodeSchedulingOptions struct {
 	OCPDate *time.Time
 
 	// The options to use for disabling scheduling on the Compute Node.
-	Options *DisableNodeSchedulingOptions
+	Options *DisableNodeSchedulingContent
 
 	// Whether the server should return the client-request-id in the response.
 	ReturnClientRequestID *bool
@@ -1599,7 +1599,7 @@ type RebootNodeOptions struct {
 	OCPDate *time.Time
 
 	// The options to use for rebooting the Compute Node.
-	Options *RebootNodeOptions
+	Options *RebootNodeContent
 
 	// Whether the server should return the client-request-id in the response.
 	ReturnClientRequestID *bool
@@ -1621,7 +1621,7 @@ type ReimageNodeOptions struct {
 	OCPDate *time.Time
 
 	// The options to use for reimaging the Compute Node.
-	Options *ReimageNodeOptions
+	Options *ReimageNodeContent
 
 	// Whether the server should return the client-request-id in the response.
 	ReturnClientRequestID *bool
@@ -1958,7 +1958,7 @@ type TerminateJobOptions struct {
 	OCPDate *time.Time
 
 	// The options to use for terminating the Job.
-	Options *TerminateJobOptions
+	Options *TerminateJobContent
 
 	// Whether the server should return the client-request-id in the response.
 	ReturnClientRequestID *bool

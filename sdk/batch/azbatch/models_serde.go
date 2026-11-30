@@ -2139,7 +2139,7 @@ func (j *JobManagerTask) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type JobNetworkConfiguration.
 func (j JobNetworkConfiguration) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "skipWithdrawFromVNet", j.SkipWithdrawFromVnet)
+	populate(objectMap, "skipWithdrawFromVNet", j.SkipWithdrawFromVNet)
 	populate(objectMap, "subnetId", j.SubnetID)
 	return json.Marshal(objectMap)
 }
@@ -2154,7 +2154,7 @@ func (j *JobNetworkConfiguration) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "skipWithdrawFromVNet":
-			err = unpopulate(val, "SkipWithdrawFromVnet", &j.SkipWithdrawFromVnet)
+			err = unpopulate(val, "SkipWithdrawFromVNet", &j.SkipWithdrawFromVNet)
 			delete(rawMsg, key)
 		case "subnetId":
 			err = unpopulate(val, "SubnetID", &j.SubnetID)
@@ -2680,7 +2680,7 @@ func (j JobScheduleStatistics) MarshalJSON() ([]byte, error) {
 	populateAsString(objectMap, "readIOps", j.ReadIOPS, func() string {
 		return strconv.FormatInt(*j.ReadIOPS, 10)
 	})
-	populate(objectMap, "readIOGiB", j.ReadIoGiB)
+	populate(objectMap, "readIOGiB", j.ReadIOGiB)
 	populateTime[datetime.RFC3339](objectMap, "startTime", j.StartTime, true)
 	populateAsString(objectMap, "numSucceededTasks", j.SucceededTasksCount, func() string {
 		return strconv.FormatInt(*j.SucceededTasksCount, 10)
@@ -2695,7 +2695,7 @@ func (j JobScheduleStatistics) MarshalJSON() ([]byte, error) {
 	populateAsString(objectMap, "writeIOps", j.WriteIOPS, func() string {
 		return strconv.FormatInt(*j.WriteIOPS, 10)
 	})
-	populate(objectMap, "writeIOGiB", j.WriteIoGiB)
+	populate(objectMap, "writeIOGiB", j.WriteIOGiB)
 	return json.Marshal(objectMap)
 }
 
@@ -2733,7 +2733,7 @@ func (j *JobScheduleStatistics) UnmarshalJSON(data []byte) error {
 			})
 			delete(rawMsg, key)
 		case "readIOGiB":
-			err = unpopulate(val, "ReadIoGiB", &j.ReadIoGiB)
+			err = unpopulate(val, "ReadIOGiB", &j.ReadIOGiB)
 			delete(rawMsg, key)
 		case "startTime":
 			err = unpopulateTime[datetime.RFC3339](val, "StartTime", &j.StartTime)
@@ -2778,7 +2778,7 @@ func (j *JobScheduleStatistics) UnmarshalJSON(data []byte) error {
 			})
 			delete(rawMsg, key)
 		case "writeIOGiB":
-			err = unpopulate(val, "WriteIoGiB", &j.WriteIoGiB)
+			err = unpopulate(val, "WriteIOGiB", &j.WriteIOGiB)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -2918,9 +2918,9 @@ func (j JobStatistics) MarshalJSON() ([]byte, error) {
 	})
 	populate(objectMap, "kernelCPUTime", j.KernelCPUTime)
 	populateTime[datetime.RFC3339](objectMap, "lastUpdateTime", j.LastUpdateTime, true)
-	populate(objectMap, "readIOGiB", j.ReadIoGiB)
-	populateAsString(objectMap, "readIOps", j.ReadIops, func() string {
-		return strconv.FormatInt(*j.ReadIops, 10)
+	populate(objectMap, "readIOGiB", j.ReadIOGiB)
+	populateAsString(objectMap, "readIOps", j.ReadIOPS, func() string {
+		return strconv.FormatInt(*j.ReadIOPS, 10)
 	})
 	populateTime[datetime.RFC3339](objectMap, "startTime", j.StartTime, true)
 	populateAsString(objectMap, "numSucceededTasks", j.SucceededTasksCount, func() string {
@@ -2933,9 +2933,9 @@ func (j JobStatistics) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userCPUTime", j.UserCPUTime)
 	populate(objectMap, "waitTime", j.WaitTime)
 	populate(objectMap, "wallClockTime", j.WallClockTime)
-	populate(objectMap, "writeIOGiB", j.WriteIoGiB)
-	populateAsString(objectMap, "writeIOps", j.WriteIops, func() string {
-		return strconv.FormatInt(*j.WriteIops, 10)
+	populate(objectMap, "writeIOGiB", j.WriteIOGiB)
+	populateAsString(objectMap, "writeIOps", j.WriteIOPS, func() string {
+		return strconv.FormatInt(*j.WriteIOPS, 10)
 	})
 	return json.Marshal(objectMap)
 }
@@ -2965,13 +2965,13 @@ func (j *JobStatistics) UnmarshalJSON(data []byte) error {
 			err = unpopulateTime[datetime.RFC3339](val, "LastUpdateTime", &j.LastUpdateTime)
 			delete(rawMsg, key)
 		case "readIOGiB":
-			err = unpopulate(val, "ReadIoGiB", &j.ReadIoGiB)
+			err = unpopulate(val, "ReadIOGiB", &j.ReadIOGiB)
 			delete(rawMsg, key)
 		case "readIOps":
-			err = unpopulateFromString(val, "ReadIops", func(encodedValue string) error {
+			err = unpopulateFromString(val, "ReadIOPS", func(encodedValue string) error {
 				v, parseErr := strconv.ParseInt(encodedValue, 10, 0)
 				if parseErr == nil {
-					j.ReadIops = to.Ptr(v)
+					j.ReadIOPS = to.Ptr(v)
 				}
 				return parseErr
 			})
@@ -3010,13 +3010,13 @@ func (j *JobStatistics) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "WallClockTime", &j.WallClockTime)
 			delete(rawMsg, key)
 		case "writeIOGiB":
-			err = unpopulate(val, "WriteIoGiB", &j.WriteIoGiB)
+			err = unpopulate(val, "WriteIOGiB", &j.WriteIOGiB)
 			delete(rawMsg, key)
 		case "writeIOps":
-			err = unpopulateFromString(val, "WriteIops", func(encodedValue string) error {
+			err = unpopulateFromString(val, "WriteIOPS", func(encodedValue string) error {
 				v, parseErr := strconv.ParseInt(encodedValue, 10, 0)
 				if parseErr == nil {
-					j.WriteIops = to.Ptr(v)
+					j.WriteIOPS = to.Ptr(v)
 				}
 				return parseErr
 			})
@@ -3335,7 +3335,7 @@ func (n *NameValuePair) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type NetworkConfiguration.
 func (n NetworkConfiguration) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "dynamicVNetAssignmentScope", n.DynamicVnetAssignmentScope)
+	populate(objectMap, "dynamicVNetAssignmentScope", n.DynamicVNetAssignmentScope)
 	populate(objectMap, "enableAcceleratedNetworking", n.EnableAcceleratedNetworking)
 	populate(objectMap, "endpointConfiguration", n.EndpointConfiguration)
 	populate(objectMap, "publicIPAddressConfiguration", n.PublicIPAddressConfiguration)
@@ -3353,7 +3353,7 @@ func (n *NetworkConfiguration) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "dynamicVNetAssignmentScope":
-			err = unpopulate(val, "DynamicVnetAssignmentScope", &n.DynamicVnetAssignmentScope)
+			err = unpopulate(val, "DynamicVNetAssignmentScope", &n.DynamicVNetAssignmentScope)
 			delete(rawMsg, key)
 		case "enableAcceleratedNetworking":
 			err = unpopulate(val, "EnableAcceleratedNetworking", &n.EnableAcceleratedNetworking)
@@ -4028,8 +4028,8 @@ func (n *NodeVMExtensionListResult) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type OsDisk.
-func (o OsDisk) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type OSDisk.
+func (o OSDisk) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "caching", o.Caching)
 	populate(objectMap, "diskSizeGB", o.DiskSizeGB)
@@ -4039,8 +4039,8 @@ func (o OsDisk) MarshalJSON() ([]byte, error) {
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type OsDisk.
-func (o *OsDisk) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type OSDisk.
+func (o *OSDisk) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", o, err.Error())
@@ -6284,7 +6284,7 @@ func (t TaskStatistics) MarshalJSON() ([]byte, error) {
 	populateAsString(objectMap, "readIOps", t.ReadIOPS, func() string {
 		return strconv.FormatInt(*t.ReadIOPS, 10)
 	})
-	populate(objectMap, "readIOGiB", t.ReadIoGiB)
+	populate(objectMap, "readIOGiB", t.ReadIOGiB)
 	populateTime[datetime.RFC3339](objectMap, "startTime", t.StartTime, true)
 	populate(objectMap, "url", t.URL)
 	populate(objectMap, "userCPUTime", t.UserCPUTime)
@@ -6293,7 +6293,7 @@ func (t TaskStatistics) MarshalJSON() ([]byte, error) {
 	populateAsString(objectMap, "writeIOps", t.WriteIOPS, func() string {
 		return strconv.FormatInt(*t.WriteIOPS, 10)
 	})
-	populate(objectMap, "writeIOGiB", t.WriteIoGiB)
+	populate(objectMap, "writeIOGiB", t.WriteIOGiB)
 	return json.Marshal(objectMap)
 }
 
@@ -6322,7 +6322,7 @@ func (t *TaskStatistics) UnmarshalJSON(data []byte) error {
 			})
 			delete(rawMsg, key)
 		case "readIOGiB":
-			err = unpopulate(val, "ReadIoGiB", &t.ReadIoGiB)
+			err = unpopulate(val, "ReadIOGiB", &t.ReadIOGiB)
 			delete(rawMsg, key)
 		case "startTime":
 			err = unpopulateTime[datetime.RFC3339](val, "StartTime", &t.StartTime)
@@ -6349,7 +6349,7 @@ func (t *TaskStatistics) UnmarshalJSON(data []byte) error {
 			})
 			delete(rawMsg, key)
 		case "writeIOGiB":
-			err = unpopulate(val, "WriteIoGiB", &t.WriteIoGiB)
+			err = unpopulate(val, "WriteIOGiB", &t.WriteIOGiB)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -7054,7 +7054,7 @@ func (v VirtualMachineConfiguration) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "licenseType", v.LicenseType)
 	populate(objectMap, "nodeAgentSKUId", v.NodeAgentSKUID)
 	populate(objectMap, "nodePlacementConfiguration", v.NodePlacementConfiguration)
-	populate(objectMap, "osDisk", v.OsDisk)
+	populate(objectMap, "osDisk", v.OSDisk)
 	populate(objectMap, "placement", v.Placement)
 	populate(objectMap, "resiliencyPolicy", v.ResiliencyPolicy)
 	populate(objectMap, "securityProfile", v.SecurityProfile)
@@ -7100,7 +7100,7 @@ func (v *VirtualMachineConfiguration) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "NodePlacementConfiguration", &v.NodePlacementConfiguration)
 			delete(rawMsg, key)
 		case "osDisk":
-			err = unpopulate(val, "OsDisk", &v.OsDisk)
+			err = unpopulate(val, "OSDisk", &v.OSDisk)
 			delete(rawMsg, key)
 		case "placement":
 			err = unpopulate(val, "Placement", &v.Placement)

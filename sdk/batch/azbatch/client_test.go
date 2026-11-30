@@ -74,6 +74,138 @@ func TestCreateJobRequest(t *testing.T) {
 	require.Equal(t, to.Ptr("server-request-id"), response.RequestID)
 }
 
+func TestOptionalRequestBodies(t *testing.T) {
+	t.Parallel()
+	for _, test := range []struct {
+		name       string
+		path       string
+		statusCode int
+		body       string
+		call       func(*azbatch.Client, bool) error
+	}{
+		{
+			name:       "DeallocateNode",
+			path:       "/pools/pool/nodes/node/deallocate",
+			statusCode: http.StatusAccepted,
+			body:       `{"nodeDeallocateOption":"taskcompletion"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.DeallocateNodeOptions{}
+				if withBody {
+					options.Options = &azbatch.DeallocateNodeContent{
+						NodeDeallocateOption: to.Ptr(azbatch.NodeDeallocateOptionTaskCompletion),
+					}
+				}
+				_, err := client.DeallocateNode(ctx, "pool", "node", options)
+				return err
+			},
+		},
+		{
+			name:       "DisableNodeScheduling",
+			path:       "/pools/pool/nodes/node/disablescheduling",
+			statusCode: http.StatusOK,
+			body:       `{"nodeDisableSchedulingOption":"taskcompletion"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.DisableNodeSchedulingOptions{}
+				if withBody {
+					options.Options = &azbatch.DisableNodeSchedulingContent{
+						NodeDisableSchedulingOption: to.Ptr(azbatch.NodeDisableSchedulingOptionTaskCompletion),
+					}
+				}
+				_, err := client.DisableNodeScheduling(ctx, "pool", "node", options)
+				return err
+			},
+		},
+		{
+			name:       "RebootNode",
+			path:       "/pools/pool/nodes/node/reboot",
+			statusCode: http.StatusAccepted,
+			body:       `{"nodeRebootOption":"taskcompletion"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.RebootNodeOptions{}
+				if withBody {
+					options.Options = &azbatch.RebootNodeContent{
+						NodeRebootKind: to.Ptr(azbatch.NodeRebootKindTaskCompletion),
+					}
+				}
+				_, err := client.RebootNode(ctx, "pool", "node", options)
+				return err
+			},
+		},
+		{
+			name:       "ReimageNode",
+			path:       "/pools/pool/nodes/node/reimage",
+			statusCode: http.StatusAccepted,
+			body:       `{"nodeReimageOption":"taskcompletion"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.ReimageNodeOptions{}
+				if withBody {
+					options.Options = &azbatch.ReimageNodeContent{
+						NodeReimageOption: to.Ptr(azbatch.NodeReimageOptionTaskCompletion),
+					}
+				}
+				_, err := client.ReimageNode(ctx, "pool", "node", options)
+				return err
+			},
+		},
+		{
+			name:       "TerminateJob",
+			path:       "/jobs/job/terminate",
+			statusCode: http.StatusAccepted,
+			body:       `{"terminateReason":"requested by user"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.TerminateJobOptions{}
+				if withBody {
+					options.Options = &azbatch.TerminateJobContent{
+						TerminationReason: to.Ptr("requested by user"),
+					}
+				}
+				_, err := client.TerminateJob(ctx, "job", options)
+				return err
+			},
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			for _, body := range []struct {
+				name    string
+				include bool
+			}{
+				{name: "WithBody", include: true},
+				{name: "WithoutBody"},
+			} {
+				t.Run(body.name, func(t *testing.T) {
+					t.Parallel()
+					srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+					defer close()
+					srv.AppendResponse(
+						mock.WithStatusCode(test.statusCode),
+						mock.WithPredicate(func(req *http.Request) bool {
+							assert.Equal(t, http.MethodPost, req.Method)
+							assert.Equal(t, test.path, req.URL.Path)
+							assert.Equal(t, "2026-10-01", req.URL.Query().Get("api-version"))
+							data, err := io.ReadAll(req.Body)
+							assert.NoError(t, err)
+							if body.include {
+								assert.Equal(t, "application/json; odata=minimalmetadata", req.Header.Get("Content-Type"))
+								assert.JSONEq(t, test.body, string(data))
+							} else {
+								assert.Empty(t, data)
+								assert.Empty(t, req.Header.Get("Content-Type"))
+							}
+							return true
+						}),
+					)
+					srv.AppendResponse()
+					client, err := azbatch.NewClient("https://batch.local", &fake.TokenCredential{}, &azbatch.ClientOptions{
+						ClientOptions: azcore.ClientOptions{Transport: srv},
+					})
+					require.NoError(t, err)
+					require.NoError(t, test.call(client, body.include))
+				})
+			}
+		})
+	}
+}
+
 func TestFileResponseHeaders(t *testing.T) {
 	t.Parallel()
 	created := time.Date(2026, time.November, 18, 0, 0, 0, 0, time.UTC)
@@ -577,6 +709,68 @@ func TestReimageNode(t *testing.T) {
 	require.NotNil(t, rn)
 }
 
+func TestModelAcronyms(t *testing.T) {
+	t.Parallel()
+	for _, test := range []struct {
+		model any
+		body  string
+	}{
+		{
+			model: &azbatch.OSDisk{DiskSizeGB: to.Ptr(int32(64))},
+			body:  `{"diskSizeGB":64}`,
+		},
+		{
+			model: &azbatch.JobNetworkConfiguration{SkipWithdrawFromVNet: to.Ptr(true)},
+			body:  `{"skipWithdrawFromVNet":true}`,
+		},
+		{
+			model: &azbatch.NetworkConfiguration{
+				DynamicVNetAssignmentScope: to.Ptr(azbatch.DynamicVNetAssignmentScopeJob),
+			},
+			body: `{"dynamicVNetAssignmentScope":"job"}`,
+		},
+		{
+			model: &azbatch.JobStatistics{
+				ReadIOGiB:  to.Ptr(float32(1.5)),
+				WriteIOGiB: to.Ptr(float32(2.5)),
+				ReadIOPS:   to.Ptr(int64(3)),
+				WriteIOPS:  to.Ptr(int64(4)),
+			},
+			body: `{"readIOGiB":1.5,"writeIOGiB":2.5,"readIOps":"3","writeIOps":"4"}`,
+		},
+		{
+			model: &azbatch.JobScheduleStatistics{
+				ReadIOGiB:  to.Ptr(float32(1.5)),
+				WriteIOGiB: to.Ptr(float32(2.5)),
+			},
+			body: `{"readIOGiB":1.5,"writeIOGiB":2.5}`,
+		},
+		{
+			model: &azbatch.TaskStatistics{
+				ReadIOGiB:  to.Ptr(float32(1.5)),
+				WriteIOGiB: to.Ptr(float32(2.5)),
+			},
+			body: `{"readIOGiB":1.5,"writeIOGiB":2.5}`,
+		},
+		{
+			model: &azbatch.VirtualMachineConfiguration{
+				OSDisk: &azbatch.OSDisk{DiskSizeGB: to.Ptr(int32(64))},
+			},
+			body: `{"osDisk":{"diskSizeGB":64}}`,
+		},
+	} {
+		t.Run(reflect.TypeOf(test.model).Elem().Name(), func(t *testing.T) {
+			t.Parallel()
+			data, err := json.Marshal(test.model)
+			require.NoError(t, err)
+			assert.JSONEq(t, test.body, string(data))
+			decoded := reflect.New(reflect.TypeOf(test.model).Elem()).Interface()
+			require.NoError(t, json.Unmarshal([]byte(test.body), decoded))
+			assert.Equal(t, test.model, decoded)
+		})
+	}
+}
+
 func TestSerDe(t *testing.T) {
 	t.Parallel()
 	for _, model := range []interface {
@@ -671,7 +865,7 @@ func TestSerDe(t *testing.T) {
 		&azbatch.NodeRemoteLoginSettings{},
 		&azbatch.NodeVMExtension{},
 		&azbatch.NodeVMExtensionListResult{},
-		&azbatch.OsDisk{},
+		&azbatch.OSDisk{},
 		&azbatch.OutputFile{},
 		&azbatch.OutputFileBlobContainerDestination{},
 		&azbatch.OutputFileDestination{},

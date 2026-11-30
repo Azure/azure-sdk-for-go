@@ -617,7 +617,7 @@ type DiskCustomerManagedKey struct {
 type DiskEncryptionConfiguration struct {
 	// The Customer Managed Key reference to encrypt the OS Disk. Customer Managed Key will encrypt OS Disk by EncryptionAtRest,
 	// and by default we will encrypt the data disk as well. It can be used only when the pool is configured with an identity
-	// and OsDisk is set as one of the targets of DiskEncryption.
+	// and OSDisk is set as one of the targets of DiskEncryption.
 	CustomerManagedKey *DiskCustomerManagedKey
 
 	// The list of disk targets Batch Service will encrypt on the compute node. The list of disk targets Batch Service will encrypt
@@ -1154,7 +1154,7 @@ type JobNetworkConfiguration struct {
 	// Whether to withdraw Compute Nodes from the virtual network to DNC when the job is terminated or deleted. If true, nodes
 	// will remain joined to the virtual network to DNC. If false, nodes will automatically withdraw when the job ends. Defaults
 	// to false.
-	SkipWithdrawFromVnet *bool
+	SkipWithdrawFromVNet *bool
 }
 
 // JobPreparationAndReleaseTaskStatus - The status of the Job Preparation and Job Release Tasks on a Compute Node.
@@ -1562,7 +1562,7 @@ type JobScheduleStatistics struct {
 	ReadIOPS *int64
 
 	// REQUIRED; The total gibibytes read from disk by all Tasks in all Jobs created under the schedule.
-	ReadIoGiB *float32
+	ReadIOGiB *float32
 
 	// REQUIRED; The start time of the time range covered by the statistics.
 	StartTime *time.Time
@@ -1597,7 +1597,7 @@ type JobScheduleStatistics struct {
 	WriteIOPS *int64
 
 	// REQUIRED; The total gibibytes written to disk by all Tasks in all Jobs created under the schedule.
-	WriteIoGiB *float32
+	WriteIOGiB *float32
 }
 
 // JobSchedulingError - An error encountered by the Batch service when scheduling a Job.
@@ -1705,10 +1705,10 @@ type JobStatistics struct {
 	LastUpdateTime *time.Time
 
 	// REQUIRED; The total amount of data in GiB read from disk by all Tasks in the Job.
-	ReadIoGiB *float32
+	ReadIOGiB *float32
 
 	// REQUIRED; The total number of disk read operations made by all Tasks in the Job.
-	ReadIops *int64
+	ReadIOPS *int64
 
 	// REQUIRED; The start time of the time range covered by the statistics.
 	StartTime *time.Time
@@ -1740,10 +1740,10 @@ type JobStatistics struct {
 	WallClockTime *string
 
 	// REQUIRED; The total amount of data in GiB written to disk by all Tasks in the Job.
-	WriteIoGiB *float32
+	WriteIOGiB *float32
 
 	// REQUIRED; The total number of disk write operations made by all Tasks in the Job.
-	WriteIops *int64
+	WriteIOPS *int64
 }
 
 // LinuxUserConfiguration - Properties used to create a user Account on a Linux Compute Node.
@@ -1870,7 +1870,7 @@ type NameValuePair struct {
 // NetworkConfiguration - The network configuration for a Pool.
 type NetworkConfiguration struct {
 	// The scope of dynamic vnet assignment.
-	DynamicVnetAssignmentScope *DynamicVNetAssignmentScope
+	DynamicVNetAssignmentScope *DynamicVNetAssignmentScope
 
 	// Whether this pool should enable accelerated networking. Accelerated networking enables single root I/O virtualization (SR-IOV)
 	// to a VM, which may lead to improved networking performance. For more details, see: https://learn.microsoft.com/azure/virtual-network/accelerated-networking-overview.
@@ -2213,8 +2213,8 @@ type NodeVMExtensionListResult struct {
 	Value []NodeVMExtension
 }
 
-// OsDisk - Settings for the operating system disk of the compute node (VM).
-type OsDisk struct {
+// OSDisk - Settings for the operating system disk of the compute node (VM).
+type OSDisk struct {
 	// Specifies the caching requirements. Possible values are: None, ReadOnly, ReadWrite. The default values are: None for Standard
 	// storage. ReadOnly for Premium storage.
 	Caching *CachingType
@@ -3464,7 +3464,7 @@ type TaskStatistics struct {
 	ReadIOPS *int64
 
 	// REQUIRED; The total gibibytes read from disk by the Task.
-	ReadIoGiB *float32
+	ReadIOGiB *float32
 
 	// REQUIRED; The start time of the time range covered by the statistics.
 	StartTime *time.Time
@@ -3491,7 +3491,7 @@ type TaskStatistics struct {
 	WriteIOPS *int64
 
 	// REQUIRED; The total gibibytes written to disk by the Task.
-	WriteIoGiB *float32
+	WriteIOGiB *float32
 }
 
 // TerminateJobContent - Parameters for terminating an Azure Batch Job.
@@ -3900,7 +3900,7 @@ type VirtualMachineConfiguration struct {
 	NodePlacementConfiguration *NodePlacementConfiguration
 
 	// Settings for the operating system disk of the Virtual Machine.
-	OsDisk *OsDisk
+	OSDisk *OSDisk
 
 	// The availability zone placement policy for Compute Nodes in the Pool. Set zonePlacementPolicy to Auto to delegate availability
 	// zone selection and balancing to the Virtual Machine Scale Set.

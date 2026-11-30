@@ -1,0 +1,38 @@
+# Skill-compliance eval CI: runs per-skill Vally evals under .github/skills (one job per skill).
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - .github/skills/**
+      - eng/pipelines/skill-eval.yml
+      - eng/pipelines/templates/steps/eval-mcp-setup.yml
+      - eng/common/pipelines/templates/jobs/**
+      - eng/common/pipelines/templates/steps/eval-invoke.yml
+      - eng/common/pipelines/templates/steps/login-to-copilot.yml
+      - eng/common/pipelines/templates/steps/login-to-github.yml
+      - eng/common/scripts/login-to-github.ps1
+      - eng/common/pipelines/templates/steps/eval-publish-results.yml
+      - eng/common/pipelines/templates/stages/archetype-eval.yml
+      - eng/common/scripts/eval/**
+
+pr: none
+
+variables:
+  # Managed-pool image selection (LINUXPOOL/LINUXVMIMAGE). Repo-local.
+  - template: /eng/pipelines/templates/variables/image.yml
+
+extends:
+  template: /eng/common/pipelines/templates/stages/archetype-eval.yml
+  parameters:
+    createDashboardBundle: false
+    publishDashboardResults: false
+    mcpSetupTemplate: /eng/pipelines/templates/steps/eval-mcp-setup.yml
+    TestType: none
+    vallyRoot: .github/skills
+    evalGlobs:
+      - '*/evals/eval.yaml'
+      - '*/evals/*.eval.yaml'
+    shardTimeoutInMinutes: 20

@@ -38,3 +38,11 @@ jobs:
 
       - name: Lint skills
         run: ./eng/common/scripts/eval/node_modules/.bin/vally lint .
+
+      - name: Publish eval pipeline link
+        if: always()
+        run: |
+          {
+            echo "### Model-backed Skill Evaluations"
+            echo "This GitHub Actions check runs \`vally lint .\` only. To run model-backed \`vally eval\` against an upstream PR branch, trigger the internal Azure DevOps pipeline: [azure-sdk-for-go - eval-skills](https://dev.azure.com/azure-sdk/internal/_build?definitionId=8510) (\`eng/pipelines/skill-eval.yml\`)."
+          } >> "$GITHUB_STEP_SUMMARY"

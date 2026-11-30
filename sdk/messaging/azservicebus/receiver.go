@@ -453,24 +453,16 @@ func (r *Receiver) receiveMessagesImpl(ctx context.Context, maxMessages int, opt
 	}
 
 	if err != nil {
-		result = fetchMessagesResult{Error: err}
-	}
-
-	var rk internal.RecoveryKind
-	if err != nil {
-		rk = r.getRecoveryKind(err)
-		if rk == internal.RecoveryKindFatal {
-			rk = r.amqpLinks.CloseIfNeeded(context.Background(), err)
-		}
-	} else {
-		// this'll only close anything if the error indicates that the link/connection is bad.
-		// it's safe to call with cancellation errors.
-		rk = r.amqpLinks.CloseIfNeeded(context.Background(), result.Error)
-	}
-	if err != nil {
-		r.amqpLinks.Writef(EventReceiver, "Failure when receiving messages: %s", result.Error)
+		// Retry has already handled cleanup of any recoverable failure, including
+		// cancellation-time cleanup. Return the error directly: in particular, for a
+		// closed receiver errClosed must not close the shared connection.
+		r.amqpLinks.Writef(EventReceiver, "Failure when receiving messages: %s", err.Error())
 		return nil, err
 	}
+
+	// this'll only close anything if the error indicates that the link/connection is bad.
+	// it's safe to call with cancellation errors.
+	rk := r.amqpLinks.CloseIfNeeded(context.Background(), result.Error)
 
 	if rk == internal.RecoveryKindNone {
 		// The link is still alive - we'll start the releaser which will releasing any messages

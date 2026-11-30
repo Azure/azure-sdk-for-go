@@ -330,6 +330,9 @@ func (l *AMQPLinksImpl) Get(ctx context.Context) (*LinksWithID, error) {
 
 func (links *AMQPLinksImpl) Retry(ctx context.Context, eventName azlog.Event, operation string, fn RetryWithLinksFn, o exported.RetryOptions) error {
 	var lastID LinkID
+	// failedErr holds the error returned by the last failed attempt, so we can
+	// clean up that revision when the context expires during backoff.
+	var failedErr error
 
 	didQuickRetry := false
 
@@ -339,18 +342,21 @@ func (links *AMQPLinksImpl) Retry(ctx context.Context, eventName azlog.Event, op
 
 	err := utils.Retry(ctx, eventName, links.Prefix()+"("+operation+")", func(ctx context.Context, args *utils.RetryFnArgs) error {
 		if err := links.RecoverIfNeeded(ctx, lastID, args.LastErr); err != nil {
+			failedErr = err
 			return err
 		}
 
 		linksWithVersion, err := links.Get(ctx)
 
 		if err != nil {
+			failedErr = err
 			return err
 		}
 
 		lastID = linksWithVersion.ID
 
 		if err := fn(ctx, linksWithVersion, args); err != nil {
+			failedErr = err
 			if args.I == 0 && !didQuickRetry && IsLinkError(err) {
 				// go-amqp will asynchronously handle detaches. This means errors that you get
 				// back from Send(), for instance, can actually be from much earlier in time
@@ -382,9 +388,17 @@ func (links *AMQPLinksImpl) Retry(ctx context.Context, eventName azlog.Event, op
 	}, isFatalErrorFunc, o)
 
 	if err != nil {
-		switch links.getRecoveryKindFunc(err) {
-		case RecoveryKindLink, RecoveryKindConn:
-			links.closeIfNeeded(context.Background(), err, &lastID)
+		if IsCancelError(err) && failedErr != nil {
+			// The context expired during backoff after a recoverable failure, and
+			// utils.Retry discarded the original failure by returning the context error.
+			// Clean up the failed revision so the next call does not reuse it, but still
+			// return the context error.
+			links.closeIfNeeded(context.Background(), failedErr, &lastID)
+		} else {
+			switch links.getRecoveryKindFunc(err) {
+			case RecoveryKindLink, RecoveryKindConn:
+				links.closeIfNeeded(context.Background(), err, &lastID)
+			}
 		}
 	}
 

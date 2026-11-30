@@ -89,11 +89,15 @@ func TestSender_SendMessage_RecoveryExhaustionLeavesSenderUsable(t *testing.T) {
 	err = sender.SendMessage(context.Background(), &Message{Body: []byte("first")}, nil)
 	require.Error(t, err)
 	require.Equal(t, 2, sendAttempts)
+	require.Empty(t, md.Events.GetOpenLinks(), "exhaustion should close all links")
+	require.Empty(t, md.Events.GetOpenConns(), "exhaustion should close the connection")
 
 	failSends = false
 	err = sender.SendMessage(context.Background(), &Message{Body: []byte("second")}, nil)
 	require.NoError(t, err)
 	require.Equal(t, 3, sendAttempts)
+	require.Equal(t, 1, len(md.Events.GetOpenConns()), "next send should open a fresh connection")
+	require.Equal(t, 3, countEmulationEvents(md.Events.All(), emulation.EventTypeConnOpen), "three connections opened in total: initial, recovered, fresh")
 }
 
 func countEmulationEvents(events []emulation.Event, eventType emulation.EventType) int {

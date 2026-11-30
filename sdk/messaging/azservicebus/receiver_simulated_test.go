@@ -193,7 +193,8 @@ func TestReceiver_ReceiveMessages_RecoversFromConnectionScopedNotAllowed(t *test
 func TestReceiver_ReceiveMessages_RecoveryExhaustionLeavesReceiverUsable(t *testing.T) {
 	failReceives := true
 	var receiveAttempts int
-	_, client, cleanup := newClientWithMockedConn(t, &emulation.MockDataOptions{
+	var md *emulation.MockData
+	md, client, cleanup := newClientWithMockedConn(t, &emulation.MockDataOptions{
 		PreReceiverMock: func(mr *emulation.MockReceiver, ctx context.Context) error {
 			if mr.Source == "queue" {
 				mr.EXPECT().Receive(gomock.Any(), gomock.Nil()).DoAndReturn(func(ctx context.Context, o *amqp.ReceiveOptions) (*amqp.Message, error) {
@@ -230,12 +231,17 @@ func TestReceiver_ReceiveMessages_RecoveryExhaustionLeavesReceiverUsable(t *test
 	require.Error(t, err)
 	require.Empty(t, messages)
 	require.Equal(t, 2, receiveAttempts)
+	require.Empty(t, md.Events.GetOpenLinks(), "exhaustion should close all links")
+	require.Empty(t, md.Events.GetOpenConns(), "exhaustion should close the connection")
 
 	failReceives = false
 	messages, err = receiver.ReceiveMessages(context.Background(), 1, nil)
 	require.NoError(t, err)
 	require.Len(t, messages, 1)
 	require.Equal(t, 3, receiveAttempts)
+	require.Equal(t, 3, len(md.Events.GetOpenLinks()), "next receive should open fresh links")
+	require.Equal(t, 1, len(md.Events.GetOpenConns()), "next receive should open a fresh connection")
+	require.Equal(t, 3, countEmulationEvents(md.Events.All(), emulation.EventTypeConnOpen), "three connections opened in total: initial, recovered, fresh")
 }
 
 func TestReceiver_ReceiveMessages_SomeMessagesAndCancelled(t *testing.T) {

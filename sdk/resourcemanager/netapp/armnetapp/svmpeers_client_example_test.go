@@ -7,11 +7,11 @@ package armnetapp_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v11"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v12"
 	"log"
 )
 
-// Generated from example definition: 2026-08-15-preview/SvmPeers_Get.json
+// Generated from example definition: 2026-09-15-preview/SvmPeers_Get.json
 func ExampleSVMPeersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -50,7 +50,7 @@ func ExampleSVMPeersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/SvmPeers_ListByParent.json
+// Generated from example definition: 2026-09-15-preview/SvmPeers_ListByParent.json
 func ExampleSVMPeersClient_NewListByParentPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

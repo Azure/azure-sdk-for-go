@@ -5,7 +5,7 @@
 package armnetapp
 
 const (
-	version20260815Preview string = "2026-08-15-preview"
+	version20260915Preview string = "2026-09-15-preview"
 )
 
 // AcceptGrowCapacityPoolForShortTermCloneSplit - While auto splitting the short term clone volume, if the parent pool does
@@ -84,6 +84,8 @@ func PossibleActualRansomwareProtectionStateValues() []ActualRansomwareProtectio
 type ApplicationType string
 
 const (
+	// ApplicationTypeCUSTOM - Custom application type allows min 2 and max 12 data volumes in a volume group.
+	ApplicationTypeCUSTOM  ApplicationType = "CUSTOM"
 	ApplicationTypeORACLE  ApplicationType = "ORACLE"
 	ApplicationTypeSAPHANA ApplicationType = "SAP-HANA"
 )
@@ -91,6 +93,7 @@ const (
 // PossibleApplicationTypeValues returns the possible values for the ApplicationType const type.
 func PossibleApplicationTypeValues() []ApplicationType {
 	return []ApplicationType{
+		ApplicationTypeCUSTOM,
 		ApplicationTypeORACLE,
 		ApplicationTypeSAPHANA,
 	}
@@ -860,25 +863,6 @@ func PossibleElasticVolumeRestorationStateValues() []ElasticVolumeRestorationSta
 	}
 }
 
-// EnableSubvolumes - Flag indicating whether subvolume operations are enabled on the volume
-// Deprecated. This type will be removed in a future API version.
-type EnableSubvolumes string
-
-const (
-	// EnableSubvolumesDisabled - subvolumes are not enabled
-	EnableSubvolumesDisabled EnableSubvolumes = "Disabled"
-	// EnableSubvolumesEnabled - subvolumes are enabled
-	EnableSubvolumesEnabled EnableSubvolumes = "Enabled"
-)
-
-// PossibleEnableSubvolumesValues returns the possible values for the EnableSubvolumes const type.
-func PossibleEnableSubvolumesValues() []EnableSubvolumes {
-	return []EnableSubvolumes{
-		EnableSubvolumesDisabled,
-		EnableSubvolumesEnabled,
-	}
-}
-
 // EnableWriteBackState - Flag indicating whether writeback is enabled for the cache.
 type EnableWriteBackState string
 
@@ -1250,8 +1234,8 @@ type LdapServerType string
 const (
 	// LdapServerTypeActiveDirectory - The volume should use Active Directory for LDAP connections.
 	LdapServerTypeActiveDirectory LdapServerType = "ActiveDirectory"
-	// LdapServerTypeOpenLDAP - The volume should use OpenLDAP for LDAP connections.
-	LdapServerTypeOpenLDAP LdapServerType = "OpenLDAP"
+	// LdapServerTypeOpenLDAP - The volume should use OpenLdap for LDAP connections.
+	LdapServerTypeOpenLDAP LdapServerType = "OpenLdap"
 )
 
 // PossibleLdapServerTypeValues returns the possible values for the LdapServerType const type.
@@ -2238,5 +2222,56 @@ func PossibleVolumeStorageToNetworkProximityValues() []VolumeStorageToNetworkPro
 		VolumeStorageToNetworkProximityDefault,
 		VolumeStorageToNetworkProximityT1,
 		VolumeStorageToNetworkProximityT2,
+	}
+}
+
+// WorkloadApplicationType - The type of workload application for the volume.
+type WorkloadApplicationType string
+
+const (
+	// WorkloadApplicationTypeAVDFSLogix - AVD - FSLogix
+	WorkloadApplicationTypeAVDFSLogix WorkloadApplicationType = "AVDFSLogix"
+	// WorkloadApplicationTypeAVDOther - AVD - Other
+	WorkloadApplicationTypeAVDOther WorkloadApplicationType = "AVDOther"
+	// WorkloadApplicationTypeAzureKubernetesService - Azure Kubernetes Service
+	WorkloadApplicationTypeAzureKubernetesService WorkloadApplicationType = "AzureKubernetesService"
+	// WorkloadApplicationTypeAzureRedHatOpenShift - Azure Red Hat OpenShift
+	WorkloadApplicationTypeAzureRedHatOpenShift WorkloadApplicationType = "AzureRedHatOpenShift"
+	// WorkloadApplicationTypeAzureVMwareSolutionDatastore - Azure VMware Solution - Datastore
+	WorkloadApplicationTypeAzureVMwareSolutionDatastore WorkloadApplicationType = "AzureVMwareSolutionDatastore"
+	// WorkloadApplicationTypeAzureVMwareSolutionGuestMount - Azure VMware Solution - Guest mount
+	WorkloadApplicationTypeAzureVMwareSolutionGuestMount WorkloadApplicationType = "AzureVMwareSolutionGuestMount"
+	// WorkloadApplicationTypeCitrixFSLogix - Citrix - FSLogix
+	WorkloadApplicationTypeCitrixFSLogix WorkloadApplicationType = "CitrixFSLogix"
+	// WorkloadApplicationTypeCitrixOther - Citrix - Other
+	WorkloadApplicationTypeCitrixOther WorkloadApplicationType = "CitrixOther"
+	// WorkloadApplicationTypeDatabaseDB2 - Database - DB2
+	WorkloadApplicationTypeDatabaseDB2 WorkloadApplicationType = "DatabaseDB2"
+	// WorkloadApplicationTypeDatabaseOracle - Database - Oracle
+	WorkloadApplicationTypeDatabaseOracle WorkloadApplicationType = "DatabaseOracle"
+	// WorkloadApplicationTypeDatabaseOther - Database - Other
+	WorkloadApplicationTypeDatabaseOther WorkloadApplicationType = "DatabaseOther"
+	// WorkloadApplicationTypeDatabaseSAPHANA - Database - SAP HANA
+	WorkloadApplicationTypeDatabaseSAPHANA WorkloadApplicationType = "DatabaseSAPHANA"
+	// WorkloadApplicationTypeOther - Other workload application
+	WorkloadApplicationTypeOther WorkloadApplicationType = "Other"
+)
+
+// PossibleWorkloadApplicationTypeValues returns the possible values for the WorkloadApplicationType const type.
+func PossibleWorkloadApplicationTypeValues() []WorkloadApplicationType {
+	return []WorkloadApplicationType{
+		WorkloadApplicationTypeAVDFSLogix,
+		WorkloadApplicationTypeAVDOther,
+		WorkloadApplicationTypeAzureKubernetesService,
+		WorkloadApplicationTypeAzureRedHatOpenShift,
+		WorkloadApplicationTypeAzureVMwareSolutionDatastore,
+		WorkloadApplicationTypeAzureVMwareSolutionGuestMount,
+		WorkloadApplicationTypeCitrixFSLogix,
+		WorkloadApplicationTypeCitrixOther,
+		WorkloadApplicationTypeDatabaseDB2,
+		WorkloadApplicationTypeDatabaseOracle,
+		WorkloadApplicationTypeDatabaseOther,
+		WorkloadApplicationTypeDatabaseSAPHANA,
+		WorkloadApplicationTypeOther,
 	}
 }

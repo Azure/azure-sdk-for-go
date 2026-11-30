@@ -7,11 +7,11 @@ package armnetapp_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v11"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v12"
 	"log"
 )
 
-// Generated from example definition: 2026-08-15-preview/OperationList.json
+// Generated from example definition: 2026-09-15-preview/OperationList.json
 func ExampleOperationsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1322,42 +1322,6 @@ func ExampleOperationsClient_NewListPager() {
 		// 					Operation: to.Ptr("Single File Snapshot Restore"),
 		// 					Provider: to.Ptr("Microsoft.NetApp Resource Provider"),
 		// 					Resource: to.Ptr("Snapshots resource type"),
-		// 				},
-		// 				Origin: to.Ptr("user,system"),
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes/read"),
-		// 				Display: &armnetapp.OperationDisplay{
-		// 					Provider: to.Ptr("Microsoft.NetApp Resource Provider"),
-		// 					Resource: to.Ptr("Subvolume resource type."),
-		// 				},
-		// 				Origin: to.Ptr("user,system"),
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes/write"),
-		// 				Display: &armnetapp.OperationDisplay{
-		// 					Description: to.Ptr("Write a subvolume resource."),
-		// 					Operation: to.Ptr("Write subvolume Resource"),
-		// 					Provider: to.Ptr("Microsoft.NetApp Resource Provider"),
-		// 					Resource: to.Ptr("Subvolume resource type."),
-		// 				},
-		// 				Origin: to.Ptr("user,system"),
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes/delete"),
-		// 				Display: &armnetapp.OperationDisplay{
-		// 					Provider: to.Ptr("Microsoft.NetApp Resource Provider"),
-		// 					Resource: to.Ptr("Subvolume resource type."),
-		// 				},
-		// 				Origin: to.Ptr("user,system"),
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("Microsoft.NetApp/netAppAccounts/capacityPools/volumes/subvolumes/GetMetadata/action"),
-		// 				Display: &armnetapp.OperationDisplay{
-		// 					Description: to.Ptr("Read subvolume metadata resource."),
-		// 					Operation: to.Ptr("Subvolume Metadata resource."),
-		// 					Provider: to.Ptr("Microsoft.NetApp Resource Provider"),
-		// 					Resource: to.Ptr("Subvolume resource type."),
 		// 				},
 		// 				Origin: to.Ptr("user,system"),
 		// 			},

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionCreate.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionCreate.json
 func ExampleHybridConnectionsClient_CreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -48,7 +48,7 @@ func ExampleHybridConnectionsClient_CreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionAuthorizationRuleCreate.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionAuthorizationRuleCreate.json
 func ExampleHybridConnectionsClient_CreateOrUpdateAuthorizationRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -88,7 +88,7 @@ func ExampleHybridConnectionsClient_CreateOrUpdateAuthorizationRule() {
 	// }
 }
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridconnectionDelete.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridconnectionDelete.json
 func ExampleHybridConnectionsClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -110,7 +110,7 @@ func ExampleHybridConnectionsClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionAuthorizationRuleDelete.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionAuthorizationRuleDelete.json
 func ExampleHybridConnectionsClient_DeleteAuthorizationRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -132,7 +132,7 @@ func ExampleHybridConnectionsClient_DeleteAuthorizationRule() {
 	// }
 }
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionGet.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionGet.json
 func ExampleHybridConnectionsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -166,7 +166,7 @@ func ExampleHybridConnectionsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionAuthorizationRuleGet.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionAuthorizationRuleGet.json
 func ExampleHybridConnectionsClient_GetAuthorizationRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -198,7 +198,36 @@ func ExampleHybridConnectionsClient_GetAuthorizationRule() {
 	// }
 }
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionAuthorizationRuleListAll.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionAuthorizationRuleListKey.json
+func ExampleHybridConnectionsClient_ListKeys() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armrelay.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewHybridConnectionsClient().ListKeys(ctx, "resourcegroup", "example-RelayNamespace-01", "example-Relay-Hybrid-01", "example-RelayAuthRules-01", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armrelay.HybridConnectionsClientListKeysResponse{
+	// 	AccessKeys: armrelay.AccessKeys{
+	// 		KeyName: to.Ptr("example-RelayAuthRules-01"),
+	// 		PrimaryConnectionString: to.Ptr("Endpoint=sb://example-Relaynamespace-01.servicebus.windows.net/;SharedAccessKeyName=example-RelayAuthRules-01;SharedAccessKey=############################################"),
+	// 		PrimaryKey: to.Ptr("############################################"),
+	// 		SecondaryConnectionString: to.Ptr("Endpoint=sb://example-Relaynamespace-01.servicebus.windows.net/;SharedAccessKeyName=example-RelayAuthRules-01;SharedAccessKey=############################################"),
+	// 		SecondaryKey: to.Ptr("############################################"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionAuthorizationRuleListAll.json
 func ExampleHybridConnectionsClient_NewListAuthorizationRulesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -240,7 +269,7 @@ func ExampleHybridConnectionsClient_NewListAuthorizationRulesPager() {
 	}
 }
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionListAll.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionListAll.json
 func ExampleHybridConnectionsClient_NewListByNamespacePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -283,36 +312,7 @@ func ExampleHybridConnectionsClient_NewListByNamespacePager() {
 	}
 }
 
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionAuthorizationRuleListKey.json
-func ExampleHybridConnectionsClient_ListKeys() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armrelay.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewHybridConnectionsClient().ListKeys(ctx, "resourcegroup", "example-RelayNamespace-01", "example-Relay-Hybrid-01", "example-RelayAuthRules-01", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armrelay.HybridConnectionsClientListKeysResponse{
-	// 	AccessKeys: armrelay.AccessKeys{
-	// 		KeyName: to.Ptr("example-RelayAuthRules-01"),
-	// 		PrimaryConnectionString: to.Ptr("Endpoint=sb://example-Relaynamespace-01.servicebus.windows.net/;SharedAccessKeyName=example-RelayAuthRules-01;SharedAccessKey=############################################"),
-	// 		PrimaryKey: to.Ptr("############################################"),
-	// 		SecondaryConnectionString: to.Ptr("Endpoint=sb://example-Relaynamespace-01.servicebus.windows.net/;SharedAccessKeyName=example-RelayAuthRules-01;SharedAccessKey=############################################"),
-	// 		SecondaryKey: to.Ptr("############################################"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-01-01/HybridConnection/RelayHybridConnectionAuthorizationRuleRegenerateKey.json
+// Generated from example definition: 2026-07-01-preview/HybridConnection/RelayHybridConnectionAuthorizationRuleRegenerateKey.json
 func ExampleHybridConnectionsClient_RegenerateKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

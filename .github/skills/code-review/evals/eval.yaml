@@ -11,7 +11,7 @@ defaults:
   runs: 3
   timeout: "120s"
   model: gpt-6.1-sol
-  judge_model: claude-opus-4.6
+  judge_model: gpt-5.6-sol
   executor: copilot-sdk
 
 scoring:

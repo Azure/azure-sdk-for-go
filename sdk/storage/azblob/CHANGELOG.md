@@ -1,6 +1,6 @@
 # Release History
 
-## 1.8.4 (Unreleased)
+## 1.8.4 (2026-12-01)
 
 ### Bugs Fixed
 * Fixed `GetSASURL` on blob clients to return an error when the snapshot timestamp is invalid.

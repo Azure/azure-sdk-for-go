@@ -1,6 +1,6 @@
 # Azure Cosmos DB SDK for Go
 
-<!-- cSpell:ignore azsdk failback itemdb libc PPAF PPCB -->
+<!-- cSpell:ignore azsdk failback itemdb libc PPAF PPCB rustc -->
 
 ## Introduction
 
@@ -17,6 +17,10 @@ batches with complete hierarchical partition keys, ReadMany, and retained query 
 v2 replaces the v1 pure-Go implementation with a binding to the shared Rust Cosmos driver, so that
 routing, retries, session handling, failover behavior and query fan-out are consistent across the
 Cosmos DB SDKs.
+
+See the [Go V2 FFI design](docs/go-v2-ffi-design.md) for the architecture decision, request and
+resource lifetimes, native distribution, performance validation plan, and open release decisions.
+It separates implemented feature-branch behavior from proposed follow-up work.
 
 ### Building with the driver
 

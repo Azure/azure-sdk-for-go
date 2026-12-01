@@ -12,6 +12,8 @@
 
 ### Bugs Fixed
 
+* Append `Telemetry.ApplicationID` to the Cosmos DB `User-Agent` instead of prepending it, matching the other Cosmos DB SDKs.
+
 ### Other Changes
 
 ## 1.6.0-beta.6 (2026-11-12)

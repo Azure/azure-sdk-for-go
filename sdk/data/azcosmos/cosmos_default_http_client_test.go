@@ -134,14 +134,14 @@ func TestCosmosUserAgent(t *testing.T) {
 		http2      bool
 		disable    bool
 		appID      string
-		wantPrefix string
+		wantSuffix string
 		override   []string
 		retry      bool
 	}{
 		{name: "default"},
 		{
-			name: "normalized application ID", http2: true,
-			appID: "my cosmos 0123456789ABCDE", wantPrefix: "my/cosmos/0123456789ABCD ",
+			name: "normalized application ID suffix", http2: true,
+			appID: "my cosmos 0123456789ABCDE", wantSuffix: " my/cosmos/0123456789ABCD",
 			override: []string{"custom agent", "second agent"},
 		},
 		{
@@ -152,7 +152,7 @@ func TestCosmosUserAgent(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			var discoveryAttempts, operationAttempts atomic.Int32
 			server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				assert.Equal(t, []string{tt.wantPrefix + sdkUserAgent}, r.Header.Values("User-Agent"))
+				assert.Equal(t, []string{sdkUserAgent + tt.wantSuffix}, r.Header.Values("User-Agent"))
 				if tt.http2 {
 					assert.Equal(t, 2, r.ProtoMajor)
 				}

@@ -63,7 +63,7 @@ azlog.SetEvents(azlog.EventRequest, azlog.EventResponse, azlog.EventRetryPolicy,
 
 #### User-Agent
 
-The client sends `azsdk-go-azcosmos/<version> (<Go version>; <OS>)` on Cosmos DB requests, including endpoint discovery and retries. With telemetry enabled, `Telemetry.ApplicationID` adds a prefix: spaces become `/`, and the prefix is limited to 24 bytes. `Telemetry.Disabled` omits this prefix but does not suppress the SDK `User-Agent`. Request-level `User-Agent` overrides do not replace the Cosmos value.
+The client sends `azsdk-go-azcosmos/<version> (<Go version>; <OS>)` on Cosmos DB requests, including endpoint discovery and retries. With telemetry enabled, `Telemetry.ApplicationID` is appended after the SDK value, separated by a space. Spaces within the application ID become `/`, and the ID is limited to 24 bytes. `Telemetry.Disabled` omits the application ID but does not suppress the SDK `User-Agent`. Request-level `User-Agent` overrides do not replace the Cosmos value.
 
 ## Examples
 

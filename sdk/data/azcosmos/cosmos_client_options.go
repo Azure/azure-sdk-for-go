@@ -11,7 +11,7 @@ import (
 type ClientOptions struct {
 	// ClientOptions configures the underlying HTTP pipeline. Cosmos always sends
 	// its SDK User-Agent. Telemetry.Disabled omits the optional ApplicationID
-	// prefix but not the SDK identifier, Go version, or OS.
+	// suffix but not the SDK identifier, Go version, or OS.
 	azcore.ClientOptions
 	// EnableResourceNameValidation enables client-side validation of database,
 	// container, and item IDs. IDs must be valid UTF-8 and non-empty, cannot

@@ -112,7 +112,7 @@ func withCosmosTransport(options *ClientOptions) *ClientOptions {
 		if len(appID) > 24 {
 			appID = appID[:24]
 		}
-		userAgent = appID + " " + userAgent
+		userAgent += " " + appID
 	}
 	configured.Transport = &cosmosTransport{transport: transport, userAgent: userAgent}
 	return &configured

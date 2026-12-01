@@ -59,6 +59,8 @@ function New-APIViewArtifacts {
     The build Id of the pipeline run
 .PARAMETER MarkPackageAsShipped
     Indicate weather to mark the package a s shipped
+.PARAMETER DeferApprovalToRelease
+    Defer APIView approval enforcement to the release approval gate.
 #>
 function New-APIViewFromCI {
     Param(
@@ -74,8 +76,13 @@ function New-APIViewFromCI {
         [string] $ConfigFileDir,
         [string] $RepoName,
         [string] $BuildId,
-        [bool] $MarkPackageAsShipped = $false
+        [bool] $MarkPackageAsShipped = $false,
+        [bool] $DeferApprovalToRelease = $false
     )
+    if ($DeferApprovalToRelease) {
+        $ErrorActionPreference = 'Stop'
+        function Get-go-ApiviewStatusCheckRequirement($packageInfo) { return $false }
+    }
     $artifactList = @()
 
     Get-AllPackageInfoFromRepo $ServiceDirectory | ForEach-Object {

@@ -12,7 +12,7 @@ Package-info JSON files containing the package name and version.
 The path to the azsdk executable.
 
 .PARAMETER RequireApiHash
-Require an API hash in every package-info file.
+Require an API hash for packages subject to API review.
 #>
 [CmdletBinding()]
 param (
@@ -30,6 +30,7 @@ Set-StrictMode -Version 4
 $ErrorActionPreference = "Stop"
 
 . (Join-Path $PSScriptRoot .. common scripts common.ps1)
+. (Join-Path $PSScriptRoot GoApiReviewPolicy.ps1)
 
 if ([string]::IsNullOrWhiteSpace($LanguageShort) -or $LanguageShort -eq "Unknown") {
     throw "SDK language settings were not loaded."
@@ -60,7 +61,8 @@ foreach ($packageInfoFile in $packageInfoPaths) {
         if ([string]::IsNullOrWhiteSpace($packageVersion)) {
             throw "Package-info file does not contain a package Version."
         }
-        if ($RequireApiHash -and $apiHash -cnotmatch '^[0-9a-f]{64}$') {
+        $requiresApiReview = Test-GoApiReviewRequired $packageInfo
+        if ($RequireApiHash -and $requiresApiReview -and $apiHash -cnotmatch '^[0-9a-f]{64}$') {
             throw "Package-info file does not contain a valid API hash."
         }
 
@@ -84,18 +86,10 @@ foreach ($packageInfoFile in $packageInfoPaths) {
         Write-Host "Checking package approval: language=$LanguageShort, package=$packageName, version=$packageVersion, apiHash=$hashDescription"
 
         try {
-            $commandResult = Invoke-AzSdkCliCommand $AzSdkExePath $arguments
-            $response = $commandResult.Output | ConvertFrom-Json -ErrorAction Stop
-            if (-not $response.PSObject.Properties["result"] -or
-                $null -eq $response.result -or
-                -not $response.result.PSObject.Properties["isApproved"] -or
-                $response.result.isApproved -isnot [bool]) {
-                throw "Package approval check returned an invalid response."
-            }
-            $operationStatus = if ($response.PSObject.Properties["operation_status"]) {
-                [string] $response.operation_status
-            } else {
-                ""
+            $commandResult = Invoke-AzSdkCliCommand $AzSdkExePath $arguments -ParseJsonResponse
+            $response = $commandResult.ParsedResponse
+            if ($null -eq $response) {
+                throw "Package approval check returned malformed JSON (azsdk exit code $($commandResult.ExitCode)): $($commandResult.ParseError) stdout: $($commandResult.Stdout) stderr: $($commandResult.Stderr)"
             }
             $responseError = if ($response.PSObject.Properties["response_error"]) {
                 [string] $response.response_error
@@ -106,13 +100,34 @@ foreach ($packageInfoFile in $packageInfoPaths) {
                 $response.PSObject.Properties["response_errors"]) {
                 $responseError = @($response.response_errors | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join "; "
             }
-            $expectedDenial = $commandResult.ExitCode -eq 1 -and
-                $operationStatus -eq "Succeeded" -and
-                -not $response.result.isApproved -and
-                [string]::IsNullOrWhiteSpace($responseError)
+            if (-not $response.PSObject.Properties["result"] -or
+                $null -eq $response.result -or
+                -not $response.result.PSObject.Properties["isApproved"] -or
+                $response.result.isApproved -isnot [bool]) {
+                throw "Package approval check returned an invalid response (azsdk exit code $($commandResult.ExitCode)): $responseError"
+            }
+            $operationStatus = if ($response.PSObject.Properties["operation_status"]) {
+                [string] $response.operation_status
+            } else {
+                ""
+            }
+            $reason = if ($response.result.PSObject.Properties["reason"]) { [string] $response.result.reason } else { "" }
+            $hub = if ($response.result.PSObject.Properties["reviewHub"]) { $response.result.reviewHub } else { $null }
+            $apiView = if ($response.result.PSObject.Properties["apiView"]) { $response.result.apiView } else { $null }
+            $hubResponded = $null -ne $hub -and $hub.PSObject.Properties["statusCode"] -and
+                $hub.statusCode -is [long] -and $hub.statusCode -ge 200 -and $hub.statusCode -lt 300 -and
+                $hub.PSObject.Properties["isPackageNameApproved"] -and $hub.isPackageNameApproved -is [bool]
+            $apiViewResponded = $null -ne $apiView -and $apiView.PSObject.Properties["statusCode"] -and
+                $apiView.statusCode -is [long] -and
+                (($apiView.statusCode -ge 200 -and $apiView.statusCode -lt 300) -or
+                    ($apiView.statusCode -eq 404 -and $apiView.PSObject.Properties["reason"] -and $apiView.reason -eq "reviewNotFound")) -and
+                $apiView.PSObject.Properties["packageNameApproved"] -and $apiView.packageNameApproved -is [bool]
+            $expectedDenial = $commandResult.ExitCode -eq 1 -and -not $response.result.isApproved -and
+                (($operationStatus -eq "Succeeded" -and [string]::IsNullOrWhiteSpace($responseError)) -or
+                    ($operationStatus -eq "Failed" -and $reason -notin @("", "queryFailed", "invalidResponse") -and
+                        ($hubResponded -or $apiViewResponded)))
 
-            if ($operationStatus -ne "Succeeded" -or
-                ($commandResult.ExitCode -ne 0 -and -not $expectedDenial)) {
+            if (-not ($commandResult.ExitCode -eq 0 -and $operationStatus -eq "Succeeded") -and -not $expectedDenial) {
                 $failureMessage = if (-not [string]::IsNullOrWhiteSpace($responseError)) {
                     $responseError
                 } else {
@@ -139,9 +154,6 @@ foreach ($packageInfoFile in $packageInfoPaths) {
             continue
         }
 
-        $requiresApiReview = $packageInfo.SdkType -eq "client" -and
-            $packageInfo.PSObject.Properties["IsNewSdk"] -and
-            [bool] $packageInfo.IsNewSdk
         if (-not $requiresApiReview) {
             Write-Host "API review is not required for $packageName $packageVersion."
             continue

@@ -32,4 +32,4 @@ Repository registration and authorization of the **ADO to ARH Service Connection
 
 API Review Hub bundles and release checks use `eng/tools/apigen` and the Go version pinned in `eng/tools/apigen-go-version.txt`. The Hub build uses `languageToolsRef`; its apigen source and Go-version file must match the target commit or review generation fails. Set `languageToolsRef` to a matching branch or tag when reviewing a release branch.
 
-The release pipeline regenerates the bundle and supplies its API hash to the approval check. The CLI can also fall back to existing APIView approval.
+For client SDKs requiring API review, the release pipeline regenerates the bundle and supplies its API hash to the approval check. The CLI can also fall back to existing APIView approval. APIView revisions are still created during analysis, but approval is enforced by the release gate.

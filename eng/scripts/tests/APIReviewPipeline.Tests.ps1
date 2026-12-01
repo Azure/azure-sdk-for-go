@@ -9,15 +9,20 @@ BeforeAll {
       return '0.6.38'
     }
     $global:AzSdkArguments = @($Arguments)
-    $result = $global:AzSdkResponse | ConvertFrom-Json
-    $global:LASTEXITCODE = if ($result.result.isApproved) { 0 } else { 1 }
+    if ($null -ne $global:AzSdkExitCode) {
+      $global:LASTEXITCODE = $global:AzSdkExitCode
+    }
+    else {
+      $result = $global:AzSdkResponse | ConvertFrom-Json
+      $global:LASTEXITCODE = if ($result.result.isApproved) { 0 } else { 1 }
+    }
     return $global:AzSdkResponse
   }
 }
 
 AfterAll {
   Remove-Item Function:\azsdk -ErrorAction SilentlyContinue
-  Remove-Variable AzSdkArguments, AzSdkResponse, LanguageShort -Scope Global -ErrorAction SilentlyContinue
+  Remove-Variable AzSdkArguments, AzSdkResponse, AzSdkExitCode, LanguageShort, ApiViewTestRequired, ApiViewTestError -Scope Global -ErrorAction SilentlyContinue
 }
 
 Describe 'Go release approval' {
@@ -36,6 +41,7 @@ Describe 'Go release approval' {
     } | ConvertTo-Json | Set-Content -Path $packageInfoFile
     $global:LanguageShort = 'go'
     $global:AzSdkArguments = @()
+    $global:AzSdkExitCode = $null
   }
 
   It 'accepts APIView approval without an API hash' {
@@ -171,7 +177,83 @@ Describe 'Go release approval' {
       }
     } | ConvertTo-Json -Compress
 
-    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk'
+    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash
+    $global:AzSdkArguments | Should -Not -Contain '--api-hash'
+  }
+
+  It 'permits an exempt <SdkType> package without a hash after a completed CLI denial' -TestCases @(
+    @{ SdkType = 'eng'; Name = 'eng/tools/generator'; IsNewSdk = $true }
+    @{ SdkType = 'mgmt'; Name = 'sdk/resourcemanager/example/armexample'; IsNewSdk = $true }
+    @{ SdkType = 'client'; Name = 'sdk/service/example'; IsNewSdk = $false }
+  ) {
+    param($SdkType, $Name, $IsNewSdk)
+    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
+    $packageInfo.Name = $Name
+    $packageInfo.SdkType = $SdkType
+    $packageInfo.IsNewSdk = $IsNewSdk
+    $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
+    $global:AzSdkExitCode = 1
+    $global:AzSdkResponse = @{
+      operation_status = 'Failed'
+      response_error = 'Release gate is not approved.'
+      result = @{
+        isApproved = $false
+        reason = 'packageNameNotApproved'
+        reviewHub = @{ statusCode = 200; isPackageNameApproved = $false }
+      }
+    } | ConvertTo-Json -Depth 10 -Compress
+
+    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash
+    $global:AzSdkArguments | Should -Not -Contain '--api-hash'
+  }
+
+  It 'allows a Hub-only approved prerelease using the real denial envelope' {
+    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
+    $packageInfo.Version = '1.2.3-beta.1'
+    $packageInfo | Add-Member -NotePropertyName ApiHash -NotePropertyValue ('a' * 64)
+    $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
+    $global:AzSdkExitCode = 1
+    $global:AzSdkResponse = @{
+      operation_status = 'Failed'
+      response_error = 'Release gate is not approved.'
+      result = @{
+        isApproved = $false
+        reason = 'apiNotApproved'
+        reviewHub = @{ statusCode = 200; isPackageNameApproved = $true }
+        apiView = @{ statusCode = 201; packageNameApproved = $false }
+      }
+    } | ConvertTo-Json -Depth 10 -Compress
+
+    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash
+    $global:AzSdkArguments | Should -Contain '--api-hash'
+  }
+
+  It 'allows an APIView-only approved prerelease using the real denial envelope' {
+    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
+    $packageInfo.Version = '1.2.3-beta.1'
+    $packageInfo | Add-Member -NotePropertyName ApiHash -NotePropertyValue ('a' * 64)
+    $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
+    $global:AzSdkExitCode = 1
+    $global:AzSdkResponse = @{
+      operation_status = 'Failed'
+      response_error = 'Release gate is not approved.'
+      result = @{
+        isApproved = $false
+        reason = 'packageNameApproved'
+        reviewHub = @{ statusCode = 503; isPackageNameApproved = $false }
+        apiView = @{ statusCode = 201; packageNameApproved = $true }
+      }
+    } | ConvertTo-Json -Depth 10 -Compress
+
+    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash
+  }
+
+  It 'rejects incomplete package review classification' {
+    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
+    $packageInfo.PSObject.Properties.Remove('IsNewSdk')
+    $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
+    { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash } |
+      Should -Throw '*Boolean IsNewSdk*'
   }
 
   It 'surfaces operational CLI errors instead of treating them as approval denials' {
@@ -183,6 +265,76 @@ Describe 'Go release approval' {
 
     { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' } |
       Should -Throw '*approval service unavailable*'
+  }
+
+  It 'surfaces CLI errors when a result is absent' {
+    $global:AzSdkExitCode = 1
+    $global:AzSdkResponse = '{"operation_status":"Failed","response_error":"credential unavailable"}'
+    { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' } |
+      Should -Throw '*credential unavailable*'
+  }
+
+  It 'includes captured CLI output and exit code when JSON is malformed' {
+    $global:AzSdkExitCode = 7
+    $global:AzSdkResponse = 'unexpected CLI failure'
+    { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' } |
+      Should -Throw '*exit code 7*unexpected CLI failure*'
+  }
+
+  It 'does not treat failed backend queries as a completed denial for an exempt package' {
+    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
+    $packageInfo.SdkType = 'mgmt'
+    $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
+    $global:AzSdkExitCode = 1
+    $global:AzSdkResponse = @{
+      operation_status = 'Failed'
+      response_error = 'Both services unavailable'
+      result = @{
+        isApproved = $false
+        reason = 'queryFailed'
+        reviewHub = @{ statusCode = 503; isPackageNameApproved = $false }
+        apiView = @{ statusCode = 503; packageNameApproved = $false }
+      }
+    } | ConvertTo-Json -Depth 10 -Compress
+    { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash } |
+      Should -Throw '*Both services unavailable*'
+  }
+}
+
+Describe 'APIView revision submission' {
+  It 'defers approval in Analyze without suppressing revision submission' {
+    $scripts = Join-Path $TestDrive 'eng/scripts'
+    $commonScripts = Join-Path $TestDrive 'eng/common/scripts'
+    New-Item -ItemType Directory -Force -Path $scripts, $commonScripts | Out-Null
+    Copy-Item (Join-Path $repoRoot 'eng/scripts/apiview-helpers.ps1') $scripts
+    @'
+$IsApiviewStatusCheckRequiredFn = 'Get-go-ApiviewStatusCheckRequirement'
+function Get-AllPackageInfoFromRepo($ServiceDirectory) {
+  [PSCustomObject]@{ Name = 'sdk/service/example' }
+}
+'@ | Set-Content (Join-Path $commonScripts 'common.ps1')
+    @'
+param($ArtifactList, $ArtifactPath, $SourceBranch, $DefaultBranch, $ConfigFileDir, $RepoName, $BuildId, $MarkPackageAsShipped)
+. (Join-Path $PSScriptRoot common.ps1)
+$global:ApiViewTestRequired = if (Test-Path "Function:$IsApiviewStatusCheckRequiredFn") {
+  & $IsApiviewStatusCheckRequiredFn $ArtifactList[0]
+} else { $true }
+if ($global:ApiViewTestError) { Write-Error 'APIView upload failed' }
+'@ | Set-Content (Join-Path $commonScripts 'Create-APIReview.ps1')
+    . (Join-Path $scripts 'apiview-helpers.ps1')
+    $global:ApiViewTestError = $false
+    $arguments = @{
+      ServiceDirectory = 'service/example'; ArtifactPath = 'artifact'; SourceBranch = 'main'
+      DefaultBranch = 'main'; ConfigFileDir = 'info'
+    }
+    New-APIViewFromCI @arguments
+    $global:ApiViewTestRequired | Should -BeTrue
+    New-APIViewFromCI @arguments -DeferApprovalToRelease $true
+    $global:ApiViewTestRequired | Should -BeFalse
+    $global:ApiViewTestError = $true
+    { New-APIViewFromCI @arguments -DeferApprovalToRelease $true } | Should -Throw '*APIView upload failed*'
+    $analyze = Get-Content (Join-Path $repoRoot 'eng/pipelines/templates/steps/analyze.yml') -Raw
+    $analyze | Should -Match '-DeferApprovalToRelease \$true'
   }
 }
 

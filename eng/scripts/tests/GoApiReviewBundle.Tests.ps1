@@ -37,6 +37,8 @@ $global:LASTEXITCODE = 0
       Name = 'sdk/service/example'
       Version = '1.2.3-beta.1'
       ReleaseStatus = '2026-01-01'
+      SdkType = 'client'
+      IsNewSdk = $true
     } | ConvertTo-Json | Set-Content -Path $packageInfoFile
   }
 
@@ -70,5 +72,22 @@ $global:LASTEXITCODE = 0
   It 'rejects package paths outside the SDK' {
     { & $exportScript -SourceRoot $sourceRoot -PackageName 'sdk/../example' `
         -OutputDirectory $outputDirectory -ApigenPath $apigen } | Should -Throw '*repository-relative SDK module path*'
+  }
+
+  It 'does not generate a hash for an exempt <SdkType> package' -TestCases @(
+    @{ SdkType = 'eng'; Name = 'eng/tools/generator'; IsNewSdk = $true }
+    @{ SdkType = 'mgmt'; Name = 'sdk/resourcemanager/example/armexample'; IsNewSdk = $true }
+    @{ SdkType = 'client'; Name = 'sdk/service/example'; IsNewSdk = $false }
+  ) {
+    param($SdkType, $Name, $IsNewSdk)
+    $info = Get-Content -Raw $packageInfoFile | ConvertFrom-Json
+    $info.Name = $Name
+    $info.SdkType = $SdkType
+    $info.IsNewSdk = $IsNewSdk
+    $info | ConvertTo-Json | Set-Content $packageInfoFile
+    & $setHashScript -PackageInfoFile $packageInfoFile -SourceRoot $sourceRoot `
+      -ApigenPath (Join-Path $testRoot 'nonexistent-apigen') -OutputDirectory $outputDirectory
+    (Get-Content -Raw $packageInfoFile | ConvertFrom-Json).PSObject.Properties['ApiHash'] | Should -BeNullOrEmpty
+    Test-Path $outputDirectory | Should -BeFalse
   }
 }

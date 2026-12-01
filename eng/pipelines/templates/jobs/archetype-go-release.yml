@@ -167,12 +167,35 @@ stages:
               filePath: ./eng/scripts/validate_go_mod_major_version.ps1
               arguments: '${{ parameters.ServiceDirectory }}'
               pwsh: true
+          - pwsh: |
+              $ErrorActionPreference = 'Stop'
+              . (Join-Path $env:SOURCE_DIRECTORY 'eng/scripts/GoApiReviewPolicy.ps1')
+              $packageInfo = Get-Content -LiteralPath $env:PACKAGE_INFO_FILE -Raw | ConvertFrom-Json -ErrorAction Stop
+              $required = Test-GoApiReviewRequired $packageInfo
+              Write-Host "API review required for $($packageInfo.Name): $required"
+              Write-Host "##vso[task.setvariable variable=GoApiReviewRequired]$($required.ToString().ToLowerInvariant())"
+            displayName: Determine Go API review requirement
+            condition: >-
+              and(
+                succeeded(),
+                eq(variables['System.TeamProject'], 'internal'),
+                not(
+                  and(
+                    eq(variables['Skip.CheckPackageApproval'], 'true'),
+                    eq(variables['IsRequesterAuthorizedToSkipApiReview'], 'true')
+                  )
+                )
+              )
+            env:
+              SOURCE_DIRECTORY: $(Build.SourcesDirectory)
+              PACKAGE_INFO_FILE: $(GoReleasePackageInfoFile)
           - template: /eng/pipelines/templates/steps/use-apigen-go.yml
             parameters:
               Condition: >-
                 and(
                   succeeded(),
                   eq(variables['System.TeamProject'], 'internal'),
+                  eq(variables['GoApiReviewRequired'], 'true'),
                   not(
                     and(
                       eq(variables['Skip.CheckPackageApproval'], 'true'),
@@ -200,6 +223,7 @@ stages:
               and(
                 succeeded(),
                 eq(variables['System.TeamProject'], 'internal'),
+                eq(variables['GoApiReviewRequired'], 'true'),
                 not(
                   and(
                     eq(variables['Skip.CheckPackageApproval'], 'true'),

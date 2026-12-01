@@ -15,6 +15,7 @@ param(
 
 Set-StrictMode -Version 3
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot GoApiReviewPolicy.ps1)
 
 $packageInfo = Get-Content -LiteralPath $PackageInfoFile -Raw | ConvertFrom-Json -ErrorAction Stop
 foreach ($field in @('Name', 'Version', 'ReleaseStatus')) {
@@ -25,6 +26,10 @@ foreach ($field in @('Name', 'Version', 'ReleaseStatus')) {
 }
 if ($packageInfo.ReleaseStatus -eq 'Unreleased') {
   throw "Package $($packageInfo.Name) is not marked for release."
+}
+if (-not (Test-GoApiReviewRequired $packageInfo)) {
+  Write-Host "API review is not required for $($packageInfo.Name)."
+  return
 }
 
 $bundle = & (Join-Path $PSScriptRoot 'Export-GoApiReviewBundle.ps1') `

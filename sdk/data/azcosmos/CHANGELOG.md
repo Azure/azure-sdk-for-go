@@ -8,6 +8,8 @@
 
 ### Breaking Changes
 
+* Cosmos DB requests always send the formatted SDK `User-Agent`, replacing request-level overrides. Setting `Telemetry.Disabled` still omits `ApplicationID`, but no longer removes the SDK identifier, Go version, or OS.
+
 ### Bugs Fixed
 
 ### Other Changes

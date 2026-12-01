@@ -76,6 +76,8 @@ Telemetry collection is on by default.
 
 To opt out, you can disable telemetry at client and credential construction. Set `Disabled` to true in `ClientOptions.Telemetry`. This will disable telemetry for all methods in the client. Do this for every new client and credential created.
 
+The [Azure Cosmos DB client](sdk/data/azcosmos/README.md#user-agent) still sends its SDK identifier, Go version, and OS in `User-Agent` when `Telemetry.Disabled` is set. It omits the optional `ApplicationID`.
+
 The example below uses the `azblob` module. In your code, you can replace `azblob` with the package you are using.
 
 ```go

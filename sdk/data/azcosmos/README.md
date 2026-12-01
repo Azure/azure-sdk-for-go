@@ -61,6 +61,10 @@ azlog.SetListener(func(event azlog.Event, s string) {
 azlog.SetEvents(azlog.EventRequest, azlog.EventResponse, azlog.EventRetryPolicy, azlog.EventResponseError) 
 ```
 
+#### User-Agent
+
+The client sends `azsdk-go-azcosmos/<version> (<Go version>; <OS>)` on Cosmos DB requests, including endpoint discovery and retries. With telemetry enabled, `Telemetry.ApplicationID` adds a prefix: spaces become `/`, and the prefix is limited to 24 bytes. `Telemetry.Disabled` omits this prefix but does not suppress the SDK `User-Agent`. Request-level `User-Agent` overrides do not replace the Cosmos value.
+
 ## Examples
 
 The following section provides several code snippets covering some of the most common Azure Cosmos DB NoSQL API tasks, including:

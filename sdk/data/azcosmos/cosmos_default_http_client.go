@@ -7,7 +7,11 @@ import (
 	"crypto/tls"
 	"net"
 	"net/http"
+	"strings"
 	"time"
+
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/telemetry"
 )
 
 const (
@@ -88,4 +92,62 @@ func newDefaultCosmosHTTPClient() *http.Client {
 		Transport: transport,
 		Timeout:   defaultHTTPRoundTripTimeout,
 	}
+}
+
+// withCosmosTransport configures the transport shared by the operation and
+// endpoint-discovery pipelines without mutating the caller's options.
+func withCosmosTransport(options *ClientOptions) *ClientOptions {
+	var configured ClientOptions
+	if options != nil {
+		configured = *options
+	}
+	transport := configured.Transport
+	if transport == nil {
+		transport = defaultCosmosHTTPClient
+	}
+	userAgent := telemetry.Format("azcosmos", serviceLibVersion)
+	if appID := configured.Telemetry.ApplicationID; appID != "" && !configured.Telemetry.Disabled {
+		// Match azcore's ApplicationID normalization without taking a new module dependency.
+		appID = strings.ReplaceAll(appID, " ", "/")
+		if len(appID) > 24 {
+			appID = appID[:24]
+		}
+		userAgent = appID + " " + userAgent
+	}
+	configured.Transport = &cosmosTransport{transport: transport, userAgent: userAgent}
+	return &configured
+}
+
+type cosmosTransport struct {
+	transport policy.Transporter
+	userAgent string
+}
+
+func (t *cosmosTransport) Do(req *http.Request) (*http.Response, error) {
+	const header = "User-Agent"
+	values := req.Header[header]
+	matches := len(values) == 1 && values[0] == t.userAgent
+	if matches {
+		for key := range req.Header {
+			if key != header && strings.EqualFold(key, header) {
+				matches = false
+				break
+			}
+		}
+	}
+	if !matches {
+		// Request-scoped headers run after telemetry; apply the Cosmos value
+		// here without changing the request retained by the retry pipeline.
+		req = req.Clone(req.Context())
+		if req.Header == nil {
+			req.Header = make(http.Header)
+		}
+		for key := range req.Header {
+			if key != header && strings.EqualFold(key, header) {
+				delete(req.Header, key)
+			}
+		}
+		req.Header.Set(header, t.userAgent)
+	}
+	return t.transport.Do(req)
 }

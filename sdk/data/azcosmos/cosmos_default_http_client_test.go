@@ -4,13 +4,19 @@
 package azcosmos
 
 import (
+	"context"
 	"crypto/tls"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"runtime"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -92,31 +98,117 @@ func TestDefaultCosmosHTTPClient_Protocols(t *testing.T) {
 	}
 }
 
-func TestWithDefaultTransport_NilOptions(t *testing.T) {
-	got := withDefaultTransport(nil)
+func TestWithCosmosTransport_NilOptions(t *testing.T) {
+	got := withCosmosTransport(nil)
 	require.NotNil(t, got)
-	require.Same(t, defaultCosmosHTTPClient, got.Transport)
+	transport, ok := got.Transport.(*cosmosTransport)
+	require.True(t, ok)
+	require.Same(t, defaultCosmosHTTPClient, transport.transport)
 }
 
-func TestWithDefaultTransport_NoTransportSet(t *testing.T) {
-	in := &ClientOptions{
-		EnableContentResponseOnWrite: true,
-	}
-	got := withDefaultTransport(in)
-	require.NotSame(t, in, got, "expected withDefaultTransport to clone options")
-	require.Nil(t, in.Transport, "caller-supplied options must not be mutated")
-	require.Same(t, defaultCosmosHTTPClient, got.Transport)
-	require.True(t, got.EnableContentResponseOnWrite)
-}
-
-func TestWithDefaultTransport_PreservesCallerTransport(t *testing.T) {
+func TestWithCosmosTransport_PreservesCallerOptions(t *testing.T) {
 	srv, close := mock.NewServer()
 	defer close()
 
 	in := &ClientOptions{
-		ClientOptions: azcore.ClientOptions{Transport: srv},
+		ClientOptions:                azcore.ClientOptions{Transport: srv},
+		EnableContentResponseOnWrite: true,
 	}
-	got := withDefaultTransport(in)
-	require.Same(t, in, got, "expected withDefaultTransport to return same options when Transport is provided")
-	require.Same(t, srv, got.Transport)
+	got := withCosmosTransport(in)
+	require.NotSame(t, in, got)
+	require.Same(t, srv, in.Transport)
+	transport, ok := got.Transport.(*cosmosTransport)
+	require.True(t, ok)
+	require.Same(t, srv, transport.transport)
+	require.True(t, got.EnableContentResponseOnWrite)
+}
+
+func TestCosmosUserAgent(t *testing.T) {
+	operatingSystem := runtime.GOOS
+	if operatingSystem == "windows" {
+		operatingSystem = os.Getenv("OS")
+	}
+	sdkUserAgent := fmt.Sprintf("azsdk-go-azcosmos/%s (%s; %s)", serviceLibVersion, runtime.Version(), operatingSystem)
+	for _, tt := range []struct {
+		name       string
+		http2      bool
+		disable    bool
+		appID      string
+		wantPrefix string
+		override   []string
+		retry      bool
+	}{
+		{name: "default"},
+		{
+			name: "normalized application ID", http2: true,
+			appID: "my cosmos 0123456789ABCDE", wantPrefix: "my/cosmos/0123456789ABCD ",
+			override: []string{"custom agent", "second agent"},
+		},
+		{
+			name: "disabled telemetry with empty override and retry", http2: true,
+			disable: true, appID: "not sent", override: []string{""}, retry: true,
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			var discoveryAttempts, operationAttempts atomic.Int32
+			server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				assert.Equal(t, []string{tt.wantPrefix + sdkUserAgent}, r.Header.Values("User-Agent"))
+				if tt.http2 {
+					assert.Equal(t, 2, r.ProtoMajor)
+				}
+				w.Header().Set("Content-Type", "application/json")
+				switch r.URL.Path {
+				case "/":
+					if discoveryAttempts.Add(1) == 1 && tt.retry {
+						w.WriteHeader(http.StatusInternalServerError)
+					}
+					_, err := w.Write([]byte(`{}`))
+					assert.NoError(t, err)
+				case "/dbs/db":
+					operationAttempts.Add(1)
+					_, err := w.Write([]byte(`{"id":"db"}`))
+					assert.NoError(t, err)
+				default:
+					t.Errorf("unexpected Cosmos request to %s", r.URL.Path)
+					w.WriteHeader(http.StatusBadRequest)
+				}
+			}))
+			server.EnableHTTP2 = tt.http2
+			var options *ClientOptions
+			if tt.http2 {
+				server.StartTLS()
+				options = &ClientOptions{ClientOptions: azcore.ClientOptions{
+					Transport: server.Client(),
+					Telemetry: policy.TelemetryOptions{ApplicationID: tt.appID, Disabled: tt.disable},
+					Retry:     policy.RetryOptions{MaxRetries: 1, RetryDelay: time.Millisecond},
+				}}
+			} else {
+				server.Start()
+			}
+			t.Cleanup(server.Close)
+			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+			defer cancel()
+			if tt.override != nil {
+				ctx = policy.WithHTTPHeader(ctx, http.Header{"User-Agent": tt.override})
+			}
+			credential, err := NewKeyCredential("a2V5")
+			require.NoError(t, err)
+			client, err := NewClientWithKey(server.URL, credential, options)
+			require.NoError(t, err)
+			t.Cleanup(client.Close)
+
+			_, err = client.gem.GetAccountProperties(ctx)
+			require.NoError(t, err)
+			if tt.retry {
+				assert.EqualValues(t, 2, discoveryAttempts.Load())
+			} else {
+				assert.EqualValues(t, 1, discoveryAttempts.Load())
+			}
+			db, err := client.NewDatabase("db")
+			require.NoError(t, err)
+			_, err = db.Read(ctx, nil)
+			require.NoError(t, err)
+			assert.EqualValues(t, 1, operationAttempts.Load())
+		})
+	}
 }

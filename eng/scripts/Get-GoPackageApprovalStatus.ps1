@@ -41,7 +41,7 @@ if ($packageInfoPaths.Count -eq 0) {
     throw "At least one package-info file is required."
 }
 
-Confirm-AzSdkCliMinimumVersion $AzSdkExePath ([version] "0.6.55")
+$cliVersionConfirmed = $false
 $failures = @()
 foreach ($packageInfoFile in $packageInfoPaths) {
     try {
@@ -62,13 +62,20 @@ foreach ($packageInfoFile in $packageInfoPaths) {
             throw "Package-info file does not contain a package Version."
         }
         $requiresApiReview = Test-GoApiReviewRequired $packageInfo
-        if ($RequireApiHash -and $requiresApiReview -and $apiHash -cnotmatch '^[0-9a-f]{64}$') {
-            throw "Package-info file does not contain a valid API hash."
-        }
-
         $version = [AzureEngSemanticVersion]::ParseVersionString($packageVersion)
         if ($null -eq $version) {
             throw "Package version '$packageVersion' is not a valid semantic version."
+        }
+        if (-not $requiresApiReview) {
+            Write-Host "API review is not required for $packageName $packageVersion."
+            continue
+        }
+        if ($RequireApiHash -and $apiHash -cnotmatch '^[0-9a-f]{64}$') {
+            throw "Package-info file does not contain a valid API hash."
+        }
+        if (-not $cliVersionConfirmed) {
+            Confirm-AzSdkCliMinimumVersion $AzSdkExePath ([version] "0.6.55")
+            $cliVersionConfirmed = $true
         }
 
         $arguments = @(
@@ -154,11 +161,6 @@ foreach ($packageInfoFile in $packageInfoPaths) {
             continue
         }
 
-        if (-not $requiresApiReview) {
-            Write-Host "API review is not required for $packageName $packageVersion."
-            continue
-        }
-
         $apiViewNameApproved = $response.result.PSObject.Properties["apiView"] -and
             $null -ne $response.result.apiView -and
             $response.result.apiView.PSObject.Properties["packageNameApproved"] -and
@@ -174,7 +176,8 @@ foreach ($packageInfoFile in $packageInfoPaths) {
             continue
         }
 
-        throw "Package $packageName $packageVersion is not approved for release."
+        $reasonDescription = if ([string]::IsNullOrWhiteSpace($reason)) { "" } else { " (reason: $reason)" }
+        throw "Package $packageName $packageVersion is not approved for release$reasonDescription."
     }
     catch {
         Write-Error "Package approval failed for ${packageInfoFile}: $($_.Exception.Message)" -ErrorAction Continue

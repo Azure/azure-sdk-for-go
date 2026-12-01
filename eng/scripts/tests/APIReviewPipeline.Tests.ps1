@@ -5,6 +5,7 @@ BeforeAll {
   function global:azsdk {
     param([Parameter(ValueFromRemainingArguments = $true)] [object[]] $Arguments)
     if ($Arguments.Count -eq 1 -and $Arguments[0] -eq '--version') {
+      $global:AzSdkVersionRequests++
       $global:LASTEXITCODE = 0
       return $global:AzSdkVersion
     }
@@ -22,7 +23,7 @@ BeforeAll {
 
 AfterAll {
   Remove-Item Function:\azsdk -ErrorAction SilentlyContinue
-  Remove-Variable AzSdkArguments, AzSdkResponse, AzSdkExitCode, AzSdkVersion, LanguageShort, ApiViewTestRequired, ApiViewTestError -Scope Global -ErrorAction SilentlyContinue
+  Remove-Variable AzSdkArguments, AzSdkResponse, AzSdkExitCode, AzSdkVersion, AzSdkVersionRequests, LanguageShort, ApiViewTestRequired, ApiViewTestError -Scope Global -ErrorAction SilentlyContinue
 }
 
 Describe 'Go release approval' {
@@ -43,6 +44,7 @@ Describe 'Go release approval' {
     $global:AzSdkArguments = @()
     $global:AzSdkExitCode = $null
     $global:AzSdkVersion = '0.6.55'
+    $global:AzSdkVersionRequests = 0
   }
 
   It 'rejects CLI versions without Hub package-name approval support' {
@@ -93,8 +95,14 @@ Describe 'Go release approval' {
       result = @{ isApproved = $false; finalSource = 'reviewHub'; reason = $Reason }
     } | ConvertTo-Json -Compress
     { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' } |
-      Should -Throw '*not approved for release*'
+      Should -Throw "*not approved for release*reason: $Reason*"
     $global:AzSdkArguments | Should -Not -Contain '--api-hash'
+  }
+
+  It 'reports a denial when no reason is returned' {
+    $global:AzSdkResponse = '{"operation_status":"Succeeded","result":{"isApproved":false}}'
+    { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' } |
+      Should -Throw '*not approved for release.*'
   }
 
   It 'allows a prerelease with an approved package name while API approval is pending' {
@@ -170,26 +178,7 @@ Describe 'Go release approval' {
       Should -Throw '*not approved for release*'
   }
 
-  It 'preserves the API approval exemption for management packages' {
-    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
-    $packageInfo.SdkType = 'mgmt'
-    $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
-    $global:AzSdkResponse = @{
-      operation_status = 'Succeeded'
-      result = @{
-        isApproved = $false
-        finalSource = 'reviewHub'
-        reason = 'missingApproval'
-        reviewHub = @{ isPackageNameApproved = $false }
-        apiView = @{ isApproved = $false; packageNameApproved = $false; reason = 'packageNamePending' }
-      }
-    } | ConvertTo-Json -Compress
-
-    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash
-    $global:AzSdkArguments | Should -Not -Contain '--api-hash'
-  }
-
-  It 'permits an exempt <SdkType> package without a hash after a completed CLI denial' -TestCases @(
+  It 'skips the CLI and hash for an exempt <SdkType> package' -TestCases @(
     @{ SdkType = 'eng'; Name = 'eng/tools/generator'; IsNewSdk = $true }
     @{ SdkType = 'mgmt'; Name = 'sdk/resourcemanager/example/armexample'; IsNewSdk = $true }
     @{ SdkType = 'client'; Name = 'sdk/service/example'; IsNewSdk = $false }
@@ -200,19 +189,23 @@ Describe 'Go release approval' {
     $packageInfo.SdkType = $SdkType
     $packageInfo.IsNewSdk = $IsNewSdk
     $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
-    $global:AzSdkExitCode = 1
-    $global:AzSdkResponse = @{
-      operation_status = 'Failed'
-      response_error = 'Release gate is not approved.'
-      result = @{
-        isApproved = $false
-        reason = 'packageNameNotApproved'
-        reviewHub = @{ statusCode = 200; isPackageNameApproved = $false }
-      }
-    } | ConvertTo-Json -Depth 10 -Compress
+    $missingExecutable = Join-Path $testRoot 'missing-azsdk'
+    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath $missingExecutable -RequireApiHash
+    $global:AzSdkVersionRequests | Should -Be 0
+  }
 
-    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash
-    $global:AzSdkArguments | Should -Not -Contain '--api-hash'
+  It 'still checks a required package when the preceding package is exempt' {
+    $exemptFile = Join-Path $testRoot 'management.json'
+    @{
+      Name = 'sdk/resourcemanager/example/armexample'; Version = '1.2.3'
+      SdkType = 'mgmt'; IsNewSdk = $true; ReleaseStatus = '2026-01-01'
+    } | ConvertTo-Json | Set-Content $exemptFile
+    $global:AzSdkResponse = '{"operation_status":"Succeeded","result":{"isApproved":false,"reason":"packageNameNotApproved"}}'
+
+    { & $approvalScript -PackageInfoFiles @($exemptFile, $packageInfoFile) -AzSdkExePath 'azsdk' } |
+      Should -Throw '*reason: packageNameNotApproved*'
+    $global:AzSdkVersionRequests | Should -Be 1
+    ($global:AzSdkArguments -join '|') | Should -Match '\-\-package-name\|sdk/service/example'
   }
 
   It 'allows a Hub-only approved prerelease using the real denial envelope' {
@@ -289,10 +282,7 @@ Describe 'Go release approval' {
       Should -Throw '*exit code 7*unexpected CLI failure*'
   }
 
-  It 'does not treat failed backend queries as a completed denial for an exempt package' {
-    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
-    $packageInfo.SdkType = 'mgmt'
-    $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
+  It 'does not treat failed backend queries as a completed denial for a required package' {
     $global:AzSdkExitCode = 1
     $global:AzSdkResponse = @{
       operation_status = 'Failed'
@@ -304,7 +294,7 @@ Describe 'Go release approval' {
         apiView = @{ statusCode = 503; packageNameApproved = $false }
       }
     } | ConvertTo-Json -Depth 10 -Compress
-    { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash } |
+    { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' } |
       Should -Throw '*Both services unavailable*'
   }
 }
@@ -362,5 +352,13 @@ Describe 'Go release pipeline' {
     $tag | Should -BeGreaterThan $approval
     $tag | Should -BeGreaterThan $otherTriggers
     ([regex]::Matches($template.Substring($prepareHash, $tag - $prepareHash), '-RequireApiHash')).Count | Should -Be 2
+    $install = $template.IndexOf('/steps/install-azsdk-cli.yml', $prepareHash)
+    foreach ($section in @(
+      $template.Substring($install, $approval - $install)
+      $template.Substring($approval, $otherTriggers - $approval)
+      $template.Substring($otherTriggers, $tag - $otherTriggers)
+    )) {
+      $section | Should -Match "eq\(variables\['GoApiReviewRequired'\], 'true'\)"
+    }
   }
 }

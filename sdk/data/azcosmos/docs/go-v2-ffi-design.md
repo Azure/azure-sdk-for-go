@@ -114,13 +114,13 @@ sequenceDiagram
     ABI->>ABI: Copy request, retain native references
     ABI-->>Go: Operation handle or immediate rejection
     ABI->>Driver: Spawn asynchronous execution
-    Note over Go,Driver: Go caller waits on a channel; Rust owns retries and I/O
+    Note over Go,Driver: Go caller waits on a channel. Rust owns retries and I/O
     Driver-->>ABI: Final response or error
     ABI->>CQ: Publish completion
     Reactor->>CQ: Wait and drain a batch
     CQ-->>Reactor: Completion with cookie and borrowed payload views
     Reactor-->>Go: Transfer exclusive completion ownership
-    Go->>Go: Copy body, metadata, diagnostics; free native backing
+    Go->>Go: Copy body, metadata, and diagnostics, then free native backing
     Go-->>App: ItemResponse or zero response and error
 ```
 

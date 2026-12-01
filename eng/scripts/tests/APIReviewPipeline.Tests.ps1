@@ -6,7 +6,7 @@ BeforeAll {
     param([Parameter(ValueFromRemainingArguments = $true)] [object[]] $Arguments)
     if ($Arguments.Count -eq 1 -and $Arguments[0] -eq '--version') {
       $global:LASTEXITCODE = 0
-      return '0.6.38'
+      return $global:AzSdkVersion
     }
     $global:AzSdkArguments = @($Arguments)
     if ($null -ne $global:AzSdkExitCode) {
@@ -22,7 +22,7 @@ BeforeAll {
 
 AfterAll {
   Remove-Item Function:\azsdk -ErrorAction SilentlyContinue
-  Remove-Variable AzSdkArguments, AzSdkResponse, AzSdkExitCode, LanguageShort, ApiViewTestRequired, ApiViewTestError -Scope Global -ErrorAction SilentlyContinue
+  Remove-Variable AzSdkArguments, AzSdkResponse, AzSdkExitCode, AzSdkVersion, LanguageShort, ApiViewTestRequired, ApiViewTestError -Scope Global -ErrorAction SilentlyContinue
 }
 
 Describe 'Go release approval' {
@@ -42,6 +42,14 @@ Describe 'Go release approval' {
     $global:LanguageShort = 'go'
     $global:AzSdkArguments = @()
     $global:AzSdkExitCode = $null
+    $global:AzSdkVersion = '0.6.55'
+  }
+
+  It 'rejects CLI versions without Hub package-name approval support' {
+    $global:AzSdkVersion = '0.6.54'
+    { & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' } |
+      Should -Throw '*version 0.6.55 or later is required*'
+    $global:AzSdkArguments | Should -BeNullOrEmpty
   }
 
   It 'accepts APIView approval without an API hash' {

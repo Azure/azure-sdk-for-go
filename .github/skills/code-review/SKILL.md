@@ -33,9 +33,18 @@ Before writing any comment, run through this gate. If any item applies, stay sil
    Files that are generated but intentionally hand-maintained, such as `version.go`, omit this marker so their
    version const can be updated; treat them as regular editable code.
 
-   **The one exception is acronym casing** (see "Naming and file conventions" below). Go uppercases acronyms in exported identifiers while most other languages don't, so these are routinely missed upstream. Flag them on generated code too, for types, struct fields, methods, enum/constant member names, **and function parameters** — `userId string` should be `userID string`. Parameters aren't public surface, but leaving them inconsistent looks sloppy and spreads.
+   **The one exception is acronym casing** (see "Naming and file conventions" below). Go uppercases acronyms
+   in exported identifiers while most other languages don't, so these are routinely missed upstream. Flag
+   them on generated code too, for types, struct fields, methods, enum/constant member names, **and function
+   parameters** — `userId string` should be `userID string`. Parameters aren't public surface, but leaving
+   them inconsistent looks sloppy and spreads.
 
-   Before flagging acronym casing on generated code, apply the ordered checks in `.github/instructions/go-code.instructions.md` (Rule 7): preserve shipped names (including previews), follow related names/Go overrides, and only then uppercase confirmed acronyms in unshipped names. Propose upstream `@@clientName(..., "...", "go")` overrides on real TypeSpec declarations (not synthesized targets) while keeping wire values unchanged; never suggest editing generated files directly.
+   Before flagging acronym casing on generated code, apply the ordered checks in
+   `.github/instructions/go-code.instructions.md` (Rule 7): preserve shipped names (including previews; treat
+   an identifier added on a `+` line of a generated file as unshipped unless releases or the diff show it
+   already shipped), follow related names/Go overrides, and only then uppercase acronyms in other new names.
+   Propose upstream `@@clientName(..., "...", "go")` overrides on real TypeSpec declarations (not synthesized
+   targets) while keeping wire values unchanged; never suggest editing generated files directly.
 
    Raise casing as a low-priority `nit:` (see "Comment style"), and **consolidate**: one comment per file listing
    the identifiers, never one comment per occurrence. A spec-wide casing slip can touch dozens of lines, and a

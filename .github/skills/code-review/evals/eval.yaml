@@ -8,10 +8,10 @@ tags:
   type: ci-gate
 
 defaults:
-  runs: 1
+  runs: 3
   timeout: "120s"
   model: gpt-6.1-sol
-  judge_model: gpt-6.1-sol
+  judge_model: claude-opus-4.6
   executor: copilot-sdk
 
 scoring:

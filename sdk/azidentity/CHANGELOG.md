@@ -14,7 +14,8 @@
   capabilities reporting KeyGuard support. Without the import, on a known unsupported host, or
   when the credential's transport can't present a binding certificate (for example, a wrapping
   `http.RoundTripper`), ordinary bearer acquisition is preserved. Selected attestation failures
-  aren't downgraded.
+  aren't downgraded. When discovery on Windows reports a possibly transient key failure, the
+  bearer token is refreshed within 5 minutes so PoP can be selected once the host recovers.
   When the module is imported, `DefaultAzureCredential` uses MSAL's IMDS discovery for its
   initial managed identity probe, with a 10-second timeout to allow for binding key provisioning.
 - `ManagedIdentityCredentialOptions.DisableMTLSPoP` opts a managed identity credential out of

@@ -111,6 +111,8 @@ tokens whenever PoP isn't possible: on hosts without KeyGuard support, when PoP 
 a transport can't present the binding certificate (see below). Requests succeed either way, and
 there's no option to require PoP. To confirm PoP is in use, check the `azcore/log` output, which
 explains transport-related cases, or inspect `AccessToken.BindingCertificate` on direct token requests.
+On Windows, when capability discovery reports a key failure that may be transient, the bearer token
+is refreshed within 5 minutes so the credential can check again whether PoP is possible.
 
 The target resource must support certificate-bound tokens. Updated Key Vault clients
 automatically signal PoP support, so ordinary Key Vault client construction

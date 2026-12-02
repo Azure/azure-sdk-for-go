@@ -272,6 +272,52 @@ func TestManagedIdentityCredential_BindingCertificate(t *testing.T) {
 	}
 }
 
+func TestManagedIdentityCredential_BindingRecheck(t *testing.T) {
+	before := keyGuardOS
+	defer func() { keyGuardOS = before }()
+	now := time.Now()
+	for _, tc := range []struct {
+		name                           string
+		keyGuardOS, requestPoP, capped bool
+		strength                       managedidentity.MtlsBindingStrength
+		reason                         string
+		refreshOn                      time.Time
+	}{
+		{name: "possibly transient failure", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", refreshOn: now.Add(time.Hour), capped: true},
+		{name: "no RefreshOn", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", capped: true},
+		{name: "earlier RefreshOn", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", refreshOn: now.Add(time.Minute)},
+		{name: "no ErrorReason", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, refreshOn: now.Add(time.Hour)},
+		{name: "not Windows", requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", refreshOn: now.Add(time.Hour)},
+		{name: "PoP not requested", keyGuardOS: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", refreshOn: now.Add(time.Hour)},
+		{name: "KeyGuard", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthKeyGuard, reason: "unrelated", refreshOn: now.Add(time.Hour)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			keyGuardOS = tc.keyGuardOS
+			c, err := NewManagedIdentityCredential(nil)
+			require.NoError(t, err)
+			c.mic.attestationAvailable = func() bool { return true }
+			ar := managedidentity.AuthResult{AccessToken: tokenValue, ExpiresOn: now.Add(2 * time.Hour)}
+			ar.Metadata.RefreshOn = tc.refreshOn
+			c.mic.msalClient = fakeManagedIdentityClient{
+				ar: ar,
+				capabilities: func(context.Context) (managedidentity.Capabilities, error) {
+					return managedidentity.Capabilities{
+						Source: managedidentity.DefaultToIMDS, MaxSupportedBindingStrength: tc.strength, ErrorReason: tc.reason,
+					}, nil
+				},
+			}
+			token, err := c.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{t.Name()}, EnableMTLSPoP: tc.requestPoP})
+			require.NoError(t, err)
+			if tc.capped {
+				assert.WithinDuration(t, time.Now().Add(bindingRecheckInterval), token.RefreshOn, 5*time.Second)
+			} else {
+				assert.Equal(t, tc.refreshOn.UTC(), token.RefreshOn)
+			}
+			assert.Equal(t, ar.ExpiresOn.UTC(), token.ExpiresOn, "the cap mustn't change the token's expiration")
+		})
+	}
+}
+
 func TestManagedIdentityCredential_CapabilityFailure(t *testing.T) {
 	for _, chained := range []bool{false, true} {
 		for _, expected := range []error{errors.New("discovery failed"), context.Canceled, context.DeadlineExceeded, nil} {

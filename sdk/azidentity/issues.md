@@ -43,7 +43,7 @@ Each entry records the problem, the evidence, a proposed resolution, and its sta
 | [AZI-4](#azi-4-unreachable-and-redundant-checks-in-gettoken) | azidentity | Unreachable and redundant checks in GetToken | P2 | Fixed |
 | [AZI-5](#azi-5-designmd-ships-in-the-module) | azidentity | design.md ships in the module | P1 | Open |
 | [AZI-6](#azi-6-attestation-module-doesnt-isolate-native-code) | azidentity | Attestation module doesn't isolate native code | — | Won't fix |
-| [AZI-7](#azi-7-transient-keyguard-failure-selects-bearer-for-the-tokens-lifetime) | azidentity | Transient KeyGuard failure selects bearer for the token's lifetime | P2 | Deferred |
+| [AZI-7](#azi-7-transient-keyguard-failure-selects-bearer-for-the-tokens-lifetime) | azidentity | Transient KeyGuard failure selects bearer for the token's lifetime | P2 | Fixed (mitigated) |
 | [AZI-8](#azi-8-retained-client-options-share-the-callers-slices) | azidentity | Retained client options share the caller's slices | P2 | Fixed |
 | [KV-1](#kv-1-tenant-denial-detection-depends-on-error-text) | keyvault | Tenant-denial detection depends on error text | — | Won't fix |
 | [KV-2](#kv-2-extra-bearer-acquisition-after-tenant-denial) | keyvault | Extra bearer acquisition after tenant denial | — | Won't fix |
@@ -629,7 +629,7 @@ The DLL is loaded only when an attested acquisition actually runs.
 
 ### AZI-7: Transient KeyGuard failure selects bearer for the token's lifetime
 
-**Priority:** P2 · **Status:** Deferred ([AzureAD/microsoft-authentication-library-for-go#694](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/694))
+**Priority:** P2 · **Status:** Fixed (mitigated; [AzureAD/microsoft-authentication-library-for-go#694](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/694) tracks the proper fix)
 
 Found by Copilot code review on #28119.
 When PoP is requested, `managedIdentityClient.GetToken` binds only if `Capabilities().MaxSupportedBindingStrength >= MtlsBindingStrengthKeyGuard` ([managed_identity_client.go](managed_identity_client.go#L287)).
@@ -651,7 +651,17 @@ Tracked in [AzureAD/microsoft-authentication-library-for-go#694](https://github.
 
 **Resolution:** ask the MSAL owners to expose it, for example a `Capabilities` field saying the binding strength is settled, or a sentinel error distinguishing "can't bind on this host" from "couldn't determine".
 With that, azidentity could return an error for an unsettled result, or return bearer with a short `RefreshOn` so the next acquisition re-checks.
-Considered and not taken for now: capping `RefreshOn` (about 5 minutes) whenever discovery returns `Software` with an `ErrorReason`. It's safe, since it never fails a call that works today, but it relies on a field MSAL says isn't a reliable signal.
+
+**Mitigation (applied at Vinay's request on #28119):** cap the bearer token's `RefreshOn` at 5 minutes (`bindingRecheckInterval`) when all of these hold:
+- PoP was requested and possible (attestation imported, not disabled, transport can bind),
+- discovery reported less than KeyGuard with an `ErrorReason`,
+- the OS is Windows (`keyGuardOS`). KeyGuard is Windows-only, so other hosts can't recover and shouldn't re-check.
+
+It never fails a call that works today: the token is still valid and its `ExpiresOn` is unchanged. The policy just asks again sooner, and the next acquisition re-runs `Capabilities`.
+The credential logs an `EventAuthentication` message with MSAL's `ErrorReason` when it applies the cap.
+**Known cost:** it relies on `ErrorReason`, which MSAL says isn't a reliable signal. Windows hosts without VBS look the same as a transient failure, so with attestation imported they re-check every 5 minutes. Each re-check may retry key creation; MSAL's token cache should serve the bearer token.
+**Follow-up:** when MSAL exposes whether the result is settled (#694), replace the `ErrorReason` condition with that signal. If MSAL instead fails the flow on key-creation failure, the condition no longer occurs and the cap can be deleted. The code comment points to the MSAL issue.
+**Test:** `TestManagedIdentityCredential_BindingRecheck` covers the capped case, a zero or earlier `RefreshOn`, no `ErrorReason`, non-Windows, no PoP request, and KeyGuard.
 
 ### AZI-8: Retained client options share the caller's slices
 

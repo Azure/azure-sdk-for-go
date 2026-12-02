@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"runtime"
 	"slices"
 	"strings"
 	"time"
@@ -44,7 +45,13 @@ const (
 	// imported. That probe uses MSAL's capability discovery, which on IMDSv2 hosts provisions the binding
 	// key and can wait up to 10 seconds for a cross-process lock on it.
 	attestedIMDSProbeTimeout = 10 * time.Second
+	// bindingRecheckInterval caps the RefreshOn of a bearer token acquired because capability discovery
+	// may have failed transiently (see GetToken)
+	bindingRecheckInterval = 5 * time.Minute
 )
+
+// keyGuardOS is whether KeyGuard binding is possible on this OS. It's a variable so tests can set it.
+var keyGuardOS = runtime.GOOS == "windows"
 
 type managedIdentityClient struct {
 	azClient                      *azcore.Client
@@ -321,7 +328,7 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 	}
 
 	opts := []managedidentity.AcquireTokenOption{managedidentity.WithClaims(tro.Claims)}
-	mtls := false
+	mtls, recheck := false, false
 	if tro.EnableMTLSPoP && !c.bindableTransport && !c.disableMTLSPoP && c.attestationAvailable() {
 		log.Write(EventAuthentication, credNameManagedIdentity+" won't request an mTLS PoP token because its transport can't present a binding certificate. "+
 			"PoP requires ClientOptions.Transport to be nil or an *http.Client whose Transport is nil or an *http.Transport without custom TLS dialing")
@@ -356,15 +363,30 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 			opts = append(opts, managedidentity.WithMtlsProofOfPossession(), managedidentity.WithAttestationSupport(),
 				managedidentity.WithMtlsPoPMinStrength(managedidentity.MtlsBindingStrengthKeyGuard))
 		}
+		// MSAL reports a key provider failure as a lower strength with an ErrorReason, whether the failure is
+		// transient or permanent. Refresh the resulting bearer token soon, so a host that recovers gets PoP.
+		// KeyGuard is Windows-only, so other hosts can't recover. Replace this heuristic when MSAL reports
+		// whether the result is final (AzureAD/microsoft-authentication-library-for-go#694).
+		recheck = !mtls && keyGuardOS && capabilities.ErrorReason != ""
 	}
 	ar, err := c.msalClient.AcquireToken(ctx, tro.Scopes[0], opts...)
 	if err == nil {
 		msg := fmt.Sprintf(scopeLogFmt, credNameManagedIdentity, strings.Join(ar.GrantedScopes, ", "))
 		log.Write(EventAuthentication, msg)
-		return azcore.AccessToken{
+		tk := azcore.AccessToken{
 			Token: ar.AccessToken, ExpiresOn: ar.ExpiresOn.UTC(), RefreshOn: ar.Metadata.RefreshOn.UTC(),
 			BindingCertificate: ar.BindingCertificate,
-		}, nil
+		}
+		if recheck {
+			if limit := time.Now().Add(bindingRecheckInterval).UTC(); tk.RefreshOn.IsZero() || limit.Before(tk.RefreshOn) {
+				tk.RefreshOn = limit
+				if log.Should(EventAuthentication) {
+					log.Write(EventAuthentication, fmt.Sprintf("%s acquired a bearer token and will check again in %s whether it can acquire an mTLS PoP token. MSAL reported: %s",
+						credNameManagedIdentity, bindingRecheckInterval, capabilities.ErrorReason))
+				}
+			}
+		}
+		return tk, nil
 	}
 	if c.imds && !mtls {
 		var ije msalerrors.InvalidJsonErr

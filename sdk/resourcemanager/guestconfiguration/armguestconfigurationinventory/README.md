@@ -1,6 +1,6 @@
-# Azure Guest Configuration Inventory Module for Go
+# Azure Guestconfiguration Module for Go
 
-The `armguestconfigurationinventory` module provides operations for working with Azure Guest Configuration Inventory.
+The `armguestconfigurationinventory` module provides operations for working with Azure Guestconfiguration.
 
 [Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/guestconfiguration/armguestconfigurationinventory)
 
@@ -15,7 +15,7 @@ The `armguestconfigurationinventory` module provides operations for working with
 
 This project uses [Go modules](https://github.com/golang/go/wiki/Modules) for versioning and dependency management.
 
-Install the Azure Guest Configuration Inventory module:
+Install the Azure Guestconfiguration module:
 
 ```sh
 go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/guestconfiguration/armguestconfigurationinventory
@@ -23,7 +23,7 @@ go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/guestconfiguration/
 
 ## Authorization
 
-When creating a client, you will need to provide a credential for authenticating with Azure Guest Configuration Inventory.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
+When creating a client, you will need to provide a credential for authenticating with Azure Guestconfiguration.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
 
 ```go
 cred, err := azidentity.NewDefaultAzureCredential(nil)
@@ -33,7 +33,7 @@ For more information on authentication, please see the documentation for `aziden
 
 ## Client Factory
 
-Azure Guest Configuration Inventory module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
+Azure Guestconfiguration module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
 
 ```go
 clientFactory, err := armguestconfigurationinventory.NewClientFactory(<subscription ID>, cred, nil)

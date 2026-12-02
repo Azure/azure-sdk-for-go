@@ -82,7 +82,7 @@ fails rather than authenticating the machine's system-assigned identity.
 `ManagedIdentityCredential`, including the instance used by `DefaultAzureCredential`, can
 automatically select attested certificate-bound (`mtls_pop`) tokens on Windows virtual machines
 with Credential Guard enabled and IMDSv2 available. Activate the optional
-[attestation integration](attestation/README.md) with a blank import:
+[attestation integration](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md) with a blank import:
 
 ```go
 import (
@@ -126,7 +126,7 @@ out of bound-token acquisition, or `DefaultAzureCredentialOptions.DisableMTLSPoP
 the managed identity credential in a `DefaultAzureCredential` chain. Other credentials, in the chain
 or used directly, don't acquire bound tokens in this release; mTLS PoP is supported only for
 managed identity.
-See the [compiled examples](attestation/example_test.go) for default construction and MIC opt-out.
+See the [compiled examples](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/example_test.go) for default construction and MIC opt-out.
 
 On eligible Windows hosts, deploy `AttestationClientLib.dll` from the
 `Microsoft.Azure.Security.KeyGuardAttestation` package (`runtimes/win-x64/native`) alongside the
@@ -141,7 +141,7 @@ Key Vault has one narrowly classified exception: a token-service tenant denial w
 `AADSTS3921996` triggers fresh bearer acquisition and a client-lifetime, tenant-scoped decision.
 Cancellation and unrelated or mixed terminal errors don't permit fallback. The specific bound
 HTTP 401 validation marker is handled by the normal bounded retry policy, not bearer fallback.
-See the [shared Key Vault policy](../security/keyvault/internal/README.md)
+See the [shared Key Vault policy](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/security/keyvault/internal/README.md)
 for details. This preview requires coordinated unreleased SDK modules.
 
 Configure `AZURE_CLIENT_ID` to select a UAMI with `DefaultAzureCredential`.

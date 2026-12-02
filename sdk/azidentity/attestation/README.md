@@ -4,12 +4,10 @@ This optional module enables automatic KeyGuard attestation for eligible managed
 mTLS proof-of-possession (PoP) requests made through `ManagedIdentityCredential` or
 `DefaultAzureCredential`. Native attestation is implemented by MSAL.
 
-This feature is unreleased. Dependency floors and versions remain unchanged by agreement;
-the [qualification and release-ordering record](../design.md#6-run-parity-validation-and-coordinate-releases)
-lists passing live scenarios, coverage limits, and the remaining human publication steps.
+This feature is in preview.
 For local builds, use application-level replacements for this
 module, `azidentity`, `azcore`, SDK internals, and shared Key Vault internals, as shown by the
-[on-demand smoke app](../testdata/mtls-pop-smoke/README.md). The releasable module contains
+[on-demand smoke app](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/testdata/mtls-pop-smoke/README.md). The releasable module contains
 no local replacements.
 
 ## Activate the integration
@@ -33,7 +31,7 @@ if err != nil {
 }
 ```
 
-The [compiled examples](example_test.go) show the complete default flow and per-credential opt-out.
+The [compiled examples](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/example_test.go) show the complete default flow and per-credential opt-out.
 
 Activation is process-wide, including when imported transitively. Adding a requirement to
 `go.mod` alone doesn't activate the integration. Initialization only records availability:
@@ -60,7 +58,7 @@ automatically opted in; service authentication policies must signal support per 
 There is no client-level PoP enable flag.
 Direct token callers set `policy.TokenRequestOptions.EnableMTLSPoP` and inspect the returned
 `AccessToken.BindingCertificate` to determine whether bearer or mTLS PoP authorization is required.
-See the [identity documentation](../README.md#managed-identity-mtls-proof-of-possession)
+See the [identity documentation](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/README.md#managed-identity-mtls-proof-of-possession)
 for transport requirements.
 
 Ordinary bearer requests are unchanged. Without activation, when opted out, or when discovery
@@ -69,7 +67,7 @@ The package can be imported on unsupported platforms. Discovery failures aren't 
 known lack of support. Once attested acquisition is selected, the credential returns failures
 without retrying unattested acquisition or continuing to another credential.
 
-The [Key Vault policy](../../security/keyvault/internal/README.md) handles the specifically
+The [Key Vault policy](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/security/keyvault/internal/README.md) handles the specifically
 classified tenant denial `AADSTS3921996` by acquiring a fresh bearer token and remembering
 the decision per tenant for that client. This isn't permission to downgrade for native
 attestation failures, cancellation, RBAC denials, or network failures. Transports that can't

@@ -4,7 +4,7 @@ Azure Key Vault helps solve the following problems:
 * Secrets management (this module) - securely store and control access to tokens, passwords, certificates, API keys, and other secrets
 * Managed HSM administration ([azadmin](https://aka.ms/azsdk/go/keyvault-admin/docs)) - role-based access control (RBAC), settings, and vault-level backup and restore options
 * Certificate management ([azcertificates](https://aka.ms/azsdk/go/keyvault-certificates/docs)) - create, manage, and deploy public and private SSL/TLS certificates
-* Cryptographic key management ([azkeys](https://azsdk/go/keyvault-keys/docs)) - create, store, and control access to the keys used to encrypt your data
+* Cryptographic key management ([azkeys](https://aka.ms/azsdk/go/keyvault-keys/docs)) - create, store, and control access to the keys used to encrypt your data
 
 [Source code][module_source] | [Package (pkg.go.dev)][reference_docs] | [Product documentation][keyvault_docs] | [Samples][secrets_samples]
 
@@ -69,10 +69,10 @@ Get started with our [examples][secrets_samples].
 ### Unreleased mTLS proof-of-possession preview
 
 With the coordinated unreleased SDK modules and the optional
-[attestation integration](../../../azidentity/attestation/README.md), eligible managed
+[attestation integration](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md), eligible managed
 identity requests automatically use attested mTLS PoP. No client enable flag is required.
 Other credentials and known unsupported hosts retain bearer authentication. See the
-[shared authentication policy](../internal/README.md) for native prerequisites, narrowly
+[shared authentication policy](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/security/keyvault/internal/README.md) for native prerequisites, narrowly
 classified tenant fallback, and bounded binding-validation retries.
 
 ### Error Handling

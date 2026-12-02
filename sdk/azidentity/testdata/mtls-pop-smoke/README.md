@@ -335,7 +335,7 @@ against a local TLS server. It requires one certificate-free, unauthenticated
 challenge followed by two successful, certificate-authenticated secret reads,
 with the PoP flag reaching the credential and its token cached.
 
-The [mTLS transport](../../../azcore/internal/exported/transport_mtls.go) leaves unauthenticated
+The [mTLS transport](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azcore/internal/exported/transport_mtls.go) leaves unauthenticated
 challenges on the caller's original transport. With ordinary transport defaults,
 no client certificate is sent. An explicitly configured client certificate remains
 the caller's choice; no binding certificate is installed before token acquisition.
@@ -387,16 +387,17 @@ merely keeping that module in `go.mod` does not activate it. Both variants check
 their actual registration state before running.
 
 Keep the parent identity suite and optional integration suite as separate binaries
-as well. The [integration test commands](../../attestation/README.md#offline-activation-checks)
+as well. The integration test commands in the "Offline activation checks" section of the
+[attestation README](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md)
 provide routine imported/unimported and opt-out coverage without hardware.
 
 ### Qualification record
 
-The [phase-6 record](../../design.md#6-run-parity-validation-and-coordinate-releases)
-documents passing Windows MIC/DAC system/UAMI runs, shared/multiple-client and
+The phase-6 qualification run
+documented passing Windows MIC/DAC system/UAMI runs, shared/multiple-client and
 multiple-process concurrency, identity isolation, real certificate reissuance,
 sequential Go -> C# -> Go for both identities, and all six live bearer controls.
-It also records C# skips, unavailable live fault scenarios, compilation-only
+It also recorded C# skips, unavailable live fault scenarios, compilation-only
 platform checks, and deferred release prerequisites. These results qualify local
 source builds, not published dependency versions.
 

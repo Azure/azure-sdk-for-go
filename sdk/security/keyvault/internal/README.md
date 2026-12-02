@@ -12,7 +12,7 @@ challenges, request-body protection, challenge-resource verification, and CAE ha
 Credentials returning ordinary bearer tokens continue to work without a special transport.
 
 Eligible managed identity requests use the optional
-[attestation integration](../../../azidentity/attestation/README.md).
+[attestation integration](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md).
 Customer code doesn't need a Key Vault PoP enable flag. Bound tokens use their binding
 certificates through the adaptive `azcore` transport. After each authorization, the shared
 policy sets `x-ms-tokenboundauth: true` for `mtls_pop` authorization and removes it otherwise.
@@ -36,8 +36,6 @@ still apply.
 RBAC denials, other binding failures, and unsupported transports aren't fallback signals.
 
 The internal bridges require matching unreleased local SDK modules for development.
-Final dependency versions and release coordination are tracked in the
-[implementation plan](../../../azidentity/design.md).
 
 ## Contributing
 This project welcomes contributions and suggestions. Most contributions require

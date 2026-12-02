@@ -87,7 +87,7 @@ a workspace, create one from `sdk\azidentity`:
 
 ```powershell
 go work init . ..\azcore ..\internal .\attestation ..\security\keyvault\internal ..\security\keyvault\azsecrets
-go work edit '-replace=github.com/Azure/azure-sdk-for-go/sdk/azidentity@v1.15.1-beta.1=.'
+go work edit '-replace=github.com/Azure/azure-sdk-for-go/sdk/azidentity@v1.16.0-beta.1=.'
 ```
 
 The version-specific replacement prevents attempts to fetch the unpublished parent

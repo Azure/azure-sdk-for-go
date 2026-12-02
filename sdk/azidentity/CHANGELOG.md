@@ -1,6 +1,6 @@
 # Release History
 
-## 1.15.1-beta.1 (Unreleased)
+## 1.16.0-beta.1 (Unreleased)
 
 ### Features Added
 

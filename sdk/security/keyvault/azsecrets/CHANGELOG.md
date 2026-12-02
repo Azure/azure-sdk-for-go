@@ -1,5 +1,20 @@
 # Release History
 
+## 1.6.0-beta.1 (Unreleased)
+
+### Features Added
+* The client supports certificate-bound mTLS proof-of-possession (PoP) tokens. It signals PoP support
+  on each token request; when the credential returns a bound token, the client presents it with the
+  token's certificate over mTLS. Otherwise it uses bearer authentication as before. Today only
+  `azidentity.ManagedIdentityCredential` returns bound tokens, on eligible hosts with the
+  `azidentity/attestation` module imported. See the azidentity README for requirements.
+
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
 ## 1.5.1 (2026-10-27)
 ### Features Added
 

@@ -66,18 +66,18 @@ The modules only build together through local replacements or a temporary worksp
 - [keyvault/internal/go.mod](../security/keyvault/internal/go.mod) replaces both `azcore` and `sdk/internal`.
 - [azidentity/go.mod](go.mod) requires released `azcore v1.23.3` and `internal v1.13.0`.
   Neither has the new APIs, so `go build ./...` fails with undefined `errorinfo` symbols.
-- [attestation/go.mod](attestation/go.mod) requires `azidentity v1.15.1-beta.1`, which hasn't been published.
+- [attestation/go.mod](attestation/go.mod) requires `azidentity v1.16.0-beta.1`, which hasn't been published.
 
 **Resolution:** release in dependency order:
 `sdk/internal` → `azcore` → `azidentity` → `azidentity/attestation` and `keyvault/internal` → Key Vault clients.
 Remove each `replace` directive and bump the `require` versions at each step.
 Until then, validate with a temporary `go.work`.
-That workspace needs a `replace` for `azidentity@v1.15.1-beta.1`.
+That workspace needs a `replace` for `azidentity@v1.16.0-beta.1`.
 
 The Key Vault clients (azsecrets, azkeys, azcertificates, azadmin) must be released too, not just have their dependencies bumped.
 Since [AZC-4](#azc-4-response-classifier-contract-is-implicit), each enables PoP by adding `internal.NewTokenBindingPolicy()` to its pipeline, and a client without that line stays bearer-only.
 Each needs a changelog entry.
-azsecrets and azcertificates currently have no Unreleased section.
+**Done (review of #28119):** each now has an Unreleased beta section describing PoP support, and its version constant is bumped to match: azsecrets `1.6.0-beta.1`, azkeys, azcertificates, and azadmin `1.7.0-beta.1`. Every module in the PR takes a minor-version beta because each adds features: sdk/internal `1.14.0-beta.1`, azcore `1.25.0-beta.1`, azidentity `1.16.0-beta.1`, keyvault/internal `1.3.0-beta.1`. The clients can only ship as betas while those are betas.
 
 ---
 

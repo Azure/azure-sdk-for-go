@@ -7,7 +7,7 @@ Licensed under the MIT License.
 
 <!-- cSpell:ignore azcosmos cgo -->
 
-**Status:** Approved (approval takes effect when this PR is merged)
+**Status:** Accepted
 **Date:** 2026-12-01
 
 ## Context
@@ -74,13 +74,11 @@ diagnostics, and packaging) are specified in
 - Rust [ADR-0001][rust-adr-0001], [ADR-0005][rust-adr-0005], and [ADR-0006][rust-adr-0006]
 - Rust [native wrapper][rust-spec-0019] and [native async invocation][rust-spec-0020] specifications
 - Native distribution: [Azure/azure-cosmos-driver][distribution]
-- Implementation move to the feature branch: [#28123](https://github.com/Azure/azure-sdk-for-go/pull/28123);
-  earlier proposal: [#27238](https://github.com/Azure/azure-sdk-for-go/pull/27238) (closed)
 
-[rust-adr-0001]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/docs/adrs/0001-sdk-driver-native-layering.md
-[rust-adr-0005]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/docs/adrs/0005-flat-native-abi-data-model.md
-[rust-adr-0006]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/docs/adrs/0006-internal-http-transport.md
-[rust-transport]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/docs/specs/0005-operation-and-transport-pipelines.md#6-adaptive-http-transport-layer
-[rust-spec-0019]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/docs/specs/0019-native-wrapper.md
-[rust-spec-0020]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/docs/specs/0020-native-async-invocation.md
+[rust-adr-0001]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0001-sdk-driver-native-layering.md
+[rust-adr-0005]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0005-flat-native-abi-data-model.md
+[rust-adr-0006]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0006-internal-http-transport.md
+[rust-transport]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/specs/0005-operation-and-transport-pipelines.md#6-adaptive-http-transport-layer
+[rust-spec-0019]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/specs/0019-native-wrapper.md
+[rust-spec-0020]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/specs/0020-native-async-invocation.md
 [distribution]: https://github.com/Azure/azure-cosmos-driver

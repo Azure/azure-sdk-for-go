@@ -12,7 +12,7 @@ Licensed under the MIT License.
 **Decision:** [ADR-0001 — Build Go Cosmos V2 on the shared Rust driver](../adrs/0001-go-v2-on-rust-driver.md)
 
 V2 is under construction, not a generally available replacement for V1. This specification
-describes the implemented feature-branch architecture and the gates that remain before release.
+describes the V2 architecture and the gates that remain before release.
 It does not approve a release, change SDK behavior, or establish performance guarantees.
 
 ## Scope and evidence
@@ -20,31 +20,14 @@ It does not approve a release, change SDK behavior, or establish performance gua
 This design covers the Go API, shared Rust driver, asynchronous C ABI, resource ownership,
 concurrency, cancellation, authentication, diagnostics, distribution, compatibility, and testing.
 
-Implementation claims below are pinned to these public revisions, rather than moving branch links:
+The module [README][go-readme] documents usage and supported behavior, and
+[AGENTS.md][go-guidance] states the responsibility and lifetime rules. The Rust
+[architecture overview][rust-architecture] is the reference for driver internals.
 
-| Component | Reviewed revision | Meaning |
-| --- | --- | --- |
-| Go binding | [45566953ef3b1144426b06433244acae1296ca02][go-baseline] | Feature-branch implementation moved by [#28123](https://github.com/Azure/azure-sdk-for-go/pull/28123). |
-| Native distribution | [27015e3386073125e8536bb08a25945e34929bd1][distribution] | The `linux/amd64/v0.3.0` and `darwin/arm64/v0.3.0` module tags resolve here. |
-| Rust source | [1eb20f6aab4887b3e8cf13383761e3e6d97a826a][rust-architecture] | Recorded by the distribution's [provenance][provenance]: native interface `0.3.0`, driver `1.1.0-beta.3`. |
-
-**Implemented** means present in those sources, not proven on every deployment or approved for GA.
-**Proposed** identifies follow-up work or acceptance criteria; this document implements none of it.
-**Unknown** identifies evidence or a decision still needed.
-When the implementation changes, update the affected claims and source pins together.
-
-### Relationship to earlier documents
-
-[#27238](https://github.com/Azure/azure-sdk-for-go/pull/27238) was closed without merging into
-`main`. Its [decision note][historical-decision] and [distribution note][historical-distribution]
-provide rationale that ADR-0001 and this specification build on. They are not evidence that every
-proposed platform, size estimate, or packaging option shipped.
-
-The feature-branch [README][go-readme] already documents usage and supported behavior, and
-[AGENTS.md][go-guidance] states the responsibility and lifetime rules. This document complements
-them with an end-to-end design and evidence map; it does not copy the old proposals into a
-supposedly finalized specification. The Rust [architecture overview][rust-architecture] remains
-the reference for driver internals.
+**Implemented** means present in the current source, not proven on every deployment or approved
+for general availability. **Proposed** identifies follow-up work or acceptance criteria.
+**Unknown** identifies evidence or a decision still needed. When the implementation changes,
+update the affected claims.
 
 ## 1. Decision summary and packaging alternatives
 
@@ -65,7 +48,7 @@ How the native library reaches a Go build is a feature-specific choice, recorded
 | One Go module carrying all native targets | Simple version alignment and artifact discovery. | Larger module payload and binary churn in the SDK repository. Not selected. |
 | Separate native modules in the SDK repository | Platform modules can be versioned independently. | Still puts generated binary history and publishing in the SDK repository. Not selected. |
 | Separate distribution repository | SDK source stays small; target artifacts, provenance, and release validation have a dedicated home. | Requires coordinated ABI and module releases. Implemented. |
-| Customer-installed shared library | Fits some centrally managed native deployments. | Introduces search-path, loader, upgrade, and ABI risks. Not a supported alternate mode in this Go baseline. |
+| Customer-installed shared library | Fits some centrally managed native deployments. | Introduces search-path, loader, upgrade, and ABI risks. Not supported. |
 | Automatic downloader or pure-Go fallback | Could appear to hide native setup. | Nonstandard build-time downloads conflict with offline builds; a functional fallback would still need a second driver. Neither is implemented. |
 
 No direct-mode transport, sidecar, or new public API is proposed by this document.
@@ -213,7 +196,7 @@ an explicit API/behavior decision and tests, not a silent change to queue consta
 
 See [await/completion arbitration][await-completion], [snapshot capture][snapshot],
 [cursor submission][cursor], and [constructor cleanup][client].
-The pinned ABI has no host operation-cancel call. Freeing an operation handle, shutting down a
+The ABI has no host operation-cancel call. Freeing an operation handle, shutting down a
 queue, or returning from a Go call does not mean the service stopped processing it.
 Retrying a cancelled write requires application-level reconciliation or the operation's documented
 conditional/tracking semantics; cancellation alone does not establish safe retry or exactly-once delivery.
@@ -330,9 +313,9 @@ Do not claim automatic azcore HTTP tracing or full Rust telemetry equivalence.
 
 ### Customer build and deployment
 
-**Implemented:** [`go.mod`][go-mod] requires Go 1.27 and two native distribution modules at
-`v0.3.0`. This provisional generic API is not compatible with Go 1.26. Target-constrained
-[blank imports][linux-import] make the matching native package reachable, and its generated
+**Implemented:** [`go.mod`][go-mod] requires Go 1.27 or later and one native distribution module
+per supported target. Target-constrained [blank imports][linux-import] make the matching native
+package reachable, and its generated
 [`#cgo LDFLAGS`][linux-link] contributes the archive and system-library dependencies to the final link.
 A `require` line alone would not link the archive.
 
@@ -355,13 +338,13 @@ See the [cgo rules](https://pkg.go.dev/cmd/cgo) and
 
 ### Actual Go support versus published artifacts
 
-| Target/configuration | State in this Go baseline |
+| Target/configuration | Current state |
 | --- | --- |
 | cgo, Linux amd64, glibc | Native binding and `x86_64-unknown-linux-gnu` archive selected; native execution lane exists. |
 | cgo, macOS arm64 | Native binding and `aarch64-apple-darwin` archive selected; dedicated Go CI lane compiles/links tests without executing them. |
 | cgo, Linux amd64, musl/Alpine | Go selects the Linux binding, whose [glibc guard][glibc-guard] rejects this build. The separate published musl archive is not wired in. |
 | Linux arm64, including musl | Native artifacts exist in the distribution, but this Go binding selects the diagnostic stub. |
-| Windows, macOS amd64, Android, iOS, WebAssembly, other unsupported targets | No functional native Go binding in this baseline. Historical matrix discussions are not a support commitment. |
+| Windows, macOS amd64, Android, iOS, WebAssembly, other unsupported targets | No functional native Go binding. |
 | `CGO_ENABLED=0` | API can compile using the [diagnostic stub][stub]; public native constructors fail. No functional pure-Go or degraded fallback. |
 
 These distinctions come from [build selection][linux-import], [stub constraints][stub],
@@ -374,23 +357,14 @@ coverage, not just a new artifact.
 
 ### Size, provenance, and supply chain
 
-At the pinned distribution revision, the committed static archive sizes are:
-
-| Archive | Uncompressed bytes |
-| --- | ---: |
-| `linux/amd64/libazurecosmosdriver.a` | 31,713,900 |
-| `darwin/arm64/libazurecosmosdriver.a` | 21,731,808 |
-
-These are Git blob sizes of the input archives, not compressed module downloads, incremental
-executable size, memory usage, or an SLA. They replace neither a final-link measurement nor a
-full dependency-footprint calculation. Do not reuse the historical approximate 5 MB/target
-estimate as a current fact.
+Each target's static archive is tens of megabytes uncompressed. Archive size is not the
+compressed module download, the incremental executable size, or memory usage; measure the final
+linked application and its full dependency footprint.
 
 The [distribution][distribution] carries [provenance][provenance], `SHA256SUMS`, third-party notices,
 and `_manifest/` SBOM metadata. Its [validation workflow][distribution-ci] checks generated
 module integrity and links/runs a Linux amd64 consumer both directly and through vendoring.
-That is existing validation scope, not evidence that this document reran a release build or
-verified every target's runtime behavior.
+That scope does not cover runtime behavior on every target.
 
 **Proposed release gates:** verify source-to-artifact provenance, header/archive hashes, dependency
 inventory and license notices, and the applicable signing/attestation policy in the release
@@ -429,7 +403,7 @@ Application `replace` directives can also defeat the intended pin.
 4. Document externally visible changes and the supported migration/rollback path. Do not silently
    change transport, timeout, identity-sharing, or binary defaults under a packaging-only update.
 
-The [version tests][version-tests] cover mismatch combinations today. Version checks supplement,
+The [version tests][version-tests] cover mismatch combinations. Version checks supplement,
 not replace, ABI layout and lifecycle tests.
 
 ## 8. Performance considerations
@@ -493,54 +467,51 @@ Merge of a design document records the discussion; it does not remove any open r
 
 ## Source references
 
-Source links use immutable revisions so that reviewers can reproduce the reasoning after the
-feature branch moves. Local filenames refer to that same Go baseline.
+Go source links are relative to this module. Rust and native distribution links point to their
+default branches.
 
-[go-baseline]: https://github.com/Azure/azure-sdk-for-go/commit/45566953ef3b1144426b06433244acae1296ca02
-[go-readme]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/README.md
-[go-guidance]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/AGENTS.md
-[historical-decision]: https://github.com/Azure/azure-sdk-for-go/blob/7f816b2e71e32f2e5909ba9019704748cbd19116/sdk/data/azcosmos/docs/go-v2-ffi-decision.md
-[historical-distribution]: https://github.com/Azure/azure-sdk-for-go/blob/7f816b2e71e32f2e5909ba9019704748cbd19116/sdk/data/azcosmos/docs/go-ffi-distribution-design.md
-[client]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/client.go#L15-L240
-[client-lifetime]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/client.go#L246-L287
-[serializer]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/serializer.go#L12-L49
-[read-item]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/container_client_item.go#L133-L165
-[execute-item]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/container_client_item.go#L375-L420
-[execute-native]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/operation_native.go#L59-L92
-[await-completion]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/operation_native.go#L103-L176
-[request-builder]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/operation_native.go#L225-L291
-[snapshot]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/runtime_native.go#L62-L103
-[runtime]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/runtime.go#L26-L104
-[reactor]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/reactor_native.go
-[completion]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/completion_native.go#L60-L260
-[driver-close]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/driver_native.go#L487-L550
-[cursor]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/cursor_native.go#L35-L305
-[cursor-reactor]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/cursor_reactor_native.go
-[query-pager]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/container_client_query.go#L15-L225
-[errors]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/errors.go#L91-L242
-[token-provider]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/token_credential_native.go#L29-L148
-[diagnostics-native]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/diagnostics_native.go#L111-L198
-[diagnostics-json]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/diagnostics.go#L91-L239
-[binary-options]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/operation_options.go#L17-L137
-[go-mod]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/go.mod
-[driver-pin]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/driver.go
-[version-check]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/driver_native.go#L136-L162
-[abi]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/azurecosmosdriver.h
-[linux-import]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/link_linux_amd64.go
-[glibc-guard]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/internal/native/linuxamd64/link.go
-[stub]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/driver_stub.go
-[ci]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/ci.yml
-[handoff-tests]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/completion_handoff_native_test.go#L25-L248
-[version-tests]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/driver_native_test.go#L107-L136
-[catalog]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/internal/e2e/catalog/README.md
-[contributing]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/CONTRIBUTING.md
-[distribution]: https://github.com/Azure/azure-cosmos-driver/tree/27015e3386073125e8536bb08a25945e34929bd1
-[provenance]: https://github.com/Azure/azure-cosmos-driver/blob/27015e3386073125e8536bb08a25945e34929bd1/provenance.json
-[distribution-ci]: https://github.com/Azure/azure-cosmos-driver/blob/27015e3386073125e8536bb08a25945e34929bd1/.github/workflows/generated-driver-validation.yml
-[linux-link]: https://github.com/Azure/azure-cosmos-driver/blob/27015e3386073125e8536bb08a25945e34929bd1/linux/amd64/link_linux_amd64.go
-[darwin-link]: https://github.com/Azure/azure-cosmos-driver/blob/27015e3386073125e8536bb08a25945e34929bd1/darwin/arm64/link_darwin_arm64.go
-[rust-architecture]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/docs/Architecture.md
-[rust-submit]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/azure_data_cosmos_driver_native/src/submit.rs
-[rust-driver]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/azure_data_cosmos_driver/src/driver/cosmos_driver.rs
-[rust-runtime]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/azure_data_cosmos_driver_native/src/runtime.rs
-[rust-native]: https://github.com/Azure/azure-sdk-for-rust/blob/1eb20f6aab4887b3e8cf13383761e3e6d97a826a/sdk/cosmos/azure_data_cosmos_driver_native/src/lib.rs
+[go-readme]: ../../README.md
+[go-guidance]: ../../AGENTS.md
+[client]: ../../client.go
+[client-lifetime]: ../../client.go
+[serializer]: ../../serializer.go
+[read-item]: ../../container_client_item.go
+[execute-item]: ../../container_client_item.go
+[execute-native]: ../../operation_native.go
+[await-completion]: ../../operation_native.go
+[request-builder]: ../../operation_native.go
+[snapshot]: ../../runtime_native.go
+[runtime]: ../../runtime.go
+[reactor]: ../../reactor_native.go
+[completion]: ../../completion_native.go
+[driver-close]: ../../driver_native.go
+[cursor]: ../../cursor_native.go
+[cursor-reactor]: ../../cursor_reactor_native.go
+[query-pager]: ../../container_client_query.go
+[errors]: ../../errors.go
+[token-provider]: ../../token_credential_native.go
+[diagnostics-native]: ../../diagnostics_native.go
+[diagnostics-json]: ../../diagnostics.go
+[binary-options]: ../../operation_options.go
+[go-mod]: ../../go.mod
+[driver-pin]: ../../driver.go
+[version-check]: ../../driver_native.go
+[abi]: ../../azurecosmosdriver.h
+[linux-import]: ../../link_linux_amd64.go
+[glibc-guard]: ../../internal/native/linuxamd64/link.go
+[stub]: ../../driver_stub.go
+[ci]: ../../ci.yml
+[handoff-tests]: ../../completion_handoff_native_test.go
+[version-tests]: ../../driver_native_test.go
+[catalog]: ../../internal/e2e/catalog/README.md
+[contributing]: ../../CONTRIBUTING.md
+[distribution]: https://github.com/Azure/azure-cosmos-driver
+[provenance]: https://github.com/Azure/azure-cosmos-driver/blob/main/provenance.json
+[distribution-ci]: https://github.com/Azure/azure-cosmos-driver/blob/main/.github/workflows/generated-driver-validation.yml
+[linux-link]: https://github.com/Azure/azure-cosmos-driver/blob/main/linux/amd64/link_linux_amd64.go
+[darwin-link]: https://github.com/Azure/azure-cosmos-driver/blob/main/darwin/arm64/link_darwin_arm64.go
+[rust-architecture]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/Architecture.md
+[rust-submit]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/submit.rs
+[rust-driver]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver/src/driver/cosmos_driver.rs
+[rust-runtime]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/runtime.rs
+[rust-native]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/lib.rs

@@ -22,7 +22,7 @@ Files are named `NNNN-kebab-case-title.md`, numbered in order of creation.
 
 | Number | Decision | Status |
 | --- | --- | --- |
-| [0001](adrs/0001-go-v2-on-rust-driver.md) | Build Go Cosmos V2 on the shared Rust driver | Approved on merge |
+| [0001](adrs/0001-go-v2-on-rust-driver.md) | Build Go Cosmos V2 on the shared Rust driver | Accepted |
 
 ## Specifications
 

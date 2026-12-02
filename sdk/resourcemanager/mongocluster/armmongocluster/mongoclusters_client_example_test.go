@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-09-01/MongoClusters_Create.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_Create.json
 func ExampleMongoClustersClient_BeginCreateOrUpdate_createsADocumentDBClusterWithDefaultPremiumSSDv2StorageAndStringValuedTags() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -126,7 +126,7 @@ func ExampleMongoClustersClient_BeginCreateOrUpdate_createsADocumentDBClusterWit
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_CreateGeoReplica.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_CreateGeoReplica.json
 func ExampleMongoClustersClient_BeginCreateOrUpdate_createsAReplicaDocumentDBClusterResourceFromASourceResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -212,7 +212,7 @@ func ExampleMongoClustersClient_BeginCreateOrUpdate_createsAReplicaDocumentDBClu
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_CreateGeoReplica_CMK.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_CreateGeoReplica_CMK.json
 func ExampleMongoClustersClient_BeginCreateOrUpdate_createsAReplicaDocumentDBClusterResourceWithCustomerManagedKeyEncryptionFromASourceResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -340,7 +340,7 @@ func ExampleMongoClustersClient_BeginCreateOrUpdate_createsAReplicaDocumentDBClu
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_CreatePITR.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_CreatePITR.json
 func ExampleMongoClustersClient_BeginCreateOrUpdate_createsADocumentDBClusterResourceFromAPointInTimeRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -424,7 +424,7 @@ func ExampleMongoClustersClient_BeginCreateOrUpdate_createsADocumentDBClusterRes
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_CreatePITR_CMK.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_CreatePITR_CMK.json
 func ExampleMongoClustersClient_BeginCreateOrUpdate_createsADocumentDBClusterResourceWithCustomerManagedKeyEncryptionFromAPointInTimeRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -548,7 +548,7 @@ func ExampleMongoClustersClient_BeginCreateOrUpdate_createsADocumentDBClusterRes
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_CreatePITR_EntraAuth.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_CreatePITR_EntraAuth.json
 func ExampleMongoClustersClient_BeginCreateOrUpdate_createsADocumentDBClusterResourceFromAPointInTimeRestoreWithMicrosoftEntraIDAuthenticationModeEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -630,7 +630,7 @@ func ExampleMongoClustersClient_BeginCreateOrUpdate_createsADocumentDBClusterRes
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_Create_CMK.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_Create_CMK.json
 func ExampleMongoClustersClient_BeginCreateOrUpdate_createsANewDocumentDBClusterResourceWithCustomerManagedKeyEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -767,7 +767,7 @@ func ExampleMongoClustersClient_BeginCreateOrUpdate_createsANewDocumentDBCluster
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_Create_SSDv2.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_Create_SSDv2.json
 func ExampleMongoClustersClient_BeginCreateOrUpdate_createsANewDocumentDBClusterResourceWithPremiumSSDv2Storage() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -873,7 +873,7 @@ func ExampleMongoClustersClient_BeginCreateOrUpdate_createsANewDocumentDBCluster
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_Delete.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_Delete.json
 func ExampleMongoClustersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -894,7 +894,7 @@ func ExampleMongoClustersClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_ForcePromoteReplica.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_ForcePromoteReplica.json
 func ExampleMongoClustersClient_BeginPromote_promotesAReplicaDocumentDBClusterResourceToAPrimaryRole() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -918,7 +918,7 @@ func ExampleMongoClustersClient_BeginPromote_promotesAReplicaDocumentDBClusterRe
 	}
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PlannedPromoteReplica.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PlannedPromoteReplica.json
 func ExampleMongoClustersClient_BeginPromote_promotesAReplicaDocumentDBClusterResourceToAPrimaryRoleWaitingForTheReplicaToCatchUpBeforePromoting() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -942,7 +942,7 @@ func ExampleMongoClustersClient_BeginPromote_promotesAReplicaDocumentDBClusterRe
 	}
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchCMK.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchCMK.json
 func ExampleMongoClustersClient_BeginUpdate_updatesTheCustomerManagedEncryptionKeyOnADocumentDBClusterResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1084,7 +1084,7 @@ func ExampleMongoClustersClient_BeginUpdate_updatesTheCustomerManagedEncryptionK
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchDataApi.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchDataApi.json
 func ExampleMongoClustersClient_BeginUpdate_enablesDataAPIOnADocumentDBClusterResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1195,7 +1195,7 @@ func ExampleMongoClustersClient_BeginUpdate_enablesDataAPIOnADocumentDBClusterRe
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchDisableNativeAuth.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchDisableNativeAuth.json
 func ExampleMongoClustersClient_BeginUpdate_updatesTheAllowedAuthenticationModesToRemoveNativeAuthentication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1282,7 +1282,118 @@ func ExampleMongoClustersClient_BeginUpdate_updatesTheAllowedAuthenticationModes
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchDiskSize.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchDisableServiceManagedFailover.json
+func ExampleMongoClustersClient_BeginUpdate_disablesServiceManagedFailoverOnADocumentDBCluster() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armmongocluster.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewMongoClustersClient().BeginUpdate(ctx, "TestResourceGroup", "myMongoCluster", armmongocluster.Update{
+		Properties: &armmongocluster.UpdateProperties{
+			ServiceManagedFailover: &armmongocluster.ServiceManagedFailoverProperties{
+				Mode: to.Ptr(armmongocluster.ServiceManagedFailoverModeDisabled),
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armmongocluster.MongoClustersClientUpdateResponse{
+	// 	MongoCluster: armmongocluster.MongoCluster{
+	// 		ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/TestResourceGroup/providers/Microsoft.DocumentDB/mongoClusters/myMongoCluster"),
+	// 		Name: to.Ptr("myMongoCluster"),
+	// 		Type: to.Ptr("Microsoft.DocumentDB/mongoClusters"),
+	// 		SystemData: &armmongocluster.SystemData{
+	// 			CreatedBy: to.Ptr("user1"),
+	// 			CreatedByType: to.Ptr(armmongocluster.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2020, time.January, 1, 17, 18, 19, 123456700, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user2"),
+	// 			LastModifiedByType: to.Ptr(armmongocluster.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2020, time.January, 2, 17, 18, 19, 123456700, time.UTC)),
+	// 		},
+	// 		Properties: &armmongocluster.Properties{
+	// 			Administrator: &armmongocluster.AdministratorProperties{
+	// 				UserName: to.Ptr("mongoAdmin"),
+	// 			},
+	// 			AuthConfig: &armmongocluster.AuthConfigProperties{
+	// 				AllowedModes: []*armmongocluster.AuthenticationMode{
+	// 					to.Ptr(armmongocluster.AuthenticationModeNativeAuth),
+	// 				},
+	// 			},
+	// 			ServerVersion: to.Ptr("5.0"),
+	// 			Storage: &armmongocluster.StorageProperties{
+	// 				SizeGb: to.Ptr[int64](256),
+	// 				Type: to.Ptr(armmongocluster.StorageTypePremiumSSDv2),
+	// 			},
+	// 			Compute: &armmongocluster.ComputeProperties{
+	// 				Tier: to.Ptr("M30"),
+	// 			},
+	// 			Sharding: &armmongocluster.ShardingProperties{
+	// 				ShardCount: to.Ptr[int32](4),
+	// 			},
+	// 			HighAvailability: &armmongocluster.HighAvailabilityProperties{
+	// 				TargetMode: to.Ptr(armmongocluster.HighAvailabilityModeSameZone),
+	// 			},
+	// 			Backup: &armmongocluster.BackupProperties{
+	// 				EarliestRestoreTime: to.Ptr("2023-01-13T20:07:35Z"),
+	// 			},
+	// 			PrivateEndpointConnections: []*armmongocluster.PrivateEndpointConnection{
+	// 				{
+	// 					ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/TestResourceGroup/providers/Microsoft.DocumentDB/mongoClusters/myMongoCluster/privateEndpointConnections/mymongocluster-pe.ffffffff-ffff-ffff-ffff-ffffffffffff"),
+	// 					SystemData: &armmongocluster.SystemData{
+	// 						CreatedAt: to.Ptr(time.Date(2024, time.February, 6, 4, 0, 25, 50976500, time.UTC)),
+	// 						CreatedBy: to.Ptr("ffffffff-ffff-ffff-ffff-ffffffffffff"),
+	// 						CreatedByType: to.Ptr(armmongocluster.CreatedByTypeApplication),
+	// 						LastModifiedAt: to.Ptr(time.Date(2024, time.February, 6, 4, 0, 25, 50976500, time.UTC)),
+	// 						LastModifiedBy: to.Ptr("ffffffff-ffff-ffff-ffff-ffffffffffff"),
+	// 						LastModifiedByType: to.Ptr(armmongocluster.CreatedByTypeApplication),
+	// 					},
+	// 					Properties: &armmongocluster.PrivateEndpointConnectionProperties{
+	// 						PrivateEndpoint: &armmongocluster.PrivateEndpoint{
+	// 							ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/TestResourceGroup/providers/Microsoft.Network/privateEndpoints/mymongocluster-pe"),
+	// 						},
+	// 						GroupIDs: []*string{
+	// 							to.Ptr("MongoCluster"),
+	// 						},
+	// 						PrivateLinkServiceConnectionState: &armmongocluster.PrivateLinkServiceConnectionState{
+	// 							Status: to.Ptr(armmongocluster.PrivateEndpointServiceConnectionStatusApproved),
+	// 							Description: to.Ptr("Auto-approved"),
+	// 							ActionsRequired: to.Ptr("None"),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			PreviewFeatures: []*armmongocluster.PreviewFeature{
+	// 			},
+	// 			InfrastructureVersion: to.Ptr("2.0"),
+	// 			PublicNetworkAccess: to.Ptr(armmongocluster.PublicNetworkAccessDisabled),
+	// 			ConnectionString: to.Ptr("mongodb+srv://<user>:<password>@myMongoCluster.mongocluster.cosmos.azure.com"),
+	// 			Replica: &armmongocluster.ReplicationProperties{
+	// 				ReplicationState: to.Ptr(armmongocluster.ReplicationStateActive),
+	// 				Role: to.Ptr(armmongocluster.ReplicationRolePrimary),
+	// 			},
+	// 			ServiceManagedFailover: &armmongocluster.ServiceManagedFailoverProperties{
+	// 				Mode: to.Ptr(armmongocluster.ServiceManagedFailoverModeDisabled),
+	// 			},
+	// 		},
+	// 		Location: to.Ptr("westus2"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchDiskSize.json
 func ExampleMongoClustersClient_BeginUpdate_updatesTheDiskSizeOnADocumentDBClusterResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1367,7 +1478,7 @@ func ExampleMongoClustersClient_BeginUpdate_updatesTheDiskSizeOnADocumentDBClust
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchEnableEntraIDAuth.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchEnableEntraIDAuth.json
 func ExampleMongoClustersClient_BeginUpdate_updatesTheAllowedAuthenticationModesToIncludeMicrosoftEntraIDAuthentication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1456,7 +1567,118 @@ func ExampleMongoClustersClient_BeginUpdate_updatesTheAllowedAuthenticationModes
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchNetworkBypassMode.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchEnableServiceManagedFailover.json
+func ExampleMongoClustersClient_BeginUpdate_enablesServiceManagedFailoverOnAPrimaryDocumentDBClusterWithACrossRegionReplica() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armmongocluster.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewMongoClustersClient().BeginUpdate(ctx, "TestResourceGroup", "myMongoCluster", armmongocluster.Update{
+		Properties: &armmongocluster.UpdateProperties{
+			ServiceManagedFailover: &armmongocluster.ServiceManagedFailoverProperties{
+				Mode: to.Ptr(armmongocluster.ServiceManagedFailoverModeEnabled),
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armmongocluster.MongoClustersClientUpdateResponse{
+	// 	MongoCluster: armmongocluster.MongoCluster{
+	// 		ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/TestResourceGroup/providers/Microsoft.DocumentDB/mongoClusters/myMongoCluster"),
+	// 		Name: to.Ptr("myMongoCluster"),
+	// 		Type: to.Ptr("Microsoft.DocumentDB/mongoClusters"),
+	// 		SystemData: &armmongocluster.SystemData{
+	// 			CreatedBy: to.Ptr("user1"),
+	// 			CreatedByType: to.Ptr(armmongocluster.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2020, time.January, 1, 17, 18, 19, 123456700, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user2"),
+	// 			LastModifiedByType: to.Ptr(armmongocluster.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2020, time.January, 2, 17, 18, 19, 123456700, time.UTC)),
+	// 		},
+	// 		Properties: &armmongocluster.Properties{
+	// 			Administrator: &armmongocluster.AdministratorProperties{
+	// 				UserName: to.Ptr("mongoAdmin"),
+	// 			},
+	// 			AuthConfig: &armmongocluster.AuthConfigProperties{
+	// 				AllowedModes: []*armmongocluster.AuthenticationMode{
+	// 					to.Ptr(armmongocluster.AuthenticationModeNativeAuth),
+	// 				},
+	// 			},
+	// 			ServerVersion: to.Ptr("5.0"),
+	// 			Storage: &armmongocluster.StorageProperties{
+	// 				SizeGb: to.Ptr[int64](256),
+	// 				Type: to.Ptr(armmongocluster.StorageTypePremiumSSDv2),
+	// 			},
+	// 			Compute: &armmongocluster.ComputeProperties{
+	// 				Tier: to.Ptr("M30"),
+	// 			},
+	// 			Sharding: &armmongocluster.ShardingProperties{
+	// 				ShardCount: to.Ptr[int32](4),
+	// 			},
+	// 			HighAvailability: &armmongocluster.HighAvailabilityProperties{
+	// 				TargetMode: to.Ptr(armmongocluster.HighAvailabilityModeSameZone),
+	// 			},
+	// 			Backup: &armmongocluster.BackupProperties{
+	// 				EarliestRestoreTime: to.Ptr("2023-01-13T20:07:35Z"),
+	// 			},
+	// 			PrivateEndpointConnections: []*armmongocluster.PrivateEndpointConnection{
+	// 				{
+	// 					ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/TestResourceGroup/providers/Microsoft.DocumentDB/mongoClusters/myMongoCluster/privateEndpointConnections/mymongocluster-pe.ffffffff-ffff-ffff-ffff-ffffffffffff"),
+	// 					SystemData: &armmongocluster.SystemData{
+	// 						CreatedAt: to.Ptr(time.Date(2024, time.February, 6, 4, 0, 25, 50976500, time.UTC)),
+	// 						CreatedBy: to.Ptr("ffffffff-ffff-ffff-ffff-ffffffffffff"),
+	// 						CreatedByType: to.Ptr(armmongocluster.CreatedByTypeApplication),
+	// 						LastModifiedAt: to.Ptr(time.Date(2024, time.February, 6, 4, 0, 25, 50976500, time.UTC)),
+	// 						LastModifiedBy: to.Ptr("ffffffff-ffff-ffff-ffff-ffffffffffff"),
+	// 						LastModifiedByType: to.Ptr(armmongocluster.CreatedByTypeApplication),
+	// 					},
+	// 					Properties: &armmongocluster.PrivateEndpointConnectionProperties{
+	// 						PrivateEndpoint: &armmongocluster.PrivateEndpoint{
+	// 							ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/TestResourceGroup/providers/Microsoft.Network/privateEndpoints/mymongocluster-pe"),
+	// 						},
+	// 						GroupIDs: []*string{
+	// 							to.Ptr("MongoCluster"),
+	// 						},
+	// 						PrivateLinkServiceConnectionState: &armmongocluster.PrivateLinkServiceConnectionState{
+	// 							Status: to.Ptr(armmongocluster.PrivateEndpointServiceConnectionStatusApproved),
+	// 							Description: to.Ptr("Auto-approved"),
+	// 							ActionsRequired: to.Ptr("None"),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			PreviewFeatures: []*armmongocluster.PreviewFeature{
+	// 			},
+	// 			InfrastructureVersion: to.Ptr("2.0"),
+	// 			PublicNetworkAccess: to.Ptr(armmongocluster.PublicNetworkAccessDisabled),
+	// 			ConnectionString: to.Ptr("mongodb+srv://<user>:<password>@myMongoCluster.mongocluster.cosmos.azure.com"),
+	// 			Replica: &armmongocluster.ReplicationProperties{
+	// 				ReplicationState: to.Ptr(armmongocluster.ReplicationStateActive),
+	// 				Role: to.Ptr(armmongocluster.ReplicationRolePrimary),
+	// 			},
+	// 			ServiceManagedFailover: &armmongocluster.ServiceManagedFailoverProperties{
+	// 				Mode: to.Ptr(armmongocluster.ServiceManagedFailoverModeEnabled),
+	// 			},
+	// 		},
+	// 		Location: to.Ptr("westus2"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchNetworkBypassMode.json
 func ExampleMongoClustersClient_BeginUpdate_enablesNetworkBypassModeOnAnAzureDocumentDBClusterResourceToAllowTheAzureCosmosDBServiceToBypassNetworkRestrictions() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1540,7 +1762,7 @@ func ExampleMongoClustersClient_BeginUpdate_enablesNetworkBypassModeOnAnAzureDoc
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchPrivateNetworkAccess.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchPrivateNetworkAccess.json
 func ExampleMongoClustersClient_BeginUpdate_disablesPublicNetworkAccessOnADocumentDBClusterResourceWithAPrivateEndpointConnection() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1649,7 +1871,7 @@ func ExampleMongoClustersClient_BeginUpdate_disablesPublicNetworkAccessOnADocume
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchSSDv2.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchSSDv2.json
 func ExampleMongoClustersClient_BeginUpdate_updatesThePremiumSSDv2SizeOnADocumentDBClusterResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1735,7 +1957,7 @@ func ExampleMongoClustersClient_BeginUpdate_updatesThePremiumSSDv2SizeOnADocumen
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_PatchTags.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_PatchTags.json
 func ExampleMongoClustersClient_BeginUpdate_updatesStringValuedResourceTagsWithoutChangingTheExistingPremiumSSDStorageType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1783,7 +2005,7 @@ func ExampleMongoClustersClient_BeginUpdate_updatesStringValuedResourceTagsWitho
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_ResetPassword.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_ResetPassword.json
 func ExampleMongoClustersClient_BeginUpdate_resetsTheAdministratorLoginPassword() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1869,7 +2091,7 @@ func ExampleMongoClustersClient_BeginUpdate_resetsTheAdministratorLoginPassword(
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_Update.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_Update.json
 func ExampleMongoClustersClient_BeginUpdate_updatesADocumentDBClusterResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1979,7 +2201,7 @@ func ExampleMongoClustersClient_BeginUpdate_updatesADocumentDBClusterResource() 
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_NameAvailability.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_NameAvailability.json
 func ExampleMongoClustersClient_CheckNameAvailability_checksAndConfirmsTheDocumentDBClusterNameIsAvailableForUse() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2007,7 +2229,7 @@ func ExampleMongoClustersClient_CheckNameAvailability_checksAndConfirmsTheDocume
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_NameAvailability_AlreadyExists.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_NameAvailability_AlreadyExists.json
 func ExampleMongoClustersClient_CheckNameAvailability_checksAndReturnsThatTheDocumentDBClusterNameIsAlreadyInUse() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2037,7 +2259,7 @@ func ExampleMongoClustersClient_CheckNameAvailability_checksAndReturnsThatTheDoc
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_Get.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_Get.json
 func ExampleMongoClustersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2111,13 +2333,16 @@ func ExampleMongoClustersClient_Get() {
 	// 				Mode: to.Ptr(armmongocluster.DataAPIModeDisabled),
 	// 			},
 	// 			NetworkBypassMode: to.Ptr(armmongocluster.NetworkBypassModeNone),
+	// 			ServiceManagedFailover: &armmongocluster.ServiceManagedFailoverProperties{
+	// 				Mode: to.Ptr(armmongocluster.ServiceManagedFailoverModeDisabled),
+	// 			},
 	// 		},
 	// 		Location: to.Ptr("westus2"),
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_ListConnectionStrings.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_ListConnectionStrings.json
 func ExampleMongoClustersClient_ListConnectionStrings() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2147,7 +2372,7 @@ func ExampleMongoClustersClient_ListConnectionStrings() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_ListByResourceGroup.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_ListByResourceGroup.json
 func ExampleMongoClustersClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2294,7 +2519,7 @@ func ExampleMongoClustersClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-09-01/MongoClusters_List.json
+// Generated from example definition: 2026-10-15-preview/MongoClusters_List.json
 func ExampleMongoClustersClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

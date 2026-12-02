@@ -466,6 +466,9 @@ type Properties struct {
 	// The Mongo DB server version. Defaults to the latest available version if not specified.
 	ServerVersion *string
 
+	// The service-managed failover configuration for the cluster.
+	ServiceManagedFailover *ServiceManagedFailoverProperties
+
 	// The sharding properties of the DocumentDB cluster.
 	Sharding *ShardingProperties
 
@@ -546,6 +549,12 @@ type RestoreParameters struct {
 
 	// Resource ID to locate the source cluster to restore
 	SourceResourceID *string
+}
+
+// ServiceManagedFailoverProperties - Configuration for automatic failover to a cross-region replica during a regional outage.
+type ServiceManagedFailoverProperties struct {
+	// Whether service-managed failover is enabled for the cluster.
+	Mode *ServiceManagedFailoverMode
 }
 
 // ShardingProperties - The sharding properties of the cluster. This includes the shard count and scaling options for the
@@ -634,6 +643,9 @@ type UpdateProperties struct {
 
 	// The Mongo DB server version. Defaults to the latest available version if not specified.
 	ServerVersion *string
+
+	// The service-managed failover configuration for the cluster.
+	ServiceManagedFailover *ServiceManagedFailoverProperties
 
 	// The sharding properties of the DocumentDB cluster.
 	Sharding *ShardingProperties

@@ -72,12 +72,12 @@ without retrying unattested acquisition or continuing to another credential.
 The [Key Vault policy](../../security/keyvault/internal/README.md) handles the specifically
 classified tenant denial `AADSTS3921996` by acquiring a fresh bearer token and remembering
 the decision per tenant for that client. This isn't permission to downgrade for native
-attestation failures, cancellation, RBAC denials, network failures, or unsupported transports.
+attestation failures, cancellation, RBAC denials, or network failures. Transports that can't
+present the binding certificate never request PoP, so they use bearer tokens from the start.
 The specific bound-token validation HTTP 401 is retried under the configured outer retry policy.
 
-To opt out on an individual managed identity credential, set
-`ManagedIdentityCredentialOptions.DisableMTLSPoP: true`. No additional public attestation
-option is required on `DefaultAzureCredential`.
+To opt out, set `ManagedIdentityCredentialOptions.DisableMTLSPoP: true` on a managed identity
+credential, or `DefaultAzureCredentialOptions.DisableMTLSPoP: true` on a default credential.
 
 ## Source-only development
 

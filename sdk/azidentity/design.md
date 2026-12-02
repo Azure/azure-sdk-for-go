@@ -49,7 +49,7 @@ prerequisites remain necessary.
 | All surface introduced by this unreleased work may be renamed or removed; no legacy enable-flag compatibility layer is required. | Confirmed |
 | Target the automatic C# experience rather than requiring customers to set multiple enable flags. | Agreed |
 | Do not introduce a new customer-facing strict-mode option for this work. | Agreed |
-| Use the zero-value-friendly MIC opt-out `DisableMTLSPoP bool`; do not add another public DAC option. Remove superseded unreleased enable flags. | Implemented; names retained in phase 5 |
+| Use the zero-value-friendly MIC opt-out `DisableMTLSPoP bool`. Remove superseded unreleased enable flags. | Implemented; names retained in phase 5. DAC gained the same option in review of #28119, because a transitive attestation import otherwise left DAC users no way to opt out. |
 | Use a minimal internal registration hook that records availability only; keep native work lazy and in MSAL. Do not add a public registration/provider framework. | Agreed |
 | Preserve ordinary bearer requests and caller transport configuration. Request PoP only when the transport can present the binding certificate; otherwise authenticate with bearer as before PoP support. Never present a bound token as bearer or discard caller configuration. | Agreed; revised in review of #28119 (see AZC-13 in issues.md) |
 | Initially enable automatic behavior for Key Vault clients using the shared authentication policy, with secret reads as the first live validation target. Other services remain unchanged. | Agreed |
@@ -427,7 +427,8 @@ PoP enable flags, and documentation accurately describes its limits.
 | Surface | Phase-5 decision |
 | --- | --- |
 | `azidentity/attestation` blank import | Sole activation mechanism; process-wide and transitive, with no native work during initialization. |
-| `ManagedIdentityCredentialOptions.DisableMTLSPoP` | Retained as the zero-value-friendly MIC opt-out. No additional public DAC switch. |
+| `ManagedIdentityCredentialOptions.DisableMTLSPoP` | Retained as the zero-value-friendly MIC opt-out. |
+| `DefaultAzureCredentialOptions.DisableMTLSPoP` | Added in review of #28119; passed to the chain's MIC. Options only, no environment variable. |
 | `ClientOptions.EnableMTLSPoP` | Removed, without an alias. Service authentication policies own request selection. |
 | MIC/DAC `EnableAttestation` | Remains removed by phase 3. |
 | `TokenRequestOptions.EnableMTLSPoP` | Retained for direct callers and PoP-aware service authors; false by default. Not a customer option required for ordinary Key Vault calls. |

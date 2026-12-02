@@ -347,7 +347,7 @@ initial challenge failed before the credential was called.
 ### Separate activation and opt-out checks
 
 The default executable includes the blank import and requires bound tokens.
-Build a separate executable without the import, and run explicit MIC opt-out on
+Build a separate executable without the import, and run explicit opt-out on
 the imported executable:
 
 ```powershell
@@ -374,11 +374,12 @@ fixture-free TLS control tests additionally reject presentation of a client cert
 Each control must exit zero with its own final message:
 
 - No import: `PASS: no-import control returns bearer tokens and SDK reads remain bearer`
-- Imported MIC opt-out: `PASS: imported integration with explicit MIC opt-out returns bearer tokens and SDK reads remain bearer`
+- Imported opt-out: `PASS: imported integration with explicit opt-out returns bearer tokens and SDK reads remain bearer`
 
-Repeat with `-client-id` for UAMI. The no-import executable also accepts `-dac`
-with the [DAC environment requirements](#defaultazurecredential-dac); the opt-out
-flag is MIC-only. Don't combine the no-import build with explicit opt-out, or
+Repeat with `-client-id` for UAMI. Both executables also accept `-dac` with the
+[DAC environment requirements](#defaultazurecredential-dac); with `-disable-mtls-pop`,
+that sets `DefaultAzureCredentialOptions.DisableMTLSPoP`. Don't combine the no-import
+build with explicit opt-out, or
 combine either control with concurrency/identity-isolation flags.
 The `noattestation` build tag is private to this smoke app, not the SDK activation
 contract. It removes the optional package from the compiled dependency graph;

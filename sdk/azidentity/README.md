@@ -122,8 +122,10 @@ flag. Ordinary bearer requests remain unchanged. Without the import,
 or when successful capability discovery reports an unsupported host, managed identity uses
 ordinary bearer acquisition. Discovery errors aren't treated as known lack of support.
 Set `ManagedIdentityCredentialOptions.DisableMTLSPoP: true` to opt a managed identity credential
-out of bound-token acquisition. There is no additional attestation option on
-`DefaultAzureCredential`. Other credentials in its chain retain their existing behavior.
+out of bound-token acquisition, or `DefaultAzureCredentialOptions.DisableMTLSPoP: true` to opt out
+the managed identity credential in a `DefaultAzureCredential` chain. Other credentials, in the chain
+or used directly, don't acquire bound tokens in this release; mTLS PoP is supported only for
+managed identity.
 See the [compiled examples](attestation/example_test.go) for default construction and MIC opt-out.
 
 On eligible Windows hosts, deploy `AttestationClientLib.dll` from the

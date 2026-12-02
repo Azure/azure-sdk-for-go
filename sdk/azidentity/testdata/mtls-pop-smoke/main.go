@@ -53,7 +53,7 @@ func main() {
 	flag.StringVar(&cfg.objectID, "object-id", "", "User-assigned identity object ID (mutually exclusive with other identity flags)")
 	flag.StringVar(&cfg.resourceID, "resource-id", "", "User-assigned identity resource ID (mutually exclusive with other identity flags)")
 	flag.BoolVar(&cfg.dac, "dac", false, "Use DefaultAzureCredential; requires AZURE_TOKEN_CREDENTIALS=prod and matching AZURE_CLIENT_ID for UAMI")
-	flag.BoolVar(&cfg.disableMTLSPoP, "disable-mtls-pop", false, "Run the explicit MIC bearer opt-out control instead of the positive PoP checks")
+	flag.BoolVar(&cfg.disableMTLSPoP, "disable-mtls-pop", false, "Run the explicit bearer opt-out control (MIC or DAC) instead of the positive PoP checks")
 	flag.IntVar(&cfg.concurrency, "concurrency", 0, "Opt in to shared/multiple-client concurrent reads with 2-8 workers; zero disables")
 	flag.StringVar(&cfg.isolationClientID, "isolation-client-id", "", "Opt in to alternating system-assigned and this UAMI client ID; both must read the secret")
 	flag.DurationVar(&cfg.timeout, "timeout", 5*time.Minute, "Overall test timeout")
@@ -106,7 +106,7 @@ func run(ctx context.Context, cfg configuration) error {
 			return fmt.Errorf("bearer control: %w", err)
 		}
 		if cfg.disableMTLSPoP {
-			fmt.Println("PASS: imported integration with explicit MIC opt-out returns bearer tokens and SDK reads remain bearer")
+			fmt.Println("PASS: imported integration with explicit opt-out returns bearer tokens and SDK reads remain bearer")
 		} else {
 			fmt.Println("PASS: no-import control returns bearer tokens and SDK reads remain bearer")
 		}
@@ -200,9 +200,6 @@ func (c configuration) validate() error {
 	if c.dac && (c.objectID != "" || c.resourceID != "" || c.isolationClientID != "") {
 		return errors.New("dac supports only client-id selection; run identity isolation separately without dac")
 	}
-	if c.dac && c.disableMTLSPoP {
-		return errors.New("disable-mtls-pop is a MIC option; DAC has no additional public opt-out")
-	}
 	return nil
 }
 
@@ -215,7 +212,7 @@ func newSmokeCredential(cfg configuration) (azcore.TokenCredential, error) {
 	if err := validateDACEnvironment(cfg); err != nil {
 		return nil, err
 	}
-	return azidentity.NewDefaultAzureCredential(nil)
+	return azidentity.NewDefaultAzureCredential(&azidentity.DefaultAzureCredentialOptions{DisableMTLSPoP: cfg.disableMTLSPoP})
 }
 
 func validateDACEnvironment(cfg configuration) error {

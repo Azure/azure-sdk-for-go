@@ -18,8 +18,11 @@
   bearer token is refreshed within 5 minutes so PoP can be selected once the host recovers.
   When the module is imported, `DefaultAzureCredential` uses MSAL's IMDS discovery for its
   initial managed identity probe, with a 10-second timeout to allow for binding key provisioning.
-- `ManagedIdentityCredentialOptions.DisableMTLSPoP` opts a managed identity credential out of
-  bound-token acquisition.
+- `ManagedIdentityCredentialOptions.DisableMTLSPoP` and `DefaultAzureCredentialOptions.DisableMTLSPoP`
+  opt managed identity out of bound-token acquisition.
+- mTLS PoP is supported only for managed identity in this release. Other credentials, such as
+  `ClientCertificateCredential` and `ClientAssertionCredential` (including managed identity used as a
+  federated identity credential), return bearer tokens when PoP is requested.
 
 ### Breaking Changes
 

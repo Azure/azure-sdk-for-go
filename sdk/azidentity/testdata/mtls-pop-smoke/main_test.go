@@ -87,7 +87,6 @@ func TestConfiguration(t *testing.T) {
 		{"DAC object ID", func(c *configuration) { c.dac, c.objectID = true, "object" }},
 		{"DAC resource ID", func(c *configuration) { c.dac, c.resourceID = true, "resource" }},
 		{"DAC isolation", func(c *configuration) { c.dac, c.isolationClientID = true, "client" }},
-		{"DAC opt out", func(c *configuration) { c.dac, c.disableMTLSPoP = true, true }},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			cfg := base

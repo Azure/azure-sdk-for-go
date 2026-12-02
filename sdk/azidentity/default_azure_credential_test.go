@@ -666,6 +666,25 @@ func dacManagedIdentity(t *testing.T, c *DefaultAzureCredential) *ManagedIdentit
 	return nil
 }
 
+func TestDefaultAzureCredential_DisableMTLSPoP(t *testing.T) {
+	t.Setenv(azureTokenCredentials, credNameManagedIdentity)
+	c, err := NewDefaultAzureCredential(&DefaultAzureCredentialOptions{DisableMTLSPoP: true})
+	require.NoError(t, err)
+	mic := dacManagedIdentity(t, c)
+	mic.mic.attestationAvailable = func() bool { return true }
+	mic.mic.msalClient = fakeManagedIdentityClient{
+		capabilities: func(context.Context) (managedidentity.Capabilities, error) {
+			t.Fatal("DisableMTLSPoP must prevent PoP selection")
+			return managedidentity.Capabilities{}, nil
+		},
+		ar: public.AuthResult{AccessToken: tokenValue},
+	}
+	tk, err := c.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{t.Name()}, EnableMTLSPoP: true})
+	require.NoError(t, err)
+	require.Equal(t, tokenValue, tk.Token)
+	require.Nil(t, tk.BindingCertificate)
+}
+
 func TestDefaultAzureCredential_Attestation(t *testing.T) {
 	t.Setenv(azureTokenCredentials, credNameManagedIdentity)
 	for _, registered := range []bool{false, true} {

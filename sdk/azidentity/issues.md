@@ -568,6 +568,7 @@ Applications never needed it.
 
 Importing `azidentity/attestation` anywhere in the build turns on attested PoP for every managed identity credential in the process, even when the import is indirect.
 `ManagedIdentityCredentialOptions.DisableMTLSPoP` is the only way to opt out, and it's per credential.
+(Since review of #28119, `DefaultAzureCredentialOptions.DisableMTLSPoP` also opts out DAC's managed identity credential.)
 A library that imports attestation forces the behavior on every app that depends on it.
 
 **Decision:** accept the design and add guidance.

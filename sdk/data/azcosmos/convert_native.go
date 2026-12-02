@@ -258,11 +258,16 @@ type nativePartitionKeyComponent struct {
 // inspectNativePartitionKey converts a partition key and reads the result back.
 func inspectNativePartitionKey(pk PartitionKey) ([]nativePartitionKeyComponent, func()) {
 	array, release := pk.toNative()
+	return readNativePartitionKey(array, len(pk.components)), release
+}
+
+// readNativePartitionKey reads count components back from a native array, which may be nil.
+func readNativePartitionKey(array *C.cosmos_partition_key_component_t, count int) []nativePartitionKeyComponent {
 	if array == nil {
-		return nil, release
+		return nil
 	}
 
-	components := unsafe.Slice(array, len(pk.components))
+	components := unsafe.Slice(array, count)
 	out := make([]nativePartitionKeyComponent, len(components))
 	for i := range components {
 		out[i].kind = uint8(components[i].kind)
@@ -276,7 +281,7 @@ func inspectNativePartitionKey(pk PartitionKey) ([]nativePartitionKeyComponent, 
 			out[i].boolValue = *(*C.uint8_t)(unsafe.Pointer(&components[i].value)) != 0
 		}
 	}
-	return out, release
+	return out
 }
 
 // The partition key component kinds, in Go types, so tests can assert against the ABI's values

@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -18,6 +19,7 @@ import (
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/AzureAD/microsoft-authentication-library-for-go/apps/managedidentity"
@@ -154,10 +156,12 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 		strength                         managedidentity.MtlsBindingStrength
 		reason                           string
 		tokenErr                         error
+		transport                        policy.Transporter
 	}{
 		{name: "not imported", requestPoP: true, strength: managedidentity.MtlsBindingStrengthKeyGuard},
 		{name: "ordinary bearer", registered: true, strength: managedidentity.MtlsBindingStrengthKeyGuard},
 		{name: "opt out", registered: true, requestPoP: true, disabled: true, strength: managedidentity.MtlsBindingStrengthKeyGuard},
+		{name: "unbindable transport", registered: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthKeyGuard, transport: &mockSTS{}},
 		{name: "unsupported host", registered: true, requestPoP: true, reason: "host doesn't support KeyGuard"},
 		{name: "software binding", registered: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware},
 		{name: "attested PoP", registered: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthKeyGuard},
@@ -174,6 +178,7 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			options := ManagedIdentityCredentialOptions{DisableMTLSPoP: tc.disabled}
+			options.Transport = tc.transport
 			c, err := NewManagedIdentityCredential(&options)
 			require.NoError(t, err)
 			assert.False(t, c.mic.attestationAvailable(), "the parent module's test binary must not import the integration")
@@ -184,7 +189,7 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 			const claims = `{"access_token":{"test":"claim"}}`
 			var want managedidentity.AcquireTokenOptions
 			managedidentity.WithClaims(claims)(&want)
-			discover := tc.registered && tc.requestPoP && !tc.disabled
+			discover := tc.registered && tc.requestPoP && !tc.disabled && tc.transport == nil
 			selected := discover && tc.strength >= managedidentity.MtlsBindingStrengthKeyGuard
 			if selected {
 				managedidentity.WithMtlsProofOfPossession()(&want)
@@ -213,14 +218,26 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 					return managedidentity.AuthResult{AccessToken: tokenValue}, nil
 				},
 			}
+			var transportLogs int
+			log.SetListener(func(e log.Event, msg string) {
+				if e == EventAuthentication && strings.Contains(msg, "can't present a binding certificate") {
+					transportLogs++
+				}
+			})
+			defer log.SetListener(nil)
 			token, err := c.GetToken(context.Background(), policy.TokenRequestOptions{
 				Scopes: []string{"https://vault.azure.net/.default"}, Claims: claims, EnableMTLSPoP: tc.requestPoP,
 			})
 			assert.Equal(t, 1, calls, "attestation failure must not trigger an unattested fallback")
+			if tc.transport != nil {
+				assert.Equal(t, 1, transportLogs, "the credential should explain why it didn't request PoP")
+			} else {
+				assert.Zero(t, transportLogs)
+			}
 			if discover {
 				assert.Equal(t, 1, probes)
 			} else {
-				assert.Zero(t, probes, "bearer, unimported, and opted-out requests must not discover PoP capabilities")
+				assert.Zero(t, probes, "bearer, unimported, opted-out, and unbindable requests must not discover PoP capabilities")
 			}
 			if tc.tokenErr != nil {
 				var authErr *AuthenticationFailedError
@@ -359,6 +376,27 @@ func TestManagedIdentityClient_MTLSFactoryCustomTransport(t *testing.T) {
 	c := &managedIdentityClient{clientOptions: azcore.ClientOptions{Transport: srv}}
 	_, err := c.NewMtlsClient()
 	require.ErrorContains(t, err, "*http.Client")
+}
+
+func TestMTLSTransportSupported(t *testing.T) {
+	for _, tc := range []struct {
+		name      string
+		transport policy.Transporter
+		want      bool
+	}{
+		{name: "default", want: true},
+		{name: "default transport", transport: &http.Client{}, want: true},
+		{name: "TLS 1.3", transport: &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS13}}}, want: true},
+		{name: "custom transporter", transport: &mockSTS{}},
+		{name: "custom round tripper", transport: &http.Client{Transport: &managedIdentityIdleTransport{}}},
+		{name: "TLS dialer", transport: &http.Client{Transport: &http.Transport{
+			DialTLSContext: func(context.Context, string, string) (net.Conn, error) { return nil, errors.New("unexpected call") },
+		}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			require.Equal(t, tc.want, mtlsTransportSupported(tc.transport))
+		})
+	}
 }
 
 func TestManagedIdentityClient_MTLSFactoryCleanup(t *testing.T) {

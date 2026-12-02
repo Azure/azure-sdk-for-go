@@ -47,6 +47,8 @@ type Transporter interface {
 // to a certificate (see MTLSRequest).
 type transportPolicy struct {
 	trans Transporter
+	// canBind is whether trans can present a binding certificate (see CanBind)
+	canBind bool
 }
 
 func (tp *transportPolicy) Do(req *Request) (*http.Response, error) {
@@ -84,7 +86,8 @@ func NewPipeline(s *sanitizer.Sanitizer, transport Transporter, policies ...Poli
 		s = sanitizer.New(sanitizer.Options{})
 	}
 	// transport policy must always be the last in the slice
-	policies = append(policies, &transportPolicy{trans: transport})
+	_, _, err := bindableTransport(transport)
+	policies = append(policies, &transportPolicy{trans: transport, canBind: err == nil})
 	return Pipeline{
 		policies:  policies,
 		sanitizer: s,

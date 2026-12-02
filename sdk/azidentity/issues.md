@@ -36,6 +36,7 @@ Each entry records the problem, the evidence, a proposed resolution, and its sta
 | [AZC-10](#azc-10-bound-auxiliary-tokens-are-sent-as-bearer-tokens) | azcore/arm | Bound auxiliary tokens are sent as bearer tokens | P2 | Fixed |
 | [AZC-11](#azc-11-certificate-expiry-is-ignored-without-a-parsed-leaf) | azcore | Certificate expiry is ignored without a parsed leaf | P2 | Fixed |
 | [AZC-12](#azc-12-evicted-transports-can-keep-connections-open) | azcore | Evicted transports can keep connections open | P1 | Fixed |
+| [AZC-13](#azc-13-wrapped-transports-fail-pop-requests) | azcore/azidentity | Wrapped transports fail PoP requests | P1 | Fixed |
 | [AZI-1](#azi-1-dac-imds-probe-performs-binding-strength-discovery) | azidentity | DAC IMDS probe performs binding-strength discovery | P1 | Fixed |
 | [AZI-2](#azi-2-error-unwrapping-is-a-new-public-behavior) | azidentity | Error unwrapping is a new public behavior | P1 | Fixed (unwrapping removed) |
 | [AZI-3](#azi-3-attestation-activation-is-process-wide) | azidentity | Attestation activation is process-wide | P2 | Fixed (documented) |
@@ -419,6 +420,46 @@ net/http doesn't guarantee the connection is back in the pool by then. When a bo
 **Fix ([transport_mtls.go](../azcore/internal/exported/transport_mtls.go)):** a derived transport whose base has no idle timeout gets one (`mtlsIdleConnTimeout`, 90 seconds, matching azcore's default). A caller's own positive timeout is kept.
 Connections an evicted transport opens therefore close within the timeout once idle, after which the transport and certificate can be collected.
 **Test:** `TestTransportPolicyMTLSEvictedDuringRequest` gets a client, evicts its transport, sends a request through it, and asserts the server sees the connection close. It shortens the timeout to 50 ms. Without the fix the connection never closes; the test passed 20 runs in a row.
+
+### AZC-13: Wrapped transports fail PoP requests
+
+**Priority:** P1 · **Status:** Fixed
+
+Raised by Vinay on #28119 (blocking).
+Wrapping an `http.RoundTripper` or `Transporter` is idiomatic Go (otelhttp, logging, retries), but only a bare `*http.Client` over a standard `*http.Transport` can present a binding certificate.
+With any other transport, PoP requests failed in two places:
+- **Managed identity acquisition:** `NewMtlsClient` returned an error when the credential's `ClientOptions.Transport` wasn't an `*http.Client`.
+- **Service requests:** `BearerTokenPolicy` requested PoP regardless of the pipeline's transport. When the credential returned a bound token, `transportPolicy` failed the request with a non-retriable error.
+
+Because importing `azidentity/attestation` activates PoP process-wide ([AZI-3](#azi-3-attestation-activation-is-process-wide)), a dependency's import could break an application that worked before.
+
+**Fix:** request PoP only when binding can work, so these configurations get bearer tokens, as they would without PoP support.
+- **azcore ([pipeline.go](../azcore/internal/exported/pipeline.go), [transport_mtls.go](../azcore/internal/exported/transport_mtls.go)):** `NewPipeline` evaluates the transport once with `bindableTransport` and records the result on `transportPolicy`.
+  The new `exported.CanBind(req)` reads it from the request's last policy, which is always `transportPolicy`, and also requires an HTTPS URL.
+  `clientFor` uses the same `bindableTransport`, so the gate and the transport can't disagree.
+  `BearerTokenPolicy` clears `EnableMTLSPoP` before acquisition when `CanBind` is false.
+  The plan had a first policy record the result as an operation value. Reading the terminal policy avoids that per-request cost.
+- **azidentity ([managed_identity_client.go](managed_identity_client.go)):** `mtlsTransportSupported` mirrors MSAL's requirements for its IMDSv2 mTLS client: a nil transport, or an `*http.Client` whose `Transport` is nil or an `*http.Transport` without custom TLS dialing.
+  It doesn't share azcore's check because MSAL permits TLS 1.3 for that request.
+  When it's false, PoP isn't selected, and DAC's probe skips MSAL discovery ([AZI-1](#azi-1-dac-imds-probe-performs-binding-strength-discovery)).
+  If the request asked for PoP and attestation is imported, the credential logs an `EventAuthentication` message explaining why it didn't request PoP.
+  The credential can't see the other case: when the service client's transport can't bind, azcore clears `EnableMTLSPoP` before the credential is called.
+  So `BearerTokenPolicy` also logs, at `log.EventRequest`, the first time it clears the option. It logs once per policy, so once per client, because it can't tell whether the application wants PoP.
+  A policy marks itself as logged only while a listener is enabled, so enabling logging later still produces the message.
+
+This deliberately differs from C#, whose transport-update path doesn't request a bearer token when a custom transport can't accept the certificate.
+It isn't a fallback after a failure: the policy doesn't request PoP at all, so no bound token is ever presented as bearer.
+Vinay's alternative, an extension point that lets a wrapper expose its underlying `*http.Transport`, can be added later without changing this behavior.
+
+**Decision: no strict mode.** An application that imports attestation but uses a transport that can't bind gets bearer tokens, and only the logs say why.
+That matches other cases where PoP isn't possible, such as hosts without KeyGuard, and Go can't distinguish an intentional import from a transitive one.
+The README states that importing the integration permits PoP rather than requiring it. Revisit an opt-in "require PoP" option if customers ask for enforcement.
+
+**Tests:**
+- azcore: `TestCanBind`, plus `CanBind` assertions in `TestTransportPolicyMTLSUnsupportedConfiguration` for every unsupported transport; `TestMTLSPoPCustomTransport` checks the credential sees no PoP request and the request succeeds with bearer.
+- azidentity: `TestMTLSTransportSupported`, an "unbindable transport" case in `TestManagedIdentityCredential_Attestation`, and a "transport can't bind" case in the DAC probe regression test.
+- attestation (imported): "transport can't bind" for the credential, and "Key Vault transport can't bind" for the service client, both end to end.
+- Tests that relied on `mock.Server` to exercise PoP now use bindable `*http.Client` transports, so they don't pass for the wrong reason.
 
 ---
 

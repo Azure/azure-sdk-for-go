@@ -9,6 +9,7 @@ import (
 	"errors"
 	"net/http"
 	"runtime"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -62,9 +63,43 @@ func (tp *transportPolicy) clientFor(cert *tls.Certificate) (*http.Client, error
 	if signer == nil || len(cert.Certificate) == 0 {
 		return nil, errors.New("mTLS PoP requires a certificate with a private key that implements crypto.Signer")
 	}
-	client, ok := tp.trans.(*http.Client)
+	client, base, err := bindableTransport(tp.trans)
+	if err != nil {
+		return nil, err
+	}
+	// The client is built for each request rather than cached, so that after an eviction no pipeline
+	// keeps using a transport the cache no longer manages. The connection pool is in the transport.
+	derived := *client
+	derived.Transport = mtlsTransportFor(base, cert)
+	derived.CheckRedirect = func(*http.Request, []*http.Request) error {
+		return errors.New("redirects aren't permitted for mTLS PoP")
+	}
+	return &derived, nil
+}
+
+// CanBind returns true when req can be authorized by a certificate-bound token, that is, when its URL is
+// HTTPS and its pipeline's transport can present a binding certificate. Authentication policies should
+// request bound tokens only when it returns true, because a bound request that can't present its
+// certificate fails without trying bearer authorization.
+func CanBind(req *Request) bool {
+	if !strings.EqualFold(req.Raw().URL.Scheme, "https") {
+		return false
+	}
+	// transportPolicy is always the last policy in a pipeline
+	if n := len(req.policies); n > 0 {
+		if tp, ok := req.policies[n-1].(*transportPolicy); ok {
+			return tp.canBind
+		}
+	}
+	return false
+}
+
+// bindableTransport returns the client and transport from which clientFor derives certificate-scoped
+// clients, or an error explaining why trans can't present a binding certificate
+func bindableTransport(trans Transporter) (*http.Client, *http.Transport, error) {
+	client, ok := trans.(*http.Client)
 	if !ok || client == nil {
-		return nil, errors.New("mTLS PoP requires Transport to be an *http.Client")
+		return nil, nil, errors.New("mTLS PoP requires Transport to be an *http.Client")
 	}
 	rt := client.Transport
 	if rt == nil {
@@ -72,24 +107,21 @@ func (tp *transportPolicy) clientFor(cert *tls.Certificate) (*http.Client, error
 	}
 	base, ok := rt.(*http.Transport)
 	if !ok || base == nil {
-		return nil, errors.New("mTLS PoP requires a standard *http.Transport")
+		return nil, nil, errors.New("mTLS PoP requires a standard *http.Transport")
 	}
-	tr, err := mtlsTransportFor(base, cert)
-	if err != nil {
-		return nil, err
+	//nolint:staticcheck // Both hooks bypass TLSClientConfig.
+	if base.DialTLS != nil || base.DialTLSContext != nil {
+		return nil, nil, errors.New("mTLS PoP doesn't support custom TLS dialing")
 	}
-	// The client is built for each request rather than cached, so that after an eviction no pipeline
-	// keeps using a transport the cache no longer manages. The connection pool is in the transport.
-	derived := *client
-	derived.Transport = tr
-	derived.CheckRedirect = func(*http.Request, []*http.Request) error {
-		return errors.New("redirects aren't permitted for mTLS PoP")
+	if config := base.TLSClientConfig; config != nil &&
+		(config.MinVersion > tls.VersionTLS12 || (config.MaxVersion != 0 && config.MaxVersion < tls.VersionTLS12)) {
+		return nil, nil, errors.New("mTLS PoP requires TLS 1.2")
 	}
-	return &derived, nil
+	return client, base, nil
 }
 
 // mtlsTransportFor returns the transport, derived from base, that presents cert
-func mtlsTransportFor(base *http.Transport, cert *tls.Certificate) (*http.Transport, error) {
+func mtlsTransportFor(base *http.Transport, cert *tls.Certificate) *http.Transport {
 	// Credentials such as MSAL return a new *tls.Certificate for the same certificate on each
 	// acquisition, so transports are keyed by the leaf's DER encoding rather than the pointer.
 	// DER is canonical: the same certificate always has the same bytes, and a rotated certificate
@@ -116,14 +148,11 @@ func mtlsTransportFor(base *http.Transport, cert *tls.Certificate) (*http.Transp
 		// cache hit: present this copy on new handshakes and mark the entry recently used
 		t.cert.Store(cert)
 		t.lastUsed = c.tick
-		return t.tr, nil
+		return t.tr
 	}
 
 	// cache miss: derive a transport for this certificate
-	entry, err := newMTLSTransport(base)
-	if err != nil {
-		return nil, err
-	}
+	entry := newMTLSTransport(base)
 
 	if derived == nil {
 		// first certificate for this base: create its map and remove the map when base is collected
@@ -153,23 +182,16 @@ func mtlsTransportFor(base *http.Transport, cert *tls.Certificate) (*http.Transp
 	entry.cert.Store(cert)
 	entry.lastUsed = c.tick
 	derived[string(leaf)] = entry
-	return entry.tr, nil
+	return entry.tr
 }
 
-// newMTLSTransport derives a transport from base that presents the entry's certificate. The derived
-// transport must not reference base; see mtlsTransportFor.
-func newMTLSTransport(base *http.Transport) (*mtlsTransport, error) {
-	//nolint:staticcheck // Both hooks bypass TLSClientConfig.
-	if base.DialTLS != nil || base.DialTLSContext != nil {
-		return nil, errors.New("mTLS PoP doesn't support custom TLS dialing")
-	}
+// newMTLSTransport derives a transport from base, which bindableTransport accepted, that presents the
+// entry's certificate. The derived transport must not reference base; see mtlsTransportFor.
+func newMTLSTransport(base *http.Transport) *mtlsTransport {
 	tr := base.Clone()
 	config := tr.TLSClientConfig.Clone()
 	if config == nil {
 		config = &tls.Config{}
-	}
-	if config.MinVersion > tls.VersionTLS12 || (config.MaxVersion != 0 && config.MaxVersion < tls.VersionTLS12) {
-		return nil, errors.New("mTLS PoP requires TLS 1.2")
 	}
 	config.MinVersion = tls.VersionTLS12
 	config.MaxVersion = tls.VersionTLS12
@@ -196,7 +218,7 @@ func newMTLSTransport(base *http.Transport) (*mtlsTransport, error) {
 	if tr.IdleConnTimeout <= 0 {
 		tr.IdleConnTimeout = mtlsIdleConnTimeout
 	}
-	return entry, nil
+	return entry
 }
 
 // removeMTLSTransports releases the transports derived from a collected base transport

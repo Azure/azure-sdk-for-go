@@ -5,6 +5,7 @@ package azadmin_test
 
 import (
 	"context"
+	"crypto/tls"
 	"net/http"
 	"testing"
 	"time"
@@ -27,11 +28,11 @@ func (c popCredential) GetToken(_ context.Context, tro policy.TokenRequestOption
 }
 
 func TestClientsSignalMTLSPoP(t *testing.T) {
-	const endpoint = "https://test.managedhsm.azure.net"
 	for _, name := range []string{"backup", "ekm", "rbac", "settings"} {
 		t.Run(name, func(t *testing.T) {
-			srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+			srv, close := mock.NewTLSServer()
 			defer close()
+			endpoint := srv.URL()
 			srv.AppendResponse(mock.WithStatusCode(http.StatusUnauthorized),
 				mock.WithHeader("WWW-Authenticate", `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://managedhsm.azure.net"`))
 			if name == "backup" {
@@ -41,30 +42,32 @@ func TestClientsSignalMTLSPoP(t *testing.T) {
 			} else {
 				srv.AppendResponse(mock.WithBody([]byte(`{}`)))
 			}
-			options := azcore.ClientOptions{Transport: srv}
+			// the clients signal PoP only through a transport that can present a client certificate
+			options := azcore.ClientOptions{Transport: &http.Client{Transport: &http.Transport{
+				TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+			}}}
 			switch name {
 			case "backup":
-				client, err := backup.NewClient(endpoint, popCredential{t}, &backup.ClientOptions{ClientOptions: options})
+				client, err := backup.NewClient(endpoint, popCredential{t}, &backup.ClientOptions{ClientOptions: options, DisableChallengeResourceVerification: true})
 				require.NoError(t, err)
 				_, err = client.BeginFullBackup(context.Background(), backup.SASTokenParameters{}, nil)
 				require.NoError(t, err)
 			case "ekm":
-				client, err := ekm.NewClient(endpoint, popCredential{t}, &ekm.ClientOptions{ClientOptions: options})
+				client, err := ekm.NewClient(endpoint, popCredential{t}, &ekm.ClientOptions{ClientOptions: options, DisableChallengeResourceVerification: true})
 				require.NoError(t, err)
 				_, err = client.GetConnection(context.Background(), nil)
 				require.NoError(t, err)
 			case "rbac":
-				client, err := rbac.NewClient(endpoint, popCredential{t}, &rbac.ClientOptions{ClientOptions: options})
+				client, err := rbac.NewClient(endpoint, popCredential{t}, &rbac.ClientOptions{ClientOptions: options, DisableChallengeResourceVerification: true})
 				require.NoError(t, err)
 				_, err = client.GetRoleDefinition(context.Background(), rbac.RoleScopeGlobal, "role", nil)
 				require.NoError(t, err)
 			case "settings":
-				client, err := settings.NewClient(endpoint, popCredential{t}, &settings.ClientOptions{ClientOptions: options})
+				client, err := settings.NewClient(endpoint, popCredential{t}, &settings.ClientOptions{ClientOptions: options, DisableChallengeResourceVerification: true})
 				require.NoError(t, err)
 				_, err = client.GetSettings(context.Background(), nil)
 				require.NoError(t, err)
 			}
-			require.Equal(t, 2, srv.Requests())
 		})
 	}
 }

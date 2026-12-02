@@ -6,7 +6,10 @@ package attestation_test
 import (
 	"context"
 	"crypto/rand"
+	"crypto/tls"
+	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"testing"
 
@@ -23,18 +26,19 @@ import (
 func TestImportedAttestation(t *testing.T) {
 	clearManagedIdentityEnvironment(t)
 	for _, tc := range []struct {
-		name                string
-		requestPoP, disable bool
+		name                            string
+		requestPoP, disable, unbindable bool
 	}{
 		{name: "discover unsupported host", requestPoP: true},
 		{name: "opt out", requestPoP: true, disable: true},
 		{name: "ordinary bearer"},
+		{name: "transport can't bind", requestPoP: true, unbindable: true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
 			defer close()
 			wantPaths := []string{"/metadata/identity/oauth2/token"}
-			if tc.requestPoP && !tc.disable {
+			if tc.requestPoP && !tc.disable && !tc.unbindable {
 				// A definitive v2 absence and Standard VM metadata avoid native operations on every platform.
 				srv.AppendResponse(mock.WithStatusCode(http.StatusNotFound))
 				srv.AppendResponse(mock.WithStatusCode(http.StatusBadRequest))
@@ -45,11 +49,15 @@ func TestImportedAttestation(t *testing.T) {
 				}
 			}
 			srv.AppendResponse(mock.WithBody([]byte(`{"access_token":"bearer-token","expires_in":3600,"token_type":"Bearer"}`)))
+			var transport policy.Transporter = redirectClient(t, srv)
+			if tc.unbindable {
+				transport = srv
+			}
 			var paths []string
 			cred, err := azidentity.NewManagedIdentityCredential(&azidentity.ManagedIdentityCredentialOptions{
 				DisableMTLSPoP: tc.disable,
 				ClientOptions: azcore.ClientOptions{
-					Transport: srv,
+					Transport: transport,
 					Retry:     policy.RetryOptions{MaxRetries: -1},
 					PerCallPolicies: []policy.Policy{policyFunc(func(req *policy.Request) (*http.Response, error) {
 						paths = append(paths, req.Raw().URL.Path)
@@ -76,18 +84,19 @@ func TestImportedAttestationWithKeyVault(t *testing.T) {
 	t.Setenv("AZURE_CLIENT_ID", "")
 	require.NoError(t, os.Unsetenv("AZURE_CLIENT_ID"))
 	for _, tc := range []struct {
-		name         string
-		dac, disable bool
+		name                             string
+		dac, disable, unbindableKeyVault bool
 	}{
 		{name: "managed identity"},
 		{name: "default credential", dac: true},
 		{name: "managed identity opt out", disable: true},
+		{name: "Key Vault transport can't bind", unbindableKeyVault: true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			identity, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+			identity, close := mock.NewServer()
 			defer close()
 			wantPaths := []string{"/metadata/identity/oauth2/token"}
-			if !tc.disable {
+			if !tc.disable && !tc.unbindableKeyVault {
 				identity.AppendResponse(mock.WithStatusCode(http.StatusNotFound))
 				identity.AppendResponse(mock.WithStatusCode(http.StatusBadRequest))
 				identity.AppendResponse(mock.WithBody([]byte(`{"securityProfile":{"securityType":"Standard"}}`)))
@@ -99,7 +108,7 @@ func TestImportedAttestationWithKeyVault(t *testing.T) {
 			identity.AppendResponse(mock.WithBody([]byte(`{"access_token":"bearer-token","expires_in":3600,"token_type":"Bearer"}`)))
 			var paths []string
 			options := azcore.ClientOptions{
-				Transport: identity,
+				Transport: redirectClient(t, identity),
 				Retry:     policy.RetryOptions{MaxRetries: -1},
 				PerCallPolicies: []policy.Policy{policyFunc(func(req *policy.Request) (*http.Response, error) {
 					paths = append(paths, req.Raw().URL.Path)
@@ -118,13 +127,17 @@ func TestImportedAttestationWithKeyVault(t *testing.T) {
 			require.NoError(t, err)
 			assert.Empty(t, paths, "construction must not discover capabilities or load native dependencies")
 
-			resource, closeResource := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+			resource, closeResource := mock.NewTLSServer(mock.WithTransformAllRequestsToTestServerUrl())
 			defer closeResource()
 			resource.AppendResponse(mock.WithStatusCode(http.StatusUnauthorized), mock.WithHeader("WWW-Authenticate",
 				`Bearer authorization="https://login.microsoftonline.com/tenant" resource="https://vault.azure.net/`+rand.Text()+`"`))
 			resource.AppendResponse(mock.WithBody([]byte(`{"value":"test-value"}`)))
+			var resourceTransport policy.Transporter = redirectClient(t, resource)
+			if tc.unbindableKeyVault {
+				resourceTransport = resource
+			}
 			client, err := azsecrets.NewClient("https://test.vault.azure.net", cred, &azsecrets.ClientOptions{
-				ClientOptions:                        azcore.ClientOptions{Transport: resource},
+				ClientOptions:                        azcore.ClientOptions{Transport: resourceTransport},
 				DisableChallengeResourceVerification: true,
 			})
 			require.NoError(t, err)
@@ -145,6 +158,20 @@ func clearManagedIdentityEnvironment(t *testing.T) {
 	} {
 		t.Setenv(name, "")
 	}
+}
+
+// redirectClient returns a client that sends all requests to srv. Unlike srv itself, it's a transport
+// that can bind tokens, so credentials and Azure SDK clients using it consider mTLS PoP.
+func redirectClient(t *testing.T, srv *mock.Server) *http.Client {
+	u, err := url.Parse(srv.URL())
+	require.NoError(t, err)
+	return &http.Client{Transport: &http.Transport{
+		DialContext: func(ctx context.Context, network, _ string) (net.Conn, error) {
+			return (&net.Dialer{}).DialContext(ctx, network, u.Host)
+		},
+		// the mock server's certificate is self-signed
+		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+	}}
 }
 
 type policyFunc func(*policy.Request) (*http.Response, error)

@@ -51,7 +51,7 @@ prerequisites remain necessary.
 | Do not introduce a new customer-facing strict-mode option for this work. | Agreed |
 | Use the zero-value-friendly MIC opt-out `DisableMTLSPoP bool`; do not add another public DAC option. Remove superseded unreleased enable flags. | Implemented; names retained in phase 5 |
 | Use a minimal internal registration hook that records availability only; keep native work lazy and in MSAL. Do not add a public registration/provider framework. | Agreed |
-| Preserve ordinary bearer requests and caller transport configuration. Return an explicit error if a bound request cannot safely apply its certificate; never silently downgrade or discard caller configuration. | Agreed |
+| Preserve ordinary bearer requests and caller transport configuration. Request PoP only when the transport can present the binding certificate; otherwise authenticate with bearer as before PoP support. Never present a bound token as bearer or discard caller configuration. | Agreed; revised in review of #28119 (see AZC-13 in issues.md) |
 | Initially enable automatic behavior for Key Vault clients using the shared authentication policy, with secret reads as the first live validation target. Other services remain unchanged. | Agreed |
 | Choose reasonable initial public names during implementation; naming is not a blocker. Perform a final naming cleanup before release. | Agreed |
 | Keep hardware-backed live tests on demand; use fixture-free tests for routine regression protection. | Established testing approach |
@@ -82,7 +82,7 @@ The constraint-driven adaptations below are agreed; phase 5 retains the selected
 | Attestation selected but fails, including a missing or unusable native dependency | Surface the failure; do not silently retry without attestation. |
 | Bound Key Vault request receives HTTP 401 with `[MtlsCnfClaimRequestDataValidationFailed]` | Classify as retriable under the configured outer retry policy; do not downgrade to bearer or add an unbounded authentication resend loop. |
 | RBAC denial, other binding failure, or unrelated network/service failure | Preserve normal retry/error handling; do not treat the failure as permission to downgrade to bearer. |
-| Custom transport cannot apply the binding certificate | Not a C# bearer-fallback trigger. Define the Go transport adaptation explicitly; do not silently change authentication strength. |
+| Custom transport cannot apply the binding certificate | Don't request PoP, so the credential returns a bearer token. Go deviates from C# here; see the constraint-driven adaptations. |
 
 Attestation is performed when needed for credential issuance, not necessarily
 on every token request or service operation. Existing valid caches remain usable
@@ -123,7 +123,7 @@ token's authorization scheme.
 | --- | --- | --- |
 | A Go module requirement does not initialize its packages; Go has no equivalent of the C# optional assembly lookup. | Documented blank import with process-wide registration. | Agreed |
 | Go options must preserve equivalent behavior for nil and zero-valued options; a plain enable bool cannot distinguish unset from explicitly false. | Use a MIC `DisableMTLSPoP bool` opt-out: the zero value permits automatic PoP when eligible. | Implemented |
-| Go and C# expose different transport extension mechanisms. | Preserve caller transport configuration for bearer and unauthenticated requests. Return an explicit error when a bound request cannot safely apply its certificate; do not silently downgrade. | Implemented in phases 2 and 5 |
+| Go and C# expose different transport extension mechanisms, and wrapping transports (otelhttp, logging) is idiomatic Go. | Preserve caller transport configuration for bearer and unauthenticated requests. Request PoP only when the transport can present the certificate: azcore records this per pipeline and `BearerTokenPolicy` clears `EnableMTLSPoP` otherwise; the managed identity credential applies MSAL's equivalent check to its own transport. Other transports get bearer tokens rather than errors. | Implemented in phases 2 and 5; revised in review of #28119 |
 
 Record any additional deviation here with its concrete constraint, C# reference
 behavior, Go adaptation, behavioral impact, and approval status before adopting it.
@@ -203,9 +203,9 @@ bearer and bound paths, with no default service behavior change yet.
   It uses the original configured transport, preserving caller TLS settings.
 - Request modes retain separate token caches. Bound connections retain the
   existing certificate-specific pools and certificate-expiration handling.
-- Credential failures and incompatible bound transports surface errors without
-  triggering a bearer acquisition. Existing HTTPS, trust, and redirect protections
-  remain in place.
+- Credential failures surface errors without triggering a bearer acquisition. Pipelines whose
+  transport can't bind don't request PoP (revised in review of #28119). Existing HTTPS, trust,
+  and redirect protections remain in place.
 - At the phase-2 boundary, the unreleased client enable flag remained as a
   pipeline-wide preference with a certificate-free cold-challenge path. Phase 5
   removes that preference and leaves unauthenticated requests on the caller's transport.
@@ -445,8 +445,9 @@ Removing the old client flag also removes its eager preparation policy and
 certificate-free transport pool. Bearer and unauthenticated requests now always use
 the original transport, including an explicitly configured caller certificate.
 With ordinary defaults, the cold challenge remains certificate-free. Bound requests
-still require HTTPS, use certificate-specific pools, and reject incompatible transports
-or redirects without reacquiring bearer tokens. Orphan bound authorization headers
+still require HTTPS, use certificate-specific pools, and reject redirects without
+reacquiring bearer tokens. Pipelines whose transport can't bind don't request PoP.
+Orphan bound authorization headers
 are rejected even without any enable flag.
 
 The [smoke app](testdata/mtls-pop-smoke/README.md) now starts with two real SDK reads

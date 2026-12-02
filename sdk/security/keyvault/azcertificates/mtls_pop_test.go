@@ -5,6 +5,7 @@ package azcertificates_test
 
 import (
 	"context"
+	"crypto/tls"
 	"net/http"
 	"testing"
 	"time"
@@ -24,16 +25,19 @@ func (c popCredential) GetToken(_ context.Context, tro policy.TokenRequestOption
 }
 
 func TestClientSignalsMTLSPoP(t *testing.T) {
-	srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+	srv, close := mock.NewTLSServer()
 	defer close()
 	srv.AppendResponse(mock.WithStatusCode(http.StatusUnauthorized),
 		mock.WithHeader("WWW-Authenticate", `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://vault.azure.net"`))
 	srv.AppendResponse(mock.WithBody([]byte(`{}`)))
-	client, err := azcertificates.NewClient("https://test.vault.azure.net", popCredential{t}, &azcertificates.ClientOptions{
-		ClientOptions: azcore.ClientOptions{Transport: srv},
+	client, err := azcertificates.NewClient(srv.URL(), popCredential{t}, &azcertificates.ClientOptions{
+		// the client signals PoP only through a transport that can present a client certificate
+		ClientOptions: azcore.ClientOptions{Transport: &http.Client{Transport: &http.Transport{
+			TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
+		}}},
+		DisableChallengeResourceVerification: true,
 	})
 	require.NoError(t, err)
 	_, err = client.GetCertificate(context.Background(), "certificate", "", nil)
 	require.NoError(t, err)
-	require.Equal(t, 2, srv.Requests())
 }

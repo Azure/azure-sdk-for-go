@@ -501,7 +501,10 @@ func TestChallengePolicy_MTLSPoPRequiresTokenBindingPolicy(t *testing.T) {
 	})
 	pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{
 		NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: true}),
-	}}, &policy.ClientOptions{Transport: srv})
+	}}, &policy.ClientOptions{
+		// a transport that can bind, so only the missing token binding policy prevents PoP
+		Transport: &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}},
+	})
 	req, err := runtime.NewRequest(context.Background(), http.MethodGet, srv.URL())
 	require.NoError(t, err)
 	res, err := pl.Do(req)

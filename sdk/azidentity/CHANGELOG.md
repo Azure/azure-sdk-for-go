@@ -11,8 +11,10 @@
 - Importing the optional `github.com/Azure/azure-sdk-for-go/sdk/azidentity/attestation` module
   enables automatic attested mTLS PoP selection for eligible managed identity requests, including
   those made through `DefaultAzureCredential`. Selection requires a PoP request and MSAL
-  capabilities reporting KeyGuard support. Without the import or on a known unsupported host,
-  ordinary bearer acquisition is preserved. Selected attestation failures aren't downgraded.
+  capabilities reporting KeyGuard support. Without the import, on a known unsupported host, or
+  when the credential's transport can't present a binding certificate (for example, a wrapping
+  `http.RoundTripper`), ordinary bearer acquisition is preserved. Selected attestation failures
+  aren't downgraded.
   When the module is imported, `DefaultAzureCredential` uses MSAL's IMDS discovery for its
   initial managed identity probe, with a 10-second timeout to allow for binding key provisioning.
 - `ManagedIdentityCredentialOptions.DisableMTLSPoP` opts a managed identity credential out of

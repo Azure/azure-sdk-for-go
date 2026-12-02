@@ -12,9 +12,11 @@ import (
 	"regexp"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/shared"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
@@ -35,6 +37,8 @@ type BearerTokenPolicy struct {
 	// The token may be bound or, when the credential can't bind, bearer. It's kept separate from
 	// mainResource so a request that didn't set EnableMTLSPoP never receives a cached bound token.
 	mtlsResource *temporal.Resource[exported.AccessToken, acquiringResourceState]
+	// unbindableLogged is set after the policy logs that it won't request PoP because the transport can't bind
+	unbindableLogged atomic.Bool
 	// the following fields are read-only
 	authzHandler policy.AuthorizationHandler
 	cred         exported.TokenCredential
@@ -108,6 +112,9 @@ var shouldRefresh = func(tk exported.AccessToken, _ acquiringResourceState) bool
 // scopes: the list of permission scopes required for the token.
 // opts: optional settings. Pass nil to accept default values; this is the same as passing a zero-value options.
 // PoP-aware services signal support with TokenRequestOptions.EnableMTLSPoP in their AuthorizationHandler.
+// The policy clears that option, requesting a bearer token, unless the request is HTTPS and the pipeline's
+// transport can present a binding certificate. That requires an *http.Client whose Transport is nil or an
+// *http.Transport that permits TLS 1.2 and has no custom TLS dialing.
 // Authorization and transport selection follow the returned token's BindingCertificate, not the request flag.
 func NewBearerTokenPolicy(cred exported.TokenCredential, scopes []string, opts *policy.BearerTokenOptions) *BearerTokenPolicy {
 	if opts == nil {
@@ -142,6 +149,16 @@ func NewBearerTokenPolicy(cred exported.TokenCredential, scopes []string, opts *
 func (b *BearerTokenPolicy) authenticateAndAuthorize(req *policy.Request) func(policy.TokenRequestOptions) error {
 	return func(tro policy.TokenRequestOptions) error {
 		tro.EnableCAE = true
+		if tro.EnableMTLSPoP && !exported.CanBind(req) {
+			// the request can't present a binding certificate, so a bound token would only fail in transport
+			tro.EnableMTLSPoP = false
+			// log once per policy; the credential can't explain this because it doesn't see the PoP request
+			if log.Should(log.EventRequest) && b.unbindableLogged.CompareAndSwap(false, true) {
+				log.Write(log.EventRequest, "BearerTokenPolicy won't request an mTLS PoP token because the request can't present a binding certificate. "+
+					"PoP requires an HTTPS request, and ClientOptions.Transport must be nil or an *http.Client whose Transport is nil "+
+					"or an *http.Transport that permits TLS 1.2 without custom TLS dialing")
+			}
+		}
 		as := acquiringResourceState{p: b, req: req, tro: tro}
 		resource := b.mainResource
 		if tro.EnableMTLSPoP {

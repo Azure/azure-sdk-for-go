@@ -64,6 +64,8 @@ type managedIdentityClient struct {
 	ownsClient           bool
 	attestationAvailable func() bool
 	disableMTLSPoP       bool
+	// bindableTransport is whether MSAL can derive mTLS clients from the caller's transport
+	bindableTransport bool
 }
 
 // setIMDSRetryOptionDefaults sets zero-valued fields to default values appropriate for IMDS
@@ -120,6 +122,7 @@ func newManagedIdentityClient(options *ManagedIdentityCredentialOptions) (*manag
 	cp.Retry.StatusCodes = slices.Clone(cp.Retry.StatusCodes)
 	c := managedIdentityClient{
 		attestationAvailable: attestation.Registered,
+		bindableTransport:    mtlsTransportSupported(cp.Transport),
 		disableMTLSPoP:       options.DisableMTLSPoP,
 	}
 	source, err := managedidentity.GetSource()
@@ -202,6 +205,32 @@ func (c *managedIdentityClient) CloseIdleConnections() {
 	}
 }
 
+// mtlsTransportSupported returns true when MSAL can derive clients for IMDSv2 mTLS requests from trans.
+// That requires a nil transport or an *http.Client whose Transport is nil or an *http.Transport without
+// custom TLS dialing, because MSAL can't install a client certificate on another transport without
+// bypassing it.
+func mtlsTransportSupported(trans policy.Transporter) bool {
+	if trans == nil {
+		return true
+	}
+	client, ok := trans.(*http.Client)
+	if !ok || client == nil {
+		return false
+	}
+	rt := client.Transport
+	if rt == nil {
+		rt = http.DefaultTransport
+	}
+	tr, ok := rt.(*http.Transport)
+	//nolint:staticcheck // Both hooks bypass TLSClientConfig.
+	return ok && tr != nil && tr.DialTLS == nil && tr.DialTLSContext == nil
+}
+
+// mtlsPoPPossible returns true when the client may select mTLS PoP for a request that enables it
+func (c *managedIdentityClient) mtlsPoPPossible() bool {
+	return !c.disableMTLSPoP && c.bindableTransport && c.attestationAvailable()
+}
+
 // NewMtlsClient gives MSAL a certificate-scoped pipeline without changing the shared
 // acquisition pipeline or the caller's transport.
 func (c *managedIdentityClient) NewMtlsClient() (managedidentity.ClientConfigurer, error) {
@@ -257,7 +286,7 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 	if c.probeIMDS {
 		// MSAL's capability discovery can provision a binding key and make several requests, so use it only
 		// when this credential might request PoP. Otherwise send the single, cheap probe request.
-		probePoP := !c.disableMTLSPoP && c.attestationAvailable()
+		probePoP := c.mtlsPoPPossible()
 		timeout := imdsProbeTimeout
 		if probePoP {
 			timeout = attestedIMDSProbeTimeout
@@ -293,7 +322,11 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 
 	opts := []managedidentity.AcquireTokenOption{managedidentity.WithClaims(tro.Claims)}
 	mtls := false
-	if tro.EnableMTLSPoP && !c.disableMTLSPoP && c.attestationAvailable() {
+	if tro.EnableMTLSPoP && !c.bindableTransport && !c.disableMTLSPoP && c.attestationAvailable() {
+		log.Write(EventAuthentication, credNameManagedIdentity+" won't request an mTLS PoP token because its transport can't present a binding certificate. "+
+			"PoP requires ClientOptions.Transport to be nil or an *http.Client whose Transport is nil or an *http.Transport without custom TLS dialing")
+	}
+	if tro.EnableMTLSPoP && c.mtlsPoPPossible() {
 		if !discovered {
 			var err error
 			capabilities, err = c.msalClient.Capabilities(ctx)

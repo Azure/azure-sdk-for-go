@@ -17,12 +17,14 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/stretchr/testify/assert"
@@ -126,7 +128,7 @@ func TestMTLSPoPAdaptiveAuthentication(t *testing.T) {
 					assert.Equal(t, "Bearer "+tokenValue, r.Header.Get("Authorization"))
 					assert.Empty(t, r.Header.Get("x-ms-tokenboundauth"))
 					assert.Equal(t, uint16(tls.VersionTLS13), r.TLS.Version,
-						"bearer requests must retain the caller's TLS configuration")
+						"bearer requests must use the caller's transport, not the TLS 1.2 bound transport")
 					assert.Empty(t, r.TLS.PeerCertificates)
 				}
 				w.WriteHeader(http.StatusOK)
@@ -138,9 +140,6 @@ func TestMTLSPoPAdaptiveAuthentication(t *testing.T) {
 			base := server.Client()
 			tr, ok := base.Transport.(*http.Transport)
 			require.True(t, ok)
-			if !tc.bound {
-				tr.TLSClientConfig.MinVersion = tls.VersionTLS13
-			}
 			var acquisitions, middlewareCalls int
 			auth := NewBearerTokenPolicy(mockCredential{getTokenImpl: func(_ context.Context, opts policy.TokenRequestOptions) (exported.AccessToken, error) {
 				acquisitions++
@@ -503,20 +502,18 @@ func TestMTLSPoPDoesNotFallbackOnCredentialFailure(t *testing.T) {
 				assert.True(t, opts.EnableMTLSPoP)
 				return exported.AccessToken{}, expected
 			}}
-			srv, close := mock.NewTLSServer()
-			defer close()
 			p := NewPipeline("test", "v1.0.0", PipelineOptions{
 				PerRetry: []policy.Policy{NewBearerTokenPolicy(cred, []string{scope}, &policy.BearerTokenOptions{
 					AuthorizationHandler: policy.AuthorizationHandler{OnRequest: requestMTLSPoP},
 				})},
-			}, &policy.ClientOptions{Transport: srv})
-			req, err := NewRequest(context.Background(), http.MethodGet, srv.URL())
+			}, &policy.ClientOptions{Transport: &http.Client{}})
+			// nothing listens here, so a request reaching the transport fails with an error other than expected
+			req, err := NewRequest(context.Background(), http.MethodGet, "https://localhost:0")
 			require.NoError(t, err)
 			resp, err := p.Do(req)
 			require.ErrorIs(t, err, expected)
 			require.Nil(t, resp)
 			assert.Equal(t, 1, acquisitions, "a failed PoP acquisition must not trigger bearer acquisition")
-			assert.Zero(t, srv.Requests())
 		})
 	}
 }
@@ -545,7 +542,11 @@ func TestMTLSPoPSeparateTokenCaches(t *testing.T) {
 			for _, enabled := range []bool{false, true, false, true} {
 				req, err := NewRequest(context.Background(), http.MethodGet, "https://example.com")
 				require.NoError(t, err)
-				require.NoError(t, b.authenticateAndAuthorize(req)(policy.TokenRequestOptions{Scopes: []string{scope}, EnableMTLSPoP: enabled}))
+				// authorize within a pipeline whose transport can bind, without sending the request
+				_, err = exported.NewPipeline(nil, &http.Client{}, exported.PolicyFunc(func(req *policy.Request) (*http.Response, error) {
+					return &http.Response{}, b.authenticateAndAuthorize(req)(policy.TokenRequestOptions{Scopes: []string{scope}, EnableMTLSPoP: enabled})
+				})).Do(req)
+				require.NoError(t, err)
 				expected := "Bearer bearer-request"
 				if enabled {
 					expected = "Bearer pop-request"
@@ -561,59 +562,50 @@ func TestMTLSPoPSeparateTokenCaches(t *testing.T) {
 	}
 }
 
-func TestMTLSPoPAdaptiveCustomTransport(t *testing.T) {
-	for _, bound := range []bool{false, true} {
-		name := "bearer response"
-		if bound {
-			name = "bound response"
+func TestMTLSPoPCustomTransport(t *testing.T) {
+	var logs []string
+	log.SetListener(func(e log.Event, msg string) {
+		if e == log.EventRequest && strings.Contains(msg, "won't request an mTLS PoP token") {
+			logs = append(logs, msg)
 		}
-		t.Run(name, func(t *testing.T) {
-			srv, close := mock.NewTLSServer()
-			defer close()
-			srv.AppendResponse(mock.WithStatusCode(http.StatusUnauthorized), mock.WithHeader("WWW-Authenticate", `Bearer resource="https://example.com"`))
-			srv.AppendResponse()
-			var acquisitions int
-			cred := mockCredential{getTokenImpl: func(_ context.Context, opts policy.TokenRequestOptions) (exported.AccessToken, error) {
-				acquisitions++
-				assert.True(t, opts.EnableMTLSPoP)
-				tk := exported.AccessToken{Token: tokenValue, ExpiresOn: time.Now().Add(time.Hour)}
-				if bound {
-					tk.BindingCertificate = &tls.Certificate{Certificate: [][]byte{{1}}, PrivateKey: mtlsTestSigner{}}
-				}
-				return tk, nil
-			}}
-			p := NewPipeline("test", "v1.0.0", PipelineOptions{
-				PerRetry: []policy.Policy{NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
-					AuthorizationHandler: policy.AuthorizationHandler{
-						OnRequest: func(*policy.Request, func(policy.TokenRequestOptions) error) error {
-							return nil
-						},
-						OnChallenge: func(_ *policy.Request, _ *http.Response, authNZ func(policy.TokenRequestOptions) error) error {
-							return authNZ(policy.TokenRequestOptions{Scopes: []string{scope}, EnableMTLSPoP: true})
-						},
-					},
-				})},
-			}, &policy.ClientOptions{Transport: srv})
-			req, err := NewRequest(context.Background(), http.MethodGet, srv.URL())
-			require.NoError(t, err)
-			resp, err := p.Do(req)
-			if bound {
-				require.ErrorContains(t, err, "*http.Client")
-				assert.Nil(t, resp)
-				assert.Equal(t, 1, srv.Requests(), "the cold challenge must use the caller's transport before token binding is known")
-			} else {
-				require.NoError(t, err)
-				require.NoError(t, resp.Body.Close())
-				assert.Equal(t, http.StatusOK, resp.StatusCode)
-				assert.Equal(t, 2, srv.Requests(), "the challenge and bearer request must both use the caller's transport")
-			}
-			assert.Equal(t, 1, acquisitions, "transport incompatibility must not trigger bearer acquisition")
-		})
+	})
+	defer log.SetListener(nil)
+	srv, close := mock.NewTLSServer()
+	defer close()
+	for range 2 {
+		srv.AppendResponse(mock.WithStatusCode(http.StatusUnauthorized), mock.WithHeader("WWW-Authenticate", `Bearer resource="https://example.com"`))
+		srv.AppendResponse()
 	}
+	var acquisitions int
+	cred := mockCredential{getTokenImpl: func(_ context.Context, opts policy.TokenRequestOptions) (exported.AccessToken, error) {
+		acquisitions++
+		assert.False(t, opts.EnableMTLSPoP, "the policy must not request PoP when the transport can't present a certificate")
+		return exported.AccessToken{Token: tokenValue, ExpiresOn: time.Now().Add(time.Hour)}, nil
+	}}
+	p := NewPipeline("test", "v1.0.0", PipelineOptions{
+		PerRetry: []policy.Policy{NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
+			AuthorizationHandler: policy.AuthorizationHandler{
+				OnRequest: func(*policy.Request, func(policy.TokenRequestOptions) error) error {
+					return nil
+				},
+				OnChallenge: func(_ *policy.Request, _ *http.Response, authNZ func(policy.TokenRequestOptions) error) error {
+					return authNZ(policy.TokenRequestOptions{Scopes: []string{scope}, EnableMTLSPoP: true})
+				},
+			},
+		})},
+	}, &policy.ClientOptions{Transport: srv})
+	for range 2 {
+		req, err := NewRequest(context.Background(), http.MethodGet, srv.URL())
+		require.NoError(t, err)
+		resp, err := p.Do(req)
+		require.NoError(t, err)
+		require.NoError(t, resp.Body.Close())
+		assert.Equal(t, http.StatusOK, resp.StatusCode)
+	}
+	assert.Equal(t, 4, srv.Requests(), "challenges and bearer requests must all use the caller's transport")
+	assert.Equal(t, 2, acquisitions, "each challenge expires the cached token")
+	assert.Len(t, logs, 1, "the policy should explain once why it didn't request PoP")
 }
-
-// mtlsTestSigner satisfies crypto.Signer for tests that fail before a handshake would call it
-type mtlsTestSigner struct{ crypto.Signer }
 
 func requestMTLSPoP(_ *policy.Request, authNZ func(policy.TokenRequestOptions) error) error {
 	return authNZ(policy.TokenRequestOptions{Scopes: []string{scope}, EnableMTLSPoP: true})

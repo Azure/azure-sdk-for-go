@@ -106,6 +106,12 @@ Activation is process-wide, including transitive imports. Merely requiring the m
 load native libraries, contact endpoints, or create keys. Native attestation remains in MSAL
 and is performed lazily when required for issuance.
 
+Importing the integration permits PoP; it doesn't require it. Managed identity uses ordinary bearer
+tokens whenever PoP isn't possible: on hosts without KeyGuard support, when PoP is disabled, or when
+a transport can't present the binding certificate (see below). Requests succeed either way, and
+there's no option to require PoP. To confirm PoP is in use, check the `azcore/log` output, which
+explains transport-related cases, or inspect `AccessToken.BindingCertificate` on direct token requests.
+
 The target resource must support certificate-bound tokens. Updated Key Vault clients
 automatically signal PoP support, so ordinary Key Vault client construction
 doesn't need an enable flag. Other services aren't automatically opted in; their authentication
@@ -135,20 +141,26 @@ See the [shared Key Vault policy](../security/keyvault/internal/README.md)
 for details. This preview requires coordinated unreleased SDK modules.
 
 Configure `AZURE_CLIENT_ID` to select a UAMI with `DefaultAzureCredential`.
-When the chain includes managed identity and other credentials, its initial IMDS
-discovery is delegated to MSAL under a one-second context deadline (or the caller's
-earlier deadline), with retries disabled. MSAL must detect an IMDS source; an
-arbitrary endpoint response is not enough. After discovery, token acquisition
-uses the original caller context, not the probe deadline.
+When the chain includes managed identity and other credentials, it first probes IMDS
+with retries disabled, under the caller's earlier deadline if there is one. If the
+managed identity credential could select PoP (the integration is imported, PoP isn't
+disabled, and its transport can bind), the probe delegates IMDS discovery to MSAL
+under a ten-second deadline, and MSAL must detect an IMDS source. Otherwise it sends a
+single request under a one-second deadline, and any response indicates IMDS. After the
+probe, token acquisition uses the original caller context, not the probe deadline.
 Selecting only `ManagedIdentityCredential` through `AZURE_TOKEN_CREDENTIALS`
 continues to skip this initial probe.
 
 Bound resource connections use TLS 1.2 with client-certificate renegotiation. Redirects and ARM
-auxiliary tenant authentication aren't supported for bound requests. Custom transports for
-attested acquisition and bound resource requests must be `*http.Client` values with a standard
-`*http.Transport` (or a nil transport). Custom TLS dialing isn't supported. An incompatible
-bound-request transport produces an explicit error, not bearer fallback. Ordinary bearer requests
-preserve the caller's transport configuration.
+auxiliary tenant authentication aren't supported for bound requests. PoP requires transports that
+can present the binding certificate: an `*http.Client` whose `Transport` is `nil` or a standard
+`*http.Transport` without custom TLS dialing, or a nil `ClientOptions.Transport`. Resource
+transports must also permit TLS 1.2. With any other transport, such as a wrapping
+`http.RoundTripper`, the credential and Azure SDK clients don't request PoP and authenticate with
+bearer tokens, as they did before PoP support. When the credential's own transport is the reason,
+it logs an `EventAuthentication` message; when a client's transport is the reason, the client's
+authentication policy logs once at `log.EventRequest`. Ordinary bearer requests preserve the caller's
+transport configuration.
 
 For direct token acquisition, set `policy.TokenRequestOptions.EnableMTLSPoP` and inspect the
 returned `AccessToken.BindingCertificate`. When it is non-nil, present it through

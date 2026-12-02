@@ -465,11 +465,12 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 		// MSAL's capability discovery provisions a binding key on IMDSv2 hosts, so the probe must not use it
 		// unless the credential might request PoP
 		for _, tc := range []struct {
-			name                string
-			registered, disable bool
+			name                          string
+			bindable, registered, disable bool
 		}{
-			{name: "attestation not imported"},
-			{name: "PoP disabled", registered: true, disable: true},
+			{name: "attestation not imported", bindable: true},
+			{name: "PoP disabled", bindable: true, registered: true, disable: true},
+			{name: "transport can't bind", registered: true},
 		} {
 			t.Run(tc.name, func(t *testing.T) {
 				srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
@@ -479,6 +480,8 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 					ClientOptions: azcore.ClientOptions{Transport: srv}, DisableMTLSPoP: tc.disable, dac: true,
 				})
 				require.NoError(t, err)
+				require.False(t, c.mic.bindableTransport)
+				c.mic.bindableTransport = tc.bindable
 				c.mic.attestationAvailable = func() bool { return tc.registered }
 				c.mic.msalClient = fakeManagedIdentityClient{
 					capabilities: func(context.Context) (managedidentity.Capabilities, error) {
@@ -526,7 +529,10 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 			},
 		})
 		require.NoError(t, err)
-		dacManagedIdentity(t, cred).mic.attestationAvailable = func() bool { return true }
+		mic := dacManagedIdentity(t, cred)
+		mic.mic.attestationAvailable = func() bool { return true }
+		// the mock transport can't bind, but these requests don't select PoP
+		mic.mic.bindableTransport = true
 		// MSAL's process-wide token cache survives go test -count repetitions.
 		scope := t.Name() + uuid.NewString()
 		tk, err := cred.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{scope}})
@@ -638,7 +644,10 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 			ClientOptions: azcore.ClientOptions{Transport: srv, Retry: policy.RetryOptions{MaxRetries: 5}},
 		})
 		require.NoError(t, err)
-		dacManagedIdentity(t, c).mic.attestationAvailable = func() bool { return true }
+		mic := dacManagedIdentity(t, c)
+		mic.mic.attestationAvailable = func() bool { return true }
+		// the mock transport can't bind, but discovery fails before PoP selection
+		mic.mic.bindableTransport = true
 		_, err = c.GetToken(context.Background(), testTRO)
 		require.ErrorContains(t, err, "no managed identity endpoint detected")
 		assert.Equal(t, 2, srv.Requests(), "only MSAL's v2 and v1 probes should run, without retries")

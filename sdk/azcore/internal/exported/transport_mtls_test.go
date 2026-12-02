@@ -181,8 +181,7 @@ func TestTransportPolicyMTLSEvictedDuringRequest(t *testing.T) {
 		leaf.SerialNumber = big.NewInt(int64(i + 1))
 		der, err := x509.CreateCertificate(rand.Reader, leaf, leaf, leaf.PublicKey, cert.PrivateKey)
 		require.NoError(t, err)
-		_, err = mtlsTransportFor(baseTransport, &tls.Certificate{Certificate: [][]byte{der}, PrivateKey: cert.PrivateKey})
-		require.NoError(t, err)
+		_ = mtlsTransportFor(baseTransport, &tls.Certificate{Certificate: [][]byte{der}, PrivateKey: cert.PrivateKey})
 	}
 	require.NotContains(t, cachedMTLSTransports(baseTransport), string(cert.Certificate[0]))
 
@@ -224,6 +223,7 @@ func TestTransportPolicyMTLSUnsupportedConfiguration(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			_, err := (&transportPolicy{trans: tc.base}).clientFor(cert)
 			require.ErrorContains(t, err, tc.message)
+			assert.False(t, canBindWith(t, tc.base, "https://localhost"), "authentication policies must not request PoP")
 		})
 	}
 	req, err := NewRequest(context.Background(), http.MethodGet, "http://example.com")
@@ -241,6 +241,28 @@ func TestTransportPolicyMTLSUnsupportedConfiguration(t *testing.T) {
 	require.ErrorContains(t, err, "private key")
 	_, err = (&transportPolicy{}).clientFor(&tls.Certificate{Certificate: [][]byte{{1}}, PrivateKey: struct{}{}})
 	require.ErrorContains(t, err, "crypto.Signer")
+}
+
+func TestCanBind(t *testing.T) {
+	req, err := NewRequest(context.Background(), http.MethodGet, "https://localhost")
+	require.NoError(t, err)
+	assert.False(t, CanBind(req), "a request outside a pipeline can't bind")
+	assert.True(t, canBindWith(t, &http.Client{}, "https://localhost"))
+	assert.True(t, canBindWith(t, &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12}}}, "HTTPS://localhost"))
+	assert.False(t, canBindWith(t, &http.Client{}, "http://localhost"))
+}
+
+// canBindWith returns what CanBind reports to a policy in a pipeline with the given transport
+func canBindWith(t *testing.T, trans Transporter, url string) bool {
+	req, err := NewRequest(context.Background(), http.MethodGet, url)
+	require.NoError(t, err)
+	var canBind bool
+	_, err = NewPipeline(nil, trans, PolicyFunc(func(req *Request) (*http.Response, error) {
+		canBind = CanBind(req)
+		return &http.Response{}, nil
+	})).Do(req)
+	require.NoError(t, err)
+	return canBind
 }
 
 func TestTransportPolicyMTLSRedirect(t *testing.T) {

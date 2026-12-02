@@ -59,20 +59,21 @@ func (m *mockSTS) Do(req *http.Request) (*http.Response, error) {
 		res.Body = io.NopCloser(strings.NewReader(`{"device_code":"...","expires_in":600,"interval":60}`))
 	case "token":
 		if req.URL.Path == "/metadata/identity/oauth2/token" && req.Header.Get(headerMetadata) == "" {
+			// IMDS probe
 			res.StatusCode = http.StatusBadRequest
 			res.Body = io.NopCloser(strings.NewReader("{}"))
-			return res, nil
-		}
-		if err := req.ParseForm(); err != nil {
-			return nil, fmt.Errorf("mockSTS failed to parse a request body: %w", err)
-		}
-		if grant := req.FormValue("grant_type"); grant == "device_code" || grant == "password" {
-			// include account info because we're authenticating a user
-			res.Body = io.NopCloser(bytes.NewReader(
-				fmt.Appendf(nil, `{"access_token":%q,"expires_in": 3600,"refresh_token":"rt","client_info":%q,"id_token":%q,"token_type":"Bearer"}`, tokenValue, mockClientInfo, mockIDT),
-			))
 		} else {
-			res.Body = io.NopCloser(bytes.NewReader(accessTokenRespSuccess))
+			if err := req.ParseForm(); err != nil {
+				return nil, fmt.Errorf("mockSTS failed to parse a request body: %w", err)
+			}
+			if grant := req.FormValue("grant_type"); grant == "device_code" || grant == "password" {
+				// include account info because we're authenticating a user
+				res.Body = io.NopCloser(bytes.NewReader(
+					fmt.Appendf(nil, `{"access_token":%q,"expires_in": 3600,"refresh_token":"rt","client_info":%q,"id_token":%q,"token_type":"Bearer"}`, tokenValue, mockClientInfo, mockIDT),
+				))
+			} else {
+				res.Body = io.NopCloser(bytes.NewReader(accessTokenRespSuccess))
+			}
 		}
 		if m.tokenRequestCallback != nil {
 			if r := m.tokenRequestCallback(req); r != nil {

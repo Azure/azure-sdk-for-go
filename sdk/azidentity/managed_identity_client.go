@@ -38,7 +38,13 @@ const (
 	serviceFabricAPIVersion  = "2019-07-01-preview"
 )
 
-const imdsProbeTimeout = time.Second
+const (
+	imdsProbeTimeout = time.Second
+	// attestedIMDSProbeTimeout bounds DefaultAzureCredential's probe when the attestation integration is
+	// imported. That probe uses MSAL's capability discovery, which on IMDSv2 hosts provisions the binding
+	// key and can wait up to 10 seconds for a cross-process lock on it.
+	attestedIMDSProbeTimeout = 10 * time.Second
+)
 
 type managedIdentityClient struct {
 	azClient                      *azcore.Client
@@ -249,11 +255,28 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 	// no need to synchronize around this value because it's true only when DefaultAzureCredential constructed the client,
 	// and in that case ChainedTokenCredential.GetToken synchronizes goroutines that would execute this block
 	if c.probeIMDS {
-		cx, cancel := context.WithTimeout(ctx, imdsProbeTimeout)
+		// MSAL's capability discovery can provision a binding key and make several requests, so use it only
+		// when this credential might request PoP. Otherwise send the single, cheap probe request.
+		probePoP := !c.disableMTLSPoP && c.attestationAvailable()
+		timeout := imdsProbeTimeout
+		if probePoP {
+			timeout = attestedIMDSProbeTimeout
+		}
+		cx, cancel := context.WithTimeout(ctx, timeout)
+		defer cancel()
 		cx = policy.WithRetryOptions(cx, policy.RetryOptions{MaxRetries: -1})
 		var err error
-		capabilities, err = c.msalClient.Capabilities(cx)
-		cancel()
+		if probePoP {
+			capabilities, err = c.msalClient.Capabilities(cx)
+		} else {
+			// send a malformed request (no Metadata header) to IMDS to determine whether the endpoint is available
+			var req *policy.Request
+			req, err = azruntime.NewRequest(cx, http.MethodGet, imdsEndpoint)
+			if err != nil {
+				return azcore.AccessToken{}, fmt.Errorf("failed to create IMDS probe request: %s", err)
+			}
+			_, err = c.azClient.Pipeline().Do(req)
+		}
 		if err != nil {
 			msg := err.Error()
 			if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
@@ -261,11 +284,11 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 			}
 			return azcore.AccessToken{}, newCredentialUnavailableError(credNameManagedIdentity, msg)
 		}
-		if capabilities.Source == "" {
+		if probePoP && capabilities.Source == "" {
 			return azcore.AccessToken{}, newCredentialUnavailableError(credNameManagedIdentity, "no managed identity endpoint detected: "+capabilities.ErrorReason)
 		}
 		c.probeIMDS = false
-		discovered = true
+		discovered = probePoP
 	}
 
 	opts := []managedidentity.AcquireTokenOption{managedidentity.WithClaims(tro.Claims)}

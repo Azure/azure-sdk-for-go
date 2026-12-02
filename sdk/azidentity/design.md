@@ -243,8 +243,11 @@ current `CGO_ENABLED=0` toolchain configuration.
   on its optional activation module.
 - Have MIC and DAC consult registration and MSAL capabilities for eligible requests.
 - Apply the agreed opt-out shape and preserve configuration immutability.
-- Preserve the one-second DAC discovery context, disabled probe retries,
-  earlier caller deadlines, and the original acquisition context.
+- Preserve DAC's original single-request, one-second IMDS probe when PoP can't be
+  selected (attestation not imported, or the MIC opt-out set). When it can, probe
+  with MSAL discovery under a ten-second context, long enough for MSAL's binding-key
+  lock. In both cases disable probe retries and honor earlier caller deadlines and the
+  original acquisition context.
 - Keep the optional package importable on unsupported platforms without an
   initialization failure.
 
@@ -264,8 +267,10 @@ discovery of at least KeyGuard binding strength. Selected acquisitions pass PoP,
 attestation support, and minimum KeyGuard strength together to MSAL. Known unsupported
 hosts use bearer; discovery failures remain failures. Selected attestation errors
 don't enter legacy IMDS bearer error classification or continue the credential chain.
-DAC reuses its initial bounded-probe capabilities for eligibility and retains the
-original acquisition context. No MSAL or native implementation changes were required.
+DAC reuses its initial bounded-probe capabilities for eligibility when attestation is
+registered, and otherwise sends the original single probe request without consulting
+MSAL discovery. It retains the original acquisition context.
+No MSAL or native implementation changes were required.
 
 Parent tests cover no-import behavior, selection gates, immutable opt-out, discovery
 failure/cancellation, native-attestation failure, IMDS attestation rejection, binding

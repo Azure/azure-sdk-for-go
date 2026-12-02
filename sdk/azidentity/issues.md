@@ -36,7 +36,7 @@ Each entry records the problem, the evidence, a proposed resolution, and its sta
 | [AZC-10](#azc-10-bound-auxiliary-tokens-are-sent-as-bearer-tokens) | azcore/arm | Bound auxiliary tokens are sent as bearer tokens | P2 | Fixed |
 | [AZC-11](#azc-11-certificate-expiry-is-ignored-without-a-parsed-leaf) | azcore | Certificate expiry is ignored without a parsed leaf | P2 | Fixed |
 | [AZC-12](#azc-12-evicted-transports-can-keep-connections-open) | azcore | Evicted transports can keep connections open | P1 | Fixed |
-| [AZI-1](#azi-1-dac-imds-probe-performs-binding-strength-discovery) | azidentity | DAC IMDS probe performs binding-strength discovery | P1 | Deferred |
+| [AZI-1](#azi-1-dac-imds-probe-performs-binding-strength-discovery) | azidentity | DAC IMDS probe performs binding-strength discovery | P1 | Fixed |
 | [AZI-2](#azi-2-error-unwrapping-is-a-new-public-behavior) | azidentity | Error unwrapping is a new public behavior | P1 | Fixed (unwrapping removed) |
 | [AZI-3](#azi-3-attestation-activation-is-process-wide) | azidentity | Attestation activation is process-wide | P2 | Fixed (documented) |
 | [AZI-4](#azi-4-unreachable-and-redundant-checks-in-gettoken) | azidentity | Unreachable and redundant checks in GetToken | P2 | Fixed |
@@ -426,7 +426,7 @@ Connections an evicted transport opens therefore close within the timeout once i
 
 ### AZI-1: DAC IMDS probe performs binding-strength discovery
 
-**Priority:** P1 · **Status:** Deferred ([AzureAD/microsoft-authentication-library-for-go#695](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/695))
+**Priority:** P1 · **Status:** Fixed (MSAL discovery only when PoP is possible)
 
 `DefaultAzureCredential`'s first IMDS probe now calls MSAL's `Capabilities()`
 ([managed_identity_client.go](managed_identity_client.go#L244)).
@@ -449,6 +449,14 @@ Ask the MSAL owners for an option to discover only the source and skip the bindi
 If they add it, use it when attestation isn't registered.
 Tracked in [AzureAD/microsoft-authentication-library-for-go#695](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/695).
 Copilot code review raised this again on #28119 (source-only discovery for the probe, plus the deadline gap above); the decision is unchanged. A regression test for DAC without the import on an IMDSv2-capable host should come with the fix.
+
+**Resolution:** Vinay raised it on #28119 as well, so we fixed it in azidentity without waiting for MSAL.
+The probe uses MSAL discovery only when the credential could select PoP, meaning attestation is registered and `DisableMTLSPoP` isn't set.
+Otherwise DAC sends the original probe: a single header-less request through the azcore pipeline, with retries disabled, under the 1-second `imdsProbeTimeout`, that accepts any response (including ACI's 400).
+The attested probe runs under `attestedIMDSProbeTimeout` (10 seconds), which covers MSAL's `bindingKeyLockTimeout` in the common case.
+In the worst case it's still shorter than the lock wait plus key creation, so the deadline gap remains for attested DAC only.
+The regression test `TestDefaultAzureCredential_IMDS/probe_doesn't_discover_capabilities_without_PoP` fails if discovery runs without the import or with the opt-out.
+AzureAD/microsoft-authentication-library-for-go#695 stays open for source-only discovery and a context-aware key lock.
 
 ### AZI-2: Error unwrapping is a new public behavior
 

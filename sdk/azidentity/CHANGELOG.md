@@ -13,6 +13,8 @@
   those made through `DefaultAzureCredential`. Selection requires a PoP request and MSAL
   capabilities reporting KeyGuard support. Without the import or on a known unsupported host,
   ordinary bearer acquisition is preserved. Selected attestation failures aren't downgraded.
+  When the module is imported, `DefaultAzureCredential` uses MSAL's IMDS discovery for its
+  initial managed identity probe, with a 10-second timeout to allow for binding key provisioning.
 - `ManagedIdentityCredentialOptions.DisableMTLSPoP` opts a managed identity credential out of
   bound-token acquisition.
 
@@ -22,9 +24,6 @@
 
 ### Other Changes
 
-- `DefaultAzureCredential` delegates its initial IMDS discovery to MSAL under a one-second
-  timeout, with retries disabled. Discovery now requires MSAL to detect an IMDS source rather
-  than accepting any endpoint response. The timeout doesn't apply to subsequent token acquisition.
 - Added `AuthenticationFailure` methods to `AuthenticationFailedError` and `AuthenticationRequiredError`.
   Other Azure SDK modules use them to classify credential errors. They aren't intended for
   application use and aren't covered by this module's compatibility guarantees.

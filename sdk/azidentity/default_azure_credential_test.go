@@ -23,6 +23,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/AzureAD/microsoft-authentication-library-for-go/apps/managedidentity"
+	"github.com/AzureAD/microsoft-authentication-library-for-go/apps/public"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -410,6 +411,92 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 	}
 
 	t.Run("probe", func(t *testing.T) {
+		probed := false
+		cred, err := NewDefaultAzureCredential(&DefaultAzureCredentialOptions{
+			ClientOptions: policy.ClientOptions{
+				Retry: policy.RetryOptions{
+					MaxRetries:  5,
+					StatusCodes: []int{http.StatusInternalServerError},
+				},
+				Transport: &mockSTS{
+					tokenRequestCallback: func(req *http.Request) *http.Response {
+						hdr := req.Header.Get(headerMetadata)
+						if probed {
+							// This should be a token request. Return nil, mockSTS will respond with a token
+							require.NotEmpty(t, hdr, "credential shouldn't retry probe request")
+							return nil
+						}
+						// probe request. Respond with retriable status. The credential shouldn't retry
+						probed = true
+						require.Empty(t, hdr, "probe request shouldn't have Metadata header")
+						deadline, ok := req.Context().Deadline()
+						require.True(t, ok)
+						assert.InDelta(t, imdsProbeTimeout.Seconds(), time.Until(deadline).Seconds(), 0.1)
+						return &http.Response{StatusCode: http.StatusInternalServerError}
+					},
+				},
+			},
+		})
+		require.NoError(t, err)
+		tk, err := cred.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{t.Name()}})
+		require.NoError(t, err)
+		require.True(t, probed)
+		require.Equal(t, tokenValue, tk.Token)
+
+		t.Run("Azure Container Instances", func(t *testing.T) {
+			srv, close := mock.NewTLSServer(mock.WithTransformAllRequestsToTestServerUrl())
+			defer close()
+			srv.AppendResponse(mock.WithBody([]byte("Required metadata header not specified or not correct")), mock.WithStatusCode(http.StatusBadRequest))
+			srv.AppendResponse(mock.WithBody(accessTokenRespSuccess), mock.WithStatusCode(http.StatusOK))
+
+			cred, err := NewDefaultAzureCredential(&DefaultAzureCredentialOptions{
+				ClientOptions: policy.ClientOptions{
+					Transport: srv,
+				},
+			})
+			require.NoError(t, err)
+			tk, err := cred.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{t.Name()}})
+			require.NoError(t, err, "DefaultAzureCredential should accept ACI's response to the probe request")
+			require.Equal(t, tokenValue, tk.Token)
+		})
+	})
+
+	t.Run("probe doesn't discover capabilities without PoP", func(t *testing.T) {
+		// MSAL's capability discovery provisions a binding key on IMDSv2 hosts, so the probe must not use it
+		// unless the credential might request PoP
+		for _, tc := range []struct {
+			name                string
+			registered, disable bool
+		}{
+			{name: "attestation not imported"},
+			{name: "PoP disabled", registered: true, disable: true},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+				defer close()
+				srv.SetResponse(mock.WithStatusCode(http.StatusBadRequest))
+				c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{
+					ClientOptions: azcore.ClientOptions{Transport: srv}, DisableMTLSPoP: tc.disable, dac: true,
+				})
+				require.NoError(t, err)
+				c.mic.attestationAvailable = func() bool { return tc.registered }
+				c.mic.msalClient = fakeManagedIdentityClient{
+					capabilities: func(context.Context) (managedidentity.Capabilities, error) {
+						t.Fatal("the probe must not use MSAL capability discovery")
+						return managedidentity.Capabilities{}, nil
+					},
+					ar: public.AuthResult{AccessToken: tokenValue},
+				}
+				tk, err := c.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{t.Name()}, EnableMTLSPoP: true})
+				require.NoError(t, err)
+				require.Equal(t, tokenValue, tk.Token)
+				assert.Equal(t, 1, srv.Requests(), "the probe should be a single request")
+				assert.False(t, c.mic.probeIMDS)
+			})
+		}
+	})
+
+	t.Run("attested probe", func(t *testing.T) {
 		srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
 		defer close()
 		// IMDSv1-only discovery avoids all native key operations, including on Windows.
@@ -433,12 +520,13 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 						assert.NotEmpty(t, raw.Header.Get("x-ms-client-request-id"), "MSAL must construct the probe")
 						deadline, ok := raw.Context().Deadline()
 						assert.True(t, ok)
-						assert.InDelta(t, time.Second.Seconds(), time.Until(deadline).Seconds(), 0.1)
+						assert.InDelta(t, attestedIMDSProbeTimeout.Seconds(), time.Until(deadline).Seconds(), 0.1)
 					}
 				}}},
 			},
 		})
 		require.NoError(t, err)
+		dacManagedIdentity(t, cred).mic.attestationAvailable = func() bool { return true }
 		// MSAL's process-wide token cache survives go test -count repetitions.
 		scope := t.Name() + uuid.NewString()
 		tk, err := cred.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{scope}})
@@ -474,9 +562,9 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 			start := time.Now()
 			_, err = chain.GetToken(context.Background(), testTRO)
 			require.ErrorContains(t, err, credNameManagedIdentity+": managed identity timed out")
-			assert.InDelta(t, 1, time.Since(start).Seconds(), 0.5, "the real MSAL discovery must stop after one second")
+			assert.InDelta(t, 1, time.Since(start).Seconds(), 0.5, "the probe must stop after one second")
 		}
-		assert.Equal(t, 2, requests, "timed-out probes must not retry or continue to v1")
+		assert.Equal(t, 2, requests, "timed-out probes must not retry")
 		stall = false
 		tk, err := chain.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{t.Name()}})
 		require.NoError(t, err)
@@ -484,10 +572,11 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 	})
 
 	t.Run("MSAL delegation and caller context", func(t *testing.T) {
-		for _, timeout := range []time.Duration{5 * time.Second, 100 * time.Millisecond} {
+		for _, timeout := range []time.Duration{2 * attestedIMDSProbeTimeout, 100 * time.Millisecond} {
 			t.Run(timeout.String(), func(t *testing.T) {
 				c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{dac: true})
 				require.NoError(t, err)
+				c.mic.attestationAvailable = func() bool { return true }
 				ctx, cancel := context.WithTimeout(context.Background(), timeout)
 				defer cancel()
 				parentDeadline, _ := ctx.Deadline()
@@ -497,10 +586,10 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 						probes++
 						deadline, ok := probe.Deadline()
 						require.True(t, ok)
-						if timeout < time.Second {
+						if timeout < attestedIMDSProbeTimeout {
 							assert.Equal(t, parentDeadline, deadline)
 						} else {
-							assert.InDelta(t, 1, time.Until(deadline).Seconds(), 0.1)
+							assert.InDelta(t, attestedIMDSProbeTimeout.Seconds(), time.Until(deadline).Seconds(), 0.1)
 						}
 						return managedidentity.Capabilities{Source: managedidentity.DefaultToIMDS}, nil
 					},
@@ -524,6 +613,7 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 	t.Run("no detected source", func(t *testing.T) {
 		c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{dac: true})
 		require.NoError(t, err)
+		c.mic.attestationAvailable = func() bool { return true }
 		c.mic.msalClient = fakeManagedIdentityClient{
 			capabilities: func(context.Context) (managedidentity.Capabilities, error) {
 				return managedidentity.Capabilities{ErrorReason: "offline discovery failure"}, nil
@@ -548,10 +638,23 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 			ClientOptions: azcore.ClientOptions{Transport: srv, Retry: policy.RetryOptions{MaxRetries: 5}},
 		})
 		require.NoError(t, err)
+		dacManagedIdentity(t, c).mic.attestationAvailable = func() bool { return true }
 		_, err = c.GetToken(context.Background(), testTRO)
 		require.ErrorContains(t, err, "no managed identity endpoint detected")
 		assert.Equal(t, 2, srv.Requests(), "only MSAL's v2 and v1 probes should run, without retries")
 	})
+}
+
+// dacManagedIdentity returns the ManagedIdentityCredential in c's chain
+func dacManagedIdentity(t *testing.T, c *DefaultAzureCredential) *ManagedIdentityCredential {
+	t.Helper()
+	for _, source := range c.chain.sources {
+		if mic, ok := source.(*ManagedIdentityCredential); ok {
+			return mic
+		}
+	}
+	require.FailNow(t, "DefaultAzureCredential has no ManagedIdentityCredential")
+	return nil
 }
 
 func TestDefaultAzureCredential_Attestation(t *testing.T) {
@@ -610,15 +713,9 @@ func TestDefaultAzureCredential_AttestedProbe(t *testing.T) {
 	require.NoError(t, os.Unsetenv(azureClientID))
 	c, err := NewDefaultAzureCredential(nil)
 	require.NoError(t, err)
-	var mic *ManagedIdentityCredential
-	for _, source := range c.chain.sources {
-		if candidate, ok := source.(*ManagedIdentityCredential); ok {
-			mic = candidate
-		}
-	}
-	require.NotNil(t, mic)
+	mic := dacManagedIdentity(t, c)
 	mic.mic.attestationAvailable = func() bool { return true }
-	parent, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	parent, cancel := context.WithTimeout(context.Background(), 2*attestedIMDSProbeTimeout)
 	defer cancel()
 	probes, acquisitions := 0, 0
 	mic.mic.msalClient = fakeManagedIdentityClient{
@@ -626,7 +723,7 @@ func TestDefaultAzureCredential_AttestedProbe(t *testing.T) {
 			probes++
 			deadline, ok := probe.Deadline()
 			require.True(t, ok)
-			assert.InDelta(t, 1, time.Until(deadline).Seconds(), 0.1)
+			assert.InDelta(t, attestedIMDSProbeTimeout.Seconds(), time.Until(deadline).Seconds(), 0.1)
 			return managedidentity.Capabilities{
 				Source: managedidentity.DefaultToIMDS, MaxSupportedBindingStrength: managedidentity.MtlsBindingStrengthKeyGuard,
 			}, nil

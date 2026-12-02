@@ -26,7 +26,7 @@ Cosmos DB SDKs.
 The [design documents](docs/README.md) record the architecture decision
 ([ADR-0001](docs/adrs/0001-go-v2-on-rust-driver.md)) and the
 [FFI design specification](docs/specs/0001-go-v2-ffi-design.md): request flow, resource
-lifetimes, native distribution, testing, and open release decisions.
+lifetimes, native distribution, and testing.
 
 ### Building with the driver
 

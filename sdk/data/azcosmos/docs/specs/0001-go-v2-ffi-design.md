@@ -492,9 +492,7 @@ Representative point-read measurements and their methodology are published in th
 [Go V2 performance report][point-read-report]. They are workload-specific results, not
 general performance guarantees or quantitative release thresholds.
 
-## 9. Testing and release decisions
-
-### Test coverage
+## 9. Test coverage
 
 | Tier | Coverage | Where it runs |
 | --- | --- | --- |
@@ -506,17 +504,6 @@ general performance guarantees or quantitative release thresholds.
 Each tier complements the others: the emulator does not replace live coverage, and the Go race
 detector does not cover memory errors inside Rust/C. Every advertised platform needs executed
 tests; cross-compilation alone is not execution coverage.
-
-### Decisions still requiring owners and evidence
-
-| Decision | Proposed accountable area | Required before claiming support |
-| --- | --- | --- |
-| Final Go API/defaults and V1 migration | Go SDK API reviewers with Cosmos owners | Review major-version import migration, Go 1.27 requirement, cgo deployment, errors, explicit Close, ADR-0002 identity sharing, and pager semantics. V2 is not a drop-in V1 update. |
-| Platform and native compatibility matrix | Go binding and native distribution owners | Executed target/toolchain tests, minimum OS/libc policy, and a decision on Windows, Linux arm64/musl, and macOS amd64. |
-| Shutdown/cancellation/backpressure guarantees | Driver and Go binding owners | Defined limits and cancellation races/resource-growth evidence. A native cancel call using the values reserved by Rust specification 0020, or a Go admission limit, needs its own design. |
-| Diagnostics, logging, and credential privacy | Go/Cosmos telemetry and identity owners | Reviewed fields, redaction, callback behavior, and cost; a Go log, span, and metric emission policy; and identity-isolation guidance and tests for ADR-0002. |
-| Release integrity and maintenance | Driver/distribution/release owners | Verification and signing policy, notices/SBOM, immutable publication, coordinated updates, security servicing and rollback. |
-| Performance acceptance | Go and Rust performance owners | Repeatable results and agreed CPU, memory, throughput, and tail-latency criteria. |
 
 ## Source references
 

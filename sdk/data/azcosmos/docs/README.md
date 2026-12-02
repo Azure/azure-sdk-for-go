@@ -26,6 +26,6 @@ Files are named `NNNN-kebab-case-title.md`, numbered in order of creation.
 
 ## Specifications
 
-| Number | Specification | Status |
-| --- | --- | --- |
-| [0001](specs/0001-go-v2-ffi-design.md) | Go Cosmos V2 FFI design | Draft |
+| Number | Specification |
+| --- | --- |
+| [0001](specs/0001-go-v2-ffi-design.md) | Go Cosmos V2 FFI design |

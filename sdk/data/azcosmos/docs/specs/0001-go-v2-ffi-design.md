@@ -7,7 +7,6 @@ Licensed under the MIT License.
 
 <!-- cSpell:ignore adrs azcosmos cgo glibc musl libc Tokio oneshot repr intptr toolchains SBOM SBOMs MinGW amd64 arm64 GOMAXPROCS -->
 
-**Status:** Draft
 **Date:** 2026-12-01
 **Decision:** [ADR-0001 — Build Go Cosmos V2 on the shared Rust driver](../adrs/0001-go-v2-on-rust-driver.md)
 

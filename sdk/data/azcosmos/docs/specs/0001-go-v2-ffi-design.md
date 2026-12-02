@@ -11,23 +11,19 @@ Licensed under the MIT License.
 **Date:** 2026-12-01
 **Decision:** [ADR-0001 — Build Go Cosmos V2 on the shared Rust driver](../adrs/0001-go-v2-on-rust-driver.md)
 
-V2 is under construction, not a generally available replacement for V1. This specification
-describes the V2 architecture and the gates that remain before release.
-It does not approve a release, change SDK behavior, or establish performance guarantees.
+This specification describes how the Go Cosmos V2 SDK exposes an idiomatic Go API over the
+shared Rust Cosmos driver: the responsibilities on each side of the C ABI, the path of a
+request, resource ownership, concurrency, cancellation, errors, authentication, diagnostics,
+native distribution, compatibility, and testing.
 
 ## Scope and evidence
-
-This design covers the Go API, shared Rust driver, asynchronous C ABI, resource ownership,
-concurrency, cancellation, authentication, diagnostics, distribution, compatibility, and testing.
 
 The module [README][go-readme] documents usage and supported behavior, and
 [AGENTS.md][go-guidance] states the responsibility and lifetime rules. The Rust
 [architecture overview][rust-architecture] is the reference for driver internals.
 
-**Implemented** means present in the current source, not proven on every deployment or approved
-for general availability. **Proposed** identifies follow-up work or acceptance criteria.
-**Unknown** identifies evidence or a decision still needed. When the implementation changes,
-update the affected claims.
+**Implemented** means present in the current source. **Proposed** identifies follow-up work or
+acceptance criteria. **Unknown** identifies evidence or a decision still needed.
 
 ## 1. Decision summary and packaging alternatives
 
@@ -461,9 +457,6 @@ tests; cross-compilation alone is not execution coverage.
 | Diagnostics and credential privacy | Go/Cosmos telemetry and identity owners | Reviewed fields, redaction, callback behavior, cost, and credential-cache isolation guidance. |
 | Release integrity and maintenance | Driver/distribution/release owners | Verification and signing policy, notices/SBOM, immutable publication, coordinated updates, security servicing and rollback. |
 | Performance acceptance | Go and Rust performance owners | Repeatable results and agreed CPU, memory, throughput, and tail-latency criteria. |
-
-These are proposed ownership areas, not assigned people, approvals, or scheduled commitments.
-Merge of a design document records the discussion; it does not remove any open release gate.
 
 ## Source references
 

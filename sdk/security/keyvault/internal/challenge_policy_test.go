@@ -478,11 +478,13 @@ func TestChallengePolicy_AutomaticMTLSPoP(t *testing.T) {
 				require.Equal(t, http.StatusOK, res.StatusCode)
 				require.NoError(t, res.Body.Close())
 			}
-			require.Equal(t, 1, acquisitions)
-			wantCalls := int32(3)
+			wantAcquisitions, wantCalls := 1, int32(3)
 			if bound {
+				// the binding rejection expires the token, so the retry acquires one
+				wantAcquisitions++
 				wantCalls++
 			}
+			require.Equal(t, wantAcquisitions, acquisitions)
 			require.Equal(t, wantCalls, calls.Load())
 		})
 	}
@@ -602,7 +604,13 @@ func TestChallengePolicy_BindingValidationRetry(t *testing.T) {
 				require.Equal(t, tc.body, string(body), "classification must preserve the response body")
 			}
 			require.Equal(t, int32(tc.attempts), calls.Load())
-			require.Equal(t, 1, acquisitions, "binding retries must reuse authentication instead of resending challenges")
+			wantAcquisitions := 1
+			if tc.status == http.StatusUnauthorized && tc.body == markerBody && !tc.bearer {
+				// each binding rejection expires the token, so every attempt acquires one, without resending
+				// the challenge
+				wantAcquisitions = tc.attempts
+			}
+			require.Equal(t, wantAcquisitions, acquisitions)
 		})
 	}
 }

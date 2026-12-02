@@ -28,7 +28,7 @@ Each entry records the problem, the evidence, a proposed resolution, and its sta
 | [AZC-2](#azc-2-authorization-scheme-check-scans-the-whole-token) | azcore | Authorization scheme check scans the whole token | P1 | Fixed |
 | [AZC-3](#azc-3-arm-auxiliary-tenant-error-is-retriable) | azcore/arm | ARM auxiliary-tenant error is retriable | P2 | Not an issue |
 | [AZC-4](#azc-4-response-classifier-contract-is-implicit) | azcore/internal | Response classifier contract is implicit | P2 | Fixed |
-| [AZC-5](#azc-5-bound-401-retries-reuse-the-cached-token) | azcore/keyvault | Bound 401 retries reuse the cached token | — | By design |
+| [AZC-5](#azc-5-bound-401-retries-reuse-the-cached-token) | azcore/keyvault | Bound 401 retries reuse the cached token | P1 | Fixed |
 | [AZC-6](#azc-6-bound-connection-pools-arent-shared-across-clients) | azcore | Bound connection pools aren't shared across clients | P2 | Fixed |
 | [AZC-7](#azc-7-separate-bearer-and-pop-token-caches) | azcore | Separate bearer and PoP token caches | — | By design |
 | [AZC-8](#azc-8-mtlspolicy-acts-as-a-transport-selector) | azcore | mtlsPolicy acts as a transport selector | P2 | Fixed |
@@ -243,14 +243,25 @@ The retry policy could also call the classifier only for error responses, as C# 
 
 ### AZC-5: Bound 401 retries reuse the cached token
 
-**Priority:** — · **Status:** By design
+**Priority:** P1 · **Status:** Fixed
 
-When the classifier returns true, the bearer policy hands the 401 back to the retry policy without expiring its token caches.
-Each retry therefore sends the same bound token and certificate.
+When the classifier returned true, the bearer policy handed the 401 back to the retry policy without expiring its token caches.
+Each retry therefore sent the same bound token over the same pooled connection.
 
-**Reason:** the Key Vault README says this is intended: a bound 401 whose message contains `[MtlsCnfClaimRequestDataValidationFailed]` "is retriable under the normal outer retry policy. It isn't an authentication challenge resend or bearer fallback."
-It's treated as a transient service-side condition.
-**Follow-up:** confirm against the C# behavior.
+**Original reason:** the Key Vault README says this is intended: a bound 401 whose message contains `[MtlsCnfClaimRequestDataValidationFailed]` "is retriable under the normal outer retry policy. It isn't an authentication challenge resend or bearer fallback."
+It was treated as a transient service-side condition, and C# behaves the same way.
+
+**Why it changed:** Vinay confirmed the C# behavior on #28119 and pointed out that both share a flaw. If the cause persists, for example a TLS-inspecting proxy that drops the client certificate, the retries only add latency. .NET will make the same change.
+
+**Fix:** when the classifier returns true, [policy_bearer_token.go](../azcore/runtime/policy_bearer_token.go)'s `handleChallenge` now:
+- expires `mtlsResource`, so the retry calls the credential again. MSAL usually returns its cached token, so this is cheap, but a rotated token or certificate is picked up.
+- sets a new `exported.MTLSReconnect` operation value naming the rejected certificate. `transportPolicy` handles it once, before it next sends the request, by closing that certificate's idle connections, so the retry makes a new handshake.
+
+The close has to happen at send time, not in `handleChallenge`: the rejected response is still being read then, so its connection isn't idle yet. The retry policy drains the response before its delay, which returns the connection to the pool.
+The certificate's transport is shared process-wide ([AZC-6](#azc-6-bound-connection-pools-arent-shared-across-clients)), so other clients' idle connections for that certificate close too. They reconnect on their next request.
+Retries remain bounded by the retry policy; the alternative of capping binding retries at one wasn't needed.
+
+**Tests:** `TestMTLSPoPBindingRejectionReconnects` (azcore) counts new TLS connections and acquisitions; both are 1 instead of 2 without the fix. The Key Vault retry tests now expect one acquisition per binding-rejected attempt.
 
 ### AZC-6: Bound connection pools aren't shared across clients
 

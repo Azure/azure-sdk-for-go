@@ -56,6 +56,12 @@ func (tp *transportPolicy) Do(req *Request) (*http.Response, error) {
 		return nil, errors.New("missing transporter")
 	}
 	trans := tp.trans
+	var reconnect MTLSReconnect
+	if req.OperationValue(&reconnect) && reconnect.Certificate != nil {
+		// operation values persist across retries, so clear this one to close connections only once
+		req.SetOperationValue(MTLSReconnect{})
+		tp.closeIdleMTLSConnections(reconnect.Certificate)
+	}
 	var mtls MTLSRequest
 	if req.OperationValue(&mtls) && mtls.Certificate != nil {
 		if !strings.EqualFold(req.Raw().URL.Scheme, "https") {

@@ -26,6 +26,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	internalexported "github.com/Azure/azure-sdk-for-go/sdk/internal/exported"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -560,6 +561,50 @@ func TestMTLSPoPSeparateTokenCaches(t *testing.T) {
 			assert.Equal(t, 1, popRequests)
 		})
 	}
+}
+
+func TestMTLSPoPBindingRejectionReconnects(t *testing.T) {
+	var conns, requests atomic.Int32
+	server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		assert.Len(t, r.TLS.PeerCertificates, 1)
+		if requests.Add(1) == 1 {
+			w.WriteHeader(http.StatusUnauthorized)
+		}
+	}))
+	server.Config.ConnState = func(_ net.Conn, s http.ConnState) {
+		if s == http.StateNew {
+			conns.Add(1)
+		}
+	}
+	server.TLS = &tls.Config{ClientAuth: tls.RequestClientCert}
+	server.StartTLS()
+	defer server.Close()
+	acquisitions := 0
+	cred := mockCredential{getTokenImpl: func(context.Context, policy.TokenRequestOptions) (exported.AccessToken, error) {
+		acquisitions++
+		return exported.AccessToken{Token: tokenValue, ExpiresOn: time.Now().Add(time.Hour), BindingCertificate: &server.TLS.Certificates[0]}, nil
+	}}
+	p := NewPipeline("test", "v1.0.0", PipelineOptions{
+		PerCall: []policy.Policy{exported.PolicyFunc(func(req *policy.Request) (*http.Response, error) {
+			// classify every 401 as a binding rejection, as Key Vault's policy does for its marker
+			req.SetOperationValue(internalexported.ResponseClassifier(func(res *http.Response) (bool, error) {
+				return res.StatusCode == http.StatusUnauthorized, nil
+			}))
+			return req.Next()
+		})},
+		PerRetry: []policy.Policy{NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
+			AuthorizationHandler: policy.AuthorizationHandler{OnRequest: requestMTLSPoP},
+		})},
+	}, &policy.ClientOptions{Transport: server.Client(), Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1}})
+	req, err := NewRequest(context.Background(), http.MethodGet, server.URL)
+	require.NoError(t, err)
+	resp, err := p.Do(req)
+	require.NoError(t, err)
+	require.NoError(t, resp.Body.Close())
+	require.Equal(t, http.StatusOK, resp.StatusCode)
+	require.Equal(t, int32(2), requests.Load())
+	assert.Equal(t, 2, acquisitions, "the retry should get the credential's current token")
+	assert.Equal(t, int32(2), conns.Load(), "the retry should use a new connection")
 }
 
 func TestMTLSPoPCustomTransport(t *testing.T) {

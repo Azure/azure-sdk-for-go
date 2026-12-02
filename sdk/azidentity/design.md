@@ -80,7 +80,7 @@ The constraint-driven adaptations below are agreed; phase 5 retains the selected
 | Capability discovery fails or is canceled | Preserve error, cancellation, and normal credential-chain classification; do not equate discovery failure with known lack of support. |
 | Token acquisition fails with the specifically classified tenant denial `AADSTS3921996` | Acquire a fresh bearer token with PoP disabled and remember the decision for that tenant in the Key Vault policy's credential wrapper for the client lifetime. |
 | Attestation selected but fails, including a missing or unusable native dependency | Surface the failure; do not silently retry without attestation. |
-| Bound Key Vault request receives HTTP 401 with `[MtlsCnfClaimRequestDataValidationFailed]` | Classify as retriable under the configured outer retry policy; do not downgrade to bearer or add an unbounded authentication resend loop. |
+| Bound Key Vault request receives HTTP 401 with `[MtlsCnfClaimRequestDataValidationFailed]` | Classify as retriable under the configured outer retry policy; do not downgrade to bearer or add an unbounded authentication resend loop. Before retrying, expire the PoP token and close the certificate's idle connections (revised in review of #28119; .NET is making the same change). |
 | RBAC denial, other binding failure, or unrelated network/service failure | Preserve normal retry/error handling; do not treat the failure as permission to downgrade to bearer. |
 | Custom transport cannot apply the binding certificate | Don't request PoP, so the credential returns a bearer token. Go deviates from C# here; see the constraint-driven adaptations. |
 

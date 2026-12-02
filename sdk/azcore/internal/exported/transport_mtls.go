@@ -22,6 +22,13 @@ type MTLSRequest struct {
 	Certificate *tls.Certificate
 }
 
+// MTLSReconnect is an operation value asking transportPolicy to close the idle connections presenting
+// Certificate before it next sends the request. Authentication policies set it when the service rejected
+// a binding, so a retry doesn't reuse the connection that carried the rejected request.
+type MTLSReconnect struct {
+	Certificate *tls.Certificate
+}
+
 // mtlsTransportsPerBase bounds the certificate-scoped transports derived from one base transport, so
 // certificate rotation doesn't accumulate connection pools
 const mtlsTransportsPerBase = 8
@@ -118,6 +125,22 @@ func bindableTransport(trans Transporter) (*http.Client, *http.Transport, error)
 		return nil, nil, errors.New("mTLS PoP requires TLS 1.2")
 	}
 	return client, base, nil
+}
+
+// closeIdleMTLSConnections closes the idle connections of the transport, derived from tp's transport, that
+// presents cert. The transport may be shared with other pipelines; their next requests open new connections.
+func (tp *transportPolicy) closeIdleMTLSConnections(cert *tls.Certificate) {
+	_, base, err := bindableTransport(tp.trans)
+	if err != nil || len(cert.Certificate) == 0 {
+		return
+	}
+	c := &mtlsTransports
+	c.mu.Lock()
+	t := c.bases[weak.Make(base)][string(cert.Certificate[0])]
+	c.mu.Unlock()
+	if t != nil {
+		t.tr.CloseIdleConnections()
+	}
 }
 
 // mtlsTransportFor returns the transport, derived from base, that presents cert

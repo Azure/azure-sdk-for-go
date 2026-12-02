@@ -224,6 +224,14 @@ func (b *BearerTokenPolicy) handleChallenge(req *policy.Request, res *http.Respo
 				return nil, err
 			}
 			if retry {
+				// The service rejected the token's binding. Before the retry policy resends the request,
+				// expire the PoP token and close the certificate's idle connections, so the retry gets
+				// the credential's current token and a new handshake rather than repeating this request.
+				b.mtlsResource.Expire()
+				var mtls exported.MTLSRequest
+				if req.OperationValue(&mtls) && mtls.Certificate != nil {
+					req.SetOperationValue(exported.MTLSReconnect{Certificate: mtls.Certificate})
+				}
 				return res, nil
 			}
 		}

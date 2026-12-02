@@ -28,8 +28,11 @@ don't permit fallback.
 A bound HTTP 401 whose JSON `error.message` contains
 `[MtlsCnfClaimRequestDataValidationFailed]` is retriable under the normal outer retry
 policy. `NewTokenBindingPolicy` installs that classification ahead of the retry policy.
-It isn't an authentication challenge resend or bearer fallback. Configured retry
-counts, delays, operation overrides, and explicit `ShouldRetry` callbacks still apply.
+It isn't an authentication challenge resend or bearer fallback. Before retrying, the
+authentication policy discards its cached PoP token and closes the certificate's idle
+connections, so the retry uses the credential's current token and a new TLS handshake.
+Configured retry counts, delays, operation overrides, and explicit `ShouldRetry` callbacks
+still apply.
 RBAC denials, other binding failures, and unsupported transports aren't fallback signals.
 
 The internal bridges require matching unreleased local SDK modules for development.

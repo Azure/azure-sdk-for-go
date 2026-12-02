@@ -365,50 +365,50 @@ type EdgeMachineDisksClientListOptions struct {
 	// placeholder for future optional parameters
 }
 
-// EdgeMachineGpuJobsClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeMachineGpuJobsClient.BeginCreateOrUpdate
+// EdgeMachineGPUJobsClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeMachineGPUJobsClient.BeginCreateOrUpdate
 // method.
-type EdgeMachineGpuJobsClientBeginCreateOrUpdateOptions struct {
+type EdgeMachineGPUJobsClientBeginCreateOrUpdateOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// EdgeMachineGpuJobsClientBeginDeleteOptions contains the optional parameters for the EdgeMachineGpuJobsClient.BeginDelete
+// EdgeMachineGPUJobsClientBeginDeleteOptions contains the optional parameters for the EdgeMachineGPUJobsClient.BeginDelete
 // method.
-type EdgeMachineGpuJobsClientBeginDeleteOptions struct {
+type EdgeMachineGPUJobsClientBeginDeleteOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// EdgeMachineGpuJobsClientGetOptions contains the optional parameters for the EdgeMachineGpuJobsClient.Get method.
-type EdgeMachineGpuJobsClientGetOptions struct {
+// EdgeMachineGPUJobsClientGetOptions contains the optional parameters for the EdgeMachineGPUJobsClient.Get method.
+type EdgeMachineGPUJobsClientGetOptions struct {
 	// placeholder for future optional parameters
 }
 
-// EdgeMachineGpuJobsClientListOptions contains the optional parameters for the EdgeMachineGpuJobsClient.NewListPager method.
-type EdgeMachineGpuJobsClientListOptions struct {
+// EdgeMachineGPUJobsClientListOptions contains the optional parameters for the EdgeMachineGPUJobsClient.NewListPager method.
+type EdgeMachineGPUJobsClientListOptions struct {
 	// placeholder for future optional parameters
 }
 
-// EdgeMachineGpusClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeMachineGpusClient.BeginCreateOrUpdate
+// EdgeMachineGPUsClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeMachineGPUsClient.BeginCreateOrUpdate
 // method.
-type EdgeMachineGpusClientBeginCreateOrUpdateOptions struct {
+type EdgeMachineGPUsClientBeginCreateOrUpdateOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// EdgeMachineGpusClientBeginDeleteOptions contains the optional parameters for the EdgeMachineGpusClient.BeginDelete method.
-type EdgeMachineGpusClientBeginDeleteOptions struct {
+// EdgeMachineGPUsClientBeginDeleteOptions contains the optional parameters for the EdgeMachineGPUsClient.BeginDelete method.
+type EdgeMachineGPUsClientBeginDeleteOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// EdgeMachineGpusClientGetOptions contains the optional parameters for the EdgeMachineGpusClient.Get method.
-type EdgeMachineGpusClientGetOptions struct {
+// EdgeMachineGPUsClientGetOptions contains the optional parameters for the EdgeMachineGPUsClient.Get method.
+type EdgeMachineGPUsClientGetOptions struct {
 	// placeholder for future optional parameters
 }
 
-// EdgeMachineGpusClientListOptions contains the optional parameters for the EdgeMachineGpusClient.NewListPager method.
-type EdgeMachineGpusClientListOptions struct {
+// EdgeMachineGPUsClientListOptions contains the optional parameters for the EdgeMachineGPUsClient.NewListPager method.
+type EdgeMachineGPUsClientListOptions struct {
 	// placeholder for future optional parameters
 }
 

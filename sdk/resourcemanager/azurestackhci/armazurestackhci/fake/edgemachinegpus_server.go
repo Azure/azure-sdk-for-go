@@ -19,48 +19,48 @@ import (
 	"slices"
 )
 
-// EdgeMachineGpusServer is a fake server for instances of the armazurestackhci.EdgeMachineGpusClient type.
-type EdgeMachineGpusServer struct {
-	// BeginCreateOrUpdate is the fake for method EdgeMachineGpusClient.BeginCreateOrUpdate
+// EdgeMachineGPUsServer is a fake server for instances of the armazurestackhci.EdgeMachineGPUsClient type.
+type EdgeMachineGPUsServer struct {
+	// BeginCreateOrUpdate is the fake for method EdgeMachineGPUsClient.BeginCreateOrUpdate
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusCreated
-	BeginCreateOrUpdate func(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource armazurestackhci.EdgeMachineGpu, options *armazurestackhci.EdgeMachineGpusClientBeginCreateOrUpdateOptions) (resp azfake.PollerResponder[armazurestackhci.EdgeMachineGpusClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
+	BeginCreateOrUpdate func(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource armazurestackhci.EdgeMachineGPU, options *armazurestackhci.EdgeMachineGPUsClientBeginCreateOrUpdateOptions) (resp azfake.PollerResponder[armazurestackhci.EdgeMachineGPUsClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
 
-	// BeginDelete is the fake for method EdgeMachineGpusClient.BeginDelete
+	// BeginDelete is the fake for method EdgeMachineGPUsClient.BeginDelete
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
-	BeginDelete func(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *armazurestackhci.EdgeMachineGpusClientBeginDeleteOptions) (resp azfake.PollerResponder[armazurestackhci.EdgeMachineGpusClientDeleteResponse], errResp azfake.ErrorResponder)
+	BeginDelete func(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *armazurestackhci.EdgeMachineGPUsClientBeginDeleteOptions) (resp azfake.PollerResponder[armazurestackhci.EdgeMachineGPUsClientDeleteResponse], errResp azfake.ErrorResponder)
 
-	// Get is the fake for method EdgeMachineGpusClient.Get
+	// Get is the fake for method EdgeMachineGPUsClient.Get
 	// HTTP status codes to indicate success: http.StatusOK
-	Get func(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *armazurestackhci.EdgeMachineGpusClientGetOptions) (resp azfake.Responder[armazurestackhci.EdgeMachineGpusClientGetResponse], errResp azfake.ErrorResponder)
+	Get func(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *armazurestackhci.EdgeMachineGPUsClientGetOptions) (resp azfake.Responder[armazurestackhci.EdgeMachineGPUsClientGetResponse], errResp azfake.ErrorResponder)
 
-	// NewListPager is the fake for method EdgeMachineGpusClient.NewListPager
+	// NewListPager is the fake for method EdgeMachineGPUsClient.NewListPager
 	// HTTP status codes to indicate success: http.StatusOK
-	NewListPager func(resourceGroupName string, edgeMachineName string, options *armazurestackhci.EdgeMachineGpusClientListOptions) (resp azfake.PagerResponder[armazurestackhci.EdgeMachineGpusClientListResponse])
+	NewListPager func(resourceGroupName string, edgeMachineName string, options *armazurestackhci.EdgeMachineGPUsClientListOptions) (resp azfake.PagerResponder[armazurestackhci.EdgeMachineGPUsClientListResponse])
 }
 
-// NewEdgeMachineGpusServerTransport creates a new instance of EdgeMachineGpusServerTransport with the provided implementation.
-// The returned EdgeMachineGpusServerTransport instance is connected to an instance of armazurestackhci.EdgeMachineGpusClient via the
+// NewEdgeMachineGPUsServerTransport creates a new instance of EdgeMachineGPUsServerTransport with the provided implementation.
+// The returned EdgeMachineGPUsServerTransport instance is connected to an instance of armazurestackhci.EdgeMachineGPUsClient via the
 // azcore.ClientOptions.Transporter field in the client's constructor parameters.
-func NewEdgeMachineGpusServerTransport(srv *EdgeMachineGpusServer) *EdgeMachineGpusServerTransport {
-	return &EdgeMachineGpusServerTransport{
+func NewEdgeMachineGPUsServerTransport(srv *EdgeMachineGPUsServer) *EdgeMachineGPUsServerTransport {
+	return &EdgeMachineGPUsServerTransport{
 		srv:                 srv,
-		beginCreateOrUpdate: newTracker[azfake.PollerResponder[armazurestackhci.EdgeMachineGpusClientCreateOrUpdateResponse]](),
-		beginDelete:         newTracker[azfake.PollerResponder[armazurestackhci.EdgeMachineGpusClientDeleteResponse]](),
-		newListPager:        newTracker[azfake.PagerResponder[armazurestackhci.EdgeMachineGpusClientListResponse]](),
+		beginCreateOrUpdate: newTracker[azfake.PollerResponder[armazurestackhci.EdgeMachineGPUsClientCreateOrUpdateResponse]](),
+		beginDelete:         newTracker[azfake.PollerResponder[armazurestackhci.EdgeMachineGPUsClientDeleteResponse]](),
+		newListPager:        newTracker[azfake.PagerResponder[armazurestackhci.EdgeMachineGPUsClientListResponse]](),
 	}
 }
 
-// EdgeMachineGpusServerTransport connects instances of armazurestackhci.EdgeMachineGpusClient to instances of EdgeMachineGpusServer.
-// Don't use this type directly, use NewEdgeMachineGpusServerTransport instead.
-type EdgeMachineGpusServerTransport struct {
-	srv                 *EdgeMachineGpusServer
-	beginCreateOrUpdate *tracker[azfake.PollerResponder[armazurestackhci.EdgeMachineGpusClientCreateOrUpdateResponse]]
-	beginDelete         *tracker[azfake.PollerResponder[armazurestackhci.EdgeMachineGpusClientDeleteResponse]]
-	newListPager        *tracker[azfake.PagerResponder[armazurestackhci.EdgeMachineGpusClientListResponse]]
+// EdgeMachineGPUsServerTransport connects instances of armazurestackhci.EdgeMachineGPUsClient to instances of EdgeMachineGPUsServer.
+// Don't use this type directly, use NewEdgeMachineGPUsServerTransport instead.
+type EdgeMachineGPUsServerTransport struct {
+	srv                 *EdgeMachineGPUsServer
+	beginCreateOrUpdate *tracker[azfake.PollerResponder[armazurestackhci.EdgeMachineGPUsClientCreateOrUpdateResponse]]
+	beginDelete         *tracker[azfake.PollerResponder[armazurestackhci.EdgeMachineGPUsClientDeleteResponse]]
+	newListPager        *tracker[azfake.PagerResponder[armazurestackhci.EdgeMachineGPUsClientListResponse]]
 }
 
-// Do implements the policy.Transporter interface for EdgeMachineGpusServerTransport.
-func (e *EdgeMachineGpusServerTransport) Do(req *http.Request) (*http.Response, error) {
+// Do implements the policy.Transporter interface for EdgeMachineGPUsServerTransport.
+func (e *EdgeMachineGPUsServerTransport) Do(req *http.Request) (*http.Response, error) {
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
@@ -70,23 +70,23 @@ func (e *EdgeMachineGpusServerTransport) Do(req *http.Request) (*http.Response, 
 	return e.dispatchToMethodFake(req, method)
 }
 
-func (e *EdgeMachineGpusServerTransport) dispatchToMethodFake(req *http.Request, method string) (*http.Response, error) {
+func (e *EdgeMachineGPUsServerTransport) dispatchToMethodFake(req *http.Request, method string) (*http.Response, error) {
 	resultChan := make(chan result, 1)
 	go func() {
 		var intercepted bool
 		var res result
-		if edgeMachineGpusServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = edgeMachineGpusServerTransportInterceptor.Do(req)
+		if edgeMachineGpUsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = edgeMachineGpUsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
-			case "EdgeMachineGpusClient.BeginCreateOrUpdate":
+			case "EdgeMachineGPUsClient.BeginCreateOrUpdate":
 				res.resp, res.err = e.dispatchBeginCreateOrUpdate(req)
-			case "EdgeMachineGpusClient.BeginDelete":
+			case "EdgeMachineGPUsClient.BeginDelete":
 				res.resp, res.err = e.dispatchBeginDelete(req)
-			case "EdgeMachineGpusClient.Get":
+			case "EdgeMachineGPUsClient.Get":
 				res.resp, res.err = e.dispatchGet(req)
-			case "EdgeMachineGpusClient.NewListPager":
+			case "EdgeMachineGPUsClient.NewListPager":
 				res.resp, res.err = e.dispatchNewListPager(req)
 			default:
 				res.err = fmt.Errorf("unhandled API %s", method)
@@ -104,7 +104,7 @@ func (e *EdgeMachineGpusServerTransport) dispatchToMethodFake(req *http.Request,
 	}
 }
 
-func (e *EdgeMachineGpusServerTransport) dispatchBeginCreateOrUpdate(req *http.Request) (*http.Response, error) {
+func (e *EdgeMachineGPUsServerTransport) dispatchBeginCreateOrUpdate(req *http.Request) (*http.Response, error) {
 	if e.srv.BeginCreateOrUpdate == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginCreateOrUpdate not implemented")}
 	}
@@ -116,7 +116,7 @@ func (e *EdgeMachineGpusServerTransport) dispatchBeginCreateOrUpdate(req *http.R
 		if len(matches) < 5 {
 			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 		}
-		body, err := server.UnmarshalRequestAsJSON[armazurestackhci.EdgeMachineGpu](req)
+		body, err := server.UnmarshalRequestAsJSON[armazurestackhci.EdgeMachineGPU](req)
 		if err != nil {
 			return nil, err
 		}
@@ -156,7 +156,7 @@ func (e *EdgeMachineGpusServerTransport) dispatchBeginCreateOrUpdate(req *http.R
 	return resp, nil
 }
 
-func (e *EdgeMachineGpusServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
+func (e *EdgeMachineGPUsServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
 	if e.srv.BeginDelete == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginDelete not implemented")}
 	}
@@ -204,7 +204,7 @@ func (e *EdgeMachineGpusServerTransport) dispatchBeginDelete(req *http.Request) 
 	return resp, nil
 }
 
-func (e *EdgeMachineGpusServerTransport) dispatchGet(req *http.Request) (*http.Response, error) {
+func (e *EdgeMachineGPUsServerTransport) dispatchGet(req *http.Request) (*http.Response, error) {
 	if e.srv.Get == nil {
 		return nil, &nonRetriableError{errors.New("fake for method Get not implemented")}
 	}
@@ -234,14 +234,14 @@ func (e *EdgeMachineGpusServerTransport) dispatchGet(req *http.Request) (*http.R
 	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
 		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
 	}
-	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).EdgeMachineGpu, req)
+	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).EdgeMachineGPU, req)
 	if err != nil {
 		return nil, err
 	}
 	return resp, nil
 }
 
-func (e *EdgeMachineGpusServerTransport) dispatchNewListPager(req *http.Request) (*http.Response, error) {
+func (e *EdgeMachineGPUsServerTransport) dispatchNewListPager(req *http.Request) (*http.Response, error) {
 	if e.srv.NewListPager == nil {
 		return nil, &nonRetriableError{errors.New("fake for method NewListPager not implemented")}
 	}
@@ -264,7 +264,7 @@ func (e *EdgeMachineGpusServerTransport) dispatchNewListPager(req *http.Request)
 		resp := e.srv.NewListPager(resourceGroupNameParam, edgeMachineNameParam, nil)
 		newListPager = &resp
 		e.newListPager.add(req, newListPager)
-		server.PagerResponderInjectNextLinks(newListPager, req, func(page *armazurestackhci.EdgeMachineGpusClientListResponse, createLink func() string) {
+		server.PagerResponderInjectNextLinks(newListPager, req, func(page *armazurestackhci.EdgeMachineGPUsClientListResponse, createLink func() string) {
 			page.NextLink = to.Ptr(createLink())
 		})
 	}
@@ -282,8 +282,8 @@ func (e *EdgeMachineGpusServerTransport) dispatchNewListPager(req *http.Request)
 	return resp, nil
 }
 
-// set this to conditionally intercept incoming requests to EdgeMachineGpusServerTransport
-var edgeMachineGpusServerTransportInterceptor interface {
+// set this to conditionally intercept incoming requests to EdgeMachineGPUsServerTransport
+var edgeMachineGpUsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

@@ -16,20 +16,20 @@ import (
 	"strings"
 )
 
-// EdgeMachineGpusClient - CRUD + List operations for Edge Machine GPUs.
-// Don't use this type directly, use NewEdgeMachineGpusClient() instead.
+// EdgeMachineGPUsClient - CRUD + List operations for Edge Machine GPUs.
+// Don't use this type directly, use NewEdgeMachineGPUsClient() instead.
 //
 // Generated from API version 2027-01-01
-type EdgeMachineGpusClient struct {
+type EdgeMachineGPUsClient struct {
 	internal       *arm.Client
 	subscriptionID string
 }
 
-// NewEdgeMachineGpusClient creates a new instance of EdgeMachineGpusClient with the specified values.
+// NewEdgeMachineGPUsClient creates a new instance of EdgeMachineGPUsClient with the specified values.
 //   - subscriptionID - The ID of the target subscription. The value must be an UUID.
 //   - credential - used to authorize requests. Usually a credential from azidentity.
 //   - options - Contains optional client configuration. Pass nil to accept the default values.
-func NewEdgeMachineGpusClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeMachineGpusClient, error) {
+func NewEdgeMachineGPUsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeMachineGPUsClient, error) {
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
@@ -37,7 +37,7 @@ func NewEdgeMachineGpusClient(subscriptionID string, credential azcore.TokenCred
 	if err != nil {
 		return nil, err
 	}
-	client := &EdgeMachineGpusClient{
+	client := &EdgeMachineGPUsClient{
 		subscriptionID: subscriptionID,
 		internal:       cl,
 	}
@@ -50,20 +50,20 @@ func NewEdgeMachineGpusClient(subscriptionID string, credential azcore.TokenCred
 //   - edgeMachineName - Name of Device
 //   - gpuName - The name of the EdgeMachineGpu
 //   - resource - Resource create parameters.
-//   - options - EdgeMachineGpusClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeMachineGpusClient.BeginCreateOrUpdate
+//   - options - EdgeMachineGPUsClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeMachineGPUsClient.BeginCreateOrUpdate
 //     method.
-func (client *EdgeMachineGpusClient) BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGpu, options *EdgeMachineGpusClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeMachineGpusClientCreateOrUpdateResponse], error) {
+func (client *EdgeMachineGPUsClient) BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGPU, options *EdgeMachineGPUsClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeMachineGPUsClientCreateOrUpdateResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.createOrUpdate(ctx, resourceGroupName, edgeMachineName, gpuName, resource, options)
 		if err != nil {
 			return nil, err
 		}
-		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[EdgeMachineGpusClientCreateOrUpdateResponse]{
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[EdgeMachineGPUsClientCreateOrUpdateResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 		return poller, err
 	} else {
-		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[EdgeMachineGpusClientCreateOrUpdateResponse]{
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[EdgeMachineGPUsClientCreateOrUpdateResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 	}
@@ -71,9 +71,9 @@ func (client *EdgeMachineGpusClient) BeginCreateOrUpdate(ctx context.Context, re
 
 // createOrUpdate - Create or update a GPU on an Edge Machine.
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *EdgeMachineGpusClient) createOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGpu, options *EdgeMachineGpusClientBeginCreateOrUpdateOptions) (*http.Response, error) {
+func (client *EdgeMachineGPUsClient) createOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGPU, options *EdgeMachineGPUsClientBeginCreateOrUpdateOptions) (*http.Response, error) {
 	var err error
-	const operationName = "EdgeMachineGpusClient.BeginCreateOrUpdate"
+	const operationName = "EdgeMachineGPUsClient.BeginCreateOrUpdate"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
@@ -93,7 +93,7 @@ func (client *EdgeMachineGpusClient) createOrUpdate(ctx context.Context, resourc
 }
 
 // createOrUpdateCreateRequest creates the createOrUpdate request.
-func (client *EdgeMachineGpusClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGpu, _ *EdgeMachineGpusClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
+func (client *EdgeMachineGPUsClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGPU, _ *EdgeMachineGPUsClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -131,20 +131,20 @@ func (client *EdgeMachineGpusClient) createOrUpdateCreateRequest(ctx context.Con
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - edgeMachineName - Name of Device
 //   - gpuName - The name of the EdgeMachineGpu
-//   - options - EdgeMachineGpusClientBeginDeleteOptions contains the optional parameters for the EdgeMachineGpusClient.BeginDelete
+//   - options - EdgeMachineGPUsClientBeginDeleteOptions contains the optional parameters for the EdgeMachineGPUsClient.BeginDelete
 //     method.
-func (client *EdgeMachineGpusClient) BeginDelete(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpusClientBeginDeleteOptions) (*runtime.Poller[EdgeMachineGpusClientDeleteResponse], error) {
+func (client *EdgeMachineGPUsClient) BeginDelete(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGPUsClientBeginDeleteOptions) (*runtime.Poller[EdgeMachineGPUsClientDeleteResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.deleteOperation(ctx, resourceGroupName, edgeMachineName, gpuName, options)
 		if err != nil {
 			return nil, err
 		}
-		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[EdgeMachineGpusClientDeleteResponse]{
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[EdgeMachineGPUsClientDeleteResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 		return poller, err
 	} else {
-		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[EdgeMachineGpusClientDeleteResponse]{
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[EdgeMachineGPUsClientDeleteResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 	}
@@ -152,9 +152,9 @@ func (client *EdgeMachineGpusClient) BeginDelete(ctx context.Context, resourceGr
 
 // deleteOperation - Delete a EdgeMachineGpu
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *EdgeMachineGpusClient) deleteOperation(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpusClientBeginDeleteOptions) (*http.Response, error) {
+func (client *EdgeMachineGPUsClient) deleteOperation(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGPUsClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
-	const operationName = "EdgeMachineGpusClient.BeginDelete"
+	const operationName = "EdgeMachineGPUsClient.BeginDelete"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
@@ -174,7 +174,7 @@ func (client *EdgeMachineGpusClient) deleteOperation(ctx context.Context, resour
 }
 
 // deleteCreateRequest creates the delete request.
-func (client *EdgeMachineGpusClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, _ *EdgeMachineGpusClientBeginDeleteOptions) (*policy.Request, error) {
+func (client *EdgeMachineGPUsClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, _ *EdgeMachineGPUsClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -207,27 +207,27 @@ func (client *EdgeMachineGpusClient) deleteCreateRequest(ctx context.Context, re
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - edgeMachineName - Name of Device
 //   - gpuName - The name of the EdgeMachineGpu
-//   - options - EdgeMachineGpusClientGetOptions contains the optional parameters for the EdgeMachineGpusClient.Get method.
-func (client *EdgeMachineGpusClient) Get(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpusClientGetOptions) (EdgeMachineGpusClientGetResponse, error) {
+//   - options - EdgeMachineGPUsClientGetOptions contains the optional parameters for the EdgeMachineGPUsClient.Get method.
+func (client *EdgeMachineGPUsClient) Get(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGPUsClientGetOptions) (EdgeMachineGPUsClientGetResponse, error) {
 	var err error
-	const operationName = "EdgeMachineGpusClient.Get"
+	const operationName = "EdgeMachineGPUsClient.Get"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
 	req, err := client.getCreateRequest(ctx, resourceGroupName, edgeMachineName, gpuName, options)
 	if err != nil {
-		return EdgeMachineGpusClientGetResponse{}, err
+		return EdgeMachineGPUsClientGetResponse{}, err
 	}
 	httpResp, err := client.internal.Pipeline().Do(req)
 	if err != nil {
-		return EdgeMachineGpusClientGetResponse{}, err
+		return EdgeMachineGPUsClientGetResponse{}, err
 	}
 	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
 	return resp, err
 }
 
 // getCreateRequest creates the Get request.
-func (client *EdgeMachineGpusClient) getCreateRequest(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, _ *EdgeMachineGpusClientGetOptions) (*policy.Request, error) {
+func (client *EdgeMachineGPUsClient) getCreateRequest(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, _ *EdgeMachineGPUsClientGetOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AzureStackHCI/edgeMachines/{edgeMachineName}/gpus/{gpuName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -257,13 +257,13 @@ func (client *EdgeMachineGpusClient) getCreateRequest(ctx context.Context, resou
 }
 
 // getHandleResponse handles the Get response.
-func (client *EdgeMachineGpusClient) getHandleResponse(resp *http.Response, successCodes ...int) (EdgeMachineGpusClientGetResponse, error) {
-	result := EdgeMachineGpusClientGetResponse{}
+func (client *EdgeMachineGPUsClient) getHandleResponse(resp *http.Response, successCodes ...int) (EdgeMachineGPUsClientGetResponse, error) {
+	result := EdgeMachineGPUsClientGetResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.EdgeMachineGpu); err != nil {
-		return EdgeMachineGpusClientGetResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.EdgeMachineGPU); err != nil {
+		return EdgeMachineGPUsClientGetResponse{}, err
 	}
 	return result, nil
 }
@@ -271,26 +271,26 @@ func (client *EdgeMachineGpusClient) getHandleResponse(resp *http.Response, succ
 // NewListPager - List all GPUs on an Edge Machine.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - edgeMachineName - Name of Device
-//   - options - EdgeMachineGpusClientListOptions contains the optional parameters for the EdgeMachineGpusClient.NewListPager
+//   - options - EdgeMachineGPUsClientListOptions contains the optional parameters for the EdgeMachineGPUsClient.NewListPager
 //     method.
-func (client *EdgeMachineGpusClient) NewListPager(resourceGroupName string, edgeMachineName string, options *EdgeMachineGpusClientListOptions) *runtime.Pager[EdgeMachineGpusClientListResponse] {
-	return runtime.NewPager(runtime.PagingHandler[EdgeMachineGpusClientListResponse]{
-		More: func(page EdgeMachineGpusClientListResponse) bool {
+func (client *EdgeMachineGPUsClient) NewListPager(resourceGroupName string, edgeMachineName string, options *EdgeMachineGPUsClientListOptions) *runtime.Pager[EdgeMachineGPUsClientListResponse] {
+	return runtime.NewPager(runtime.PagingHandler[EdgeMachineGPUsClientListResponse]{
+		More: func(page EdgeMachineGPUsClientListResponse) bool {
 			return page.NextLink != nil && len(*page.NextLink) > 0
 		},
-		Fetcher: func(ctx context.Context, page *EdgeMachineGpusClientListResponse) (EdgeMachineGpusClientListResponse, error) {
-			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "EdgeMachineGpusClient.NewListPager")
+		Fetcher: func(ctx context.Context, page *EdgeMachineGPUsClientListResponse) (EdgeMachineGPUsClientListResponse, error) {
+			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "EdgeMachineGPUsClient.NewListPager")
 			nextLink := ""
 			if page != nil {
 				nextLink = *page.NextLink
 			}
 			req, err := client.listCreateRequest(ctx, resourceGroupName, edgeMachineName, nextLink, options)
 			if err != nil {
-				return EdgeMachineGpusClientListResponse{}, err
+				return EdgeMachineGPUsClientListResponse{}, err
 			}
 			resp, err := client.internal.Pipeline().Do(req)
 			if err != nil {
-				return EdgeMachineGpusClientListResponse{}, err
+				return EdgeMachineGPUsClientListResponse{}, err
 			}
 			return client.listHandleResponse(resp, http.StatusOK)
 		},
@@ -299,7 +299,7 @@ func (client *EdgeMachineGpusClient) NewListPager(resourceGroupName string, edge
 }
 
 // listCreateRequest creates the List request.
-func (client *EdgeMachineGpusClient) listCreateRequest(ctx context.Context, resourceGroupName string, edgeMachineName string, nextLink string, _ *EdgeMachineGpusClientListOptions) (*policy.Request, error) {
+func (client *EdgeMachineGPUsClient) listCreateRequest(ctx context.Context, resourceGroupName string, edgeMachineName string, nextLink string, _ *EdgeMachineGPUsClientListOptions) (*policy.Request, error) {
 	firstPage := nextLink == ""
 	var req *policy.Request
 	var err error
@@ -334,13 +334,13 @@ func (client *EdgeMachineGpusClient) listCreateRequest(ctx context.Context, reso
 }
 
 // listHandleResponse handles the List response.
-func (client *EdgeMachineGpusClient) listHandleResponse(resp *http.Response, successCodes ...int) (EdgeMachineGpusClientListResponse, error) {
-	result := EdgeMachineGpusClientListResponse{}
+func (client *EdgeMachineGPUsClient) listHandleResponse(resp *http.Response, successCodes ...int) (EdgeMachineGPUsClientListResponse, error) {
+	result := EdgeMachineGPUsClientListResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.GpuList); err != nil {
-		return EdgeMachineGpusClientListResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.GPUList); err != nil {
+		return EdgeMachineGPUsClientListResponse{}, err
 	}
 	return result, nil
 }

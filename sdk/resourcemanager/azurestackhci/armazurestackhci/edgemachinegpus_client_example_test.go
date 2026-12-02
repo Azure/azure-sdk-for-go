@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpus_CreateOrUpdate_MaximumSet_Gen.json
-func ExampleEdgeMachineGpusClient_BeginCreateOrUpdate() {
+func ExampleEdgeMachineGPUsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -23,9 +23,9 @@ func ExampleEdgeMachineGpusClient_BeginCreateOrUpdate() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewEdgeMachineGpusClient().BeginCreateOrUpdate(ctx, "test-rg", "EdgeMachine01", "gpu-001", armazurestackhci.EdgeMachineGpu{
+	poller, err := clientFactory.NewEdgeMachineGPUsClient().BeginCreateOrUpdate(ctx, "test-rg", "EdgeMachine01", "gpu-001", armazurestackhci.EdgeMachineGPU{
 		Properties: &armazurestackhci.EdgeMachineGpuProperties{
-			GpuMode: to.Ptr(armazurestackhci.GpuModeDDA),
+			GpuMode: to.Ptr(armazurestackhci.GPUModeDDA),
 		},
 	}, nil)
 	if err != nil {
@@ -38,8 +38,8 @@ func ExampleEdgeMachineGpusClient_BeginCreateOrUpdate() {
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armazurestackhci.EdgeMachineGpusClientCreateOrUpdateResponse{
-	// 	EdgeMachineGpu: armazurestackhci.EdgeMachineGpu{
+	// res = armazurestackhci.EdgeMachineGPUsClientCreateOrUpdateResponse{
+	// 	EdgeMachineGPU: armazurestackhci.EdgeMachineGPU{
 	// 		Properties: &armazurestackhci.EdgeMachineGpuProperties{
 	// 			GpuID: to.Ptr("gpu-001"),
 	// 			Manufacturer: to.Ptr("NVIDIA"),
@@ -49,7 +49,7 @@ func ExampleEdgeMachineGpusClient_BeginCreateOrUpdate() {
 	// 			Assignable: to.Ptr(true),
 	// 			Partitionable: to.Ptr(true),
 	// 			AssignmentStatus: to.Ptr("Unassigned"),
-	// 			GpuMode: to.Ptr(armazurestackhci.GpuModeDDA),
+	// 			GpuMode: to.Ptr(armazurestackhci.GPUModeDDA),
 	// 			PartitionDetails: &armazurestackhci.GpuPartitionDetails{
 	// 				PartitionableGpuName: to.Ptr("PartitionableGpu-001"),
 	// 				PartitionSizeMb: to.Ptr("4096"),
@@ -103,7 +103,7 @@ func ExampleEdgeMachineGpusClient_BeginCreateOrUpdate() {
 }
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpus_Delete_MaximumSet_Gen.json
-func ExampleEdgeMachineGpusClient_BeginDelete() {
+func ExampleEdgeMachineGPUsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -113,7 +113,7 @@ func ExampleEdgeMachineGpusClient_BeginDelete() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewEdgeMachineGpusClient().BeginDelete(ctx, "test-rg", "EdgeMachine01", "gpu-001", nil)
+	poller, err := clientFactory.NewEdgeMachineGPUsClient().BeginDelete(ctx, "test-rg", "EdgeMachine01", "gpu-001", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
@@ -124,7 +124,7 @@ func ExampleEdgeMachineGpusClient_BeginDelete() {
 }
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpus_Get_MaximumSet_Gen.json
-func ExampleEdgeMachineGpusClient_Get() {
+func ExampleEdgeMachineGPUsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -134,15 +134,15 @@ func ExampleEdgeMachineGpusClient_Get() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewEdgeMachineGpusClient().Get(ctx, "test-rg", "EdgeMachine01", "gpu-001", nil)
+	res, err := clientFactory.NewEdgeMachineGPUsClient().Get(ctx, "test-rg", "EdgeMachine01", "gpu-001", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armazurestackhci.EdgeMachineGpusClientGetResponse{
-	// 	EdgeMachineGpu: armazurestackhci.EdgeMachineGpu{
+	// res = armazurestackhci.EdgeMachineGPUsClientGetResponse{
+	// 	EdgeMachineGPU: armazurestackhci.EdgeMachineGPU{
 	// 		Properties: &armazurestackhci.EdgeMachineGpuProperties{
 	// 			GpuID: to.Ptr("gpu-001"),
 	// 			Manufacturer: to.Ptr("NVIDIA"),
@@ -152,7 +152,7 @@ func ExampleEdgeMachineGpusClient_Get() {
 	// 			Assignable: to.Ptr(true),
 	// 			Partitionable: to.Ptr(true),
 	// 			AssignmentStatus: to.Ptr("Unassigned"),
-	// 			GpuMode: to.Ptr(armazurestackhci.GpuModeUnknown),
+	// 			GpuMode: to.Ptr(armazurestackhci.GPUModeUnknown),
 	// 			PartitionDetails: &armazurestackhci.GpuPartitionDetails{
 	// 				PartitionableGpuName: to.Ptr("PartitionableGpu-001"),
 	// 				PartitionSizeMb: to.Ptr("4096"),
@@ -206,7 +206,7 @@ func ExampleEdgeMachineGpusClient_Get() {
 }
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpus_List_MaximumSet_Gen.json
-func ExampleEdgeMachineGpusClient_NewListPager() {
+func ExampleEdgeMachineGPUsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -216,7 +216,7 @@ func ExampleEdgeMachineGpusClient_NewListPager() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	pager := clientFactory.NewEdgeMachineGpusClient().NewListPager("test-rg", "EdgeMachine01", nil)
+	pager := clientFactory.NewEdgeMachineGPUsClient().NewListPager("test-rg", "EdgeMachine01", nil)
 	for pager.More() {
 		page, err := pager.NextPage(ctx)
 		if err != nil {
@@ -227,9 +227,9 @@ func ExampleEdgeMachineGpusClient_NewListPager() {
 			_ = v
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armazurestackhci.EdgeMachineGpusClientListResponse{
-		// 	GpuList: armazurestackhci.GpuList{
-		// 		Value: []*armazurestackhci.EdgeMachineGpu{
+		// page = armazurestackhci.EdgeMachineGPUsClientListResponse{
+		// 	GPUList: armazurestackhci.GPUList{
+		// 		Value: []*armazurestackhci.EdgeMachineGPU{
 		// 			{
 		// 				Properties: &armazurestackhci.EdgeMachineGpuProperties{
 		// 					GpuID: to.Ptr("gpu-001"),
@@ -240,7 +240,7 @@ func ExampleEdgeMachineGpusClient_NewListPager() {
 		// 					Assignable: to.Ptr(true),
 		// 					Partitionable: to.Ptr(true),
 		// 					AssignmentStatus: to.Ptr("Unassigned"),
-		// 					GpuMode: to.Ptr(armazurestackhci.GpuModeUnknown),
+		// 					GpuMode: to.Ptr(armazurestackhci.GPUModeUnknown),
 		// 					PartitionDetails: &armazurestackhci.GpuPartitionDetails{
 		// 						PartitionableGpuName: to.Ptr("PartitionableGpu-001"),
 		// 						PartitionSizeMb: to.Ptr("4096"),

@@ -1,9 +1,9 @@
 # Release History
 
-## 3.3.0 (2026-11-30)
+## 3.3.0 (2026-12-02)
 ### Features Added
 
-- New value `HciJobTypeConfigureCVM`, `HciJobTypeConfigureLocalAvailabilityZone`, `HciJobTypeGpuCreatePartition` added to enum type `HciJobType`
+- New value `HciJobTypeConfigureCVM`, `HciJobTypeConfigureLocalAvailabilityZone`, `HciJobTypeGPUCreatePartition` added to enum type `HciJobType`
 - New value `LifecycleOperationStatusSkipped` added to enum type `LifecycleOperationStatus`
 - New value `RemoteSupportProvisioningStatePartiallySucceeded` added to enum type `RemoteSupportProvisioningState`
 - New enum type `CapacityMachineConnectivityStatus` with values `CapacityMachineConnectivityStatusConnected`, `CapacityMachineConnectivityStatusDisconnected`, `CapacityMachineConnectivityStatusExpired`, `CapacityMachineConnectivityStatusUnknown`
@@ -11,9 +11,9 @@
 - New enum type `ClusterNodeState` with values `ClusterNodeStateNodeDown`, `ClusterNodeStateNodeJoining`, `ClusterNodeStateNodePaused`, `ClusterNodeStateNodeUp`, `ClusterNodeStateUnknown`
 - New enum type `ConfidentialVMIntent` with values `ConfidentialVMIntentDisable`, `ConfidentialVMIntentEnable`
 - New enum type `ConfidentialVMStatus` with values `ConfidentialVMStatusDisabled`, `ConfidentialVMStatusEnabled`, `ConfidentialVMStatusPartiallyEnabled`
-- New enum type `EdgeMachineGpuJobType` with values `EdgeMachineGpuJobTypeCreatePartition`
-- New enum type `GpuMode` with values `GpuModeDDA`, `GpuModeGPUP`, `GpuModeUnknown`
-- New enum type `IgvmStatus` with values `IgvmStatusDisabled`, `IgvmStatusEnabled`, `IgvmStatusUnknown`
+- New enum type `EdgeMachineGPUJobType` with values `EdgeMachineGPUJobTypeCreatePartition`
+- New enum type `GPUMode` with values `GPUModeDDA`, `GPUModeGPUP`, `GPUModeUnknown`
+- New enum type `IGVMStatus` with values `IGVMStatusDisabled`, `IGVMStatusEnabled`, `IGVMStatusUnknown`
 - New function `NewCapacitySettingsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*CapacitySettingsClient, error)`
 - New function `*CapacitySettingsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, clusterName string, capacitySettingsName string, resource CapacitySetting, options *CapacitySettingsClientBeginCreateOrUpdateOptions) (*runtime.Poller[CapacitySettingsClientCreateOrUpdateResponse], error)`
 - New function `*CapacitySettingsClient.BeginDelete(ctx context.Context, resourceGroupName string, clusterName string, capacitySettingsName string, options *CapacitySettingsClientBeginDeleteOptions) (*runtime.Poller[CapacitySettingsClientDeleteResponse], error)`
@@ -21,20 +21,20 @@
 - New function `*CapacitySettingsClient.NewListByClustersPager(resourceGroupName string, clusterName string, options *CapacitySettingsClientListByClustersOptions) *runtime.Pager[CapacitySettingsClientListByClustersResponse]`
 - New function `*CapacitySettingsClient.Update(ctx context.Context, resourceGroupName string, clusterName string, capacitySettingsName string, properties CapacitySettingPatch, options *CapacitySettingsClientUpdateOptions) (CapacitySettingsClientUpdateResponse, error)`
 - New function `*ClientFactory.NewCapacitySettingsClient() *CapacitySettingsClient`
-- New function `*ClientFactory.NewEdgeMachineGpuJobsClient() *EdgeMachineGpuJobsClient`
-- New function `*ClientFactory.NewEdgeMachineGpusClient() *EdgeMachineGpusClient`
-- New function `*CreatePartitionGpuJobProperties.GetEdgeMachineGpuJobProperties() *EdgeMachineGpuJobProperties`
-- New function `*EdgeMachineGpuJobProperties.GetEdgeMachineGpuJobProperties() *EdgeMachineGpuJobProperties`
-- New function `NewEdgeMachineGpuJobsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeMachineGpuJobsClient, error)`
-- New function `*EdgeMachineGpuJobsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, resource EdgeMachineGpuJob, options *EdgeMachineGpuJobsClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeMachineGpuJobsClientCreateOrUpdateResponse], error)`
-- New function `*EdgeMachineGpuJobsClient.BeginDelete(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, options *EdgeMachineGpuJobsClientBeginDeleteOptions) (*runtime.Poller[EdgeMachineGpuJobsClientDeleteResponse], error)`
-- New function `*EdgeMachineGpuJobsClient.Get(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, options *EdgeMachineGpuJobsClientGetOptions) (EdgeMachineGpuJobsClientGetResponse, error)`
-- New function `*EdgeMachineGpuJobsClient.NewListPager(resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpuJobsClientListOptions) *runtime.Pager[EdgeMachineGpuJobsClientListResponse]`
-- New function `NewEdgeMachineGpusClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeMachineGpusClient, error)`
-- New function `*EdgeMachineGpusClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGpu, options *EdgeMachineGpusClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeMachineGpusClientCreateOrUpdateResponse], error)`
-- New function `*EdgeMachineGpusClient.BeginDelete(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpusClientBeginDeleteOptions) (*runtime.Poller[EdgeMachineGpusClientDeleteResponse], error)`
-- New function `*EdgeMachineGpusClient.Get(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGpusClientGetOptions) (EdgeMachineGpusClientGetResponse, error)`
-- New function `*EdgeMachineGpusClient.NewListPager(resourceGroupName string, edgeMachineName string, options *EdgeMachineGpusClientListOptions) *runtime.Pager[EdgeMachineGpusClientListResponse]`
+- New function `*ClientFactory.NewEdgeMachineGPUJobsClient() *EdgeMachineGPUJobsClient`
+- New function `*ClientFactory.NewEdgeMachineGPUsClient() *EdgeMachineGPUsClient`
+- New function `*CreatePartitionGpuJobProperties.GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties`
+- New function `*EdgeMachineGPUJobProperties.GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties`
+- New function `NewEdgeMachineGPUJobsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeMachineGPUJobsClient, error)`
+- New function `*EdgeMachineGPUJobsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, resource EdgeMachineGPUJob, options *EdgeMachineGPUJobsClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeMachineGPUJobsClientCreateOrUpdateResponse], error)`
+- New function `*EdgeMachineGPUJobsClient.BeginDelete(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, options *EdgeMachineGPUJobsClientBeginDeleteOptions) (*runtime.Poller[EdgeMachineGPUJobsClientDeleteResponse], error)`
+- New function `*EdgeMachineGPUJobsClient.Get(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, jobsName string, options *EdgeMachineGPUJobsClientGetOptions) (EdgeMachineGPUJobsClientGetResponse, error)`
+- New function `*EdgeMachineGPUJobsClient.NewListPager(resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGPUJobsClientListOptions) *runtime.Pager[EdgeMachineGPUJobsClientListResponse]`
+- New function `NewEdgeMachineGPUsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeMachineGPUsClient, error)`
+- New function `*EdgeMachineGPUsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, resource EdgeMachineGPU, options *EdgeMachineGPUsClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeMachineGPUsClientCreateOrUpdateResponse], error)`
+- New function `*EdgeMachineGPUsClient.BeginDelete(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGPUsClientBeginDeleteOptions) (*runtime.Poller[EdgeMachineGPUsClientDeleteResponse], error)`
+- New function `*EdgeMachineGPUsClient.Get(ctx context.Context, resourceGroupName string, edgeMachineName string, gpuName string, options *EdgeMachineGPUsClientGetOptions) (EdgeMachineGPUsClientGetResponse, error)`
+- New function `*EdgeMachineGPUsClient.NewListPager(resourceGroupName string, edgeMachineName string, options *EdgeMachineGPUsClientListOptions) *runtime.Pager[EdgeMachineGPUsClientListResponse]`
 - New function `*GpuCreatePartitionJobProperties.GetClusterJobProperties() *ClusterJobProperties`
 - New function `*HciConfigureCvmJobProperties.GetClusterJobProperties() *ClusterJobProperties`
 - New function `*HciConfigureLocalAvailabilityZoneJobProperties.GetClusterJobProperties() *ClusterJobProperties`
@@ -58,16 +58,16 @@
 - New struct `CreatePartitionGpuJobProperties`
 - New struct `DdaDetails`
 - New struct `DeploymentCapacityPolicy`
-- New struct `EdgeMachineGpu`
-- New struct `EdgeMachineGpuJob`
+- New struct `EdgeMachineGPU`
+- New struct `EdgeMachineGPUJob`
 - New struct `EdgeMachineGpuJobListResult`
 - New struct `EdgeMachineGpuProperties`
+- New struct `GPUList`
 - New struct `GpuCreatePartitionJobProperties`
-- New struct `GpuList`
 - New struct `GpuPartitionDetails`
 - New struct `HciConfigureCvmJobProperties`
 - New struct `HciConfigureLocalAvailabilityZoneJobProperties`
-- New struct `IgvmStatusDetail`
+- New struct `IGVMStatusDetail`
 - New struct `LocalAvailabilityZoneConfiguration`
 - New struct `LocalAvailabilityZoneEntry`
 - New struct `MachineCPUCapacity`

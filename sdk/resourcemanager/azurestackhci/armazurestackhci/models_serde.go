@@ -1965,7 +1965,7 @@ func (c *ClusterSdnProperties) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type ConfidentialVMProfile.
 func (c ConfidentialVMProfile) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "igvmStatus", c.IgvmStatus)
+	populate(objectMap, "igvmStatus", c.IGVMStatus)
 	populate(objectMap, "statusDetails", c.StatusDetails)
 	return json.Marshal(objectMap)
 }
@@ -1980,7 +1980,7 @@ func (c *ConfidentialVMProfile) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "igvmStatus":
-			err = unpopulate(val, "IgvmStatus", &c.IgvmStatus)
+			err = unpopulate(val, "IGVMStatus", &c.IGVMStatus)
 			delete(rawMsg, key)
 		case "statusDetails":
 			err = unpopulate(val, "StatusDetails", &c.StatusDetails)
@@ -2036,7 +2036,7 @@ func (c CreatePartitionGpuJobProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "error", c.Error)
 	populate(objectMap, "gpuId", c.GpuID)
 	populate(objectMap, "jobId", c.JobID)
-	objectMap["jobType"] = EdgeMachineGpuJobTypeCreatePartition
+	objectMap["jobType"] = EdgeMachineGPUJobTypeCreatePartition
 	populate(objectMap, "partitionCount", c.PartitionCount)
 	populate(objectMap, "provisioningState", c.ProvisioningState)
 	populate(objectMap, "reportedProperties", c.ReportedProperties)
@@ -4590,8 +4590,8 @@ func (e *EdgeMachineDiskProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGpu.
-func (e EdgeMachineGpu) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGPU.
+func (e EdgeMachineGPU) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "id", e.ID)
 	populate(objectMap, "name", e.Name)
@@ -4601,8 +4601,8 @@ func (e EdgeMachineGpu) MarshalJSON() ([]byte, error) {
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGpu.
-func (e *EdgeMachineGpu) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGPU.
+func (e *EdgeMachineGPU) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
@@ -4633,8 +4633,8 @@ func (e *EdgeMachineGpu) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGpuJob.
-func (e EdgeMachineGpuJob) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGPUJob.
+func (e EdgeMachineGPUJob) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "id", e.ID)
 	populate(objectMap, "name", e.Name)
@@ -4644,8 +4644,8 @@ func (e EdgeMachineGpuJob) MarshalJSON() ([]byte, error) {
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGpuJob.
-func (e *EdgeMachineGpuJob) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGPUJob.
+func (e *EdgeMachineGPUJob) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
@@ -4660,7 +4660,7 @@ func (e *EdgeMachineGpuJob) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "Name", &e.Name)
 			delete(rawMsg, key)
 		case "properties":
-			e.Properties, err = unmarshalEdgeMachineGpuJobPropertiesClassification(val)
+			e.Properties, err = unmarshalEdgeMachineGPUJobPropertiesClassification(val)
 			delete(rawMsg, key)
 		case "systemData":
 			err = unpopulate(val, "SystemData", &e.SystemData)
@@ -4676,39 +4676,8 @@ func (e *EdgeMachineGpuJob) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGpuJobListResult.
-func (e EdgeMachineGpuJobListResult) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "nextLink", e.NextLink)
-	populate(objectMap, "value", e.Value)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGpuJobListResult.
-func (e *EdgeMachineGpuJobListResult) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "nextLink":
-			err = unpopulate(val, "NextLink", &e.NextLink)
-			delete(rawMsg, key)
-		case "value":
-			err = unpopulate(val, "Value", &e.Value)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGpuJobProperties.
-func (e EdgeMachineGpuJobProperties) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGPUJobProperties.
+func (e EdgeMachineGPUJobProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "deploymentMode", e.DeploymentMode)
 	populateTime[datetime.RFC3339](objectMap, "endTimeUtc", e.EndTimeUTC, true)
@@ -4723,8 +4692,8 @@ func (e EdgeMachineGpuJobProperties) MarshalJSON() ([]byte, error) {
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGpuJobProperties.
-func (e *EdgeMachineGpuJobProperties) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGPUJobProperties.
+func (e *EdgeMachineGPUJobProperties) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
@@ -4761,6 +4730,37 @@ func (e *EdgeMachineGpuJobProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "status":
 			err = unpopulate(val, "Status", &e.Status)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGpuJobListResult.
+func (e EdgeMachineGpuJobListResult) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nextLink", e.NextLink)
+	populate(objectMap, "value", e.Value)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGpuJobListResult.
+func (e *EdgeMachineGpuJobListResult) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nextLink":
+			err = unpopulate(val, "NextLink", &e.NextLink)
+			delete(rawMsg, key)
+		case "value":
+			err = unpopulate(val, "Value", &e.Value)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -6901,13 +6901,44 @@ func (f *ForcePushNetworkAdapterJobProperties) UnmarshalJSON(data []byte) error 
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type GPUList.
+func (g GPUList) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nextLink", g.NextLink)
+	populate(objectMap, "value", g.Value)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type GPUList.
+func (g *GPUList) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nextLink":
+			err = unpopulate(val, "NextLink", &g.NextLink)
+			delete(rawMsg, key)
+		case "value":
+			err = unpopulate(val, "Value", &g.Value)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type GpuCreatePartitionJobProperties.
 func (g GpuCreatePartitionJobProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "deploymentMode", g.DeploymentMode)
 	populateTime[datetime.RFC3339](objectMap, "endTimeUtc", g.EndTimeUTC, true)
 	populate(objectMap, "jobId", g.JobID)
-	objectMap["jobType"] = HciJobTypeGpuCreatePartition
+	objectMap["jobType"] = HciJobTypeGPUCreatePartition
 	populate(objectMap, "partitionCount", g.PartitionCount)
 	populate(objectMap, "provisioningState", g.ProvisioningState)
 	populate(objectMap, "reportedProperties", g.ReportedProperties)
@@ -6951,37 +6982,6 @@ func (g *GpuCreatePartitionJobProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "status":
 			err = unpopulate(val, "Status", &g.Status)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type GpuList.
-func (g GpuList) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "nextLink", g.NextLink)
-	populate(objectMap, "value", g.Value)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type GpuList.
-func (g *GpuList) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "nextLink":
-			err = unpopulate(val, "NextLink", &g.NextLink)
-			delete(rawMsg, key)
-		case "value":
-			err = unpopulate(val, "Value", &g.Value)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -8356,6 +8356,37 @@ func (h *HciValidationFailureDetail) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type IGVMStatusDetail.
+func (i IGVMStatusDetail) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "code", i.Code)
+	populate(objectMap, "message", i.Message)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type IGVMStatusDetail.
+func (i *IGVMStatusDetail) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", i, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "code":
+			err = unpopulate(val, "Code", &i.Code)
+			delete(rawMsg, key)
+		case "message":
+			err = unpopulate(val, "Message", &i.Message)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", i, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type IPAddressRange.
 func (i IPAddressRange) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -8409,37 +8440,6 @@ func (i *IPPools) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "startingAddress":
 			err = unpopulate(val, "StartingAddress", &i.StartingAddress)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", i, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type IgvmStatusDetail.
-func (i IgvmStatusDetail) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "code", i.Code)
-	populate(objectMap, "message", i.Message)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type IgvmStatusDetail.
-func (i *IgvmStatusDetail) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", i, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "code":
-			err = unpopulate(val, "Code", &i.Code)
-			delete(rawMsg, key)
-		case "message":
-			err = unpopulate(val, "Message", &i.Message)
 			delete(rawMsg, key)
 		}
 		if err != nil {

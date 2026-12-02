@@ -919,11 +919,11 @@ type ClusterSdnProperties struct {
 type ConfidentialVMProfile struct {
 	// Provides detailed status entries for IGVM-related components, including deployment status, compatibility checks, and error
 	// diagnostics.
-	StatusDetails []*IgvmStatusDetail
+	StatusDetails []*IGVMStatusDetail
 
 	// READ-ONLY; Indicates whether Independent Guest Virtual Machine (IGVM) support is available on the device. This will be
 	// 'Enabled' if the device supports CVMs, 'Disabled' if not, and 'Unknown' if the status cannot be determined.
-	IgvmStatus *IgvmStatus
+	IGVMStatus *IGVMStatus
 }
 
 // ConfidentialVMProperties - Represents the Confidential Virtual Machine (CVM) support intent and current status for the
@@ -943,8 +943,8 @@ type ConfidentialVMProperties struct {
 // CreatePartitionGpuJobProperties - Properties for creating GPU partitions for virtualization and workload isolation.
 type CreatePartitionGpuJobProperties struct {
 	// CONSTANT; Type of GPU job to be performed.
-	// Field has constant value EdgeMachineGpuJobTypeCreatePartition, any specified value is ignored.
-	JobType *EdgeMachineGpuJobType
+	// Field has constant value EdgeMachineGPUJobTypeCreatePartition, any specified value is ignored.
+	JobType *EdgeMachineGPUJobType
 
 	// REQUIRED; Number of partitions to be created on the GPU.
 	PartitionCount *int32
@@ -977,9 +977,9 @@ type CreatePartitionGpuJobProperties struct {
 	Status *JobStatus
 }
 
-// GetEdgeMachineGpuJobProperties implements the EdgeMachineGpuJobPropertiesClassification interface for type CreatePartitionGpuJobProperties.
-func (c *CreatePartitionGpuJobProperties) GetEdgeMachineGpuJobProperties() *EdgeMachineGpuJobProperties {
-	return &EdgeMachineGpuJobProperties{
+// GetEdgeMachineGPUJobProperties implements the EdgeMachineGPUJobPropertiesClassification interface for type CreatePartitionGpuJobProperties.
+func (c *CreatePartitionGpuJobProperties) GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties {
+	return &EdgeMachineGPUJobProperties{
 		DeploymentMode:     c.DeploymentMode,
 		EndTimeUTC:         c.EndTimeUTC,
 		Error:              c.Error,
@@ -2153,8 +2153,8 @@ type EdgeMachineDiskProperties struct {
 	ReportedProperties *DiskReportedProperties
 }
 
-// EdgeMachineGpu - Details of a particular GPU in an EdgeMachine.
-type EdgeMachineGpu struct {
+// EdgeMachineGPU - Details of a particular GPU in an EdgeMachine.
+type EdgeMachineGPU struct {
 	// The resource-specific properties for this resource.
 	Properties *EdgeMachineGpuProperties
 
@@ -2171,10 +2171,10 @@ type EdgeMachineGpu struct {
 	Type *string
 }
 
-// EdgeMachineGpuJob - Details of a GPU Job on an Edge Machine GPU.
-type EdgeMachineGpuJob struct {
+// EdgeMachineGPUJob - Details of a GPU Job on an Edge Machine GPU.
+type EdgeMachineGPUJob struct {
 	// The resource-specific properties for this resource.
-	Properties EdgeMachineGpuJobPropertiesClassification
+	Properties EdgeMachineGPUJobPropertiesClassification
 
 	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
 	ID *string
@@ -2189,19 +2189,10 @@ type EdgeMachineGpuJob struct {
 	Type *string
 }
 
-// EdgeMachineGpuJobListResult - The response of a EdgeMachineGpuJob list operation.
-type EdgeMachineGpuJobListResult struct {
-	// REQUIRED; The EdgeMachineGpuJob items on this page
-	Value []*EdgeMachineGpuJob
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// EdgeMachineGpuJobProperties - EdgeMachine GPU Job properties
-type EdgeMachineGpuJobProperties struct {
+// EdgeMachineGPUJobProperties - EdgeMachine GPU Job properties
+type EdgeMachineGPUJobProperties struct {
 	// REQUIRED; Type of GPU job to be performed.
-	JobType *EdgeMachineGpuJobType
+	JobType *EdgeMachineGPUJobType
 
 	// Deployment mode for the GPU job.
 	DeploymentMode *DeploymentMode
@@ -2231,9 +2222,18 @@ type EdgeMachineGpuJobProperties struct {
 	Status *JobStatus
 }
 
-// GetEdgeMachineGpuJobProperties implements the EdgeMachineGpuJobPropertiesClassification interface for type EdgeMachineGpuJobProperties.
-func (e *EdgeMachineGpuJobProperties) GetEdgeMachineGpuJobProperties() *EdgeMachineGpuJobProperties {
+// GetEdgeMachineGPUJobProperties implements the EdgeMachineGPUJobPropertiesClassification interface for type EdgeMachineGPUJobProperties.
+func (e *EdgeMachineGPUJobProperties) GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties {
 	return e
+}
+
+// EdgeMachineGpuJobListResult - The response of a EdgeMachineGpuJob list operation.
+type EdgeMachineGpuJobListResult struct {
+	// REQUIRED; The EdgeMachineGpuJob items on this page
+	Value []*EdgeMachineGPUJob
+
+	// The link to the next page of items
+	NextLink *string
 }
 
 // EdgeMachineGpuProperties - GPU resource properties
@@ -2255,7 +2255,7 @@ type EdgeMachineGpuProperties struct {
 
 	// READ-ONLY; Specified by admin whether this GPU can be used as DDA, GPU-P with LM. Can only be updated when the GPU is not
 	// attached to any VM.
-	GpuMode *GpuMode
+	GpuMode *GPUMode
 
 	// READ-ONLY; This is the host driver for the host on which GPU is assigned, only for DDA
 	HostDriverVersion *string
@@ -3190,10 +3190,19 @@ func (f *ForcePushNetworkAdapterJobProperties) GetEdgeMachineNetworkAdapterJobPr
 	}
 }
 
+// GPUList - List of GPUs in Edge Machine.
+type GPUList struct {
+	// REQUIRED; The EdgeMachineGpu items on this page
+	Value []*EdgeMachineGPU
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // GpuCreatePartitionJobProperties - Properties for creating GPU partitions for virtualization and workload isolation.
 type GpuCreatePartitionJobProperties struct {
 	// CONSTANT; ClusterJob Type to support polymorphic resource.
-	// Field has constant value HciJobTypeGpuCreatePartition, any specified value is ignored.
+	// Field has constant value HciJobTypeGPUCreatePartition, any specified value is ignored.
 	JobType *HciJobType
 
 	// REQUIRED; Number of partitions to be created on the GPU.
@@ -3233,15 +3242,6 @@ func (g *GpuCreatePartitionJobProperties) GetClusterJobProperties() *ClusterJobP
 		StartTimeUTC:       g.StartTimeUTC,
 		Status:             g.Status,
 	}
-}
-
-// GpuList - List of GPUs in Edge Machine.
-type GpuList struct {
-	// REQUIRED; The EdgeMachineGpu items on this page
-	Value []*EdgeMachineGpu
-
-	// The link to the next page of items
-	NextLink *string
 }
 
 // GpuPartitionDetails - Represents the details of the GPU specifically in GPU-P mode.
@@ -4026,6 +4026,15 @@ type HciValidationFailureDetail struct {
 	Exception *string
 }
 
+// IGVMStatusDetail - Provides component-level status information related to IGVM enablement on the device.
+type IGVMStatusDetail struct {
+	// READ-ONLY; A machine-readable status code indicating the result or condition of a specific IGVM-related check or operation.
+	Code *string
+
+	// READ-ONLY; A human-readable message providing context or explanation for the associated status code.
+	Message *string
+}
+
 // IPAddressRange - IP address range configuration.
 type IPAddressRange struct {
 	// REQUIRED; End IP address.
@@ -4044,15 +4053,6 @@ type IPPools struct {
 	// Starting IP address for the management network. A minimum of six free, contiguous IPv4 addresses (excluding your host IPs)
 	// are needed for infrastructure services such as clustering.
 	StartingAddress *string
-}
-
-// IgvmStatusDetail - Provides component-level status information related to IGVM enablement on the device.
-type IgvmStatusDetail struct {
-	// READ-ONLY; A machine-readable status code indicating the result or condition of a specific IGVM-related check or operation.
-	Code *string
-
-	// READ-ONLY; A human-readable message providing context or explanation for the associated status code.
-	Message *string
 }
 
 // InfrastructureNetwork - The InfrastructureNetwork of a AzureStackHCI Cluster.

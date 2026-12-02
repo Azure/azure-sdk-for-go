@@ -365,50 +365,50 @@ type EdgeMachineDisksClientListResponse struct {
 	EdgeMachineDiskListResult
 }
 
-// EdgeMachineGpuJobsClientCreateOrUpdateResponse contains the response from method EdgeMachineGpuJobsClient.BeginCreateOrUpdate.
-type EdgeMachineGpuJobsClientCreateOrUpdateResponse struct {
+// EdgeMachineGPUJobsClientCreateOrUpdateResponse contains the response from method EdgeMachineGPUJobsClient.BeginCreateOrUpdate.
+type EdgeMachineGPUJobsClientCreateOrUpdateResponse struct {
 	// Details of a GPU Job on an Edge Machine GPU.
-	EdgeMachineGpuJob
+	EdgeMachineGPUJob
 }
 
-// EdgeMachineGpuJobsClientDeleteResponse contains the response from method EdgeMachineGpuJobsClient.BeginDelete.
-type EdgeMachineGpuJobsClientDeleteResponse struct {
+// EdgeMachineGPUJobsClientDeleteResponse contains the response from method EdgeMachineGPUJobsClient.BeginDelete.
+type EdgeMachineGPUJobsClientDeleteResponse struct {
 	// placeholder for future response values
 }
 
-// EdgeMachineGpuJobsClientGetResponse contains the response from method EdgeMachineGpuJobsClient.Get.
-type EdgeMachineGpuJobsClientGetResponse struct {
+// EdgeMachineGPUJobsClientGetResponse contains the response from method EdgeMachineGPUJobsClient.Get.
+type EdgeMachineGPUJobsClientGetResponse struct {
 	// Details of a GPU Job on an Edge Machine GPU.
-	EdgeMachineGpuJob
+	EdgeMachineGPUJob
 }
 
-// EdgeMachineGpuJobsClientListResponse contains the response from method EdgeMachineGpuJobsClient.NewListPager.
-type EdgeMachineGpuJobsClientListResponse struct {
+// EdgeMachineGPUJobsClientListResponse contains the response from method EdgeMachineGPUJobsClient.NewListPager.
+type EdgeMachineGPUJobsClientListResponse struct {
 	// The response of a EdgeMachineGpuJob list operation.
 	EdgeMachineGpuJobListResult
 }
 
-// EdgeMachineGpusClientCreateOrUpdateResponse contains the response from method EdgeMachineGpusClient.BeginCreateOrUpdate.
-type EdgeMachineGpusClientCreateOrUpdateResponse struct {
+// EdgeMachineGPUsClientCreateOrUpdateResponse contains the response from method EdgeMachineGPUsClient.BeginCreateOrUpdate.
+type EdgeMachineGPUsClientCreateOrUpdateResponse struct {
 	// Details of a particular GPU in an EdgeMachine.
-	EdgeMachineGpu
+	EdgeMachineGPU
 }
 
-// EdgeMachineGpusClientDeleteResponse contains the response from method EdgeMachineGpusClient.BeginDelete.
-type EdgeMachineGpusClientDeleteResponse struct {
+// EdgeMachineGPUsClientDeleteResponse contains the response from method EdgeMachineGPUsClient.BeginDelete.
+type EdgeMachineGPUsClientDeleteResponse struct {
 	// placeholder for future response values
 }
 
-// EdgeMachineGpusClientGetResponse contains the response from method EdgeMachineGpusClient.Get.
-type EdgeMachineGpusClientGetResponse struct {
+// EdgeMachineGPUsClientGetResponse contains the response from method EdgeMachineGPUsClient.Get.
+type EdgeMachineGPUsClientGetResponse struct {
 	// Details of a particular GPU in an EdgeMachine.
-	EdgeMachineGpu
+	EdgeMachineGPU
 }
 
-// EdgeMachineGpusClientListResponse contains the response from method EdgeMachineGpusClient.NewListPager.
-type EdgeMachineGpusClientListResponse struct {
+// EdgeMachineGPUsClientListResponse contains the response from method EdgeMachineGPUsClient.NewListPager.
+type EdgeMachineGPUsClientListResponse struct {
 	// List of GPUs in Edge Machine.
-	GpuList
+	GPUList
 }
 
 // EdgeMachineJobsClientCreateOrUpdateResponse contains the response from method EdgeMachineJobsClient.BeginCreateOrUpdate.

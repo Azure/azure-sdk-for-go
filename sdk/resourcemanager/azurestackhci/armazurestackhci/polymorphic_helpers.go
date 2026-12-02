@@ -24,7 +24,7 @@ func unmarshalClusterJobPropertiesClassification(rawMsg json.RawMessage) (Cluste
 		b = &HciConfigureLocalAvailabilityZoneJobProperties{}
 	case string(HciJobTypeConfigureSdnIntegration):
 		b = &HciConfigureSdnIntegrationJobProperties{}
-	case string(HciJobTypeGpuCreatePartition):
+	case string(HciJobTypeGPUCreatePartition):
 		b = &GpuCreatePartitionJobProperties{}
 	case string(HciJobTypeRepairServer):
 		b = &HciRepairServerJobProperties{}
@@ -161,7 +161,7 @@ func unmarshalEdgeMachineDiskPrivilegedJobPropertiesClassification(rawMsg json.R
 	return b, nil
 }
 
-func unmarshalEdgeMachineGpuJobPropertiesClassification(rawMsg json.RawMessage) (EdgeMachineGpuJobPropertiesClassification, error) {
+func unmarshalEdgeMachineGPUJobPropertiesClassification(rawMsg json.RawMessage) (EdgeMachineGPUJobPropertiesClassification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
 	}
@@ -169,12 +169,12 @@ func unmarshalEdgeMachineGpuJobPropertiesClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
-	var b EdgeMachineGpuJobPropertiesClassification
+	var b EdgeMachineGPUJobPropertiesClassification
 	switch m["jobType"] {
-	case string(EdgeMachineGpuJobTypeCreatePartition):
+	case string(EdgeMachineGPUJobTypeCreatePartition):
 		b = &CreatePartitionGpuJobProperties{}
 	default:
-		b = &EdgeMachineGpuJobProperties{}
+		b = &EdgeMachineGPUJobProperties{}
 	}
 	if err := json.Unmarshal(rawMsg, b); err != nil {
 		return nil, err

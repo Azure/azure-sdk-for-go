@@ -610,8 +610,8 @@ func ExampleEdgeMachinesClient_Get() {
 	// 					},
 	// 				},
 	// 				ConfidentialVMProfile: &armazurestackhci.ConfidentialVMProfile{
-	// 					IgvmStatus: to.Ptr(armazurestackhci.IgvmStatusEnabled),
-	// 					StatusDetails: []*armazurestackhci.IgvmStatusDetail{
+	// 					IGVMStatus: to.Ptr(armazurestackhci.IGVMStatusEnabled),
+	// 					StatusDetails: []*armazurestackhci.IGVMStatusDetail{
 	// 						{
 	// 							Code: to.Ptr("IgvmEnabled"),
 	// 							Message: to.Ptr("Confidential VM capabilities are enabled on the device."),

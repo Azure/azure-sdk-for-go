@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpuJobs_CreateOrUpdate_CreatePartition.json
-func ExampleEdgeMachineGpuJobsClient_BeginCreateOrUpdate() {
+func ExampleEdgeMachineGPUJobsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -23,9 +23,9 @@ func ExampleEdgeMachineGpuJobsClient_BeginCreateOrUpdate() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewEdgeMachineGpuJobsClient().BeginCreateOrUpdate(ctx, "ArcInstance-rg", "machine1", "default", "CreatePartition", armazurestackhci.EdgeMachineGpuJob{
+	poller, err := clientFactory.NewEdgeMachineGPUJobsClient().BeginCreateOrUpdate(ctx, "ArcInstance-rg", "machine1", "default", "CreatePartition", armazurestackhci.EdgeMachineGPUJob{
 		Properties: &armazurestackhci.CreatePartitionGpuJobProperties{
-			JobType:        to.Ptr(armazurestackhci.EdgeMachineGpuJobTypeCreatePartition),
+			JobType:        to.Ptr(armazurestackhci.EdgeMachineGPUJobTypeCreatePartition),
 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeValidate),
 			PartitionCount: to.Ptr[int32](4),
 		},
@@ -40,11 +40,11 @@ func ExampleEdgeMachineGpuJobsClient_BeginCreateOrUpdate() {
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armazurestackhci.EdgeMachineGpuJobsClientCreateOrUpdateResponse{
-	// 	EdgeMachineGpuJob: armazurestackhci.EdgeMachineGpuJob{
+	// res = armazurestackhci.EdgeMachineGPUJobsClientCreateOrUpdateResponse{
+	// 	EdgeMachineGPUJob: armazurestackhci.EdgeMachineGPUJob{
 	// 		Properties: &armazurestackhci.CreatePartitionGpuJobProperties{
 	// 			GpuID: to.Ptr("default"),
-	// 			JobType: to.Ptr(armazurestackhci.EdgeMachineGpuJobTypeCreatePartition),
+	// 			JobType: to.Ptr(armazurestackhci.EdgeMachineGPUJobTypeCreatePartition),
 	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeValidate),
 	// 			PartitionCount: to.Ptr[int32](4),
 	// 			ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),
@@ -102,7 +102,7 @@ func ExampleEdgeMachineGpuJobsClient_BeginCreateOrUpdate() {
 }
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpuJobs_Delete_MaximumSet.json
-func ExampleEdgeMachineGpuJobsClient_BeginDelete() {
+func ExampleEdgeMachineGPUJobsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -112,7 +112,7 @@ func ExampleEdgeMachineGpuJobsClient_BeginDelete() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewEdgeMachineGpuJobsClient().BeginDelete(ctx, "ArcInstance-rg", "machine1", "default", "CreatePartition", nil)
+	poller, err := clientFactory.NewEdgeMachineGPUJobsClient().BeginDelete(ctx, "ArcInstance-rg", "machine1", "default", "CreatePartition", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
@@ -123,7 +123,7 @@ func ExampleEdgeMachineGpuJobsClient_BeginDelete() {
 }
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpuJobs_Get_CreatePartition.json
-func ExampleEdgeMachineGpuJobsClient_Get_edgeMachineGpuJobsGetCreatePartition() {
+func ExampleEdgeMachineGPUJobsClient_Get_edgeMachineGpuJobsGetCreatePartition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -133,18 +133,18 @@ func ExampleEdgeMachineGpuJobsClient_Get_edgeMachineGpuJobsGetCreatePartition() 
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewEdgeMachineGpuJobsClient().Get(ctx, "ArcInstance-rg", "machine1", "default", "CreatePartition", nil)
+	res, err := clientFactory.NewEdgeMachineGPUJobsClient().Get(ctx, "ArcInstance-rg", "machine1", "default", "CreatePartition", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armazurestackhci.EdgeMachineGpuJobsClientGetResponse{
-	// 	EdgeMachineGpuJob: armazurestackhci.EdgeMachineGpuJob{
+	// res = armazurestackhci.EdgeMachineGPUJobsClientGetResponse{
+	// 	EdgeMachineGPUJob: armazurestackhci.EdgeMachineGPUJob{
 	// 		Properties: &armazurestackhci.CreatePartitionGpuJobProperties{
 	// 			GpuID: to.Ptr("default"),
-	// 			JobType: to.Ptr(armazurestackhci.EdgeMachineGpuJobTypeCreatePartition),
+	// 			JobType: to.Ptr(armazurestackhci.EdgeMachineGPUJobTypeCreatePartition),
 	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeValidate),
 	// 			PartitionCount: to.Ptr[int32](4),
 	// 			ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),
@@ -202,7 +202,7 @@ func ExampleEdgeMachineGpuJobsClient_Get_edgeMachineGpuJobsGetCreatePartition() 
 }
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpuJobs_Get_MaximumSet_Gen.json
-func ExampleEdgeMachineGpuJobsClient_Get_edgeMachineGpuJobsGet() {
+func ExampleEdgeMachineGPUJobsClient_Get_edgeMachineGpuJobsGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -212,18 +212,18 @@ func ExampleEdgeMachineGpuJobsClient_Get_edgeMachineGpuJobsGet() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewEdgeMachineGpuJobsClient().Get(ctx, "ArcInstance-rg", "machine1", "gpu-001", "CreatePartition", nil)
+	res, err := clientFactory.NewEdgeMachineGPUJobsClient().Get(ctx, "ArcInstance-rg", "machine1", "gpu-001", "CreatePartition", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armazurestackhci.EdgeMachineGpuJobsClientGetResponse{
-	// 	EdgeMachineGpuJob: armazurestackhci.EdgeMachineGpuJob{
+	// res = armazurestackhci.EdgeMachineGPUJobsClientGetResponse{
+	// 	EdgeMachineGPUJob: armazurestackhci.EdgeMachineGPUJob{
 	// 		Properties: &armazurestackhci.CreatePartitionGpuJobProperties{
 	// 			GpuID: to.Ptr("gpu-001"),
-	// 			JobType: to.Ptr(armazurestackhci.EdgeMachineGpuJobTypeCreatePartition),
+	// 			JobType: to.Ptr(armazurestackhci.EdgeMachineGPUJobTypeCreatePartition),
 	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeValidate),
 	// 			PartitionCount: to.Ptr[int32](4),
 	// 			ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),
@@ -281,7 +281,7 @@ func ExampleEdgeMachineGpuJobsClient_Get_edgeMachineGpuJobsGet() {
 }
 
 // Generated from example definition: 2027-01-01/EdgeMachineGpuJobs_List_MaximumSet_Gen.json
-func ExampleEdgeMachineGpuJobsClient_NewListPager() {
+func ExampleEdgeMachineGPUJobsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -291,7 +291,7 @@ func ExampleEdgeMachineGpuJobsClient_NewListPager() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	pager := clientFactory.NewEdgeMachineGpuJobsClient().NewListPager("ArcInstance-rg", "machine1", "default", nil)
+	pager := clientFactory.NewEdgeMachineGPUJobsClient().NewListPager("ArcInstance-rg", "machine1", "default", nil)
 	for pager.More() {
 		page, err := pager.NextPage(ctx)
 		if err != nil {
@@ -302,13 +302,13 @@ func ExampleEdgeMachineGpuJobsClient_NewListPager() {
 			_ = v
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armazurestackhci.EdgeMachineGpuJobsClientListResponse{
+		// page = armazurestackhci.EdgeMachineGPUJobsClientListResponse{
 		// 	EdgeMachineGpuJobListResult: armazurestackhci.EdgeMachineGpuJobListResult{
-		// 		Value: []*armazurestackhci.EdgeMachineGpuJob{
+		// 		Value: []*armazurestackhci.EdgeMachineGPUJob{
 		// 			{
 		// 				Properties: &armazurestackhci.CreatePartitionGpuJobProperties{
 		// 					GpuID: to.Ptr("default"),
-		// 					JobType: to.Ptr(armazurestackhci.EdgeMachineGpuJobTypeCreatePartition),
+		// 					JobType: to.Ptr(armazurestackhci.EdgeMachineGPUJobTypeCreatePartition),
 		// 					DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeValidate),
 		// 					PartitionCount: to.Ptr[int32](4),
 		// 					ProvisioningState: to.Ptr(armazurestackhci.ProvisioningStateSucceeded),

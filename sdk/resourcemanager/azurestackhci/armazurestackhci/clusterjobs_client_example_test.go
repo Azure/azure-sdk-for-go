@@ -576,7 +576,7 @@ func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateGpuCr
 	}
 	poller, err := clientFactory.NewClusterJobsClient().BeginCreateOrUpdate(ctx, "test-rg", "myCluster", "gpuCreatePartition", armazurestackhci.ClusterJob{
 		Properties: &armazurestackhci.GpuCreatePartitionJobProperties{
-			JobType:        to.Ptr(armazurestackhci.HciJobTypeGpuCreatePartition),
+			JobType:        to.Ptr(armazurestackhci.HciJobTypeGPUCreatePartition),
 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
 			PartitionCount: to.Ptr[int32](4),
 		},
@@ -605,7 +605,7 @@ func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateGpuCr
 	// 			LastModifiedAt: to.Ptr(time.Date(2024, time.January, 29, 10, 43, 27, 947157400, time.UTC)),
 	// 		},
 	// 		Properties: &armazurestackhci.GpuCreatePartitionJobProperties{
-	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeGpuCreatePartition),
+	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeGPUCreatePartition),
 	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
 	// 			PartitionCount: to.Ptr[int32](4),
 	// 			ReportedProperties: &armazurestackhci.JobReportedProperties{
@@ -1251,7 +1251,7 @@ func ExampleClusterJobsClient_Get_clusterJobsGetGpuCreatePartitionJob() {
 	// res = armazurestackhci.ClusterJobsClientGetResponse{
 	// 	ClusterJob: armazurestackhci.ClusterJob{
 	// 		Properties: &armazurestackhci.GpuCreatePartitionJobProperties{
-	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeGpuCreatePartition),
+	// 			JobType: to.Ptr(armazurestackhci.HciJobTypeGPUCreatePartition),
 	// 			DeploymentMode: to.Ptr(armazurestackhci.DeploymentModeDeploy),
 	// 			PartitionCount: to.Ptr[int32](4),
 	// 			ReportedProperties: &armazurestackhci.JobReportedProperties{

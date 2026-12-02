@@ -860,18 +860,18 @@ func PossibleEdgeMachineConnectivityStatusValues() []EdgeMachineConnectivityStat
 	}
 }
 
-// EdgeMachineGpuJobType - GPU Job Type supported for Edge Machine GPU operations.
-type EdgeMachineGpuJobType string
+// EdgeMachineGPUJobType - GPU Job Type supported for Edge Machine GPU operations.
+type EdgeMachineGPUJobType string
 
 const (
-	// EdgeMachineGpuJobTypeCreatePartition - Create GPU partitions for virtualization and workload isolation.
-	EdgeMachineGpuJobTypeCreatePartition EdgeMachineGpuJobType = "CreatePartition"
+	// EdgeMachineGPUJobTypeCreatePartition - Create GPU partitions for virtualization and workload isolation.
+	EdgeMachineGPUJobTypeCreatePartition EdgeMachineGPUJobType = "CreatePartition"
 )
 
-// PossibleEdgeMachineGpuJobTypeValues returns the possible values for the EdgeMachineGpuJobType const type.
-func PossibleEdgeMachineGpuJobTypeValues() []EdgeMachineGpuJobType {
-	return []EdgeMachineGpuJobType{
-		EdgeMachineGpuJobTypeCreatePartition,
+// PossibleEdgeMachineGPUJobTypeValues returns the possible values for the EdgeMachineGPUJobType const type.
+func PossibleEdgeMachineGPUJobTypeValues() []EdgeMachineGPUJobType {
+	return []EdgeMachineGPUJobType{
+		EdgeMachineGPUJobTypeCreatePartition,
 	}
 }
 
@@ -1084,24 +1084,24 @@ func PossibleExtensionManagedByValues() []ExtensionManagedBy {
 	}
 }
 
-// GpuMode - GPU modes supported.
-type GpuMode string
+// GPUMode - GPU modes supported.
+type GPUMode string
 
 const (
-	// GpuModeDDA - DDA mode.
-	GpuModeDDA GpuMode = "DDA"
-	// GpuModeGPUP - GPU-P mode.
-	GpuModeGPUP GpuMode = "GPUP"
-	// GpuModeUnknown - Unknown mode.
-	GpuModeUnknown GpuMode = "Unknown"
+	// GPUModeDDA - DDA mode.
+	GPUModeDDA GPUMode = "DDA"
+	// GPUModeGPUP - GPU-P mode.
+	GPUModeGPUP GPUMode = "GPUP"
+	// GPUModeUnknown - Unknown mode.
+	GPUModeUnknown GPUMode = "Unknown"
 )
 
-// PossibleGpuModeValues returns the possible values for the GpuMode const type.
-func PossibleGpuModeValues() []GpuMode {
-	return []GpuMode{
-		GpuModeDDA,
-		GpuModeGPUP,
-		GpuModeUnknown,
+// PossibleGPUModeValues returns the possible values for the GPUMode const type.
+func PossibleGPUModeValues() []GPUMode {
+	return []GPUMode{
+		GPUModeDDA,
+		GPUModeGPUP,
+		GPUModeUnknown,
 	}
 }
 
@@ -1156,8 +1156,8 @@ const (
 	HciJobTypeConfigureLocalAvailabilityZone HciJobType = "ConfigureLocalAvailabilityZone"
 	// HciJobTypeConfigureSdnIntegration - Job to configure SDN (Software Defined Networking) integration for the cluster.
 	HciJobTypeConfigureSdnIntegration HciJobType = "ConfigureSdnIntegration"
-	// HciJobTypeGpuCreatePartition - Job to create GPU partitions for the cluster.
-	HciJobTypeGpuCreatePartition HciJobType = "GpuCreatePartition"
+	// HciJobTypeGPUCreatePartition - Job to create GPU partitions for the cluster.
+	HciJobTypeGPUCreatePartition HciJobType = "GpuCreatePartition"
 	// HciJobTypeRepairServer - Job to repair a server in the cluster.
 	HciJobTypeRepairServer HciJobType = "RepairServer"
 )
@@ -1169,7 +1169,7 @@ func PossibleHciJobTypeValues() []HciJobType {
 		HciJobTypeConfigureCVM,
 		HciJobTypeConfigureLocalAvailabilityZone,
 		HciJobTypeConfigureSdnIntegration,
-		HciJobTypeGpuCreatePartition,
+		HciJobTypeGPUCreatePartition,
 		HciJobTypeRepairServer,
 	}
 }
@@ -1202,6 +1202,27 @@ func PossibleHealthStateValues() []HealthState {
 		HealthStateSuccess,
 		HealthStateUnknown,
 		HealthStateWarning,
+	}
+}
+
+// IGVMStatus - Represents the IGVM support status for the device.
+type IGVMStatus string
+
+const (
+	// IGVMStatusDisabled - IGVM status is disabled, indicating that confidential VM features are not supported on this device.
+	IGVMStatusDisabled IGVMStatus = "Disabled"
+	// IGVMStatusEnabled - IGVM support is enabled, indicating that confidential VM features are available on this device.
+	IGVMStatusEnabled IGVMStatus = "Enabled"
+	// IGVMStatusUnknown - The IGVM status could not be determined due to a query failure or inconsistent system state.
+	IGVMStatusUnknown IGVMStatus = "Unknown"
+)
+
+// PossibleIGVMStatusValues returns the possible values for the IGVMStatus const type.
+func PossibleIGVMStatusValues() []IGVMStatus {
+	return []IGVMStatus{
+		IGVMStatusDisabled,
+		IGVMStatusEnabled,
+		IGVMStatusUnknown,
 	}
 }
 
@@ -1258,27 +1279,6 @@ func PossibleIdentityProviderValues() []IdentityProvider {
 	return []IdentityProvider{
 		IdentityProviderActiveDirectory,
 		IdentityProviderLocalIdentity,
-	}
-}
-
-// IgvmStatus - Represents the IGVM support status for the device.
-type IgvmStatus string
-
-const (
-	// IgvmStatusDisabled - IGVM status is disabled, indicating that confidential VM features are not supported on this device.
-	IgvmStatusDisabled IgvmStatus = "Disabled"
-	// IgvmStatusEnabled - IGVM support is enabled, indicating that confidential VM features are available on this device.
-	IgvmStatusEnabled IgvmStatus = "Enabled"
-	// IgvmStatusUnknown - The IGVM status could not be determined due to a query failure or inconsistent system state.
-	IgvmStatusUnknown IgvmStatus = "Unknown"
-)
-
-// PossibleIgvmStatusValues returns the possible values for the IgvmStatus const type.
-func PossibleIgvmStatusValues() []IgvmStatus {
-	return []IgvmStatus{
-		IgvmStatusDisabled,
-		IgvmStatusEnabled,
-		IgvmStatusUnknown,
 	}
 }
 

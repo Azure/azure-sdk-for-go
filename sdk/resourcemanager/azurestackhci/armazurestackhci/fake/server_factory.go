@@ -48,11 +48,11 @@ type ServerFactory struct {
 	// EdgeMachineDisksServer contains the fakes for client EdgeMachineDisksClient
 	EdgeMachineDisksServer EdgeMachineDisksServer
 
-	// EdgeMachineGpuJobsServer contains the fakes for client EdgeMachineGpuJobsClient
-	EdgeMachineGpuJobsServer EdgeMachineGpuJobsServer
+	// EdgeMachineGPUJobsServer contains the fakes for client EdgeMachineGPUJobsClient
+	EdgeMachineGPUJobsServer EdgeMachineGPUJobsServer
 
-	// EdgeMachineGpusServer contains the fakes for client EdgeMachineGpusClient
-	EdgeMachineGpusServer EdgeMachineGpusServer
+	// EdgeMachineGPUsServer contains the fakes for client EdgeMachineGPUsClient
+	EdgeMachineGPUsServer EdgeMachineGPUsServer
 
 	// EdgeMachineJobsServer contains the fakes for client EdgeMachineJobsClient
 	EdgeMachineJobsServer EdgeMachineJobsServer
@@ -134,8 +134,8 @@ type ServerFactoryTransport struct {
 	trEdgeMachineDiskJobsServer                   *EdgeMachineDiskJobsServerTransport
 	trEdgeMachineDiskPrivilegedJobsServer         *EdgeMachineDiskPrivilegedJobsServerTransport
 	trEdgeMachineDisksServer                      *EdgeMachineDisksServerTransport
-	trEdgeMachineGpuJobsServer                    *EdgeMachineGpuJobsServerTransport
-	trEdgeMachineGpusServer                       *EdgeMachineGpusServerTransport
+	trEdgeMachineGPUJobsServer                    *EdgeMachineGPUJobsServerTransport
+	trEdgeMachineGPUsServer                       *EdgeMachineGPUsServerTransport
 	trEdgeMachineJobsServer                       *EdgeMachineJobsServerTransport
 	trEdgeMachineNetworkAdapterJobsServer         *EdgeMachineNetworkAdapterJobsServerTransport
 	trEdgeMachineNetworkAdaptersServer            *EdgeMachineNetworkAdaptersServerTransport
@@ -216,16 +216,16 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewEdgeMachineDisksServerTransport(&s.srv.EdgeMachineDisksServer)
 		})
 		resp, err = s.trEdgeMachineDisksServer.Do(req)
-	case "EdgeMachineGpuJobsClient":
-		initServer(&s.trMu, &s.trEdgeMachineGpuJobsServer, func() *EdgeMachineGpuJobsServerTransport {
-			return NewEdgeMachineGpuJobsServerTransport(&s.srv.EdgeMachineGpuJobsServer)
+	case "EdgeMachineGPUJobsClient":
+		initServer(&s.trMu, &s.trEdgeMachineGPUJobsServer, func() *EdgeMachineGPUJobsServerTransport {
+			return NewEdgeMachineGPUJobsServerTransport(&s.srv.EdgeMachineGPUJobsServer)
 		})
-		resp, err = s.trEdgeMachineGpuJobsServer.Do(req)
-	case "EdgeMachineGpusClient":
-		initServer(&s.trMu, &s.trEdgeMachineGpusServer, func() *EdgeMachineGpusServerTransport {
-			return NewEdgeMachineGpusServerTransport(&s.srv.EdgeMachineGpusServer)
+		resp, err = s.trEdgeMachineGPUJobsServer.Do(req)
+	case "EdgeMachineGPUsClient":
+		initServer(&s.trMu, &s.trEdgeMachineGPUsServer, func() *EdgeMachineGPUsServerTransport {
+			return NewEdgeMachineGPUsServerTransport(&s.srv.EdgeMachineGPUsServer)
 		})
-		resp, err = s.trEdgeMachineGpusServer.Do(req)
+		resp, err = s.trEdgeMachineGPUsServer.Do(req)
 	case "EdgeMachineJobsClient":
 		initServer(&s.trMu, &s.trEdgeMachineJobsServer, func() *EdgeMachineJobsServerTransport {
 			return NewEdgeMachineJobsServerTransport(&s.srv.EdgeMachineJobsServer)

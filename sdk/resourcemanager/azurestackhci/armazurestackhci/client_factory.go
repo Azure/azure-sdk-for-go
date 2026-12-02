@@ -118,17 +118,17 @@ func (c *ClientFactory) NewEdgeMachineDisksClient() *EdgeMachineDisksClient {
 	}
 }
 
-// NewEdgeMachineGpuJobsClient creates a new instance of EdgeMachineGpuJobsClient.
-func (c *ClientFactory) NewEdgeMachineGpuJobsClient() *EdgeMachineGpuJobsClient {
-	return &EdgeMachineGpuJobsClient{
+// NewEdgeMachineGPUJobsClient creates a new instance of EdgeMachineGPUJobsClient.
+func (c *ClientFactory) NewEdgeMachineGPUJobsClient() *EdgeMachineGPUJobsClient {
+	return &EdgeMachineGPUJobsClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}
 }
 
-// NewEdgeMachineGpusClient creates a new instance of EdgeMachineGpusClient.
-func (c *ClientFactory) NewEdgeMachineGpusClient() *EdgeMachineGpusClient {
-	return &EdgeMachineGpusClient{
+// NewEdgeMachineGPUsClient creates a new instance of EdgeMachineGPUsClient.
+func (c *ClientFactory) NewEdgeMachineGPUsClient() *EdgeMachineGPUsClient {
+	return &EdgeMachineGPUsClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}

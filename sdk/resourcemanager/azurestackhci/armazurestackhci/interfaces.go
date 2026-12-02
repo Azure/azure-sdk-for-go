@@ -50,13 +50,13 @@ type EdgeMachineDiskPrivilegedJobPropertiesClassification interface {
 	GetEdgeMachineDiskPrivilegedJobProperties() *EdgeMachineDiskPrivilegedJobProperties
 }
 
-// EdgeMachineGpuJobPropertiesClassification provides polymorphic access to related types.
-// Call the interface's GetEdgeMachineGpuJobProperties() method to access the common type.
+// EdgeMachineGPUJobPropertiesClassification provides polymorphic access to related types.
+// Call the interface's GetEdgeMachineGPUJobProperties() method to access the common type.
 // Use a type switch to determine the concrete type.  The possible types are:
-// - *CreatePartitionGpuJobProperties, *EdgeMachineGpuJobProperties
-type EdgeMachineGpuJobPropertiesClassification interface {
-	// GetEdgeMachineGpuJobProperties returns the EdgeMachineGpuJobProperties content of the underlying type.
-	GetEdgeMachineGpuJobProperties() *EdgeMachineGpuJobProperties
+// - *CreatePartitionGpuJobProperties, *EdgeMachineGPUJobProperties
+type EdgeMachineGPUJobPropertiesClassification interface {
+	// GetEdgeMachineGPUJobProperties returns the EdgeMachineGPUJobProperties content of the underlying type.
+	GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties
 }
 
 // EdgeMachineJobPropertiesClassification provides polymorphic access to related types.

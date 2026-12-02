@@ -642,8 +642,10 @@ Against the Rust revision used to publish native v0.2.0, query-option coverage i
 Common operation settings inherit across runtime, client, and request scopes; their applicability
 depends on the operation. Binary wire encoding is enabled by default, with native conversion
 returning text JSON to Go. A nil `ExcludedRegions` slice inherits exclusions, while a non-nil
-empty slice explicitly clears them. The buffered-window and explicit server-decides gaps
-still require a native contract change.
+empty slice explicitly clears them. Exclusions guide routing away from the listed regions; if
+they leave no eligible region, routing can still use the account's write hub region to preserve
+availability, so an exclusion is not a guarantee that a region is never contacted. The
+buffered-window and explicit server-decides gaps still require a native contract change.
 
 ### Reading the change feed
 

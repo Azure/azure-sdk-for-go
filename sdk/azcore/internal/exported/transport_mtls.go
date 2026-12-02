@@ -217,6 +217,12 @@ func newMTLSTransport(base *http.Transport) *mtlsTransport {
 		config = &tls.Config{}
 	}
 	config.MinVersion = tls.VersionTLS12
+	// Key Vault requests the client certificate after the initial handshake, as MSAL's Key Vault sample
+	// shows. TLS 1.2 does that with renegotiation. TLS 1.3 instead uses post-handshake authentication,
+	// which crypto/tls doesn't implement: its client answers the request with an unexpected_message alert.
+	// So bound connections use TLS 1.2 with client renegotiation, and HTTP/1.1 because HTTP/2 forbids
+	// renegotiation (RFC 9113, section 9.2.1). Bearer requests keep the base transport's TLS and HTTP
+	// versions. If crypto/tls adds post-handshake authentication, bound connections can allow TLS 1.3.
 	config.MaxVersion = tls.VersionTLS12
 	config.Renegotiation = tls.RenegotiateOnceAsClient
 	config.Certificates = nil

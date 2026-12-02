@@ -155,7 +155,11 @@ probe, token acquisition uses the original caller context, not the probe deadlin
 Selecting only `ManagedIdentityCredential` through `AZURE_TOKEN_CREDENTIALS`
 continues to skip this initial probe.
 
-Bound resource connections use TLS 1.2 with client-certificate renegotiation. Redirects and ARM
+Bound resource connections use TLS 1.2 with client-certificate renegotiation, over HTTP/1.1.
+Key Vault requests the client certificate after the initial TLS handshake. Go's `crypto/tls`
+supports that only through TLS 1.2 renegotiation, not TLS 1.3 post-handshake authentication, and
+HTTP/2 doesn't permit renegotiation. Bearer and unauthenticated requests keep the transport's own
+TLS and HTTP versions. Redirects and ARM
 auxiliary tenant authentication aren't supported for bound requests. PoP requires transports that
 can present the binding certificate: an `*http.Client` whose `Transport` is `nil` or a standard
 `*http.Transport` without custom TLS dialing, or a nil `ClientOptions.Transport`. Resource

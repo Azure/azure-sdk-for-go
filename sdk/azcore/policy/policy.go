@@ -55,10 +55,11 @@ type ClientOptions struct {
 	TracingProvider tracing.Provider
 
 	// Transport sets the transport for HTTP requests.
-	// Bearer and unauthenticated requests use it unchanged. Certificate-bound requests require
-	// nil or an *http.Client with a nil Transport or a standard *http.Transport without custom
-	// TLS dialing. They use a derived transport with TLS 1.2 and client renegotiation, reject
-	// redirects, and fail explicitly for unsupported configurations rather than acquiring bearer tokens.
+	// Bearer and unauthenticated requests use it unchanged. Authentication policies request
+	// certificate-bound tokens only when it's nil or an *http.Client whose Transport is nil or an
+	// *http.Transport that permits TLS 1.2 without custom TLS dialing; other transports get bearer
+	// tokens. Bound requests use a derived transport with TLS 1.2, client renegotiation, and
+	// HTTP/1.1, and reject redirects.
 	Transport Transporter
 
 	// PerCallPolicies contains custom policies to inject into the pipeline.

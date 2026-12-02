@@ -37,6 +37,7 @@ Each entry records the problem, the evidence, a proposed resolution, and its sta
 | [AZC-11](#azc-11-certificate-expiry-is-ignored-without-a-parsed-leaf) | azcore | Certificate expiry is ignored without a parsed leaf | P2 | Fixed |
 | [AZC-12](#azc-12-evicted-transports-can-keep-connections-open) | azcore | Evicted transports can keep connections open | P1 | Fixed |
 | [AZC-13](#azc-13-wrapped-transports-fail-pop-requests) | azcore/azidentity | Wrapped transports fail PoP requests | P1 | Fixed |
+| [AZC-14](#azc-14-bound-connections-depend-on-tls-12-renegotiation) | azcore | Bound connections depend on TLS 1.2 renegotiation | P1 | Open (human follow-up) |
 | [AZI-1](#azi-1-dac-imds-probe-performs-binding-strength-discovery) | azidentity | DAC IMDS probe performs binding-strength discovery | P1 | Fixed |
 | [AZI-2](#azi-2-error-unwrapping-is-a-new-public-behavior) | azidentity | Error unwrapping is a new public behavior | P1 | Fixed (unwrapping removed) |
 | [AZI-3](#azi-3-attestation-activation-is-process-wide) | azidentity | Attestation activation is process-wide | P2 | Fixed (documented) |
@@ -471,6 +472,22 @@ The README states that importing the integration permits PoP rather than requiri
 - azidentity: `TestMTLSTransportSupported`, an "unbindable transport" case in `TestManagedIdentityCredential_Attestation`, and a "transport can't bind" case in the DAC probe regression test.
 - attestation (imported): "transport can't bind" for the credential, and "Key Vault transport can't bind" for the service client, both end to end.
 - Tests that relied on `mock.Server` to exercise PoP now use bindable `*http.Client` transports, so they don't pass for the wrong reason.
+
+### AZC-14: Bound connections depend on TLS 1.2 renegotiation
+
+**Priority:** P1 · **Status:** Open (human follow-up)
+
+Raised by Vinay on #28119.
+Key Vault requests the client certificate after the initial handshake. Go's `crypto/tls` can respond only through TLS 1.2 renegotiation: its TLS 1.3 client answers a post-handshake `CertificateRequest` with an `unexpected_message` alert (`handlePostHandshakeMessage` in `crypto/tls/conn.go`), and renegotiation isn't defined in TLS 1.3.
+So `newMTLSTransport` pins bound connections to TLS 1.2 with `RenegotiateOnceAsClient`, and to HTTP/1.1, because HTTP/2 forbids renegotiation (RFC 9113, section 9.2.1).
+Consequences:
+- A base transport whose TLS config requires TLS 1.3 can't bind. Since [AZC-13](#azc-13-wrapped-transports-fail-pop-requests), such pipelines get bearer tokens instead of failing.
+- Bound traffic doesn't use HTTP/2. Bearer and unauthenticated requests keep the base transport's TLS and HTTP versions.
+- Go PoP depends on Key Vault's front end continuing to allow TLS 1.2 renegotiation.
+
+**Done:** the rationale is now documented in `newMTLSTransport`, the azidentity README, and `policy.ClientOptions.Transport`. That last doc comment also still described the pre-AZC-13 "fail explicitly" behavior, and is fixed.
+**Live check:** the [smoke app](testdata/mtls-pop-smoke/README.md) reads a secret through the SDK with a bound token, so it fails if Key Vault stops renegotiating. It runs on demand on KeyGuard hardware, not in CI.
+**Remaining (human):** confirm with the Key Vault team that TLS 1.2 renegotiation will stay supported, and ask whether TLS 1.3 post-handshake authentication is planned. If Go adds post-handshake authentication to `crypto/tls`, bound connections can allow TLS 1.3.
 
 ---
 

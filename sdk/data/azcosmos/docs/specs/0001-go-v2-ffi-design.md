@@ -488,7 +488,9 @@ Go, driver, and native revisions, keep wire mode, retries, diagnostics, and conc
 and repeat runs to separate real differences from run-to-run drift. Go heap statistics omit
 Rust/C allocations, so process CPU and memory are reported alongside Go profiles. Emulator
 results are useful for client-side overhead but do not predict service latency or cost.
-This design does not establish quantitative release thresholds.
+Representative point-read measurements and their methodology are published in the
+[Go V2 performance report][point-read-report]. They are workload-specific results, not
+general performance guarantees or quantitative release thresholds.
 
 ## 9. Testing and release decisions
 
@@ -565,6 +567,7 @@ default branches.
 [distribution-ci]: https://github.com/Azure/azure-cosmos-driver/blob/main/.github/workflows/generated-driver-validation.yml
 [linux-link]: https://github.com/Azure/azure-cosmos-driver/blob/main/linux/amd64/link_linux_amd64.go
 [darwin-link]: https://github.com/Azure/azure-cosmos-driver/blob/main/darwin/arm64/link_darwin_arm64.go
+[point-read-report]: https://github.com/Azure/azure-sdk-for-go/pull/27882
 [rust-architecture]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/Architecture.md
 [rust-submit]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/submit.rs
 [rust-driver]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver/src/driver/cosmos_driver.rs

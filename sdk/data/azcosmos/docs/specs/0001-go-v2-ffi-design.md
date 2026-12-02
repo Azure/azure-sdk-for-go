@@ -187,11 +187,13 @@ an explicit API/behavior decision and tests, not a silent change to queue consta
 | Cursor delivery coincides with context cancellation | [`nativeQueryCursor.submit`][cursor] checks the context in its completion path and returns cancellation, freeing the completion. It can retain available cancellation metadata; change feed has its own richer mapping. Do not generalize point-operation outcome precedence to cursors. |
 | Configured/inherited item or batch timeout exists | Preserve that native timeout, including native minimum clamping; an earlier Go context deadline still stops the Go wait. |
 | No native item/batch timeout exists, but the context has a deadline | Capture the remaining time as a native budget, floored to one second. A subsecond Go wait can therefore end while native work continues. |
-| Query/change-feed page context deadline | Bounds the Go wait, not cancellation of admitted cursor work. Do not promise the item snapshot's native timeout propagation for every cursor page. |
+| Query/change-feed page context deadline | Bounds the Go wait, not admitted native execution, and does not supply the native page timeout. `Operation.EndToEndTimeout` applies separately to each native page fetch: nil inherits defaults; explicit values below one second, including zero, clamp to one second. |
 | Public account construction is cancelled | Return a nil client and an error; asynchronous teardown drains native initialization. Account construction does not inherit operation timeout defaults. |
 
 See [await/completion arbitration][await-completion], [snapshot capture][snapshot],
-[cursor submission][cursor], and [constructor cleanup][client].
+[cursor submission][cursor], [constructor cleanup][client], and the per-page timeout contracts in
+[`QueryOptions`][query-options], [`ChangeFeedOptions`][change-feed-options], and
+[`OperationOptions`][operation-options].
 
 In V1, the request context flows through the azcore pipeline into `net/http`, so cancelling it
 aborts the in-flight HTTP request. In V2, cancellation ends only the Go wait. The ABI has no
@@ -359,8 +361,14 @@ metrics, sampling, and redaction) and decide whether a native log bridge is need
 
 ### Customer build and deployment
 
-**Implemented:** [`go.mod`][go-mod] requires Go 1.27 or later and one native distribution module
-per supported target. Target-constrained [blank imports][linux-import] make the matching native
+**Implemented:** [`go.mod`][go-mod] declares `go 1.27.0`, requiring Go 1.27.0 or later. The
+[`ContainerClient.CreateItem`][read-item] and [`ContainerClient.NewQueryItemsPager`][query-pager]
+declarations introduce method-specific type parameters (`[T any]`) on the non-generic
+`ContainerClient` receiver type. This generic-method syntax requires Go 1.27; it is not merely
+the generic-type syntax supported by earlier Go releases.
+
+The module requires one native distribution module per supported target.
+Target-constrained [blank imports][linux-import] make the matching native
 package reachable, and its generated
 [`#cgo LDFLAGS`][linux-link] contributes the archive and system-library dependencies to the final link.
 A `require` line alone would not link the archive.
@@ -531,6 +539,9 @@ default branches.
 [cursor]: ../../cursor_native.go
 [cursor-reactor]: ../../cursor_reactor_native.go
 [query-pager]: ../../container_client_query.go
+[query-options]: ../../query.go
+[change-feed-options]: ../../change_feed.go
+[operation-options]: ../../operation_options.go
 [errors]: ../../errors.go
 [token-provider]: ../../token_credential_native.go
 [diagnostics-native]: ../../diagnostics_native.go

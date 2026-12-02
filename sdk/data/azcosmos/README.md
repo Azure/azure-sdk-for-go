@@ -1,3 +1,8 @@
+<!--
+Copyright (c) Microsoft Corporation. All rights reserved.
+Licensed under the MIT License.
+-->
+
 # Azure Cosmos DB SDK for Go
 
 <!-- cSpell:ignore azsdk failback itemdb libc PPAF PPCB rustc adrs -->
@@ -25,8 +30,12 @@ lifetimes, native distribution, testing, and open release decisions.
 
 ### Building with the driver
 
-This module requires **Go 1.27 or later** for concrete generic methods. Unlike the
-repository's usual two-release support policy, this provisional API does not support Go 1.26.
+This module requires **Go 1.27.0 or later**, matching the `go 1.27.0` directive in
+[`go.mod`](go.mod). Its `ContainerClient` methods declare their own type parameters, for example
+`CreateItem[T any]` and `NewQueryItemsPager[T any]`; this generic-method syntax requires Go 1.27.
+See the [build and compatibility design](docs/specs/0001-go-v2-ffi-design.md#customer-build-and-deployment)
+for the source declarations. Unlike the repository's usual two-release support policy, this
+provisional API does not support Go 1.26.
 Its `ci.yml` pins analysis compiler and linter versions. Repository-wide PR analysis
 honors those pins only while checking this module; other packages keep their existing tools.
 

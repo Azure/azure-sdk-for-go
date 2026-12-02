@@ -108,6 +108,25 @@ the driver so container recreation is not pinned to a stale reference. `NewDatab
 
 One limit applies to the driver-backed build today: v1's WebAssembly support does not carry over.
 
+## Logging
+
+V2 has no bridge from native driver logs to `azcore/log`. V1's HTTP request, response, retry,
+response-error, and query-engine log events are not emitted for V2 data-plane operations.
+V2 also does not emit azcore OpenTelemetry spans.
+
+The Go binding emits `azcosmos.EventDiagnostics` (`CosmosDiagnostics`) when copying native
+diagnostics fails, and `azcosmos.EventRouting` (`CosmosRouting`) for an unrecognized application
+region. These are not per-request transport or retry logs. To receive them, register a listener
+with `log.SetListener` and select events with `log.SetEvents` from
+`github.com/Azure/azure-sdk-for-go/sdk/azcore/log` before using SDK clients.
+
+For operation details, inspect `Response.Diagnostics` and `Error.Diagnostics` when present.
+`ClientOptions.DiagnosticsHandler` observes completed item calls, not every query, batch, or
+management operation; handlers must be safe for concurrent calls and handle nil diagnostics.
+These diagnostics do not automatically emit logs, metrics, or spans. See the
+[logging and telemetry design](docs/specs/0001-go-v2-ffi-design.md#logging-and-telemetry-emission)
+for the collection and emission responsibilities.
+
 ## Advanced availability
 
 The native driver owns regional retry and per-partition routing. Per-partition automatic failover

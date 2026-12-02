@@ -202,8 +202,8 @@ completes or its native timeout or retries end; until then it holds its correlat
 native state and can keep making network attempts. Freeing an operation handle, shutting down a
 queue, or returning from a Go call does not mean the service stopped processing it.
 
-Abandoned work can accumulate. A subsecond context deadline still leaves at least one second of
-native work, a configured native timeout can outlast the caller's deadline, and neither
+Abandoned work can accumulate. A native timeout derived from a subsecond context deadline is
+floored to one second, a configured native timeout can outlast the caller's deadline, and neither
 completion queue limits outstanding work. An application that cancels on short deadlines and
 retries immediately can keep adding native operations faster than abandoned ones finish.
 Bound in-flight operations and retry with backoff. Retrying a cancelled write requires
@@ -343,8 +343,9 @@ Do not claim automatic azcore HTTP tracing or full Rust telemetry equivalence.
 [copying diagnostics][completion] fails, and [`CosmosRouting`][routing], when an application region
 is not recognized. The C ABI has no logging callback, so native driver logs do not reach
 `azcore/log` listeners. V1's request, response, retry, response-error, and query-engine log events
-and its OpenTelemetry spans have no V2 equivalent, and the module README does not yet describe
-logging.
+and its OpenTelemetry spans have no V2 equivalent. See
+[Logging in the module README](../../README.md#logging) for the available Go events and
+operation diagnostics.
 
 Rust [ADR-0014][rust-adr-0014] separates collection from emission: the driver collects
 diagnostics, and each language SDK decides which logs, spans, or metrics to emit from them.
@@ -352,8 +353,7 @@ Until Go emits them, use `ClientOptions.DiagnosticsHandler` for item operations 
 `Diagnostics` field on responses and errors.
 
 **Proposed release gate:** define the Go emission policy (log events, OpenTelemetry spans and
-metrics, sampling, and redaction), decide whether a native log bridge is needed, and document
-logging in the module README.
+metrics, sampling, and redaction) and decide whether a native log bridge is needed.
 
 ## 7. Distribution, build, platform, and ABI compatibility
 

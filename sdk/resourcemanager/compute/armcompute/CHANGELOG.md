@@ -1,5 +1,9 @@
 # Release History
 
+## 9.0.1 (2026-12-02)
+### Other Changes
+
+
 ## 9.0.0 (2026-10-15)
 ### Breaking Changes
 

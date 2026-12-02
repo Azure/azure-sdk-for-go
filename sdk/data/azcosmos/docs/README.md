@@ -23,6 +23,7 @@ Files are named `NNNN-kebab-case-title.md`, numbered in order of creation.
 | Number | Decision | Status |
 | --- | --- | --- |
 | [0001](adrs/0001-go-v2-on-rust-driver.md) | Build Go Cosmos V2 on the shared Rust driver | Accepted |
+| [0002](adrs/0002-share-runtime-caches-and-credentials.md) | Share metadata caches and credentials across clients on a runtime | Accepted |
 
 ## Specifications
 

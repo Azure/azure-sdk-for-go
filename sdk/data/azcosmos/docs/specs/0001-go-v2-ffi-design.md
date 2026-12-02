@@ -8,7 +8,8 @@ Licensed under the MIT License.
 <!-- cSpell:ignore adrs azcosmos cgo glibc musl libc Tokio oneshot repr intptr toolchains SBOM SBOMs MinGW amd64 arm64 GOMAXPROCS -->
 
 **Date:** 2026-12-01
-**Decision:** [ADR-0001 — Build Go Cosmos V2 on the shared Rust driver](../adrs/0001-go-v2-on-rust-driver.md)
+**Decisions:** [ADR-0001 — Build Go Cosmos V2 on the shared Rust driver](../adrs/0001-go-v2-on-rust-driver.md)
+and [ADR-0002 — Share metadata caches and credentials across clients on a runtime](../adrs/0002-share-runtime-caches-and-credentials.md)
 
 This specification describes how the Go Cosmos V2 SDK exposes an idiomatic Go API over the
 shared Rust Cosmos driver: the responsibilities on each side of the C ABI, the path of a
@@ -191,10 +192,23 @@ an explicit API/behavior decision and tests, not a silent change to queue consta
 
 See [await/completion arbitration][await-completion], [snapshot capture][snapshot],
 [cursor submission][cursor], and [constructor cleanup][client].
-The ABI has no host operation-cancel call. Freeing an operation handle, shutting down a
+
+In V1, the request context flows through the azcore pipeline into `net/http`, so cancelling it
+aborts the in-flight HTTP request. In V2, cancellation ends only the Go wait. The ABI has no
+host operation-cancel call: Rust [specification 0020][rust-spec-0020-cancel] does not support
+on-demand cancellation and reserves a cancelled completion outcome, a cancelled operation-handle
+state, and substatus 20360 for a future cancel call. Admitted work therefore continues until it
+completes or its native timeout or retries end; until then it holds its correlation cookie and
+native state and can keep making network attempts. Freeing an operation handle, shutting down a
 queue, or returning from a Go call does not mean the service stopped processing it.
-Retrying a cancelled write requires application-level reconciliation or the operation's documented
-conditional/tracking semantics; cancellation alone does not establish safe retry or exactly-once delivery.
+
+Abandoned work can accumulate. A subsecond context deadline still leaves at least one second of
+native work, a configured native timeout can outlast the caller's deadline, and neither
+completion queue limits outstanding work. An application that cancels on short deadlines and
+retries immediately can keep adding native operations faster than abandoned ones finish.
+Bound in-flight operations and retry with backoff. Retrying a cancelled write requires
+application-level reconciliation or the operation's documented conditional/tracking semantics;
+cancellation alone does not establish safe retry or exactly-once delivery.
 
 ### Teardown order
 
@@ -256,7 +270,7 @@ callback panic is recoverable. **Proposed gate:** explicitly exercise failure co
 exactly-once completion/cleanup at every new ABI entry. Do not rely on Go `recover` to repair
 native memory corruption.
 
-### Authentication and identity isolation
+### Authentication
 
 Prefer Microsoft Entra ID through `NewClient(ctx, endpoint, azcore.TokenCredential, options)`.
 The [token adapter][token-provider] copies a borrowed scope, schedules `GetToken` on a Go goroutine,
@@ -264,17 +278,36 @@ and completes the native request with copied token/error bytes and expiry. Each 
 has its own one-minute context derived from provider lifetime, not the individual request context.
 Custom credentials must honor cancellation.
 
-**Important implemented sharing:** clients for the same account on one runtime share native
-caches, including credentials. A resource can continue using a credential supplied by another
-client after that client closes. For isolated identities, create separate explicit runtimes;
-constructing another client on the process-wide default runtime is not identity isolation.
-Native reference release, not `Client.Close` alone, controls token-provider disposal.
-
 `NewClientWithKey` copies the account key through a temporary host buffer into native account
 state and clears the construction configuration's credential references. That is not a secure
 zeroization guarantee for Go strings. The current data-plane database/container create/delete
 APIs require key authentication; metadata reads can use Entra ID with the appropriate data action.
 Do not infer that sharing a driver implements new authentication capabilities.
+
+### Runtime sharing and identity
+
+[ADR-0002](../adrs/0002-share-runtime-caches-and-credentials.md) records this default. Each client
+creates its own native driver, but drivers created from one [native runtime][rust-driver-runtime]
+share its state. Clients constructed without `ClientOptions.Runtime` use the
+[process-wide default runtime][runtime].
+
+| State | Scope | Identity effect |
+| --- | --- | --- |
+| Tokio worker pool, HTTP transport and connection pool, CPU sampler, runtime defaults, and `ApplicationID` | Runtime | None. |
+| Account metadata cache, keyed by account endpoint | Runtime | Loaded with the credential of the client that fetches it. |
+| Container cache, keyed by account endpoint plus database and container name, or by container RID | Runtime | A cached container reference carries the account and credential of the client that resolved it. The [driver][rust-driver] signs each operation with the credential on its resource reference, so a request can be signed with another client's credential, even after that client closes. |
+| Partition-key-range routing maps, session tokens, location state, and hedging budget | Client (driver) | Not shared. |
+
+This differs from V1, where each client builds its own pipeline and credential policy. The Rust
+SDK's runtime wraps the same driver runtime, but its [`with_runtime`][rust-with-runtime]
+documentation names only the HTTP transport, connection pool, CPU sampler, and runtime-level
+defaults.
+
+For isolated identities, create one runtime per identity with `NewRuntime` and pass it in
+`ClientOptions.Runtime`. Constructing another client on the default runtime is not identity
+isolation. Each runtime starts its own multithreaded [Tokio pool][rust-runtime], by default with
+one worker thread per CPU core, and has its own connections and caches.
+Native reference release, not `Client.Close` alone, controls token-provider disposal.
 
 **Proposed release gates:** credential rotation/revocation and cache isolation tests, proxy/TLS
 and trust-store behavior on supported systems, and an explicit diagnostics-redaction policy.
@@ -303,6 +336,24 @@ universal callback for all query, batch, or management operations. Slow handlers
 caller-visible work; application callbacks are not generally isolated from panics.
 SDK/application identity belongs in the documented User-Agent fields, without personal data.
 Do not claim automatic azcore HTTP tracing or full Rust telemetry equivalence.
+
+### Logging and telemetry emission
+
+**Implemented:** V2 writes two `azcore/log` events: [`CosmosDiagnostics`][diagnostics-json], when
+[copying diagnostics][completion] fails, and [`CosmosRouting`][routing], when an application region
+is not recognized. The C ABI has no logging callback, so native driver logs do not reach
+`azcore/log` listeners. V1's request, response, retry, response-error, and query-engine log events
+and its OpenTelemetry spans have no V2 equivalent, and the module README does not yet describe
+logging.
+
+Rust [ADR-0014][rust-adr-0014] separates collection from emission: the driver collects
+diagnostics, and each language SDK decides which logs, spans, or metrics to emit from them.
+Until Go emits them, use `ClientOptions.DiagnosticsHandler` for item operations and the
+`Diagnostics` field on responses and errors.
+
+**Proposed release gate:** define the Go emission policy (log events, OpenTelemetry spans and
+metrics, sampling, and redaction), decide whether a native log bridge is needed, and document
+logging in the module README.
 
 ## 7. Distribution, build, platform, and ABI compatibility
 
@@ -450,10 +501,10 @@ tests; cross-compilation alone is not execution coverage.
 
 | Decision | Proposed accountable area | Required before claiming support |
 | --- | --- | --- |
-| Final Go API/defaults and V1 migration | Go SDK API reviewers with Cosmos owners | Review major-version import migration, Go 1.27 requirement, cgo deployment, errors, explicit Close, identity sharing, and pager semantics. V2 is not a drop-in V1 update. |
+| Final Go API/defaults and V1 migration | Go SDK API reviewers with Cosmos owners | Review major-version import migration, Go 1.27 requirement, cgo deployment, errors, explicit Close, ADR-0002 identity sharing, and pager semantics. V2 is not a drop-in V1 update. |
 | Platform and native compatibility matrix | Go binding and native distribution owners | Executed target/toolchain tests, minimum OS/libc policy, and a decision on Windows, Linux arm64/musl, and macOS amd64. |
-| Shutdown/cancellation/backpressure guarantees | Driver and Go binding owners | Defined limits and cancellation races/resource-growth evidence; any new native cancellation ABI needs its own design. |
-| Diagnostics and credential privacy | Go/Cosmos telemetry and identity owners | Reviewed fields, redaction, callback behavior, cost, and credential-cache isolation guidance. |
+| Shutdown/cancellation/backpressure guarantees | Driver and Go binding owners | Defined limits and cancellation races/resource-growth evidence. A native cancel call using the values reserved by Rust specification 0020, or a Go admission limit, needs its own design. |
+| Diagnostics, logging, and credential privacy | Go/Cosmos telemetry and identity owners | Reviewed fields, redaction, callback behavior, and cost; a Go log, span, and metric emission policy; and identity-isolation guidance and tests for ADR-0002. |
 | Release integrity and maintenance | Driver/distribution/release owners | Verification and signing policy, notices/SBOM, immutable publication, coordinated updates, security servicing and rollback. |
 | Performance acceptance | Go and Rust performance owners | Repeatable results and agreed CPU, memory, throughput, and tail-latency criteria. |
 
@@ -484,6 +535,7 @@ default branches.
 [token-provider]: ../../token_credential_native.go
 [diagnostics-native]: ../../diagnostics_native.go
 [diagnostics-json]: ../../diagnostics.go
+[routing]: ../../routing_strategy.go
 [binary-options]: ../../operation_options.go
 [go-mod]: ../../go.mod
 [driver-pin]: ../../driver.go
@@ -506,4 +558,8 @@ default branches.
 [rust-submit]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/submit.rs
 [rust-driver]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver/src/driver/cosmos_driver.rs
 [rust-runtime]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/runtime.rs
+[rust-driver-runtime]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver/src/driver/runtime.rs
+[rust-with-runtime]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos/src/clients/cosmos_client_builder.rs
+[rust-spec-0020-cancel]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/specs/0020-native-async-invocation.md#4-cancellation
+[rust-adr-0014]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0014-diagnostics-collection-and-emission.md
 [rust-native]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/lib.rs

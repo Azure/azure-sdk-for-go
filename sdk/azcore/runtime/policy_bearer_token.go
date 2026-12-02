@@ -230,7 +230,7 @@ func (b *BearerTokenPolicy) handleChallenge(req *policy.Request, res *http.Respo
 				b.mtlsResource.Expire()
 				var mtls exported.MTLSRequest
 				if req.OperationValue(&mtls) && mtls.Certificate != nil {
-					req.SetOperationValue(exported.MTLSReconnect{Certificate: mtls.Certificate})
+					req.SetOperationValue(exported.MTLSReconnect(mtls))
 				}
 				return res, nil
 			}

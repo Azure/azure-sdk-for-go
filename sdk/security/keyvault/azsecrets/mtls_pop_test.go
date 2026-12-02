@@ -103,13 +103,14 @@ func TestClientMTLSPoP(t *testing.T) {
 					require.Equal(t, "test value", *res.Value)
 				}
 			}
-			if mode == "tenant transition" {
+			switch mode {
+			case "tenant transition":
 				require.Equal(t, []bool{true, true, false, false, true, true, false}, modes,
 					"a late tenant denial must clear the prior binding certificate and authorization headers")
-			} else if mode == "tenant fallback" {
+			case "tenant fallback":
 				require.Equal(t, []bool{true, false, false, true, false}, modes,
 					"fresh bearer acquisition and tenant memory must be isolated to each SDK client")
-			} else {
+			default:
 				require.Equal(t, []bool{true, true}, modes, "each client must signal PoP automatically and cache the actual returned token")
 			}
 		})

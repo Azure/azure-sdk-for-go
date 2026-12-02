@@ -44,10 +44,25 @@ Alpine and other musl-based Linux distributions are not supported yet. The Linux
 is built for glibc, and the build reports that limitation explicitly rather than linking Rust code
 compiled for a different libc ABI.
 
-`azurecosmosdriver.h` is copied byte-for-byte from the pinned driver distribution modules because
-this package's cgo files need the ABI declarations in their own include path. The header version
-and linked library version must both match the pin in `driver.go` before any struct-sensitive ABI
-call during construction. Mismatched versions can otherwise cause incompatible struct layouts.
+`azurecosmosdriver_legacy.h` is copied byte-for-byte from the pinned driver distribution modules
+(v0.3.0) because this package's cgo files need the ABI declarations in their own include path.
+`azurecosmosdriver_preview.h` is the generated header of the unpublished native 0.4.0 ABI, copied
+byte-for-byte from Azure/azure-sdk-for-rust at merge commit
+`cb837ac4f34d36282659d0619df1ee6f4a4d0c8b`. `azurecosmosdriver.h` is a small hand-written
+selector: it includes the preview header under the `azcosmos_native_preview` build tag and the
+legacy header otherwise. Neither generated header is edited by hand. The header version and linked
+library version must both match the version this build expects (the pin in `driver.go`, or 0.4.0
+under `azcosmos_native_preview`) before any struct-sensitive ABI call during construction.
+Mismatched versions can otherwise cause incompatible struct layouts.
+
+The preview path can be built before the 0.4.0 platform modules are published. Build the native
+library from Azure/azure-sdk-for-rust (`cargo build --release -p azure_data_cosmos_driver_native`
+at or after `cb837ac4f34d36282659d0619df1ee6f4a4d0c8b`), put the built static library beside a
+`go.mod` for `github.com/Azure/azure-cosmos-driver/linux/amd64` and a copy of the published
+module's `link_linux_amd64.go`, and point a `go.work` `replace` at that directory. Then run
+`go test -tags azcosmos_native_preview`. This is a local candidate, not a released dependency:
+`go.mod`, `go.sum`, the default build and `nativeDriverVersion` stay on the published v0.3.0 until
+the 0.4.0 platform modules are published.
 
 Error mapping tests run with `go test ./...`, including without cgo. The header-drift test
 inventories every declared native synthetic substatus and requires an explicit classification
@@ -246,7 +261,8 @@ Otherwise the call returns a prerequisite error before submission rather than si
 runtime/client headers. A nil custom-header map inherits; an explicitly empty map clears
 inheritance. The `azcosmos_native_preview` path uses additive typed native throughput settings,
 preserving inherited headers and complete autoscale policies without resolving header maps in Go.
-It requires the matching unpublished header/library, not the published v0.3.0 artifact.
+It builds against `azurecosmosdriver_preview.h` and requires the matching unpublished native 0.4.0
+library, not the published v0.3.0 artifact.
 Conditional replacements use native precondition fields and preserve header inheritance in both builds.
 The preview driver rejects an inherited header selecting the opposite throughput mode before dispatch.
 

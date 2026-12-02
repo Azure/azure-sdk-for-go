@@ -1,6 +1,6 @@
 # Azure Cosmos DB SDK for Go
 
-<!-- cSpell:ignore azsdk failback itemdb libc PPAF PPCB rustc -->
+<!-- cSpell:ignore azsdk failback itemdb libc PPAF PPCB rustc adrs -->
 
 ## Introduction
 
@@ -18,9 +18,10 @@ v2 replaces the v1 pure-Go implementation with a binding to the shared Rust Cosm
 routing, retries, session handling, failover behavior and query fan-out are consistent across the
 Cosmos DB SDKs.
 
-See the [Go V2 FFI design](docs/go-v2-ffi-design.md) for the architecture decision, request and
-resource lifetimes, native distribution, performance validation plan, and open release decisions.
-It separates implemented feature-branch behavior from proposed follow-up work.
+The [design documents](docs/README.md) record the architecture decision
+([ADR-0001](docs/adrs/0001-go-v2-on-rust-driver.md)) and the
+[FFI design specification](docs/specs/0001-go-v2-ffi-design.md): request flow, resource
+lifetimes, native distribution, testing, and open release decisions.
 
 ### Building with the driver
 

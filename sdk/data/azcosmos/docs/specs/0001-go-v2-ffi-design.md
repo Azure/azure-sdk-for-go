@@ -5,17 +5,20 @@ Licensed under the MIT License.
 
 # Go Cosmos V2 FFI design
 
-<!-- cSpell:ignore azcosmos cgo glibc musl libc Tokio oneshot repr intptr toolchains SBOM SBOMs MinGW amd64 arm64 GOMAXPROCS benchmem vCPU -->
+<!-- cSpell:ignore adrs azcosmos cgo glibc musl libc Tokio oneshot repr intptr toolchains SBOM SBOMs MinGW amd64 arm64 GOMAXPROCS -->
 
-**Status: design review of the implemented feature-branch architecture, with proposed release gates.**
-V2 is under construction, not a generally available replacement for V1. This document does not
-approve a release, change SDK behavior, or establish performance guarantees.
+**Status:** Draft
+**Date:** 2026-12-01
+**Decision:** [ADR-0001 — Build Go Cosmos V2 on the shared Rust driver](../adrs/0001-go-v2-on-rust-driver.md)
+
+V2 is under construction, not a generally available replacement for V1. This specification
+describes the implemented feature-branch architecture and the gates that remain before release.
+It does not approve a release, change SDK behavior, or establish performance guarantees.
 
 ## Scope and evidence
 
 This design covers the Go API, shared Rust driver, asynchronous C ABI, resource ownership,
-concurrency, cancellation, authentication, diagnostics, distribution, compatibility, and validation.
-The target branch is `feature/azcosmos/v2-next`, not `main`.
+concurrency, cancellation, authentication, diagnostics, distribution, compatibility, and testing.
 
 Implementation claims below are pinned to these public revisions, rather than moving branch links:
 
@@ -26,18 +29,16 @@ Implementation claims below are pinned to these public revisions, rather than mo
 | Rust source | [1eb20f6aab4887b3e8cf13383761e3e6d97a826a][rust-architecture] | Recorded by the distribution's [provenance][provenance]: native interface `0.3.0`, driver `1.1.0-beta.3`. |
 
 **Implemented** means present in those sources, not proven on every deployment or approved for GA.
-**Proposed** identifies follow-up work or acceptance criteria; this PR implements none of it.
+**Proposed** identifies follow-up work or acceptance criteria; this document implements none of it.
 **Unknown** identifies evidence or a decision still needed.
 When the implementation changes, update the affected claims and source pins together.
 
 ### Relationship to earlier documents
 
 [#27238](https://github.com/Azure/azure-sdk-for-go/pull/27238) was closed without merging into
-`main`. It contained an ADR index, an FFI decision ADR, a pure-Go alternative discussion, and a
-distribution design. Its [decision note][historical-decision] argues for sharing driver policy
-rather than maintaining a second engine; its [distribution note][historical-distribution] selects
-separate platform modules in an Azure-owned repository. Those are useful rationale, not evidence
-that the proposed platform matrix, approximate binary sizes, or every packaging option shipped.
+`main`. Its [decision note][historical-decision] and [distribution note][historical-distribution]
+provide rationale that ADR-0001 and this specification build on. They are not evidence that every
+proposed platform, size estimate, or packaging option shipped.
 
 The feature-branch [README][go-readme] already documents usage and supported behavior, and
 [AGENTS.md][go-guidance] states the responsibility and lifetime rules. This document complements
@@ -45,30 +46,29 @@ them with an end-to-end design and evidence map; it does not copy the old propos
 supposedly finalized specification. The Rust [architecture overview][rust-architecture] remains
 the reference for driver internals.
 
-## 1. Architecture decision and alternatives
+## 1. Decision summary and packaging alternatives
 
-**Implemented direction:** expose an idiomatic Go API over the shared Rust Cosmos driver through
-cgo and its C ABI. Keep application types and Go contracts in Go; keep Cosmos execution policy in
-the driver. Ship prebuilt native archives through ordinary, target-specific Go modules.
+[ADR-0001](../adrs/0001-go-v2-on-rust-driver.md) records the architecture decision: expose an
+idiomatic Go API over the shared Rust Cosmos driver through cgo and its C ABI. Application types
+and Go contracts stay in Go; Cosmos execution policy stays in the driver. The ADR also lists the
+architecture alternatives that were rejected, including a pure-Go driver.
 
 The benefit is one implementation of routing, retry, session, failover, and query policy.
-This reduces the work and drift risk of porting each driver change into Go. It does **not**
-automatically provide identical defaults, APIs, diagnostics, or performance across language SDKs.
-The Rust SDK calls the driver directly, without this C ABI; bindings still need contract and
-differential tests.
+It does **not** automatically provide identical defaults, APIs, diagnostics, or performance
+across language SDKs. The Rust SDK calls the driver directly, without this C ABI; bindings still
+need contract and differential tests.
 
-| Alternative | Benefit | Cost and disposition |
+How the native library reaches a Go build is a feature-specific choice, recorded here:
+
+| Packaging alternative | Benefit | Cost and disposition |
 | --- | --- | --- |
-| Pure-Go driver | No cgo, ordinary Go cross-compilation, one runtime and allocator ecosystem. | Reimplements and maintains driver policy. The historical spike reported a bounded gateway/core-path demonstration, not complete parity. Not the current V2 implementation. |
 | One Go module carrying all native targets | Simple version alignment and artifact discovery. | Larger module payload and binary churn in the SDK repository. Not selected. |
 | Separate native modules in the SDK repository | Platform modules can be versioned independently. | Still puts generated binary history and publishing in the SDK repository. Not selected. |
 | Separate distribution repository | SDK source stays small; target artifacts, provenance, and release validation have a dedicated home. | Requires coordinated ABI and module releases. Implemented. |
 | Customer-installed shared library | Fits some centrally managed native deployments. | Introduces search-path, loader, upgrade, and ABI risks. Not a supported alternate mode in this Go baseline. |
 | Automatic downloader or pure-Go fallback | Could appear to hide native setup. | Nonstandard build-time downloads conflict with offline builds; a functional fallback would still need a second driver. Neither is implemented. |
 
-No direct-mode transport, sidecar, live workload, or new public API is proposed by this document.
-Reconsidering pure Go would require a separate decision with maintained feature parity, staffing,
-portability, and measured end-to-end costs, rather than a single latency comparison.
+No direct-mode transport, sidecar, or new public API is proposed by this document.
 
 ## 2. Responsibility boundaries
 
@@ -432,7 +432,7 @@ Application `replace` directives can also defeat the intended pin.
 The [version tests][version-tests] cover mismatch combinations today. Version checks supplement,
 not replace, ABI layout and lifecycle tests.
 
-## 8. Performance: costs, observations, and validation
+## 8. Performance considerations
 
 ### Cost model
 
@@ -451,111 +451,31 @@ variable after runtime creation is not a valid way to reconfigure an existing cl
 Potential improvements such as fewer crossings, consolidated diagnostics extraction, allocation
 reuse, queue tuning, or fewer payload copies are **hypotheses**, not accepted changes.
 Each needs a profile, a measurable acceptance criterion, and the existing ownership/error
-contracts preserved. Lazy JSON rendering and caller-side completion preparation already exist;
-do not propose them as missing or imply that they eliminate all diagnostics overhead.
+contracts preserved. Lazy JSON rendering and caller-side completion preparation already exist.
 
-### Motivating observations, not a causal result
+### How performance is evaluated
 
-The request for this design reported one four-vCPU point-read soak:
+Performance results depend on the workload, configuration, and host. Comparisons should pin the
+Go, driver, and native revisions, keep wire mode, retries, diagnostics, and concurrency aligned,
+and repeat runs to separate real differences from run-to-run drift. Go heap statistics omit
+Rust/C allocations, so process CPU and memory are reported alongside Go profiles. Emulator
+results are useful for client-side overhead but do not predict service latency or cost.
+This design does not establish quantitative release thresholds.
 
-| Reported comparison | CPU/read delta, binary on minus off | Mean cycle delta |
-| --- | ---: | ---: |
-| W8 on versus average of two off segments | approximately +20.9 us | approximately +0.089 ms |
-| W64 on versus off | approximately +23.2 us | approximately +0.352 ms |
+## 9. Testing and release decisions
 
-The two W8 off segments themselves drifted by approximately 0.098 ms in mean cycle, larger than
-the reported 0.089 ms on/off difference. These are requester-supplied, workload-specific
-observations, not independently reproduced results in this PR. Public raw measurements, exact
-revisions/configuration, segment durations, confidence intervals, and the harness definition of
-"cycle" were not supplied with those numbers; do not substitute cycle time for service latency.
+### Test coverage
 
-Both binary modes still use FFI. Their difference cannot establish total FFI overhead, isolate
-the encoding cost, prove a collector bottleneck, or determine a product default by itself.
-No private run paths, account details, or customer payloads are needed to motivate the following
-reproducible plan.
-
-### Proposed experiment and reporting contract
-
-Record the exact Go/Rust/native commits, archive hashes, Go/Rust/C toolchains, build flags,
-OS/libc/architecture, CPU quota/vCPU count, `GOMAXPROCS`, actual process threads, memory limits,
-and native runtime configuration. Record fixture seed/schema/payload bytes, operation/query
-shape, concurrency, account/region/consistency configuration, retry/hedge/session settings,
-transport negotiation, diagnostics handling, and whether models are decoded.
-Publish sanitized fixtures, commands, intervals, and aggregate results, never credentials or
-unreviewed raw diagnostics.
-
-Use a controlled local transport/emulator to study client overhead, then separately approved
-service experiments for end-to-end behavior. Do not extrapolate emulator latency or cost to
-the production service. Pin emulator and shared scenario-catalog revisions separately from
-the driver: the [current catalog][catalog] explicitly records different revisions and remaining
-backend limitations. Recreate equivalent runtimes for each configuration, warm account and
-container caches explicitly, and measure cold construction separately.
-Counterbalance/randomize repeated on/off segments (including before/after controls), keep the
-load generator below its own saturation point, and quantify drift and uncertainty. W8 and W64
-are useful starting points, not a complete concurrency sweep.
-
-Report completed successful reads, failures/cancellations, native attempt counts, achieved
-throughput, CPU and wall time, p50/p95/p99 latency, RU/read, wire bytes, queue/pending-work growth,
-and post-cancellation drain time. Define every denominator. For an error-free interval:
-
-```text
-CPU microseconds/read = 1,000,000 * delta(process user CPU seconds + system CPU seconds)
-                        / completed successful reads
-```
-
-If failures occur, report their counts and CPU contribution/denominator limitations instead of
-silently attributing all CPU to successful work. Define mean cycle, operation latency, throughput,
-and native attempt latency separately. Report process CPU/RSS alongside Go allocation/heap
-metrics because Go heap statistics omit Rust/C allocations. Pair Go profiles with a native-aware
-profile; a Go cgo frame alone cannot identify which Rust stage is expensive.
-
-The existing [synthetic completion-handoff benchmark][handoff-benchmark] can isolate host handoff
-changes on a supported native host:
-
-```text
-go test -run '^$' -bench '^BenchmarkCompletionHandoff$' -benchmem -count=10 .
-```
-
-Run it from `sdk/data/azcosmos` with the pinned native build. It does not exercise the service,
-full transport, binary encoding, or full diagnostics cost; use it alongside, not instead of,
-end-to-end measurements. This document does not record a benchmark run.
-
-For cross-SDK comparisons, align the driver revision, wire mode, fixture, retries, diagnostics,
-and success contract. Include a native-wrapper harness and direct Rust driver comparison when
-isolating boundary costs; comparing Go with an unrelated SDK/default configuration is insufficient.
-Set agreed CPU/throughput/tail-latency/memory tolerances **before** accepting an optimization.
-No quantitative release thresholds have yet been established by this design.
-
-## 9. Validation coverage and release decisions
-
-The following is an evidence/acceptance map, not a claim that all tests passed in this docs PR.
-Native tests require a supported native target; a no-cgo run cannot validate the FFI.
-
-| Concern | Existing evidence in the Go baseline | Proposed additional gate or limitation |
+| Tier | Coverage | Where it runs |
 | --- | --- | --- |
-| Completion ownership | [Handoff tests][handoff-tests], `reactor_native_test.go`, `completion_native_test.go`. | Retain batch-reuse, late-discard, unknown-cookie, concurrent abandonment, copy-failure, and blocked-translation coverage for every ABI change. |
-| Cancellation and closure | `driver_native_test.go`, `construction_native_test.go`, `write_cancellation_emulator_test.go`, `runtime_native_test.go`. | Stress cancelled writes, initialization, cursor operations, delayed credentials, and concurrent Close; measure drain bounds rather than asserting rollback. |
-| Cursor contracts | `cursor_native_test.go`, `cursor_reactor_native_test.go`, query/change-feed contract tests. | Verify payload ownership, checkpoint/resume, decoding failures, idle pages, and topology transitions separately from singleton operations. |
-| Errors and configuration | `errors_header_test.go`, `operation_options_native_test.go`, version tests, binary encoding tests. | Preserve every numeric field, unset/zero/false semantics, layer precedence, error origin, and unsupported-input rejection. |
-| Authentication | `token_credential_native_test.go`, runtime/construction tests. | Validate runtime identity isolation, last-reference release, credential failures/rotation, and no secret-bearing output. |
-| Native platforms | [Linux driver/emulator and Darwin compile lanes][ci]; distribution Linux direct/vendor smoke. | Execute on every advertised platform. Cross-compilation is not execution coverage; define minimum OS/libc versions. |
-| Cross-SDK behavior | [Shared scenario catalog and coverage mapping][catalog]. | Keep scenario/revision/configuration parity; report unsupported or unimplemented scenarios rather than counting catalog entries as passing tests. |
-| Live behavior | [Opt-in live smoke methodology][contributing]. | Bounded single-region smoke is not proof of full split/failover/multi-region behavior. Any wider billed run needs separate approval. |
-| Performance and resource limits | Synthetic handoff benchmark and the reported observations above. | Reproducible baseline, native-aware profiling, repeated comparisons, and agreed thresholds; no causal or release verdict yet. |
+| Unit and native contract tests | Go API validation, options, serialization, and errors, plus FFI boundary behavior such as completion ownership, cancellation, cursors, and version checks. | `go test ./...` in CI; native tests require a supported target. |
+| Emulator end-to-end tests | Scenarios from the Rust SDK's shared, language-neutral [scenario catalog][catalog], run against an in-memory emulator built from the Rust SDK. | Linux [CI][ci] stage. |
+| Live tests | Opt-in smoke tests against an Azure Cosmos DB account using Microsoft Entra ID; see [CONTRIBUTING.md][contributing]. | Manual, scheduled, and weekly CI builds. |
+| Performance tests | Go benchmarks for completion handoff and model serialization, plus load tests of representative workloads. | Dedicated hosts, on demand. |
 
-For implementation work, the documented baseline commands from `sdk/data/azcosmos` are:
-
-```text
-go test ./...
-go test -race ./...
-go vet ./...
-```
-
-The Go race detector does not prove absence of races or memory errors inside Rust/C. Native
-sanitizer/fault tests and ABI stress are complementary proposed gates. Emulator and live
-execution must be identified separately; ordinary unit tests are not a live-service parity report.
-For a documentation-only update, validate spelling, links, source anchors, and the docs-only diff;
-do not provision accounts or start a soak.
+Each tier complements the others: the emulator does not replace live coverage, and the Go race
+detector does not cover memory errors inside Rust/C. Every advertised platform needs executed
+tests; cross-compilation alone is not execution coverage.
 
 ### Decisions still requiring owners and evidence
 
@@ -566,7 +486,7 @@ do not provision accounts or start a soak.
 | Shutdown/cancellation/backpressure guarantees | Driver and Go binding owners | Defined limits and cancellation races/resource-growth evidence; any new native cancellation ABI needs its own design. |
 | Diagnostics and credential privacy | Go/Cosmos telemetry and identity owners | Reviewed fields, redaction, callback behavior, cost, and credential-cache isolation guidance. |
 | Release integrity and maintenance | Driver/distribution/release owners | Verification and signing policy, notices/SBOM, immutable publication, coordinated updates, security servicing and rollback. |
-| Performance acceptance | Go and Rust performance owners | Reproducible public/sanitized methodology, profiles and repeated results; agreed CPU, memory, throughput and tail-latency gates. |
+| Performance acceptance | Go and Rust performance owners | Repeatable results and agreed CPU, memory, throughput, and tail-latency criteria. |
 
 These are proposed ownership areas, not assigned people, approvals, or scheduled commitments.
 Merge of a design document records the discussion; it does not remove any open release gate.
@@ -574,7 +494,7 @@ Merge of a design document records the discussion; it does not remove any open r
 ## Source references
 
 Source links use immutable revisions so that reviewers can reproduce the reasoning after the
-feature branch moves. Local filenames in the validation table refer to that same Go baseline.
+feature branch moves. Local filenames refer to that same Go baseline.
 
 [go-baseline]: https://github.com/Azure/azure-sdk-for-go/commit/45566953ef3b1144426b06433244acae1296ca02
 [go-readme]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/README.md
@@ -611,7 +531,6 @@ feature branch moves. Local filenames in the validation table refer to that same
 [stub]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/driver_stub.go
 [ci]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/ci.yml
 [handoff-tests]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/completion_handoff_native_test.go#L25-L248
-[handoff-benchmark]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/completion_handoff_native_test.go#L250-L263
 [version-tests]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/driver_native_test.go#L107-L136
 [catalog]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/internal/e2e/catalog/README.md
 [contributing]: https://github.com/Azure/azure-sdk-for-go/blob/45566953ef3b1144426b06433244acae1296ca02/sdk/data/azcosmos/CONTRIBUTING.md

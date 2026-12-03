@@ -74,6 +74,22 @@ func TestQueryNativeOptions(t *testing.T) {
 	require.Zero(t, got.queryMetrics)
 }
 
+func TestQueryNativePartitionKeyScope(t *testing.T) {
+	service := newChangeFeedContractService(t, 2, false)
+	container := service.container(t, "hierarchical")
+	key := NewPartitionKeyString("tenant").AppendString("category").AppendString("item")
+	pager := container.NewQueryItemsPager[json.RawMessage](NewQuery("SELECT * FROM c"),
+		NewFeedScopeForPartitionKey(key), nil)
+	t.Cleanup(func() { require.NoError(t, pager.Close()) })
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
+	_, err := pager.NextPage(ctx)
+	require.NoError(t, err)
+	headers := service.observed()
+	require.NotEmpty(t, headers)
+	require.JSONEq(t, `["tenant","category","item"]`, headers[0].Get("x-ms-documentdb-partitionkey"))
+}
+
 func TestQueryContextInheritsTimeoutAndPreservesCallerDeadline(t *testing.T) {
 	shared, err := NewRuntime(&RuntimeOptions{Operation: OperationOptions{EndToEndTimeout: to(3 * time.Second)}})
 	require.NoError(t, err)

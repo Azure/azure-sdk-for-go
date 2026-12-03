@@ -31,6 +31,9 @@ type AdministratorProperties struct {
 
 	// READ-ONLY; Azure Active Directory only Authentication enabled.
 	AzureADOnlyAuthentication *bool
+
+	// READ-ONLY; The status of the external administrator.
+	Status *ExternalAdminStatus
 }
 
 // AdvancedThreatProtectionProperties - Properties of an Advanced Threat Protection state.
@@ -1867,6 +1870,58 @@ type DistributedAvailabilityGroupDatabase struct {
 	SynchronizationHealth *ReplicaSynchronizationHealth
 }
 
+// DistributedAvailabilityGroupDatabaseOperation - An operation on a database in a distributed availability group.
+type DistributedAvailabilityGroupDatabaseOperation struct {
+	// Resource properties.
+	Properties *DistributedAvailabilityGroupDatabaseOperationProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// DistributedAvailabilityGroupDatabaseOperationListResult - A list of database operations in a distributed availability group.
+type DistributedAvailabilityGroupDatabaseOperationListResult struct {
+	// READ-ONLY; Link to retrieve next page of results.
+	NextLink *string
+
+	// READ-ONLY; Array of results.
+	Value []*DistributedAvailabilityGroupDatabaseOperation
+}
+
+// DistributedAvailabilityGroupDatabaseOperationProperties - The properties of a database operation in a distributed availability
+// group.
+type DistributedAvailabilityGroupDatabaseOperationProperties struct {
+	// READ-ONLY; The name of the database the operation is performed on.
+	DatabaseName *string
+
+	// READ-ONLY; The error details. Set only when the operation fails.
+	Error *ErrorDetail
+
+	// READ-ONLY; The time of the last operation status change (UTC).
+	LastModifiedTime *time.Time
+
+	// READ-ONLY; The type of the operation.
+	OperationType *DatabaseOperationType
+
+	// READ-ONLY; The ID of the link operation that started this database operation.
+	ParentOperationID *string
+
+	// READ-ONLY; The operation start time (UTC).
+	StartTime *time.Time
+
+	// READ-ONLY; The operation status.
+	Status *ManagementOperationState
+}
+
 // DistributedAvailabilityGroupProperties - The properties of a distributed availability group.
 type DistributedAvailabilityGroupProperties struct {
 	// Databases in the distributed availability group
@@ -2412,6 +2467,33 @@ type EndpointTrustedRootCertificateInfo struct {
 
 	// Root certificate subject name
 	Subject *string
+}
+
+// ErrorAdditionalInfo - The resource management error additional info.
+type ErrorAdditionalInfo struct {
+	// READ-ONLY; The additional info.
+	Info any
+
+	// READ-ONLY; The additional info type.
+	Type *string
+}
+
+// ErrorDetail - The error detail.
+type ErrorDetail struct {
+	// READ-ONLY; The error additional info.
+	AdditionalInfo []*ErrorAdditionalInfo
+
+	// READ-ONLY; The error code.
+	Code *string
+
+	// READ-ONLY; The error details.
+	Details []*ErrorDetail
+
+	// READ-ONLY; The error message.
+	Message *string
+
+	// READ-ONLY; The error target.
+	Target *string
 }
 
 // ExportDatabaseDefinition - Contains the information necessary to perform export database operation.
@@ -4502,12 +4584,13 @@ type ManagedDatabaseProperties struct {
 	// Collation of the managed database.
 	Collation *string
 
-	// Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup of an existing
-	// database. SourceDatabaseName, SourceManagedInstanceName and PointInTime must be specified. RestoreExternalBackup: Create
-	// a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be
-	// specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as
-	// the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a
-	// long term retention backup (longTermRetentionBackupResourceId required).
+	// Managed database create mode. PointInTimeRestore: Create a database by restoring a point in time backup. Specify sourceDatabaseId
+	// for an existing database or restorableDroppedDatabaseId for a dropped database, and specify restorePointInTime. The dropped
+	// database can be on an existing or dropped managed instance. RestoreExternalBackup: Create a database by restoring from
+	// external backup files. Collation, StorageContainerUri and StorageContainerSasToken must be specified. Recovery: Creates
+	// a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified as the recoverable database resource
+	// ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from a long term retention backup (longTermRetentionBackupResourceId
+	// required).
 	CreateMode *ManagedDatabaseCreateMode
 
 	// The restorable cross-subscription dropped database resource id to restore when creating this database.
@@ -4532,7 +4615,8 @@ type ManagedDatabaseProperties struct {
 	// The resource identifier of the recoverable database associated with create operation of this database.
 	RecoverableDatabaseID *string
 
-	// The restorable dropped database resource id to restore when creating this database.
+	// The restorable dropped database resource id to restore when creating this database. This may identify a database on a dropped
+	// managed instance.
 	RestorableDroppedDatabaseID *string
 
 	// Conditional. If createMode is PointInTimeRestore, this value is required. Specifies the point in time (ISO8601 format)
@@ -5493,7 +5577,8 @@ type ManagedInstanceProperties struct {
 	// The Id of the instance pool this managed server belongs to.
 	InstancePoolID *string
 
-	// Whether or not this is a GPv2 variant of General Purpose edition.
+	// Whether or not this is a GPv2 variant of General Purpose edition. Starting with API version 2026-11-01, this property cannot
+	// be used to create a GPv1 instance or change an existing instance to GPv1.
 	IsGeneralPurposeV2 *bool
 
 	// A CMK URI of the key to use for encryption.
@@ -5631,6 +5716,34 @@ type ManagedInstanceQuery struct {
 type ManagedInstanceQueryStatistics struct {
 	// REQUIRED; The QueryStatistics items on this page
 	Value []*QueryStatistics
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// ManagedInstanceServerProtectionSettings - The singleton protection settings for a managed instance. The only supported
+// resource name is default. Enabling protection is an irreversible opt-in.
+type ManagedInstanceServerProtectionSettings struct {
+	// REQUIRED; The required managed instance protection settings.
+	Properties *ServerProtectionSettingsProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// ManagedInstanceServerProtectionSettingsListResult - The response of a ManagedInstanceServerProtectionSettings list operation.
+type ManagedInstanceServerProtectionSettingsListResult struct {
+	// REQUIRED; The ManagedInstanceServerProtectionSettings items on this page
+	Value []*ManagedInstanceServerProtectionSettings
 
 	// The link to the next page of items
 	NextLink *string
@@ -5970,6 +6083,33 @@ type MaxSizeRangeCapability struct {
 
 	// READ-ONLY; The status of the capability.
 	Status *CapabilityStatus
+}
+
+// MetricQuery - A query metric.
+type MetricQuery struct {
+	// READ-ONLY; Metric value when avg() aggregate function is used over the interval.
+	Avg *float64
+
+	// READ-ONLY; The UI appropriate name for the metric.
+	DisplayName *string
+
+	// READ-ONLY; Metric value when max() aggregate function is used over the interval.
+	Max *float64
+
+	// READ-ONLY; Metric value when min() aggregate function is used over the interval.
+	Min *float64
+
+	// READ-ONLY; The name information for the metric.
+	Name *string
+
+	// READ-ONLY; Metric value when stdev aggregate function is used over the interval.
+	Stdev *float64
+
+	// READ-ONLY; Metric value when sum() aggregate function is used over the interval.
+	Sum *float64
+
+	// READ-ONLY; The unit of the metric.
+	Unit *QueryMetricUnitType
 }
 
 // MinCapacityCapability - The min capacity capability
@@ -6364,6 +6504,21 @@ type QueryCheck struct {
 	Query *string
 }
 
+// QueryMetric - Properties of a topquery metric in one interval.
+type QueryMetric struct {
+	// READ-ONLY; The UI appropriate name for the metric.
+	DisplayName *string
+
+	// READ-ONLY; The name information for the metric.
+	Name *string
+
+	// READ-ONLY; The unit of the metric.
+	Unit *QueryMetricUnitType
+
+	// READ-ONLY; The value of the metric.
+	Value *float64
+}
+
 // QueryMetricInterval - Properties of a query metrics interval.
 type QueryMetricInterval struct {
 	// List of metric objects for this interval
@@ -6377,6 +6532,18 @@ type QueryMetricInterval struct {
 
 	// READ-ONLY; Interval type (length).
 	IntervalType *QueryTimeGrainType
+}
+
+// QueryMetricIntervalDetails - Properties of a query metrics interval.
+type QueryMetricIntervalDetails struct {
+	// List of metric objects for this interval
+	Metrics []*QueryMetric
+
+	// READ-ONLY; Execution count of a query in this interval.
+	ExecutionCount *int32
+
+	// READ-ONLY; The start time for the metric interval.
+	IntervalStartTime *time.Time
 }
 
 // QueryMetricProperties - Properties of a topquery metric in one interval.
@@ -6409,6 +6576,15 @@ type QueryMetricProperties struct {
 	Value *float64
 }
 
+// QueryMetrics - Metrics of a query execution.
+type QueryMetrics struct {
+	// List of intervals with appropriate metric data
+	Intervals []*QueryMetricIntervalDetails
+
+	// READ-ONLY; Unique query id
+	QueryID *int64
+}
+
 // QueryProperties - Properties of a database query.
 type QueryProperties struct {
 	// Query text.
@@ -6432,6 +6608,30 @@ type QueryStatistics struct {
 	Type *string
 }
 
+// QueryStatisticsDatabase - A query execution statistics.
+type QueryStatisticsDatabase struct {
+	// List of metric objects for one interval
+	Metrics []*MetricQuery
+
+	// READ-ONLY; Execution count of a query in this interval.
+	ExecutionCount *int32
+
+	// READ-ONLY; The start time for the metric (ISO-8601 format).
+	IntervalStartTime *time.Time
+
+	// READ-ONLY; Interval type (length).
+	IntervalType *QueryTimeGrainType
+}
+
+// QueryStatisticsDatabaseListResult - A list of query execution statistics for a database.
+type QueryStatisticsDatabaseListResult struct {
+	// REQUIRED; The QueryStatisticsDatabase items on this page
+	Value []*QueryStatisticsDatabase
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // QueryStatisticsProperties - Properties of a query execution statistics.
 type QueryStatisticsProperties struct {
 	// List of intervals with appropriate metric data
@@ -6450,6 +6650,27 @@ type QueryStatisticsProperties struct {
 	StartTime *string
 }
 
+// QueryTextDatabase - Text of a requested database query.
+type QueryTextDatabase struct {
+	// READ-ONLY; The name of the query text result. Always "current".
+	Name *string
+
+	// READ-ONLY; The SQL text of the query. Omitted when query text is not included.
+	QueryText *string
+
+	// READ-ONLY; The type of the query text result: Microsoft.Sql/servers/databases/topQueries/queryText.
+	Type *string
+}
+
+// QueryTextResult - A list containing the text of the requested database query.
+type QueryTextResult struct {
+	// REQUIRED; The QueryTextDatabase items on this page
+	Value []*QueryTextDatabase
+
+	// READ-ONLY; The link to the next page of items
+	NextLink *string
+}
+
 // ReadScaleCapability - The read scale capability.
 type ReadScaleCapability struct {
 	// The reason for the capability not being available.
@@ -6460,6 +6681,75 @@ type ReadScaleCapability struct {
 
 	// READ-ONLY; The status of the capability.
 	Status *CapabilityStatus
+}
+
+// ReaderEndpoint - A reader endpoint.
+type ReaderEndpoint struct {
+	// Resource properties.
+	Properties *ReaderEndpointProperties
+
+	// Resource tags.
+	Tags map[string]*string
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; Resource location inherited from the parent server.
+	Location *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// ReaderEndpointListResult - A list of reader endpoints.
+type ReaderEndpointListResult struct {
+	// READ-ONLY; Link to retrieve the next page of results.
+	NextLink *string
+
+	// READ-ONLY; Array of results.
+	Value []*ReaderEndpoint
+}
+
+// ReaderEndpointPrimaryInfo - Primary server and database of the reader endpoint.
+type ReaderEndpointPrimaryInfo struct {
+	// REQUIRED; Resource ID of the reader endpoint's primary database.
+	PrimaryDatabaseID *string
+
+	// REQUIRED; Resource ID of the reader endpoint's primary server.
+	PrimaryServerID *string
+}
+
+// ReaderEndpointProperties - Properties of a reader endpoint.
+type ReaderEndpointProperties struct {
+	// REQUIRED; Primary database and server of the reader endpoint.
+	ReaderEndpointPrimaryInfo *ReaderEndpointPrimaryInfo
+
+	// List of databases in the reader endpoint.
+	Databases []*string
+
+	// READ-ONLY; Provisioning state of the reader endpoint.
+	ProvisioningState *ReaderEndpointProvisioningState
+}
+
+// ReaderEndpointUpdate - A reader endpoint update request.
+type ReaderEndpointUpdate struct {
+	// Resource properties.
+	Properties *ReaderEndpointUpdateProperties
+
+	// Resource tags.
+	Tags map[string]*string
+}
+
+// ReaderEndpointUpdateProperties - Properties of a reader endpoint patch.
+type ReaderEndpointUpdateProperties struct {
+	// List of databases in the reader endpoint.
+	Databases []*string
 }
 
 // RecommendedAction - Database, Server or Elastic Pool Recommended Action.
@@ -7049,6 +7339,34 @@ type RestorableDroppedManagedDatabase struct {
 	Type *string
 }
 
+// RestorableDroppedManagedDatabaseFromDroppedManagedInstance - A restorable database under a dropped managed instance.
+type RestorableDroppedManagedDatabaseFromDroppedManagedInstance struct {
+	// Resource properties.
+	Properties *RestorableDroppedManagedDatabaseProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// RestorableDroppedManagedDatabaseFromDroppedManagedInstanceListResult - The response of a RestorableDroppedManagedDatabaseFromDroppedManagedInstance
+// list operation.
+type RestorableDroppedManagedDatabaseFromDroppedManagedInstanceListResult struct {
+	// REQUIRED; The RestorableDroppedManagedDatabaseFromDroppedManagedInstance items on this page
+	Value []*RestorableDroppedManagedDatabaseFromDroppedManagedInstance
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // RestorableDroppedManagedDatabaseListResult - The response of a RestorableDroppedManagedDatabase list operation.
 type RestorableDroppedManagedDatabaseListResult struct {
 	// REQUIRED; The RestorableDroppedManagedDatabase items on this page
@@ -7071,6 +7389,79 @@ type RestorableDroppedManagedDatabaseProperties struct {
 
 	// READ-ONLY; The earliest restore date of the database (ISO8601 format).
 	EarliestRestoreDate *time.Time
+
+	// READ-ONLY; The name of the resource group that contained the source managed instance.
+	ResourceGroupName *string
+}
+
+// RestorableDroppedManagedInstanceByLocation - A restorable dropped managed instance in a location.
+type RestorableDroppedManagedInstanceByLocation struct {
+	// Resource properties.
+	Properties *RestorableDroppedManagedInstanceProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// RestorableDroppedManagedInstanceByLocationListResult - The response of a RestorableDroppedManagedInstanceByLocation list
+// operation.
+type RestorableDroppedManagedInstanceByLocationListResult struct {
+	// REQUIRED; The RestorableDroppedManagedInstanceByLocation items on this page
+	Value []*RestorableDroppedManagedInstanceByLocation
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// RestorableDroppedManagedInstanceProperties - Metadata retained for a dropped managed instance.
+type RestorableDroppedManagedInstanceProperties struct {
+	// READ-ONLY; The backup storage redundancy used by the managed instance.
+	BackupStorageAccountType *string
+
+	// READ-ONLY; The creation time of the managed instance (ISO8601 format).
+	CreationTime *time.Time
+
+	// READ-ONLY; The DNS zone of the managed instance.
+	DNSZone *string
+
+	// READ-ONLY; The deletion time of the managed instance (ISO8601 format).
+	DeletionTime *time.Time
+
+	// READ-ONLY; The edition of the managed instance.
+	Edition *string
+
+	// READ-ONLY; The name of the managed instance.
+	ManagedInstanceName *string
+
+	// READ-ONLY; The reserved storage size of the managed instance in gigabytes.
+	ReservedStorageSizeGb *int32
+
+	// READ-ONLY; The name of the resource group that contained the managed instance.
+	ResourceGroupName *string
+
+	// READ-ONLY; The SLO of the managed instance.
+	ServiceLevelObjective *string
+
+	// READ-ONLY; The customer-visible state of the dropped managed instance.
+	State *string
+
+	// READ-ONLY; The number of virtual cores provisioned for the managed instance.
+	VCores *int32
+
+	// READ-ONLY; The SQL engine version edition of the managed instance.
+	VersionEdition *string
+
+	// READ-ONLY; Whether the managed instance used zone redundancy.
+	ZoneRedundant *bool
 }
 
 // RestorePoint - Database restore points.
@@ -7848,6 +8239,9 @@ type ServerExternalAdministrator struct {
 	// SID (object ID) of the server administrator.
 	Sid *string
 
+	// The status of the external administrator.
+	Status *ExternalAdminStatus
+
 	// Tenant ID of the administrator.
 	TenantID *string
 }
@@ -8071,6 +8465,40 @@ type ServerProperties struct {
 
 	// READ-ONLY; Whether or not existing server has a workspace created and if it allows connection from workspace
 	WorkspaceFeature *ServerWorkspaceFeature
+}
+
+// ServerProtectionSettings - The protection settings that always exist for a logical server under the name default.
+type ServerProtectionSettings struct {
+	// REQUIRED; The required logical server protection settings.
+	Properties *ServerProtectionSettingsProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// ServerProtectionSettingsListResult - The response of a ServerProtectionSettings list operation.
+type ServerProtectionSettingsListResult struct {
+	// REQUIRED; The ServerProtectionSettings items on this page
+	Value []*ServerProtectionSettings
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// ServerProtectionSettingsProperties - Deletion protection settings for a logical server or managed instance.
+type ServerProtectionSettingsProperties struct {
+	// REQUIRED; Block server deletion while any live or dropped user database has immutable
+	// point-in-time restore backups within retention.
+	BlockDropWhenImmutablePitrBackupInRetention *BlockDropWhenImmutablePitrBackupInRetention
 }
 
 // ServerSecurityAlertPolicy - A server security alert policy.
@@ -8985,6 +9413,45 @@ type TopQueries struct {
 
 	// READ-ONLY; The start time for the metric (ISO-8601 format).
 	StartTime *string
+}
+
+// TopQueriesDatabase - Top resource consuming queries on database.
+type TopQueriesDatabase struct {
+	// READ-ONLY; Aggregation function used to calculate query metrics.
+	AggregationFunction *AggregationFunctionType
+
+	// READ-ONLY; Requested execution type of top queries.
+	ExecutionType *ExecutionType
+
+	// READ-ONLY; Interval type (length).
+	IntervalType *QueryTimeGrainType
+
+	// READ-ONLY; Requested number of top queries.
+	NumberOfTopQueries *int32
+
+	// READ-ONLY; The end time for the metric.
+	ObservationEndTime *time.Time
+
+	// READ-ONLY; The start time for the metric.
+	ObservationStartTime *time.Time
+
+	// READ-ONLY; Metric used to rank queries.
+	ObservedMetric *MetricType
+
+	// READ-ONLY; List of top resource consuming queries with appropriate metric data
+	Queries []*QueryMetrics
+
+	// READ-ONLY; The Azure resource type reported for the top queries results.
+	Type *string
+}
+
+// TopQueriesDatabaseListResult - A list of top resource consuming queries on database.
+type TopQueriesDatabaseListResult struct {
+	// REQUIRED; The TopQueriesDatabase items on this page
+	Value []*TopQueriesDatabase
+
+	// The link to the next page of items
+	NextLink *string
 }
 
 // TopQueriesListResult - A list of top resource consuming queries on managed instance

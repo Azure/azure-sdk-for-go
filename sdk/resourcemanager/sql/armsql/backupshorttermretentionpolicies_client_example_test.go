@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/CreateShortTermRetentionPolicy.json
+// Generated from example definition: 2026-11-01-preview/CreateShortTermRetentionPolicy.json
 func ExampleBackupShortTermRetentionPoliciesClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -52,7 +52,7 @@ func ExampleBackupShortTermRetentionPoliciesClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/UpdateShortTermRetentionPolicy.json
+// Generated from example definition: 2026-11-01-preview/UpdateShortTermRetentionPolicy.json
 func ExampleBackupShortTermRetentionPoliciesClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -94,7 +94,7 @@ func ExampleBackupShortTermRetentionPoliciesClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/GetShortTermRetentionPolicy.json
+// Generated from example definition: 2026-11-01-preview/GetShortTermRetentionPolicy.json
 func ExampleBackupShortTermRetentionPoliciesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -126,7 +126,7 @@ func ExampleBackupShortTermRetentionPoliciesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ListShortTermRetentionPoliciesByDatabase.json
+// Generated from example definition: 2026-11-01-preview/ListShortTermRetentionPoliciesByDatabase.json
 func ExampleBackupShortTermRetentionPoliciesClient_NewListByDatabasePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

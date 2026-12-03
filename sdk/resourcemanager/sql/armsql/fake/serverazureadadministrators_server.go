@@ -29,6 +29,14 @@ type ServerAzureADAdministratorsServer struct {
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
 	BeginDelete func(ctx context.Context, resourceGroupName string, serverName string, administratorName armsql.AdministratorName, options *armsql.ServerAzureADAdministratorsClientBeginDeleteOptions) (resp azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientDeleteResponse], errResp azfake.ErrorResponder)
 
+	// BeginDisable is the fake for method ServerAzureADAdministratorsClient.BeginDisable
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
+	BeginDisable func(ctx context.Context, resourceGroupName string, serverName string, administratorName armsql.AdministratorName, options *armsql.ServerAzureADAdministratorsClientBeginDisableOptions) (resp azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientDisableResponse], errResp azfake.ErrorResponder)
+
+	// BeginEnable is the fake for method ServerAzureADAdministratorsClient.BeginEnable
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
+	BeginEnable func(ctx context.Context, resourceGroupName string, serverName string, administratorName armsql.AdministratorName, options *armsql.ServerAzureADAdministratorsClientBeginEnableOptions) (resp azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientEnableResponse], errResp azfake.ErrorResponder)
+
 	// Get is the fake for method ServerAzureADAdministratorsClient.Get
 	// HTTP status codes to indicate success: http.StatusOK
 	Get func(ctx context.Context, resourceGroupName string, serverName string, administratorName armsql.AdministratorName, options *armsql.ServerAzureADAdministratorsClientGetOptions) (resp azfake.Responder[armsql.ServerAzureADAdministratorsClientGetResponse], errResp azfake.ErrorResponder)
@@ -46,6 +54,8 @@ func NewServerAzureADAdministratorsServerTransport(srv *ServerAzureADAdministrat
 		srv:                  srv,
 		beginCreateOrUpdate:  newTracker[azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientCreateOrUpdateResponse]](),
 		beginDelete:          newTracker[azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientDeleteResponse]](),
+		beginDisable:         newTracker[azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientDisableResponse]](),
+		beginEnable:          newTracker[azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientEnableResponse]](),
 		newListByServerPager: newTracker[azfake.PagerResponder[armsql.ServerAzureADAdministratorsClientListByServerResponse]](),
 	}
 }
@@ -56,6 +66,8 @@ type ServerAzureADAdministratorsServerTransport struct {
 	srv                  *ServerAzureADAdministratorsServer
 	beginCreateOrUpdate  *tracker[azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientCreateOrUpdateResponse]]
 	beginDelete          *tracker[azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientDeleteResponse]]
+	beginDisable         *tracker[azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientDisableResponse]]
+	beginEnable          *tracker[azfake.PollerResponder[armsql.ServerAzureADAdministratorsClientEnableResponse]]
 	newListByServerPager *tracker[azfake.PagerResponder[armsql.ServerAzureADAdministratorsClientListByServerResponse]]
 }
 
@@ -84,6 +96,10 @@ func (s *ServerAzureADAdministratorsServerTransport) dispatchToMethodFake(req *h
 				res.resp, res.err = s.dispatchBeginCreateOrUpdate(req)
 			case "ServerAzureADAdministratorsClient.BeginDelete":
 				res.resp, res.err = s.dispatchBeginDelete(req)
+			case "ServerAzureADAdministratorsClient.BeginDisable":
+				res.resp, res.err = s.dispatchBeginDisable(req)
+			case "ServerAzureADAdministratorsClient.BeginEnable":
+				res.resp, res.err = s.dispatchBeginEnable(req)
 			case "ServerAzureADAdministratorsClient.Get":
 				res.resp, res.err = s.dispatchGet(req)
 			case "ServerAzureADAdministratorsClient.NewListByServerPager":
@@ -211,6 +227,114 @@ func (s *ServerAzureADAdministratorsServerTransport) dispatchBeginDelete(req *ht
 	}
 	if !server.PollerResponderMore(beginDelete) {
 		s.beginDelete.remove(req)
+	}
+
+	return resp, nil
+}
+
+func (s *ServerAzureADAdministratorsServerTransport) dispatchBeginDisable(req *http.Request) (*http.Response, error) {
+	if s.srv.BeginDisable == nil {
+		return nil, &nonRetriableError{errors.New("fake for method BeginDisable not implemented")}
+	}
+	beginDisable := s.beginDisable.get(req)
+	if beginDisable == nil {
+		const regexStr = `/subscriptions/(?P<subscriptionId>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/resourceGroups/(?P<resourceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.Sql/servers/(?P<serverName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/administrators/(?P<administratorName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/disable`
+		regex := regexp.MustCompile(regexStr)
+		matches := regex.FindStringSubmatch(req.URL.EscapedPath())
+		if len(matches) < 5 {
+			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
+		}
+		resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
+		if err != nil {
+			return nil, err
+		}
+		serverNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("serverName")])
+		if err != nil {
+			return nil, err
+		}
+		administratorNameParam, err := parseWithCast(matches[regex.SubexpIndex("administratorName")], func(v string) (armsql.AdministratorName, error) {
+			p, unescapeErr := url.PathUnescape(v)
+			if unescapeErr != nil {
+				return "", unescapeErr
+			}
+			return armsql.AdministratorName(p), nil
+		})
+		if err != nil {
+			return nil, err
+		}
+		respr, errRespr := s.srv.BeginDisable(req.Context(), resourceGroupNameParam, serverNameParam, administratorNameParam, nil)
+		if respErr := server.GetError(errRespr, req); respErr != nil {
+			return nil, respErr
+		}
+		beginDisable = &respr
+		s.beginDisable.add(req, beginDisable)
+	}
+
+	resp, err := server.PollerResponderNext(beginDisable, req)
+	if err != nil {
+		return nil, err
+	}
+
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted}, resp.StatusCode) {
+		s.beginDisable.remove(req)
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted", resp.StatusCode)}
+	}
+	if !server.PollerResponderMore(beginDisable) {
+		s.beginDisable.remove(req)
+	}
+
+	return resp, nil
+}
+
+func (s *ServerAzureADAdministratorsServerTransport) dispatchBeginEnable(req *http.Request) (*http.Response, error) {
+	if s.srv.BeginEnable == nil {
+		return nil, &nonRetriableError{errors.New("fake for method BeginEnable not implemented")}
+	}
+	beginEnable := s.beginEnable.get(req)
+	if beginEnable == nil {
+		const regexStr = `/subscriptions/(?P<subscriptionId>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/resourceGroups/(?P<resourceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.Sql/servers/(?P<serverName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/administrators/(?P<administratorName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/enable`
+		regex := regexp.MustCompile(regexStr)
+		matches := regex.FindStringSubmatch(req.URL.EscapedPath())
+		if len(matches) < 5 {
+			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
+		}
+		resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
+		if err != nil {
+			return nil, err
+		}
+		serverNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("serverName")])
+		if err != nil {
+			return nil, err
+		}
+		administratorNameParam, err := parseWithCast(matches[regex.SubexpIndex("administratorName")], func(v string) (armsql.AdministratorName, error) {
+			p, unescapeErr := url.PathUnescape(v)
+			if unescapeErr != nil {
+				return "", unescapeErr
+			}
+			return armsql.AdministratorName(p), nil
+		})
+		if err != nil {
+			return nil, err
+		}
+		respr, errRespr := s.srv.BeginEnable(req.Context(), resourceGroupNameParam, serverNameParam, administratorNameParam, nil)
+		if respErr := server.GetError(errRespr, req); respErr != nil {
+			return nil, respErr
+		}
+		beginEnable = &respr
+		s.beginEnable.add(req, beginEnable)
+	}
+
+	resp, err := server.PollerResponderNext(beginEnable, req)
+	if err != nil {
+		return nil, err
+	}
+
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted}, resp.StatusCode) {
+		s.beginEnable.remove(req)
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted", resp.StatusCode)}
+	}
+	if !server.PollerResponderMore(beginEnable) {
+		s.beginEnable.remove(req)
 	}
 
 	return resp, nil

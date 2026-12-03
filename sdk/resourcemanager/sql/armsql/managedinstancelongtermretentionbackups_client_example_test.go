@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/LockTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
+// Generated from example definition: 2026-11-01-preview/LockTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
 func ExampleManagedInstanceLongTermRetentionBackupsClient_BeginLockTimeBasedImmutability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -53,7 +53,7 @@ func ExampleManagedInstanceLongTermRetentionBackupsClient_BeginLockTimeBasedImmu
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/RemoveLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
+// Generated from example definition: 2026-11-01-preview/RemoveLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
 func ExampleManagedInstanceLongTermRetentionBackupsClient_BeginRemoveLegalHoldImmutability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -93,7 +93,7 @@ func ExampleManagedInstanceLongTermRetentionBackupsClient_BeginRemoveLegalHoldIm
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/RemoveTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
+// Generated from example definition: 2026-11-01-preview/RemoveTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
 func ExampleManagedInstanceLongTermRetentionBackupsClient_BeginRemoveTimeBasedImmutability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -133,7 +133,7 @@ func ExampleManagedInstanceLongTermRetentionBackupsClient_BeginRemoveTimeBasedIm
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/SetLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
+// Generated from example definition: 2026-11-01-preview/SetLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
 func ExampleManagedInstanceLongTermRetentionBackupsClient_BeginSetLegalHoldImmutability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

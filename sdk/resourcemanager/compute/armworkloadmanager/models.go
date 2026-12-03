@@ -6,20 +6,28 @@ package armworkloadmanager
 
 import "time"
 
+// AggregateOperationStatus - Aggregate status across workload-space dependencies.
+type AggregateOperationStatus struct {
+	// READ-ONLY; Dependency status for each capability, identified by its resource name.
+	Capabilities []*CapabilityDependencyStatus
+
+	// READ-ONLY; The summarized status of Kubernetes runtime bindings.
+	KubernetesBinding *DependencyStatus
+
+	// READ-ONLY; The summarized status of runtime links.
+	RuntimeLink *DependencyStatus
+
+	// READ-ONLY; The summarized status of serverless container runtime bindings.
+	ServerlessBinding *DependencyStatus
+}
+
 // Capability - A capability enabled for a workload space.
 type Capability struct {
-	// REQUIRED; The geo-location where the resource lives
-	Location *string
-
-	// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are
-	// a kind of Microsoft.Web/sites type. If supported, the resource provider must validate and persist this value.
+	// REQUIRED; The capability to enable, fixed when the capability is created.
 	Kind *CapabilityKind
 
-	// The resource-specific properties for this resource.
+	// REQUIRED; The resource-specific properties for this resource.
 	Properties *CapabilityProperties
-
-	// Resource tags.
-	Tags map[string]*string
 
 	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
 	ID *string
@@ -34,6 +42,18 @@ type Capability struct {
 	Type *string
 }
 
+// CapabilityDependencyStatus - The status of an individual capability within a workload space.
+type CapabilityDependencyStatus struct {
+	// READ-ONLY; The capability resource name.
+	Name *string
+
+	// READ-ONLY; The current dependency state.
+	State *DependencyState
+
+	// READ-ONLY; Actionable detail when the dependency is not ready.
+	Message *string
+}
+
 // CapabilityListResult - The response of a Capability list operation.
 type CapabilityListResult struct {
 	// REQUIRED; The Capability items on this page
@@ -45,27 +65,42 @@ type CapabilityListResult struct {
 
 // CapabilityProperties - Properties of a capability enabled for a workload space.
 type CapabilityProperties struct {
-	// REQUIRED; The version selection policy for the capability.
+	// Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted.
+	Settings []*CapabilitySetting
+
+	// The version selection policy for the capability.
 	VersionPolicy *VersionPolicy
 
-	// READ-ONLY; The effective capability version selected by the service.
-	EffectiveVersion *string
+	// READ-ONLY; Actionable detail when the capability is not ready.
+	Message *string
 
 	// READ-ONLY; The provisioning state of the capability.
 	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Capability readiness, independent of the most recent write operation.
+	State *CapabilityState
+}
+
+// CapabilitySetting - A named capability-specific configuration value.
+type CapabilitySetting struct {
+	// REQUIRED; The name of the capability-specific setting.
+	Name *string
+
+	// REQUIRED; The string value of the capability-specific setting.
+	Value *string
 }
 
 // CapabilityUpdate - Mutable properties of a capability.
 type CapabilityUpdate struct {
 	// The resource-specific properties for this resource.
 	Properties *CapabilityUpdateProperties
-
-	// Resource tags.
-	Tags map[string]*string
 }
 
 // CapabilityUpdateProperties - The updatable properties of the Capability.
 type CapabilityUpdateProperties struct {
+	// Capability-specific configuration entries. AKS core capabilities require this collection to be empty or omitted.
+	Settings []*CapabilitySetting
+
 	// The version selection policy for the capability.
 	VersionPolicy *VersionPolicy
 }
@@ -86,6 +121,18 @@ type CapacityProfileUpdate struct {
 
 	// The minimum number of execution nodes.
 	MinimumNodes *int32
+}
+
+// DependencyStatus - The provisioning and readiness status of a workload-space dependency.
+type DependencyStatus struct {
+	// READ-ONLY; The current dependency state.
+	State *DependencyState
+
+	// READ-ONLY; Actionable detail when the dependency is not ready.
+	Message *string
+
+	// READ-ONLY; The provider resource realizing the dependency.
+	ProviderResourceID *string
 }
 
 // ExecutionIdentity - Configuration for an identity used by an execution runtime.
@@ -121,21 +168,33 @@ type ManagedRuntimeBindingProperties struct {
 	// The runtime network configuration for a managed runtime.
 	NetworkProfile *RuntimeNetworkProfile
 
+	// READ-ONLY; Actionable detail when the binding is not ready.
+	Message *string
+
+	// READ-ONLY; The ownership of the provider resource.
+	Ownership *RuntimeOwnership
+
 	// READ-ONLY; The provider resource created or referenced by the binding.
 	ProviderResourceID *string
 
 	// READ-ONLY; The provisioning state of the runtime binding.
 	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Runtime readiness, independent of the most recent write operation.
+	State *RuntimeState
 }
 
 // GetRuntimeBindingProperties implements the RuntimeBindingPropertiesClassification interface for type ManagedRuntimeBindingProperties.
 func (m *ManagedRuntimeBindingProperties) GetRuntimeBindingProperties() *RuntimeBindingProperties {
 	return &RuntimeBindingProperties{
 		IdentityProfile:    m.IdentityProfile,
+		Message:            m.Message,
 		NetworkProfile:     m.NetworkProfile,
+		Ownership:          m.Ownership,
 		ProviderResourceID: m.ProviderResourceID,
 		ProvisioningMode:   m.ProvisioningMode,
 		ProvisioningState:  m.ProvisioningState,
+		State:              m.State,
 	}
 }
 
@@ -184,38 +243,43 @@ type ReferencedRuntimeBindingProperties struct {
 	// The runtime network configuration for a managed runtime.
 	NetworkProfile *RuntimeNetworkProfile
 
+	// READ-ONLY; Actionable detail when the binding is not ready.
+	Message *string
+
+	// READ-ONLY; The ownership of the provider resource.
+	Ownership *RuntimeOwnership
+
 	// READ-ONLY; The provider resource created or referenced by the binding.
 	ProviderResourceID *string
 
 	// READ-ONLY; The provisioning state of the runtime binding.
 	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Runtime readiness, independent of the most recent write operation.
+	State *RuntimeState
 }
 
 // GetRuntimeBindingProperties implements the RuntimeBindingPropertiesClassification interface for type ReferencedRuntimeBindingProperties.
 func (r *ReferencedRuntimeBindingProperties) GetRuntimeBindingProperties() *RuntimeBindingProperties {
 	return &RuntimeBindingProperties{
 		IdentityProfile:    r.IdentityProfile,
+		Message:            r.Message,
 		NetworkProfile:     r.NetworkProfile,
+		Ownership:          r.Ownership,
 		ProviderResourceID: r.ProviderResourceID,
 		ProvisioningMode:   r.ProvisioningMode,
 		ProvisioningState:  r.ProvisioningState,
+		State:              r.State,
 	}
 }
 
 // RuntimeBinding - A runtime participant in a workload space.
 type RuntimeBinding struct {
-	// REQUIRED; The geo-location where the resource lives
-	Location *string
-
-	// Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type; e.g. ApiApps are
-	// a kind of Microsoft.Web/sites type. If supported, the resource provider must validate and persist this value.
+	// REQUIRED; The runtime technology, fixed when the binding is created.
 	Kind *RuntimeBindingKind
 
-	// The resource-specific properties for this resource.
+	// REQUIRED; The resource-specific properties for this resource.
 	Properties RuntimeBindingPropertiesClassification
-
-	// Resource tags.
-	Tags map[string]*string
 
 	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
 	ID *string
@@ -250,11 +314,20 @@ type RuntimeBindingProperties struct {
 	// The runtime network configuration for a managed runtime.
 	NetworkProfile *RuntimeNetworkProfile
 
+	// READ-ONLY; Actionable detail when the binding is not ready.
+	Message *string
+
+	// READ-ONLY; The ownership of the provider resource.
+	Ownership *RuntimeOwnership
+
 	// READ-ONLY; The provider resource created or referenced by the binding.
 	ProviderResourceID *string
 
 	// READ-ONLY; The provisioning state of the runtime binding.
 	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Runtime readiness, independent of the most recent write operation.
+	State *RuntimeState
 }
 
 // GetRuntimeBindingProperties implements the RuntimeBindingPropertiesClassification interface for type RuntimeBindingProperties.
@@ -264,9 +337,6 @@ func (r *RuntimeBindingProperties) GetRuntimeBindingProperties() *RuntimeBinding
 type RuntimeBindingUpdate struct {
 	// The resource-specific properties for this resource.
 	Properties *RuntimeBindingUpdateProperties
-
-	// Resource tags.
-	Tags map[string]*string
 }
 
 // RuntimeBindingUpdateProperties - The updatable properties of the RuntimeBinding.
@@ -280,7 +350,7 @@ type RuntimeBindingUpdateProperties struct {
 
 // RuntimeIdentityProfile - Identity configuration for a managed runtime.
 type RuntimeIdentityProfile struct {
-	// The identity made available to the execution runtime.
+	// REQUIRED; The identity made available to the execution runtime.
 	ExecutionIdentity ExecutionIdentityClassification
 }
 
@@ -292,14 +362,8 @@ type RuntimeIdentityProfileUpdate struct {
 
 // RuntimeLink - A relationship between an orchestrator runtime and an optional execution runtime.
 type RuntimeLink struct {
-	// REQUIRED; The geo-location where the resource lives
-	Location *string
-
-	// The resource-specific properties for this resource.
+	// REQUIRED; The resource-specific properties for this resource.
 	Properties *RuntimeLinkProperties
-
-	// Resource tags.
-	Tags map[string]*string
 
 	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
 	ID *string
@@ -334,7 +398,7 @@ type RuntimeLinkProperties struct {
 	// REQUIRED; The sibling runtime binding that provides orchestration.
 	OrchestratorBindingResourceID *string
 
-	// The mutable capacity policy for the runtime composition.
+	// Accepted capacity intent only.
 	CapacityProfile *CapacityProfile
 
 	// The optional sibling runtime binding that provides execution.
@@ -343,20 +407,27 @@ type RuntimeLinkProperties struct {
 	// The provider integration identity configuration.
 	IntegrationProfile *RuntimeLinkIntegrationProfile
 
+	// The dedicated managed virtual node pool subnet in the bindings' shared virtual network. Required for customer networks;
+	// otherwise uses the space-owned subnet. Immutable after creation.
+	SubnetResourceID *string
+
+	// READ-ONLY; Actionable detail when the link is not ready.
+	Message *string
+
 	// READ-ONLY; The provider resource that realizes the runtime composition.
 	ProviderResourceID *string
 
 	// READ-ONLY; The provisioning state of the runtime link.
 	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Runtime-link readiness, independent of provisioning success.
+	State *RuntimeState
 }
 
 // RuntimeLinkUpdate - Mutable properties of a runtime link.
 type RuntimeLinkUpdate struct {
 	// The resource-specific properties for this resource.
 	Properties *RuntimeLinkUpdateProperties
-
-	// Resource tags.
-	Tags map[string]*string
 }
 
 // RuntimeLinkUpdateProperties - The updatable properties of the RuntimeLink.
@@ -395,6 +466,19 @@ func (s *ServiceManagedExecutionIdentity) GetExecutionIdentity() *ExecutionIdent
 	}
 }
 
+// SystemAssignedServiceIdentity - Managed service identity (either system assigned, or none)
+type SystemAssignedServiceIdentity struct {
+	// REQUIRED; The type of managed identity assigned to this resource.
+	Type *SystemAssignedServiceIdentityType
+
+	// READ-ONLY; The service principal ID of the system assigned identity. This property will only be provided for a system assigned
+	// identity.
+	PrincipalID *string
+
+	// READ-ONLY; The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.
+	TenantID *string
+}
+
 // SystemData - Metadata pertaining to creation and last modification of the resource.
 type SystemData struct {
 	// The timestamp of resource creation (UTC).
@@ -420,6 +504,9 @@ type SystemData struct {
 type WorkloadSpace struct {
 	// REQUIRED; The geo-location where the resource lives
 	Location *string
+
+	// The managed service identities assigned to this resource.
+	Identity *SystemAssignedServiceIdentity
 
 	// The resource-specific properties for this resource.
 	Properties *WorkloadSpaceProperties
@@ -451,12 +538,21 @@ type WorkloadSpaceListResult struct {
 
 // WorkloadSpaceProperties - Properties of a workload space.
 type WorkloadSpaceProperties struct {
+	// READ-ONLY; Aggregate status across children and dependencies.
+	OperationStatus *AggregateOperationStatus
+
 	// READ-ONLY; The provisioning state of the workload space.
 	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The readiness of the composed runtime environment.
+	State *WorkloadSpaceState
 }
 
 // WorkloadSpaceUpdate - Mutable properties of a workload space.
 type WorkloadSpaceUpdate struct {
+	// The managed service identities assigned to this resource.
+	Identity *SystemAssignedServiceIdentity
+
 	// Resource tags.
 	Tags map[string]*string
 }

@@ -36,7 +36,7 @@ func buildImplementations() []Implementation {
 		{ScenarioID: "query.invalid-syntax", Status: StatusActive, Test: "TestQueryInvalidSyntaxIsNotAnEmptyFeed"},
 		{ScenarioID: "query.pagination-resume", Status: StatusActive, Test: "TestQueryPaginationResumesWithoutLossOrDuplication"},
 		{ScenarioID: "changefeed.pagination-resume", Status: StatusActive, Test: "TestChangeFeedPaginationResumesWithoutLossOrDuplication"},
-		{ScenarioID: "changefeed.all-versions-start-validation", Status: StatusActive, Test: "TestEmulatorChangeFeedAllVersionsStartValidation"},
+		{ScenarioID: "changefeed.all-versions-start-validation", Status: StatusActive, Test: "TestChangeFeedAllVersionsStartValidation"},
 		{ScenarioID: "diagnostics.success-and-error", Status: StatusActive, Test: "TestDiagnosticsCoverSuccessAndError"},
 		{ScenarioID: "consistency.session-management", Status: StatusActive, Test: "TestSessionManagement"},
 		{ScenarioID: "consistency.session-staleness", Status: StatusActive, Test: "TestSessionStaleness"},

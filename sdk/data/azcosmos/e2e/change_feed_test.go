@@ -8,7 +8,9 @@ package e2e
 import (
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"testing"
+	"time"
 
 	azcosmos "github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2"
 	"github.com/stretchr/testify/require"
@@ -100,4 +102,38 @@ func TestChangeFeedPaginationResumesWithoutLossOrDuplication(t *testing.T) {
 	page, err := resumed.NextPage(t.Context())
 	require.NoError(t, err)
 	require.Empty(t, page.Items, "the completed snapshot must not replay changes after resume")
+}
+
+// The pinned emulator gates AllVersionsAndDeletes starts on every container, so this scenario uses
+// the profile's shared container rather than one created with a change-feed retention policy.
+func TestChangeFeedAllVersionsStartValidation(t *testing.T) {
+	fx := newFixture(t, "changefeed.all-versions-start-validation", "")
+	scope := azcosmos.NewFeedScopeForPartitionKey(azcosmos.NewPartitionKeyString(uniqueID(t)))
+	options := &azcosmos.ChangeFeedOptions{Mode: azcosmos.ChangeFeedModeAllVersionsAndDeletes}
+
+	supported := fx.Container.NewChangeFeedPager(scope, azcosmos.NewChangeFeedStartFromNow(), options)
+	page, err := supported.NextPage(t.Context())
+	require.NoError(t, err, "StartFromNow is the supported all-versions positive control")
+	require.Contains(t, []int{http.StatusOK, http.StatusNotModified}, page.StatusCode)
+	require.True(t, supported.More())
+	require.NoError(t, supported.Close())
+
+	for _, tt := range []struct {
+		name  string
+		start azcosmos.ChangeFeedStartFrom
+	}{
+		{name: "beginning", start: azcosmos.NewChangeFeedStartFromBeginning()},
+		{name: "point-in-time", start: azcosmos.NewChangeFeedStartFromPointInTime(time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC))},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			pager := fx.Container.NewChangeFeedPager(scope, tt.start, options)
+			page, err := pager.NextPage(t.Context())
+			require.Zero(t, page)
+			cosmosErr := requireCode(t, err, azcosmos.CodeBadRequest)
+			require.Equal(t, http.StatusBadRequest, cosmosErr.StatusCode)
+			require.True(t, cosmosErr.FromWire, "the emulator must reject the unsupported start")
+			require.False(t, pager.More())
+			require.NoError(t, pager.Close())
+		})
+	}
 }

@@ -54,11 +54,17 @@ func (c *Client) execute(context.Context, itemRequest) (ItemResponse, []byte, er
 	return ItemResponse{}, nil, newDriverUnavailableError()
 }
 
-func (c *Client) openQuery(context.Context, *queryRequest) (queryCursor, Response, error) {
+func (c *Client) openQuery(_ context.Context, req *queryRequest) (queryCursor, Response, error) {
+	if req.rangeScope {
+		return nil, Response{}, feedRangeSupportError()
+	}
 	return nil, Response{}, newDriverUnavailableError()
 }
 
-func (c *Client) openChangeFeed(context.Context, *changeFeedRequest) (changeFeedCursor, Response, error) {
+func (c *Client) openChangeFeed(_ context.Context, req *changeFeedRequest) (changeFeedCursor, Response, error) {
+	if req.rangeScope {
+		return nil, Response{}, feedRangeSupportError()
+	}
 	return nil, Response{}, newDriverUnavailableError()
 }
 

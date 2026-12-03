@@ -31,3 +31,19 @@ func setNativeFeedPartitionKey(request *C.cosmos_operation_request_t, container 
 	}
 	return release, status
 }
+
+// nativeFeedRangeScopeSupport rejects raw feed-range scopes before any native round trip:
+// native v0.3.0 has no ABI for them.
+func nativeFeedRangeScopeSupport() error { return feedRangeSupportError() }
+
+// setNativeFeedRange never submits a raw range here. Callers that skip the support check still
+// fail with a client error instead of silently reading the full container.
+func setNativeFeedRange(_ *C.cosmos_operation_request_t, _ FeedRange) (func(), C.cosmos_status_code_t) {
+	return func() {}, C.cosmos_status_code_t((400 << 16) | C.COSMOS_SUB_STATUS_CLIENT_FFI_INVALID_OPTION_VALUE)
+}
+
+// inspectNativeFeedRange reports whether request carries a feed-range handle, which is how this
+// build scopes a partition key. It never carries raw bounds.
+func inspectNativeFeedRange(request *C.cosmos_operation_request_t) (bool, string, string, error) {
+	return request.feed_range != nil, "", "", nil
+}

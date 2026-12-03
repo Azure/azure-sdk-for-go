@@ -106,14 +106,14 @@ func TestEmulatorChangeFeedAllVersionsStartValidation(t *testing.T) {
 		ID                     string                 `json:"id"`
 		PartitionKeyDefinition PartitionKeyDefinition `json:"partitionKey"`
 		ChangeFeedPolicy       struct {
-			RetentionDuration string `json:"retentionDuration"`
+			RetentionDuration int `json:"retentionDuration"`
 		} `json:"changeFeedPolicy"`
 	}{
 		ID:                     containerID,
 		PartitionKeyDefinition: PartitionKeyDefinition{Kind: PartitionKeyKindHash, Paths: []string{"/pk"}, Version: 2},
 		ChangeFeedPolicy: struct {
-			RetentionDuration string `json:"retentionDuration"`
-		}{RetentionDuration: "PT5M"},
+			RetentionDuration int `json:"retentionDuration"`
+		}{RetentionDuration: 5}, // minutes
 	})
 	require.NoError(t, err)
 
@@ -122,15 +122,19 @@ func TestEmulatorChangeFeedAllVersionsStartValidation(t *testing.T) {
 	_, _, err = client.executeManagement(t.Context(), operationKindCreateContainer, databaseID, containerID, body, OperationOptions{})
 	release()
 	require.NoError(t, err)
-
-	container, err := client.NewContainer(t.Context(), databaseID, containerID)
-	require.NoError(t, err)
+	// Delete by name so cleanup doesn't depend on NewContainer's metadata read succeeding.
 	t.Cleanup(func() {
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 		defer cancel()
-		_, err := container.Delete(ctx, nil)
+		release, err := client.acquire()
+		require.NoError(t, err)
+		defer release()
+		_, _, err = client.executeManagement(ctx, operationKindDeleteContainer, databaseID, containerID, nil, OperationOptions{})
 		require.NoError(t, err)
 	})
+
+	container, err := client.NewContainer(t.Context(), databaseID, containerID)
+	require.NoError(t, err)
 
 	scope := NewFeedScopeForPartitionKey(NewPartitionKeyString("partition"))
 	supported := container.NewChangeFeedPager(scope, NewChangeFeedStartFromNow(),

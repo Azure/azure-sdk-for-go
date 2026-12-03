@@ -6,12 +6,13 @@
 
 This client library enables client applications to connect to Azure Cosmos DB via the NoSQL API. Azure Cosmos DB is a globally distributed, multi-model database service.
 
-## Quick start
+## Getting started
 
 This walkthrough installs the module, signs in with Microsoft Entra ID, and writes and reads one item.
 
-### Requirements
+### Prerequisites
 
+* An Azure subscription or free Azure Cosmos DB trial account.
 * An Azure Cosmos DB for NoSQL account. See [Create an Azure Cosmos DB account](#create-an-azure-cosmos-db-account).
 * Go 1.27 or later.
 * A supported platform: glibc `linux/amd64` or `darwin/arm64`, with `CGO_ENABLED=1` (the default when a
@@ -24,7 +25,18 @@ This walkthrough installs the module, signs in with Microsoft Entra ID, and writ
   See [Building with the driver](#building-with-the-driver).
 * The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for the setup commands below.
 
-### Install
+Note: If you don't have an Azure subscription, create a free account before you begin.
+You can Try Azure Cosmos DB for free without an Azure subscription, free of charge and commitments, or create an Azure Cosmos DB free tier account, with the first 400 RU/s and 5 GB of storage for free. The Azure Cosmos DB Emulator has not been validated with the v2 preview, so use a live account for now.
+
+### Create an Azure Cosmos DB account
+
+You can create an Azure Cosmos DB account using:
+
+* [Azure Portal](https://portal.azure.com).
+* [Azure CLI](https://learn.microsoft.com/cli/azure).
+* [Azure ARM](https://learn.microsoft.com/azure/cosmos-db/quick-create-template).
+
+### Install the package
 
 The v2 preview has not been tagged yet, so there is no version to request by name. Until the first tag is
 published, depend on a commit of the
@@ -45,7 +57,7 @@ Once a preview is tagged, request it with
 `go get github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2@<version>`. See the [CHANGELOG](CHANGELOG.md)
 for the version to use.
 
-### Set up access and a container
+### Authenticate the client
 
 The Entra ID client reads and writes data but cannot create databases or containers (see
 [Managing databases and containers](#managing-databases-and-containers)), so create them with the Azure CLI.
@@ -69,23 +81,40 @@ export AZURE_COSMOS_DATABASE=quickstart
 export AZURE_COSMOS_CONTAINER=orders
 ```
 
-### Run a first operation
-
-Save this as `main.go` in the module you created, then run `go run .`. It upserts one item, reads it back,
-and logs the item and the request units (RU) the read consumed.
-`azidentity.NewDefaultAzureCredential` picks up your `az login` session.
+Create a client with `azidentity.NewDefaultAzureCredential`, which picks up your `az login` session.
+The snippets below require imports for `context`, `log`, `os`,
+`github.com/Azure/azure-sdk-for-go/sdk/azidentity`, and
+`github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2`.
 
 ```go
-package main
+ctx := context.TODO()
 
-import (
-	"context"
-	"log"
-	"os"
+cred, err := azidentity.NewDefaultAzureCredential(nil)
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
 
-	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2"
-)
+client, err := azcosmos.NewClient(ctx, os.Getenv("AZURE_COSMOS_ENDPOINT"), cred, nil)
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+defer client.Close()
+```
+
+### Run a first operation
+
+Using `ctx` and `client` from above, resolve the existing container and upsert an item.
+See [example_getting_started_test.go](example_getting_started_test.go) for the complete example,
+including replacing, querying and deleting the item.
+
+```go
+container, err := client.NewContainer(ctx, os.Getenv("AZURE_COSMOS_DATABASE"), os.Getenv("AZURE_COSMOS_CONTAINER"))
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
 
 type order struct {
 	ID       string `json:"id"`
@@ -93,51 +122,32 @@ type order struct {
 	Quantity int    `json:"quantity"`
 }
 
-func main() {
-	if err := run(context.TODO()); err != nil {
-		// TODO: Update the following line with your application specific error handling logic
-		log.Fatalf("ERROR: %s", err)
-	}
-}
-
-func run(ctx context.Context) error {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		return err
-	}
-
-	client, err := azcosmos.NewClient(ctx, os.Getenv("AZURE_COSMOS_ENDPOINT"), cred, nil)
-	if err != nil {
-		return err
-	}
-	defer client.Close()
-
-	container, err := client.NewContainer(ctx, os.Getenv("AZURE_COSMOS_DATABASE"), os.Getenv("AZURE_COSMOS_CONTAINER"))
-	if err != nil {
-		return err
-	}
-
-	// The container's partition key path is /customer.
-	pk := azcosmos.NewPartitionKeyString("contoso")
-	item := order{ID: "order-1", Customer: "contoso", Quantity: 2}
-	if _, err := container.UpsertItem(ctx, pk, item.ID, item, nil); err != nil {
-		return err
-	}
-
-	response, err := container.ReadItem(ctx, pk, item.ID, nil)
-	if err != nil {
-		return err
-	}
-	stored, err := response.IntoModel[order]()
-	if err != nil {
-		return err
-	}
-	log.Printf("read %s: quantity %d, charged %.2f RU", stored.ID, stored.Quantity, response.RequestCharge)
-	return nil
+// The container's partition key path is /customer.
+pk := azcosmos.NewPartitionKeyString("contoso")
+item := order{ID: "order-1", Customer: "contoso", Quantity: 2}
+if _, err := container.UpsertItem(ctx, pk, item.ID, item, nil); err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
 }
 ```
 
-If `go run` reports that the build cannot reach the Cosmos driver, check that `go env CGO_ENABLED GOOS GOARCH`
+Read the item back and log the request units (RU) the read consumed:
+
+```go
+response, err := container.ReadItem(ctx, pk, item.ID, nil)
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+stored, err := response.IntoModel[order]()
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+log.Printf("read %s: quantity %d, charged %.2f RU", stored.ID, stored.Quantity, response.RequestCharge)
+```
+
+If `NewClient` reports that the build cannot reach the Cosmos driver, check that `go env CGO_ENABLED GOOS GOARCH`
 shows `1` and a supported platform, and that a C compiler is installed.
 A `Forbidden` error right after the role assignment usually clears once the assignment takes effect.
 
@@ -160,7 +170,7 @@ Until then, read them in this repository:
 ## Status: v2 preview
 
 This is the v2 major version of the module and it is a **preview**: the API is provisional and can change
-before a stable release, and no version has been tagged yet (see [Install](#install)). The v2 surface is
+before a stable release, and no version has been tagged yet (see [Install the package](#install-the-package)). The v2 surface is
 being assembled incrementally so that it can be reviewed as it lands. The preview covers the error and
 response model, partition keys, client construction, and creating, reading, replacing, upserting,
 deleting, and patching single items, database and container lifecycle operations, transactional
@@ -725,26 +735,6 @@ fan-out or historical fidelity. Run those separately against a configured endpoi
 ```sh
 EMULATOR=1 AZCOSMOS_ENDPOINT=http://127.0.0.1:49151/ go test -run 'TestEmulatorChangeFeed' ./...
 ```
-
-## Getting Started
-
-To install the module, sign in, and run a first operation, see the [Quick start](#quick-start).
-
-### Prerequisites
-
-* An Azure subscription or free Azure Cosmos DB trial account
-* Go 1.27 or later and a C toolchain on a supported driver platform
-
-Note: If you don't have an Azure subscription, create a free account before you begin.
-You can Try Azure Cosmos DB for free without an Azure subscription, free of charge and commitments, or create an Azure Cosmos DB free tier account, with the first 400 RU/s and 5 GB of storage for free. The Azure Cosmos DB Emulator has not been validated with the v2 preview, so use a live account for now.
-
-### Create an Azure Cosmos DB account
-
-You can create an Azure Cosmos DB account using:
-
-* [Azure Portal](https://portal.azure.com).
-* [Azure CLI](https://learn.microsoft.com/cli/azure).
-* [Azure ARM](https://learn.microsoft.com/azure/cosmos-db/quick-create-template).
 
 ## Next steps
 

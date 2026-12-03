@@ -125,5 +125,3 @@ type SystemData struct {
 	// The type of identity that last modified the resource.
 	LastModifiedByType *CreatedByType
 }
-
-// Test change to verify regeneration updates the SDK PR.

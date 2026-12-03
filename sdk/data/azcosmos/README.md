@@ -16,8 +16,11 @@ This walkthrough installs the module, signs in with Microsoft Entra ID, and writ
 * Go 1.27 or later.
 * A supported platform: glibc `linux/amd64` or `darwin/arm64`, with `CGO_ENABLED=1` (the default when a
   C compiler such as `gcc` or Xcode's command line tools is on your `PATH`).
-  Alpine and other musl distributions, Windows, `linux/arm64` and WebAssembly are not supported yet.
-  On those targets code still compiles, but `NewClient` fails with "this build cannot reach the Cosmos driver".
+  Windows, Intel macOS (`darwin/amd64`), `linux/arm64` and WebAssembly are not supported yet. On those
+  targets, and on any target with `CGO_ENABLED=0`, code still compiles, but `NewClient` fails with
+  "this build cannot reach the Cosmos driver".
+  Alpine and other musl distributions are not supported yet either. With cgo enabled on musl `linux/amd64`
+  the build itself fails with "the linux/amd64 driver requires glibc".
   See [Building with the driver](#building-with-the-driver).
 * The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for the setup commands below.
 
@@ -91,8 +94,9 @@ type order struct {
 }
 
 func main() {
-	if err := run(context.Background()); err != nil {
-		log.Fatal(err)
+	if err := run(context.TODO()); err != nil {
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
 	}
 }
 

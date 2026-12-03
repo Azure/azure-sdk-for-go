@@ -6,6 +6,7 @@
 package azcosmos
 
 import (
+	"encoding/json"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -23,4 +24,32 @@ func TestFeedRangesRequireNativeDriver(t *testing.T) {
 	require.ErrorAs(t, err, &cosmosErr)
 	require.Equal(t, CodeClientError, cosmosErr.Code)
 	require.ErrorContains(t, err, "CGO_ENABLED=1")
+}
+
+// Scoped reads must fail loudly rather than widen to the full container when the build cannot
+// reach the native driver.
+func TestScopedReadsRequireNativeDriver(t *testing.T) {
+	value, err := newFeedRange("", "40")
+	require.NoError(t, err)
+	scope := NewFeedScopeForFeedRange(value)
+	container := newTestContainer(t)
+
+	query := container.NewQueryItemsPager[json.RawMessage](NewQuery("SELECT * FROM c"), scope, nil)
+	queryPage, err := query.NextPage(t.Context())
+	require.Zero(t, queryPage)
+	require.ErrorContains(t, err, "CGO_ENABLED=1")
+	var cosmosErr *Error
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeClientError, cosmosErr.Code)
+	require.NoError(t, query.Close())
+
+	feed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
+	require.True(t, feed.More())
+	feedPage, err := feed.NextPage(t.Context())
+	require.Zero(t, feedPage)
+	require.ErrorContains(t, err, "CGO_ENABLED=1")
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeClientError, cosmosErr.Code)
+	require.False(t, feed.More())
+	require.NoError(t, feed.Close())
 }

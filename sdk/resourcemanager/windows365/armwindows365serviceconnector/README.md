@@ -1,6 +1,6 @@
-# Azure Windows365 Module for Go
+# Azure Windows 365 Module for Go
 
-The `armwindows365serviceconnector` module provides operations for working with Azure Windows365.
+The `armwindows365serviceconnector` module provides operations for working with Azure Windows 365.
 
 [Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/windows365/armwindows365serviceconnector)
 
@@ -15,7 +15,7 @@ The `armwindows365serviceconnector` module provides operations for working with 
 
 This project uses [Go modules](https://github.com/golang/go/wiki/Modules) for versioning and dependency management.
 
-Install the Azure Windows365 module:
+Install the Azure Windows 365 module:
 
 ```sh
 go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/windows365/armwindows365serviceconnector
@@ -23,7 +23,7 @@ go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/windows365/armwindo
 
 ## Authorization
 
-When creating a client, you will need to provide a credential for authenticating with Azure Windows365.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
+When creating a client, you will need to provide a credential for authenticating with Azure Windows 365.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
 
 ```go
 cred, err := azidentity.NewDefaultAzureCredential(nil)
@@ -33,7 +33,7 @@ For more information on authentication, please see the documentation for `aziden
 
 ## Client Factory
 
-Azure Windows365 module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
+Azure Windows 365 module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
 
 ```go
 clientFactory, err := armwindows365serviceconnector.NewClientFactory(<subscription ID>, cred, nil)

@@ -1,0 +1,4 @@
+directory: specification/contosowidgetmanager/Contoso.Management
+commit: 4c1b05d7f7a8d1a548e6e79da6dfe3d0adf41fbf
+repo: Azure/azure-rest-api-specs
+additionalDirectories: 

@@ -556,7 +556,7 @@ default branches.
 [distribution-ci]: https://github.com/Azure/azure-cosmos-driver/blob/main/.github/workflows/generated-driver-validation.yml
 [linux-link]: https://github.com/Azure/azure-cosmos-driver/blob/main/linux/amd64/link_linux_amd64.go
 [darwin-link]: https://github.com/Azure/azure-cosmos-driver/blob/main/darwin/arm64/link_darwin_arm64.go
-[point-read-results]: ../../testdata/perf/data/point-read-results.csv
+[point-read-results]: ../performance/point-read-results.csv
 [rust-architecture]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/Architecture.md
 [rust-submit]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/submit.rs
 [rust-driver]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver/src/driver/cosmos_driver.rs

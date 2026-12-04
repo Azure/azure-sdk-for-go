@@ -6,19 +6,19 @@
 package e2e
 
 import (
+	"context"
+	"os"
 	"os/exec"
 	"strings"
 	"testing"
+	"time"
 
 	internale2e "github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2/internal/e2e"
 	"github.com/stretchr/testify/require"
 )
 
-// TestImplementationMapMatchesCompiledTests is the validation evidence internal/e2e.Validate
-// needs: the set of Go test function names actually discovered by `go test -list` for this
-// build, not merely text in this package that resembles a function declaration. It runs
-// unconditionally (no EMULATOR requirement) so catalog/implementation-map drift fails CI even
-// when the emulator stage is unavailable.
+// TestImplementationMapMatchesCompiledTests checks the map against the current test binary's
+// inventory, including its build constraints. It runs without an emulator.
 func TestImplementationMapMatchesCompiledTests(t *testing.T) {
 	compiled := compiledTestNames(t)
 
@@ -42,14 +42,27 @@ func TestCoverageReportListsEveryScenario(t *testing.T) {
 	t.Log("\n" + report.String())
 }
 
-// compiledTestNames runs `go test -list` against this package so the implementation map is
-// checked against tests the current build actually compiled, matching the current package's
-// build constraints (platform, cgo, build tags) rather than a static source scan.
+func TestCompiledTestNamesUsesCurrentBinary(t *testing.T) {
+	t.Setenv("PATH", "")
+	t.Chdir(t.TempDir())
+
+	names := compiledTestNames(t)
+	require.Contains(t, names, "TestImplementationMapMatchesCompiledTests")
+	require.Contains(t, names, "TestCoverageReportListsEveryScenario")
+	require.Contains(t, names, "TestCompiledTestNamesUsesCurrentBinary")
+}
+
+// compiledTestNames lists tests from the current executable, preserving its build constraints
+// without starting another Go build.
 func compiledTestNames(t *testing.T) map[string]bool {
 	t.Helper()
 
-	output, err := exec.Command("go", "test", "-list", "^Test", ".").CombinedOutput() //nolint:gosec // fixed args, no injection
-	require.NoErrorf(t, err, "go test -list failed: %s", output)
+	executable, err := os.Executable()
+	require.NoError(t, err)
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
+	defer cancel()
+	output, err := exec.CommandContext(ctx, executable, "-test.list=^Test").CombinedOutput()
+	require.NoErrorf(t, err, "listing compiled tests failed: %s", output)
 
 	names := make(map[string]bool)
 	for _, line := range strings.Split(string(output), "\n") {
@@ -59,6 +72,6 @@ func compiledTestNames(t *testing.T) map[string]bool {
 		}
 		names[line] = true
 	}
-	require.NotEmpty(t, names, "go test -list reported no compiled tests; output was: %s", output)
+	require.NotEmpty(t, names, "test binary reported no compiled tests; output was: %s", output)
 	return names
 }

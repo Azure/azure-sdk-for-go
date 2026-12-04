@@ -151,6 +151,11 @@ func (c *Client) readThroughput(ctx context.Context, databaseID, containerID str
 	if err := ctx.Err(); err != nil {
 		return ThroughputResponse{}, err
 	}
+	ctx, cancel, err := c.queryContext(ctx, operation)
+	if err != nil {
+		return ThroughputResponse{}, err
+	}
+	defer cancel()
 	response, _, err := c.findThroughputOffer(ctx, databaseID, containerID, operation)
 	return response, err
 }
@@ -256,6 +261,11 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
+	ctx, cancel, err := c.queryContext(ctx, operation)
+	if err != nil {
+		return nil, err
+	}
+	defer cancel()
 	current, offer, err := c.findThroughputOffer(ctx, databaseID, containerID, operation)
 	if err != nil {
 		return nil, err
@@ -336,7 +346,7 @@ func (p *ThroughputPoller) Done() bool {
 }
 
 // Poll reads the same offer by ID. Response charge includes submission and all polls.
-// Context cancellation leaves the poller resumable; other failures are terminal.
+// Context cancellation and transient service or transport failures leave the poller resumable.
 func (p *ThroughputPoller) Poll(ctx context.Context) (ThroughputResponse, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
@@ -352,7 +362,7 @@ func (p *ThroughputPoller) Poll(ctx context.Context) (ThroughputResponse, error)
 	native, err := p.poll(ctx)
 	if err != nil {
 		err = addQuerySetupCharge(err, p.result.Response)
-		if !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) {
+		if !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) && !transientThroughputPollError(err) {
 			p.done, p.err = true, err
 		} else {
 			var cosmosErr *Error
@@ -370,6 +380,19 @@ func (p *ThroughputPoller) Poll(ctx context.Context) (ThroughputResponse, error)
 	response.RequestCharge += p.result.RequestCharge
 	p.result, p.done = response, !native.pending
 	return response, nil
+}
+
+func transientThroughputPollError(err error) bool {
+	var cosmosErr *Error
+	if !errors.As(err, &cosmosErr) {
+		return false
+	}
+	switch cosmosErr.Code {
+	case CodeThrottled, CodeServiceUnavailable, CodeTransportFailure, CodeRequestTimeout, CodeClientOperationTimeout:
+		return true
+	default:
+		return false
+	}
 }
 
 // Result returns the terminal response, or an error if pending or terminally failed.

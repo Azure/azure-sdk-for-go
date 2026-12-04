@@ -189,6 +189,54 @@ func TestThroughputPollerTerminalFailureAndCancellation(t *testing.T) {
 	require.Same(t, err, again)
 }
 
+func TestThroughputPollerResumesAfterTransientReadFailure(t *testing.T) {
+	for _, tt := range []struct {
+		name   string
+		code   Code
+		status int
+	}{
+		{name: "throttled", code: CodeThrottled, status: 429},
+		{name: "service unavailable", code: CodeServiceUnavailable, status: 503},
+		{name: "transport failure", code: CodeTransportFailure, status: 503},
+		{name: "service timeout", code: CodeRequestTimeout, status: 408},
+		{name: "client timeout", code: CodeClientOperationTimeout, status: 408},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			calls := 0
+			poller := &ThroughputPoller{
+				result: ThroughputResponse{Response: Response{RequestCharge: 4}},
+				poll: func(context.Context) (managementResult, error) {
+					calls++
+					if calls == 1 {
+						return managementResult{}, &Error{Code: tt.code, StatusCode: tt.status, RequestCharge: 1}
+					}
+					return managementResult{
+						response: ItemResponse{Response: Response{RequestCharge: 2}},
+						body:     []byte(`{"content":{"offerThroughput":600}}`),
+					}, nil
+				},
+			}
+			_, err := poller.Poll(t.Context())
+			require.Error(t, err)
+			var cosmosErr *Error
+			require.ErrorAs(t, err, &cosmosErr)
+			require.Equal(t, float64(5), cosmosErr.RequestCharge)
+			require.False(t, poller.Done())
+			_, err = poller.Result()
+			require.ErrorContains(t, err, "pending")
+
+			response, err := poller.Poll(t.Context())
+			require.NoError(t, err)
+			require.Equal(t, 2, calls)
+			require.Equal(t, float64(7), response.RequestCharge)
+			require.NotNil(t, response.ThroughputProperties)
+			require.NotNil(t, response.ThroughputProperties.ManualThroughput)
+			require.Equal(t, uint64(600), *response.ThroughputProperties.ManualThroughput)
+			require.True(t, poller.Done())
+		})
+	}
+}
+
 func TestThroughputPollerPollUntilDoneAndDecodeFailure(t *testing.T) {
 	poller := &ThroughputPoller{poll: func(context.Context) (managementResult, error) {
 		return managementResult{body: []byte(`{"content":{"offerAutopilotSettings":{"maxThroughput":8000}}}`)}, nil

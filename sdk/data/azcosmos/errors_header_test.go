@@ -120,6 +120,7 @@ func TestNativeHeaderVersions(t *testing.T) {
 }
 
 func checkNativeSubStatusHeader(t *testing.T, name string) {
+	t.Helper()
 	header, err := os.ReadFile(name)
 	require.NoError(t, err)
 	// Strip comments before parsing so commented-out symbols cannot satisfy the inventory.

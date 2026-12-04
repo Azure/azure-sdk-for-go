@@ -132,6 +132,62 @@ func TestManagementNativeDatabasePagingAndThroughput(t *testing.T) {
 	require.Equal(t, 1, polls)
 }
 
+func TestManagementNativeThroughputUsesOneEndToEndTimeout(t *testing.T) {
+	for _, operation := range []string{"read", "begin-replace"} {
+		t.Run(operation, func(t *testing.T) {
+			var stages atomic.Int32
+			server := newMetadataServer(t, func(w http.ResponseWriter, r *http.Request) bool {
+				if r.URL.Path == "/" {
+					return false
+				}
+				var body string
+				switch r.URL.Path {
+				case "/dbs/db":
+					body = `{"id":"db","_rid":"db-rid"}`
+				case "/offers":
+					body = `{"Offers":[{"id":"offer-id","offerResourceId":"db-rid","offerVersion":"V2","content":{"offerThroughput":400}}],"_count":1}`
+				case "/offers/offer-id":
+					w.Header().Set("x-ms-offer-replace-pending", "true")
+					body = `{"id":"offer-id","content":{"offerThroughput":600}}`
+				default:
+					return false
+				}
+				stages.Add(1)
+				timer := time.NewTimer(700 * time.Millisecond)
+				defer timer.Stop()
+				select {
+				case <-r.Context().Done():
+					return true
+				case <-timer.C:
+				}
+				if r.Method == http.MethodPut {
+					w.WriteHeader(http.StatusAccepted)
+				}
+				_, _ = io.WriteString(w, body)
+				return true
+			})
+			client, err := NewClientWithKey(t.Context(), server.URL, mustKeyCredential(t), nil)
+			require.NoError(t, err)
+			t.Cleanup(func() { require.NoError(t, client.Close()) })
+			database, err := client.NewDatabase("db")
+			require.NoError(t, err)
+			timeout := 1200 * time.Millisecond
+			options := OperationOptions{EndToEndTimeout: &timeout}
+			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+			defer cancel()
+
+			if operation == "read" {
+				_, err = database.ReadThroughput(ctx, &ReadThroughputOptions{Operation: options})
+			} else {
+				_, err = database.BeginReplaceThroughput(ctx, ThroughputProperties{ManualThroughput: to(uint64(600))},
+					&BeginReplaceThroughputOptions{Operation: options})
+			}
+			require.ErrorIs(t, err, context.DeadlineExceeded)
+			require.GreaterOrEqual(t, stages.Load(), int32(2), "the budget must span resource lookup and offer discovery")
+		})
+	}
+}
+
 func TestManagementNativeContainerReplaceAndSharedThroughput(t *testing.T) {
 	var replacements atomic.Int32
 	server := newMetadataServer(t, func(w http.ResponseWriter, r *http.Request) bool {

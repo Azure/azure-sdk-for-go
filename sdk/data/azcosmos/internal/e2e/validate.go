@@ -21,9 +21,8 @@ import (
 //   - an active entry naming a Go test for a scenario whose declared profiles do not include any
 //     profile actually present in the catalog (a mapping drift signal).
 //
-// compiledTests should be every Go test function name actually discovered by `go test -list` for
-// the build under validation, not merely text that resembles a function declaration; see
-// ../../e2e's TestImplementationMapMatchesCompiledTests for how that set is obtained.
+// compiledTests must contain the test names listed by the current test binary, not a
+// source scan; see ../../e2e's TestImplementationMapMatchesCompiledTests.
 func Validate(catalog Catalog, implementations []Implementation, compiledTests map[string]bool) error {
 	var issues []string
 

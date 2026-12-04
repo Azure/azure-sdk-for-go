@@ -1,6 +1,11 @@
+<!--
+Copyright (c) Microsoft Corporation. All rights reserved.
+Licensed under the MIT License.
+-->
+
 # Azure Cosmos DB SDK for Go
 
-<!-- cSpell:ignore azsdk contoso failback itemdb libc PPAF PPCB rustc upserts -->
+<!-- cSpell:ignore azsdk contoso failback itemdb libc PPAF PPCB rustc upserts adrs -->
 
 ## Introduction
 
@@ -180,10 +185,19 @@ v2 replaces the v1 pure-Go implementation with a binding to the shared Rust Cosm
 routing, retries, session handling, failover behavior and query fan-out are consistent across the
 Cosmos DB SDKs.
 
+The [design documents](docs/README.md) record the architecture decision
+([ADR-0001](docs/adrs/0001-go-v2-on-rust-driver.md)) and the
+[FFI design specification](docs/specs/0001-go-v2-ffi-design.md): request flow, resource
+lifetimes, native distribution, and testing.
+
 ### Building with the driver
 
-This module requires **Go 1.27 or later** for concrete generic methods. Unlike the
-repository's usual two-release support policy, this provisional API does not support Go 1.26.
+This module requires **Go 1.27.0 or later**, matching the `go 1.27.0` directive in
+[`go.mod`](go.mod). Its `ContainerClient` methods declare their own type parameters, for example
+`CreateItem[T any]` and `NewQueryItemsPager[T any]`; this generic-method syntax requires Go 1.27.
+See the [build and compatibility design](docs/specs/0001-go-v2-ffi-design.md#customer-build-and-deployment)
+for the source declarations. Unlike the repository's usual two-release support policy, this
+provisional API does not support Go 1.26.
 Its `ci.yml` pins analysis compiler and linter versions. Repository-wide PR analysis
 honors those pins only while checking this module; other packages keep their existing tools.
 
@@ -264,6 +278,25 @@ a resource. Temporary native references are released, and operations continue re
 the driver so container recreation is not pinned to a stale reference. `NewDatabase` remains local.
 
 One limit applies to the driver-backed build today: v1's WebAssembly support does not carry over.
+
+## Logging
+
+V2 has no bridge from native driver logs to `azcore/log`. V1's HTTP request, response, retry,
+response-error, and query-engine log events are not emitted for V2 data-plane operations.
+V2 also does not emit azcore OpenTelemetry spans.
+
+The Go binding emits `azcosmos.EventDiagnostics` (`CosmosDiagnostics`) when copying native
+diagnostics fails, and `azcosmos.EventRouting` (`CosmosRouting`) for an unrecognized application
+region. These are not per-request transport or retry logs. To receive them, register a listener
+with `log.SetListener` and select events with `log.SetEvents` from
+`github.com/Azure/azure-sdk-for-go/sdk/azcore/log` before using SDK clients.
+
+For operation details, inspect `Response.Diagnostics` and `Error.Diagnostics` when present.
+`ClientOptions.DiagnosticsHandler` observes completed item calls, not every query, batch, or
+management operation; handlers must be safe for concurrent calls and handle nil diagnostics.
+These diagnostics do not automatically emit logs, metrics, or spans. See the
+[logging and telemetry design](docs/specs/0001-go-v2-ffi-design.md#logging-and-telemetry-emission)
+for the collection and emission responsibilities.
 
 ## Advanced availability
 

@@ -90,7 +90,7 @@ func TestManagementNativeDatabasePagingAndThroughput(t *testing.T) {
 	pager := client.NewQueryDatabasesPager(NewQuery("SELECT * FROM c"), &ManagementQueryOptions{
 		PageSizeHint: 1, Operation: OperationOptions{EndToEndTimeout: to(time.Second)},
 	})
-	defer pager.Close()
+	defer func() { require.NoError(t, pager.Close()) }()
 	first, err := pager.NextPage(ctx)
 	require.NoError(t, err)
 	require.Len(t, first.Items, 1)
@@ -115,6 +115,9 @@ func TestManagementNativeDatabasePagingAndThroughput(t *testing.T) {
 	require.NoError(t, resumed.Close())
 	database, err := client.NewDatabase("db")
 	require.NoError(t, err)
+	throughput, err := database.ReadThroughput(ctx, nil)
+	require.NoError(t, err)
+	require.Equal(t, &ThroughputProperties{ManualThroughput: to(uint64(400))}, throughput.ThroughputProperties)
 	poller, err := database.BeginReplaceThroughput(ctx, ThroughputProperties{ManualThroughput: to(uint64(600))}, &BeginReplaceThroughputOptions{IfMatchETag: to(azcore.ETag(`"offer-current"`))})
 	require.NoError(t, err)
 	require.False(t, poller.Done(), "HTTP 200 plus the pending header is not terminal success")

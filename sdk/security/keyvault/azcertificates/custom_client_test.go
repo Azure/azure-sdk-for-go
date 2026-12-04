@@ -71,12 +71,10 @@ func TestCreateCertificateRequestIncludesPlatformManaged(t *testing.T) {
 	client := &Client{vaultBaseUrl: "https://fakevault.vault.azure.net"}
 	parameters := CreateCertificateParameters{
 		CertificatePolicy: &CertificatePolicy{
-			IssuerParameters: &IssuerParameters{Name: to.Ptr("Self")},
 			PlatformManaged: &PlatformManaged{
-				CertificateUsage: to.Ptr("tls-server"),
+				CertificateUsage: to.Ptr("PublicTLSServerAuth"),
 				Metadata: map[string]any{
-					"issuer":       "internal-ca",
-					"rotationDays": 90,
+					"sans": map[string]any{"dns_names": []string{"sanitized.example.invalid"}},
 				},
 			},
 		},
@@ -93,12 +91,10 @@ func TestCreateCertificateRequestIncludesPlatformManaged(t *testing.T) {
 	require.NoError(t, err)
 	require.JSONEq(t, `{
 		"policy": {
-			"issuer": {"name": "Self"},
 			"platformManaged": {
-				"certificateUsage": "tls-server",
+				"certificateUsage": "PublicTLSServerAuth",
 				"metadata": {
-					"issuer": "internal-ca",
-					"rotationDays": 90
+					"sans": {"dns_names": ["sanitized.example.invalid"]}
 				}
 			}
 		}

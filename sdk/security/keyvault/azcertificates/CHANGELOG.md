@@ -5,11 +5,14 @@
 ## 1.6.0 (2026-10-27)
 ### Features Added
 
-* Added support for service API version `2026-04-01`, which is now the default, and for explicitly selecting it via `serviceVersion`.
+* Added support for service API version `2026-04-01`, which is now the default. To override it, set `ClientOptions.APIVersion`.
 
 ### Breaking Changes
 
-* Removed `NewPlatformManaged`, which was introduced in `1.5.1-beta.1`. Use a `PlatformManaged` struct literal instead.
+* Only callers upgrading from `1.5.1-beta.1` are affected: replace
+  `azcertificates.NewPlatformManaged(usage, metadata)` with
+  `&azcertificates.PlatformManaged{CertificateUsage: to.Ptr(usage), Metadata: metadata}`
+  (`to` is `github.com/Azure/azure-sdk-for-go/sdk/azcore/to`).
 
 ## 1.5.1-beta.1 (2026-06-04)
 

@@ -608,7 +608,25 @@ hexadecimal case and trailing zero bytes; adjacent half-open intervals do not ov
 `FeedRange.String()` and `ParseFeedRange` use the driver's opaque representation, which preserves
 EPK bounds, not logical partition-key identity. Equal bounds denote one EPK, not an empty interval.
 The copied values own no native handles and remain valid after the discovery client is closed.
-Range-scoped query and change-feed reads are not available yet.
+
+`NewFeedScopeForFeedRange` reads one EPK interval of a query or change feed. A feed-range scope and
+a logical partition-key scope are mutually exclusive: a request carries one or the other, even
+when the two are equivalent. Use the partition-key scope (including hierarchical prefixes) to read a
+logical key. A feed range returned for a complete partition key is a single EPK point, which the
+native driver does not read, so scope a point read by the original key instead.
+
+Range-scoped reads need the exact matching native 0.4.0 header and library, so they work only with
+the `azcosmos_native_preview` build. The default v0.3.0 build and builds without the native driver
+return an error from the first `NextPage` instead of reading the whole container. Bounds are copied
+into C-owned counted strings that stay alive only through the synchronous native submit.
+
+Continuation tokens do not record their feed range. Store one opaque token per range and resume it
+with the same container, query, scope, mode, and start position; Go cannot detect a mismatch, and
+the token of one range must not be used for another. The native cursor continues across physical
+range splits. Range scopes have not been validated against merges, a live service, or published
+native artifacts. The scripted tests cover bound binding, clipping to the requested interval,
+resume, split, and cancellation against a local Linux amd64 candidate; the emulator test needs an
+emulator with several physical ranges.
 
 ### Running the end-to-end tests
 

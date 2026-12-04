@@ -63,6 +63,27 @@ func (q Query) body() ([]byte, error) {
 type FeedScope struct {
 	partitionKey  PartitionKey
 	fullContainer bool
+	feedRange     FeedRange
+	rangeScope    bool
+}
+
+// NewFeedScopeForFeedRange targets exactly the supplied effective-partition-key interval.
+// It requires the unpublished native feed-range extension and an azcosmos_native_preview build;
+// other builds return an error when the pager first reads rather than widening the read.
+// Checkpoints do not record the range, so resume with the same container, query or change-feed
+// mode, start position and feed range.
+func NewFeedScopeForFeedRange(feedRange FeedRange) FeedScope {
+	return FeedScope{feedRange: feedRange, rangeScope: true}
+}
+
+func (s FeedScope) validate() error {
+	if s.rangeScope {
+		return s.feedRange.validate()
+	}
+	if !s.fullContainer {
+		return validateItemArguments(s.partitionKey)
+	}
+	return nil
 }
 
 // NewFeedScopeForPartitionKey targets one logical partition or a hierarchical key prefix.

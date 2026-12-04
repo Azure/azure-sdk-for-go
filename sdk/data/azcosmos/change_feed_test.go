@@ -75,6 +75,31 @@ func TestChangeFeedStartAndScopeContracts(t *testing.T) {
 	}
 }
 
+func TestFeedRangeScopeIsCarriedIntoRequests(t *testing.T) {
+	value, err := NewFeedRange("40", "80")
+	require.NoError(t, err)
+	scope := NewFeedScopeForFeedRange(value)
+
+	feed, err := newChangeFeedRequest(scope, NewChangeFeedStartFromBeginning(), nil)
+	require.NoError(t, err)
+	require.True(t, feed.rangeScope)
+	require.Equal(t, value, feed.feedRange)
+	require.False(t, feed.fullContainer)
+
+	query, err := newQueryRequest(NewQuery("SELECT * FROM c"), scope, nil)
+	require.NoError(t, err)
+	require.True(t, query.rangeScope)
+	require.Equal(t, value, query.feedRange)
+	require.False(t, query.fullContainer)
+
+	for _, other := range []FeedScope{NewFeedScopeForFullContainer(), NewFeedScopeForPartitionKey(NewPartitionKeyString("a"))} {
+		feed, err = newChangeFeedRequest(other, NewChangeFeedStartFromBeginning(), nil)
+		require.NoError(t, err)
+		require.False(t, feed.rangeScope)
+		require.Zero(t, feed.feedRange)
+	}
+}
+
 func TestChangeFeedPagerArgumentAndLifetimeOrdering(t *testing.T) {
 	container := newTestContainer(t)
 	require.NoError(t, container.database.client.Close())
@@ -89,6 +114,7 @@ func TestChangeFeedPagerArgumentAndLifetimeOrdering(t *testing.T) {
 		message string
 	}{
 		{"empty scope", FeedScope{}, now, nil, "partition key"},
+		{"zero feed range", NewFeedScopeForFeedRange(FeedRange{}), now, nil, "feed range"},
 		{"unset start", scope, ChangeFeedStartFrom{}, nil, "explicit start"},
 		{"unset resume start", scope, ChangeFeedStartFrom{}, &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: "resume"}}, "explicit start"},
 		{"invalid start", scope, ChangeFeedStartFrom{kind: 4}, nil, "explicit start"},

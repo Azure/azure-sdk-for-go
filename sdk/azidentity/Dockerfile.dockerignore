@@ -1,0 +1,11 @@
+# Paths are relative to the sdk build context, not to this file.
+**
+!azidentity
+!azidentity/**
+!azcore
+!azcore/**
+!internal
+!internal/**
+azidentity/sshkey*
+azidentity/k8s.yaml
+**/*.exe

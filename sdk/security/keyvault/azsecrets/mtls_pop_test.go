@@ -5,8 +5,13 @@ package azsecrets_test
 
 import (
 	"context"
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"
 	"crypto/tls"
+	"crypto/x509"
 	"io"
+	"math/big"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -34,6 +39,18 @@ func TestClientMTLSPoPCAE(t *testing.T) {
 		pop    bool
 	}
 	const claims = "testing1"
+	var certs [2]tls.Certificate
+	for i := range certs {
+		key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+		require.NoError(t, err)
+		leaf := &x509.Certificate{
+			SerialNumber: big.NewInt(int64(i + 1)), NotBefore: time.Now().Add(-time.Hour), NotAfter: time.Now().Add(time.Hour),
+			KeyUsage: x509.KeyUsageDigitalSignature, ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageClientAuth},
+		}
+		der, err := x509.CreateCertificate(rand.Reader, leaf, leaf, &key.PublicKey, key)
+		require.NoError(t, err)
+		certs[i] = tls.Certificate{Certificate: [][]byte{der}, PrivateKey: key}
+	}
 	for _, tc := range []struct {
 		name, initial, onClaims string
 		want                    []acquisition
@@ -56,7 +73,10 @@ func TestClientMTLSPoPCAE(t *testing.T) {
 					w.WriteHeader(http.StatusUnauthorized)
 					return
 				}
-				assert.LessOrEqual(t, n, int32(3))
+				if !assert.LessOrEqual(t, n, int32(3)) {
+					w.WriteHeader(http.StatusBadRequest)
+					return
+				}
 				token := "initial"
 				mode := tc.initial
 				if n == 3 {
@@ -65,7 +85,9 @@ func TestClientMTLSPoPCAE(t *testing.T) {
 				if mode == "bound" {
 					assert.Equal(t, "mtls_pop "+token, r.Header.Get("Authorization"))
 					assert.Equal(t, []string{"true"}, r.Header.Values("x-ms-tokenboundauth"))
-					assert.Len(t, r.TLS.PeerCertificates, 1)
+					if assert.Len(t, r.TLS.PeerCertificates, 1) {
+						assert.Equal(t, certs[n-2].Certificate[0], r.TLS.PeerCertificates[0].Raw)
+					}
 				} else {
 					assert.Equal(t, "Bearer "+token, r.Header.Get("Authorization"))
 					assert.Empty(t, r.Header.Values("x-ms-tokenboundauth"))
@@ -102,7 +124,10 @@ func TestClientMTLSPoPCAE(t *testing.T) {
 				}
 				token := azcore.AccessToken{Token: value, ExpiresOn: time.Now().Add(time.Hour)}
 				if mode == "bound" {
-					token.BindingCertificate = &server.TLS.Certificates[0]
+					token.BindingCertificate = &certs[0]
+					if tro.Claims != "" {
+						token.BindingCertificate = &certs[1]
+					}
 				}
 				return token, nil
 			})

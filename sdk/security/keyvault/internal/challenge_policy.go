@@ -202,7 +202,7 @@ func parseTenant(authority string) string {
 // parseChallengeParams reads the first Bearer challenge without treating commas or
 // spaces in quoted values as separators. Key Vault also sends whitespace-only
 // separators between parameters in older challenges.
-func parseChallengeParams(header string) (map[string]string, error) {
+func parseChallengeParams(header string) (map[string]string, string, error) {
 	const separators = ", \t"
 	// Some older clients and fixtures wrap the entire Bearer field in quotes.
 	header = strings.TrimSpace(header)
@@ -215,20 +215,21 @@ func parseChallengeParams(header string) (map[string]string, error) {
 	for {
 		header = strings.TrimLeft(header, separators)
 		if header == "" {
-			return params, nil
+			return params, "", nil
 		}
+		remaining := header
 		end := strings.IndexAny(header, "="+separators)
 		if end < 0 {
 			end = len(header)
 		}
 		if end == 0 {
-			return nil, errors.New("invalid WWW-Authenticate parameter name")
+			return nil, "", errors.New("invalid WWW-Authenticate parameter name")
 		}
 		name := header[:end]
 		header = strings.TrimLeft(header[end:], " \t")
 		if !strings.HasPrefix(header, "=") {
 			if bearer && (params["scope"] != "" || params["resource"] != "") {
-				return params, nil // don't mix parameters from different schemes
+				return params, remaining, nil
 			}
 			clear(params)
 			bearer = strings.EqualFold(name, "Bearer")
@@ -250,11 +251,11 @@ func parseChallengeParams(header string) (map[string]string, error) {
 				b.WriteByte(header[i])
 			}
 			if i == len(header) {
-				return nil, errors.New("unterminated quoted WWW-Authenticate parameter")
+				return nil, "", errors.New("unterminated quoted WWW-Authenticate parameter")
 			}
 			value, header = b.String(), header[i+1:]
 			if header != "" && !strings.ContainsRune(separators, rune(header[0])) {
-				return nil, errors.New("invalid WWW-Authenticate parameter separator")
+				return nil, "", errors.New("invalid WWW-Authenticate parameter separator")
 			}
 		} else {
 			end = strings.IndexAny(header, separators)
@@ -280,40 +281,51 @@ func (k *keyVaultAuthorizer) updateTokenRequestOptions(resp *http.Response, req 
 	// Format is "Bearer authorization=\"<site>\" resource=\"<site>\"" OR
 	// "Bearer authorization=\"<site>\" scope=\"<site>\" resource=\"<resource>\""
 	var vals map[string]string
+	var scope string
+	var matchErr error
+	// Prefer a vault-matching challenge even for clients that allow other
+	// resources. Never take the tenant from one challenge and the scope from another.
+fields:
 	for _, h := range headers {
-		var err error
-		vals, err = parseChallengeParams(h)
-		if err != nil {
-			return err
+		for h != "" {
+			params, rest, err := parseChallengeParams(h)
+			if err != nil {
+				return err
+			}
+			h = rest
+			candidate, ok := params["scope"]
+			if !ok {
+				candidate = params["resource"]
+			}
+			if candidate == "" {
+				continue
+			}
+			u, err := url.Parse(candidate)
+			if err == nil && strings.HasSuffix(req.URL.Host, "."+u.Host) {
+				scope, vals, matchErr = candidate, params, nil
+				break fields
+			}
+			if vals == nil {
+				scope, vals = candidate, params
+				if err != nil {
+					matchErr = fmt.Errorf("invalid challenge resource %q: %v", candidate, err)
+				} else {
+					matchErr = fmt.Errorf(challengeMatchError, candidate)
+				}
+			}
 		}
-		if vals["scope"] != "" || vals["resource"] != "" {
-			break
-		}
-	}
-
-	scope := ""
-	if v, ok := vals["scope"]; ok {
-		scope = v
-	} else if v, ok := vals["resource"]; ok {
-		scope = v
 	}
 	if scope == "" {
 		return errors.New("could not find a valid resource in the WWW-Authenticate header")
 	}
-	if k.verifyChallengeResource {
-		// the challenge resource's host must match the requested vault's host
-		parsed, err := url.Parse(scope)
-		if err != nil {
-			return fmt.Errorf("invalid challenge resource %q: %v", scope, err)
-		}
-		if !strings.HasSuffix(req.URL.Host, "."+parsed.Host) {
-			return fmt.Errorf(challengeMatchError, scope)
-		}
+	if k.verifyChallengeResource && matchErr != nil {
+		return matchErr
 	}
 	if !strings.HasSuffix(scope, "/.default") {
 		scope += "/.default"
 	}
 	authority, ok := vals["authorization"]
+	canonical := ok
 	if !ok {
 		authority, ok = vals["authorization_uri"]
 	}
@@ -321,6 +333,14 @@ func (k *keyVaultAuthorizer) updateTokenRequestOptions(resp *http.Response, req 
 	// Scope-only challenges keep the existing credential-default tenant behavior.
 	if ok && tenant == "" {
 		return errors.New("could not find a valid tenant in the WWW-Authenticate authorization URI")
+	}
+	if !canonical {
+		// These authorization endpoints describe the sign-in audience, not the
+		// vault's tenant. Keep the tenant selection with the credential.
+		switch strings.ToLower(tenant) {
+		case "common", "organizations", "consumers":
+			tenant = ""
+		}
 	}
 	k.setTokenRequestOptions(policy.TokenRequestOptions{
 		TenantID: tenant,

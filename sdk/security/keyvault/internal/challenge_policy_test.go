@@ -383,12 +383,12 @@ func TestParseChallengeParams(t *testing.T) {
 		`Bearer realm="region, \"west\"" scope=a=b`,
 		`realm="region, \"west\"",scope=a=b`,
 	} {
-		got, err := parseChallengeParams(header)
+		got, _, err := parseChallengeParams(header)
 		require.NoError(t, err)
 		require.Equal(t, map[string]string{"realm": `region, "west"`, "scope": "a=b"}, got)
 	}
 	for _, header := range []string{`Bearer scope="unfinished`, `Bearer scope="unfinished\`, `Bearer scope="a"resource=b`, `Bearer scope=a,=value`} {
-		_, err := parseChallengeParams(header)
+		_, _, err := parseChallengeParams(header)
 		require.Error(t, err, header)
 	}
 }
@@ -411,6 +411,46 @@ func TestChallengePolicy_MissingTenant(t *testing.T) {
 	res.Header["Www-Authenticate"] = []string{`Bearer realm="other"`, `Bearer authorization_uri="https://login.example/next",resource="https://vault.azure.net"`}
 	require.NoError(t, k.updateTokenRequestOptions(res, req))
 	assert.Equal(t, policy.TokenRequestOptions{Scopes: previous.Scopes, TenantID: "next"}, k.getTokenRequestOptions())
+}
+
+func TestChallengePolicy_SelectsVaultChallenge(t *testing.T) {
+	const tenant = "vault-tenant"
+	const gateway = `Bearer realm="gateway, west", scope="read"`
+	const vault = `Bearer authorization_uri="https://login.example/` + tenant + `", resource="https://vault.azure.net"`
+	const scope = "https://vault.azure.net/.default"
+	req, err := http.NewRequest(http.MethodGet, "https://test.vault.azure.net", nil)
+	require.NoError(t, err)
+	for _, verify := range []bool{true, false} {
+		for _, fields := range [][]string{{gateway + ", " + vault}, {gateway, vault}, {vault, gateway}} {
+			k := keyVaultAuthorizer{verifyChallengeResource: verify}
+			res := &http.Response{Header: http.Header{"Www-Authenticate": fields}}
+			require.NoError(t, k.updateTokenRequestOptions(res, req))
+			require.Equal(t, policy.TokenRequestOptions{Scopes: []string{scope}, TenantID: tenant}, k.getTokenRequestOptions())
+		}
+		k := keyVaultAuthorizer{verifyChallengeResource: verify}
+		res := &http.Response{Header: http.Header{"Www-Authenticate": {
+			`Bearer authorization="https://login.example/gateway", resource="https://gateway.example"`,
+			`Bearer scope="https://vault.azure.net/.default"`,
+		}}}
+		require.NoError(t, k.updateTokenRequestOptions(res, req))
+		require.Equal(t, policy.TokenRequestOptions{Scopes: []string{scope}}, k.getTokenRequestOptions())
+	}
+}
+
+func TestChallengePolicy_TenantNeutralAlias(t *testing.T) {
+	req, err := http.NewRequest(http.MethodGet, "https://test.vault.azure.net", nil)
+	require.NoError(t, err)
+	for _, tc := range []struct{ parameter, segment, want string }{
+		{"authorization_uri", "common", ""}, {"authorization_uri", "Common", ""},
+		{"authorization_uri", "organizations", ""}, {"authorization_uri", "consumers", ""},
+		{"authorization_uri", "vault-tenant", "vault-tenant"}, {"authorization", "common", "common"},
+	} {
+		k := keyVaultAuthorizer{verifyChallengeResource: true}
+		res := &http.Response{Header: make(http.Header)}
+		res.Header.Set("WWW-Authenticate", fmt.Sprintf(`Bearer %s="https://login.microsoftonline.com/%s/oauth2/authorize", resource="https://vault.azure.net"`, tc.parameter, tc.segment))
+		require.NoError(t, k.updateTokenRequestOptions(res, req))
+		require.Equal(t, tc.want, k.getTokenRequestOptions().TenantID)
+	}
 }
 
 func TestChallengePolicy_ConcurrentRequests(t *testing.T) {

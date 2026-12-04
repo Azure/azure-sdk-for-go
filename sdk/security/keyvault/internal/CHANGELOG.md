@@ -22,7 +22,9 @@
 
 - The challenge policy accepts comma-separated authentication parameters with or without
   whitespace, recognizes `authorization_uri` as an alternative to `authorization`, and
-  extracts the tenant from `/dstsv2/{tenant}` authorities.
+  extracts the tenant from `/dstsv2/{tenant}` authorities. When several challenges are
+  present, it prefers the one for the requested vault. Tenant-neutral `authorization_uri`
+  endpoints leave tenant selection to the credential.
 
 ### Other Changes
 

@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v11"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v12"
 	"log"
 )
 
-// Generated from example definition: 2026-08-15-preview/ExternalCacheConnections_CreateOrUpdate.json
+// Generated from example definition: 2026-09-15-preview/ExternalCacheConnections_CreateOrUpdate.json
 func ExampleExternalCacheConnectionsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -66,7 +66,7 @@ func ExampleExternalCacheConnectionsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalCacheConnections_Delete.json
+// Generated from example definition: 2026-09-15-preview/ExternalCacheConnections_Delete.json
 func ExampleExternalCacheConnectionsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -87,7 +87,7 @@ func ExampleExternalCacheConnectionsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalCacheConnections_Update.json
+// Generated from example definition: 2026-09-15-preview/ExternalCacheConnections_Update.json
 func ExampleExternalCacheConnectionsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -140,7 +140,7 @@ func ExampleExternalCacheConnectionsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalCacheConnections_Get.json
+// Generated from example definition: 2026-09-15-preview/ExternalCacheConnections_Get.json
 func ExampleExternalCacheConnectionsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -182,7 +182,7 @@ func ExampleExternalCacheConnectionsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalCacheConnections_ListByResourceGroup.json
+// Generated from example definition: 2026-09-15-preview/ExternalCacheConnections_ListByResourceGroup.json
 func ExampleExternalCacheConnectionsClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -233,7 +233,7 @@ func ExampleExternalCacheConnectionsClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalCacheConnections_ListBySubscription.json
+// Generated from example definition: 2026-09-15-preview/ExternalCacheConnections_ListBySubscription.json
 func ExampleExternalCacheConnectionsClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

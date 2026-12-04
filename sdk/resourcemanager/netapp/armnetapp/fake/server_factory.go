@@ -117,9 +117,6 @@ type ServerFactory struct {
 	// SnapshotsServer contains the fakes for client SnapshotsClient
 	SnapshotsServer SnapshotsServer
 
-	// SubvolumesServer contains the fakes for client SubvolumesClient
-	SubvolumesServer SubvolumesServer
-
 	// VolumeGroupsServer contains the fakes for client VolumeGroupsClient
 	VolumeGroupsServer VolumeGroupsServer
 
@@ -178,7 +175,6 @@ type ServerFactoryTransport struct {
 	trSVMPeersServer                   *SVMPeersServerTransport
 	trSnapshotPoliciesServer           *SnapshotPoliciesServerTransport
 	trSnapshotsServer                  *SnapshotsServerTransport
-	trSubvolumesServer                 *SubvolumesServerTransport
 	trVolumeGroupsServer               *VolumeGroupsServerTransport
 	trVolumeQuotaRulesServer           *VolumeQuotaRulesServerTransport
 	trVolumesServer                    *VolumesServerTransport
@@ -343,9 +339,6 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "SnapshotsClient":
 		initServer(&s.trMu, &s.trSnapshotsServer, func() *SnapshotsServerTransport { return NewSnapshotsServerTransport(&s.srv.SnapshotsServer) })
 		resp, err = s.trSnapshotsServer.Do(req)
-	case "SubvolumesClient":
-		initServer(&s.trMu, &s.trSubvolumesServer, func() *SubvolumesServerTransport { return NewSubvolumesServerTransport(&s.srv.SubvolumesServer) })
-		resp, err = s.trSubvolumesServer.Do(req)
 	case "VolumeGroupsClient":
 		initServer(&s.trMu, &s.trVolumeGroupsServer, func() *VolumeGroupsServerTransport { return NewVolumeGroupsServerTransport(&s.srv.VolumeGroupsServer) })
 		resp, err = s.trVolumeGroupsServer.Do(req)

@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v11"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v12"
 	"log"
 )
 
-// Generated from example definition: 2026-08-15-preview/ExternalClusters_CreateOrUpdate.json
+// Generated from example definition: 2026-09-15-preview/ExternalClusters_CreateOrUpdate.json
 func ExampleExternalClustersClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -84,7 +84,7 @@ func ExampleExternalClustersClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalClusters_Delete.json
+// Generated from example definition: 2026-09-15-preview/ExternalClusters_Delete.json
 func ExampleExternalClustersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -105,7 +105,7 @@ func ExampleExternalClustersClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalClusters_Update.json
+// Generated from example definition: 2026-09-15-preview/ExternalClusters_Update.json
 func ExampleExternalClustersClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -160,7 +160,7 @@ func ExampleExternalClustersClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalClusters_Get.json
+// Generated from example definition: 2026-09-15-preview/ExternalClusters_Get.json
 func ExampleExternalClustersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -209,7 +209,7 @@ func ExampleExternalClustersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalClusters_ListByResourceGroup.json
+// Generated from example definition: 2026-09-15-preview/ExternalClusters_ListByResourceGroup.json
 func ExampleExternalClustersClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -293,7 +293,7 @@ func ExampleExternalClustersClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalClusters_ListBySubscription.json
+// Generated from example definition: 2026-09-15-preview/ExternalClusters_ListBySubscription.json
 func ExampleExternalClustersClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

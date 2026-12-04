@@ -303,14 +303,6 @@ func (c *ClientFactory) NewSnapshotsClient() *SnapshotsClient {
 	}
 }
 
-// NewSubvolumesClient creates a new instance of SubvolumesClient.
-func (c *ClientFactory) NewSubvolumesClient() *SubvolumesClient {
-	return &SubvolumesClient{
-		subscriptionID: c.subscriptionID,
-		internal:       c.internal,
-	}
-}
-
 // NewVolumeGroupsClient creates a new instance of VolumeGroupsClient.
 func (c *ClientFactory) NewVolumeGroupsClient() *VolumeGroupsClient {
 	return &VolumeGroupsClient{

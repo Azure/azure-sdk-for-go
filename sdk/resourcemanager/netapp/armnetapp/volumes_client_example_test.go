@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v11"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v12"
 	"log"
 )
 
-// Generated from example definition: 2026-08-15-preview/Volumes_AuthorizeExternalReplication.json
+// Generated from example definition: 2026-09-15-preview/Volumes_AuthorizeExternalReplication.json
 func ExampleVolumesClient_BeginAuthorizeExternalReplication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -43,7 +43,7 @@ func ExampleVolumesClient_BeginAuthorizeExternalReplication() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_AuthorizeReplication.json
+// Generated from example definition: 2026-09-15-preview/Volumes_AuthorizeReplication.json
 func ExampleVolumesClient_BeginAuthorizeReplication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -71,7 +71,7 @@ func ExampleVolumesClient_BeginAuthorizeReplication() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_BreakFileLocks.json
+// Generated from example definition: 2026-09-15-preview/Volumes_BreakFileLocks.json
 func ExampleVolumesClient_BeginBreakFileLocks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -101,7 +101,7 @@ func ExampleVolumesClient_BeginBreakFileLocks() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_BreakReplication.json
+// Generated from example definition: 2026-09-15-preview/Volumes_BreakReplication.json
 func ExampleVolumesClient_BeginBreakReplication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -130,7 +130,7 @@ func ExampleVolumesClient_BeginBreakReplication() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_CreateOrUpdate.json
+// Generated from example definition: 2026-09-15-preview/Volumes_CreateOrUpdate.json
 func ExampleVolumesClient_BeginCreateOrUpdate_volumesCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -188,7 +188,7 @@ func ExampleVolumesClient_BeginCreateOrUpdate_volumesCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_CreateOrUpdate_SMB.json
+// Generated from example definition: 2026-09-15-preview/Volumes_CreateOrUpdate_SMB.json
 func ExampleVolumesClient_BeginCreateOrUpdate_volumesCreateOrUpdateSmb() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -254,7 +254,7 @@ func ExampleVolumesClient_BeginCreateOrUpdate_volumesCreateOrUpdateSmb() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_Delete.json
+// Generated from example definition: 2026-09-15-preview/Volumes_Delete.json
 func ExampleVolumesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -275,7 +275,7 @@ func ExampleVolumesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_DeleteReplication.json
+// Generated from example definition: 2026-09-15-preview/Volumes_DeleteReplication.json
 func ExampleVolumesClient_BeginDeleteReplication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -301,7 +301,7 @@ func ExampleVolumesClient_BeginDeleteReplication() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_FinalizeExternalReplication.json
+// Generated from example definition: 2026-09-15-preview/Volumes_FinalizeExternalReplication.json
 func ExampleVolumesClient_BeginFinalizeExternalReplication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -322,7 +322,7 @@ func ExampleVolumesClient_BeginFinalizeExternalReplication() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_FinalizeRelocation.json
+// Generated from example definition: 2026-09-15-preview/Volumes_FinalizeRelocation.json
 func ExampleVolumesClient_BeginFinalizeRelocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -348,7 +348,7 @@ func ExampleVolumesClient_BeginFinalizeRelocation() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/GroupIdListForLDAPUser.json
+// Generated from example definition: 2026-09-15-preview/GroupIdListForLDAPUser.json
 func ExampleVolumesClient_BeginListGetGroupIDListForLdapUser() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -382,7 +382,7 @@ func ExampleVolumesClient_BeginListGetGroupIDListForLdapUser() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ListQuotaReport.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ListQuotaReport.json
 func ExampleVolumesClient_BeginListQuotaReport() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -430,7 +430,7 @@ func ExampleVolumesClient_BeginListQuotaReport() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_PeerExternalCluster.json
+// Generated from example definition: 2026-09-15-preview/Volumes_PeerExternalCluster.json
 func ExampleVolumesClient_BeginPeerExternalCluster() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -471,7 +471,7 @@ func ExampleVolumesClient_BeginPeerExternalCluster() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_PerformReplicationTransfer.json
+// Generated from example definition: 2026-09-15-preview/Volumes_PerformReplicationTransfer.json
 func ExampleVolumesClient_BeginPerformReplicationTransfer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -492,7 +492,7 @@ func ExampleVolumesClient_BeginPerformReplicationTransfer() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_PoolChange.json
+// Generated from example definition: 2026-09-15-preview/Volumes_PoolChange.json
 func ExampleVolumesClient_BeginPoolChange() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -520,7 +520,7 @@ func ExampleVolumesClient_BeginPoolChange() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_PopulateAvailabilityZones.json
+// Generated from example definition: 2026-09-15-preview/Volumes_PopulateAvailabilityZones.json
 func ExampleVolumesClient_BeginPopulateAvailabilityZone() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -564,7 +564,7 @@ func ExampleVolumesClient_BeginPopulateAvailabilityZone() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ReInitializeReplication.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ReInitializeReplication.json
 func ExampleVolumesClient_BeginReInitializeReplication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -590,7 +590,7 @@ func ExampleVolumesClient_BeginReInitializeReplication() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ReestablishReplication.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ReestablishReplication.json
 func ExampleVolumesClient_BeginReestablishReplication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -613,7 +613,7 @@ func ExampleVolumesClient_BeginReestablishReplication() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_Relocate.json
+// Generated from example definition: 2026-09-15-preview/Volumes_Relocate.json
 func ExampleVolumesClient_BeginRelocate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -640,7 +640,7 @@ func ExampleVolumesClient_BeginRelocate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ResetCifsPassword.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ResetCifsPassword.json
 func ExampleVolumesClient_BeginResetCifsPassword() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -661,7 +661,7 @@ func ExampleVolumesClient_BeginResetCifsPassword() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ResyncReplication.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ResyncReplication.json
 func ExampleVolumesClient_BeginResyncReplication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -687,7 +687,7 @@ func ExampleVolumesClient_BeginResyncReplication() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_Revert.json
+// Generated from example definition: 2026-09-15-preview/Volumes_Revert.json
 func ExampleVolumesClient_BeginRevert() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -715,7 +715,7 @@ func ExampleVolumesClient_BeginRevert() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_RevertRelocation.json
+// Generated from example definition: 2026-09-15-preview/Volumes_RevertRelocation.json
 func ExampleVolumesClient_BeginRevertRelocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -741,7 +741,7 @@ func ExampleVolumesClient_BeginRevertRelocation() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_SplitClone.json
+// Generated from example definition: 2026-09-15-preview/Volumes_SplitClone.json
 func ExampleVolumesClient_BeginSplitCloneFromParent() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -787,7 +787,7 @@ func ExampleVolumesClient_BeginSplitCloneFromParent() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_Update.json
+// Generated from example definition: 2026-09-15-preview/Volumes_Update.json
 func ExampleVolumesClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -847,7 +847,7 @@ func ExampleVolumesClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ExtraLargeVolumes_Get.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ExtraLargeVolumes_Get.json
 func ExampleVolumesClient_Get_volumesExtralargeVolumeGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -892,7 +892,7 @@ func ExampleVolumesClient_Get_volumesExtralargeVolumeGet() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_Get.json
+// Generated from example definition: 2026-09-15-preview/Volumes_Get.json
 func ExampleVolumesClient_Get_volumesGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -936,7 +936,7 @@ func ExampleVolumesClient_Get_volumesGet() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ExtraLargeVolumes_List.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ExtraLargeVolumes_List.json
 func ExampleVolumesClient_NewListPager_volumesExtralargeVolumeList() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -990,7 +990,7 @@ func ExampleVolumesClient_NewListPager_volumesExtralargeVolumeList() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_List.json
+// Generated from example definition: 2026-09-15-preview/Volumes_List.json
 func ExampleVolumesClient_NewListPager_volumesList() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1043,7 +1043,7 @@ func ExampleVolumesClient_NewListPager_volumesList() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ListReplications.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ListReplications.json
 func ExampleVolumesClient_NewListReplicationsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1085,7 +1085,7 @@ func ExampleVolumesClient_NewListReplicationsPager() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/Volumes_ReplicationStatus.json
+// Generated from example definition: 2026-09-15-preview/Volumes_ReplicationStatus.json
 func ExampleVolumesClient_ReplicationStatus() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

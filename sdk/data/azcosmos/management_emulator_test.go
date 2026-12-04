@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 )
@@ -216,4 +217,69 @@ func TestEmulatorOutOfBandContainerRecreationResolvesFreshIdentity(t *testing.T)
 	_, err = databaseB.CreateContainer(ctx, props, nil)
 	require.NoError(t, err)
 	createItem(containerA)
+}
+
+func TestEmulatorManagementPaginationReplaceAndThroughput(t *testing.T) {
+	client, _, _ := emulatorClientConfigured(t, nil, false)
+	ctx, cancel := context.WithTimeout(t.Context(), 90*time.Second)
+	defer cancel()
+	databaseID := uniqueItemID(t) + "-management"
+	manual := ThroughputProperties{ManualThroughput: to(uint64(400))}
+	// The pinned Rust emulator only provisions container offers. Database/shared throughput
+	// is covered by the scripted native HTTP tests.
+	_, err := client.CreateDatabase(ctx, DatabaseProperties{ID: databaseID}, nil)
+	require.NoError(t, err)
+	database, err := client.NewDatabase(databaseID)
+	require.NoError(t, err)
+	t.Cleanup(func() { _, _ = database.Delete(context.Background(), nil) })
+	for _, id := range []string{"unprovisioned", "dedicated"} {
+		options := &CreateContainerOptions{}
+		if id == "dedicated" {
+			options.Throughput = &manual
+		}
+		_, err := database.CreateContainer(ctx, ContainerProperties{ID: id, PartitionKeyDefinition: PartitionKeyDefinition{Paths: []string{"/pk"}}}, options)
+		require.NoError(t, err)
+	}
+	pager := database.NewQueryContainersPager(NewQuery("SELECT * FROM c"), &ManagementQueryOptions{PageSizeHint: 1})
+	defer func() { require.NoError(t, pager.Close()) }()
+	var ids []string
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		require.NoError(t, err)
+		for _, properties := range page.Items {
+			ids = append(ids, properties.ID)
+		}
+	}
+	require.ElementsMatch(t, []string{"unprovisioned", "dedicated"}, ids)
+	dbThroughput, err := database.ReadThroughput(ctx, nil)
+	require.NoError(t, err)
+	require.Nil(t, dbThroughput.ThroughputProperties)
+	unprovisioned, err := database.NewContainer(ctx, "unprovisioned")
+	require.NoError(t, err)
+	unprovisionedThroughput, err := unprovisioned.ReadThroughput(ctx, nil)
+	require.NoError(t, err)
+	require.Nil(t, unprovisionedThroughput.ThroughputProperties)
+	dedicated, err := database.NewContainer(ctx, "dedicated")
+	require.NoError(t, err)
+	dedicatedThroughput, err := dedicated.ReadThroughput(ctx, nil)
+	require.NoError(t, err)
+	require.Equal(t, &manual, dedicatedThroughput.ThroughputProperties)
+	response, err := dedicated.Read(ctx, nil)
+	require.NoError(t, err)
+	require.NotNil(t, response.ContainerProperties.ETag)
+	response.ContainerProperties.DefaultTimeToLive = to(int32(30))
+	_, err = dedicated.Replace(ctx, response.ContainerProperties, &ReplaceContainerOptions{IfMatchETag: response.ContainerProperties.ETag})
+	require.NoError(t, err)
+	response, err = dedicated.Read(ctx, nil)
+	require.NoError(t, err)
+	require.Equal(t, to(int32(30)), response.ContainerProperties.DefaultTimeToLive)
+	replacement := ThroughputProperties{ManualThroughput: to(uint64(600))}
+	poller, err := dedicated.BeginReplaceThroughput(ctx, replacement, nil)
+	require.NoError(t, err)
+	changed, err := poller.PollUntilDone(ctx, &PollUntilDoneOptions{Frequency: 10 * time.Millisecond})
+	require.NoError(t, err)
+	require.Equal(t, &replacement, changed.ThroughputProperties)
+	persisted, err := dedicated.ReadThroughput(ctx, nil)
+	require.NoError(t, err)
+	require.Equal(t, &replacement, persisted.ThroughputProperties)
 }

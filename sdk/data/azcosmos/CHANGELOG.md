@@ -11,6 +11,13 @@
   raw change envelopes with optional typed decoding, pollable idle pages, opaque
   checkpoint/resume tokens, and pager lifecycle through `Close` and
   `ContinuationToken(ctx)`. See [PR 27709](https://github.com/Azure/azure-sdk-for-go/pull/27709).
+* Added management paging, conditional container replacement, and manual/autoscale throughput
+  operations ([PR 28094](https://github.com/Azure/azure-sdk-for-go/pull/28094)).
+* Prepared the native ABI layer for the merged native driver 0.4.0 contract: typed creation
+  throughput options and value-based feed ranges with cursor request ABI version 2. The default
+  build still links the published native v0.3.0 driver. The `azcosmos_native_preview` build tag
+  selects the 0.4.0 header and needs a locally built matching library until the 0.4.0 platform
+  modules are published. See [PR 28100](https://github.com/Azure/azure-sdk-for-go/pull/28100).
 * Added `ContainerClient.NewReadManyItemsPager[T]` for reading many items by `ItemIdentity`
   (ID and partition key, including hierarchical prefixes), with an optional filter predicate.
   Duplicate identities are deduplicated, missing items are omitted, and result order is unspecified.

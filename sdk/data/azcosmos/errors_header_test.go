@@ -99,7 +99,28 @@ var nativeSubStatusMappings = []struct {
 }
 
 func TestNativeSubStatusHeaderDrift(t *testing.T) {
-	header, err := os.ReadFile("azurecosmosdriver.h")
+	for _, name := range []string{"azurecosmosdriver_legacy.h", "azurecosmosdriver_preview.h"} {
+		t.Run(name, func(t *testing.T) { checkNativeSubStatusHeader(t, name) })
+	}
+}
+
+// The default build must stay on the published driver pin, and the preview header must stay
+// on the unpublished ABI that the azcosmos_native_preview build targets.
+func TestNativeHeaderVersions(t *testing.T) {
+	for name, version := range map[string]string{
+		"azurecosmosdriver_legacy.h":  nativeDriverVersion,
+		"azurecosmosdriver_preview.h": "0.4.0",
+	} {
+		header, err := os.ReadFile(name)
+		require.NoError(t, err)
+		match := regexp.MustCompile(`#define AZURECOSMOSDRIVER_H_VERSION "([^"]+)"`).FindSubmatch(header)
+		require.Len(t, match, 2, "%s: cannot find AZURECOSMOSDRIVER_H_VERSION", name)
+		require.Equal(t, version, string(match[1]), name)
+	}
+}
+
+func checkNativeSubStatusHeader(t *testing.T, name string) {
+	header, err := os.ReadFile(name)
 	require.NoError(t, err)
 	// Strip comments before parsing so commented-out symbols cannot satisfy the inventory.
 	text := regexp.MustCompile(`(?s)/\*.*?\*/|//[^\n]*`).ReplaceAllString(string(header), "")

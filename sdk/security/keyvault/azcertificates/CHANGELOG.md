@@ -2,7 +2,7 @@
 
 <!-- cspell:ignore azcertificates francescomari -->
 
-## 1.6.0 (2026-10-27)
+## 1.6.0 (2026-12-04)
 ### Features Added
 
 * Added support for service API version `2026-04-01`, which is now the default. To override it, set `ClientOptions.APIVersion`.

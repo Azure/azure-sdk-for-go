@@ -182,39 +182,112 @@ func (k *keyVaultAuthorizer) authorizeOnChallenge(req *policy.Request, res *http
 	return authorizeWith(req, authNZ, k.tokenRequestOptions(req, k.getTokenRequestOptions()))
 }
 
-// parses Tenant ID from auth challenge
-// https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000
-func parseTenant(url string) string {
-	if url == "" {
+// The authority identifies the tenant at /{tenant} or /dstsv2/{tenant}.
+func parseTenant(authority string) string {
+	u, err := url.Parse(authority)
+	if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil {
 		return ""
 	}
-	parts := strings.Split(url, "/")
-	tenant := parts[3]
-	tenant = strings.ReplaceAll(tenant, ",", "")
+	tenant, rest, _ := strings.Cut(strings.TrimPrefix(u.EscapedPath(), "/"), "/")
+	if strings.EqualFold(tenant, "dstsv2") {
+		tenant, _, _ = strings.Cut(rest, "/")
+	}
+	tenant, err = url.PathUnescape(tenant)
+	if err != nil || strings.ContainsAny(tenant, `/\`) {
+		return ""
+	}
 	return tenant
+}
+
+// parseChallengeParams reads the first Bearer challenge without treating commas or
+// spaces in quoted values as separators. Key Vault also sends whitespace-only
+// separators between parameters in older challenges.
+func parseChallengeParams(header string) (map[string]string, error) {
+	const separators = ", \t"
+	// Some older clients and fixtures wrap the entire Bearer field in quotes.
+	header = strings.TrimSpace(header)
+	if len(header) > 8 && header[0] == '"' && header[len(header)-1] == '"' &&
+		strings.EqualFold(header[1:7], "Bearer") && (header[7] == ' ' || header[7] == '\t') {
+		header = header[1 : len(header)-1]
+	}
+	params := map[string]string{}
+	bearer := true // also accept legacy parameter-only challenges
+	for {
+		header = strings.TrimLeft(header, separators)
+		if header == "" {
+			return params, nil
+		}
+		end := strings.IndexAny(header, "="+separators)
+		if end < 0 {
+			end = len(header)
+		}
+		if end == 0 {
+			return nil, errors.New("invalid WWW-Authenticate parameter name")
+		}
+		name := header[:end]
+		header = strings.TrimLeft(header[end:], " \t")
+		if !strings.HasPrefix(header, "=") {
+			if bearer && (params["scope"] != "" || params["resource"] != "") {
+				return params, nil // don't mix parameters from different schemes
+			}
+			clear(params)
+			bearer = strings.EqualFold(name, "Bearer")
+			continue
+		}
+		header = strings.TrimLeft(header[1:], " \t")
+		var value string
+		if strings.HasPrefix(header, `"`) {
+			// RFC 9110 quoted-pair: a backslash quotes the next byte.
+			var b strings.Builder
+			i := 1
+			for ; i < len(header) && header[i] != '"'; i++ {
+				if header[i] == '\\' {
+					i++
+					if i == len(header) {
+						break
+					}
+				}
+				b.WriteByte(header[i])
+			}
+			if i == len(header) {
+				return nil, errors.New("unterminated quoted WWW-Authenticate parameter")
+			}
+			value, header = b.String(), header[i+1:]
+			if header != "" && !strings.ContainsRune(separators, rune(header[0])) {
+				return nil, errors.New("invalid WWW-Authenticate parameter separator")
+			}
+		} else {
+			end = strings.IndexAny(header, separators)
+			if end < 0 {
+				end = len(header)
+			}
+			value, header = header[:end], header[end:]
+		}
+		if bearer {
+			params[strings.ToLower(name)] = value
+		}
+	}
 }
 
 // updateTokenRequestOptions parses authentication parameters from Key Vault's challenge
 func (k *keyVaultAuthorizer) updateTokenRequestOptions(resp *http.Response, req *http.Request) error {
-	authHeader := resp.Header.Get("WWW-Authenticate")
-	if authHeader == "" {
+	headers := resp.Header.Values("WWW-Authenticate")
+	if len(headers) == 0 || (len(headers) == 1 && headers[0] == "") {
 		return errors.New("response has no WWW-Authenticate header for challenge authentication")
 	}
 
 	// Strip down to auth and resource
 	// Format is "Bearer authorization=\"<site>\" resource=\"<site>\"" OR
 	// "Bearer authorization=\"<site>\" scope=\"<site>\" resource=\"<resource>\""
-	authHeader = strings.ReplaceAll(authHeader, "Bearer ", "")
-
-	parts := strings.Split(authHeader, " ")
-
-	vals := map[string]string{}
-	for _, part := range parts {
-		subParts := strings.Split(part, "=")
-		if len(subParts) == 2 {
-			stripped := strings.ReplaceAll(subParts[1], "\"", "")
-			stripped = strings.TrimSuffix(stripped, ",")
-			vals[subParts[0]] = stripped
+	var vals map[string]string
+	for _, h := range headers {
+		var err error
+		vals, err = parseChallengeParams(h)
+		if err != nil {
+			return err
+		}
+		if vals["scope"] != "" || vals["resource"] != "" {
+			break
 		}
 	}
 
@@ -240,8 +313,17 @@ func (k *keyVaultAuthorizer) updateTokenRequestOptions(resp *http.Response, req 
 	if !strings.HasSuffix(scope, "/.default") {
 		scope += "/.default"
 	}
+	authority, ok := vals["authorization"]
+	if !ok {
+		authority, ok = vals["authorization_uri"]
+	}
+	tenant := parseTenant(authority)
+	// Scope-only challenges keep the existing credential-default tenant behavior.
+	if ok && tenant == "" {
+		return errors.New("could not find a valid tenant in the WWW-Authenticate authorization URI")
+	}
 	k.setTokenRequestOptions(policy.TokenRequestOptions{
-		TenantID: parseTenant(vals["authorization"]),
+		TenantID: tenant,
 		Scopes:   []string{scope},
 	})
 	return nil

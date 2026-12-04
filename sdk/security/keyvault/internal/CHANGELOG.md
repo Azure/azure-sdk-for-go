@@ -20,6 +20,10 @@
 
 ### Bugs Fixed
 
+- The challenge policy accepts comma-separated authentication parameters with or without
+  whitespace, recognizes `authorization_uri` as an alternative to `authorization`, and
+  extracts the tenant from `/dstsv2/{tenant}` authorities.
+
 ### Other Changes
 
 ## 1.2.0 (2025-06-12)

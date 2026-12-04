@@ -28,6 +28,99 @@ func (c tokenCredentialFunc) GetToken(ctx context.Context, tro policy.TokenReque
 	return c(ctx, tro)
 }
 
+func TestClientMTLSPoPCAE(t *testing.T) {
+	type acquisition struct {
+		claims string
+		pop    bool
+	}
+	const claims = "testing1"
+	for _, tc := range []struct {
+		name, initial, onClaims string
+		want                    []acquisition
+	}{
+		{"bound throughout", "bound", "bound", []acquisition{{"", true}, {claims, true}}},
+		{"credential returns bound on claims", "bearer", "bound", []acquisition{{"", true}, {claims, true}}},
+		{"credential returns bearer on claims", "bound", "bearer", []acquisition{{"", true}, {claims, true}}},
+		{"tenant denied on claims", "bound", "denied", []acquisition{{"", true}, {claims, true}, {claims, false}}},
+		{"remembered bearer", "denied", "bearer", []acquisition{{"", true}, {"", false}, {claims, false}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var requests atomic.Int32
+			server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				n := requests.Add(1)
+				if n == 1 {
+					assert.Empty(t, r.Header.Values("Authorization"))
+					assert.Empty(t, r.Header.Values("x-ms-tokenboundauth"))
+					assert.Empty(t, r.TLS.PeerCertificates)
+					w.Header().Set("WWW-Authenticate", `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://vault.azure.net"`)
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				assert.LessOrEqual(t, n, int32(3))
+				token := "initial"
+				mode := tc.initial
+				if n == 3 {
+					token, mode = "renewed", tc.onClaims
+				}
+				if mode == "bound" {
+					assert.Equal(t, "mtls_pop "+token, r.Header.Get("Authorization"))
+					assert.Equal(t, []string{"true"}, r.Header.Values("x-ms-tokenboundauth"))
+					assert.Len(t, r.TLS.PeerCertificates, 1)
+				} else {
+					assert.Equal(t, "Bearer "+token, r.Header.Get("Authorization"))
+					assert.Empty(t, r.Header.Values("x-ms-tokenboundauth"))
+					assert.Empty(t, r.TLS.PeerCertificates)
+				}
+				if n == 2 {
+					w.Header().Set("WWW-Authenticate", `Bearer error="insufficient_claims", claims="dGVzdGluZzE="`)
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				w.Header().Set("Content-Type", "application/json")
+				_, err := io.WriteString(w, `{"value":"test value"}`)
+				assert.NoError(t, err)
+			}))
+			server.TLS = &tls.Config{ClientAuth: tls.RequestClientCert}
+			server.StartTLS()
+			defer server.Close()
+
+			var got []acquisition
+			cred := tokenCredentialFunc(func(_ context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
+				got = append(got, acquisition{tro.Claims, tro.EnableMTLSPoP})
+				assert.True(t, tro.EnableCAE)
+				assert.Equal(t, []string{"https://vault.azure.net/.default"}, tro.Scopes)
+				assert.Equal(t, "tenant", tro.TenantID)
+				mode, value := tc.initial, "initial"
+				if tro.Claims != "" {
+					mode, value = tc.onClaims, "renewed"
+				}
+				if mode == "denied" && tro.EnableMTLSPoP {
+					return azcore.AccessToken{}, &azidentity.AuthenticationFailedError{RawResponse: &http.Response{
+						StatusCode: http.StatusBadRequest,
+						Body:       io.NopCloser(strings.NewReader(`{"error":"invalid_request","error_description":"AADSTS3921996: tenant not eligible"}`)),
+					}}
+				}
+				token := azcore.AccessToken{Token: value, ExpiresOn: time.Now().Add(time.Hour)}
+				if mode == "bound" {
+					token.BindingCertificate = &server.TLS.Certificates[0]
+				}
+				return token, nil
+			})
+			client, err := azsecrets.NewClient(server.URL, cred, &azsecrets.ClientOptions{
+				ClientOptions:                        azcore.ClientOptions{Transport: server.Client()},
+				DisableChallengeResourceVerification: true, // loopback TLS server
+			})
+			require.NoError(t, err)
+			res, err := client.GetSecret(context.Background(), "test", "", nil)
+			require.NoError(t, err)
+			require.NotNil(t, res.Value)
+			assert.Equal(t, "test value", *res.Value)
+			assert.Equal(t, int32(3), requests.Load())
+			assert.Equal(t, tc.want, got)
+		})
+	}
+}
+
 func TestClientMTLSPoP(t *testing.T) {
 	for _, mode := range []string{"bound", "bearer", "tenant fallback", "tenant transition"} {
 		t.Run(mode, func(t *testing.T) {

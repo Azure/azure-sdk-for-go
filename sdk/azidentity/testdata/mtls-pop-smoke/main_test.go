@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"runtime/debug"
 	"strings"
 	"sync/atomic"
@@ -410,6 +411,7 @@ func TestAutomaticPipeline(t *testing.T) {
 
 func TestKeyVaultSDKColdChallenge(t *testing.T) {
 	token := testToken(t)
+	var trace sdkTrace
 	var requests, challenges atomic.Int32
 	server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests.Add(1)
@@ -443,8 +445,9 @@ func TestKeyVaultSDKColdChallenge(t *testing.T) {
 	})}
 	client, err := azsecrets.NewClient(server.URL, credential, &azsecrets.ClientOptions{
 		ClientOptions: azcore.ClientOptions{
-			Transport: server.Client(),
-			Retry:     policy.RetryOptions{MaxRetries: -1},
+			Transport:        server.Client(),
+			Retry:            policy.RetryOptions{MaxRetries: -1},
+			PerRetryPolicies: []policy.Policy{&trace},
 		},
 		// The loopback server doesn't have a vault.azure.net hostname.
 		DisableChallengeResourceVerification: true,
@@ -459,6 +462,34 @@ func TestKeyVaultSDKColdChallenge(t *testing.T) {
 	assert.Equal(t, int32(1), challenges.Load())
 	assert.Equal(t, int32(3), requests.Load())
 	assert.Equal(t, int32(1), credential.calls.Load())
+	path := filepath.Join(t.TempDir(), "trace.json")
+	require.NoError(t, trace.write(path, "GetSecret"))
+	got, err := os.ReadFile(path)
+	require.NoError(t, err)
+	assert.JSONEq(t, `{"version":1,"operation":"GetSecret","exchanges":[{"auth":"anonymous","status":401},{"auth":"mtls_pop","status":200},{"auth":"mtls_pop","status":200}]}`, string(got))
+	require.ErrorIs(t, trace.write(path, "GetSecret"), os.ErrExist)
+}
+
+func TestSDKTraceRequiresSuccessfulBoundReads(t *testing.T) {
+	cfg := configuration{vaultURL: "https://example.vault.azure.net", secretName: "test-secret", timeout: time.Minute, recordSDK: "trace.json"}
+	if attestationImported {
+		require.NoError(t, cfg.validate())
+	} else {
+		require.ErrorContains(t, cfg.validate(), "positive PoP mode")
+	}
+	cfg.disableMTLSPoP = true
+	require.ErrorContains(t, cfg.validate(), "positive PoP mode")
+
+	path := filepath.Join(t.TempDir(), "trace.json")
+	for _, trace := range []sdkTrace{
+		nil,
+		{{"anonymous", 401}, {"mtls_pop", 200}},
+		{{"anonymous", 401}, {"mtls_pop", 200}, {"mtls_pop", 403}},
+		{{"anonymous", 401}, {"mtls_pop", 200}, {"bearer", 200}},
+	} {
+		require.Error(t, trace.write(path, "GetSecret"))
+		require.NoFileExists(t, path)
+	}
 }
 
 func TestBearerControl(t *testing.T) {

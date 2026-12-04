@@ -43,6 +43,7 @@ type configuration struct {
 	isolationClientID              string
 	dac                            bool
 	disableMTLSPoP                 bool
+	recordSDK                      string
 }
 
 func main() {
@@ -57,6 +58,7 @@ func main() {
 	flag.IntVar(&cfg.concurrency, "concurrency", 0, "Opt in to shared/multiple-client concurrent reads with 2-8 workers; zero disables")
 	flag.StringVar(&cfg.isolationClientID, "isolation-client-id", "", "Opt in to alternating system-assigned and this UAMI client ID; both must read the secret")
 	flag.DurationVar(&cfg.timeout, "timeout", 5*time.Minute, "Overall test timeout")
+	flag.StringVar(&cfg.recordSDK, "record-sdk", "", "Write a status-only JSON trace of the two positive SDK reads to a new file")
 	flag.Parse()
 	if err := run(context.Background(), cfg); err != nil {
 		fmt.Fprintln(os.Stderr, "FAIL:", err)
@@ -85,15 +87,8 @@ func run(ctx context.Context, cfg configuration) error {
 	if err := verifyBuild(info); err != nil {
 		return err
 	}
-	// Refuse source overrides instead of changing the caller's environment or testing another service.
-	for _, name := range []string{
-		"IDENTITY_ENDPOINT", "IDENTITY_HEADER", "IDENTITY_SERVER_THUMBPRINT",
-		"IMDS_ENDPOINT", "MSI_ENDPOINT", "MSI_SECRET", "AZURE_POD_IDENTITY_AUTHORITY_HOST",
-		"MSAL_MI_DISABLE_IMDS_V2",
-	} {
-		if os.Getenv(name) != "" {
-			return fmt.Errorf("%s is set; run from a clean Azure VM environment using native IMDS", name)
-		}
+	if err := checkIMDSEnvironment(); err != nil {
+		return err
 	}
 	ctx, cancel := context.WithTimeout(ctx, cfg.timeout)
 	defer cancel()
@@ -177,6 +172,9 @@ func run(ctx context.Context, cfg configuration) error {
 }
 
 func (c configuration) validate() error {
+	if c.recordSDK != "" && (c.disableMTLSPoP || !attestationImported) {
+		return errors.New("record-sdk requires the positive PoP mode")
+	}
 	u, err := url.Parse(c.vaultURL)
 	if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil ||
 		u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || (u.Path != "" && u.Path != "/") {
@@ -213,6 +211,19 @@ func newSmokeCredential(cfg configuration) (azcore.TokenCredential, error) {
 		return nil, err
 	}
 	return azidentity.NewDefaultAzureCredential(&azidentity.DefaultAzureCredentialOptions{DisableMTLSPoP: cfg.disableMTLSPoP})
+}
+
+func checkIMDSEnvironment() error {
+	for _, name := range []string{
+		"IDENTITY_ENDPOINT", "IDENTITY_HEADER", "IDENTITY_SERVER_THUMBPRINT",
+		"IMDS_ENDPOINT", "MSI_ENDPOINT", "MSI_SECRET", "AZURE_POD_IDENTITY_AUTHORITY_HOST",
+		"MSAL_MI_DISABLE_IMDS_V2",
+	} {
+		if os.Getenv(name) != "" {
+			return fmt.Errorf("%s is set; run from a clean Azure VM environment using native IMDS", name)
+		}
+	}
+	return nil
 }
 
 func validateDACEnvironment(cfg configuration) error {
@@ -503,7 +514,12 @@ func (c *checkedCredential) GetToken(ctx context.Context, options policy.TokenRe
 
 func verifySDK(ctx context.Context, cfg configuration, credential azcore.TokenCredential) error {
 	checked := &checkedCredential{credential: credential, clientID: cfg.clientID}
-	client, err := newSecretClient(cfg, checked, nil)
+	var trace sdkTrace
+	var opts azsecrets.ClientOptions
+	if cfg.recordSDK != "" {
+		opts.PerRetryPolicies = []policy.Policy{&trace}
+	}
+	client, err := newSecretClient(cfg, checked, &opts)
 	if err != nil {
 		return err
 	}
@@ -514,6 +530,9 @@ func verifySDK(ctx context.Context, cfg configuration, credential azcore.TokenCr
 	}
 	if checked.calls.Load() == 0 {
 		return errors.New("SDK resource calls never requested a bound token")
+	}
+	if cfg.recordSDK != "" {
+		return trace.write(cfg.recordSDK, "GetSecret")
 	}
 	return nil
 }

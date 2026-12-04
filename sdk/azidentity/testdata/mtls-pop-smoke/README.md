@@ -2,8 +2,8 @@
 
 This standalone, read-only app verifies the local `azidentity` and `azcore` changes
 against [MSAL's IMDSv2/mTLS PoP flow](https://github.com/AzureAD/microsoft-authentication-library-for-go/pull/662)
-using MSAL v1.11.0-beta.1, overridden by the local feature branch for reboot-recovery
-validation. The identity, core, SDK-internal, Key Vault shared, and Key Vault Secrets modules are
+using MSAL v1.11.0-beta.1 plus the merged [reboot-recovery fix](https://github.com/AzureAD/microsoft-authentication-library-for-go/pull/693).
+The identity, core, SDK-internal, Key Vault shared, and Key Vault Secrets modules are
 replaced with this checkout; replacements in a dependency's `go.mod` aren't inherited by an application.
 The executable checks those five SDK replacements in its build metadata. Secrets must be local
 because the client enables PoP by installing the shared module's token binding policy; a released
@@ -11,11 +11,7 @@ Secrets client stays bearer-only against the local shared module. The optional
 attestation integration is also replaced locally and blank-imported by the default
 build. A [separate negative-control build](#separate-activation-and-opt-out-checks)
 omits that import.
-The app's `go.mod` also replaces MSAL with
-`C:\git\AzureAD\microsoft-authentication-library-for-go`. This replacement is
-local to the standalone test app; SDK dependency manifests are unchanged.
-Update or remove it when building on another machine or validating a published
-MSAL version.
+The smoke module pins the public MSAL commit for reproducible builds. SDK dependency manifests are unchanged.
 
 The live smoke test is run on demand when a compatible VM and service fixture
 are available. It is not intended for normal CI or weekly live CI, which cannot
@@ -134,16 +130,37 @@ Alternatively select a user-assigned identity with `-object-id` or `-resource-id
 Only one identity selector is permitted. Attestation selection is automatic.
 The default overall timeout is five
 minutes; override with `-timeout 10m`. To build elsewhere and copy to the VM,
-preserve the six relative SDK module replacements and build with `GOOS=windows`
-and the VM's `GOARCH`. Also point the MSAL replacement at the feature checkout on
-the build machine. The VM doesn't need Go to run the executable.
+preserve the relative SDK module replacements and build with `GOOS=windows`
+and the VM's `GOARCH`. The VM doesn't need Go to run the executable.
 Copy the newly built executable to the VM and run it there from a clean
 PowerShell session. Check `$LASTEXITCODE` immediately after the app exits.
+
+### Record the two positive SDK reads
+
+Add `-record-sdk .\sdk-pop.json` to the positive command on the approved VM. The
+file is created only after the SDK completes a cold challenge (401) and two
+certificate-bound secret reads (200). Use a new file name for each run. The trace
+contains only a format version, the operation name, and the authorization scheme
+and status of each exchange. It does not include headers, URLs, certificate
+identifiers, tokens, or response bodies. No TLS-intercepting proxy is used.
+This is evidence for those two reads, not an HTTP playback asset or a result for
+the rest of the smoke run; check the executable's exit status separately.
+
+For an existing Key Vault key or Managed HSM, the smoke module also provides an
+opt-in, read-only test using the VM's system-assigned identity. From this module
+with `GOWORK=off`, build `go test -c -o service-reads.test.exe`. On the approved
+VM set `AZURE_POP_LIVE_OPERATION` to `GetKey` or `GetSettings`, `AZURE_POP_LIVE_ENDPOINT`
+to the corresponding public Azure service URL, and `AZURE_POP_LIVE_RECORDING`
+to a new JSON file. For `GetKey` also set `AZURE_POP_LIVE_KEY` to an existing
+test key name. Run `.\service-reads.test.exe -test.run '^TestLiveServiceBoundReads$' -test.v`
+once per service and require PASS, not SKIP. Neither operation creates resources
+or writes to the service. A bearer result or a service denial does not count as
+a successful PoP read.
 
 ### Reboot recovery
 
 After a successful run, rerun the same command after an owner-approved VM reboot,
-without deleting keys or certificates. Every check must pass again. The local
+without deleting keys or certificates. Every check must pass again. The pinned
 MSAL fix recognizes `NCryptOpenKey` status `0x8009003A`
 (`NTE_VBS_CANNOT_DECRYPT_KEY`) as an unusable per-boot key and recreates it through
 the existing race-aware provisioning path. Access-denied and other unrelated

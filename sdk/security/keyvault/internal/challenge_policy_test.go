@@ -64,12 +64,25 @@ func TestChallengePolicy(t *testing.T) {
 	}{
 		// happy path: resource matches requested vault's host (vault.azure.net)
 		{format: challengeResource, resource: resource, expectedScope: scope},
+		{format: strings.ReplaceAll(challengeResource, ", ", ","), resource: resource, expectedScope: scope},
+		{format: strings.ReplaceAll(challengeResource, ", ", ","), resource: resource, disableVerify: true, expectedScope: scope},
+		{format: strings.ReplaceAll(challengeResource, ", ", ","), resource: "https://vault.azure.cn", err: true},
+		{format: `Bearer realm="region, west",` + strings.TrimPrefix(challengeResource, "Bearer "), resource: resource, expectedScope: scope},
+		{format: `"` + challengeResource + `"`, resource: resource, expectedScope: scope},
+		{format: `Bearer realm="other", ` + challengeResource, resource: resource, expectedScope: scope},
 		{format: challengeResource, resource: resource, disableVerify: true, expectedScope: scope},
 		{format: challengeScope, resource: scope, expectedScope: scope},
 		{format: challengeScope, resource: scope, disableVerify: true, expectedScope: scope},
 		// the policy should prefer scope to resource when a challenge specifies both
 		{format: fmt.Sprintf(`%s scope="%s"`, challengeResource, scope), resource: resource, expectedScope: scope},
 		{format: challengeScope + ` resource="ignore me"`, resource: scope, expectedScope: scope},
+
+		// alternate authority forms and precedence when both names are present
+		{format: `Bearer authorization_uri="https://login.example/{tenant}/oauth2/authorize", resource="{resource}"`, resource: resource, expectedScope: scope},
+		{format: `Bearer authorization_uri="https://login.example/{tenant}?api-version=1", resource="{resource}"`, resource: resource, expectedScope: scope},
+		{format: `Bearer authorization="https://login.example/dstsv2/{tenant}", resource="{resource}"`, resource: resource, expectedScope: scope},
+		{format: `Bearer Authorization_URI="https://login.example/DSTSv2/{tenant}/", scope="{resource}"`, resource: scope, expectedScope: scope},
+		{format: challengeResource + ` authorization_uri="https://login.example/other"`, resource: resource, expectedScope: scope},
 
 		// error cases: resource/scope doesn't match the requested vault's host (vault.azure.net)
 		{format: challengeResource, resource: "https://vault.azure.cn", err: true},
@@ -350,13 +363,54 @@ func TestChallengePolicy_TwoCAEChallenges(t *testing.T) {
 }
 
 func TestParseTenant(t *testing.T) {
-	actual := parseTenant("")
-	require.Empty(t, actual)
+	const tenant = "00000000-0000-0000-0000-000000000000"
+	for authority, want := range map[string]string{
+		"https://login.example/" + tenant:                    tenant,
+		"https://login.example/dstsv2/" + tenant + "/oauth2": tenant,
+		"https://login.example/" + tenant + "?api-version=1": tenant,
+		"":                              "",
+		"tenant":                        "",
+		"https://login.example":         "",
+		"https://login.example/dstsv2/": "",
+	} {
+		assert.Equal(t, want, parseTenant(authority), "authority: %q", authority)
+	}
+}
 
-	expected := "00000000-0000-0000-0000-000000000000"
-	sampleURL := "https://login.microsoftonline.com/" + expected
-	actual = parseTenant(sampleURL)
-	require.Equal(t, expected, actual, "tenant was not properly parsed, got %s, expected %s", actual, expected)
+func TestParseChallengeParams(t *testing.T) {
+	for _, header := range []string{
+		`Basic realm="other", bEaReR realm="region, \"west\"", Scope = "a=b", Basic realm="ignored"`,
+		`Bearer realm="region, \"west\"" scope=a=b`,
+		`realm="region, \"west\"",scope=a=b`,
+	} {
+		got, err := parseChallengeParams(header)
+		require.NoError(t, err)
+		require.Equal(t, map[string]string{"realm": `region, "west"`, "scope": "a=b"}, got)
+	}
+	for _, header := range []string{`Bearer scope="unfinished`, `Bearer scope="unfinished\`, `Bearer scope="a"resource=b`, `Bearer scope=a,=value`} {
+		_, err := parseChallengeParams(header)
+		require.Error(t, err, header)
+	}
+}
+
+func TestChallengePolicy_MissingTenant(t *testing.T) {
+	k := keyVaultAuthorizer{verifyChallengeResource: true}
+	previous := policy.TokenRequestOptions{Scopes: []string{"https://vault.azure.net/.default"}, TenantID: "prior"}
+	k.setTokenRequestOptions(previous)
+	req, err := http.NewRequest(http.MethodGet, "https://test.vault.azure.net", nil)
+	require.NoError(t, err)
+	res := &http.Response{Header: make(http.Header)}
+	res.Header.Set("WWW-Authenticate", `Bearer authorization_uri="https://login.example/dstsv2/", resource="https://vault.azure.net"`)
+	assert.ErrorContains(t, k.updateTokenRequestOptions(res, req), "valid tenant")
+	assert.Equal(t, previous, k.getTokenRequestOptions())
+
+	res.Header.Set("WWW-Authenticate", `Bearer scope="https://vault.azure.net/.default"`)
+	require.NoError(t, k.updateTokenRequestOptions(res, req))
+	assert.Equal(t, policy.TokenRequestOptions{Scopes: previous.Scopes}, k.getTokenRequestOptions())
+
+	res.Header["Www-Authenticate"] = []string{`Bearer realm="other"`, `Bearer authorization_uri="https://login.example/next",resource="https://vault.azure.net"`}
+	require.NoError(t, k.updateTokenRequestOptions(res, req))
+	assert.Equal(t, policy.TokenRequestOptions{Scopes: previous.Scopes, TenantID: "next"}, k.getTokenRequestOptions())
 }
 
 func TestChallengePolicy_ConcurrentRequests(t *testing.T) {

@@ -1,6 +1,6 @@
-# Azure Marketplace Module for Go
+# Azure Marketplace Professional Service Module for Go
 
-The `armmarketplaceprofessionalservice` module provides operations for working with Azure Marketplace.
+The `armmarketplaceprofessionalservice` module provides operations for working with Azure Marketplace Professional Service.
 
 [Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/marketplace/armmarketplaceprofessionalservice)
 
@@ -15,7 +15,7 @@ The `armmarketplaceprofessionalservice` module provides operations for working w
 
 This project uses [Go modules](https://github.com/golang/go/wiki/Modules) for versioning and dependency management.
 
-Install the Azure Marketplace module:
+Install the Azure Marketplace Professional Service module:
 
 ```sh
 go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/marketplace/armmarketplaceprofessionalservice
@@ -23,7 +23,7 @@ go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/marketplace/armmark
 
 ## Authorization
 
-When creating a client, you will need to provide a credential for authenticating with Azure Marketplace.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
+When creating a client, you will need to provide a credential for authenticating with Azure Marketplace Professional Service.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
 
 ```go
 cred, err := azidentity.NewDefaultAzureCredential(nil)
@@ -33,7 +33,7 @@ For more information on authentication, please see the documentation for `aziden
 
 ## Client Factory
 
-Azure Marketplace module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
+Azure Marketplace Professional Service module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
 
 ```go
 clientFactory, err := armmarketplaceprofessionalservice.NewClientFactory(<subscription ID>, cred, nil)

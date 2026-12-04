@@ -19,7 +19,8 @@ const EventRouting log.Event = "CosmosRouting"
 //
 // It orders regions, it does not restrict them: once failover exhausts the order, the client may
 // still use any remaining region. Use [ReadItemOptions.ExcludedRegions] and its equivalents to
-// keep an operation away from a region entirely.
+// steer an operation away from regions; if the exclusions leave no eligible region, routing can
+// still use the account's write hub region to preserve availability.
 //
 // Build one with [ProximityTo] or [PreferredRegions]. The zero value leaves the order to the
 // account, which is rarely what a latency-sensitive application wants.

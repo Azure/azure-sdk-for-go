@@ -5,16 +5,178 @@ Licensed under the MIT License.
 
 # Azure Cosmos DB SDK for Go
 
-<!-- cSpell:ignore azsdk failback itemdb libc PPAF PPCB rustc adrs -->
+<!-- cSpell:ignore azsdk contoso failback itemdb libc PPAF PPCB rustc upserts adrs -->
 
 ## Introduction
 
 This client library enables client applications to connect to Azure Cosmos DB via the NoSQL API. Azure Cosmos DB is a globally distributed, multi-model database service.
 
-## Status: v2 is under construction
+## Getting started
 
-This is the v2 major version of the module and it is **not usable yet**. The v2 surface is being
-assembled incrementally so that it can be reviewed as it lands. This release covers the error and
+This walkthrough installs the module, signs in with Microsoft Entra ID, and writes and reads one item.
+
+### Prerequisites
+
+* An Azure subscription or free Azure Cosmos DB trial account.
+* An Azure Cosmos DB for NoSQL account. See [Create an Azure Cosmos DB account](#create-an-azure-cosmos-db-account).
+* Go 1.27 or later.
+* A supported platform: glibc `linux/amd64` or `darwin/arm64`, with `CGO_ENABLED=1` (the default when a
+  C compiler such as `gcc` or Xcode's command line tools is on your `PATH`).
+  Windows, Intel macOS (`darwin/amd64`), `linux/arm64` and WebAssembly are not supported yet. On those
+  targets, and on any target with `CGO_ENABLED=0`, code still compiles, but `NewClient` fails with
+  "this build cannot reach the Cosmos driver".
+  Alpine and other musl distributions are not supported yet either. With cgo enabled on musl `linux/amd64`
+  the build itself fails with "the linux/amd64 driver requires glibc".
+  See [Building with the driver](#building-with-the-driver).
+* The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for the setup commands below.
+
+Note: If you don't have an Azure subscription, create a free account before you begin.
+You can Try Azure Cosmos DB for free without an Azure subscription, free of charge and commitments, or create an Azure Cosmos DB free tier account, with the first 400 RU/s and 5 GB of storage for free. The Azure Cosmos DB Emulator has not been validated with the v2 preview, so use a live account for now.
+
+### Create an Azure Cosmos DB account
+
+You can create an Azure Cosmos DB account using:
+
+* [Azure Portal](https://portal.azure.com).
+* [Azure CLI](https://learn.microsoft.com/cli/azure).
+* [Azure ARM](https://learn.microsoft.com/azure/cosmos-db/quick-create-template).
+
+### Install the package
+
+The v2 preview has not been tagged yet, so there is no version to request by name. Until the first tag is
+published, depend on a commit of the
+[`feature/azcosmos/v2-next`](https://github.com/Azure/azure-sdk-for-go/commits/feature/azcosmos/v2-next)
+branch. Go rejects that branch name as a version, so use a commit hash:
+
+```sh
+mkdir cosmos-quickstart && cd cosmos-quickstart
+go mod init example.com/cosmos-quickstart
+go get github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2@<commit-sha>
+go get github.com/Azure/azure-sdk-for-go/sdk/azidentity
+```
+
+Go records the resolved pseudo-version in `go.mod`. The first `go get` of an untagged commit can take a few
+minutes. The native driver archives arrive as module dependencies, so nothing else needs to be installed.
+
+Once a preview is tagged, request it with
+`go get github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2@<version>`. See the [CHANGELOG](CHANGELOG.md)
+for the version to use.
+
+### Authenticate the client
+
+The Entra ID client reads and writes data but cannot create databases or containers (see
+[Managing databases and containers](#managing-databases-and-containers)), so create them with the Azure CLI.
+These commands are shown for bash. The role assignment grants your signed-in identity the built-in
+*Cosmos DB Built-in Data Contributor* data-plane role, which includes the metadata reads that
+`NewClient` and `NewContainer` perform. It can take a few minutes to take effect.
+
+```sh
+az login
+RG=<resource-group>
+ACCOUNT=<cosmos-account-name>
+
+az cosmosdb sql database create -g $RG -a $ACCOUNT -n quickstart
+az cosmosdb sql container create -g $RG -a $ACCOUNT -d quickstart -n orders -p /customer
+az cosmosdb sql role assignment create -g $RG -a $ACCOUNT --scope "/" \
+  --role-definition-id 00000000-0000-0000-0000-000000000002 \
+  --principal-id "$(az ad signed-in-user show --query id -o tsv)"
+
+export AZURE_COSMOS_ENDPOINT="$(az cosmosdb show -g $RG -n $ACCOUNT --query documentEndpoint -o tsv)"
+export AZURE_COSMOS_DATABASE=quickstart
+export AZURE_COSMOS_CONTAINER=orders
+```
+
+Create a client with `azidentity.NewDefaultAzureCredential`, which picks up your `az login` session.
+The snippets below require imports for `context`, `log`, `os`,
+`github.com/Azure/azure-sdk-for-go/sdk/azidentity`, and
+`github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2`.
+
+```go
+ctx := context.TODO()
+
+cred, err := azidentity.NewDefaultAzureCredential(nil)
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+
+client, err := azcosmos.NewClient(ctx, os.Getenv("AZURE_COSMOS_ENDPOINT"), cred, nil)
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+defer client.Close()
+```
+
+### Run a first operation
+
+Using `ctx` and `client` from above, resolve the existing container and upsert an item.
+See [example_getting_started_test.go](example_getting_started_test.go) for the complete example,
+including replacing, querying and deleting the item.
+
+```go
+container, err := client.NewContainer(ctx, os.Getenv("AZURE_COSMOS_DATABASE"), os.Getenv("AZURE_COSMOS_CONTAINER"))
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+
+type order struct {
+	ID       string `json:"id"`
+	Customer string `json:"customer"`
+	Quantity int    `json:"quantity"`
+}
+
+// The container's partition key path is /customer.
+pk := azcosmos.NewPartitionKeyString("contoso")
+item := order{ID: "order-1", Customer: "contoso", Quantity: 2}
+if _, err := container.UpsertItem(ctx, pk, item.ID, item, nil); err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+```
+
+Read the item back and log the request units (RU) the read consumed:
+
+```go
+response, err := container.ReadItem(ctx, pk, item.ID, nil)
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+stored, err := response.IntoModel[order]()
+if err != nil {
+	// TODO: Update the following line with your application specific error handling logic
+	log.Fatalf("ERROR: %s", err)
+}
+log.Printf("read %s: quantity %d, charged %.2f RU", stored.ID, stored.Quantity, response.RequestCharge)
+```
+
+If `NewClient` reports that the build cannot reach the Cosmos driver, check that `go env CGO_ENABLED GOOS GOARCH`
+shows `1` and a supported platform, and that a C compiler is installed.
+A `Forbidden` error right after the role assignment usually clears once the assignment takes effect.
+
+### More examples
+
+The examples are compile-checked Go files in this module. Once a version is tagged they also appear on
+[pkg.go.dev](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2#pkg-examples).
+Until then, read them in this repository:
+
+| To do this | See |
+| --- | --- |
+| Run the whole flow end to end: sign in, upsert, read, replace with an ETag, query, delete | [example_getting_started_test.go](example_getting_started_test.go) |
+| Create a client, use an account key, set preferred regions | `ExampleNewClient`, `ExampleNewClientWithKey`, `ExamplePreferredRegions` in [example_test.go](example_test.go) |
+| Create, read, replace, upsert, delete and patch items | `ExampleContainerClient_CreateItem` and the other `ExampleContainerClient_*Item` examples in [example_test.go](example_test.go) |
+| Query items, read many items, read the change feed | `ExampleContainerClient_NewQueryItemsPager`, `ExampleContainerClient_NewReadManyItemsPager`, `ExampleContainerClient_NewChangeFeedPager` in [example_test.go](example_test.go) |
+| Avoid overwriting concurrent changes with ETags | [example_precondition_test.go](example_precondition_test.go) |
+| Run a transactional batch | [example_batch_test.go](example_batch_test.go) |
+| Handle errors and use hierarchical partition keys | `ExampleError`, `ExamplePartitionKey_hierarchical` in [example_test.go](example_test.go) |
+
+## Status: v2 preview
+
+This is the v2 major version of the module and it is a **preview**: the API is provisional and can change
+before a stable release, and no version has been tagged yet (see [Install the package](#install-the-package)). The v2 surface is
+being assembled incrementally so that it can be reviewed as it lands. The preview covers the error and
 response model, partition keys, client construction, and creating, reading, replacing, upserting,
 deleting, and patching single items, database and container lifecycle operations, transactional
 batches with complete hierarchical partition keys, ReadMany, and retained query and change-feed paging.
@@ -527,8 +689,10 @@ Against the Rust revision used to publish native v0.2.0, query-option coverage i
 Common operation settings inherit across runtime, client, and request scopes; their applicability
 depends on the operation. Binary wire encoding is enabled by default, with native conversion
 returning text JSON to Go. A nil `ExcludedRegions` slice inherits exclusions, while a non-nil
-empty slice explicitly clears them. The buffered-window and explicit server-decides gaps
-still require a native contract change.
+empty slice explicitly clears them. Exclusions guide routing away from the listed regions; if
+they leave no eligible region, routing can still use the account's write hub region to preserve
+availability, so an exclusion is not a guarantee that a region is never contacted. The
+buffered-window and explicit server-decides gaps still require a native contract change.
 
 ### Reading the change feed
 
@@ -604,24 +768,6 @@ fan-out or historical fidelity. Run those separately against a configured endpoi
 ```sh
 EMULATOR=1 AZCOSMOS_ENDPOINT=http://127.0.0.1:49151/ go test -run 'TestEmulatorChangeFeed' ./...
 ```
-
-## Getting Started
-
-### Prerequisites
-
-* An Azure subscription or free Azure Cosmos DB trial account
-* A C toolchain on a supported driver platform
-
-Note: If you don't have an Azure subscription, create a free account before you begin.
-You can Try Azure Cosmos DB for free without an Azure subscription, free of charge and commitments, or create an Azure Cosmos DB free tier account, with the first 400 RU/s and 5 GB of storage for free. You can also use the Azure Cosmos DB Emulator with a URI of https://localhost:8081. For the key to use with the emulator, see [how to develop with the emulator](https://learn.microsoft.com/azure/cosmos-db/how-to-develop-emulator).
-
-### Create an Azure Cosmos DB account
-
-You can create an Azure Cosmos DB account using:
-
-* [Azure Portal](https://portal.azure.com).
-* [Azure CLI](https://learn.microsoft.com/cli/azure).
-* [Azure ARM](https://learn.microsoft.com/azure/cosmos-db/quick-create-template).
 
 ## Next steps
 

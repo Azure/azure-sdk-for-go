@@ -21,7 +21,10 @@ type OperationOptions struct {
 	ConsistencyStrategy ReadConsistencyStrategy
 	// EnableContentResponseOnWrite overrides whether writes return item content. Nil inherits.
 	EnableContentResponseOnWrite *bool
-	// ExcludedRegions replaces inherited exclusions. Nil inherits; an empty non-nil slice clears them.
+	// ExcludedRegions guides routing away from the listed regions. Nil inherits; a non-nil slice
+	// replaces inherited exclusions, and an empty non-nil slice clears them. If the exclusions
+	// leave no eligible region, routing can still use the account's write hub region to preserve
+	// availability, so excluding a region does not guarantee the operation never reaches it.
 	ExcludedRegions []Region
 	// EndToEndTimeout bounds the operation. Nil inherits; explicit values below one second
 	// clamp to one second, including zero. Context deadlines can stop waiting earlier.

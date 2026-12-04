@@ -3,13 +3,20 @@
 
 // Package azcosmos implements the client to interact with the Azure Cosmos DB SQL API.
 //
+// # Getting started
+//
+// The package Example shows a complete first run: it signs in with Microsoft Entra ID, then
+// writes, reads, replaces, queries and deletes an item. The module README's "Quick start"
+// covers installation, platform requirements, and the Azure setup that example assumes.
+//
 // # Status
 //
-// This is the v2 major version of the module and it is not usable yet. The v2 surface is being
-// assembled incrementally so that it can be reviewed as it lands. This release covers the error
-// and response model, partition keys, client construction, and creating, reading, replacing,
-// upserting, deleting, and patching single items, database and container lifecycle operations,
-// transactional batches, ReadMany, and retained query and change-feed paging.
+// This is the v2 major version of the module and it is a preview: the API is provisional and can
+// change before a stable release. The v2 surface is being assembled incrementally so that it can
+// be reviewed as it lands. The preview covers the error and response model, partition keys, client
+// construction, and creating, reading, replacing, upserting, deleting, and patching single items,
+// database and container lifecycle operations, transactional batches, ReadMany, and retained
+// query and change-feed paging.
 //
 // Go 1.27 or later is required. Item writes accept models using encoding/json and model JSON hooks.
 // ItemResponse.IntoModel decodes response bodies; generic query pagers decode each result as T.

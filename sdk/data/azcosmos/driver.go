@@ -7,6 +7,9 @@ package azcosmos
 // C ABI is only guaranteed compatible within a pinned version, so this must be updated
 // deliberately and in lockstep with the driver distribution modules and local ABI header.
 //
+// The azcosmos_native_preview build tag stages the unpublished native 0.4.0 ABI against a locally
+// built library without changing this pin; see expectedNativeDriverVersion and the README.
+//
 // This deliberately lives outside version.go: the release tooling greps *version*.go for the
 // first semver-shaped literal to determine the module version, so a second version constant
 // there would eventually be misreported as the module version.

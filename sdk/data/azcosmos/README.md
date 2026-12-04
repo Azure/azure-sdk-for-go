@@ -477,9 +477,11 @@ and observed polls. Native routing, transport and retry policy remain authoritat
 The management surface matches the Rust SDK's `control_plane` APIs and also provides typed
 container reads. The pinned v0.3.0 ABI supports the management operation kinds, with the
 typed-throughput/header-inheritance limitation described above. Emulator tests cover lifecycle,
-replacement, pagination and shared/dedicated manual throughput. Deterministic native HTTP tests
-cover autoscale headers, pending polling, errors and RU accounting. Real autoscale/live completion
-depends on account capabilities; the existing Entra-only live fixtures cannot authorize offers.
+replacement, pagination, missing offers and dedicated-container manual throughput. The pinned Rust
+emulator does not provision shared database throughput. Deterministic native HTTP tests cover
+database throughput, shared-container missing offers, autoscale headers, pending polling, errors
+and RU accounting. Real autoscale/live completion depends on account capabilities; the existing
+Entra-only live fixtures cannot authorize offers.
 
 ### SDK identity
 

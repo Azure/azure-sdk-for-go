@@ -1,12 +1,30 @@
 # Release History
 
-## 1.2.1-beta.1 (Unreleased)
+## 1.3.0-beta.1 (Unreleased)
 
 ### Features Added
+
+- Added `NewTokenBindingPolicy`. Clients that add it to their per-call policies get mTLS PoP
+  support: the shared challenge policy signals PoP support for their requests, and the token
+  actually returned determines bearer or bound authorization. Clients built without it keep bearer
+  authentication even when they use this version of the module, because they can't retry binding
+  validation failures. The Secrets, Keys, Certificates, and Administration clients add it.
+- A specifically classified `AADSTS3921996` token-acquisition denial triggers fresh bearer
+  acquisition and case-insensitive, tenant-scoped memory for the client lifetime. Cancellation
+  and unrelated or mixed terminal failures don't permit fallback.
+- Bound HTTP 401 responses containing `[MtlsCnfClaimRequestDataValidationFailed]` in the JSON
+  error message use the configured outer retry policy rather than authentication resends
+  or bearer fallback. Response bodies and caller retry overrides are preserved.
 
 ### Breaking Changes
 
 ### Bugs Fixed
+
+- The challenge policy accepts comma-separated authentication parameters with or without
+  whitespace, recognizes `authorization_uri` as an alternative to `authorization`, and
+  extracts the tenant from `/dstsv2/{tenant}` authorities. When several challenges are
+  present, it prefers the one for the requested vault. Tenant-neutral `authorization_uri`
+  endpoints leave tenant selection to the credential.
 
 ### Other Changes
 

@@ -77,6 +77,107 @@ The Azure Arc agent must support user-assigned
 identities and confirm the requested identity in its token response. Otherwise, token acquisition
 fails rather than authenticating the machine's system-assigned identity.
 
+### Managed identity mTLS proof of possession
+
+`ManagedIdentityCredential`, including the instance used by `DefaultAzureCredential`, can
+automatically select attested certificate-bound (`mtls_pop`) tokens on Windows virtual machines
+with Credential Guard enabled and IMDSv2 available. Activate the optional
+[attestation integration](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md) with a blank import:
+
+```go
+import (
+  "github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+  _ "github.com/Azure/azure-sdk-for-go/sdk/azidentity/attestation"
+  "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets"
+)
+
+cred, err := azidentity.NewDefaultAzureCredential(nil)
+if err != nil {
+  // handle error
+}
+client, err := azsecrets.NewClient("https://<vault-name>.vault.azure.net/", cred, nil)
+if err != nil {
+  // handle error
+}
+```
+
+Activation is process-wide, including transitive imports. Merely requiring the module in
+`go.mod` doesn't activate it. Package initialization only registers availability: it doesn't
+load native libraries, contact endpoints, or create keys. Native attestation remains in MSAL
+and is performed lazily when required for issuance.
+
+Importing the integration permits PoP; it doesn't require it. Managed identity uses ordinary bearer
+tokens whenever PoP isn't possible: on hosts without KeyGuard support, when PoP is disabled, or when
+a transport can't present the binding certificate (see below). Requests succeed either way, and
+there's no option to require PoP. To confirm PoP is in use, check the `azcore/log` output, which
+explains transport-related cases, or inspect `AccessToken.BindingCertificate` on direct token requests.
+On Windows, when capability discovery reports a key failure that may be transient, the bearer token
+is refreshed within 5 minutes so the credential can check again whether PoP is possible.
+
+The target resource must support certificate-bound tokens. Updated Key Vault clients
+automatically signal PoP support, so ordinary Key Vault client construction
+doesn't need an enable flag. Other services aren't automatically opted in; their authentication
+policies must explicitly signal support per token request. There is no client-level PoP enable
+flag. Ordinary bearer requests remain unchanged. Without the import,
+or when successful capability discovery reports an unsupported host, managed identity uses
+ordinary bearer acquisition. Discovery errors aren't treated as known lack of support.
+Set `ManagedIdentityCredentialOptions.DisableMTLSPoP: true` to opt a managed identity credential
+out of bound-token acquisition, or `DefaultAzureCredentialOptions.DisableMTLSPoP: true` to opt out
+the managed identity credential in a `DefaultAzureCredential` chain. Other credentials, in the chain
+or used directly, don't acquire bound tokens in this release; mTLS PoP is supported only for
+managed identity.
+See the [compiled examples](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/example_test.go) for default construction and MIC opt-out.
+
+On eligible Windows hosts, deploy `AttestationClientLib.dll` from the
+`Microsoft.Azure.Security.KeyGuardAttestation` package (`runtimes/win-x64/native`) alongside the
+executable or into System32, and install the
+[x64 Microsoft Visual C++ 2015-2022 Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist).
+The DLL isn't loaded from the working directory or `PATH`. Deploying the DLL alone doesn't
+activate the integration. Once attested acquisition is selected, failures, including missing
+native dependencies, are returned by the credential without retrying unattested acquisition
+or continuing the default credential chain.
+
+Key Vault has one narrowly classified exception: a token-service tenant denial with error code
+`AADSTS3921996` triggers fresh bearer acquisition and a client-lifetime, tenant-scoped decision.
+Cancellation and unrelated or mixed terminal errors don't permit fallback. The specific bound
+HTTP 401 validation marker is handled by the normal bounded retry policy, not bearer fallback.
+See the [shared Key Vault policy](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/security/keyvault/internal/README.md)
+for details. This preview requires coordinated unreleased SDK modules.
+
+Configure `AZURE_CLIENT_ID` to select a UAMI with `DefaultAzureCredential`.
+When the chain includes managed identity and other credentials, it first probes IMDS
+with retries disabled, under the caller's earlier deadline if there is one. If the
+managed identity credential could select PoP (the integration is imported, PoP isn't
+disabled, and its transport can bind), the probe delegates IMDS discovery to MSAL
+under a ten-second deadline, and MSAL must detect an IMDS source. Otherwise it sends a
+single request under a one-second deadline, and any response indicates IMDS. After the
+probe, token acquisition uses the original caller context, not the probe deadline.
+Selecting only `ManagedIdentityCredential` through `AZURE_TOKEN_CREDENTIALS`
+continues to skip this initial probe.
+
+Bound resource connections use TLS 1.2 with client-certificate renegotiation, over HTTP/1.1.
+Key Vault requests the client certificate after the initial TLS handshake. Go's `crypto/tls`
+supports that only through TLS 1.2 renegotiation, not TLS 1.3 post-handshake authentication, and
+HTTP/2 doesn't permit renegotiation. Bearer and unauthenticated requests keep the transport's own
+TLS and HTTP versions. Redirects and ARM
+auxiliary tenant authentication aren't supported for bound requests. PoP requires transports that
+can present the binding certificate: an `*http.Client` whose `Transport` is `nil` or a standard
+`*http.Transport` without custom TLS dialing, or a nil `ClientOptions.Transport`. Resource
+transports must also permit TLS 1.2. With any other transport, such as a wrapping
+`http.RoundTripper`, the credential and Azure SDK clients don't request PoP and authenticate with
+bearer tokens, as they did before PoP support. When the credential's own transport is the reason,
+it logs an `EventAuthentication` message; when a client's transport is the reason, the client's
+authentication policy logs once at `log.EventRequest`. Ordinary bearer requests preserve the caller's
+transport configuration.
+
+For direct token acquisition, set `policy.TokenRequestOptions.EnableMTLSPoP` and inspect the
+returned `AccessToken.BindingCertificate`. When it is non-nil, present it through
+`tls.Config.GetClientCertificate`, use the `mtls_pop` authorization scheme, and set
+`x-ms-tokenboundauth: true`. Keep the certificate alive for as long as its token and connections
+are used; don't modify it or close its private key. When no certificate is returned, use ordinary
+bearer authorization instead. Azure SDK pipelines select the authorization and transport from
+the actual returned token.
+
 ### Service Fabric transport requirements
 
 On Service Fabric, `ManagedIdentityCredential` pins the endpoint certificate to

@@ -4,22 +4,27 @@
 package runtime
 
 import (
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/base64"
 	"errors"
 	"net/http"
 	"regexp"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/shared"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
+	internalexported "github.com/Azure/azure-sdk-for-go/sdk/internal/exported"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/temporal"
 )
 
-// BearerTokenPolicy authorizes requests with bearer tokens acquired from a TokenCredential.
+// BearerTokenPolicy authorizes requests with bearer or certificate-bound tokens acquired from a TokenCredential.
 // It handles [Continuous Access Evaluation] (CAE) challenges. Clients needing to handle
 // additional authentication challenges, or needing more control over authorization, should
 // provide a [policy.AuthorizationHandler] in [policy.BearerTokenOptions].
@@ -28,6 +33,12 @@ import (
 type BearerTokenPolicy struct {
 	// mainResource is the resource to be retreived using the tenant specified in the credential
 	mainResource *temporal.Resource[exported.AccessToken, acquiringResourceState]
+	// mtlsResource caches the token acquired for requests whose TokenRequestOptions set EnableMTLSPoP.
+	// The token may be bound or, when the credential can't bind, bearer. It's kept separate from
+	// mainResource so a request that didn't set EnableMTLSPoP never receives a cached bound token.
+	mtlsResource *temporal.Resource[exported.AccessToken, acquiringResourceState]
+	// unbindableLogged is set after the policy logs that it won't request PoP because the transport can't bind
+	unbindableLogged atomic.Bool
 	// the following fields are read-only
 	authzHandler policy.AuthorizationHandler
 	cred         exported.TokenCredential
@@ -48,7 +59,43 @@ func acquire(state acquiringResourceState) (newResource exported.AccessToken, ne
 	if err != nil {
 		return exported.AccessToken{}, time.Time{}, err
 	}
-	return tk, tk.ExpiresOn, nil
+	expiration := tk.ExpiresOn
+	if notAfter, ok := bindingCertificateNotAfter(tk.BindingCertificate); ok {
+		if notAfter.Before(expiration) {
+			expiration = notAfter
+		}
+		// Refresh before the certificate expires, as for the token. tk is this policy's copy, so the
+		// certificate's deadline is folded into its RefreshOn once here rather than parsed per request.
+		certRefresh := notAfter.Add(-5 * time.Minute)
+		tokenRefresh := tk.RefreshOn
+		if tokenRefresh.IsZero() {
+			tokenRefresh = tk.ExpiresOn.Add(-5 * time.Minute)
+		}
+		if certRefresh.Before(tokenRefresh) {
+			tk.RefreshOn = certRefresh
+		}
+	}
+	return tk, expiration, nil
+}
+
+// bindingCertificateNotAfter returns the expiry of cert's leaf. Leaf is optional, so when it's nil the
+// leaf DER is parsed without modifying the caller's certificate. An unparseable leaf reports false;
+// the handshake then fails on its own.
+func bindingCertificateNotAfter(cert *tls.Certificate) (time.Time, bool) {
+	if cert == nil {
+		return time.Time{}, false
+	}
+	if cert.Leaf != nil {
+		return cert.Leaf.NotAfter, true
+	}
+	if len(cert.Certificate) == 0 {
+		return time.Time{}, false
+	}
+	leaf, err := x509.ParseCertificate(cert.Certificate[0])
+	if err != nil {
+		return time.Time{}, false
+	}
+	return leaf.NotAfter, true
 }
 
 // shouldRefresh determines whether the token should be refreshed. It's a variable so tests can replace it.
@@ -60,10 +107,15 @@ var shouldRefresh = func(tk exported.AccessToken, _ acquiringResourceState) bool
 	return tk.RefreshOn.Before(time.Now())
 }
 
-// NewBearerTokenPolicy creates a policy object that authorizes requests with bearer tokens.
+// NewBearerTokenPolicy creates a policy object that authorizes requests with bearer or certificate-bound tokens.
 // cred: an azcore.TokenCredential implementation such as a credential object from azidentity
 // scopes: the list of permission scopes required for the token.
 // opts: optional settings. Pass nil to accept default values; this is the same as passing a zero-value options.
+// PoP-aware services signal support with TokenRequestOptions.EnableMTLSPoP in their AuthorizationHandler.
+// The policy clears that option, requesting a bearer token, unless the request is HTTPS and the pipeline's
+// transport can present a binding certificate. That requires an *http.Client whose Transport is nil or an
+// *http.Transport that permits TLS 1.2 and has no custom TLS dialing.
+// Authorization and transport selection follow the returned token's BindingCertificate, not the request flag.
 func NewBearerTokenPolicy(cred exported.TokenCredential, scopes []string, opts *policy.BearerTokenOptions) *BearerTokenPolicy {
 	if opts == nil {
 		opts = &policy.BearerTokenOptions{}
@@ -86,7 +138,10 @@ func NewBearerTokenPolicy(cred exported.TokenCredential, scopes []string, opts *
 		cred:         cred,
 		scopes:       scopes,
 		mainResource: mr,
-		allowHTTP:    opts.InsecureAllowCredentialWithHTTP,
+		mtlsResource: temporal.NewResourceWithOptions(acquire, temporal.ResourceOptions[exported.AccessToken, acquiringResourceState]{
+			ShouldRefresh: shouldRefresh,
+		}),
+		allowHTTP: opts.InsecureAllowCredentialWithHTTP,
 	}
 }
 
@@ -94,14 +149,35 @@ func NewBearerTokenPolicy(cred exported.TokenCredential, scopes []string, opts *
 func (b *BearerTokenPolicy) authenticateAndAuthorize(req *policy.Request) func(policy.TokenRequestOptions) error {
 	return func(tro policy.TokenRequestOptions) error {
 		tro.EnableCAE = true
+		if tro.EnableMTLSPoP && !exported.CanBind(req) {
+			// the request can't present a binding certificate, so a bound token would only fail in transport
+			tro.EnableMTLSPoP = false
+			// log once per policy; the credential can't explain this because it doesn't see the PoP request
+			if log.Should(log.EventRequest) && b.unbindableLogged.CompareAndSwap(false, true) {
+				log.Write(log.EventRequest, "BearerTokenPolicy won't request an mTLS PoP token because the request can't present a binding certificate. "+
+					"PoP requires an HTTPS request, and ClientOptions.Transport must be nil or an *http.Client whose Transport is nil "+
+					"or an *http.Transport that permits TLS 1.2 without custom TLS dialing")
+			}
+		}
 		as := acquiringResourceState{p: b, req: req, tro: tro}
-		tk, err := b.mainResource.Get(as)
+		resource := b.mainResource
+		if tro.EnableMTLSPoP {
+			resource = b.mtlsResource
+		}
+		tk, err := resource.Get(as)
 		if err != nil {
 			// consider this error non-retriable because if it could be resolved by
 			// retrying authentication, the credential would have done so already
 			return errorinfo.NonRetriableError(err)
 		}
-		req.Raw().Header.Set(shared.HeaderAuthorization, shared.BearerTokenPrefix+tk.Token)
+		// always set, even when nil: operation values persist across re-authorizations and retries,
+		// so a bearer token must clear a certificate recorded by an earlier bound authorization
+		req.SetOperationValue(exported.MTLSRequest{Certificate: tk.BindingCertificate})
+		if tk.BindingCertificate != nil {
+			req.Raw().Header.Set(shared.HeaderAuthorization, "mtls_pop "+tk.Token)
+		} else {
+			req.Raw().Header.Set(shared.HeaderAuthorization, shared.BearerTokenPrefix+tk.Token)
+		}
 		return nil
 	}
 }
@@ -140,7 +216,27 @@ func (b *BearerTokenPolicy) Do(req *policy.Request) (*http.Response, error) {
 func (b *BearerTokenPolicy) handleChallenge(req *policy.Request, res *http.Response, recursed bool) (*http.Response, error) {
 	var err error
 	if res.StatusCode == http.StatusUnauthorized {
+		var classify internalexported.ResponseClassifier
+		if req.OperationValue(&classify) && classify != nil {
+			retry, err := classify(res)
+			if err != nil {
+				Drain(res)
+				return nil, err
+			}
+			if retry {
+				// The service rejected the token's binding. Before the retry policy resends the request,
+				// expire the PoP token and close the certificate's idle connections, so the retry gets
+				// the credential's current token and a new handshake rather than repeating this request.
+				b.mtlsResource.Expire()
+				var mtls exported.MTLSRequest
+				if req.OperationValue(&mtls) && mtls.Certificate != nil {
+					req.SetOperationValue(exported.MTLSReconnect(mtls))
+				}
+				return res, nil
+			}
+		}
 		b.mainResource.Expire()
+		b.mtlsResource.Expire()
 		if res.Header.Get(shared.HeaderWWWAuthenticate) != "" {
 			caeChallenge, parseErr := parseCAEChallenge(res)
 			if parseErr != nil {

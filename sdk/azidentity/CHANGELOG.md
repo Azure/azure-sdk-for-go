@@ -1,14 +1,38 @@
 # Release History
 
-## 1.15.1-beta.1 (Unreleased)
+## 1.16.0-beta.1 (Unreleased)
 
 ### Features Added
+
+- `ManagedIdentityCredential` supports certificate-bound mTLS PoP tokens on Windows hosts with
+  Credential Guard and IMDSv2. Set `policy.TokenRequestOptions.EnableMTLSPoP` when requesting
+  tokens directly. Updated Key Vault clients automatically signal PoP support without credential
+  or service-client enable flags.
+- Importing the optional `github.com/Azure/azure-sdk-for-go/sdk/azidentity/attestation` module
+  enables automatic attested mTLS PoP selection for eligible managed identity requests, including
+  those made through `DefaultAzureCredential`. Selection requires a PoP request and MSAL
+  capabilities reporting KeyGuard support. Without the import, on a known unsupported host, or
+  when the credential's transport can't present a binding certificate (for example, a wrapping
+  `http.RoundTripper`), ordinary bearer acquisition is preserved. Selected attestation failures
+  aren't downgraded. When discovery on Windows reports a possibly transient key failure, the
+  bearer token is refreshed within 5 minutes so PoP can be selected once the host recovers.
+  When the module is imported, `DefaultAzureCredential` uses MSAL's IMDS discovery for its
+  initial managed identity probe, with a 10-second timeout to allow for binding key provisioning.
+- `ManagedIdentityCredentialOptions.DisableMTLSPoP` and `DefaultAzureCredentialOptions.DisableMTLSPoP`
+  opt managed identity out of bound-token acquisition.
+- mTLS PoP is supported only for managed identity in this release. Other credentials, such as
+  `ClientCertificateCredential` and `ClientAssertionCredential` (including managed identity used as a
+  federated identity credential), return bearer tokens when PoP is requested.
 
 ### Breaking Changes
 
 ### Bugs Fixed
 
 ### Other Changes
+
+- Added `AuthenticationFailure` methods to `AuthenticationFailedError` and `AuthenticationRequiredError`.
+  Other Azure SDK modules use them to classify credential errors. They aren't intended for
+  application use and aren't covered by this module's compatibility guarantees.
 
 ## 1.15.0 (2026-10-14)
 

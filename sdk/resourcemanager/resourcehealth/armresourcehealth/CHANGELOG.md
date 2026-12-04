@@ -1,6 +1,6 @@
 # Release History
 
-## 1.5.0 (2026-11-09)
+## 1.5.0 (2026-12-04)
 ### Features Added
 
 - New struct `APIOperationLink`

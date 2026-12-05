@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupDelete.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupDelete.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -38,7 +38,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupDelete.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupDelete.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginDeleteByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -64,7 +64,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginDeleteByResourceG
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedLockTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedLockTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginLockTimeBasedImmutabilityByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -106,7 +106,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginLockTimeBasedImmu
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedRemoveLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedRemoveLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginRemoveLegalHoldImmutabilityByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -146,7 +146,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginRemoveLegalHoldIm
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedRemoveTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedRemoveTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginRemoveTimeBasedImmutabilityByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -186,7 +186,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginRemoveTimeBasedIm
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedSetLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedSetLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginSetLegalHoldImmutabilityByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -227,7 +227,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginSetLegalHoldImmut
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupGet.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupGet.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -262,7 +262,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupGet.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupGet.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_GetByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -297,7 +297,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_GetByResourceGroup() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupListByDatabase.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupListByDatabase.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByDatabasePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -368,7 +368,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByDatabasePager
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupListByInstance.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupListByInstance.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -438,7 +438,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByInstancePager
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupListByLocation.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupListByLocation.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByLocationPager_getAllLongTermRetentionBackupsUnderTheLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -508,7 +508,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByLocationPager
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupListByLocationMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupListByLocationMax.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByLocationPager_getAllLongTermRetentionBackupsUnderTheLocationWithMaximalParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -568,7 +568,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByLocationPager
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByDatabase.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByDatabase.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroupDatabasePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -639,7 +639,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroup
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByInstance.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByInstance.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroupInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -709,7 +709,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroup
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByLocation.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByLocation.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroupLocationPager_getAllLongTermRetentionBackupsUnderTheLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -779,7 +779,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroup
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByLocationMax.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByLocationMax.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroupLocationPager_getAllLongTermRetentionBackupsUnderTheLocationWithMaximalParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

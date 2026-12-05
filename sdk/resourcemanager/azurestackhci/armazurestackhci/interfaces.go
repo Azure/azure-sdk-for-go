@@ -7,7 +7,8 @@ package armazurestackhci
 // ClusterJobPropertiesClassification provides polymorphic access to related types.
 // Call the interface's GetClusterJobProperties() method to access the common type.
 // Use a type switch to determine the concrete type.  The possible types are:
-// - *ClusterJobProperties, *HciAddServerJobProperties, *HciConfigureSdnIntegrationJobProperties, *HciRepairServerJobProperties
+// - *ClusterJobProperties, *GpuCreatePartitionJobProperties, *HciAddServerJobProperties, *HciConfigureCvmJobProperties, *HciConfigureLocalAvailabilityZoneJobProperties,
+// - *HciConfigureSdnIntegrationJobProperties, *HciRepairServerJobProperties
 type ClusterJobPropertiesClassification interface {
 	// GetClusterJobProperties returns the ClusterJobProperties content of the underlying type.
 	GetClusterJobProperties() *ClusterJobProperties
@@ -47,6 +48,15 @@ type EdgeMachineDiskJobPropertiesClassification interface {
 type EdgeMachineDiskPrivilegedJobPropertiesClassification interface {
 	// GetEdgeMachineDiskPrivilegedJobProperties returns the EdgeMachineDiskPrivilegedJobProperties content of the underlying type.
 	GetEdgeMachineDiskPrivilegedJobProperties() *EdgeMachineDiskPrivilegedJobProperties
+}
+
+// EdgeMachineGPUJobPropertiesClassification provides polymorphic access to related types.
+// Call the interface's GetEdgeMachineGPUJobProperties() method to access the common type.
+// Use a type switch to determine the concrete type.  The possible types are:
+// - *CreatePartitionGpuJobProperties, *EdgeMachineGPUJobProperties
+type EdgeMachineGPUJobPropertiesClassification interface {
+	// GetEdgeMachineGPUJobProperties returns the EdgeMachineGPUJobProperties content of the underlying type.
+	GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties
 }
 
 // EdgeMachineJobPropertiesClassification provides polymorphic access to related types.

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/EdgeMachineVolumes_CreateOrUpdate.json
+// Generated from example definition: 2027-01-01/EdgeMachineVolumes_CreateOrUpdate.json
 func ExampleEdgeMachineVolumesClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -66,7 +66,7 @@ func ExampleEdgeMachineVolumesClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineVolumes_Delete.json
+// Generated from example definition: 2027-01-01/EdgeMachineVolumes_Delete.json
 func ExampleEdgeMachineVolumesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -87,7 +87,7 @@ func ExampleEdgeMachineVolumesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineVolumes_Get.json
+// Generated from example definition: 2027-01-01/EdgeMachineVolumes_Get.json
 func ExampleEdgeMachineVolumesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -131,7 +131,7 @@ func ExampleEdgeMachineVolumesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineVolumes_List.json
+// Generated from example definition: 2027-01-01/EdgeMachineVolumes_List.json
 func ExampleEdgeMachineVolumesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

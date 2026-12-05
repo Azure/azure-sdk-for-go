@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-10-01/ConfigureRemoteSupport.json
+// Generated from example definition: 2027-01-01/ConfigureRemoteSupport.json
 func ExampleClustersClient_BeginConfigureRemoteSupport() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -117,6 +117,7 @@ func ExampleClustersClient_BeginConfigureRemoteSupport() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q45CZC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 				},
 	// 			},
@@ -137,7 +138,7 @@ func ExampleClustersClient_BeginConfigureRemoteSupport() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/CreateClusterIdentity.json
+// Generated from example definition: 2027-01-01/CreateClusterIdentity.json
 func ExampleClustersClient_BeginCreateIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -171,7 +172,7 @@ func ExampleClustersClient_BeginCreateIdentity() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DeleteCluster.json
+// Generated from example definition: 2027-01-01/DeleteCluster.json
 func ExampleClustersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -197,7 +198,7 @@ func ExampleClustersClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ExtendSoftwareAssuranceBenefit.json
+// Generated from example definition: 2027-01-01/ExtendSoftwareAssuranceBenefit.json
 func ExampleClustersClient_BeginExtendSoftwareAssuranceBenefit() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -263,6 +264,7 @@ func ExampleClustersClient_BeginExtendSoftwareAssuranceBenefit() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q45CZC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 				},
 	// 			},
@@ -288,7 +290,7 @@ func ExampleClustersClient_BeginExtendSoftwareAssuranceBenefit() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/TriggerLogCollection.json
+// Generated from example definition: 2027-01-01/TriggerLogCollection.json
 func ExampleClustersClient_BeginTriggerLogCollection() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -372,6 +374,7 @@ func ExampleClustersClient_BeginTriggerLogCollection() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q45CZC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 				},
 	// 			},
@@ -392,7 +395,7 @@ func ExampleClustersClient_BeginTriggerLogCollection() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Clusters_UpdateSecretsLocations.json
+// Generated from example definition: 2027-01-01/Clusters_UpdateSecretsLocations.json
 func ExampleClustersClient_BeginUpdateSecretsLocations() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -461,6 +464,7 @@ func ExampleClustersClient_BeginUpdateSecretsLocations() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q45CZC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 				},
 	// 			},
@@ -492,7 +496,7 @@ func ExampleClustersClient_BeginUpdateSecretsLocations() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/UploadCertificate.json
+// Generated from example definition: 2027-01-01/UploadCertificate.json
 func ExampleClustersClient_BeginUploadCertificate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -520,7 +524,7 @@ func ExampleClustersClient_BeginUploadCertificate() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/CreateCluster.json
+// Generated from example definition: 2027-01-01/CreateCluster.json
 func ExampleClustersClient_Create() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -592,7 +596,7 @@ func ExampleClustersClient_Create() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/GetCluster.json
+// Generated from example definition: 2027-01-01/GetCluster.json
 func ExampleClustersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -686,6 +690,7 @@ func ExampleClustersClient_Get() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q45CZC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 					{
 	// 						Name: to.Ptr("Node2"),
@@ -700,6 +705,7 @@ func ExampleClustersClient_Get() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q44BSC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 					{
 	// 						Name: to.Ptr("Node3"),
@@ -714,9 +720,11 @@ func ExampleClustersClient_Get() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q44RFC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 				},
 	// 				OemActivation: to.Ptr(armazurestackhci.OemActivationDisabled),
+	// 				LocalAvailabilityZoneCount: to.Ptr[int32](2),
 	// 			},
 	// 			Status: to.Ptr(armazurestackhci.StatusConnectedRecently),
 	// 			TrialDaysRemaining: to.Ptr[float32](30),
@@ -747,6 +755,7 @@ func ExampleClustersClient_Get() {
 	// 				RemoteSupportType: to.Ptr(armazurestackhci.RemoteSupportTypeEnable),
 	// 				RemoteSupportProvisioningState: to.Ptr(armazurestackhci.RemoteSupportProvisioningStateSucceeded),
 	// 			},
+	// 			UseManagedIdentityForWitness: to.Ptr(true),
 	// 		},
 	// 		SystemData: &armazurestackhci.SystemData{
 	// 			CreatedAt: to.Ptr(time.Date(2020, time.January, 1, 17, 18, 19, 123456700, time.UTC)),
@@ -762,7 +771,7 @@ func ExampleClustersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ListClustersByResourceGroup.json
+// Generated from example definition: 2027-01-01/ListClustersByResourceGroup.json
 func ExampleClustersClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -864,6 +873,7 @@ func ExampleClustersClient_NewListByResourceGroupPager() {
 		// 								OSVersion: to.Ptr("10.0.17777.1061"),
 		// 								SerialNumber: to.Ptr("Q45CZC3"),
 		// 								WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+		// 								NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 		// 							},
 		// 							{
 		// 								Name: to.Ptr("Node2"),
@@ -877,6 +887,7 @@ func ExampleClustersClient_NewListByResourceGroupPager() {
 		// 								OSVersion: to.Ptr("10.0.17777.1061"),
 		// 								SerialNumber: to.Ptr("Q44BSC3"),
 		// 								WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+		// 								NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 		// 							},
 		// 							{
 		// 								Name: to.Ptr("Node3"),
@@ -890,6 +901,7 @@ func ExampleClustersClient_NewListByResourceGroupPager() {
 		// 								OSVersion: to.Ptr("10.0.17777.1061"),
 		// 								SerialNumber: to.Ptr("Q44RFC3"),
 		// 								WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+		// 								NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 		// 							},
 		// 						},
 		// 						OemActivation: to.Ptr(armazurestackhci.OemActivationDisabled),
@@ -914,7 +926,7 @@ func ExampleClustersClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/ListClustersBySubscription.json
+// Generated from example definition: 2027-01-01/ListClustersBySubscription.json
 func ExampleClustersClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1016,6 +1028,7 @@ func ExampleClustersClient_NewListBySubscriptionPager() {
 		// 								OSVersion: to.Ptr("10.0.17777.1061"),
 		// 								SerialNumber: to.Ptr("Q45CZC3"),
 		// 								WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+		// 								NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 		// 							},
 		// 							{
 		// 								Name: to.Ptr("Node2"),
@@ -1029,6 +1042,7 @@ func ExampleClustersClient_NewListBySubscriptionPager() {
 		// 								OSVersion: to.Ptr("10.0.17777.1061"),
 		// 								SerialNumber: to.Ptr("Q44BSC3"),
 		// 								WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+		// 								NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 		// 							},
 		// 							{
 		// 								Name: to.Ptr("Node3"),
@@ -1042,6 +1056,7 @@ func ExampleClustersClient_NewListBySubscriptionPager() {
 		// 								OSVersion: to.Ptr("10.0.17777.1061"),
 		// 								SerialNumber: to.Ptr("Q44RFC3"),
 		// 								WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+		// 								NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 		// 							},
 		// 						},
 		// 						OemActivation: to.Ptr(armazurestackhci.OemActivationEnabled),
@@ -1066,7 +1081,7 @@ func ExampleClustersClient_NewListBySubscriptionPager() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/UpdateCluster.json
+// Generated from example definition: 2027-01-01/UpdateCluster.json
 func ExampleClustersClient_Update() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1152,6 +1167,7 @@ func ExampleClustersClient_Update() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q45CZC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 					{
 	// 						Name: to.Ptr("Node2"),
@@ -1165,6 +1181,7 @@ func ExampleClustersClient_Update() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q44BSC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 					{
 	// 						Name: to.Ptr("Node3"),
@@ -1178,6 +1195,7 @@ func ExampleClustersClient_Update() {
 	// 						OSVersion: to.Ptr("10.0.17777.1061"),
 	// 						SerialNumber: to.Ptr("Q44RFC3"),
 	// 						WindowsServerSubscription: to.Ptr(armazurestackhci.WindowsServerSubscriptionEnabled),
+	// 						NodeState: to.Ptr(armazurestackhci.ClusterNodeStateNodeUp),
 	// 					},
 	// 				},
 	// 			},

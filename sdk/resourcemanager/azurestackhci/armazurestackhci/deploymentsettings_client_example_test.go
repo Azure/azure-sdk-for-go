@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-10-01/PutDeploymentSettings.json
+// Generated from example definition: 2027-01-01/PutDeploymentSettings.json
 func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSettings() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -41,6 +41,7 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 								CloudAccountName:     to.Ptr("myasestoragacct"),
 								WitnessPath:          to.Ptr("Cloud"),
 								WitnessType:          to.Ptr("Cloud"),
+								WitnessLunID:         to.Ptr("PURE1234567890ABCDEF"),
 							},
 							DomainFqdn: to.Ptr("ASZ1PLab8.nttest.microsoft.com"),
 							HostNetwork: &armazurestackhci.DeploymentSettingHostNetwork{
@@ -132,7 +133,16 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 								StreamingDataClient: to.Ptr(true),
 							},
 							OptionalServices: &armazurestackhci.OptionalServices{
-								CustomLocation: to.Ptr("customLocationName"),
+								CustomLocation:       to.Ptr("customLocationName"),
+								ConfidentialVMIntent: to.Ptr(armazurestackhci.ConfidentialVMIntentDisable),
+								CapacityPolicy: &armazurestackhci.DeploymentCapacityPolicy{
+									CPUOvercommitRatio:            to.Ptr[float32](1.5),
+									SystemReservationRatio:        to.Ptr[float32](0.1),
+									FailureDomainReservationCount: to.Ptr[int32](1),
+									ReservedNodes: []*string{
+										to.Ptr("ms169host"),
+									},
+								},
 							},
 							PhysicalNodes: []*armazurestackhci.PhysicalNodes{
 								{
@@ -254,6 +264,7 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 	// 								CloudAccountName: to.Ptr("myasestoragacct"),
 	// 								WitnessPath: to.Ptr("Cloud"),
 	// 								WitnessType: to.Ptr("Cloud"),
+	// 								UseManagedIdentityForWitness: to.Ptr(true),
 	// 							},
 	// 							DomainFqdn: to.Ptr("ASZ1PLab8.nttest.microsoft.com"),
 	// 							HostNetwork: &armazurestackhci.DeploymentSettingHostNetwork{
@@ -345,6 +356,15 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 	// 							},
 	// 							OptionalServices: &armazurestackhci.OptionalServices{
 	// 								CustomLocation: to.Ptr("customLocationName"),
+	// 								ConfidentialVMIntent: to.Ptr(armazurestackhci.ConfidentialVMIntentDisable),
+	// 								CapacityPolicy: &armazurestackhci.DeploymentCapacityPolicy{
+	// 									CPUOvercommitRatio: to.Ptr[float32](1.5),
+	// 									SystemReservationRatio: to.Ptr[float32](0.1),
+	// 									FailureDomainReservationCount: to.Ptr[int32](1),
+	// 									ReservedNodes: []*string{
+	// 										to.Ptr("ms169host"),
+	// 									},
+	// 								},
 	// 							},
 	// 							PhysicalNodes: []*armazurestackhci.PhysicalNodes{
 	// 								{
@@ -538,7 +558,7 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 	// }
 }
 
-// Generated from example definition: 2026-10-01/PutDeploymentSettingsWithADLess.json
+// Generated from example definition: 2027-01-01/PutDeploymentSettingsWithADLess.json
 func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSettingsWithoutActiveDirectoryIntegration() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1067,7 +1087,7 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 	// }
 }
 
-// Generated from example definition: 2026-10-01/PutDeploymentSettings_StorageS2D.json
+// Generated from example definition: 2027-01-01/PutDeploymentSettings_StorageS2D.json
 func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSettingsWithS2DStorage() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1451,7 +1471,7 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 	// }
 }
 
-// Generated from example definition: 2026-10-01/PutDeploymentSettings_StorageSAN.json
+// Generated from example definition: 2027-01-01/PutDeploymentSettings_StorageSAN.json
 func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSettingsWithSanStorage() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1871,7 +1891,7 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DeleteDeploymentSettings.json
+// Generated from example definition: 2027-01-01/DeleteDeploymentSettings.json
 func ExampleDeploymentSettingsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1892,7 +1912,7 @@ func ExampleDeploymentSettingsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/GetDeploymentSettings.json
+// Generated from example definition: 2027-01-01/GetDeploymentSettings.json
 func ExampleDeploymentSettingsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2205,7 +2225,7 @@ func ExampleDeploymentSettingsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ListDeploymentSettingsByCluster.json
+// Generated from example definition: 2027-01-01/ListDeploymentSettingsByCluster.json
 func ExampleDeploymentSettingsClient_NewListByClustersPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

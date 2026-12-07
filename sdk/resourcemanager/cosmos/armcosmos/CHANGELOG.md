@@ -1,6 +1,6 @@
 # Release History
 
-## 4.2.0-beta.1 (2026-11-17)
+## 4.2.0-beta.1 (2026-12-07)
 ### Features Added
 
 - New value `ContinuousTierContinuous35Days` added to enum type `ContinuousTier`

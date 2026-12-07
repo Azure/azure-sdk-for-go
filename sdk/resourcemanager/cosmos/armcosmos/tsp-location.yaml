@@ -1,4 +1,4 @@
 directory: specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB
-commit: 64b700f0b538eb97717aa921a9d1bec1b99dfbd2
+commit: fdcafe9a796d2871351c4fa09c63771860f28832
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 

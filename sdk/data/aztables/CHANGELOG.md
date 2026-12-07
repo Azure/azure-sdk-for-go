@@ -1,10 +1,6 @@
 # Release History
 
-## 1.4.2-beta.1 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 1.4.2 (2026-12-07)
 
 ### Bugs Fixed
 * Fixed `SASSignatureValues.Sign` and `Client.GetTableSASURL` leaving the partition and row key range (`spk`, `srk`, `epk`, `erk`) out of the SAS query parameters, although the range was included in the signature. See [#27957](https://github.com/Azure/azure-sdk-for-go/issues/27957).

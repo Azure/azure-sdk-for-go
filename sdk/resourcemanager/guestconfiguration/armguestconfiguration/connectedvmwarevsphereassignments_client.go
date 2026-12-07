@@ -19,7 +19,7 @@ import (
 // ConnectedVMwarevSphereAssignmentsClient contains the methods for the ConnectedVMwarevSphereAssignments group.
 // Don't use this type directly, use NewConnectedVMwarevSphereAssignmentsClient() instead.
 //
-// Generated from API version 2024-04-05
+// Generated from API version 2026-03-19-preview
 type ConnectedVMwarevSphereAssignmentsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -94,7 +94,7 @@ func (client *ConnectedVMwarevSphereAssignmentsClient) createOrUpdateCreateReque
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20240405)
+	reqQP.Set("api-version", version20260319Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -168,7 +168,7 @@ func (client *ConnectedVMwarevSphereAssignmentsClient) deleteCreateRequest(ctx c
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20240405)
+	reqQP.Set("api-version", version20260319Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -222,7 +222,7 @@ func (client *ConnectedVMwarevSphereAssignmentsClient) getCreateRequest(ctx cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20240405)
+	reqQP.Set("api-version", version20260319Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -298,7 +298,7 @@ func (client *ConnectedVMwarevSphereAssignmentsClient) listCreateRequest(ctx con
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20240405)
+		reqQP.Set("api-version", version20260319Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

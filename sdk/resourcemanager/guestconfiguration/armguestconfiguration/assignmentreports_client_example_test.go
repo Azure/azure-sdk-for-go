@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2024-04-05/getGuestConfigurationAssignmentReportById.json
+// Generated from example definition: 2026-03-19-preview/getGuestConfigurationAssignmentReportById.json
 func ExampleAssignmentReportsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -113,7 +113,7 @@ func ExampleAssignmentReportsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/listAllGuestConfigurationAssignmentReports.json
+// Generated from example definition: 2026-03-19-preview/listAllGuestConfigurationAssignmentReports.json
 func ExampleAssignmentReportsClient_List() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -1,6 +1,6 @@
 {
   "apiVersions": {
-    "Microsoft.GuestConfiguration": "2024-04-05"
+    "Microsoft.GuestConfiguration": "2026-03-19-preview"
   },
   "emitterVersion": "0.19.0"
 }

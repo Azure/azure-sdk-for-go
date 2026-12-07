@@ -19,7 +19,7 @@ import (
 // AssignmentReportsClient contains the methods for the AssignmentReports group.
 // Don't use this type directly, use NewAssignmentReportsClient() instead.
 //
-// Generated from API version 2024-04-05
+// Generated from API version 2026-03-19-preview
 type AssignmentReportsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -97,7 +97,7 @@ func (client *AssignmentReportsClient) getCreateRequest(ctx context.Context, res
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20240405)
+	reqQP.Set("api-version", version20260319Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -163,7 +163,7 @@ func (client *AssignmentReportsClient) listCreateRequest(ctx context.Context, re
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20240405)
+	reqQP.Set("api-version", version20260319Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil

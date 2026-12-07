@@ -15,6 +15,30 @@ import (
 
 // ServerFactory is a fake server for instances of the armguestconfiguration.ClientFactory type.
 type ServerFactory struct {
+	// ArcMachineInventoryApplicationsServer contains the fakes for client ArcMachineInventoryApplicationsClient
+	ArcMachineInventoryApplicationsServer ArcMachineInventoryApplicationsServer
+
+	// ArcMachineInventoryCertificatesServer contains the fakes for client ArcMachineInventoryCertificatesClient
+	ArcMachineInventoryCertificatesServer ArcMachineInventoryCertificatesServer
+
+	// ArcMachineInventoryDeviceInfosServer contains the fakes for client ArcMachineInventoryDeviceInfosClient
+	ArcMachineInventoryDeviceInfosServer ArcMachineInventoryDeviceInfosServer
+
+	// ArcMachineInventoryFirmwareResourcesServer contains the fakes for client ArcMachineInventoryFirmwareResourcesClient
+	ArcMachineInventoryFirmwareResourcesServer ArcMachineInventoryFirmwareResourcesServer
+
+	// ArcMachineInventoryGroupsServer contains the fakes for client ArcMachineInventoryGroupsClient
+	ArcMachineInventoryGroupsServer ArcMachineInventoryGroupsServer
+
+	// ArcMachineInventoryServicesServer contains the fakes for client ArcMachineInventoryServicesClient
+	ArcMachineInventoryServicesServer ArcMachineInventoryServicesServer
+
+	// ArcMachineInventoryUsersServer contains the fakes for client ArcMachineInventoryUsersClient
+	ArcMachineInventoryUsersServer ArcMachineInventoryUsersServer
+
+	// ArcMachineInventoryWindowsRolesServer contains the fakes for client ArcMachineInventoryWindowsRolesClient
+	ArcMachineInventoryWindowsRolesServer ArcMachineInventoryWindowsRolesServer
+
 	// AssignmentReportsServer contains the fakes for client AssignmentReportsClient
 	AssignmentReportsServer AssignmentReportsServer
 
@@ -41,6 +65,30 @@ type ServerFactory struct {
 
 	// OperationsServer contains the fakes for client OperationsClient
 	OperationsServer OperationsServer
+
+	// VirtualMachineInventoryApplicationsServer contains the fakes for client VirtualMachineInventoryApplicationsClient
+	VirtualMachineInventoryApplicationsServer VirtualMachineInventoryApplicationsServer
+
+	// VirtualMachineInventoryCertificatesServer contains the fakes for client VirtualMachineInventoryCertificatesClient
+	VirtualMachineInventoryCertificatesServer VirtualMachineInventoryCertificatesServer
+
+	// VirtualMachineInventoryDeviceInfosServer contains the fakes for client VirtualMachineInventoryDeviceInfosClient
+	VirtualMachineInventoryDeviceInfosServer VirtualMachineInventoryDeviceInfosServer
+
+	// VirtualMachineInventoryFirmwareResourcesServer contains the fakes for client VirtualMachineInventoryFirmwareResourcesClient
+	VirtualMachineInventoryFirmwareResourcesServer VirtualMachineInventoryFirmwareResourcesServer
+
+	// VirtualMachineInventoryGroupsServer contains the fakes for client VirtualMachineInventoryGroupsClient
+	VirtualMachineInventoryGroupsServer VirtualMachineInventoryGroupsServer
+
+	// VirtualMachineInventoryServicesServer contains the fakes for client VirtualMachineInventoryServicesClient
+	VirtualMachineInventoryServicesServer VirtualMachineInventoryServicesServer
+
+	// VirtualMachineInventoryUsersServer contains the fakes for client VirtualMachineInventoryUsersClient
+	VirtualMachineInventoryUsersServer VirtualMachineInventoryUsersServer
+
+	// VirtualMachineInventoryWindowsRolesServer contains the fakes for client VirtualMachineInventoryWindowsRolesClient
+	VirtualMachineInventoryWindowsRolesServer VirtualMachineInventoryWindowsRolesServer
 }
 
 // NewServerFactoryTransport creates a new instance of ServerFactoryTransport with the provided implementation.
@@ -57,6 +105,14 @@ func NewServerFactoryTransport(srv *ServerFactory) *ServerFactoryTransport {
 type ServerFactoryTransport struct {
 	srv                                              *ServerFactory
 	trMu                                             sync.Mutex
+	trArcMachineInventoryApplicationsServer          *ArcMachineInventoryApplicationsServerTransport
+	trArcMachineInventoryCertificatesServer          *ArcMachineInventoryCertificatesServerTransport
+	trArcMachineInventoryDeviceInfosServer           *ArcMachineInventoryDeviceInfosServerTransport
+	trArcMachineInventoryFirmwareResourcesServer     *ArcMachineInventoryFirmwareResourcesServerTransport
+	trArcMachineInventoryGroupsServer                *ArcMachineInventoryGroupsServerTransport
+	trArcMachineInventoryServicesServer              *ArcMachineInventoryServicesServerTransport
+	trArcMachineInventoryUsersServer                 *ArcMachineInventoryUsersServerTransport
+	trArcMachineInventoryWindowsRolesServer          *ArcMachineInventoryWindowsRolesServerTransport
 	trAssignmentReportsServer                        *AssignmentReportsServerTransport
 	trAssignmentReportsVMSSServer                    *AssignmentReportsVMSSServerTransport
 	trAssignmentsServer                              *AssignmentsServerTransport
@@ -66,6 +122,14 @@ type ServerFactoryTransport struct {
 	trHCRPAssignmentReportsServer                    *HCRPAssignmentReportsServerTransport
 	trHCRPAssignmentsServer                          *HCRPAssignmentsServerTransport
 	trOperationsServer                               *OperationsServerTransport
+	trVirtualMachineInventoryApplicationsServer      *VirtualMachineInventoryApplicationsServerTransport
+	trVirtualMachineInventoryCertificatesServer      *VirtualMachineInventoryCertificatesServerTransport
+	trVirtualMachineInventoryDeviceInfosServer       *VirtualMachineInventoryDeviceInfosServerTransport
+	trVirtualMachineInventoryFirmwareResourcesServer *VirtualMachineInventoryFirmwareResourcesServerTransport
+	trVirtualMachineInventoryGroupsServer            *VirtualMachineInventoryGroupsServerTransport
+	trVirtualMachineInventoryServicesServer          *VirtualMachineInventoryServicesServerTransport
+	trVirtualMachineInventoryUsersServer             *VirtualMachineInventoryUsersServerTransport
+	trVirtualMachineInventoryWindowsRolesServer      *VirtualMachineInventoryWindowsRolesServerTransport
 }
 
 // Do implements the policy.Transporter interface for ServerFactoryTransport.
@@ -81,6 +145,46 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	var err error
 
 	switch client {
+	case "ArcMachineInventoryApplicationsClient":
+		initServer(&s.trMu, &s.trArcMachineInventoryApplicationsServer, func() *ArcMachineInventoryApplicationsServerTransport {
+			return NewArcMachineInventoryApplicationsServerTransport(&s.srv.ArcMachineInventoryApplicationsServer)
+		})
+		resp, err = s.trArcMachineInventoryApplicationsServer.Do(req)
+	case "ArcMachineInventoryCertificatesClient":
+		initServer(&s.trMu, &s.trArcMachineInventoryCertificatesServer, func() *ArcMachineInventoryCertificatesServerTransport {
+			return NewArcMachineInventoryCertificatesServerTransport(&s.srv.ArcMachineInventoryCertificatesServer)
+		})
+		resp, err = s.trArcMachineInventoryCertificatesServer.Do(req)
+	case "ArcMachineInventoryDeviceInfosClient":
+		initServer(&s.trMu, &s.trArcMachineInventoryDeviceInfosServer, func() *ArcMachineInventoryDeviceInfosServerTransport {
+			return NewArcMachineInventoryDeviceInfosServerTransport(&s.srv.ArcMachineInventoryDeviceInfosServer)
+		})
+		resp, err = s.trArcMachineInventoryDeviceInfosServer.Do(req)
+	case "ArcMachineInventoryFirmwareResourcesClient":
+		initServer(&s.trMu, &s.trArcMachineInventoryFirmwareResourcesServer, func() *ArcMachineInventoryFirmwareResourcesServerTransport {
+			return NewArcMachineInventoryFirmwareResourcesServerTransport(&s.srv.ArcMachineInventoryFirmwareResourcesServer)
+		})
+		resp, err = s.trArcMachineInventoryFirmwareResourcesServer.Do(req)
+	case "ArcMachineInventoryGroupsClient":
+		initServer(&s.trMu, &s.trArcMachineInventoryGroupsServer, func() *ArcMachineInventoryGroupsServerTransport {
+			return NewArcMachineInventoryGroupsServerTransport(&s.srv.ArcMachineInventoryGroupsServer)
+		})
+		resp, err = s.trArcMachineInventoryGroupsServer.Do(req)
+	case "ArcMachineInventoryServicesClient":
+		initServer(&s.trMu, &s.trArcMachineInventoryServicesServer, func() *ArcMachineInventoryServicesServerTransport {
+			return NewArcMachineInventoryServicesServerTransport(&s.srv.ArcMachineInventoryServicesServer)
+		})
+		resp, err = s.trArcMachineInventoryServicesServer.Do(req)
+	case "ArcMachineInventoryUsersClient":
+		initServer(&s.trMu, &s.trArcMachineInventoryUsersServer, func() *ArcMachineInventoryUsersServerTransport {
+			return NewArcMachineInventoryUsersServerTransport(&s.srv.ArcMachineInventoryUsersServer)
+		})
+		resp, err = s.trArcMachineInventoryUsersServer.Do(req)
+	case "ArcMachineInventoryWindowsRolesClient":
+		initServer(&s.trMu, &s.trArcMachineInventoryWindowsRolesServer, func() *ArcMachineInventoryWindowsRolesServerTransport {
+			return NewArcMachineInventoryWindowsRolesServerTransport(&s.srv.ArcMachineInventoryWindowsRolesServer)
+		})
+		resp, err = s.trArcMachineInventoryWindowsRolesServer.Do(req)
 	case "AssignmentReportsClient":
 		initServer(&s.trMu, &s.trAssignmentReportsServer, func() *AssignmentReportsServerTransport {
 			return NewAssignmentReportsServerTransport(&s.srv.AssignmentReportsServer)
@@ -122,6 +226,46 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "OperationsClient":
 		initServer(&s.trMu, &s.trOperationsServer, func() *OperationsServerTransport { return NewOperationsServerTransport(&s.srv.OperationsServer) })
 		resp, err = s.trOperationsServer.Do(req)
+	case "VirtualMachineInventoryApplicationsClient":
+		initServer(&s.trMu, &s.trVirtualMachineInventoryApplicationsServer, func() *VirtualMachineInventoryApplicationsServerTransport {
+			return NewVirtualMachineInventoryApplicationsServerTransport(&s.srv.VirtualMachineInventoryApplicationsServer)
+		})
+		resp, err = s.trVirtualMachineInventoryApplicationsServer.Do(req)
+	case "VirtualMachineInventoryCertificatesClient":
+		initServer(&s.trMu, &s.trVirtualMachineInventoryCertificatesServer, func() *VirtualMachineInventoryCertificatesServerTransport {
+			return NewVirtualMachineInventoryCertificatesServerTransport(&s.srv.VirtualMachineInventoryCertificatesServer)
+		})
+		resp, err = s.trVirtualMachineInventoryCertificatesServer.Do(req)
+	case "VirtualMachineInventoryDeviceInfosClient":
+		initServer(&s.trMu, &s.trVirtualMachineInventoryDeviceInfosServer, func() *VirtualMachineInventoryDeviceInfosServerTransport {
+			return NewVirtualMachineInventoryDeviceInfosServerTransport(&s.srv.VirtualMachineInventoryDeviceInfosServer)
+		})
+		resp, err = s.trVirtualMachineInventoryDeviceInfosServer.Do(req)
+	case "VirtualMachineInventoryFirmwareResourcesClient":
+		initServer(&s.trMu, &s.trVirtualMachineInventoryFirmwareResourcesServer, func() *VirtualMachineInventoryFirmwareResourcesServerTransport {
+			return NewVirtualMachineInventoryFirmwareResourcesServerTransport(&s.srv.VirtualMachineInventoryFirmwareResourcesServer)
+		})
+		resp, err = s.trVirtualMachineInventoryFirmwareResourcesServer.Do(req)
+	case "VirtualMachineInventoryGroupsClient":
+		initServer(&s.trMu, &s.trVirtualMachineInventoryGroupsServer, func() *VirtualMachineInventoryGroupsServerTransport {
+			return NewVirtualMachineInventoryGroupsServerTransport(&s.srv.VirtualMachineInventoryGroupsServer)
+		})
+		resp, err = s.trVirtualMachineInventoryGroupsServer.Do(req)
+	case "VirtualMachineInventoryServicesClient":
+		initServer(&s.trMu, &s.trVirtualMachineInventoryServicesServer, func() *VirtualMachineInventoryServicesServerTransport {
+			return NewVirtualMachineInventoryServicesServerTransport(&s.srv.VirtualMachineInventoryServicesServer)
+		})
+		resp, err = s.trVirtualMachineInventoryServicesServer.Do(req)
+	case "VirtualMachineInventoryUsersClient":
+		initServer(&s.trMu, &s.trVirtualMachineInventoryUsersServer, func() *VirtualMachineInventoryUsersServerTransport {
+			return NewVirtualMachineInventoryUsersServerTransport(&s.srv.VirtualMachineInventoryUsersServer)
+		})
+		resp, err = s.trVirtualMachineInventoryUsersServer.Do(req)
+	case "VirtualMachineInventoryWindowsRolesClient":
+		initServer(&s.trMu, &s.trVirtualMachineInventoryWindowsRolesServer, func() *VirtualMachineInventoryWindowsRolesServerTransport {
+			return NewVirtualMachineInventoryWindowsRolesServerTransport(&s.srv.VirtualMachineInventoryWindowsRolesServer)
+		})
+		resp, err = s.trVirtualMachineInventoryWindowsRolesServer.Do(req)
 	default:
 		err = fmt.Errorf("unhandled client %s", client)
 	}

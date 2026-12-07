@@ -19,7 +19,7 @@ import (
 // AssignmentReportsVMSSClient contains the methods for the AssignmentReportsVMSS group.
 // Don't use this type directly, use NewAssignmentReportsVMSSClient() instead.
 //
-// Generated from API version 2024-04-05
+// Generated from API version 2026-03-19-preview
 type AssignmentReportsVMSSClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -98,7 +98,7 @@ func (client *AssignmentReportsVMSSClient) getCreateRequest(ctx context.Context,
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20240405)
+	reqQP.Set("api-version", version20260319Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -179,7 +179,7 @@ func (client *AssignmentReportsVMSSClient) listCreateRequest(ctx context.Context
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20240405)
+		reqQP.Set("api-version", version20260319Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

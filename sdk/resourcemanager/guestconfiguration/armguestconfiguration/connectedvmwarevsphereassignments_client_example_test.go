@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2024-04-05/createOrUpdateGuestConfigurationConnectedVMwarevSphereAssignment.json
+// Generated from example definition: 2026-03-19-preview/createOrUpdateGuestConfigurationConnectedVMwarevSphereAssignment.json
 func ExampleConnectedVMwarevSphereAssignmentsClient_CreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -79,7 +79,7 @@ func ExampleConnectedVMwarevSphereAssignmentsClient_CreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/deleteGuestConfigurationConnectedVMwarevSphereAssignment.json
+// Generated from example definition: 2026-03-19-preview/deleteGuestConfigurationConnectedVMwarevSphereAssignment.json
 func ExampleConnectedVMwarevSphereAssignmentsClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -101,7 +101,7 @@ func ExampleConnectedVMwarevSphereAssignmentsClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/getGuestConfigurationConnectedVMwarevSphereAssignment.json
+// Generated from example definition: 2026-03-19-preview/getGuestConfigurationConnectedVMwarevSphereAssignment.json
 func ExampleConnectedVMwarevSphereAssignmentsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -143,7 +143,7 @@ func ExampleConnectedVMwarevSphereAssignmentsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/listGuestConfigurationConnectedVMwarevSphereAssignments.json
+// Generated from example definition: 2026-03-19-preview/listGuestConfigurationConnectedVMwarevSphereAssignments.json
 func ExampleConnectedVMwarevSphereAssignmentsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

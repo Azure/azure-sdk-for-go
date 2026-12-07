@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2024-04-05/getVMSSGuestConfigurationAssignmentReportById.json
+// Generated from example definition: 2026-03-19-preview/getVMSSGuestConfigurationAssignmentReportById.json
 func ExampleAssignmentReportsVMSSClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -113,7 +113,7 @@ func ExampleAssignmentReportsVMSSClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/listAllVMSSGuestConfigurationAssignmentReports.json
+// Generated from example definition: 2026-03-19-preview/listAllVMSSGuestConfigurationAssignmentReports.json
 func ExampleAssignmentReportsVMSSClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

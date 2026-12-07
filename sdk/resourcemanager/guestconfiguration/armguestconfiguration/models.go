@@ -253,6 +253,483 @@ type ConfigurationSetting struct {
 	RefreshFrequencyMins *float32
 }
 
+// InventoryApplication - An application installed on a machine.
+type InventoryApplication struct {
+	// The resource-specific properties for this resource.
+	Properties *InventoryApplicationProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// InventoryApplicationList - A list of installed applications.
+type InventoryApplicationList struct {
+	// The applications.
+	Value []*InventoryApplication
+
+	// READ-ONLY; The link to the next page of results.
+	NextLink *string
+}
+
+// InventoryApplicationProperties - Properties of an installed application.
+type InventoryApplicationProperties struct {
+	// READ-ONLY; The type of the application.
+	ApplicationType *string
+
+	// READ-ONLY; The architecture of the application.
+	Architecture *string
+
+	// READ-ONLY; The description of the application.
+	Description *string
+
+	// READ-ONLY; The display name of the application.
+	DisplayName *string
+
+	// READ-ONLY; The date the application was installed.
+	InstallDate *time.Time
+
+	// READ-ONLY; The location the application is installed to.
+	InstallLocation *string
+
+	// READ-ONLY; The source the application was installed from.
+	InstallSource *string
+
+	// READ-ONLY; The time the application was last observed.
+	LastObservedAt *time.Time
+
+	// READ-ONLY; The package code of the application.
+	PackageCode *string
+
+	// READ-ONLY; The package source of the application.
+	PackageSource *string
+
+	// READ-ONLY; The product code of the application.
+	ProductCode *string
+
+	// READ-ONLY; The publisher of the application.
+	Publisher *string
+
+	// READ-ONLY; The URL of the application.
+	URL *string
+
+	// READ-ONLY; The command used to uninstall the application.
+	UninstallString *string
+
+	// READ-ONLY; The version of the application.
+	Version *string
+}
+
+// InventoryCertificate - A certificate present on a machine.
+type InventoryCertificate struct {
+	// The resource-specific properties for this resource.
+	Properties *InventoryCertificateProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// InventoryCertificateList - A list of certificates.
+type InventoryCertificateList struct {
+	// The certificates.
+	Value []*InventoryCertificate
+
+	// READ-ONLY; The link to the next page of results.
+	NextLink *string
+}
+
+// InventoryCertificateProperties - Properties of a certificate.
+type InventoryCertificateProperties struct {
+	// READ-ONLY; The enhanced key usages of the certificate.
+	Eku []*string
+
+	// READ-ONLY; Whether the certificate has a private key.
+	HasPrivateKey *bool
+
+	// READ-ONLY; The issuer of the certificate.
+	Issuer *string
+
+	// READ-ONLY; The key algorithm of the certificate.
+	KeyAlgorithm *string
+
+	// READ-ONLY; The key size of the certificate.
+	KeySize *int32
+
+	// READ-ONLY; The key usages of the certificate.
+	KeyUsage []*string
+
+	// READ-ONLY; The time the certificate was last observed.
+	LastObservedAt *time.Time
+
+	// READ-ONLY; The time after which the certificate is not valid.
+	NotAfter *time.Time
+
+	// READ-ONLY; The time before which the certificate is not valid.
+	NotBefore *time.Time
+
+	// READ-ONLY; The subject alternative names of the certificate.
+	San []*string
+
+	// READ-ONLY; The serial number of the certificate.
+	SerialNumber *string
+
+	// READ-ONLY; The subject of the certificate.
+	Subject *string
+
+	// READ-ONLY; The thumbprint of the certificate.
+	Thumbprint *string
+}
+
+// InventoryDeviceInfo - Device information (BIOS and system details) of a machine.
+type InventoryDeviceInfo struct {
+	// The resource-specific properties for this resource.
+	Properties *InventoryDeviceInfoProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// InventoryDeviceInfoList - A list of device information resources.
+type InventoryDeviceInfoList struct {
+	// The device information resources.
+	Value []*InventoryDeviceInfo
+
+	// READ-ONLY; The link to the next page of results.
+	NextLink *string
+}
+
+// InventoryDeviceInfoProperties - Properties of device information.
+type InventoryDeviceInfoProperties struct {
+	// READ-ONLY; The BIOS release date.
+	BiosReleaseDate *time.Time
+
+	// READ-ONLY; The BIOS version.
+	BiosVersion *string
+
+	// READ-ONLY; The time the device information was last observed.
+	LastObservedAt *time.Time
+
+	// READ-ONLY; The system manufacturer.
+	SystemManufacturer *string
+
+	// READ-ONLY; The system product name.
+	SystemProductName *string
+}
+
+// InventoryFirmwareResource - A firmware resource of a machine.
+type InventoryFirmwareResource struct {
+	// The resource-specific properties for this resource.
+	Properties *InventoryFirmwareResourceProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// InventoryFirmwareResourceList - A list of firmware resources.
+type InventoryFirmwareResourceList struct {
+	// The firmware resources.
+	Value []*InventoryFirmwareResource
+
+	// READ-ONLY; The link to the next page of results.
+	NextLink *string
+}
+
+// InventoryFirmwareResourceProperties - Properties of a firmware resource.
+type InventoryFirmwareResourceProperties struct {
+	// READ-ONLY; The firmware classes.
+	FirmwareClasses []*string
+
+	// READ-ONLY; The time the firmware resource was last observed.
+	LastObservedAt *time.Time
+}
+
+// InventoryGroup - A local group of a machine.
+type InventoryGroup struct {
+	// The resource-specific properties for this resource.
+	Properties *InventoryGroupProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// InventoryGroupList - A list of local groups.
+type InventoryGroupList struct {
+	// The groups.
+	Value []*InventoryGroup
+
+	// READ-ONLY; The link to the next page of results.
+	NextLink *string
+}
+
+// InventoryGroupProperties - Properties of a local group.
+type InventoryGroupProperties struct {
+	// READ-ONLY; A comment describing the group.
+	Comment *string
+
+	// READ-ONLY; The identifier of the group.
+	GroupID *string
+
+	// READ-ONLY; The time the group was last observed.
+	LastObservedAt *time.Time
+
+	// READ-ONLY; Whether the group is a local account.
+	LocalAccount *bool
+
+	// READ-ONLY; The members of the group.
+	Members []*string
+}
+
+// InventoryService - A service of a machine.
+type InventoryService struct {
+	// The resource-specific properties for this resource.
+	Properties *InventoryServiceProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// InventoryServiceList - A list of services.
+type InventoryServiceList struct {
+	// The services.
+	Value []*InventoryService
+
+	// READ-ONLY; The link to the next page of results.
+	NextLink *string
+}
+
+// InventoryServiceProperties - Properties of a service.
+type InventoryServiceProperties struct {
+	// READ-ONLY; Whether the service accepts pause.
+	AcceptPause *bool
+
+	// READ-ONLY; Whether the service accepts stop.
+	AcceptStop *bool
+
+	// READ-ONLY; The check point of the service.
+	CheckPoint *int32
+
+	// READ-ONLY; Whether the service has a delayed automatic start.
+	DelayedAutoStart *bool
+
+	// READ-ONLY; The description of the service.
+	Description *string
+
+	// READ-ONLY; Whether the service can interact with the desktop.
+	DesktopInteract *bool
+
+	// READ-ONLY; The display name of the service.
+	DisplayName *string
+
+	// READ-ONLY; The error control of the service.
+	ErrorControl *string
+
+	// READ-ONLY; The exit code of the service.
+	ExitCode *int32
+
+	// READ-ONLY; The time the service was last observed.
+	LastObservedAt *time.Time
+
+	// READ-ONLY; The path name of the service executable.
+	PathName *string
+
+	// READ-ONLY; The process identifier of the service.
+	ProcessID *int32
+
+	// READ-ONLY; The type of the service.
+	ServiceType *string
+
+	// READ-ONLY; The start type of the service.
+	StartType *string
+
+	// READ-ONLY; Whether the service is started.
+	Started *bool
+
+	// READ-ONLY; The state of the service.
+	State *string
+
+	// READ-ONLY; The status of the service.
+	Status *string
+
+	// READ-ONLY; The name of the user the service runs as.
+	UserName *string
+}
+
+// InventoryUser - A local user of a machine.
+type InventoryUser struct {
+	// The resource-specific properties for this resource.
+	Properties *InventoryUserProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// InventoryUserList - A list of local users.
+type InventoryUserList struct {
+	// The users.
+	Value []*InventoryUser
+
+	// READ-ONLY; The link to the next page of results.
+	NextLink *string
+}
+
+// InventoryUserProperties - Properties of a local user.
+type InventoryUserProperties struct {
+	// READ-ONLY; The time the account expires.
+	AccountExpires *time.Time
+
+	// READ-ONLY; The description of the user.
+	Description *string
+
+	// READ-ONLY; The domain of the user.
+	Domain *string
+
+	// READ-ONLY; Whether the user is enabled.
+	Enabled *bool
+
+	// READ-ONLY; The full name of the user.
+	FullName *string
+
+	// READ-ONLY; The time the user was last observed.
+	LastObservedAt *time.Time
+
+	// READ-ONLY; Whether the user is locked out.
+	Lockout *bool
+
+	// READ-ONLY; Whether the password expires.
+	PasswordExpires *bool
+
+	// READ-ONLY; The time the password expires, in UTC.
+	PasswordExpiresInUTC *time.Time
+
+	// READ-ONLY; The time the password was last set.
+	PasswordLastSet *time.Time
+
+	// READ-ONLY; Whether a password is required.
+	PasswordRequired *bool
+
+	// READ-ONLY; The security identifier of the user.
+	Sid *string
+
+	// READ-ONLY; Whether the user can change the password.
+	UserPasswordChangePermission *bool
+}
+
+// InventoryWindowsRole - A Windows role or feature of a machine.
+type InventoryWindowsRole struct {
+	// The resource-specific properties for this resource.
+	Properties *InventoryWindowsRoleProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// InventoryWindowsRoleList - A list of Windows roles.
+type InventoryWindowsRoleList struct {
+	// The Windows roles.
+	Value []*InventoryWindowsRole
+
+	// READ-ONLY; The link to the next page of results.
+	NextLink *string
+}
+
+// InventoryWindowsRoleProperties - Properties of a Windows role or feature.
+type InventoryWindowsRoleProperties struct {
+	// READ-ONLY; The roles this role depends on.
+	DependsOn []*string
+
+	// READ-ONLY; The description of the role.
+	Description *string
+
+	// READ-ONLY; The display name of the role.
+	DisplayName *string
+
+	// READ-ONLY; The installed state of the role.
+	InstalledState *string
+
+	// READ-ONLY; The time the role was last observed.
+	LastObservedAt *time.Time
+
+	// READ-ONLY; The parent role.
+	ParentRole *string
+
+	// READ-ONLY; The path of the role.
+	Path *string
+
+	// READ-ONLY; The sub features of the role.
+	SubFeatures []*string
+}
+
 // Navigation - Guest configuration is an artifact that encapsulates DSC configuration and its dependencies. The artifact
 // is a zip file containing DSC configuration (as MOF) and dependent resources and other dependencies like modules.
 type Navigation struct {

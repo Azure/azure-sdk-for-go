@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2024-04-05/createOrUpdateGuestConfigurationAssignment.json
+// Generated from example definition: 2026-03-19-preview/createOrUpdateGuestConfigurationAssignment.json
 func ExampleAssignmentsClient_CreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -80,7 +80,7 @@ func ExampleAssignmentsClient_CreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/deleteGuestConfigurationAssignment.json
+// Generated from example definition: 2026-03-19-preview/deleteGuestConfigurationAssignment.json
 func ExampleAssignmentsClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -102,7 +102,7 @@ func ExampleAssignmentsClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/getGuestConfigurationAssignment.json
+// Generated from example definition: 2026-03-19-preview/getGuestConfigurationAssignment.json
 func ExampleAssignmentsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -145,7 +145,7 @@ func ExampleAssignmentsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/listGuestConfigurationAssignments.json
+// Generated from example definition: 2026-03-19-preview/listGuestConfigurationAssignments.json
 func ExampleAssignmentsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -216,7 +216,7 @@ func ExampleAssignmentsClient_NewListPager() {
 	}
 }
 
-// Generated from example definition: 2024-04-05/listRGGuestConfigurationAssignments.json
+// Generated from example definition: 2026-03-19-preview/listRGGuestConfigurationAssignments.json
 func ExampleAssignmentsClient_NewRGListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -287,7 +287,7 @@ func ExampleAssignmentsClient_NewRGListPager() {
 	}
 }
 
-// Generated from example definition: 2024-04-05/listSubGuestConfigurationAssignments.json
+// Generated from example definition: 2026-03-19-preview/listSubGuestConfigurationAssignments.json
 func ExampleAssignmentsClient_NewSubscriptionListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

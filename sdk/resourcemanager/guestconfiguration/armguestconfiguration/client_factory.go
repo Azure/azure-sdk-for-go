@@ -32,6 +32,70 @@ func NewClientFactory(subscriptionID string, credential azcore.TokenCredential, 
 	}, nil
 }
 
+// NewArcMachineInventoryApplicationsClient creates a new instance of ArcMachineInventoryApplicationsClient.
+func (c *ClientFactory) NewArcMachineInventoryApplicationsClient() *ArcMachineInventoryApplicationsClient {
+	return &ArcMachineInventoryApplicationsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewArcMachineInventoryCertificatesClient creates a new instance of ArcMachineInventoryCertificatesClient.
+func (c *ClientFactory) NewArcMachineInventoryCertificatesClient() *ArcMachineInventoryCertificatesClient {
+	return &ArcMachineInventoryCertificatesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewArcMachineInventoryDeviceInfosClient creates a new instance of ArcMachineInventoryDeviceInfosClient.
+func (c *ClientFactory) NewArcMachineInventoryDeviceInfosClient() *ArcMachineInventoryDeviceInfosClient {
+	return &ArcMachineInventoryDeviceInfosClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewArcMachineInventoryFirmwareResourcesClient creates a new instance of ArcMachineInventoryFirmwareResourcesClient.
+func (c *ClientFactory) NewArcMachineInventoryFirmwareResourcesClient() *ArcMachineInventoryFirmwareResourcesClient {
+	return &ArcMachineInventoryFirmwareResourcesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewArcMachineInventoryGroupsClient creates a new instance of ArcMachineInventoryGroupsClient.
+func (c *ClientFactory) NewArcMachineInventoryGroupsClient() *ArcMachineInventoryGroupsClient {
+	return &ArcMachineInventoryGroupsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewArcMachineInventoryServicesClient creates a new instance of ArcMachineInventoryServicesClient.
+func (c *ClientFactory) NewArcMachineInventoryServicesClient() *ArcMachineInventoryServicesClient {
+	return &ArcMachineInventoryServicesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewArcMachineInventoryUsersClient creates a new instance of ArcMachineInventoryUsersClient.
+func (c *ClientFactory) NewArcMachineInventoryUsersClient() *ArcMachineInventoryUsersClient {
+	return &ArcMachineInventoryUsersClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewArcMachineInventoryWindowsRolesClient creates a new instance of ArcMachineInventoryWindowsRolesClient.
+func (c *ClientFactory) NewArcMachineInventoryWindowsRolesClient() *ArcMachineInventoryWindowsRolesClient {
+	return &ArcMachineInventoryWindowsRolesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewAssignmentReportsClient creates a new instance of AssignmentReportsClient.
 func (c *ClientFactory) NewAssignmentReportsClient() *AssignmentReportsClient {
 	return &AssignmentReportsClient{
@@ -100,5 +164,69 @@ func (c *ClientFactory) NewHCRPAssignmentsClient() *HCRPAssignmentsClient {
 func (c *ClientFactory) NewOperationsClient() *OperationsClient {
 	return &OperationsClient{
 		internal: c.internal,
+	}
+}
+
+// NewVirtualMachineInventoryApplicationsClient creates a new instance of VirtualMachineInventoryApplicationsClient.
+func (c *ClientFactory) NewVirtualMachineInventoryApplicationsClient() *VirtualMachineInventoryApplicationsClient {
+	return &VirtualMachineInventoryApplicationsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewVirtualMachineInventoryCertificatesClient creates a new instance of VirtualMachineInventoryCertificatesClient.
+func (c *ClientFactory) NewVirtualMachineInventoryCertificatesClient() *VirtualMachineInventoryCertificatesClient {
+	return &VirtualMachineInventoryCertificatesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewVirtualMachineInventoryDeviceInfosClient creates a new instance of VirtualMachineInventoryDeviceInfosClient.
+func (c *ClientFactory) NewVirtualMachineInventoryDeviceInfosClient() *VirtualMachineInventoryDeviceInfosClient {
+	return &VirtualMachineInventoryDeviceInfosClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewVirtualMachineInventoryFirmwareResourcesClient creates a new instance of VirtualMachineInventoryFirmwareResourcesClient.
+func (c *ClientFactory) NewVirtualMachineInventoryFirmwareResourcesClient() *VirtualMachineInventoryFirmwareResourcesClient {
+	return &VirtualMachineInventoryFirmwareResourcesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewVirtualMachineInventoryGroupsClient creates a new instance of VirtualMachineInventoryGroupsClient.
+func (c *ClientFactory) NewVirtualMachineInventoryGroupsClient() *VirtualMachineInventoryGroupsClient {
+	return &VirtualMachineInventoryGroupsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewVirtualMachineInventoryServicesClient creates a new instance of VirtualMachineInventoryServicesClient.
+func (c *ClientFactory) NewVirtualMachineInventoryServicesClient() *VirtualMachineInventoryServicesClient {
+	return &VirtualMachineInventoryServicesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewVirtualMachineInventoryUsersClient creates a new instance of VirtualMachineInventoryUsersClient.
+func (c *ClientFactory) NewVirtualMachineInventoryUsersClient() *VirtualMachineInventoryUsersClient {
+	return &VirtualMachineInventoryUsersClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewVirtualMachineInventoryWindowsRolesClient creates a new instance of VirtualMachineInventoryWindowsRolesClient.
+func (c *ClientFactory) NewVirtualMachineInventoryWindowsRolesClient() *VirtualMachineInventoryWindowsRolesClient {
+	return &VirtualMachineInventoryWindowsRolesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
 	}
 }

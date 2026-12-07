@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2024-04-05/createOrUpdateGuestConfigurationVMSSAssignment.json
+// Generated from example definition: 2026-03-19-preview/createOrUpdateGuestConfigurationVMSSAssignment.json
 func ExampleAssignmentsVMSSClient_CreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -81,7 +81,7 @@ func ExampleAssignmentsVMSSClient_CreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/deleteGuestConfigurationVMSSAssignment.json
+// Generated from example definition: 2026-03-19-preview/deleteGuestConfigurationVMSSAssignment.json
 func ExampleAssignmentsVMSSClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -124,7 +124,7 @@ func ExampleAssignmentsVMSSClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/getVMSSGuestConfigurationAssignment.json
+// Generated from example definition: 2026-03-19-preview/getVMSSGuestConfigurationAssignment.json
 func ExampleAssignmentsVMSSClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -168,7 +168,7 @@ func ExampleAssignmentsVMSSClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/listVMSSGuestConfigurationAssignments.json
+// Generated from example definition: 2026-03-19-preview/listVMSSGuestConfigurationAssignments.json
 func ExampleAssignmentsVMSSClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

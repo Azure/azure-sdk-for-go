@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2024-04-05/getGuestConfigurationConnectedVMwarevSphereAssignmentReportById.json
+// Generated from example definition: 2026-03-19-preview/getGuestConfigurationConnectedVMwarevSphereAssignmentReportById.json
 func ExampleConnectedVMwarevSphereAssignmentsReportsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -113,7 +113,7 @@ func ExampleConnectedVMwarevSphereAssignmentsReportsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/listAllGuestConfigurationConnectedVMwarevSphereAssignmentsReports.json
+// Generated from example definition: 2026-03-19-preview/listAllGuestConfigurationConnectedVMwarevSphereAssignmentsReports.json
 func ExampleConnectedVMwarevSphereAssignmentsReportsClient_List() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

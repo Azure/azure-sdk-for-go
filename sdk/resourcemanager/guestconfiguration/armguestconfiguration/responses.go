@@ -4,6 +4,102 @@
 
 package armguestconfiguration
 
+// ArcMachineInventoryApplicationsClientGetResponse contains the response from method ArcMachineInventoryApplicationsClient.Get.
+type ArcMachineInventoryApplicationsClientGetResponse struct {
+	// An application installed on a machine.
+	InventoryApplication
+}
+
+// ArcMachineInventoryApplicationsClientListResponse contains the response from method ArcMachineInventoryApplicationsClient.NewListPager.
+type ArcMachineInventoryApplicationsClientListResponse struct {
+	// A list of installed applications.
+	InventoryApplicationList
+}
+
+// ArcMachineInventoryCertificatesClientGetResponse contains the response from method ArcMachineInventoryCertificatesClient.Get.
+type ArcMachineInventoryCertificatesClientGetResponse struct {
+	// A certificate present on a machine.
+	InventoryCertificate
+}
+
+// ArcMachineInventoryCertificatesClientListResponse contains the response from method ArcMachineInventoryCertificatesClient.NewListPager.
+type ArcMachineInventoryCertificatesClientListResponse struct {
+	// A list of certificates.
+	InventoryCertificateList
+}
+
+// ArcMachineInventoryDeviceInfosClientGetResponse contains the response from method ArcMachineInventoryDeviceInfosClient.Get.
+type ArcMachineInventoryDeviceInfosClientGetResponse struct {
+	// Device information (BIOS and system details) of a machine.
+	InventoryDeviceInfo
+}
+
+// ArcMachineInventoryDeviceInfosClientListResponse contains the response from method ArcMachineInventoryDeviceInfosClient.NewListPager.
+type ArcMachineInventoryDeviceInfosClientListResponse struct {
+	// A list of device information resources.
+	InventoryDeviceInfoList
+}
+
+// ArcMachineInventoryFirmwareResourcesClientGetResponse contains the response from method ArcMachineInventoryFirmwareResourcesClient.Get.
+type ArcMachineInventoryFirmwareResourcesClientGetResponse struct {
+	// A firmware resource of a machine.
+	InventoryFirmwareResource
+}
+
+// ArcMachineInventoryFirmwareResourcesClientListResponse contains the response from method ArcMachineInventoryFirmwareResourcesClient.NewListPager.
+type ArcMachineInventoryFirmwareResourcesClientListResponse struct {
+	// A list of firmware resources.
+	InventoryFirmwareResourceList
+}
+
+// ArcMachineInventoryGroupsClientGetResponse contains the response from method ArcMachineInventoryGroupsClient.Get.
+type ArcMachineInventoryGroupsClientGetResponse struct {
+	// A local group of a machine.
+	InventoryGroup
+}
+
+// ArcMachineInventoryGroupsClientListResponse contains the response from method ArcMachineInventoryGroupsClient.NewListPager.
+type ArcMachineInventoryGroupsClientListResponse struct {
+	// A list of local groups.
+	InventoryGroupList
+}
+
+// ArcMachineInventoryServicesClientGetResponse contains the response from method ArcMachineInventoryServicesClient.Get.
+type ArcMachineInventoryServicesClientGetResponse struct {
+	// A service of a machine.
+	InventoryService
+}
+
+// ArcMachineInventoryServicesClientListResponse contains the response from method ArcMachineInventoryServicesClient.NewListPager.
+type ArcMachineInventoryServicesClientListResponse struct {
+	// A list of services.
+	InventoryServiceList
+}
+
+// ArcMachineInventoryUsersClientGetResponse contains the response from method ArcMachineInventoryUsersClient.Get.
+type ArcMachineInventoryUsersClientGetResponse struct {
+	// A local user of a machine.
+	InventoryUser
+}
+
+// ArcMachineInventoryUsersClientListResponse contains the response from method ArcMachineInventoryUsersClient.NewListPager.
+type ArcMachineInventoryUsersClientListResponse struct {
+	// A list of local users.
+	InventoryUserList
+}
+
+// ArcMachineInventoryWindowsRolesClientGetResponse contains the response from method ArcMachineInventoryWindowsRolesClient.Get.
+type ArcMachineInventoryWindowsRolesClientGetResponse struct {
+	// A Windows role or feature of a machine.
+	InventoryWindowsRole
+}
+
+// ArcMachineInventoryWindowsRolesClientListResponse contains the response from method ArcMachineInventoryWindowsRolesClient.NewListPager.
+type ArcMachineInventoryWindowsRolesClientListResponse struct {
+	// A list of Windows roles.
+	InventoryWindowsRoleList
+}
+
 // AssignmentReportsClientGetResponse contains the response from method AssignmentReportsClient.Get.
 type AssignmentReportsClientGetResponse struct {
 	// Report for the guest configuration assignment. Report contains information such as compliance status, reason, and more.
@@ -161,4 +257,100 @@ type HCRPAssignmentsClientListResponse struct {
 type OperationsClientListResponse struct {
 	// The response model for the list of Automation operations.
 	OperationList
+}
+
+// VirtualMachineInventoryApplicationsClientGetResponse contains the response from method VirtualMachineInventoryApplicationsClient.Get.
+type VirtualMachineInventoryApplicationsClientGetResponse struct {
+	// An application installed on a machine.
+	InventoryApplication
+}
+
+// VirtualMachineInventoryApplicationsClientListResponse contains the response from method VirtualMachineInventoryApplicationsClient.NewListPager.
+type VirtualMachineInventoryApplicationsClientListResponse struct {
+	// A list of installed applications.
+	InventoryApplicationList
+}
+
+// VirtualMachineInventoryCertificatesClientGetResponse contains the response from method VirtualMachineInventoryCertificatesClient.Get.
+type VirtualMachineInventoryCertificatesClientGetResponse struct {
+	// A certificate present on a machine.
+	InventoryCertificate
+}
+
+// VirtualMachineInventoryCertificatesClientListResponse contains the response from method VirtualMachineInventoryCertificatesClient.NewListPager.
+type VirtualMachineInventoryCertificatesClientListResponse struct {
+	// A list of certificates.
+	InventoryCertificateList
+}
+
+// VirtualMachineInventoryDeviceInfosClientGetResponse contains the response from method VirtualMachineInventoryDeviceInfosClient.Get.
+type VirtualMachineInventoryDeviceInfosClientGetResponse struct {
+	// Device information (BIOS and system details) of a machine.
+	InventoryDeviceInfo
+}
+
+// VirtualMachineInventoryDeviceInfosClientListResponse contains the response from method VirtualMachineInventoryDeviceInfosClient.NewListPager.
+type VirtualMachineInventoryDeviceInfosClientListResponse struct {
+	// A list of device information resources.
+	InventoryDeviceInfoList
+}
+
+// VirtualMachineInventoryFirmwareResourcesClientGetResponse contains the response from method VirtualMachineInventoryFirmwareResourcesClient.Get.
+type VirtualMachineInventoryFirmwareResourcesClientGetResponse struct {
+	// A firmware resource of a machine.
+	InventoryFirmwareResource
+}
+
+// VirtualMachineInventoryFirmwareResourcesClientListResponse contains the response from method VirtualMachineInventoryFirmwareResourcesClient.NewListPager.
+type VirtualMachineInventoryFirmwareResourcesClientListResponse struct {
+	// A list of firmware resources.
+	InventoryFirmwareResourceList
+}
+
+// VirtualMachineInventoryGroupsClientGetResponse contains the response from method VirtualMachineInventoryGroupsClient.Get.
+type VirtualMachineInventoryGroupsClientGetResponse struct {
+	// A local group of a machine.
+	InventoryGroup
+}
+
+// VirtualMachineInventoryGroupsClientListResponse contains the response from method VirtualMachineInventoryGroupsClient.NewListPager.
+type VirtualMachineInventoryGroupsClientListResponse struct {
+	// A list of local groups.
+	InventoryGroupList
+}
+
+// VirtualMachineInventoryServicesClientGetResponse contains the response from method VirtualMachineInventoryServicesClient.Get.
+type VirtualMachineInventoryServicesClientGetResponse struct {
+	// A service of a machine.
+	InventoryService
+}
+
+// VirtualMachineInventoryServicesClientListResponse contains the response from method VirtualMachineInventoryServicesClient.NewListPager.
+type VirtualMachineInventoryServicesClientListResponse struct {
+	// A list of services.
+	InventoryServiceList
+}
+
+// VirtualMachineInventoryUsersClientGetResponse contains the response from method VirtualMachineInventoryUsersClient.Get.
+type VirtualMachineInventoryUsersClientGetResponse struct {
+	// A local user of a machine.
+	InventoryUser
+}
+
+// VirtualMachineInventoryUsersClientListResponse contains the response from method VirtualMachineInventoryUsersClient.NewListPager.
+type VirtualMachineInventoryUsersClientListResponse struct {
+	// A list of local users.
+	InventoryUserList
+}
+
+// VirtualMachineInventoryWindowsRolesClientGetResponse contains the response from method VirtualMachineInventoryWindowsRolesClient.Get.
+type VirtualMachineInventoryWindowsRolesClientGetResponse struct {
+	// A Windows role or feature of a machine.
+	InventoryWindowsRole
+}
+
+// VirtualMachineInventoryWindowsRolesClientListResponse contains the response from method VirtualMachineInventoryWindowsRolesClient.NewListPager.
+type VirtualMachineInventoryWindowsRolesClientListResponse struct {
+	// A list of Windows roles.
+	InventoryWindowsRoleList
 }

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2024-04-05/createOrUpdateGuestConfigurationHCRPAssignment.json
+// Generated from example definition: 2026-03-19-preview/createOrUpdateGuestConfigurationHCRPAssignment.json
 func ExampleHCRPAssignmentsClient_CreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -77,7 +77,7 @@ func ExampleHCRPAssignmentsClient_CreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/deleteGuestConfigurationHCRPAssignment.json
+// Generated from example definition: 2026-03-19-preview/deleteGuestConfigurationHCRPAssignment.json
 func ExampleHCRPAssignmentsClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -99,7 +99,7 @@ func ExampleHCRPAssignmentsClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/getGuestConfigurationHCRPAssignment.json
+// Generated from example definition: 2026-03-19-preview/getGuestConfigurationHCRPAssignment.json
 func ExampleHCRPAssignmentsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -141,7 +141,7 @@ func ExampleHCRPAssignmentsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2024-04-05/listGuestConfigurationHCRPAssignments.json
+// Generated from example definition: 2026-03-19-preview/listGuestConfigurationHCRPAssignments.json
 func ExampleHCRPAssignmentsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

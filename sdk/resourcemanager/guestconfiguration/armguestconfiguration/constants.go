@@ -5,7 +5,7 @@
 package armguestconfiguration
 
 const (
-	version20240405 string = "2024-04-05"
+	version20260319Preview string = "2026-03-19-preview"
 )
 
 // ActionAfterReboot - Specifies what happens after a reboot during the application of a configuration. The possible values

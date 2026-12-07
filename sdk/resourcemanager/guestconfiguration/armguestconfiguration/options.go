@@ -4,6 +4,101 @@
 
 package armguestconfiguration
 
+// ArcMachineInventoryApplicationsClientGetOptions contains the optional parameters for the ArcMachineInventoryApplicationsClient.Get
+// method.
+type ArcMachineInventoryApplicationsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryApplicationsClientListOptions contains the optional parameters for the ArcMachineInventoryApplicationsClient.NewListPager
+// method.
+type ArcMachineInventoryApplicationsClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryCertificatesClientGetOptions contains the optional parameters for the ArcMachineInventoryCertificatesClient.Get
+// method.
+type ArcMachineInventoryCertificatesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryCertificatesClientListOptions contains the optional parameters for the ArcMachineInventoryCertificatesClient.NewListPager
+// method.
+type ArcMachineInventoryCertificatesClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryDeviceInfosClientGetOptions contains the optional parameters for the ArcMachineInventoryDeviceInfosClient.Get
+// method.
+type ArcMachineInventoryDeviceInfosClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryDeviceInfosClientListOptions contains the optional parameters for the ArcMachineInventoryDeviceInfosClient.NewListPager
+// method.
+type ArcMachineInventoryDeviceInfosClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryFirmwareResourcesClientGetOptions contains the optional parameters for the ArcMachineInventoryFirmwareResourcesClient.Get
+// method.
+type ArcMachineInventoryFirmwareResourcesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryFirmwareResourcesClientListOptions contains the optional parameters for the ArcMachineInventoryFirmwareResourcesClient.NewListPager
+// method.
+type ArcMachineInventoryFirmwareResourcesClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryGroupsClientGetOptions contains the optional parameters for the ArcMachineInventoryGroupsClient.Get
+// method.
+type ArcMachineInventoryGroupsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryGroupsClientListOptions contains the optional parameters for the ArcMachineInventoryGroupsClient.NewListPager
+// method.
+type ArcMachineInventoryGroupsClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryServicesClientGetOptions contains the optional parameters for the ArcMachineInventoryServicesClient.Get
+// method.
+type ArcMachineInventoryServicesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryServicesClientListOptions contains the optional parameters for the ArcMachineInventoryServicesClient.NewListPager
+// method.
+type ArcMachineInventoryServicesClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryUsersClientGetOptions contains the optional parameters for the ArcMachineInventoryUsersClient.Get method.
+type ArcMachineInventoryUsersClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryUsersClientListOptions contains the optional parameters for the ArcMachineInventoryUsersClient.NewListPager
+// method.
+type ArcMachineInventoryUsersClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryWindowsRolesClientGetOptions contains the optional parameters for the ArcMachineInventoryWindowsRolesClient.Get
+// method.
+type ArcMachineInventoryWindowsRolesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ArcMachineInventoryWindowsRolesClientListOptions contains the optional parameters for the ArcMachineInventoryWindowsRolesClient.NewListPager
+// method.
+type ArcMachineInventoryWindowsRolesClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
 // AssignmentReportsClientGetOptions contains the optional parameters for the AssignmentReportsClient.Get method.
 type AssignmentReportsClientGetOptions struct {
 	// placeholder for future optional parameters
@@ -146,5 +241,101 @@ type HCRPAssignmentsClientListOptions struct {
 
 // OperationsClientListOptions contains the optional parameters for the OperationsClient.NewListPager method.
 type OperationsClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryApplicationsClientGetOptions contains the optional parameters for the VirtualMachineInventoryApplicationsClient.Get
+// method.
+type VirtualMachineInventoryApplicationsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryApplicationsClientListOptions contains the optional parameters for the VirtualMachineInventoryApplicationsClient.NewListPager
+// method.
+type VirtualMachineInventoryApplicationsClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryCertificatesClientGetOptions contains the optional parameters for the VirtualMachineInventoryCertificatesClient.Get
+// method.
+type VirtualMachineInventoryCertificatesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryCertificatesClientListOptions contains the optional parameters for the VirtualMachineInventoryCertificatesClient.NewListPager
+// method.
+type VirtualMachineInventoryCertificatesClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryDeviceInfosClientGetOptions contains the optional parameters for the VirtualMachineInventoryDeviceInfosClient.Get
+// method.
+type VirtualMachineInventoryDeviceInfosClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryDeviceInfosClientListOptions contains the optional parameters for the VirtualMachineInventoryDeviceInfosClient.NewListPager
+// method.
+type VirtualMachineInventoryDeviceInfosClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryFirmwareResourcesClientGetOptions contains the optional parameters for the VirtualMachineInventoryFirmwareResourcesClient.Get
+// method.
+type VirtualMachineInventoryFirmwareResourcesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryFirmwareResourcesClientListOptions contains the optional parameters for the VirtualMachineInventoryFirmwareResourcesClient.NewListPager
+// method.
+type VirtualMachineInventoryFirmwareResourcesClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryGroupsClientGetOptions contains the optional parameters for the VirtualMachineInventoryGroupsClient.Get
+// method.
+type VirtualMachineInventoryGroupsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryGroupsClientListOptions contains the optional parameters for the VirtualMachineInventoryGroupsClient.NewListPager
+// method.
+type VirtualMachineInventoryGroupsClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryServicesClientGetOptions contains the optional parameters for the VirtualMachineInventoryServicesClient.Get
+// method.
+type VirtualMachineInventoryServicesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryServicesClientListOptions contains the optional parameters for the VirtualMachineInventoryServicesClient.NewListPager
+// method.
+type VirtualMachineInventoryServicesClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryUsersClientGetOptions contains the optional parameters for the VirtualMachineInventoryUsersClient.Get
+// method.
+type VirtualMachineInventoryUsersClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryUsersClientListOptions contains the optional parameters for the VirtualMachineInventoryUsersClient.NewListPager
+// method.
+type VirtualMachineInventoryUsersClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryWindowsRolesClientGetOptions contains the optional parameters for the VirtualMachineInventoryWindowsRolesClient.Get
+// method.
+type VirtualMachineInventoryWindowsRolesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// VirtualMachineInventoryWindowsRolesClientListOptions contains the optional parameters for the VirtualMachineInventoryWindowsRolesClient.NewListPager
+// method.
+type VirtualMachineInventoryWindowsRolesClientListOptions struct {
 	// placeholder for future optional parameters
 }

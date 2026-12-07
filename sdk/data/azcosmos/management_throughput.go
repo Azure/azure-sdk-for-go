@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"net/http"
 	"strings"
 	"sync"
 	"time"
@@ -386,6 +387,12 @@ func transientThroughputPollError(err error) bool {
 	var cosmosErr *Error
 	if !errors.As(err, &cosmosErr) {
 		return false
+	}
+	if cosmosErr.Code == CodeServiceError {
+		switch cosmosErr.StatusCode {
+		case http.StatusInternalServerError, http.StatusBadGateway, http.StatusGatewayTimeout:
+			return true
+		}
 	}
 	switch cosmosErr.Code {
 	case CodeThrottled, CodeServiceUnavailable, CodeTransportFailure, CodeRequestTimeout, CodeClientOperationTimeout:

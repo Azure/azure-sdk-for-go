@@ -198,6 +198,9 @@ func TestThroughputPollerResumesAfterTransientReadFailure(t *testing.T) {
 		{name: "throttled", code: CodeThrottled, status: 429},
 		{name: "service unavailable", code: CodeServiceUnavailable, status: 503},
 		{name: "transport failure", code: CodeTransportFailure, status: 503},
+		{name: "internal server error", code: CodeServiceError, status: 500},
+		{name: "bad gateway", code: CodeServiceError, status: 502},
+		{name: "gateway timeout", code: CodeServiceError, status: 504},
 		{name: "service timeout", code: CodeRequestTimeout, status: 408},
 		{name: "client timeout", code: CodeClientOperationTimeout, status: 408},
 	} {
@@ -235,6 +238,21 @@ func TestThroughputPollerResumesAfterTransientReadFailure(t *testing.T) {
 			require.True(t, poller.Done())
 		})
 	}
+}
+
+func TestThroughputPollerDoesNotResumeOtherServiceErrors(t *testing.T) {
+	calls := 0
+	poller := &ThroughputPoller{poll: func(context.Context) (managementResult, error) {
+		calls++
+		return managementResult{}, &Error{Code: CodeServiceError, StatusCode: 501}
+	}}
+
+	_, err := poller.Poll(t.Context())
+	require.Error(t, err)
+	require.True(t, poller.Done())
+	_, again := poller.Poll(t.Context())
+	require.Same(t, err, again)
+	require.Equal(t, 1, calls)
 }
 
 func TestThroughputPollerPollUntilDoneAndDecodeFailure(t *testing.T) {

@@ -61,6 +61,10 @@ func (v SASSignatureValues) Sign(credential *SharedKeyCredential) (string, error
 		// Table SAS parameters
 		resource:   resource,
 		identifier: v.Identifier,
+		startPk:    v.StartPartitionKey,
+		startRk:    v.StartRowKey,
+		endPk:      v.EndPartitionKey,
+		endRk:      v.EndRowKey,
 	}
 
 	canonicalName := "/" + "table" + "/" + credential.AccountName() + "/" + lowerCaseTableName

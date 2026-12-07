@@ -9197,279 +9197,6 @@ func (s *SubscriptionQuotaItemProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type SubvolumeInfo.
-func (s SubvolumeInfo) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "id", s.ID)
-	populate(objectMap, "name", s.Name)
-	populate(objectMap, "properties", s.Properties)
-	populate(objectMap, "systemData", s.SystemData)
-	populate(objectMap, "type", s.Type)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type SubvolumeInfo.
-func (s *SubvolumeInfo) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "id":
-			err = unpopulate(val, "ID", &s.ID)
-			delete(rawMsg, key)
-		case "name":
-			err = unpopulate(val, "Name", &s.Name)
-			delete(rawMsg, key)
-		case "properties":
-			err = unpopulate(val, "Properties", &s.Properties)
-			delete(rawMsg, key)
-		case "systemData":
-			err = unpopulate(val, "SystemData", &s.SystemData)
-			delete(rawMsg, key)
-		case "type":
-			err = unpopulate(val, "Type", &s.Type)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type SubvolumeModel.
-func (s SubvolumeModel) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "id", s.ID)
-	populate(objectMap, "name", s.Name)
-	populate(objectMap, "properties", s.Properties)
-	populate(objectMap, "type", s.Type)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type SubvolumeModel.
-func (s *SubvolumeModel) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "id":
-			err = unpopulate(val, "ID", &s.ID)
-			delete(rawMsg, key)
-		case "name":
-			err = unpopulate(val, "Name", &s.Name)
-			delete(rawMsg, key)
-		case "properties":
-			err = unpopulate(val, "Properties", &s.Properties)
-			delete(rawMsg, key)
-		case "type":
-			err = unpopulate(val, "Type", &s.Type)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type SubvolumeModelProperties.
-func (s SubvolumeModelProperties) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populateTime[datetime.RFC3339](objectMap, "accessedTimeStamp", s.AccessedTimeStamp, true)
-	populate(objectMap, "bytesUsed", s.BytesUsed)
-	populateTime[datetime.RFC3339](objectMap, "changedTimeStamp", s.ChangedTimeStamp, true)
-	populateTime[datetime.RFC3339](objectMap, "creationTimeStamp", s.CreationTimeStamp, true)
-	populateTime[datetime.RFC3339](objectMap, "modifiedTimeStamp", s.ModifiedTimeStamp, true)
-	populate(objectMap, "parentPath", s.ParentPath)
-	populate(objectMap, "path", s.Path)
-	populate(objectMap, "permissions", s.Permissions)
-	populate(objectMap, "provisioningState", s.ProvisioningState)
-	populate(objectMap, "size", s.Size)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type SubvolumeModelProperties.
-func (s *SubvolumeModelProperties) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "accessedTimeStamp":
-			err = unpopulateTime[datetime.RFC3339](val, "AccessedTimeStamp", &s.AccessedTimeStamp)
-			delete(rawMsg, key)
-		case "bytesUsed":
-			err = unpopulate(val, "BytesUsed", &s.BytesUsed)
-			delete(rawMsg, key)
-		case "changedTimeStamp":
-			err = unpopulateTime[datetime.RFC3339](val, "ChangedTimeStamp", &s.ChangedTimeStamp)
-			delete(rawMsg, key)
-		case "creationTimeStamp":
-			err = unpopulateTime[datetime.RFC3339](val, "CreationTimeStamp", &s.CreationTimeStamp)
-			delete(rawMsg, key)
-		case "modifiedTimeStamp":
-			err = unpopulateTime[datetime.RFC3339](val, "ModifiedTimeStamp", &s.ModifiedTimeStamp)
-			delete(rawMsg, key)
-		case "parentPath":
-			err = unpopulate(val, "ParentPath", &s.ParentPath)
-			delete(rawMsg, key)
-		case "path":
-			err = unpopulate(val, "Path", &s.Path)
-			delete(rawMsg, key)
-		case "permissions":
-			err = unpopulate(val, "Permissions", &s.Permissions)
-			delete(rawMsg, key)
-		case "provisioningState":
-			err = unpopulate(val, "ProvisioningState", &s.ProvisioningState)
-			delete(rawMsg, key)
-		case "size":
-			err = unpopulate(val, "Size", &s.Size)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type SubvolumePatchParams.
-func (s SubvolumePatchParams) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "path", s.Path)
-	populate(objectMap, "size", s.Size)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type SubvolumePatchParams.
-func (s *SubvolumePatchParams) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "path":
-			err = unpopulate(val, "Path", &s.Path)
-			delete(rawMsg, key)
-		case "size":
-			err = unpopulate(val, "Size", &s.Size)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type SubvolumePatchRequest.
-func (s SubvolumePatchRequest) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "properties", s.Properties)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type SubvolumePatchRequest.
-func (s *SubvolumePatchRequest) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "properties":
-			err = unpopulate(val, "Properties", &s.Properties)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type SubvolumeProperties.
-func (s SubvolumeProperties) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "parentPath", s.ParentPath)
-	populate(objectMap, "path", s.Path)
-	populate(objectMap, "provisioningState", s.ProvisioningState)
-	populate(objectMap, "size", s.Size)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type SubvolumeProperties.
-func (s *SubvolumeProperties) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "parentPath":
-			err = unpopulate(val, "ParentPath", &s.ParentPath)
-			delete(rawMsg, key)
-		case "path":
-			err = unpopulate(val, "Path", &s.Path)
-			delete(rawMsg, key)
-		case "provisioningState":
-			err = unpopulate(val, "ProvisioningState", &s.ProvisioningState)
-			delete(rawMsg, key)
-		case "size":
-			err = unpopulate(val, "Size", &s.Size)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-		}
-	}
-	return nil
-}
-
-// MarshalJSON implements the json.Marshaller interface for type SubvolumesList.
-func (s SubvolumesList) MarshalJSON() ([]byte, error) {
-	objectMap := make(map[string]any)
-	populate(objectMap, "nextLink", s.NextLink)
-	populate(objectMap, "value", s.Value)
-	return json.Marshal(objectMap)
-}
-
-// UnmarshalJSON implements the json.Unmarshaller interface for type SubvolumesList.
-func (s *SubvolumesList) UnmarshalJSON(data []byte) error {
-	var rawMsg map[string]json.RawMessage
-	if err := json.Unmarshal(data, &rawMsg); err != nil {
-		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-	}
-	for key, val := range rawMsg {
-		var err error
-		switch key {
-		case "nextLink":
-			err = unpopulate(val, "NextLink", &s.NextLink)
-			delete(rawMsg, key)
-		case "value":
-			err = unpopulate(val, "Value", &s.Value)
-			delete(rawMsg, key)
-		}
-		if err != nil {
-			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
-		}
-	}
-	return nil
-}
-
 // MarshalJSON implements the json.Marshaller interface for type SuspectFile.
 func (s SuspectFile) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -10565,7 +10292,6 @@ func (v VolumeProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "defaultUserQuotaInKiBs", v.DefaultUserQuotaInKiBs)
 	populate(objectMap, "deleteBaseSnapshot", v.DeleteBaseSnapshot)
 	populate(objectMap, "effectiveNetworkFeatures", v.EffectiveNetworkFeatures)
-	populate(objectMap, "enableSubvolumes", v.EnableSubvolumes)
 	populate(objectMap, "encrypted", v.Encrypted)
 	populate(objectMap, "encryptionKeySource", v.EncryptionKeySource)
 	populate(objectMap, "exportPolicy", v.ExportPolicy)
@@ -10610,6 +10336,7 @@ func (v VolumeProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "volumeGroupName", v.VolumeGroupName)
 	populate(objectMap, "volumeSpecName", v.VolumeSpecName)
 	populate(objectMap, "volumeType", v.VolumeType)
+	populate(objectMap, "workloadApplicationType", v.WorkloadApplicationType)
 	return json.Marshal(objectMap)
 }
 
@@ -10681,9 +10408,6 @@ func (v *VolumeProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "effectiveNetworkFeatures":
 			err = unpopulate(val, "EffectiveNetworkFeatures", &v.EffectiveNetworkFeatures)
-			delete(rawMsg, key)
-		case "enableSubvolumes":
-			err = unpopulate(val, "EnableSubvolumes", &v.EnableSubvolumes)
 			delete(rawMsg, key)
 		case "encrypted":
 			err = unpopulate(val, "Encrypted", &v.Encrypted)
@@ -10816,6 +10540,9 @@ func (v *VolumeProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "volumeType":
 			err = unpopulate(val, "VolumeType", &v.VolumeType)
+			delete(rawMsg, key)
+		case "workloadApplicationType":
+			err = unpopulate(val, "WorkloadApplicationType", &v.WorkloadApplicationType)
 			delete(rawMsg, key)
 		}
 		if err != nil {

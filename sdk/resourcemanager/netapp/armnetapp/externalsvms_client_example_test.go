@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v11"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v12"
 	"log"
 )
 
-// Generated from example definition: 2026-08-15-preview/ExternalSvms_CreateOrUpdate.json
+// Generated from example definition: 2026-09-15-preview/ExternalSvms_CreateOrUpdate.json
 func ExampleExternalSVMsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -53,7 +53,7 @@ func ExampleExternalSVMsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalSvms_Delete.json
+// Generated from example definition: 2026-09-15-preview/ExternalSvms_Delete.json
 func ExampleExternalSVMsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -74,7 +74,7 @@ func ExampleExternalSVMsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalSvms_Update.json
+// Generated from example definition: 2026-09-15-preview/ExternalSvms_Update.json
 func ExampleExternalSVMsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -120,7 +120,7 @@ func ExampleExternalSVMsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalSvms_Get.json
+// Generated from example definition: 2026-09-15-preview/ExternalSvms_Get.json
 func ExampleExternalSVMsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -155,7 +155,7 @@ func ExampleExternalSVMsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/ExternalSvms_ListByParent.json
+// Generated from example definition: 2026-09-15-preview/ExternalSvms_ListByParent.json
 func ExampleExternalSVMsClient_NewListByParentPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

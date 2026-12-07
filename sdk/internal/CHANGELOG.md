@@ -1,5 +1,15 @@
 # Release History
 
+## 1.13.2-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
 ## 1.13.1 (2026-12-07)
 
 ### Bugs Fixed

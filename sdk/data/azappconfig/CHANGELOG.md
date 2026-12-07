@@ -3,6 +3,7 @@
 ## 2.2.1-beta.2 (Unreleased)
 
 ### Features Added
+* Added `PossibleRequirementTypeValues` and `PossibleStatusOverrideValues` helpers to enumerate the values of the corresponding enums.
 
 ### Breaking Changes
 

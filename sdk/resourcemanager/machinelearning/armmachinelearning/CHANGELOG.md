@@ -1,6 +1,6 @@
 # Release History
 
-## 5.0.0-beta.2 (2026-11-11)
+## 5.0.0-beta.2 (2026-12-07)
 ### Features Added
 
 - New value `ConnectionCategoryOpenAPI` added to enum type `ConnectionCategory`

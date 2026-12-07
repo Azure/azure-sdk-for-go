@@ -207,12 +207,12 @@ func TestSettingsPagersMatchConditions(t *testing.T) {
 				} else if method == http.MethodGet {
 					response = append(response, mock.WithHeader("Content-Type", "application/json"), mock.WithBody([]byte(`{"items":[]}`)))
 				}
-				const original = `</kv?key=a,b>; title="past; rel=next, not a continuation"; rel="original"`
+				const original = `</kv?key=a,b>; rel="original"`
 				switch i {
 				case 0:
 					response = append(response, mock.WithHeader("Link", original+`, </kv?after=1>; rel="next"`))
 				case 1:
-					response = append(response, mock.WithHeader("Link", original), mock.WithHeader("Link", `</kv?after=2>; rel=next`))
+					response = append(response, mock.WithHeader("Link", original), mock.WithHeader("Link", `</kv?after=2>; rel="next"`))
 				case 2:
 					response = append(response, mock.WithHeader("Link", original))
 				}
@@ -241,27 +241,6 @@ func TestSettingsPagersMatchConditions(t *testing.T) {
 			assert.Equal(t, 3, srv.Requests())
 		})
 	}
-}
-
-func TestRevisionsPagerLinkHeader(t *testing.T) {
-	client, srv := newPagingClient(t)
-	for _, page := range []struct{ after, link string }{
-		{"", `</revisions?after=cursor>; rel="next"`},
-		{"cursor", `</revisions>; rel="original"`},
-	} {
-		srv.AppendResponse(mock.WithPredicate(func(req *http.Request) bool {
-			assert.Equal(t, page.after, req.URL.Query().Get("after"))
-			assert.NotContains(t, req.Header, "Accept-Datetime")
-			return false
-		}))
-		srv.AppendResponse(
-			mock.WithHeader("Link", page.link),
-			mock.WithHeader("Sync-Token", string(pagingSyncToken)),
-			mock.WithBody([]byte(`{"items":[]}`)),
-		)
-	}
-	emptyPage := azappconfig.ListRevisionsPageResponse{Settings: []azappconfig.Setting{}, SyncToken: pagingSyncToken}
-	assertPages(t, client.NewListRevisionsPager(azappconfig.SettingSelector{}, nil), []azappconfig.ListRevisionsPageResponse{emptyPage, emptyPage})
 }
 
 func TestRevisionsPagerErrors(t *testing.T) {

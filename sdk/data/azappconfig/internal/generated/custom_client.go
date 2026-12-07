@@ -11,7 +11,6 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/tracing"
 )
 
@@ -38,7 +37,7 @@ func (client *AzureAppConfigurationClient) NewGetKeyValuesPagerWithNextLinks(opt
 		func(ctx context.Context) (*policy.Request, error) {
 			return client.getKeyValuesCreateRequest(ctx, options)
 		},
-		client.getKeyValuesHandleResponseWithLinkHeader,
+		client.getKeyValuesHandleResponse,
 		func(page AzureAppConfigurationClientGetKeyValuesResponse) *string { return page.NextLink },
 	)
 }
@@ -51,13 +50,7 @@ func (client *AzureAppConfigurationClient) NewGetRevisionsPagerWithNextLinks(opt
 		func(ctx context.Context) (*policy.Request, error) {
 			return client.getRevisionsCreateRequest(ctx, options)
 		},
-		func(resp *http.Response) (AzureAppConfigurationClientGetRevisionsResponse, error) {
-			result, err := client.getRevisionsHandleResponse(resp)
-			if err == nil && result.NextLink == nil {
-				result.NextLink = nextLinkFromHeader(resp.Header)
-			}
-			return result, err
-		},
+		client.getRevisionsHandleResponse,
 		func(page AzureAppConfigurationClientGetRevisionsResponse) *string { return page.NextLink },
 	)
 }
@@ -220,55 +213,20 @@ func (client *AzureAppConfigurationClient) nextPageRequest(method string, accept
 
 // Historical responses can contain both rel="original" and rel="next".
 func nextLinkFromHeader(h http.Header) *string {
-	for _, links := range h.Values("Link") {
-		for links != "" {
-			target, params, ok := strings.Cut(strings.TrimSpace(links), ">")
-			if !ok || !strings.HasPrefix(target, "<") {
-				break
-			}
-			links = strings.TrimSpace(params)
-			for strings.HasPrefix(links, ";") {
-				var param string
-				param, links = cutLinkParam(links[1:])
-				name, value, ok := strings.Cut(param, "=")
-				if !ok || !strings.EqualFold(strings.TrimSpace(name), "rel") {
-					continue
-				}
-				value = strings.TrimSpace(value)
-				if len(value) >= 2 && value[0] == '"' && value[len(value)-1] == '"' {
-					value = value[1 : len(value)-1]
-				}
-				for rel := range strings.FieldsSeq(value) {
-					if strings.EqualFold(rel, "next") {
-						return to.Ptr(target[1:])
-					}
-				}
-			}
-			links, ok = strings.CutPrefix(links, ",")
+	for _, v := range h.Values("Link") {
+		for {
+			_, rest, ok := strings.Cut(v, "<")
 			if !ok {
 				break
+			}
+			var target string
+			if target, v, ok = strings.Cut(rest, ">"); !ok {
+				break
+			}
+			if params, _, _ := strings.Cut(v, "<"); strings.Contains(params, `rel="next"`) {
+				return &target
 			}
 		}
 	}
 	return nil
-}
-
-// Commas and semicolons inside a quoted link parameter aren't separators.
-func cutLinkParam(s string) (string, string) {
-	quoted := false
-	for i := 0; i < len(s); i++ {
-		switch s[i] {
-		case '"':
-			quoted = !quoted
-		case '\\':
-			if quoted {
-				i++
-			}
-		case ',', ';':
-			if !quoted {
-				return s[:i], s[i:]
-			}
-		}
-	}
-	return s, ""
 }

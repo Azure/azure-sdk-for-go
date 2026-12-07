@@ -8,7 +8,7 @@
 
 ### Bugs Fixed
 
-* Fixed historical settings and revision queries to send `Accept-Datetime` on every page and follow only `rel="next"` pagination links ([#27980](https://github.com/Azure/azure-sdk-for-go/issues/27980)).
+* `NewListSettingsPager` and `NewListRevisionsPager` now send `SettingSelector.AcceptDateTime` as the `Accept-Datetime` header instead of the `after` query parameter. `NewCheckSettingsPager` and `NewListSettingsForSnapshotPager` now send it on every page, and pagers follow only `rel="next"` links ([#27980](https://github.com/Azure/azure-sdk-for-go/issues/27980)).
 
 ### Other Changes
 

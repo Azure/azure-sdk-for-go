@@ -56,11 +56,11 @@
 # ServiceOwners:                                                   @Azure/azure-sdk-eng
 
 # PRLabel: %Event Grid
-/sdk/messaging/eventgrid/                                          @rajeshka @shankarsama
+/sdk/messaging/eventgrid/                                          @shankarsama
 
-# AzureSdkOwners:                                                  @rajeshka @shankarsama
+# AzureSdkOwners:                                                  @shankarsama
 # ServiceLabel: %Event Grid
-# ServiceOwners:                                                   @rajeshka @shankarsama
+# ServiceOwners:                                                   @shankarsama
 
 # PRLabel: %Event Hubs
 /sdk/messaging/azeventhubs/                                        @axisc @hmlam @sjkwak @j7nw4r @SwayGom @sagar0207
@@ -98,11 +98,11 @@
 # ServiceOwners:                                                   @AzmonActionG @AzmonAlerts @AzMonEssential @AzmonLogA @dadunl @SameergMS
 
 # PRLabel: %OpenAI
-/sdk/ai                                                            @achauhan-scc @glecaros @jhendrixMSFT @kingernupur @PratibhaShrivastav18 @richardpark-msft
+/sdk/ai                                                            @achauhan-scc @glecaros @jhendrixMSFT @kingernupur @richardpark-msft
 
 # AzureSdkOwners:                                                  @richardpark-msft
 # ServiceLabel: %OpenAI
-# ServiceOwners:                                                   @achauhan-scc @glecaros @jhendrixMSFT @kingernupur @PratibhaShrivastav18 @richardpark-msft
+# ServiceOwners:                                                   @achauhan-scc @glecaros @jhendrixMSFT @kingernupur @richardpark-msft
 
 # PRLabel: %OpenTelemetry
 /sdk/tracing/azotel                                                @jhendrixMSFT @rickwinter @xirzec
@@ -112,20 +112,19 @@
 # ServiceOwners:                                                   @jhendrixMSFT @rickwinter @xirzec
 
 # PRLabel: %Service Bus
-/sdk/messaging/azservicebus/                                       @EldertGrootenboer @skarri-microsoft @j7nw4r @SwayGom @sagar0207 @pranz1996
+/sdk/messaging/azservicebus/                                       @EldertGrootenboer @j7nw4r @SwayGom @sagar0207 @pranz1996
 
 # PRLabel: %Service Bus
-/sdk/messaging/stress/                                             @EldertGrootenboer @skarri-microsoft @j7nw4r @SwayGom @sagar0207 @pranz1996
+/sdk/messaging/stress/                                             @EldertGrootenboer @j7nw4r @SwayGom @sagar0207 @pranz1996
 
 # ServiceLabel: %Service Bus
-# ServiceOwners:                                                   @EldertGrootenboer @skarri-microsoft @j7nw4r @SwayGom @sagar0207 @pranz1996
+# ServiceOwners:                                                   @EldertGrootenboer @j7nw4r @SwayGom @sagar0207 @pranz1996
 
 # PRLabel: %Storage
 /sdk/storage/                                                      @bhattmanish98 @gapra-msft @gunjansingh-msft @jhendrixMSFT
 
 # AzureSdkOwners:                                                  @jhendrixMSFT
 # ServiceLabel: %Storage
-# ServiceOwners:                                                   @tanyasethi-msft
 
 # ServiceLabel: %Storage
 # ServiceOwners:                                                   @xgithubtriage
@@ -169,7 +168,7 @@
 # ServiceOwners:                                                   @antcp @AzureAppServiceCLI
 
 # ServiceLabel: %ARO
-# ServiceOwners:                                                   @amanohar @jim-minter @julienstroheker @mjudeikis
+# ServiceOwners:                                                   @amanohar @julienstroheker @mjudeikis
 
 # ServiceLabel: %Attestation
 # ServiceOwners:                                                   @anilba06
@@ -244,7 +243,7 @@
 # ServiceOwners:                                                   @cahann @kayousef
 
 # ServiceLabel: %Cognitive - Mgmt
-# ServiceOwners:                                                   @yangyuan
+# ServiceOwners:                                                   @rkuthala @fmabroukmsft
 
 # ServiceLabel: %Cognitive - Personalizer
 # ServiceOwners:                                                   @dwaijam
@@ -346,7 +345,7 @@
 # ServiceOwners:                                                   @ingave
 
 # ServiceLabel: %Data Factory
-# ServiceOwners:                                                   @Frey-Wang @Jingshu923 @zhangyd2015
+# ServiceOwners:                                                   @Jingshu923 @zhangyd2015
 
 # ServiceLabel: %Data Lake
 # ServiceOwners:                                                   @sumantmehtams
@@ -400,7 +399,7 @@
 # ServiceOwners:                                                   @mgreenegit @vivlingaiah
 
 # ServiceLabel: %HDInsight
-# ServiceOwners:                                                   @aim-for-better @deshriva @idear1203
+# ServiceOwners:                                                   @deshriva @idear1203
 
 # ServiceLabel: %HPC Cache
 # ServiceOwners:                                                   @omzevall @romahamu
@@ -463,7 +462,7 @@
 # ServiceOwners:                                                   @azmonapplicationinsights
 
 # ServiceLabel: %Monitor - Exporter
-# ServiceOwners:                                                   @cijothomas @rajkumar-rangaraj @reyang @TimothyMothra
+# ServiceOwners:                                                   @rajkumar-rangaraj @reyang @TimothyMothra
 
 # ServiceLabel: %MySQL
 # ServiceOwners:                                                   @ambhatna @savjani
@@ -662,7 +661,7 @@
 /.config/1espt/                    @Azure/azure-sdk-eng
 /.github/workflows/                @Azure/azure-sdk-eng
 /.github/CODEOWNERS                @rickwinter @xirzec @sandeep-sen @Azure/azure-sdk-eng
-/.github/copilot-instructions.md   @richardpark-msft @praveenkuttappan @maririos
+/.github/copilot-instructions.md   @richardpark-msft @praveenkuttappan
 
 # Add owners for go sdk tool
 /eng/scripts/automation_init.sh @lirenhe @tadelesh @JiaqiZhang-Dev

@@ -265,7 +265,10 @@ func TestManagementNativeContainerReplaceAndSharedThroughput(t *testing.T) {
 	require.Nil(t, poller)
 	var cosmosErr *Error
 	require.ErrorAs(t, err, &cosmosErr)
-	require.Equal(t, 20301, cosmosErr.SubStatus)
+	require.Equal(t, http.StatusNotFound, cosmosErr.StatusCode)
+	require.Equal(t, CodeClientError, cosmosErr.Code)
+	require.False(t, cosmosErr.FromWire)
+	require.Equal(t, SubStatusClientNoThroughputOfferForResource, cosmosErr.SubStatus)
 	require.Positive(t, cosmosErr.RequestCharge)
 	require.Equal(t, "container-management", cosmosErr.ActivityID)
 	require.Equal(t, int32(1), replacements.Load())

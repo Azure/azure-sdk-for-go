@@ -250,12 +250,15 @@ func (c *Client) findThroughputOffer(ctx context.Context, databaseID, containerI
 
 // BeginReplaceThroughput begins replacing shared database throughput.
 // Poll the returned poller to observe terminal success or failure.
+// If no offer exists, it returns an [Error] with [Error.SubStatus] set to
+// [SubStatusClientNoThroughputOfferForResource].
 func (d *DatabaseClient) BeginReplaceThroughput(ctx context.Context, properties ThroughputProperties, options *BeginReplaceThroughputOptions) (*ThroughputPoller, error) {
 	return d.client.beginReplaceThroughput(ctx, d.id, "", properties, options)
 }
 
 // BeginReplaceThroughput begins replacing dedicated container throughput.
-// Shared-throughput containers return an error instead of targeting the database's offer.
+// Shared-throughput containers return an [Error] with [Error.SubStatus] set to
+// [SubStatusClientNoThroughputOfferForResource] instead of targeting the database's offer.
 func (c *ContainerClient) BeginReplaceThroughput(ctx context.Context, properties ThroughputProperties, options *BeginReplaceThroughputOptions) (*ThroughputPoller, error) {
 	return c.database.client.beginReplaceThroughput(ctx, c.database.id, c.id, properties, options)
 }
@@ -301,7 +304,7 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 		return nil, err
 	}
 	if current.ThroughputProperties == nil {
-		return nil, &Error{Code: CodeClientError, StatusCode: 400, SubStatus: 20301, RequestCharge: current.RequestCharge, ActivityID: current.ActivityID, Diagnostics: current.Diagnostics, AttemptCount: current.AttemptCount, SessionToken: current.SessionToken, Message: "azcosmos: no throughput offer exists for this resource"}
+		return nil, &Error{Code: CodeClientError, StatusCode: http.StatusNotFound, SubStatus: SubStatusClientNoThroughputOfferForResource, RequestCharge: current.RequestCharge, ActivityID: current.ActivityID, Diagnostics: current.Diagnostics, AttemptCount: current.AttemptCount, SessionToken: current.SessionToken, Message: "azcosmos: no throughput offer exists for this resource"}
 	}
 	if offer.ID == "" || strings.ContainsRune(offer.ID, 0) {
 		return nil, newManagementSerializationError(ItemResponse{Response: current.Response}, nil, "offer ID", errors.New("service returned an invalid offer ID"))

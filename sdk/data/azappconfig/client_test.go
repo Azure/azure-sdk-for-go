@@ -767,7 +767,7 @@ func TestCheckSettingsPagerWithETagUnmodifiedPage(t *testing.T) {
 	}
 	require.EqualValues(t, 2, countPages)
 
-	// Second pass: use HEAD requests with ETags - should get 304 Not Modified (empty ETags)
+	// Second pass: use HEAD requests with ETags - should get 304 Not Modified
 	countPages = 0
 	checkPager = client.NewCheckSettingsPager(selector, &azappconfig.CheckSettingsOptions{
 		MatchConditions: matchConditions,
@@ -775,8 +775,10 @@ func TestCheckSettingsPagerWithETagUnmodifiedPage(t *testing.T) {
 	for checkPager.More() {
 		page, err := checkPager.NextPage(context.Background())
 		require.NoError(t, err)
-		// When not modified, ETag is nil (304 response doesn't include new ETag)
-		require.Nil(t, page.ETag)
+		// A 304 response can omit ETag; when present, it must be unchanged.
+		if page.ETag != nil {
+			require.Equal(t, matchConditions[countPages].IfNoneMatch, page.ETag)
+		}
 		countPages++
 	}
 	require.EqualValues(t, 2, countPages)
@@ -802,6 +804,7 @@ func TestCheckSettingsPagerWithETagModifiedPage(t *testing.T) {
 		for _, setting := range page.Settings {
 			lastSetting = setting
 		}
+		require.NotNil(t, page.ETag)
 		matchConditions = append(matchConditions, azcore.MatchConditions{
 			IfNoneMatch: page.ETag,
 		})
@@ -827,11 +830,13 @@ func TestCheckSettingsPagerWithETagModifiedPage(t *testing.T) {
 		page, err := checkPager.NextPage(context.Background())
 		require.NoError(t, err)
 		if countPages == 0 {
-			// First page is not modified, ETag should be nil (304)
-			require.Nil(t, page.ETag)
+			// A 304 response can omit ETag; when present, it must be unchanged.
+			if page.ETag != nil {
+				require.Equal(t, matchConditions[countPages].IfNoneMatch, page.ETag)
+			}
 		} else {
-			// Second page is modified, should have a new ETag (200)
 			require.NotNil(t, page.ETag)
+			require.NotEqual(t, matchConditions[countPages].IfNoneMatch, page.ETag)
 		}
 		countPages++
 	}

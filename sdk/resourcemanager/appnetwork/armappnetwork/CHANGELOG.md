@@ -1,5 +1,11 @@
 # Release History
 
+## 1.0.0 (2026-12-08)
+### Features Added
+
+- New field `ControlPlaneFqdn` in struct `ConnectivityProfile`
+
+
 ## 0.2.0 (2026-09-22)
 ### Breaking Changes
 

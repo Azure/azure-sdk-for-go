@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/AppLinkMembers_CreateOrUpdate.json
+// Generated from example definition: 2026-11-01/AppLinkMembers_CreateOrUpdate.json
 func ExampleAppLinkMembersClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -86,6 +86,7 @@ func ExampleAppLinkMembersClient_BeginCreateOrUpdate() {
 	// 					Visibility: to.Ptr(armappnetwork.EastWestGatewayVisibilityInternal),
 	// 				},
 	// 				Network: to.Ptr("network1"),
+	// 				ControlPlaneFqdn: to.Ptr("member-01.mcp.applink.azure.net"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armappnetwork.ProvisioningStateSucceeded),
 	// 		},
@@ -108,7 +109,7 @@ func ExampleAppLinkMembersClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/AppLinkMembers_Delete.json
+// Generated from example definition: 2026-11-01/AppLinkMembers_Delete.json
 func ExampleAppLinkMembersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -129,7 +130,7 @@ func ExampleAppLinkMembersClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/AppLinkMembers_Update.json
+// Generated from example definition: 2026-11-01/AppLinkMembers_Update.json
 func ExampleAppLinkMembersClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -195,6 +196,7 @@ func ExampleAppLinkMembersClient_BeginUpdate() {
 	// 					Visibility: to.Ptr(armappnetwork.EastWestGatewayVisibilityInternal),
 	// 				},
 	// 				Network: to.Ptr("network1"),
+	// 				ControlPlaneFqdn: to.Ptr("member-01.mcp.applink.azure.net"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armappnetwork.ProvisioningStateSucceeded),
 	// 		},
@@ -217,7 +219,7 @@ func ExampleAppLinkMembersClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/AppLinkMembers_Get.json
+// Generated from example definition: 2026-11-01/AppLinkMembers_Get.json
 func ExampleAppLinkMembersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -261,6 +263,7 @@ func ExampleAppLinkMembersClient_Get() {
 	// 					Visibility: to.Ptr(armappnetwork.EastWestGatewayVisibilityInternal),
 	// 				},
 	// 				Network: to.Ptr("network1"),
+	// 				ControlPlaneFqdn: to.Ptr("member-01.mcp.applink.azure.net"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armappnetwork.ProvisioningStateSucceeded),
 	// 		},
@@ -283,7 +286,7 @@ func ExampleAppLinkMembersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/AppLinkMembers_ListByAppLink.json
+// Generated from example definition: 2026-11-01/AppLinkMembers_ListByAppLink.json
 func ExampleAppLinkMembersClient_NewListByAppLinkPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -333,6 +336,7 @@ func ExampleAppLinkMembersClient_NewListByAppLinkPager() {
 		// 							Visibility: to.Ptr(armappnetwork.EastWestGatewayVisibilityInternal),
 		// 						},
 		// 						Network: to.Ptr("network1"),
+		// 						ControlPlaneFqdn: to.Ptr("member-01.mcp.applink.azure.net"),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armappnetwork.ProvisioningStateSucceeded),
 		// 				},
@@ -374,6 +378,7 @@ func ExampleAppLinkMembersClient_NewListByAppLinkPager() {
 		// 							Visibility: to.Ptr(armappnetwork.EastWestGatewayVisibilityExternal),
 		// 						},
 		// 						Network: to.Ptr("network1"),
+		// 						ControlPlaneFqdn: to.Ptr("member-02.mcp.applink.azure.net"),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armappnetwork.ProvisioningStateSucceeded),
 		// 				},
@@ -394,7 +399,7 @@ func ExampleAppLinkMembersClient_NewListByAppLinkPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/11809CA1-E126-4017-945E-AA795CD5C5A9/resourceGroups/test_rg/providers/Microsoft.AppLink/appLinks/applink-test-01/appLinkMembers?api-version=2026-08-01-preview&$skiptoken=eyJjb250aW51YXRpb24iOiAibWVtYmVyLTAzIn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/11809CA1-E126-4017-945E-AA795CD5C5A9/resourceGroups/test_rg/providers/Microsoft.AppLink/appLinks/applink-test-01/appLinkMembers?api-version=2026-11-01&$skiptoken=eyJjb250aW51YXRpb24iOiAibWVtYmVyLTAzIn0%3D"),
 		// 	},
 		// }
 	}

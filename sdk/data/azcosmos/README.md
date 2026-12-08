@@ -481,6 +481,11 @@ authorize them. A successful read with nil `ThroughputProperties` means this res
 offer, as with a shared-throughput container or serverless resource. A container operation never
 falls back to its database's shared offer; replacing a missing offer returns an error.
 
+For v1 callers: `ReadThroughput` previously returned a 404 error when no own offer existed.
+After a successful v2 call, check `response.ThroughputProperties == nil` instead of checking for
+that 404. `BeginReplaceThroughput` still returns HTTP 404 with
+`SubStatusClientNoThroughputOfferForResource` when no own offer exists.
+
 `BeginReplaceThroughput` returns a `ThroughputPoller`. Submission is not completion:
 HTTP 202 or `x-ms-offer-replace-pending: true` remains pending until subsequent offer reads
 report a terminal response. Use `Poll`/`Done`/`Result`, or `PollUntilDone` (five-second default

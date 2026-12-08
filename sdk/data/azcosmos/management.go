@@ -78,9 +78,9 @@ type DeleteContainerOptions struct {
 	Operation OperationOptions
 }
 
-// errKeyCredentialRequired reports that a management mutation requires a client created with
-// [NewClientWithKey]. Microsoft Entra ID can read metadata with the appropriate data-plane role,
-// but the service requires master-key authentication for database and container mutations.
+// errKeyCredentialRequired reports that management mutations and throughput offer operations,
+// including reads, require a client created with [NewClientWithKey]. Microsoft Entra ID can read
+// metadata with the appropriate data-plane role, but cannot authorize these operations.
 func errKeyCredentialRequired() error {
 	return &Error{
 		Code: CodeClientError,

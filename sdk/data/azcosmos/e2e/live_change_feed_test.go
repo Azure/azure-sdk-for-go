@@ -54,9 +54,9 @@ func liveChangeFeed(t *testing.T, f *liveFixture) {
 }
 
 func liveChangeFeedPager(t *testing.T, container *azcosmos.ContainerClient, scope azcosmos.FeedScope,
-	start azcosmos.ChangeFeedStartFrom, token string) *azcosmos.ChangeFeedPager {
+	start azcosmos.ChangeFeedStartFrom, token string) *azcosmos.ChangeFeedPager[liveChangeFeedDocument] {
 	t.Helper()
-	pager := container.NewChangeFeedPager(scope, start, &azcosmos.ChangeFeedOptions{
+	pager := container.NewChangeFeedPager[liveChangeFeedDocument](scope, start, &azcosmos.ChangeFeedOptions{
 		Mode: azcosmos.ChangeFeedModeLatestVersion,
 		Feed: azcosmos.FeedOptions{PageSizeHint: 1, ContinuationToken: token},
 	})
@@ -72,7 +72,7 @@ func liveFreshContainer(t *testing.T, f *liveFixture) *azcosmos.ContainerClient 
 	return container
 }
 
-func liveChangeFeedCheckpoint(t *testing.T, f *liveFixture, pager *azcosmos.ChangeFeedPager) string {
+func liveChangeFeedCheckpoint(t *testing.T, f *liveFixture, pager *azcosmos.ChangeFeedPager[liveChangeFeedDocument]) string {
 	t.Helper()
 	token, err := pager.ContinuationToken(f.ctx)
 	liveNoError(t, "checkpoint change feed", err)
@@ -230,6 +230,10 @@ func liveRequireSingleRange(t *testing.T, f *liveFixture) {
 	require.Equal(t, "FF", topology.Ranges[0].Max)
 }
 
+type liveChangeFeedDocument struct {
+	ID string `json:"id"`
+}
+
 type liveChangeFeedProgress struct {
 	seen      map[string]bool
 	remaining int
@@ -243,20 +247,16 @@ func newLiveChangeFeedProgress(ids []string) *liveChangeFeedProgress {
 	return p
 }
 
-func (p *liveChangeFeedProgress) accept(items [][]byte) error {
-	for _, raw := range items {
-		var envelope struct {
-			Current *struct {
-				ID string `json:"id"`
-			} `json:"current"`
+func (p *liveChangeFeedProgress) accept(items []azcosmos.ChangeFeedItem[liveChangeFeedDocument]) error {
+	for _, item := range items {
+		// Live service entries are always envelopes; metadata distinguishes them from plain documents.
+		if item.Metadata == nil {
+			return errors.New("change-feed entry is not an envelope")
 		}
-		if err := json.Unmarshal(raw, &envelope); err != nil {
-			return errors.New("invalid change-feed envelope")
-		}
-		if envelope.Current == nil || envelope.Current.ID == "" {
+		if item.Current == nil || item.Current.ID == "" {
 			return errors.New("change-feed envelope has no current ID")
 		}
-		id := envelope.Current.ID
+		id := item.Current.ID
 		seen, expected := p.seen[id]
 		if !expected || seen {
 			return errors.New("unexpected or replayed change-feed ID")
@@ -267,7 +267,7 @@ func (p *liveChangeFeedProgress) accept(items [][]byte) error {
 	return nil
 }
 
-func liveCheckChangeFeedPage(t *testing.T, pager *azcosmos.ChangeFeedPager, page azcosmos.ChangeFeedResponse) {
+func liveCheckChangeFeedPage(t *testing.T, pager *azcosmos.ChangeFeedPager[liveChangeFeedDocument], page azcosmos.ChangeFeedResponse[liveChangeFeedDocument]) {
 	t.Helper()
 	require.Contains(t, []int{http.StatusOK, http.StatusNotModified}, page.StatusCode)
 	require.True(t, pager.More(), "idle and nonempty change-feed pages must remain pollable")
@@ -276,7 +276,7 @@ func liveCheckChangeFeedPage(t *testing.T, pager *azcosmos.ChangeFeedPager, page
 	}
 }
 
-func liveCollectChangeFeed(t *testing.T, ctx context.Context, pager *azcosmos.ChangeFeedPager, progress *liveChangeFeedProgress) {
+func liveCollectChangeFeed(t *testing.T, ctx context.Context, pager *azcosmos.ChangeFeedPager[liveChangeFeedDocument], progress *liveChangeFeedProgress) {
 	t.Helper()
 	for range 64 {
 		page, err := pager.NextPage(ctx)
@@ -305,21 +305,32 @@ func liveChangeFeedWait(t *testing.T, ctx context.Context, delay time.Duration) 
 }
 
 func TestLiveChangeFeedProgress(t *testing.T) {
+	change := func(id string) azcosmos.ChangeFeedItem[liveChangeFeedDocument] {
+		return azcosmos.ChangeFeedItem[liveChangeFeedDocument]{
+			Current:  &liveChangeFeedDocument{ID: id},
+			Metadata: &azcosmos.ChangeFeedMetadata{OperationType: "create"},
+		}
+	}
 	progress := newLiveChangeFeedProgress([]string{"first", "second"})
 	require.NoError(t, progress.accept(nil), "idle pages must not consume expected IDs")
-	require.NoError(t, progress.accept([][]byte{[]byte(`{"current":{"id":"first"}}`)}))
+	require.NoError(t, progress.accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{change("first")}))
 	require.Equal(t, 1, progress.remaining)
-	require.NoError(t, progress.accept([][]byte{[]byte(`{"current":{"id":"second"}}`)}))
+	require.NoError(t, progress.accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{change("second")}))
 	require.Zero(t, progress.remaining)
-	require.ErrorContains(t, progress.accept([][]byte{[]byte(`{"current":{"id":"first"}}`)}), "replayed")
-	for _, raw := range []string{
-		`{"current":{"id":"foreign"}}`, `{"current":{"id":"first"}}`,
-		`{"id":"second"}`, `{"current":null}`, `{"current":{"id":""}}`, `not-json`,
+	require.ErrorContains(t, progress.accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{change("first")}), "replayed")
+	plain := change("second")
+	plain.Metadata = nil
+	noCurrent := change("second")
+	noCurrent.Current = nil
+	for name, item := range map[string]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{
+		"foreign": change("foreign"), "replayed": change("first"),
+		"plain document": plain, "no current": noCurrent, "empty ID": change(""),
 	} {
-		t.Run(raw, func(t *testing.T) {
-			require.Error(t, progress.accept([][]byte{[]byte(raw)}), "foreign, replayed and malformed images must fail")
+		t.Run(name, func(t *testing.T) {
+			require.Error(t, progress.accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{item}),
+				"foreign, replayed and malformed images must fail")
 		})
 	}
 	require.NoError(t, newLiveChangeFeedProgress(nil).accept(nil))
-	require.Error(t, newLiveChangeFeedProgress(nil).accept([][]byte{[]byte(`{"current":{"id":"replay"}}`)}))
+	require.Error(t, newLiveChangeFeedProgress(nil).accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{change("replay")}))
 }

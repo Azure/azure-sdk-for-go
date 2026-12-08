@@ -6,7 +6,6 @@
 package e2e
 
 import (
-	"encoding/json"
 	"fmt"
 	"net/http"
 	"testing"
@@ -15,6 +14,10 @@ import (
 	azcosmos "github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/v2"
 	"github.com/stretchr/testify/require"
 )
+
+type changeFeedDocument struct {
+	ID string `json:"id"`
+}
 
 func TestChangeFeedPaginationResumesWithoutLossOrDuplication(t *testing.T) {
 	const scenarioID = "changefeed.pagination-resume"
@@ -34,13 +37,13 @@ func TestChangeFeedPaginationResumesWithoutLossOrDuplication(t *testing.T) {
 
 	scope := azcosmos.NewFeedScopeForPartitionKey(pk)
 	start := azcosmos.NewChangeFeedStartFromBeginning()
-	first := fx.Container.NewChangeFeedPager(scope, start, &azcosmos.ChangeFeedOptions{
+	first := fx.Container.NewChangeFeedPager[changeFeedDocument](scope, start, &azcosmos.ChangeFeedOptions{
 		Mode: azcosmos.ChangeFeedModeLatestVersion,
 		Feed: azcosmos.FeedOptions{PageSizeHint: 1},
 	})
 	t.Cleanup(func() { require.NoError(t, first.Close()) })
 
-	var firstPage azcosmos.ChangeFeedResponse
+	var firstPage azcosmos.ChangeFeedResponse[changeFeedDocument]
 	for range 8 {
 		var err error
 		firstPage, err = first.NextPage(t.Context())
@@ -51,22 +54,14 @@ func TestChangeFeedPaginationResumesWithoutLossOrDuplication(t *testing.T) {
 	}
 	require.NotEmpty(t, firstPage.Items, "the initial snapshot must contain the seeded items")
 	require.Less(t, len(firstPage.Items), itemCount, "the checkpoint must interrupt a multi-page snapshot")
-	accept := func(items [][]byte) {
-		for _, raw := range items {
-			var image struct {
-				ID      string `json:"id"`
-				Current *struct {
-					ID string `json:"id"`
-				} `json:"current"`
-			}
-			require.NoError(t, json.Unmarshal(raw, &image))
-			if image.Current != nil {
-				image.ID = image.Current.ID
-			}
-			seen, expected := wanted[image.ID]
-			require.Truef(t, expected, "unexpected change-feed item %q", image.ID)
-			require.Falsef(t, seen, "change-feed item %q was replayed", image.ID)
-			wanted[image.ID] = true
+	accept := func(items []azcosmos.ChangeFeedItem[changeFeedDocument]) {
+		for _, change := range items {
+			require.NotNil(t, change.Current, "latest-version changes must carry the current image")
+			id := change.Current.ID
+			seen, expected := wanted[id]
+			require.Truef(t, expected, "unexpected change-feed item %q", id)
+			require.Falsef(t, seen, "change-feed item %q was replayed", id)
+			wanted[id] = true
 		}
 	}
 	accept(firstPage.Items)
@@ -76,7 +71,7 @@ func TestChangeFeedPaginationResumesWithoutLossOrDuplication(t *testing.T) {
 	require.NoError(t, first.Close())
 
 	resumeFixture := newFixture(t, scenarioID, "")
-	resumed := resumeFixture.Container.NewChangeFeedPager(scope, start, &azcosmos.ChangeFeedOptions{
+	resumed := resumeFixture.Container.NewChangeFeedPager[changeFeedDocument](scope, start, &azcosmos.ChangeFeedOptions{
 		Mode: azcosmos.ChangeFeedModeLatestVersion,
 		Feed: azcosmos.FeedOptions{PageSizeHint: 1, ContinuationToken: token},
 	})
@@ -111,7 +106,7 @@ func TestChangeFeedAllVersionsStartValidation(t *testing.T) {
 	scope := azcosmos.NewFeedScopeForPartitionKey(azcosmos.NewPartitionKeyString(uniqueID(t)))
 	options := &azcosmos.ChangeFeedOptions{Mode: azcosmos.ChangeFeedModeAllVersionsAndDeletes}
 
-	supported := fx.Container.NewChangeFeedPager(scope, azcosmos.NewChangeFeedStartFromNow(), options)
+	supported := fx.Container.NewChangeFeedPager[changeFeedDocument](scope, azcosmos.NewChangeFeedStartFromNow(), options)
 	page, err := supported.NextPage(t.Context())
 	require.NoError(t, err, "StartFromNow is the supported all-versions positive control")
 	require.Contains(t, []int{http.StatusOK, http.StatusNotModified}, page.StatusCode)
@@ -126,7 +121,7 @@ func TestChangeFeedAllVersionsStartValidation(t *testing.T) {
 		{name: "point-in-time", start: azcosmos.NewChangeFeedStartFromPointInTime(time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC))},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			pager := fx.Container.NewChangeFeedPager(scope, tt.start, options)
+			pager := fx.Container.NewChangeFeedPager[changeFeedDocument](scope, tt.start, options)
 			page, err := pager.NextPage(t.Context())
 			require.Zero(t, page)
 			cosmosErr := requireCode(t, err, azcosmos.CodeBadRequest)

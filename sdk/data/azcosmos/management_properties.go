@@ -207,9 +207,9 @@ type ContainerProperties struct {
 	FullTextPolicy *FullTextPolicy `json:"fullTextPolicy,omitempty"`
 	// ChangeFeedPolicy configures all-versions-and-deletes retention.
 	ChangeFeedPolicy *ChangeFeedPolicy `json:"changeFeedPolicy,omitempty"`
-	// AnalyticalStorageTimeToLive is analytical-store TTL in seconds. Nil leaves it unset.
-	AnalyticalStorageTimeToLive *int32 `json:"analyticalStorageTtl,omitempty"`
-	extra                       map[string]json.RawMessage
+	// AnalyticalStoreTimeToLiveInSeconds is analytical-store TTL in seconds. Nil leaves it unset.
+	AnalyticalStoreTimeToLiveInSeconds *int32 `json:"analyticalStorageTtl,omitempty"`
+	extra                              map[string]json.RawMessage
 }
 
 type containerPropertiesWire struct {
@@ -232,20 +232,20 @@ type containerPropertiesWire struct {
 
 func (p containerPropertiesWire) properties() ContainerProperties {
 	properties := ContainerProperties{
-		ID:                          p.ID,
-		ETag:                        p.ETag,
-		SelfLink:                    p.SelfLink,
-		ResourceID:                  p.ResourceID,
-		DefaultTimeToLive:           p.DefaultTimeToLive,
-		PartitionKeyDefinition:      p.PartitionKeyDefinition,
-		IndexingPolicy:              p.IndexingPolicy,
-		UniqueKeyPolicy:             p.UniqueKeyPolicy,
-		ConflictResolutionPolicy:    p.ConflictResolutionPolicy,
-		VectorEmbeddingPolicy:       p.VectorEmbeddingPolicy,
-		FullTextPolicy:              p.FullTextPolicy,
-		ChangeFeedPolicy:            p.ChangeFeedPolicy,
-		AnalyticalStorageTimeToLive: p.AnalyticalStorageTimeToLive,
-		extra:                       p.extra,
+		ID:                                 p.ID,
+		ETag:                               p.ETag,
+		SelfLink:                           p.SelfLink,
+		ResourceID:                         p.ResourceID,
+		DefaultTimeToLive:                  p.DefaultTimeToLive,
+		PartitionKeyDefinition:             p.PartitionKeyDefinition,
+		IndexingPolicy:                     p.IndexingPolicy,
+		UniqueKeyPolicy:                    p.UniqueKeyPolicy,
+		ConflictResolutionPolicy:           p.ConflictResolutionPolicy,
+		VectorEmbeddingPolicy:              p.VectorEmbeddingPolicy,
+		FullTextPolicy:                     p.FullTextPolicy,
+		ChangeFeedPolicy:                   p.ChangeFeedPolicy,
+		AnalyticalStoreTimeToLiveInSeconds: p.AnalyticalStorageTimeToLive,
+		extra:                              p.extra,
 	}
 	if p.LastModified != 0 {
 		properties.LastModified = time.Unix(p.LastModified, 0).UTC()

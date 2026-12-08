@@ -23,9 +23,9 @@ func TestManagementNativeTypedThroughputPolicies(t *testing.T) {
 	}{
 		{name: "full width manual", throughput: ThroughputProperties{ManualThroughput: to(uint64(math.MaxUint64))}},
 		{name: "no policy", throughput: ThroughputProperties{Autoscale: &AutoscaleSettings{MaxThroughput: 4000}}, autoscale: `{"maxThroughput":4000}`},
-		{name: "empty policy", throughput: ThroughputProperties{Autoscale: &AutoscaleSettings{MaxThroughput: 4000, AutoUpgradePolicy: &AutoscaleAutoUpgradePolicy{}}}, autoscale: `{"maxThroughput":4000,"autoUpgradePolicy":{}}`},
-		{name: "explicit zero percent", throughput: ThroughputProperties{Autoscale: &AutoscaleSettings{MaxThroughput: 4000, AutoUpgradePolicy: &AutoscaleAutoUpgradePolicy{ThroughputPolicy: &AutoscaleThroughputPolicy{}}}}, autoscale: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":0}}}`},
-		{name: "nonzero percent", throughput: ThroughputProperties{Autoscale: &AutoscaleSettings{MaxThroughput: 4000, AutoUpgradePolicy: &AutoscaleAutoUpgradePolicy{ThroughputPolicy: &AutoscaleThroughputPolicy{IncrementPercent: 10}}}}, autoscale: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":10}}}`},
+		{name: "explicit zero percent", throughput: ThroughputProperties{Autoscale: &AutoscaleSettings{MaxThroughput: 4000, IncrementPercent: to(uint32(0))}}, autoscale: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":0}}}`},
+		{name: "nonzero percent", throughput: ThroughputProperties{Autoscale: &AutoscaleSettings{MaxThroughput: 4000, IncrementPercent: to(uint32(10))}}, autoscale: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":10}}}`},
+		{name: "full width percent", throughput: ThroughputProperties{Autoscale: &AutoscaleSettings{MaxThroughput: 4000, IncrementPercent: to(uint32(math.MaxUint32))}}, autoscale: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":4294967295}}}`},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			options := &CreateDatabaseOptions{Throughput: &tt.throughput}

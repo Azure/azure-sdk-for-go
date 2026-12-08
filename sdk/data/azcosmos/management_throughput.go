@@ -29,18 +29,47 @@ type ThroughputProperties struct {
 type AutoscaleSettings struct {
 	// MaxThroughput is the maximum RU/s.
 	MaxThroughput uint64 `json:"maxThroughput"`
-	// AutoUpgradePolicy optionally increases the autoscale maximum as storage grows.
-	AutoUpgradePolicy *AutoscaleAutoUpgradePolicy `json:"autoUpgradePolicy,omitempty"`
+	// IncrementPercent optionally increases the autoscale maximum by this percentage as storage grows.
+	// Nil omits the auto-upgrade policy; a pointer to zero explicitly sets a 0% increment.
+	// Service policies without an increment percentage decode as nil.
+	IncrementPercent *uint32 `json:"-"`
 }
 
-// AutoscaleAutoUpgradePolicy configures automatic maximum-throughput increases.
-type AutoscaleAutoUpgradePolicy struct {
-	ThroughputPolicy *AutoscaleThroughputPolicy `json:"throughputPolicy,omitempty"`
+type autoscaleSettingsWire struct {
+	MaxThroughput     uint64                      `json:"maxThroughput"`
+	AutoUpgradePolicy *autoscaleAutoUpgradePolicy `json:"autoUpgradePolicy,omitempty"`
 }
 
-// AutoscaleThroughputPolicy configures the percentage increase.
-type AutoscaleThroughputPolicy struct {
-	IncrementPercent uint32 `json:"incrementPercent"`
+type autoscaleAutoUpgradePolicy struct {
+	ThroughputPolicy *autoscaleThroughputPolicy `json:"throughputPolicy,omitempty"`
+}
+
+type autoscaleThroughputPolicy struct {
+	IncrementPercent *uint32 `json:"incrementPercent"`
+}
+
+// MarshalJSON encodes the increment percentage in the service's nested auto-upgrade policy.
+func (s AutoscaleSettings) MarshalJSON() ([]byte, error) {
+	wire := autoscaleSettingsWire{MaxThroughput: s.MaxThroughput}
+	if s.IncrementPercent != nil {
+		wire.AutoUpgradePolicy = &autoscaleAutoUpgradePolicy{
+			ThroughputPolicy: &autoscaleThroughputPolicy{IncrementPercent: s.IncrementPercent},
+		}
+	}
+	return json.Marshal(wire)
+}
+
+// UnmarshalJSON decodes the service's nested auto-upgrade policy into the optional increment percentage.
+func (s *AutoscaleSettings) UnmarshalJSON(data []byte) error {
+	var wire autoscaleSettingsWire
+	if err := json.Unmarshal(data, &wire); err != nil {
+		return err
+	}
+	*s = AutoscaleSettings{MaxThroughput: wire.MaxThroughput}
+	if wire.AutoUpgradePolicy != nil && wire.AutoUpgradePolicy.ThroughputPolicy != nil {
+		s.IncrementPercent = wire.AutoUpgradePolicy.ThroughputPolicy.IncrementPercent
+	}
+	return nil
 }
 
 func (p ThroughputProperties) validate() error {

@@ -34,12 +34,10 @@ func submitNativeManagement(driver *C.cosmos_driver_t, request *C.cosmos_operati
 	} else {
 		options.throughput_kind = 2
 		options.autoscale_max_throughput = C.uint64_t(throughput.Autoscale.MaxThroughput)
-		if upgrade := throughput.Autoscale.AutoUpgradePolicy; upgrade != nil {
+		if increment := throughput.Autoscale.IncrementPercent; increment != nil {
 			options.has_auto_upgrade_policy = 1
-			if policy := upgrade.ThroughputPolicy; policy != nil {
-				options.has_throughput_policy = 1
-				options.increment_percent = C.uint32_t(policy.IncrementPercent)
-			}
+			options.has_throughput_policy = 1
+			options.increment_percent = C.uint32_t(*increment)
 		}
 	}
 	return C.cosmos_submit_singleton_operation_with_throughput_submit(driver, request, &options, queue, cookie, preError)

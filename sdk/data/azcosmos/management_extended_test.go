@@ -61,7 +61,7 @@ func TestManagementCreateThroughputHeadersAndOwnership(t *testing.T) {
 	require.Equal(t, map[string]string{"x-test": "preserved"}, manual.CustomHeaders)
 	require.Equal(t, map[string]string{"x-test": "preserved"}, operation.CustomHeaders)
 	autoscale, err := managementCreateOptions(operation, &ThroughputProperties{Autoscale: &AutoscaleSettings{
-		MaxThroughput: 4000, AutoUpgradePolicy: &AutoscaleAutoUpgradePolicy{ThroughputPolicy: &AutoscaleThroughputPolicy{IncrementPercent: 10}},
+		MaxThroughput: 4000, IncrementPercent: to(uint32(10)),
 	}})
 	require.NoError(t, err)
 	require.Equal(t, map[string]string{"x-test": "preserved"}, autoscale.CustomHeaders)
@@ -73,6 +73,54 @@ func TestManagementCreateThroughputHeadersAndOwnership(t *testing.T) {
 	for _, properties := range []ThroughputProperties{{}, {ManualThroughput: to(uint64(0))}, {Autoscale: &AutoscaleSettings{}}, {ManualThroughput: to(uint64(400)), Autoscale: &AutoscaleSettings{MaxThroughput: 4000}}} {
 		_, err := managementCreateOptions(OperationOptions{}, &properties)
 		require.Error(t, err)
+	}
+}
+
+func TestThroughputOfferAutoscalePolicyJSON(t *testing.T) {
+	for _, tt := range []struct {
+		name      string
+		settings  string
+		policy    string
+		increment *uint32
+	}{
+		{name: "absent policy", settings: `{"maxThroughput":4000}`},
+		{name: "empty upgrade policy", settings: `{"maxThroughput":4000,"autoUpgradePolicy":{}}`},
+		{name: "empty throughput policy", settings: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{}}}`},
+		{name: "null policy", settings: `{"maxThroughput":4000,"autoUpgradePolicy":null}`},
+		{name: "null increment", settings: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":null}}}`},
+		{name: "explicit zero", settings: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":0}}}`, policy: `,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":0}}`, increment: to(uint32(0))},
+		{name: "nonzero", settings: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":10}}}`, policy: `,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":10}}`, increment: to(uint32(10))},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			body := `{"id":"offer-id","_etag":"etag","offerVersion":"V1","offerType":"Invalid","futureOffer":{"enabled":true},"content":{"offerAutopilotSettings":` + tt.settings + `}}`
+			offer, err := decodeThroughputOffer([]byte(body))
+			require.NoError(t, err)
+			require.NotNil(t, offer.Content.Autoscale)
+			require.Equal(t, tt.increment, offer.Content.Autoscale.IncrementPercent)
+			encoded, err := json.Marshal(offer.Content)
+			require.NoError(t, err)
+			require.JSONEq(t, `{"offerAutopilotSettings":{"maxThroughput":4000`+tt.policy+`}}`, string(encoded))
+
+			offer.Content.Autoscale.MaxThroughput = 6000
+			replacement, err := offer.replaceBody(offer.Content)
+			require.NoError(t, err)
+			require.JSONEq(t, `{"id":"offer-id","_etag":"etag","offerVersion":"V2","offerType":"Invalid","futureOffer":{"enabled":true},"content":{"offerAutopilotSettings":{"maxThroughput":6000`+tt.policy+`}}}`, string(replacement))
+		})
+	}
+}
+
+func TestAutoscaleSettingsUnmarshalJSON(t *testing.T) {
+	settings := AutoscaleSettings{MaxThroughput: 4000, IncrementPercent: to(uint32(10))}
+	require.NoError(t, json.Unmarshal([]byte(`{"maxThroughput":6000}`), &settings))
+	require.Equal(t, AutoscaleSettings{MaxThroughput: 6000}, settings, "decoding an absent policy must clear a previous increment")
+
+	for _, invalid := range []string{`-1`, `4294967296`, `"10"`} {
+		t.Run(invalid, func(t *testing.T) {
+			body := `{"content":{"offerAutopilotSettings":{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":` + invalid + `}}}}}`
+			_, err := decodeThroughputOffer([]byte(body))
+			var typeError *json.UnmarshalTypeError
+			require.ErrorAs(t, err, &typeError)
+		})
 	}
 }
 

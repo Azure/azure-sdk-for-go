@@ -450,12 +450,26 @@ Set `CreateDatabaseOptions.Throughput` for database-shared throughput or
 (maximum RU/s and optional auto-upgrade policy). Service constraints, account capabilities and
 immutable-property restrictions are validated by the native driver and service.
 
+Set `AutoscaleSettings.IncrementPercent` to optionally increase the autoscale maximum as storage
+grows:
+
+```go
+increment := uint32(10)
+throughput := azcosmos.ThroughputProperties{
+	Autoscale: &azcosmos.AutoscaleSettings{MaxThroughput: 4000, IncrementPercent: &increment},
+}
+```
+
+Nil omits the auto-upgrade policy; a pointer to zero explicitly sets a 0% increment.
+Service policies without an increment percentage decode as nil. The SDK maps this flat option
+to the service's nested `autoUpgradePolicy.throughputPolicy.incrementPercent` JSON.
+
 With published native v0.3.0, typed creation throughput works when no inherited custom headers
 would be replaced, or when request `Operation.CustomHeaders` explicitly replaces them.
 Otherwise the call returns a prerequisite error before submission rather than silently dropping
 runtime/client headers. A nil custom-header map inherits; an explicitly empty map clears
 inheritance. The `azcosmos_native_preview` path uses additive typed native throughput settings,
-preserving inherited headers and complete autoscale policies without resolving header maps in Go.
+preserving inherited headers and autoscale increment settings without resolving header maps in Go.
 It builds against `azurecosmosdriver_preview.h` and requires the matching unpublished native 0.4.0
 library, not the published v0.3.0 artifact.
 Conditional replacements use native precondition fields and preserve header inheritance in both builds.

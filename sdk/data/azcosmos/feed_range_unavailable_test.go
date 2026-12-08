@@ -38,7 +38,7 @@ func TestScopedReadsRequireMatchingNativeExtension(t *testing.T) {
 	require.Equal(t, CodeClientError, cosmosErr.Code)
 	require.NoError(t, query.Close())
 
-	feed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
+	feed := container.NewChangeFeedPager[json.RawMessage](scope, NewChangeFeedStartFromBeginning(), nil)
 	require.True(t, feed.More())
 	feedPage, err := feed.NextPage(t.Context())
 	require.Zero(t, feedPage)

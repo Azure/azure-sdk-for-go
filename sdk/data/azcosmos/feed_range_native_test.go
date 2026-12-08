@@ -132,10 +132,20 @@ func scopedItemID(t *testing.T, item []byte) string {
 	return envelope.Current.ID
 }
 
+type scopedDocument struct {
+	ID string `json:"id"`
+}
+
+func scopedChangeID(t *testing.T, item ChangeFeedItem[scopedDocument]) string {
+	t.Helper()
+	require.NotNil(t, item.Current)
+	return item.Current.ID
+}
+
 // readScopedChangeFeed reads from the beginning until the scope reports no further changes.
 func readScopedChangeFeed(t *testing.T, container *ContainerClient, scope FeedScope) []string {
 	t.Helper()
-	pager := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
+	pager := container.NewChangeFeedPager[scopedDocument](scope, NewChangeFeedStartFromBeginning(), nil)
 	defer func() { require.NoError(t, pager.Close()) }()
 	var ids []string
 	for range 8 {
@@ -145,7 +155,7 @@ func readScopedChangeFeed(t *testing.T, container *ContainerClient, scope FeedSc
 			return ids
 		}
 		for _, item := range page.Items {
-			ids = append(ids, scopedItemID(t, item))
+			ids = append(ids, scopedChangeID(t, item))
 		}
 	}
 	t.Fatal("the scoped change feed never became idle")
@@ -276,7 +286,7 @@ func TestNativeScopedReadsRejectEPKPointRange(t *testing.T) {
 	require.Equal(t, point.FeedRange.MinInclusive(), point.FeedRange.MaxExclusive())
 	scope := NewFeedScopeForFeedRange(point.FeedRange)
 
-	feed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
+	feed := container.NewChangeFeedPager[scopedDocument](scope, NewChangeFeedStartFromBeginning(), nil)
 	defer func() { require.NoError(t, feed.Close()) }()
 	_, err = feed.NextPage(t.Context())
 	var cosmosErr *Error
@@ -297,10 +307,10 @@ func TestNativeScopedChangeFeedResumesWithTheSameRange(t *testing.T) {
 	require.NoError(t, err)
 	scope := NewFeedScopeForFeedRange(discovered.FeedRanges[1])
 
-	pager := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
+	pager := container.NewChangeFeedPager[scopedDocument](scope, NewChangeFeedStartFromBeginning(), nil)
 	page, err := pager.NextPage(t.Context())
 	require.NoError(t, err)
-	require.Equal(t, []string{"range-1"}, []string{scopedItemID(t, page.Items[0])})
+	require.Equal(t, []string{"range-1"}, []string{scopedChangeID(t, page.Items[0])})
 	token, err := pager.ContinuationToken(t.Context())
 	require.NoError(t, err)
 	require.True(t, strings.HasPrefix(token, "c2."))
@@ -309,7 +319,7 @@ func TestNativeScopedChangeFeedResumesWithTheSameRange(t *testing.T) {
 
 	before := len(service.observed())
 	fresh := service.container(t, "items")
-	resumed := fresh.NewChangeFeedPager(scope, NewChangeFeedStartFromNow(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
+	resumed := fresh.NewChangeFeedPager[scopedDocument](scope, NewChangeFeedStartFromNow(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
 	defer func() { require.NoError(t, resumed.Close()) }()
 	page, err = resumed.NextPage(t.Context())
 	require.NoError(t, err)
@@ -329,11 +339,11 @@ func TestNativeScopedChangeFeedSurvivesPhysicalRangeSplit(t *testing.T) {
 	discovered, err := container.GetFeedRanges(t.Context(), nil)
 	require.NoError(t, err)
 	require.Len(t, discovered.FeedRanges, 1)
-	pager := container.NewChangeFeedPager(NewFeedScopeForFeedRange(discovered.FeedRanges[0]), NewChangeFeedStartFromBeginning(), nil)
+	pager := container.NewChangeFeedPager[scopedDocument](NewFeedScopeForFeedRange(discovered.FeedRanges[0]), NewChangeFeedStartFromBeginning(), nil)
 	defer func() { require.NoError(t, pager.Close()) }()
 	page, err := pager.NextPage(t.Context())
 	require.NoError(t, err)
-	require.Equal(t, "range-parent", scopedItemID(t, page.Items[0]))
+	require.Equal(t, "range-parent", scopedChangeID(t, page.Items[0]))
 
 	service.setPhysicalRanges(2)
 	var ids []string
@@ -341,7 +351,7 @@ func TestNativeScopedChangeFeedSurvivesPhysicalRangeSplit(t *testing.T) {
 		page, err = pager.NextPage(t.Context())
 		require.NoError(t, err, "a split under a feed-range scope is handled by the native cursor")
 		for _, item := range page.Items {
-			ids = append(ids, scopedItemID(t, item))
+			ids = append(ids, scopedChangeID(t, item))
 		}
 		if len(ids) == 2 {
 			break
@@ -359,7 +369,7 @@ func TestNativeScopedChangeFeedCancellationPreservesCleanup(t *testing.T) {
 	container := service.container(t, "items")
 	discovered, err := container.GetFeedRanges(t.Context(), nil)
 	require.NoError(t, err)
-	pager := container.NewChangeFeedPager(NewFeedScopeForFeedRange(discovered.FeedRanges[0]), NewChangeFeedStartFromBeginning(), nil)
+	pager := container.NewChangeFeedPager[scopedDocument](NewFeedScopeForFeedRange(discovered.FeedRanges[0]), NewChangeFeedStartFromBeginning(), nil)
 	defer func() { require.NoError(t, pager.Close()) }()
 	_, err = pager.NextPage(t.Context())
 	require.NoError(t, err)

@@ -4,8 +4,10 @@
 package azcosmos
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"time"
 
@@ -62,11 +64,10 @@ type ChangeFeedOptions struct {
 
 // ChangeFeedResponse contains one native change-feed page.
 // Empty and HTTP 304 pages remain pollable. One idle range does not imply container-wide catch-up.
-type ChangeFeedResponse struct {
+type ChangeFeedResponse[T any] struct {
 	Response
-	// Items contains independently owned raw JSON feed entries in feed order.
-	// Use DecodeChangeFeedItem to read entries that are change envelopes into a typed model.
-	Items [][]byte
+	// Items contains the decoded changes in feed order.
+	Items []ChangeFeedItem[T]
 	// ETag is the page's service position, not a resumable planner checkpoint.
 	ETag azcore.ETag
 	// SessionToken is the session token returned for this page.
@@ -74,7 +75,10 @@ type ChangeFeedResponse struct {
 }
 
 // ChangeFeedItem contains the item images and metadata supplied for one change.
-// Each field is nil when its value is absent or null.
+// Each field is nil when its value is absent or null. Use json.RawMessage as T to keep raw images.
+// If the backend returns a plain document instead of a change envelope, as some emulator
+// versions do, Current holds that document and Previous and Metadata are nil. A plain document
+// with a top-level current, previous or metadata property is read as an envelope.
 type ChangeFeedItem[T any] struct {
 	Current  *T                  `json:"current"`
 	Previous *T                  `json:"previous"`
@@ -90,11 +94,20 @@ type ChangeFeedMetadata struct {
 	LSN *int64 `json:"lsn"`
 }
 
-// DecodeChangeFeedItem decodes one change envelope from ChangeFeedResponse.Items.
-// It returns the zero item and an error if raw is not an envelope or a field fails to decode.
-// If the backend returns a plain document instead, decode it directly into the document model.
-// Unknown fields are ignored in the typed result but remain available in raw.
-func DecodeChangeFeedItem[T any](raw []byte) (ChangeFeedItem[T], error) {
+// changeFeedPage is one native page whose entries are independently owned raw JSON.
+type changeFeedPage struct {
+	Response
+	Items        [][]byte
+	ETag         azcore.ETag
+	SessionToken SessionToken
+}
+
+// decodeChangeFeedItem decodes a change envelope. A JSON object without any envelope field is
+// treated as a plain document and becomes Current; every live envelope carries at least one.
+func decodeChangeFeedItem[T any](raw []byte) (ChangeFeedItem[T], error) {
+	if trimmed := bytes.TrimLeft(raw, " \t\r\n"); len(trimmed) == 0 || trimmed[0] != '{' {
+		return ChangeFeedItem[T]{}, errors.New("azcosmos: expected a change feed JSON object")
+	}
 	var envelope struct {
 		Current  json.RawMessage `json:"current"`
 		Previous json.RawMessage `json:"previous"`
@@ -104,13 +117,34 @@ func DecodeChangeFeedItem[T any](raw []byte) (ChangeFeedItem[T], error) {
 		return ChangeFeedItem[T]{}, err
 	}
 	if envelope.Current == nil && envelope.Previous == nil && envelope.Metadata == nil {
-		return ChangeFeedItem[T]{}, errors.New("azcosmos: expected a change feed envelope")
+		document, err := unmarshalModel[T](raw)
+		if err != nil {
+			return ChangeFeedItem[T]{}, err
+		}
+		return ChangeFeedItem[T]{Current: &document}, nil
 	}
 	var item ChangeFeedItem[T]
 	if err := json.Unmarshal(raw, &item); err != nil {
 		return ChangeFeedItem[T]{}, err
 	}
 	return item, nil
+}
+
+func decodeChangeFeedItems[T any](page changeFeedPage) (ChangeFeedResponse[T], error) {
+	result := ChangeFeedResponse[T]{Response: page.Response, ETag: page.ETag, SessionToken: page.SessionToken}
+	if page.Items != nil {
+		result.Items = make([]ChangeFeedItem[T], len(page.Items))
+	}
+	for i, raw := range page.Items {
+		item, err := decodeChangeFeedItem[T](raw)
+		if err != nil {
+			failure := changeFeedResponseError(page, err)
+			failure.Message = fmt.Sprintf("decoding change feed item at index %d", i)
+			return ChangeFeedResponse[T]{}, failure
+		}
+		result.Items[i] = item
+	}
+	return result, nil
 }
 
 type changeFeedRequest struct {
@@ -167,19 +201,19 @@ func newChangeFeedRequest(scope FeedScope, startFrom ChangeFeedStartFrom, option
 	return req, nil
 }
 
-func decodeChangeFeedPage(body []byte, page ChangeFeedResponse) (ChangeFeedResponse, error) {
+func decodeChangeFeedPage(body []byte, page changeFeedPage) (changeFeedPage, error) {
 	if len(body) == 0 {
 		return page, nil
 	}
 	items, err := decodeFeedItems(body)
 	if err != nil {
-		return ChangeFeedResponse{}, changeFeedResponseError(page, err)
+		return changeFeedPage{}, changeFeedResponseError(page, err)
 	}
 	page.Items = items
 	return page, nil
 }
 
-func changeFeedResponseError(page ChangeFeedResponse, cause error) *Error {
+func changeFeedResponseError(page changeFeedPage, cause error) *Error {
 	return &Error{
 		Code: CodeSerializationFailed, Message: "decoding change feed response",
 		Diagnostics: page.Diagnostics, StatusCode: page.StatusCode, SubStatus: page.SubStatus,

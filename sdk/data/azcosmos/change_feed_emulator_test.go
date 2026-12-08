@@ -44,14 +44,14 @@ func TestEmulatorChangeFeedPartitionIsolation(t *testing.T) {
 				foreignPartition, foreignChild = prefix, "other-child"
 			}
 			seedChangeFeedEmulatorItem(t, container, foreignKey, foreignID, foreignPartition, foreignChild)
-			pager := container.NewChangeFeedPager(NewFeedScopeForPartitionKey(key), NewChangeFeedStartFromBeginning(),
+			pager := container.NewChangeFeedPager[changeFeedEmulatorDocument](NewFeedScopeForPartitionKey(key), NewChangeFeedStartFromBeginning(),
 				&ChangeFeedOptions{Feed: FeedOptions{PageSizeHint: 100}, Operation: OperationOptions{EndToEndTimeout: to(5 * time.Second)}})
 			defer func() { require.NoError(t, pager.Close()) }()
 			for range 8 {
 				page, err := pager.NextPage(t.Context())
 				require.NoError(t, err)
 				for _, item := range page.Items {
-					id := changeFeedEmulatorItemID(t, item)
+					id := changeFeedEmulatorChangeID(t, item)
 					require.NotEqual(t, foreignID, id, "a different complete partition key must remain isolated")
 					_, expected := wanted[id]
 					require.True(t, expected, "unexpected item %q from another partition", id)
@@ -73,14 +73,14 @@ func TestEmulatorChangeFeedFullContainerScope(t *testing.T) {
 	for id := range wanted {
 		seedChangeFeedEmulatorItem(t, container, NewPartitionKeyString(id), id, id, "child")
 	}
-	pager := container.NewChangeFeedPager(NewFeedScopeForFullContainer(), NewChangeFeedStartFromBeginning(),
+	pager := container.NewChangeFeedPager[changeFeedEmulatorDocument](NewFeedScopeForFullContainer(), NewChangeFeedStartFromBeginning(),
 		&ChangeFeedOptions{Feed: FeedOptions{PageSizeHint: 1000}, Operation: OperationOptions{EndToEndTimeout: to(5 * time.Second)}})
 	defer func() { require.NoError(t, pager.Close()) }()
 	for range 32 {
 		page, err := pager.NextPage(t.Context())
 		require.NoError(t, err)
 		for _, item := range page.Items {
-			id := changeFeedEmulatorItemID(t, item)
+			id := changeFeedEmulatorChangeID(t, item)
 			if _, expected := wanted[id]; expected {
 				wanted[id] = true
 			}
@@ -109,18 +109,14 @@ func seedChangeFeedEmulatorItem(t *testing.T, container *ContainerClient, key Pa
 	})
 }
 
-func changeFeedEmulatorItemID(t *testing.T, body []byte) string {
+type changeFeedEmulatorDocument struct {
+	ID string `json:"id"`
+}
+
+// changeFeedEmulatorChangeID reads the ID from a typed change. The pinned snapshot-only emulator
+// returns plain documents rather than v2 envelopes; the pager decodes those into Current.
+func changeFeedEmulatorChangeID(t *testing.T, item ChangeFeedItem[changeFeedEmulatorDocument]) string {
 	t.Helper()
-	var item struct {
-		ID      string `json:"id"`
-		Current *struct {
-			ID string `json:"id"`
-		} `json:"current"`
-	}
-	require.NoError(t, json.Unmarshal(body, &item))
-	if item.Current != nil {
-		return item.Current.ID
-	}
-	// The pinned snapshot-only emulator can return plain documents instead of v2 envelopes.
-	return item.ID
+	require.NotNil(t, item.Current, "every emulator change must carry a current image")
+	return item.Current.ID
 }

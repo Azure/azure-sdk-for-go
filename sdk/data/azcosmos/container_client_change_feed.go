@@ -9,7 +9,8 @@ import (
 	"sync"
 )
 
-// NewChangeFeedPager reads changes for an explicit scope and initial position.
+// NewChangeFeedPager reads changes for an explicit scope and initial position, decoding each
+// change's item images as T with encoding/json. Use json.RawMessage as T to keep raw JSON.
 // Construction performs no I/O; NextPage reports argument errors. Nil options use LatestVersion.
 // Use a complete partition key, a full-container scope, or a discovered feed range through
 // NewFeedScopeForFeedRange. Hierarchical partition key prefixes
@@ -17,16 +18,16 @@ import (
 // Feed ranges require the unpublished native extension; builds without it fail at the first
 // NextPage rather than widening the read.
 // Defer Close. Empty and HTTP 304 pages remain usable; callers choose when to poll again.
-func (c *ContainerClient) NewChangeFeedPager(scope FeedScope, startFrom ChangeFeedStartFrom, options *ChangeFeedOptions) *ChangeFeedPager {
+func (c *ContainerClient) NewChangeFeedPager[T any](scope FeedScope, startFrom ChangeFeedStartFrom, options *ChangeFeedOptions) *ChangeFeedPager[T] {
 	req, err := newChangeFeedRequest(scope, startFrom, options)
 	req.databaseID, req.containerID = c.database.id, c.id
-	return &ChangeFeedPager{client: c.database.client, req: req, validationErr: err}
+	return &ChangeFeedPager[T]{client: c.database.client, req: req, validationErr: err}
 }
 
 // ChangeFeedPager owns a retained native change-feed plan.
 // Iteration and checkpoint calls must not be concurrent. Close waits for an active Go call.
 // Context abandonment terminates the pager without cancelling admitted native execution.
-type ChangeFeedPager struct {
+type ChangeFeedPager[T any] struct {
 	mu            sync.Mutex
 	client        *Client
 	req           changeFeedRequest
@@ -36,13 +37,13 @@ type ChangeFeedPager struct {
 }
 
 type changeFeedCursor interface {
-	next(context.Context) (ChangeFeedResponse, error)
+	next(context.Context) (changeFeedPage, error)
 	checkpoint(context.Context) (string, error)
 	close()
 }
 
 // More reports whether the pager is open, not whether changes currently exist.
-func (p *ChangeFeedPager) More() bool {
+func (p *ChangeFeedPager[T]) More() bool {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	return !p.done
@@ -51,29 +52,31 @@ func (p *ChangeFeedPager) More() bool {
 // NextPage advances one native page. Empty and HTTP 304 pages never mark permanent exhaustion.
 // Failures after execution starts terminate the pager; retries belong to the Rust driver.
 // The context bounds the Go wait. Client.Close can wait for native work after cancellation.
-func (p *ChangeFeedPager) NextPage(ctx context.Context) (ChangeFeedResponse, error) {
+// Decoding failures return a zero page and stop iteration, retaining the cursor for checkpointing.
+// A subsequent checkpoint skips the entire failed page. Call Close to release the cursor.
+func (p *ChangeFeedPager[T]) NextPage(ctx context.Context) (ChangeFeedResponse[T], error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.validationErr != nil {
-		return ChangeFeedResponse{}, p.validationErr
+		return ChangeFeedResponse[T]{}, p.validationErr
 	}
 	if ctx == nil {
-		return ChangeFeedResponse{}, errors.New("azcosmos: context must not be nil")
+		return ChangeFeedResponse[T]{}, errors.New("azcosmos: context must not be nil")
 	}
 	release, err := p.client.acquire()
 	if err != nil {
-		return ChangeFeedResponse{}, err
+		return ChangeFeedResponse[T]{}, err
 	}
 	defer release()
 	if p.done {
-		return ChangeFeedResponse{}, &Error{Code: CodeClientError, Message: "azcosmos: change feed pager is closed"}
+		return ChangeFeedResponse[T]{}, &Error{Code: CodeClientError, Message: "azcosmos: change feed pager is closed"}
 	}
 	if err := ctx.Err(); err != nil {
-		return ChangeFeedResponse{}, err
+		return ChangeFeedResponse[T]{}, err
 	}
 	ctx, cancel, err := p.client.queryContext(ctx, p.req.options.Operation)
 	if err != nil {
-		return ChangeFeedResponse{}, err
+		return ChangeFeedResponse[T]{}, err
 	}
 	defer cancel()
 	var setup Response
@@ -81,19 +84,24 @@ func (p *ChangeFeedPager) NextPage(ctx context.Context) (ChangeFeedResponse, err
 		p.cursor, setup, err = p.client.openChangeFeed(ctx, &p.req)
 		if err != nil {
 			p.finish()
-			return ChangeFeedResponse{}, addSetupCharge(err, setup, "fetching change feed page")
+			return ChangeFeedResponse[T]{}, addSetupCharge(err, setup, "fetching change feed page")
 		}
 	}
 	page, err := p.cursor.next(ctx)
 	if err != nil {
 		p.finish()
-		return ChangeFeedResponse{}, addSetupCharge(err, setup, "fetching change feed page")
+		return ChangeFeedResponse[T]{}, addSetupCharge(err, setup, "fetching change feed page")
 	}
 	page.RequestCharge += setup.RequestCharge
 	if page.ActivityID == "" && setup.RequestCharge != 0 {
 		page.ActivityID = setup.ActivityID
 	}
-	return page, nil
+	decoded, err := decodeChangeFeedItems[T](page)
+	if err != nil {
+		p.done = true
+		return ChangeFeedResponse[T]{}, err
+	}
+	return decoded, nil
 }
 
 // ContinuationToken snapshots progress delivered to Go without advancing the feed.
@@ -101,7 +109,7 @@ func (p *ChangeFeedPager) NextPage(ctx context.Context) (ChangeFeedResponse, err
 // Resume using the same container, scope, mode and explicit start position as the original pager.
 // The token is opaque and does not restore or validate the caller's scope.
 // The checkpoint does not acknowledge application processing or guarantee exactly-once delivery.
-func (p *ChangeFeedPager) ContinuationToken(ctx context.Context) (string, error) {
+func (p *ChangeFeedPager[T]) ContinuationToken(ctx context.Context) (string, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.validationErr != nil {
@@ -115,7 +123,7 @@ func (p *ChangeFeedPager) ContinuationToken(ctx context.Context) (string, error)
 		return "", err
 	}
 	defer release()
-	if p.done || p.cursor == nil {
+	if p.cursor == nil {
 		return "", &Error{Code: CodeClientError, Message: "azcosmos: checkpoint requires an open change feed pager"}
 	}
 	if err := ctx.Err(); err != nil {
@@ -134,14 +142,14 @@ func (p *ChangeFeedPager) ContinuationToken(ctx context.Context) (string, error)
 }
 
 // Close releases the retained plan. It is idempotent and safe alongside Client.Close.
-func (p *ChangeFeedPager) Close() error {
+func (p *ChangeFeedPager[T]) Close() error {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.finish()
 	return nil
 }
 
-func (p *ChangeFeedPager) finish() {
+func (p *ChangeFeedPager[T]) finish() {
 	p.done = true
 	if p.cursor != nil {
 		p.cursor.close()

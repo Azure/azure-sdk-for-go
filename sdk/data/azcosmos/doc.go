@@ -20,8 +20,8 @@
 // separately from paging; not every native query plan supports a checkpoint.
 //
 // ChangeFeedPager reads LatestVersion or AllVersionsAndDeletes changes from an explicit scope
-// and initial position. Empty and HTTP 304 pages remain pollable. Items preserve raw change
-// envelopes, including optional previous images and metadata. Defer Close; ContinuationToken
+// and initial position. Empty and HTTP 304 pages remain pollable. Items decode each change's
+// current image, optional previous image, and metadata as the caller's type. Defer Close; ContinuationToken
 // snapshots delivered progress independently of application acknowledgement.
 //
 // v2 replaces the v1 pure-Go implementation with a binding to the shared Rust Cosmos driver, so

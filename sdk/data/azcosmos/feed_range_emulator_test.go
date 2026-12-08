@@ -6,7 +6,6 @@
 package azcosmos
 
 import (
-	"encoding/json"
 	"fmt"
 	"testing"
 	"time"
@@ -44,24 +43,24 @@ func TestEmulatorFeedRangeDisjointReads(t *testing.T) {
 				parsed, err := ParseFeedRange(value.String())
 				require.NoError(t, err)
 				scope := NewFeedScopeForFeedRange(parsed)
-				pager := container.NewQueryItemsPager[json.RawMessage](query, scope, &QueryOptions{Feed: FeedOptions{PageSizeHint: 2}})
+				pager := container.NewQueryItemsPager[changeFeedEmulatorDocument](query, scope, &QueryOptions{Feed: FeedOptions{PageSizeHint: 2}})
 				for pager.More() {
 					page, err := pager.NextPage(t.Context())
 					require.NoError(t, err)
-					for _, body := range page.Items {
-						id := changeFeedEmulatorItemID(t, body)
+					for _, item := range page.Items {
+						id := item.ID
 						require.True(t, wanted[id])
 						require.False(t, queries[id], "disjoint range queries must not duplicate data")
 						queries[id] = true
 					}
 				}
 				require.NoError(t, pager.Close())
-				feed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{Feed: FeedOptions{PageSizeHint: 1000}})
+				feed := container.NewChangeFeedPager[changeFeedEmulatorDocument](scope, NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{Feed: FeedOptions{PageSizeHint: 1000}})
 				for range 32 {
 					page, err := feed.NextPage(t.Context())
 					require.NoError(t, err)
-					for _, body := range page.Items {
-						id := changeFeedEmulatorItemID(t, body)
+					for _, item := range page.Items {
+						id := changeFeedEmulatorChangeID(t, item)
 						if wanted[id] {
 							require.False(t, changes[id], "disjoint range change feeds must not duplicate data")
 							changes[id] = true
@@ -74,11 +73,11 @@ func TestEmulatorFeedRangeDisjointReads(t *testing.T) {
 				token, err := feed.ContinuationToken(t.Context())
 				require.NoError(t, err)
 				require.NoError(t, feed.Close())
-				resumed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
+				resumed := container.NewChangeFeedPager[changeFeedEmulatorDocument](scope, NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
 				page, err := resumed.NextPage(t.Context())
 				require.NoError(t, err)
-				for _, body := range page.Items {
-					require.False(t, wanted[changeFeedEmulatorItemID(t, body)], "resume must not replay processed seed items")
+				for _, item := range page.Items {
+					require.False(t, wanted[changeFeedEmulatorChangeID(t, item)], "resume must not replay processed seed items")
 				}
 				require.NoError(t, resumed.Close())
 			}

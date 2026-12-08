@@ -563,7 +563,7 @@ still require a native contract change.
 
 ### Reading the change feed
 
-Use `ContainerClient.NewChangeFeedPager(scope, startFrom, options)` with a complete partition
+Use `ContainerClient.NewChangeFeedPager[T](scope, startFrom, options)` with a complete partition
 key or a full-container scope. Hierarchical partition key prefixes have not been verified
 against the live service for change-feed reads.
 
@@ -575,10 +575,11 @@ Poll with `NextPage` and call `Close` when you're done. Empty pages and HTTP 304
 can poll again, not that the feed is finished. In a full-container feed, an idle page for
 one range does not mean other ranges are caught up. `More()` only tells you the pager is open.
 
-`ChangeFeedResponse.Items` holds raw JSON. For change envelopes, use
-`azcosmos.DecodeChangeFeedItem[YourModel](raw)` to read the current image, previous image,
-and metadata when present. Keep the raw JSON if you need additional fields. If your backend
-returns a plain document rather than an envelope, decode it directly into your model.
+`ChangeFeedResponse[T].Items` holds typed `ChangeFeedItem[T]` values. Each change exposes the
+current image, the previous image, and metadata when the service provides them. Use
+`json.RawMessage` as `T` to keep the raw JSON of each image. Don't unmarshal a whole change
+into your model: live change-feed entries are envelopes, not plain documents. Older emulator
+builds that return plain documents decode into `Current` with nil `Previous` and `Metadata`.
 
 After processing a successful page (including an idle page), call `pager.ContinuationToken(ctx)`
 before closing the pager. Save that opaque token, not the page ETag. To resume, pass it in

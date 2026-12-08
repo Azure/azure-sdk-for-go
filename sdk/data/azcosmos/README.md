@@ -220,25 +220,11 @@ Alpine and other musl-based Linux distributions are not supported yet. The Linux
 is built for glibc, and the build reports that limitation explicitly rather than linking Rust code
 compiled for a different libc ABI.
 
-`azurecosmosdriver_legacy.h` is copied byte-for-byte from the pinned driver distribution modules
-(v0.3.0) because this package's cgo files need the ABI declarations in their own include path.
-`azurecosmosdriver_preview.h` is the generated header of the unpublished native 0.4.0 ABI, copied
-byte-for-byte from Azure/azure-sdk-for-rust at merge commit
-`cb837ac4f34d36282659d0619df1ee6f4a4d0c8b`. `azurecosmosdriver.h` is a small hand-written
-selector: it includes the preview header under the `azcosmos_native_preview` build tag and the
-legacy header otherwise. Neither generated header is edited by hand. The header version and linked
-library version must both match the version this build expects (the pin in `driver.go`, or 0.4.0
-under `azcosmos_native_preview`) before any struct-sensitive ABI call during construction.
+`azurecosmosdriver.h` is copied byte-for-byte from the pinned driver distribution modules
+(v0.4.0) because this package's cgo files need the ABI declarations in their own include path.
+The generated header is not edited by hand. The header version and linked library version must
+both match the pin in `driver.go` before any struct-sensitive ABI call during construction.
 Mismatched versions can otherwise cause incompatible struct layouts.
-
-The preview path can be built before the 0.4.0 platform modules are published. Build the native
-library from Azure/azure-sdk-for-rust (`cargo build --release -p azure_data_cosmos_driver_native`
-at or after `cb837ac4f34d36282659d0619df1ee6f4a4d0c8b`), put the built static library beside a
-`go.mod` for `github.com/Azure/azure-cosmos-driver/linux/amd64` and a copy of the published
-module's `link_linux_amd64.go`, and point a `go.work` `replace` at that directory. Then run
-`go test -tags azcosmos_native_preview`. This is a local candidate, not a released dependency:
-`go.mod`, `go.sum`, the default build and `nativeDriverVersion` stay on the published v0.3.0 until
-the 0.4.0 platform modules are published.
 
 Error mapping tests run with `go test ./...`, including without cgo. The header-drift test
 inventories every declared native synthetic substatus and requires an explicit classification
@@ -249,7 +235,7 @@ and diagnostics snapshots using a local HTTP server, without an emulator or live
 CI executes the native tests on Linux/amd64 in `DriverEmulator`; `DarwinNativeCompile`
 compiles and links the Darwin/arm64 tests without executing them on the hosted macOS agent.
 
-The v0.3.0 driver owns throttle and session retries; Go submits once and exposes the driver's
+The native driver owns throttle and session retries; Go submits once and exposes the driver's
 attempt count and final status on responses and errors. When attached by the driver,
 `Response.Diagnostics` and `Error.Diagnostics` contain a Go-owned snapshot of total charge,
 elapsed time, regions contacted, retained per-attempt status/substatus and latency, and the
@@ -384,7 +370,7 @@ Go currently supports environment-driven PPCB configuration. It does not expose 
 constructed by either account constructor. Changing the process environment
 afterward does not reconfigure an existing driver or client.
 
-The pinned native driver v0.3.0 uses these defaults:
+The pinned native driver v0.4.0 uses these defaults:
 
 | Environment variable | Default | Purpose |
 | --- | --- | --- |
@@ -464,16 +450,12 @@ Nil omits the auto-upgrade policy; a pointer to zero explicitly sets a 0% increm
 Service policies without an increment percentage decode as nil. The SDK maps this flat option
 to the service's nested `autoUpgradePolicy.throughputPolicy.incrementPercent` JSON.
 
-With published native v0.3.0, typed creation throughput works when no inherited custom headers
-would be replaced, or when request `Operation.CustomHeaders` explicitly replaces them.
-Otherwise the call returns a prerequisite error before submission rather than silently dropping
-runtime/client headers. A nil custom-header map inherits; an explicitly empty map clears
-inheritance. The `azcosmos_native_preview` path uses additive typed native throughput settings,
-preserving inherited headers and autoscale increment settings without resolving header maps in Go.
-It builds against `azurecosmosdriver_preview.h` and requires the matching unpublished native 0.4.0
-library, not the published v0.3.0 artifact.
-Conditional replacements use native precondition fields and preserve header inheritance in both builds.
-The preview driver rejects an inherited header selecting the opposite throughput mode before dispatch.
+Typed creation throughput uses additive native settings, preserving inherited headers and
+autoscale increment settings without resolving header maps in Go. A nil custom-header map
+inherits; an explicitly empty map clears inheritance. Typed values override inherited headers
+for the same throughput mode; the driver rejects an inherited header selecting the opposite
+mode before dispatch. Conditional replacements use native precondition fields and preserve
+header inheritance.
 
 Both resource clients provide `ReadThroughput` and `BeginReplaceThroughput`. Offer operations,
 including reads, require account-key authentication; Microsoft Entra ID data-plane RBAC cannot
@@ -494,8 +476,8 @@ not cancel the service-side change. Charges include resource lookup, offer disco
 and observed polls. Native routing, transport and retry policy remain authoritative.
 
 The management surface matches the Rust SDK's `control_plane` APIs and also provides typed
-container reads. The pinned v0.3.0 ABI supports the management operation kinds, with the
-typed-throughput/header-inheritance limitation described above. Emulator tests cover lifecycle,
+container reads. The pinned v0.4.0 ABI supports management operations and typed creation
+throughput with inherited headers. Emulator tests cover lifecycle,
 replacement, pagination, missing offers and dedicated-container manual throughput. The pinned Rust
 emulator does not provision shared database throughput. Deterministic native HTTP tests cover
 database throughput, shared-container missing offers, autoscale headers, pending polling, errors
@@ -733,14 +715,14 @@ fetched can finish decoding and be returned after the pager or client closes.
 All cursors on a client share a cursor-format completion reactor, separate from the legacy
 operation queue. Query callers wait on Go channels rather than each blocking an OS thread.
 
-The pinned native driver v0.3.0 returns complete raw and pre-split query pages.
+The pinned native driver v0.4.0 returns complete raw and pre-split query pages.
 `FeedOptions.MaxFanOut` limits initial physical-partition fan-out; zero uses the native default
 of 100. This is not a runtime limit: resume and later splits do not recheck it. Broad scopes
 can consume substantial RUs. `QueryPlanMode` selects local-preferred (default) or gateway-only
 planning. Optional `PopulateIndexMetrics` and `PopulateQueryMetrics` flags request the
 corresponding response fields; index metrics are already decoded JSON.
 
-The published ABI does not expose arbitrary physical/EPK ranges or Rust's buffered-window
+The Go API does not yet expose arbitrary physical/EPK ranges or Rust's buffered-window
 configuration. Buffered query shapes retain the native default window (1000), require finite
 TOP/LIMIT where the engine requires it, and may not support continuation snapshots.
 Cross-partition aggregates such as COUNT and SUM are rejected by this published engine;

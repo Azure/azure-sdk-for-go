@@ -141,7 +141,7 @@ func verifyDriverVersion() error {
 }
 
 func validateDriverVersions(header, linked string) error {
-	if header == expectedNativeDriverVersion && linked == expectedNativeDriverVersion {
+	if header == nativeDriverVersion && linked == nativeDriverVersion {
 		return nil
 	}
 	return &Error{
@@ -149,7 +149,7 @@ func validateDriverVersions(header, linked string) error {
 		Message: fmt.Sprintf(
 			"azcosmos: Cosmos driver version mismatch: vendored header %q, linked library %q, Go pin %q; "+
 				"all three versions must match",
-			header, linked, expectedNativeDriverVersion),
+			header, linked, nativeDriverVersion),
 	}
 }
 

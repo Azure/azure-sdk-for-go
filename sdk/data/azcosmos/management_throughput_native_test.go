@@ -29,17 +29,12 @@ func TestManagementNativeTypedThroughputPolicies(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			options := &CreateDatabaseOptions{Throughput: &tt.throughput}
-			wantHeader := "inherited"
-			if !nativeManagementThroughputAvailable {
-				options.Operation.CustomHeaders = map[string]string{}
-				wantHeader = ""
-			}
 
 			server := newMetadataServer(t, func(w http.ResponseWriter, r *http.Request) bool {
 				if r.URL.Path != "/dbs" || r.Method != http.MethodPost {
 					return false
 				}
-				require.Equal(t, wantHeader, r.Header.Get("x-test-inherited"))
+				require.Equal(t, "inherited", r.Header.Get("x-test-inherited"))
 				if tt.autoscale == "" {
 					require.Equal(t, "18446744073709551615", r.Header.Get("x-ms-offer-throughput"))
 				} else {

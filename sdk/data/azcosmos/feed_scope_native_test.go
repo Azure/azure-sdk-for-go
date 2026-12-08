@@ -1,7 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-//go:build azcosmos_native_preview && cgo && ((darwin && !ios && arm64) || (linux && !android && amd64))
+//go:build cgo && ((darwin && !ios && arm64) || (linux && !android && amd64))
 
 package azcosmos
 
@@ -45,9 +45,15 @@ func TestNativePartitionScopeUsesKeyNotFeedRange(t *testing.T) {
 }
 
 func TestNativeFullScopeCarriesNoKeyOrFeedRange(t *testing.T) {
+	query, err := newQueryRequest(NewQuery("SELECT * FROM c"), NewFeedScopeForFullContainer(), nil)
+	require.NoError(t, err)
+	scope, err := inspectNativePartitionScopedQuery(&query)
+	require.NoError(t, err)
+	require.Equal(t, nativePartitionScope{}, scope)
+
 	feed, err := newChangeFeedRequest(NewFeedScopeForFullContainer(), NewChangeFeedStartFromBeginning(), nil)
 	require.NoError(t, err)
-	scope, err := inspectNativePartitionScopedChangeFeed(&feed)
+	scope, err = inspectNativePartitionScopedChangeFeed(&feed)
 	require.NoError(t, err)
 	require.Equal(t, nativePartitionScope{}, scope)
 }

@@ -110,9 +110,9 @@ func TestValidateDriverVersions(t *testing.T) {
 		header string
 		linked string
 	}{
-		{"matching", expectedNativeDriverVersion, expectedNativeDriverVersion},
-		{"header mismatch", "different-header", expectedNativeDriverVersion},
-		{"library mismatch", expectedNativeDriverVersion, "different-library"},
+		{"matching", nativeDriverVersion, nativeDriverVersion},
+		{"header mismatch", "different-header", nativeDriverVersion},
+		{"library mismatch", nativeDriverVersion, "different-library"},
 		{"matching wrong version", "different-version", "different-version"},
 		{"all different", "different-header", "different-library"},
 	} {
@@ -128,7 +128,7 @@ func TestValidateDriverVersions(t *testing.T) {
 			require.False(t, cosmosErr.FromWire)
 			require.Contains(t, cosmosErr.Message, fmt.Sprintf("vendored header %q", tt.header))
 			require.Contains(t, cosmosErr.Message, fmt.Sprintf("linked library %q", tt.linked))
-			require.Contains(t, cosmosErr.Message, fmt.Sprintf("Go pin %q", expectedNativeDriverVersion))
+			require.Contains(t, cosmosErr.Message, fmt.Sprintf("Go pin %q", nativeDriverVersion))
 		})
 	}
 }

@@ -6,7 +6,6 @@
 package azcosmos
 
 /*
-#cgo azcosmos_native_preview CFLAGS: -DAZCOSMOS_NATIVE_PREVIEW
 #include <stddef.h>
 #include "azurecosmosdriver.h"
 
@@ -126,11 +125,9 @@ COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, precondition_etag, 176);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, options, 192);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, options_snapshot, 224);
 
-#ifdef AZCOSMOS_NATIVE_PREVIEW
 _Static_assert(sizeof(cosmos_feed_range_t) == 32, "feed range value ABI size changed");
 _Static_assert(_Alignof(cosmos_feed_range_t) == 8, "feed range value ABI alignment changed");
 COSMOS_ASSERT_OFFSET(cosmos_feed_range_t, max_exclusive, 16);
-#endif
 
 _Static_assert(sizeof(cosmos_cursor_request_t) == 280, "cursor request ABI size changed");
 COSMOS_ASSERT_OFFSET(cosmos_cursor_request_t, abi_version, 4);
@@ -149,8 +146,7 @@ import "C"
 // This file carries the cgo directives for the whole package. They are declared once here rather
 // than repeated in each file that imports "C", because cgo unions the directives across the
 // package: repeating them means every file has to be kept in step, and a file that drifts is a
-// link error rather than a compile error. The azcosmos_native_preview tag defines
-// AZCOSMOS_NATIVE_PREVIEW, which makes azurecosmosdriver.h select the preview header.
+// link error rather than a compile error.
 //
 // Target-specific external modules carry the archives and system-linker flags. The conditionally
 // imported internal packages compile the Go token callback shim for the same target. Keeping both

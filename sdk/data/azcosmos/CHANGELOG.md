@@ -17,19 +17,15 @@
   policy types ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
 * Aligned missing-offer throughput replacement errors with the driver's HTTP 404 and exposed
   `SubStatusClientNoThroughputOfferForResource` for substatus 20301 ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
-* Prepared the native ABI layer for the merged native driver 0.4.0 contract: typed creation
-  throughput options and value-based feed ranges with cursor request ABI version 2. The default
-  build still links the published native v0.3.0 driver. The `azcosmos_native_preview` build tag
-  selects the 0.4.0 header and needs a locally built matching library until the 0.4.0 platform
-  modules are published. See [PR 28100](https://github.com/Azure/azure-sdk-for-go/pull/28100).
+* Upgraded the native Cosmos driver to published v0.4.0 artifacts, enabling typed creation
+  throughput with inherited headers and cursor request ABI version 2 without preview build
+  flags ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
 * Added `ContainerClient.NewReadManyItemsPager[T]` for reading many items by `ItemIdentity`
   (ID and partition key, including hierarchical prefixes), with an optional filter predicate.
   Duplicate identities are deduplicated, missing items are omitted, and result order is unspecified.
   See [PR 28011](https://github.com/Azure/azure-sdk-for-go/pull/28011).
 * Added `ClientOptions.ResourceNameValidation` to enable or disable client-side validation of
   database, container, and item names. Nil keeps the native driver default (enabled).
-  See [PR 28011](https://github.com/Azure/azure-sdk-for-go/pull/28011).
-* Upgraded the native Cosmos driver to v0.3.0.
   See [PR 28011](https://github.com/Azure/azure-sdk-for-go/pull/28011).
 * Added generic item writes using `encoding/json` and model hooks, `ItemResponse.IntoModel[T]()`,
   and generic query results with metadata-preserving model conversion errors.

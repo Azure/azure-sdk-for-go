@@ -310,11 +310,10 @@ func TestManagementNativeThroughputHeaderInheritance(t *testing.T) {
 		name                     string
 		runtime, client, request map[string]string
 		wantHeader               string
-		requiresExtension        bool
 	}{
 		{name: "no inherited headers"},
-		{name: "client inheritance", client: map[string]string{"x-test-inherited": "client", "x-ms-offer-throughput": "999"}, wantHeader: "client", requiresExtension: true},
-		{name: "runtime inheritance", runtime: map[string]string{"x-test-inherited": "runtime"}, wantHeader: "runtime", requiresExtension: true},
+		{name: "client inheritance", client: map[string]string{"x-test-inherited": "client", "x-ms-offer-throughput": "999"}, wantHeader: "client"},
+		{name: "runtime inheritance", runtime: map[string]string{"x-test-inherited": "runtime"}, wantHeader: "runtime"},
 		{name: "client clears runtime", runtime: map[string]string{"x-test-inherited": "runtime"}, client: map[string]string{}},
 		{name: "request clears inheritance", runtime: map[string]string{"x-test-inherited": "runtime"}, client: map[string]string{"x-test-inherited": "client"}, request: map[string]string{}},
 		{name: "request replaces inheritance", runtime: map[string]string{"x-test-inherited": "runtime"}, client: map[string]string{"x-test-inherited": "client"}, request: map[string]string{"x-test-inherited": "request"}, wantHeader: "request"},
@@ -349,15 +348,9 @@ func TestManagementNativeThroughputHeaderInheritance(t *testing.T) {
 			_, containerErr := database.CreateContainer(t.Context(), ContainerProperties{
 				ID: "items", PartitionKeyDefinition: PartitionKeyDefinition{Paths: []string{"/pk"}},
 			}, &CreateContainerOptions{Operation: OperationOptions{CustomHeaders: tt.request}, Throughput: throughput})
-			if tt.requiresExtension && !nativeManagementThroughputAvailable {
-				require.ErrorContains(t, dbErr, "unpublished native extension")
-				require.ErrorContains(t, containerErr, "unpublished native extension")
-				require.Zero(t, creates.Load(), "unsafe legacy injection must fail before data I/O")
-			} else {
-				require.NoError(t, dbErr)
-				require.NoError(t, containerErr)
-				require.Equal(t, int32(2), creates.Load())
-			}
+			require.NoError(t, dbErr)
+			require.NoError(t, containerErr)
+			require.Equal(t, int32(2), creates.Load())
 		})
 	}
 }

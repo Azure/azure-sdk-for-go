@@ -60,11 +60,6 @@ func (c *Client) executeManagement(
 }
 
 func (c *Client) executeManagementRequest(ctx context.Context, req managementRequest) (managementResult, error) {
-	var err error
-	req, err = c.prepareManagementThroughput(req)
-	if err != nil {
-		return managementResult{}, err
-	}
 	d := c.driver
 	ctx, snapshot, releaseSnapshot, err := d.snapshot(ctx, req.operation)
 	if err != nil {

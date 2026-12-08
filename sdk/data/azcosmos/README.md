@@ -463,6 +463,9 @@ authorize them. A successful read with nil `ThroughputProperties` means this res
 offer, as with a shared-throughput container or serverless resource. A container operation never
 falls back to its database's shared offer; replacing a missing offer returns an error.
 
+Autoscale reads and poller results leave `ManualThroughput` nil, even if the service reports
+observed RU/s, so their properties can be reused for replacement.
+
 For v1 callers: `ReadThroughput` previously returned a 404 error when no own offer existed.
 After a successful v2 call, check `response.ThroughputProperties == nil` instead of checking for
 that 404. `BeginReplaceThroughput` still returns HTTP 404 with

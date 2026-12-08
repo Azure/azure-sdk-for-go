@@ -92,11 +92,13 @@ func TestThroughputOfferAutoscalePolicyJSON(t *testing.T) {
 		{name: "nonzero", settings: `{"maxThroughput":4000,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":10}}}`, policy: `,"autoUpgradePolicy":{"throughputPolicy":{"incrementPercent":10}}`, increment: to(uint32(10))},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			body := `{"id":"offer-id","_etag":"etag","offerVersion":"V1","offerType":"Invalid","futureOffer":{"enabled":true},"content":{"offerAutopilotSettings":` + tt.settings + `}}`
+			body := `{"id":"offer-id","_etag":"etag","offerVersion":"V1","offerType":"Invalid","futureOffer":{"enabled":true},"content":{"offerThroughput":100,"offerAutopilotSettings":` + tt.settings + `}}`
 			offer, err := decodeThroughputOffer([]byte(body))
 			require.NoError(t, err)
+			require.Nil(t, offer.Content.ManualThroughput, "observed autoscale RU/s must not select manual throughput")
 			require.NotNil(t, offer.Content.Autoscale)
 			require.Equal(t, tt.increment, offer.Content.Autoscale.IncrementPercent)
+			require.NoError(t, offer.Content.validate(), "decoded throughput must be reusable for replacement")
 			encoded, err := json.Marshal(offer.Content)
 			require.NoError(t, err)
 			require.JSONEq(t, `{"offerAutopilotSettings":{"maxThroughput":4000`+tt.policy+`}}`, string(encoded))

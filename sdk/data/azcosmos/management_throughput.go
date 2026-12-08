@@ -19,7 +19,8 @@ import (
 
 // ThroughputProperties selects manual or autoscale throughput. Exactly one must be set on writes.
 type ThroughputProperties struct {
-	// ManualThroughput is provisioned RU/s. Nil selects autoscale.
+	// ManualThroughput is provisioned RU/s for manual throughput.
+	// It is nil in autoscale offer responses.
 	ManualThroughput *uint64 `json:"offerThroughput,omitempty"`
 	// Autoscale configures autoscale throughput. Nil selects manual throughput.
 	Autoscale *AutoscaleSettings `json:"offerAutopilotSettings,omitempty"`
@@ -131,6 +132,10 @@ func decodeThroughputOffer(body []byte) (throughputOffer, error) {
 	var offer throughputOffer
 	if err := json.Unmarshal(body, &offer); err != nil {
 		return offer, err
+	}
+	if offer.Content.Autoscale != nil {
+		// Autoscale offers also report observed RU/s, not a manual-throughput selection.
+		offer.Content.ManualThroughput = nil
 	}
 	err := json.Unmarshal(body, &offer.fields)
 	if err == nil && (offer.Content.ManualThroughput == nil && offer.Content.Autoscale == nil) {

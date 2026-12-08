@@ -132,6 +132,106 @@ func TestManagementNativeDatabasePagingAndThroughput(t *testing.T) {
 	require.Equal(t, 1, polls)
 }
 
+func TestManagementNativeAutoscaleThroughputReadModifyReplace(t *testing.T) {
+	for _, tt := range []struct {
+		name    string
+		pending bool
+	}{
+		{name: "synchronous"},
+		{name: "polled", pending: true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			var requests, puts, polls atomic.Int32
+			var maximum atomic.Uint64
+			maximum.Store(1000)
+			offer := func() string {
+				value := maximum.Load()
+				return fmt.Sprintf(`{"id":"offer-id","_etag":"\"offer-%d\"","offerResourceId":"AAAAAIAAAAA=","offerVersion":"V2","content":{"offerThroughput":100,"offerAutopilotSettings":{"maxThroughput":%d}}}`, value, value)
+			}
+			server := newMetadataServer(t, func(w http.ResponseWriter, r *http.Request) bool {
+				requests.Add(1)
+				switch r.URL.Path {
+				case "/dbs/db/colls/items":
+					_, _ = io.WriteString(w, `{"id":"items","_rid":"AAAAAIAAAAA=","partitionKey":{"paths":["/pk"],"kind":"Hash","version":2}}`)
+				case "/offers":
+					_, _ = io.WriteString(w, `{"Offers":[`+offer()+`],"_count":1}`)
+				case "/offers/offer-id":
+					if r.Method == http.MethodPut {
+						puts.Add(1)
+						require.Equal(t, `"offer-1000"`, r.Header.Get("If-Match"))
+						var body struct {
+							Content json.RawMessage `json:"content"`
+						}
+						require.NoError(t, json.NewDecoder(r.Body).Decode(&body))
+						require.JSONEq(t, `{"offerAutopilotSettings":{"maxThroughput":2000}}`, string(body.Content))
+						maximum.Store(2000)
+						if tt.pending {
+							w.Header().Set("x-ms-offer-replace-pending", "true")
+						}
+					} else {
+						require.Equal(t, http.MethodGet, r.Method)
+						require.Empty(t, r.Header.Get("If-Match"))
+						polls.Add(1)
+					}
+					w.Header().Set("ETag", `"offer-2000"`)
+					_, _ = io.WriteString(w, offer())
+				default:
+					return false
+				}
+				return true
+			})
+			client, err := NewClientWithKey(t.Context(), server.URL, mustKeyCredential(t), nil)
+			require.NoError(t, err)
+			t.Cleanup(func() { require.NoError(t, client.Close()) })
+			container, err := client.NewContainer(t.Context(), "db", "items")
+			require.NoError(t, err)
+			read, err := container.ReadThroughput(t.Context(), nil)
+			require.NoError(t, err)
+			require.NotNil(t, read.ThroughputProperties)
+			require.NotNil(t, read.ThroughputProperties.Autoscale)
+			require.Equal(t, uint64(1000), read.ThroughputProperties.Autoscale.MaxThroughput)
+
+			replacement := *read.ThroughputProperties
+			autoscale := *replacement.Autoscale
+			autoscale.MaxThroughput = 2000
+			replacement.Autoscale = &autoscale
+			poller, err := container.BeginReplaceThroughput(t.Context(), replacement,
+				&BeginReplaceThroughputOptions{IfMatchETag: &read.ETag})
+			require.NoError(t, err, "an autoscale read must be reusable without clearing ManualThroughput")
+			require.Equal(t, !tt.pending, poller.Done())
+			var result ThroughputResponse
+			if tt.pending {
+				result, err = poller.Poll(t.Context())
+				require.Equal(t, int32(1), polls.Load())
+			} else {
+				result, err = poller.Result()
+				require.Zero(t, polls.Load())
+			}
+			require.NoError(t, err)
+			require.True(t, poller.Done())
+			require.Equal(t, int32(1), puts.Load())
+			require.Equal(t, &ThroughputProperties{Autoscale: &AutoscaleSettings{MaxThroughput: 2000}}, result.ThroughputProperties)
+			require.Equal(t, azcore.ETag(`"offer-2000"`), result.ETag)
+
+			requestsBefore := requests.Load()
+			ctx, cancel := context.WithCancel(t.Context())
+			cancel()
+			reused, err := container.BeginReplaceThroughput(ctx, *result.ThroughputProperties,
+				&BeginReplaceThroughputOptions{IfMatchETag: &result.ETag})
+			require.ErrorIs(t, err, context.Canceled, "the returned properties must pass write validation")
+			require.Nil(t, reused)
+			require.Equal(t, requestsBefore, requests.Load())
+
+			ambiguous := *result.ThroughputProperties
+			ambiguous.ManualThroughput = to(uint64(400))
+			reused, err = container.BeginReplaceThroughput(t.Context(), ambiguous, nil)
+			require.ErrorContains(t, err, "set exactly one of ManualThroughput or Autoscale")
+			require.Nil(t, reused)
+			require.Equal(t, requestsBefore, requests.Load(), "ambiguous caller input must fail before I/O")
+		})
+	}
+}
+
 func TestManagementNativeThroughputUsesOneEndToEndTimeout(t *testing.T) {
 	for _, operation := range []string{"read", "begin-replace"} {
 		t.Run(operation, func(t *testing.T) {

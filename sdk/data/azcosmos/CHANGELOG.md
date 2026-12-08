@@ -147,6 +147,8 @@
 
 ### Bugs Fixed
 
+* Fixed autoscale throughput read-modify-replace and poller-result reuse when service responses
+  include both throughput fields ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
 * Fixed `ReadItem` (and other reads) waiting out the native driver's own retry budget before
   returning on context cancellation, instead of returning promptly. Reads now abandon immediately
   once the context ends. Write calls also stop waiting when their context ends, but submitted

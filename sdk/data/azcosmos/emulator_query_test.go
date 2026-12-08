@@ -331,6 +331,10 @@ func TestEmulatorQueryCrossPartition(t *testing.T) {
 				{"order", "SELECT VALUE c.value FROM c WHERE c.run = @run ORDER BY c.value", all},
 				{"top", "SELECT TOP 5 VALUE c.value FROM c WHERE c.run = @run ORDER BY c.value", all[:5]},
 				{"offset", "SELECT VALUE c.value FROM c WHERE c.run = @run ORDER BY c.value OFFSET 3 LIMIT 4", all[3:7]},
+				{"count", "SELECT VALUE COUNT(1) FROM c WHERE c.run = @run", []int{24}},
+				{"sum", "SELECT VALUE SUM(c.value) FROM c WHERE c.run = @run", []int{276}},
+				{"empty count", "SELECT VALUE COUNT(1) FROM c WHERE c.run = @run AND c.value < 0", []int{0}},
+				{"empty sum", "SELECT VALUE SUM(c.value) FROM c WHERE c.run = @run AND c.value < 0", []int{0}},
 			} {
 				t.Run(tc.name, func(t *testing.T) {
 					pager := container.NewQueryItemsPager[json.RawMessage](build(tc.sql), scope, &QueryOptions{
@@ -374,16 +378,6 @@ func TestEmulatorQueryCrossPartition(t *testing.T) {
 					require.Equal(t, expected[len(first.Items):], read(t, resumed),
 						"fresh-client resume must preserve order with no duplicates or omissions")
 				})
-			}
-			for _, aggregate := range []string{"COUNT(1)", "SUM(c.value)"} {
-				pager := container.NewQueryItemsPager[json.RawMessage](build("SELECT VALUE "+aggregate+" FROM c WHERE c.run = @run"),
-					scope, &QueryOptions{QueryPlanMode: mode})
-				defer func() { require.NoError(t, pager.Close()) }()
-				page, err := pager.NextPage(t.Context())
-				require.Zero(t, page)
-				var cosmosErr *Error
-				require.ErrorAs(t, err, &cosmosErr)
-				require.Equal(t, 20113, cosmosErr.SubStatus, "published engine rejects cross-partition aggregates")
 			}
 		})
 	}

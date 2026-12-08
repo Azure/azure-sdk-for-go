@@ -725,8 +725,8 @@ corresponding response fields; index metrics are already decoded JSON.
 The Go API does not yet expose arbitrary physical/EPK ranges or Rust's buffered-window
 configuration. Buffered query shapes retain the native default window (1000), require finite
 TOP/LIMIT where the engine requires it, and may not support continuation snapshots.
-Cross-partition aggregates such as COUNT and SUM are rejected by this published engine;
-the Go binding preserves that error rather than computing aggregates itself.
+The native driver supports cross-partition COUNT and SUM queries. The Go binding returns
+their aggregate results without computing them itself.
 
 Contexts bound query waits; canceling an admitted page or checkpoint terminates that pager
 without claiming to cancel native work. Late completions are drained safely, and client

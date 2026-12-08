@@ -1,6 +1,6 @@
 # Release History
 
-## 2.0.0-beta.3 (2026-11-19)
+## 2.0.0-beta.3 (2026-12-08)
 ### Features Added
 
 - New enum type `MonitoringStatus` with values `MonitoringStatusDisabled`, `MonitoringStatusEnabled`

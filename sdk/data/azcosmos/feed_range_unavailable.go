@@ -1,20 +1,16 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-//go:build !azcosmos_native_preview || !cgo || !((darwin && !ios && arm64) || (linux && !android && amd64))
+//go:build !cgo || !((darwin && !ios && arm64) || (linux && !android && amd64))
 
 package azcosmos
 
 import "context"
 
-func feedRangeSupportError() error {
-	return &Error{Code: CodeClientError, Message: "azcosmos: feed ranges require the unpublished native feed-range extension and an azcosmos_native_preview build linked to matching artifacts; native v0.3.0 does not expose this contract"}
-}
-
 func (c *ContainerClient) getFeedRanges(context.Context, bool) (GetFeedRangesResponse, error) {
-	return GetFeedRangesResponse{}, feedRangeSupportError()
+	return GetFeedRangesResponse{}, newDriverUnavailableError()
 }
 
 func (c *ContainerClient) getFeedRangeForPartitionKey(context.Context, PartitionKey) (FeedRangeResponse, error) {
-	return FeedRangeResponse{}, feedRangeSupportError()
+	return FeedRangeResponse{}, newDriverUnavailableError()
 }

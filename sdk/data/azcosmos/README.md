@@ -790,12 +790,10 @@ position used originally. Keep the last saved checkpoint if a page fetch fails a
 to open a new pager. A checkpoint does not acknowledge application processing or guarantee
 exactly-once delivery.
 
-### Feed ranges (unpublished native extension)
+### Feed ranges
 
-Feed-range discovery and partition-key conversion require the unpublished native 0.4.0 driver.
-The default build pins published native v0.3.0 and returns a prerequisite error for these
-operations. The `azcosmos_native_preview` build tag is a local integration path requiring the
-matching generated header and a locally built platform library (see above).
+Feed-range discovery and partition-key conversion use the published native v0.4.0 driver on
+supported cgo targets. No preview build tag or local library override is required.
 
 `ContainerClient.GetFeedRanges(ctx, options)` returns copied `FeedRange` values in native order.
 `ForceRefresh` is forwarded to the driver's routing-map cache; Go owns no topology cache.

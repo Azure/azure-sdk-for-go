@@ -1,7 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-//go:build !azcosmos_native_preview || !cgo || !((darwin && !ios && arm64) || (linux && !android && amd64))
+//go:build !cgo || !((darwin && !ios && arm64) || (linux && !android && amd64))
 
 package azcosmos
 
@@ -11,11 +11,16 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestFeedRangesRequireMatchingNativeExtension(t *testing.T) {
+func TestFeedRangesRequireNativeDriver(t *testing.T) {
 	page, err := newTestContainer(t).GetFeedRanges(t.Context(), nil)
 	require.Zero(t, page)
-	require.ErrorContains(t, err, "unpublished")
+	var cosmosErr *Error
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeClientError, cosmosErr.Code)
+	require.ErrorContains(t, err, "CGO_ENABLED=1")
 	response, err := newTestContainer(t).GetFeedRangeForPartitionKey(t.Context(), NewPartitionKeyString("synthetic"))
 	require.Zero(t, response)
-	require.ErrorContains(t, err, "unpublished")
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeClientError, cosmosErr.Code)
+	require.ErrorContains(t, err, "CGO_ENABLED=1")
 }

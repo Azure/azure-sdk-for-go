@@ -661,8 +661,7 @@ func ExamplePartitionKey_hierarchical() {
 	log.Printf("built a partition key with %d components", pk.Len())
 }
 
-// Feed ranges require an azcosmos_native_preview build linked to the unpublished native
-// feed-range extension; other builds return an *azcosmos.Error with the CodeClientError code.
+// Feed-range discovery requires a supported cgo build that can reach the native driver.
 func ExampleContainerClient_GetFeedRanges() {
 	container, closeClient := exampleContainer()
 	discovered, err := container.GetFeedRanges(context.TODO(), nil)

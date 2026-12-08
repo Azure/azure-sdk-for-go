@@ -107,7 +107,10 @@ const SubStatusClientNoThroughputOfferForResource = 20301
 // Error describes a failed Cosmos DB operation.
 //
 // It reports failures produced by the service and failures produced locally by the client, which
-// [Error.FromWire] distinguishes. Retrieve it with errors.As and branch on [Error.Code]:
+// [Error.FromWire] distinguishes. Argument validation failures, such as empty IDs, nil contexts,
+// or invalid options, are returned as plain errors rather than *Error.
+//
+// Retrieve it with errors.As and branch on [Error.Code]:
 //
 //	var cosmosErr *azcosmos.Error
 //	if errors.As(err, &cosmosErr) && cosmosErr.Code == azcosmos.CodeNotFound {

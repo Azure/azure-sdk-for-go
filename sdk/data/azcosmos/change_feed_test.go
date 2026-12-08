@@ -5,6 +5,7 @@ package azcosmos
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"testing"
@@ -129,7 +130,7 @@ func TestChangeFeedPagerArgumentAndLifetimeOrdering(t *testing.T) {
 		{"invalid session", scope, now, &ChangeFeedOptions{SessionToken: "a\x00b"}, "session"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			pager := container.NewChangeFeedPager(tt.scope, tt.start, tt.options)
+			pager := container.NewChangeFeedPager[json.RawMessage](tt.scope, tt.start, tt.options)
 			page, err := pager.NextPage(ctx)
 			require.Zero(t, page)
 			require.ErrorContains(t, err, tt.message)
@@ -141,16 +142,16 @@ func TestChangeFeedPagerArgumentAndLifetimeOrdering(t *testing.T) {
 			require.NoError(t, pager.Close())
 		})
 	}
-	page, err := container.NewChangeFeedPager(scope, now, nil).NextPage(ctx)
+	page, err := container.NewChangeFeedPager[json.RawMessage](scope, now, nil).NextPage(ctx)
 	require.Zero(t, page)
 	var cosmosErr *Error
 	require.ErrorAs(t, err, &cosmosErr)
 	require.Equal(t, CodeClientClosed, cosmosErr.Code)
-	page, err = newTestContainer(t).NewChangeFeedPager(scope, now, nil).NextPage(ctx)
+	page, err = newTestContainer(t).NewChangeFeedPager[json.RawMessage](scope, now, nil).NextPage(ctx)
 	require.Zero(t, page)
 	require.ErrorIs(t, err, context.Canceled)
 
-	pager := newTestContainer(t).NewChangeFeedPager(scope, now, nil)
+	pager := newTestContainer(t).NewChangeFeedPager[json.RawMessage](scope, now, nil)
 	page, err = pager.NextPage(nil) //nolint:staticcheck // verifies the boundary guard
 	require.Zero(t, page)
 	require.ErrorContains(t, err, "context must not be nil")
@@ -166,23 +167,27 @@ type testChangeFeedCursor struct {
 	closed        int
 	nextErr       error
 	checkpointErr error
+	items         [][]byte
 	entered       chan struct{}
 	proceed       chan struct{}
 }
 
-func (c *testChangeFeedCursor) next(context.Context) (ChangeFeedResponse, error) {
+func (c *testChangeFeedCursor) next(context.Context) (changeFeedPage, error) {
 	c.calls++
 	if c.entered != nil {
 		close(c.entered)
 		<-c.proceed
 	}
 	if c.nextErr != nil {
-		return ChangeFeedResponse{}, c.nextErr
+		return changeFeedPage{}, c.nextErr
 	}
 	if c.calls <= 2 {
-		return ChangeFeedResponse{Response: Response{StatusCode: 304}, ETag: "idle-position"}, nil
+		return changeFeedPage{Response: Response{StatusCode: 304}, ETag: "idle-position"}, nil
 	}
-	return ChangeFeedResponse{Items: [][]byte{[]byte(`{"current":{"id":"change"}}`)}}, nil
+	if c.items != nil {
+		return changeFeedPage{Items: c.items}, nil
+	}
+	return changeFeedPage{Items: [][]byte{[]byte(`{"current":{"id":"change"}}`)}}, nil
 }
 
 func (c *testChangeFeedCursor) checkpoint(context.Context) (string, error) {
@@ -197,7 +202,7 @@ func (c *testChangeFeedCursor) close() { c.closed++ }
 
 func TestChangeFeedPagerIdleAndCheckpointContracts(t *testing.T) {
 	cursor := &testChangeFeedCursor{}
-	pager := &ChangeFeedPager{client: newTestContainer(t).database.client, cursor: cursor}
+	pager := &ChangeFeedPager[json.RawMessage]{client: newTestContainer(t).database.client, cursor: cursor}
 	for range 2 {
 		page, err := pager.NextPage(t.Context())
 		require.NoError(t, err)
@@ -215,6 +220,7 @@ func TestChangeFeedPagerIdleAndCheckpointContracts(t *testing.T) {
 	page, err := pager.NextPage(t.Context())
 	require.NoError(t, err)
 	require.Len(t, page.Items, 1)
+	require.JSONEq(t, `{"id":"change"}`, string(*page.Items[0].Current))
 	require.True(t, pager.More())
 	token, err := pager.ContinuationToken(t.Context())
 	require.NoError(t, err)
@@ -236,7 +242,7 @@ func TestChangeFeedPagerCancellationAndTerminalFailure(t *testing.T) {
 	for _, failure := range []error{context.Canceled, context.DeadlineExceeded, &Error{Code: CodeBadRequest, FromWire: true}} {
 		for _, checkpoint := range []bool{false, true} {
 			cursor := &testChangeFeedCursor{}
-			pager := &ChangeFeedPager{client: newTestContainer(t).database.client, cursor: cursor}
+			pager := &ChangeFeedPager[json.RawMessage]{client: newTestContainer(t).database.client, cursor: cursor}
 			if checkpoint {
 				cursor.checkpointErr = failure
 				token, err := pager.ContinuationToken(t.Context())
@@ -255,7 +261,7 @@ func TestChangeFeedPagerCancellationAndTerminalFailure(t *testing.T) {
 		}
 	}
 	cursor := &testChangeFeedCursor{}
-	pager := &ChangeFeedPager{client: newTestContainer(t).database.client, cursor: cursor}
+	pager := &ChangeFeedPager[json.RawMessage]{client: newTestContainer(t).database.client, cursor: cursor}
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel()
 	page, err := pager.NextPage(ctx)
@@ -269,7 +275,7 @@ func TestChangeFeedPagerCancellationAndTerminalFailure(t *testing.T) {
 	require.True(t, pager.More(), "pre-admission cancellation must not lose progress")
 	require.NoError(t, pager.Close())
 
-	unopened := newTestContainer(t).NewChangeFeedPager(NewFeedScopeForFullContainer(), NewChangeFeedStartFromNow(), nil)
+	unopened := newTestContainer(t).NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(), NewChangeFeedStartFromNow(), nil)
 	token, err = unopened.ContinuationToken(t.Context())
 	require.Empty(t, token)
 	require.Error(t, err)
@@ -280,7 +286,7 @@ func TestChangeFeedPagerCancellationAndTerminalFailure(t *testing.T) {
 func TestChangeFeedCloseWaitsForActiveCall(t *testing.T) {
 	client := newTestContainer(t).database.client
 	cursor := &testChangeFeedCursor{entered: make(chan struct{}), proceed: make(chan struct{})}
-	pager := &ChangeFeedPager{client: client, cursor: cursor}
+	pager := &ChangeFeedPager[json.RawMessage]{client: client, cursor: cursor}
 	next := make(chan error, 1)
 	go func() {
 		_, err := pager.NextPage(t.Context())
@@ -325,20 +331,50 @@ func TestDecodeChangeFeedItem(t *testing.T) {
 		{"latest version", `{"current":{"id":"a"},"previous":null,"metadata":null}`,
 			ChangeFeedItem[document]{Current: &document{ID: "a"}}},
 		{"null envelope images", `{"current":null,"previous":null}`, ChangeFeedItem[document]{}},
+		{"plain document", `{"id":"plain","n":2,"_ts":1}`, ChangeFeedItem[document]{Current: &document{ID: "plain", N: 2}}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			raw := []byte(tt.raw)
-			got, err := DecodeChangeFeedItem[document](raw)
+			got, err := decodeChangeFeedItem[document](raw)
 			require.NoError(t, err)
 			require.Equal(t, tt.want, got)
 			require.Equal(t, tt.raw, string(raw))
 		})
 	}
-	for _, raw := range []string{`{"current":`, `null`, `[]`, `{"id":"plain"}`, `{"current":{"id":"a"},"metadata":{"lsn":"bad"}}`} {
-		got, err := DecodeChangeFeedItem[document]([]byte(raw))
-		require.Error(t, err)
+	for _, raw := range []string{``, `{"current":`, `null`, `[]`, `"plain"`, `{"id":1}`, `{"current":{"id":"a"},"metadata":{"lsn":"bad"}}`} {
+		got, err := decodeChangeFeedItem[document]([]byte(raw))
+		require.Error(t, err, raw)
 		require.Zero(t, got, "do not return a partially decoded item")
 	}
+	got, err := decodeChangeFeedItem[json.RawMessage]([]byte(`{"current":{"id":"a","x":[1]},"metadata":{"lsn":3}}`))
+	require.NoError(t, err)
+	require.JSONEq(t, `{"id":"a","x":[1]}`, string(*got.Current))
+	require.Nil(t, got.Previous)
+	require.Equal(t, int64(3), *got.Metadata.LSN)
+}
+
+func TestChangeFeedPagerDecodeFailureRetainsCheckpoint(t *testing.T) {
+	cursor := &testChangeFeedCursor{calls: 2, items: [][]byte{
+		[]byte(`{"current":{"id":"good"}}`), []byte(`{"current":{"id":7}}`),
+	}}
+	pager := &ChangeFeedPager[struct {
+		ID string `json:"id"`
+	}]{client: newTestContainer(t).database.client, cursor: cursor}
+	page, err := pager.NextPage(t.Context())
+	require.Zero(t, page)
+	var cosmosErr *Error
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeSerializationFailed, cosmosErr.Code)
+	require.Contains(t, cosmosErr.Message, "index 1")
+	require.False(t, pager.More())
+	token, err := pager.ContinuationToken(t.Context())
+	require.NoError(t, err, "a checkpoint must allow skipping the undecodable page")
+	require.Equal(t, "checkpoint-3", token)
+	_, err = pager.NextPage(t.Context())
+	require.Error(t, err)
+	require.Equal(t, 3, cursor.calls)
+	require.NoError(t, pager.Close())
+	require.Equal(t, 1, cursor.closed)
 }
 
 func TestChangeFeedPreservesRawEnvelopesAndMetadata(t *testing.T) {
@@ -348,7 +384,7 @@ func TestChangeFeedPreservesRawEnvelopesAndMetadata(t *testing.T) {
 		`{"previous":{"id":"three"},"metadata":{"operationType":"delete"},"current":null}`,
 	}
 	body := []byte(`{"Documents":[` + items[0] + `,` + items[1] + `,` + items[2] + `],"_count":3}`)
-	response := ChangeFeedResponse{
+	response := changeFeedPage{
 		Response: Response{StatusCode: 200, SubStatus: 1, AttemptCount: 2, RequestCharge: 3.5,
 			ActivityID: "change-activity", Diagnostics: &Diagnostics{StatusCode: 200, AttemptCount: 2}},
 		ETag: "position", SessionToken: "0:2",

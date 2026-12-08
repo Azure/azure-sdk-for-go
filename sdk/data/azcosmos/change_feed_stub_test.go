@@ -12,7 +12,7 @@ import (
 )
 
 func TestChangeFeedUnavailableDriverClosesPager(t *testing.T) {
-	pager := newTestContainer(t).NewChangeFeedPager(NewFeedScopeForFullContainer(), NewChangeFeedStartFromNow(), nil)
+	pager := newTestContainer(t).NewChangeFeedPager[map[string]any](NewFeedScopeForFullContainer(), NewChangeFeedStartFromNow(), nil)
 	require.True(t, pager.More())
 	page, err := pager.NextPage(t.Context())
 	require.Zero(t, page)

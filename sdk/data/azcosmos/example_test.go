@@ -110,13 +110,13 @@ func ExampleContainerClient_NewChangeFeedPager_feedRanges() {
 		workers.Go(func() {
 			token, err := func() (token string, err error) {
 				scope := azcosmos.NewFeedScopeForFeedRange(feedRange)
-				pager := container.NewChangeFeedPager(scope, azcosmos.NewChangeFeedStartFromBeginning(), nil)
+				pager := container.NewChangeFeedPager[catalogItem](scope, azcosmos.NewChangeFeedStartFromBeginning(), nil)
 				defer func() { err = errors.Join(err, pager.Close()) }()
 				page, err := pager.NextPage(ctx)
 				if err != nil {
 					return "", err
 				}
-				log.Printf("process %d envelopes for one range", len(page.Items))
+				log.Printf("process %d changes for one range", len(page.Items))
 				return pager.ContinuationToken(ctx)
 			}()
 			completed <- checkpoint{feedRange: feedRange, token: token, err: err}
@@ -138,7 +138,7 @@ func ExampleContainerClient_NewChangeFeedPager_feedRanges() {
 func ExampleContainerClient_NewChangeFeedPager() {
 	container, closeClient := exampleContainer()
 	scope := azcosmos.NewFeedScopeForPartitionKey(azcosmos.NewPartitionKeyString("catalog"))
-	pager := container.NewChangeFeedPager(scope, azcosmos.NewChangeFeedStartFromNow(), nil)
+	pager := container.NewChangeFeedPager[catalogItem](scope, azcosmos.NewChangeFeedStartFromNow(), nil)
 	for poll := 0; poll < 3 && pager.More(); poll++ {
 		page, err := pager.NextPage(context.TODO())
 		if err != nil {
@@ -147,7 +147,15 @@ func ExampleContainerClient_NewChangeFeedPager() {
 			// TODO: Update the following line with your application specific error handling logic
 			log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
 		}
-		log.Printf("received %d change feed items, charge %.2f RU", len(page.Items), page.RequestCharge)
+		for _, change := range page.Items {
+			if change.Current != nil {
+				log.Printf("changed item %s (quantity %d)", change.Current.ID, change.Current.Quantity)
+			}
+			if change.Metadata != nil {
+				log.Printf("operation %q", change.Metadata.OperationType)
+			}
+		}
+		log.Printf("received %d changes, charge %.2f RU", len(page.Items), page.RequestCharge)
 		if page.StatusCode == http.StatusNotModified {
 			// An idle page is not EOF; the application chooses its polling cadence.
 			time.Sleep(time.Second)
@@ -190,24 +198,12 @@ func ExampleContainerClient_NewReadManyItemsPager() {
 	closeClient()
 }
 
-func ExampleDecodeChangeFeedItem() {
-	raw := []byte(`{"current":{"id":"item1","quantity":2},"metadata":{"operationType":"create"}}`)
-	change, err := azcosmos.DecodeChangeFeedItem[catalogItem](raw)
-	if err != nil {
-		// TODO: Update the following line with your application specific error handling logic
-		log.Fatalf("ERROR: %s", err)
-	}
-	if change.Current != nil {
-		log.Printf("changed item %s", change.Current.ID)
-	}
-}
-
 func ExampleChangeFeedPager_ContinuationToken() {
 	container, closeClient := exampleContainer()
 	scope := azcosmos.NewFeedScopeForFullContainer()
 	mode := azcosmos.ChangeFeedModeLatestVersion
 	start := azcosmos.NewChangeFeedStartFromBeginning()
-	pager := container.NewChangeFeedPager(scope, start,
+	pager := container.NewChangeFeedPager[catalogItem](scope, start,
 		&azcosmos.ChangeFeedOptions{Mode: mode})
 	page, err := pager.NextPage(context.TODO())
 	if err != nil {
@@ -216,7 +212,7 @@ func ExampleChangeFeedPager_ContinuationToken() {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
 	}
-	log.Printf("process %d raw change envelopes before saving progress", len(page.Items))
+	log.Printf("process %d changes before saving progress", len(page.Items))
 	token, err := pager.ContinuationToken(context.TODO())
 	if err != nil {
 		closeErr := pager.Close()
@@ -231,7 +227,7 @@ func ExampleChangeFeedPager_ContinuationToken() {
 	}
 
 	// Persist the token and original start after processing. A token is not an acknowledgement.
-	resumed := container.NewChangeFeedPager(scope, start,
+	resumed := container.NewChangeFeedPager[catalogItem](scope, start,
 		&azcosmos.ChangeFeedOptions{Mode: mode, Feed: azcosmos.FeedOptions{ContinuationToken: token}})
 	page, err = resumed.NextPage(context.TODO())
 	if err != nil {
@@ -240,7 +236,7 @@ func ExampleChangeFeedPager_ContinuationToken() {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
 	}
-	log.Printf("resumed with %d raw change envelopes", len(page.Items))
+	log.Printf("resumed with %d changes", len(page.Items))
 	if err := resumed.Close(); err != nil {
 		closeClient()
 		// TODO: Update the following line with your application specific error handling logic

@@ -201,6 +201,16 @@ func TestCalculateNewVersion(t *testing.T) {
 	assert.NoError(t, err)
 	assert.Equal(t, "3.0.0-beta.1", newVersion.String())
 	assert.Equal(t, utils.BetaBreakingChangeLabel, prl)
+
+	// patch release with APIVersions metadata must still bump patch, not minor
+	fixWithAPIVersions := &changelog.Changelog{
+		Modified:    &report.Package{},
+		APIVersions: map[string]string{"Microsoft.Storage": "2026-09-01"},
+	}
+	newVersion, prl, err = CalculateNewVersion(fixWithAPIVersions, "1.2.0", false)
+	assert.NoError(t, err)
+	assert.Equal(t, "1.2.1", newVersion.String())
+	assert.Equal(t, utils.StableLabel, prl)
 }
 
 func TestContainsPreviewAPIVersion(t *testing.T) {

@@ -6,6 +6,7 @@
 
 ### Features Added
 
+* Added `PatchOperations.SetCondition` to apply a server-side item patch only when a SQL predicate matches.
 * Added change-feed pull reads through `ContainerClient.NewChangeFeedPager`, with explicit
   beginning, now, and point-in-time starts, LatestVersion and AllVersionsAndDeletes modes,
   raw change envelopes with optional typed decoding, pollable idle pages, opaque

@@ -502,9 +502,19 @@ read-modify-write execution strategy by default. `PatchItemOptions.Strategy` can
 automatic, client-side, or server-side execution. Explicit server-side execution does not fall
 back to read-modify-write when a request exceeds the service limit.
 
+Use `ops.SetCondition("from c where c.count = 0")` to apply the patch only if the stored item
+matches a SQL predicate. Set `PatchItemOptions.Strategy` to `PatchStrategyServerSide` to ensure
+server-side execution (at most ten operations). If the effective strategy is client-side, the
+driver rejects the request rather than dropping the predicate. A false predicate leaves the item
+unchanged and returns `CodePreconditionFailed` (HTTP 412, sub-status 1110). The driver does not
+replay a conditional patch after an ambiguous failure: the first attempt may already have changed
+the item so that the predicate no longer matches.
+
 Client-side execution of a patch that is not intrinsically retry-safe permanently adds the
-`_azsdkPatchTracking` property to the item. The driver uses it to deduplicate retries within one
-`PatchItem` call. Supplying a stable tracking ID across separate calls is not exposed yet.
+`_azsdkPatchTracking` property to the item. To deduplicate retries of the same logical patch across
+`PatchItem` calls, supply the same UUID in `PatchItemOptions.TrackingID` from the first call.
+Duplicate suppression lasts only while the entry is retained; `TrackingRetention` and
+`TrackingCapacity` bound that history. An empty ID lets the driver generate one when needed.
 
 ### Transactional batches
 

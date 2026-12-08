@@ -1,5 +1,9 @@
 # Release History
 
+## 12.0.1 (2026-12-08)
+### Other Changes
+
+
 ## 12.1.0-beta.1 (2026-11-26)
 ### Features Added
 

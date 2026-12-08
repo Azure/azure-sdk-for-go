@@ -211,19 +211,14 @@ func (client *AzureAppConfigurationClient) nextPageRequest(method string, accept
 	}
 }
 
-// Historical responses can contain both rel="original" and rel="next".
+// nextLinkFromHeader returns the rel="next" target from the Link response headers, or nil if there isn't one.
+// Historical (Accept-Datetime) responses also include a rel="original" link, either in the same header or a separate one:
+//
+//	Link: </kv?key=a,b>; rel="original", </kv?after=1>; rel="next"
 func nextLinkFromHeader(h http.Header) *string {
 	for _, v := range h.Values("Link") {
-		for {
-			_, rest, ok := strings.Cut(v, "<")
-			if !ok {
-				break
-			}
-			var target string
-			if target, v, ok = strings.Cut(rest, ">"); !ok {
-				break
-			}
-			if params, _, _ := strings.Cut(v, "<"); strings.Contains(params, `rel="next"`) {
+		for _, link := range strings.Split(v, "<")[1:] {
+			if target, params, ok := strings.Cut(link, ">"); ok && strings.Contains(params, `rel="next"`) {
 				return &target
 			}
 		}

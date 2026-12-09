@@ -208,7 +208,7 @@ func TestCalculateNewVersion(t *testing.T) {
 		APIVersions: map[string]string{"Microsoft.Storage": "2026-09-01"},
 	}
 	newVersion, prl, err = CalculateNewVersion(fixWithAPIVersions, "1.2.0", false)
-	assert.NoError(t, err)
+	require.NoError(t, err)
 	assert.Equal(t, "1.2.1", newVersion.String())
 	assert.Equal(t, utils.StableLabel, prl)
 }

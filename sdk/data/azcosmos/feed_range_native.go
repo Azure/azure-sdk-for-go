@@ -3,6 +3,8 @@
 
 //go:build cgo && ((darwin && !ios && arm64) || (linux && !android && amd64))
 
+// cSpell:ignore gocritic
+
 package azcosmos
 
 /*
@@ -59,12 +61,12 @@ func (c *ContainerClient) getFeedRangeForPartitionKey(ctx context.Context, parti
 	components, freeComponents := partitionKey.toNative()
 	defer freeComponents()
 	var pk *C.cosmos_partition_key_t
-	if status := C.cosmos_partition_key_create(components, partitionKey.partitionKeyLen(), &pk); status != 0 {
+	if status := C.cosmos_partition_key_create(components, partitionKey.partitionKeyLen(), &pk); status != 0 { //nolint:gocritic // dupSubExpr targets cgo-generated code.
 		return FeedRangeResponse{}, statusError(status, nil, "constructing partition key")
 	}
 	defer C.cosmos_partition_key_free(pk)
 	var owned C.cosmos_feed_range_owned_t
-	if status := C.cosmos_feed_range_for_partition_key(container, pk, &owned); status != 0 {
+	if status := C.cosmos_feed_range_for_partition_key(container, pk, &owned); status != 0 { //nolint:gocritic // dupSubExpr targets cgo-generated code.
 		return FeedRangeResponse{}, statusError(status, nil, "constructing partition key feed range")
 	}
 	defer C.cosmos_bytes_free(owned.storage)

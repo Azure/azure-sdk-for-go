@@ -4,6 +4,7 @@
 package azcosmos
 
 import (
+	"bytes"
 	"context"
 	"encoding/base64"
 	"encoding/hex"
@@ -62,7 +63,7 @@ func ParseFeedRange(serialized string) (FeedRange, error) {
 	if !utf8.Valid(data) {
 		return FeedRange{}, errors.New("azcosmos: serialized feed range contains invalid UTF-8")
 	}
-	decoder := json.NewDecoder(strings.NewReader(string(data)))
+	decoder := json.NewDecoder(bytes.NewReader(data))
 	root, err := decodeFeedRangeObject(decoder, map[string]bool{"Range": true})
 	if err != nil {
 		return FeedRange{}, fmt.Errorf("azcosmos: invalid serialized feed range: %w", err)
@@ -74,7 +75,7 @@ func ParseFeedRange(serialized string) (FeedRange, error) {
 	if !ok {
 		return FeedRange{}, errors.New("azcosmos: serialized feed range is missing Range")
 	}
-	inner := json.NewDecoder(strings.NewReader(string(rangeJSON)))
+	inner := json.NewDecoder(bytes.NewReader(rangeJSON))
 	fields, err := decodeFeedRangeObject(inner, map[string]bool{"min": true, "max": true, "isMinInclusive": true, "isMaxInclusive": true})
 	if err != nil {
 		return FeedRange{}, fmt.Errorf("azcosmos: invalid serialized feed range: %w", err)

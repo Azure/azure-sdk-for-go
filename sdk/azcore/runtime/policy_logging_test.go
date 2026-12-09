@@ -27,6 +27,7 @@ func TestPolicyLoggingSuccess(t *testing.T) {
 	log.SetListener(func(cls log.Event, s string) {
 		rawlog[cls] = s
 	})
+	t.Cleanup(func() { log.SetListener(nil) })
 	srv, close := mock.NewServer()
 	defer close()
 	srv.SetResponse()
@@ -83,6 +84,7 @@ func TestPolicyLoggingError(t *testing.T) {
 	log.SetListener(func(cls log.Event, s string) {
 		rawlog[cls] = s
 	})
+	t.Cleanup(func() { log.SetListener(nil) })
 	srv, close := mock.NewServer()
 	defer close()
 	srv.SetError(errors.New("bogus error"))
@@ -161,6 +163,7 @@ func TestWithAllowedHeadersQueryParams(t *testing.T) {
 	log.SetListener(func(cls log.Event, s string) {
 		rawlog[cls] = s
 	})
+	t.Cleanup(func() { log.SetListener(nil) })
 
 	const (
 		plAllowedHeader = "pipeline-allowed"
@@ -213,6 +216,7 @@ func TestDefaultAllowedHeaders(t *testing.T) {
 	log.SetListener(func(cls log.Event, s string) {
 		rawlog[cls] = s
 	})
+	t.Cleanup(func() { log.SetListener(nil) })
 
 	srv, close := mock.NewServer()
 	defer close()
@@ -339,6 +343,7 @@ func TestSanitizeURLInError(t *testing.T) {
 	log.SetListener(func(cls log.Event, s string) {
 		rawlog[cls] = s
 	})
+	t.Cleanup(func() { log.SetListener(nil) })
 	srv, close := mock.NewServer()
 	defer close()
 

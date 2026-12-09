@@ -1240,6 +1240,7 @@ func (p Properties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "replicaParameters", p.ReplicaParameters)
 	populate(objectMap, "restoreParameters", p.RestoreParameters)
 	populate(objectMap, "serverVersion", p.ServerVersion)
+	populate(objectMap, "serviceManagedFailover", p.ServiceManagedFailover)
 	populate(objectMap, "sharding", p.Sharding)
 	populate(objectMap, "storage", p.Storage)
 	return json.Marshal(objectMap)
@@ -1313,6 +1314,9 @@ func (p *Properties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "serverVersion":
 			err = unpopulate(val, "ServerVersion", &p.ServerVersion)
+			delete(rawMsg, key)
+		case "serviceManagedFailover":
+			err = unpopulate(val, "ServiceManagedFailover", &p.ServiceManagedFailover)
 			delete(rawMsg, key)
 		case "sharding":
 			err = unpopulate(val, "Sharding", &p.Sharding)
@@ -1499,6 +1503,33 @@ func (r *RestoreParameters) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type ServiceManagedFailoverProperties.
+func (s ServiceManagedFailoverProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "mode", s.Mode)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type ServiceManagedFailoverProperties.
+func (s *ServiceManagedFailoverProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "mode":
+			err = unpopulate(val, "Mode", &s.Mode)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type ShardingProperties.
 func (s ShardingProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -1653,6 +1684,7 @@ func (u UpdateProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "previewFeatures", u.PreviewFeatures)
 	populate(objectMap, "publicNetworkAccess", u.PublicNetworkAccess)
 	populate(objectMap, "serverVersion", u.ServerVersion)
+	populate(objectMap, "serviceManagedFailover", u.ServiceManagedFailover)
 	populate(objectMap, "sharding", u.Sharding)
 	populate(objectMap, "storage", u.Storage)
 	return json.Marshal(objectMap)
@@ -1699,6 +1731,9 @@ func (u *UpdateProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "serverVersion":
 			err = unpopulate(val, "ServerVersion", &u.ServerVersion)
+			delete(rawMsg, key)
+		case "serviceManagedFailover":
+			err = unpopulate(val, "ServiceManagedFailover", &u.ServiceManagedFailover)
 			delete(rawMsg, key)
 		case "sharding":
 			err = unpopulate(val, "Sharding", &u.Sharding)

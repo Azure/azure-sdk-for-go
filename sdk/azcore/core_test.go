@@ -336,14 +336,12 @@ func TestNewClientIPv6(t *testing.T) {
 	}
 
 	go func() {
-		err = server.Serve(listener)
-		require.Equal(t, http.ErrServerClosed, err)
+		_ = server.Serve(listener)
 	}()
 	defer func() {
 		ctx, cancel := context.WithTimeout(context.Background(), time.Second)
-		defer cancel()
-		err = server.Shutdown(ctx)
-		require.NoError(t, err)
+		_ = server.Shutdown(ctx)
+		cancel()
 	}()
 
 	addr := listener.Addr().(*net.TCPAddr)

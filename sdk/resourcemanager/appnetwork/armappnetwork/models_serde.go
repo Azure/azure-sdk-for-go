@@ -464,7 +464,7 @@ func (a *AvailableVersionProperties) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type ConnectivityProfile.
 func (c ConnectivityProfile) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "controlPlaneFqdn", c.ControlPlaneFqdn)
+	populate(objectMap, "controlPlaneFqdn", c.ControlPlaneFQDN)
 	populate(objectMap, "eastWestGateway", c.EastWestGateway)
 	populate(objectMap, "network", c.Network)
 	populate(objectMap, "privateConnect", c.PrivateConnect)
@@ -481,7 +481,7 @@ func (c *ConnectivityProfile) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "controlPlaneFqdn":
-			err = unpopulate(val, "ControlPlaneFqdn", &c.ControlPlaneFqdn)
+			err = unpopulate(val, "ControlPlaneFQDN", &c.ControlPlaneFQDN)
 			delete(rawMsg, key)
 		case "eastWestGateway":
 			err = unpopulate(val, "EastWestGateway", &c.EastWestGateway)

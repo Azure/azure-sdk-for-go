@@ -184,7 +184,7 @@ type ConnectivityProfile struct {
 
 	// READ-ONLY; Fully qualified hostname of the member's managed control plane. Available after its DNS record is assigned;
 	// doesn't include a scheme, port, or path.
-	ControlPlaneFqdn *string
+	ControlPlaneFQDN *string
 }
 
 // ConnectivityProfileUpdate - The updatable AppLinkMember connectivity profile.

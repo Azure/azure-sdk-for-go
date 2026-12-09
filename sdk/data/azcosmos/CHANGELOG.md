@@ -11,14 +11,21 @@
   raw change envelopes with optional typed decoding, pollable idle pages, opaque
   checkpoint/resume tokens, and pager lifecycle through `Close` and
   `ContinuationToken(ctx)`. See [PR 27709](https://github.com/Azure/azure-sdk-for-go/pull/27709).
+* Added management paging, conditional container replacement, and manual/autoscale throughput
+  operations ([PR 28094](https://github.com/Azure/azure-sdk-for-go/pull/28094)).
+* Added `AutoscaleSettings.IncrementPercent` to configure optional autoscale increases without nested
+  policy types ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
+* Aligned missing-offer throughput replacement errors with the driver's HTTP 404 and exposed
+  `SubStatusClientNoThroughputOfferForResource` for substatus 20301 ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
+* Upgraded the native Cosmos driver to published v0.4.0 artifacts, enabling typed creation
+  throughput with inherited headers and cursor request ABI version 2 without preview build
+  flags ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
 * Added `ContainerClient.NewReadManyItemsPager[T]` for reading many items by `ItemIdentity`
   (ID and partition key, including hierarchical prefixes), with an optional filter predicate.
   Duplicate identities are deduplicated, missing items are omitted, and result order is unspecified.
   See [PR 28011](https://github.com/Azure/azure-sdk-for-go/pull/28011).
 * Added `ClientOptions.ResourceNameValidation` to enable or disable client-side validation of
   database, container, and item names. Nil keeps the native driver default (enabled).
-  See [PR 28011](https://github.com/Azure/azure-sdk-for-go/pull/28011).
-* Upgraded the native Cosmos driver to v0.3.0.
   See [PR 28011](https://github.com/Azure/azure-sdk-for-go/pull/28011).
 * Added generic item writes using `encoding/json` and model hooks, `ItemResponse.IntoModel[T]()`,
   and generic query results with metadata-preserving model conversion errors.
@@ -140,6 +147,8 @@
 
 ### Bugs Fixed
 
+* Fixed autoscale throughput read-modify-replace and poller-result reuse when service responses
+  include both throughput fields ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
 * Fixed `ReadItem` (and other reads) waiting out the native driver's own retry budget before
   returning on context cancellation, instead of returning promptly. Reads now abandon immediately
   once the context ends. Write calls also stop waiting when their context ends, but submitted

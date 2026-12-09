@@ -115,6 +115,7 @@ COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, container, 24);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, item_id, 32);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, partition_key_components, 72);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, partition_key_len, 80);
+COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, feed_range, 88);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, body, 96);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, body_len, 104);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, session_token, 112);
@@ -124,7 +125,12 @@ COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, precondition_etag, 176);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, options, 192);
 COSMOS_ASSERT_OFFSET(cosmos_operation_request_t, options_snapshot, 224);
 
+_Static_assert(sizeof(cosmos_feed_range_t) == 32, "feed range value ABI size changed");
+_Static_assert(_Alignof(cosmos_feed_range_t) == 8, "feed range value ABI alignment changed");
+COSMOS_ASSERT_OFFSET(cosmos_feed_range_t, max_exclusive, 16);
+
 _Static_assert(sizeof(cosmos_cursor_request_t) == 280, "cursor request ABI size changed");
+COSMOS_ASSERT_OFFSET(cosmos_cursor_request_t, abi_version, 4);
 COSMOS_ASSERT_OFFSET(cosmos_cursor_request_t, operation, 8);
 COSMOS_ASSERT_OFFSET(cosmos_cursor_request_t, reserved, 264);
 _Static_assert(sizeof(cosmos_cursor_completion_t) == 176, "cursor completion ABI size changed");

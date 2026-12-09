@@ -99,10 +99,18 @@ const (
 	CodeOperationCancelled Code = "OperationCancelled"
 )
 
+// SubStatusClientNoThroughputOfferForResource means a throughput replacement found no offer
+// for the resource, such as a shared-throughput container or a serverless resource.
+// It is reported in [Error.SubStatus] with HTTP 404, [CodeClientError], and [Error.FromWire] false.
+const SubStatusClientNoThroughputOfferForResource = 20301
+
 // Error describes a failed Cosmos DB operation.
 //
 // It reports failures produced by the service and failures produced locally by the client, which
-// [Error.FromWire] distinguishes. Retrieve it with errors.As and branch on [Error.Code]:
+// [Error.FromWire] distinguishes. Argument validation failures, such as empty IDs, nil contexts,
+// or invalid options, are returned as plain errors rather than *Error.
+//
+// Retrieve it with errors.As and branch on [Error.Code]:
 //
 //	var cosmosErr *azcosmos.Error
 //	if errors.As(err, &cosmosErr) && cosmosErr.Code == azcosmos.CodeNotFound {
@@ -131,12 +139,13 @@ type Error struct {
 	Code Code
 
 	// StatusCode is the HTTP status code reported for the operation, as defined in
-	// https://pkg.go.dev/net/http#pkg-constants. It is zero when the failure occurred before the
-	// service responded.
+	// https://pkg.go.dev/net/http#pkg-constants. It can be synthesized for client-side failures;
+	// see [Error.FromWire]. It is zero when no status is available.
 	StatusCode int
 
 	// SubStatus is the Cosmos DB sub-status code, which qualifies StatusCode
-	// (`x-ms-substatus`). It is zero when the service did not report one.
+	// (`x-ms-substatus` for service responses). It can be synthesized for client-side failures
+	// and is zero when no sub-status is available.
 	//
 	// Its values are only meaningful together with StatusCode, which reuses them: sub-status 1002
 	// means the session token could not be satisfied under status 404, and that the partition key

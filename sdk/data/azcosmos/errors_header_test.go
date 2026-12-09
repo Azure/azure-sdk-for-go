@@ -65,7 +65,7 @@ var nativeSubStatusMappings = []struct {
 	{"CLIENT_ROOT_NODE_CANNOT_REQUEST_SPLIT", 20208, CodeClientError},
 	{"CLIENT_SINGLETON_OPERATION_RETURNED_EMPTY_PAGE", 20210, CodeClientError},
 	{"CLIENT_CONTINUATION_TOKEN_SAVED_RANGE_UNHONORED", 20213, CodeClientError},
-	{"CLIENT_NO_THROUGHPUT_OFFER_FOR_RESOURCE", 20301, CodeClientError},
+	{"CLIENT_NO_THROUGHPUT_OFFER_FOR_RESOURCE", SubStatusClientNoThroughputOfferForResource, CodeClientError},
 	{"CLIENT_QUERY_PLAN_PRODUCED_EMPTY_RANGES", 20302, CodeClientError},
 	{"SERVICE_RETURNED_OFFER_WITHOUT_ID", 20303, CodeClientError},
 	{"CLIENT_THROUGHPUT_POLLER_INCOMPLETE", 20304, CodeClientError},
@@ -99,7 +99,20 @@ var nativeSubStatusMappings = []struct {
 }
 
 func TestNativeSubStatusHeaderDrift(t *testing.T) {
+	checkNativeSubStatusHeader(t, "azurecosmosdriver.h")
+}
+
+func TestNativeHeaderVersion(t *testing.T) {
 	header, err := os.ReadFile("azurecosmosdriver.h")
+	require.NoError(t, err)
+	match := regexp.MustCompile(`#define AZURECOSMOSDRIVER_H_VERSION "([^"]+)"`).FindSubmatch(header)
+	require.Len(t, match, 2, "cannot find AZURECOSMOSDRIVER_H_VERSION")
+	require.Equal(t, nativeDriverVersion, string(match[1]))
+}
+
+func checkNativeSubStatusHeader(t *testing.T, name string) {
+	t.Helper()
+	header, err := os.ReadFile(name)
 	require.NoError(t, err)
 	// Strip comments before parsing so commented-out symbols cannot satisfy the inventory.
 	text := regexp.MustCompile(`(?s)/\*.*?\*/|//[^\n]*`).ReplaceAllString(string(header), "")

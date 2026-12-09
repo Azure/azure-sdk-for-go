@@ -6,7 +6,7 @@ catalog (schema, profiles, and scenario metadata) from `Azure/azure-sdk-for-rust
 Pinned revision: `bfb35725eb9b02ab845c37c781db2ae364d26622` (`sdk/cosmos/e2e_tests`).
 
 This revision is **not** the same as the `EmulatorSourceRevision` pinned in `../../ci.yml`
-(`408c4eb145b189cb14771ed7ae1f52626e5873ef`). The emulator exposes a versioned management
+(`8ab5823f421e7d809be21ab6b5539c6b74d2eaf7`). The emulator exposes a versioned management
 capabilities endpoint and deterministic region/partition topology controls, but it does not expose
 the deterministic fault-injection API required by the resilience scenarios. The Go fixture
 realizes the `sessionSingleRegion` and `sessionTwoRegionsDelayed` account profiles with the public

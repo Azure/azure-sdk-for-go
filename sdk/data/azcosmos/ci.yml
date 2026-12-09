@@ -128,7 +128,7 @@ extends:
         - name: EmulatorBinDir
           value: $(Agent.TempDirectory)/cosmos-emulator-target/release
         - name: EmulatorSourceRevision
-          value: 408c4eb145b189cb14771ed7ae1f52626e5873ef
+          value: 8ab5823f421e7d809be21ab6b5539c6b74d2eaf7
         - name: EmulatorRustVersion
           value: '1.95.0'
         - name: EmulatorCargoHome

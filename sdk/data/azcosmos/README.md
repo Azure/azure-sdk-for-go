@@ -220,10 +220,11 @@ Alpine and other musl-based Linux distributions are not supported yet. The Linux
 is built for glibc, and the build reports that limitation explicitly rather than linking Rust code
 compiled for a different libc ABI.
 
-`azurecosmosdriver.h` is copied byte-for-byte from the pinned driver distribution modules because
-this package's cgo files need the ABI declarations in their own include path. The header version
-and linked library version must both match the pin in `driver.go` before any struct-sensitive ABI
-call during construction. Mismatched versions can otherwise cause incompatible struct layouts.
+`azurecosmosdriver.h` is copied byte-for-byte from the pinned driver distribution modules
+(v0.4.0) because this package's cgo files need the ABI declarations in their own include path.
+The generated header is not edited by hand. The header version and linked library version must
+both match the pin in `driver.go` before any struct-sensitive ABI call during construction.
+Mismatched versions can otherwise cause incompatible struct layouts.
 
 Error mapping tests run with `go test ./...`, including without cgo. The header-drift test
 inventories every declared native synthetic substatus and requires an explicit classification
@@ -234,7 +235,7 @@ and diagnostics snapshots using a local HTTP server, without an emulator or live
 CI executes the native tests on Linux/amd64 in `DriverEmulator`; `DarwinNativeCompile`
 compiles and links the Darwin/arm64 tests without executing them on the hosted macOS agent.
 
-The v0.3.0 driver owns throttle and session retries; Go submits once and exposes the driver's
+The native driver owns throttle and session retries; Go submits once and exposes the driver's
 attempt count and final status on responses and errors. When attached by the driver,
 `Response.Diagnostics` and `Error.Diagnostics` contain a Go-owned snapshot of total charge,
 elapsed time, regions contacted, retained per-attempt status/substatus and latency, and the
@@ -369,7 +370,7 @@ Go currently supports environment-driven PPCB configuration. It does not expose 
 constructed by either account constructor. Changing the process environment
 afterward does not reconfigure an existing driver or client.
 
-The pinned native driver v0.3.0 uses these defaults:
+The pinned native driver v0.4.0 uses these defaults:
 
 | Environment variable | Default | Purpose |
 | --- | --- | --- |
@@ -400,8 +401,8 @@ driver's full internal circuit-breaker state.
 
 ### Managing databases and containers
 
-Use `Client.CreateDatabase`, `DatabaseClient.CreateContainer`, and the resource clients' `Read` and
-`Delete` methods to manage databases and containers. Creates and deletes require a client created
+Use `Client.CreateDatabase`, `DatabaseClient.CreateContainer`, the resource clients' `Read` and
+`Delete` methods, and `ContainerClient.Replace` to manage databases and containers. Mutations require a client created
 with `NewClientWithKey`. Metadata reads also support Microsoft Entra ID through `NewClient` when
 the identity has the `Microsoft.DocumentDB/databaseAccounts/readMetadata` data action.
 
@@ -409,13 +410,82 @@ Container creates require at least one partition key path. An omitted partition 
 as `Hash` for one path and `MultiHash` for multiple paths. An omitted partition key version creates
 the container with version 2. The definition is immutable after creation.
 
-Database and container creates always request the response body so the returned properties include
+Database and container creates and container replacements always request the response body so the returned properties include
 the service-assigned resource ID, self-link, ETag, and last-modified time. For these operations,
 `OperationOptions.EnableContentResponseOnWrite` is ignored. Deleting a database also deletes every
 container and item in it; deleting a container deletes every item in it.
 
-Provisioned-throughput creation and throughput read/replace APIs are not included yet. Configure
-throughput separately until the follow-up throughput surface lands.
+Use `Client.NewQueryDatabasesPager` and `DatabaseClient.NewQueryContainersPager` with
+`NewQuery("SELECT * FROM c")` for discovery, or add SQL predicates and parameters.
+Call `NextPage` while `More` is true; empty pages do not imply exhaustion. Always close a pager
+when stopping early. `ContinuationToken(ctx)` returns the last delivered page's opaque server
+continuation; resume with the same query and `ManagementQueryOptions.ContinuationToken`.
+An empty continuation means the last delivered service page had no next-page token.
+Management properties use standard JSON decoding, not application-item serialization hooks.
+
+`ContainerProperties` includes partitioning, indexing (including spatial, composite, vector and
+full-text indexes), unique keys, conflict resolution, vector embeddings, full-text analysis,
+change-feed retention, item TTL and analytical-store TTL. Read the current properties before
+replacement to retain immutable and unknown service configuration. `ReplaceContainerOptions.IfMatchETag`
+can protect a read-modify-replace operation. There is no database replacement or implicit
+create-if-not-exists operation.
+
+Set `CreateDatabaseOptions.Throughput` for database-shared throughput or
+`CreateContainerOptions.Throughput` for dedicated throughput. Select exactly one of
+`ThroughputProperties.ManualThroughput` (RU/s) and `ThroughputProperties.Autoscale`
+(maximum RU/s and optional auto-upgrade policy). Service constraints, account capabilities and
+immutable-property restrictions are validated by the native driver and service.
+
+Set `AutoscaleSettings.IncrementPercent` to optionally increase the autoscale maximum as storage
+grows:
+
+```go
+increment := uint32(10)
+throughput := azcosmos.ThroughputProperties{
+	Autoscale: &azcosmos.AutoscaleSettings{MaxThroughput: 4000, IncrementPercent: &increment},
+}
+```
+
+Nil omits the auto-upgrade policy; a pointer to zero explicitly sets a 0% increment.
+Service policies without an increment percentage decode as nil. The SDK maps this flat option
+to the service's nested `autoUpgradePolicy.throughputPolicy.incrementPercent` JSON.
+
+Typed creation throughput uses additive native settings, preserving inherited headers and
+autoscale increment settings without resolving header maps in Go. A nil custom-header map
+inherits; an explicitly empty map clears inheritance. Typed values override inherited headers
+for the same throughput mode; the driver rejects an inherited header selecting the opposite
+mode before dispatch. Conditional replacements use native precondition fields and preserve
+header inheritance.
+
+Both resource clients provide `ReadThroughput` and `BeginReplaceThroughput`. Offer operations,
+including reads, require account-key authentication; Microsoft Entra ID data-plane RBAC cannot
+authorize them. A successful read with nil `ThroughputProperties` means this resource has no
+offer, as with a shared-throughput container or serverless resource. A container operation never
+falls back to its database's shared offer; replacing a missing offer returns an error.
+
+Autoscale reads and poller results leave `ManualThroughput` nil, even if the service reports
+observed RU/s, so their properties can be reused for replacement.
+
+For v1 callers: `ReadThroughput` previously returned a 404 error when no own offer existed.
+After a successful v2 call, check `response.ThroughputProperties == nil` instead of checking for
+that 404. `BeginReplaceThroughput` still returns HTTP 404 with
+`SubStatusClientNoThroughputOfferForResource` when no own offer exists.
+
+`BeginReplaceThroughput` returns a `ThroughputPoller`. Submission is not completion:
+HTTP 202 or `x-ms-offer-replace-pending: true` remains pending until subsequent offer reads
+report a terminal response. Use `Poll`/`Done`/`Result`, or `PollUntilDone` (five-second default
+interval). Polling errors are observable; context cancellation permits later polling and does
+not cancel the service-side change. Charges include resource lookup, offer discovery, replacement
+and observed polls. Native routing, transport and retry policy remain authoritative.
+
+The management surface matches the Rust SDK's `control_plane` APIs and also provides typed
+container reads. The pinned v0.4.0 ABI supports management operations and typed creation
+throughput with inherited headers. Emulator tests cover lifecycle,
+replacement, pagination, missing offers and dedicated-container manual throughput. The pinned Rust
+emulator does not provision shared database throughput. Deterministic native HTTP tests cover
+database throughput, shared-container missing offers, autoscale headers, pending polling, errors
+and RU accounting. Real autoscale/live completion depends on account capabilities; the existing
+Entra-only live fixtures cannot authorize offers.
 
 ### SDK identity
 
@@ -648,18 +718,18 @@ fetched can finish decoding and be returned after the pager or client closes.
 All cursors on a client share a cursor-format completion reactor, separate from the legacy
 operation queue. Query callers wait on Go channels rather than each blocking an OS thread.
 
-The pinned native driver v0.3.0 returns complete raw and pre-split query pages.
+The pinned native driver v0.4.0 returns complete raw and pre-split query pages.
 `FeedOptions.MaxFanOut` limits initial physical-partition fan-out; zero uses the native default
 of 100. This is not a runtime limit: resume and later splits do not recheck it. Broad scopes
 can consume substantial RUs. `QueryPlanMode` selects local-preferred (default) or gateway-only
 planning. Optional `PopulateIndexMetrics` and `PopulateQueryMetrics` flags request the
 corresponding response fields; index metrics are already decoded JSON.
 
-The published ABI does not expose arbitrary physical/EPK ranges or Rust's buffered-window
+The Go API does not yet expose arbitrary physical/EPK ranges or Rust's buffered-window
 configuration. Buffered query shapes retain the native default window (1000), require finite
 TOP/LIMIT where the engine requires it, and may not support continuation snapshots.
-Cross-partition aggregates such as COUNT and SUM are rejected by this published engine;
-the Go binding preserves that error rather than computing aggregates itself.
+The native driver supports cross-partition COUNT and SUM queries. The Go binding returns
+their aggregate results without computing them itself.
 
 Contexts bound query waits; canceling an admitted page or checkpoint terminates that pager
 without claiming to cancel native work. Late completions are drained safely, and client

@@ -18,16 +18,57 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestNativeFeedRangeForPartitionKeyUsesCachedDefinition(t *testing.T) {
+	for _, tt := range []struct {
+		name, containerID string
+		key               PartitionKey
+		wantError         bool
+	}{
+		{"single key", "items", NewPartitionKeyString("synthetic"), false},
+		{"hierarchical key", "hierarchical", NewPartitionKeyString("synthetic").AppendString("category").AppendString("item"), false},
+		{"hierarchical prefix", "hierarchical", NewPartitionKeyString("synthetic"), false},
+		{"too many components", "items", NewPartitionKeyString("synthetic").AppendString("extra"), true},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			service := newChangeFeedContractService(t, 2, false)
+			container := service.container(t, tt.containerID)
+			reads := service.containerReads.Load()
+			require.Greater(t, reads, int64(0), "container resolution must warm the native cache")
+
+			var expected FeedRangeResponse
+			for _, options := range []*GetFeedRangeForPartitionKeyOptions{nil, {}} {
+				response, err := container.GetFeedRangeForPartitionKey(t.Context(), tt.key, options)
+				if tt.wantError {
+					var cosmosErr *Error
+					require.ErrorAs(t, err, &cosmosErr)
+					require.False(t, cosmosErr.FromWire)
+					require.Zero(t, response)
+				} else {
+					require.NoError(t, err)
+					require.NotEmpty(t, response.FeedRange.String())
+					require.Zero(t, response.Response)
+				}
+				if options == nil {
+					expected = response
+				} else {
+					require.Equal(t, expected, response, "nil options must select the defaults")
+				}
+				require.Equal(t, reads, service.containerReads.Load(), "key conversion must not issue another container metadata read")
+			}
+		})
+	}
+}
+
 func TestNativeFeedRangeDiscoveryAndPartitionKeyOwnership(t *testing.T) {
 	service := newChangeFeedContractService(t, 2, false)
 	container := service.container(t, "hierarchical")
 	discovered, err := container.GetFeedRanges(t.Context(), nil)
 	require.NoError(t, err)
 	require.Len(t, discovered.FeedRanges, 2)
-	require.Equal(t, "", discovered.FeedRanges[0].MinInclusive())
-	require.Equal(t, "80", discovered.FeedRanges[0].MaxExclusive())
-	require.Equal(t, "80", discovered.FeedRanges[1].MinInclusive())
-	require.Equal(t, "FF", discovered.FeedRanges[1].MaxExclusive())
+	require.Equal(t, "", discovered.FeedRanges[0].minInclusive)
+	require.Equal(t, "80", discovered.FeedRanges[0].maxExclusive)
+	require.Equal(t, "80", discovered.FeedRanges[1].minInclusive)
+	require.Equal(t, "FF", discovered.FeedRanges[1].maxExclusive)
 	refreshed, err := container.GetFeedRanges(t.Context(), &GetFeedRangesOptions{ForceRefresh: true})
 	require.NoError(t, err)
 	require.Equal(t, discovered.FeedRanges, refreshed.FeedRanges)
@@ -40,16 +81,16 @@ func TestNativeFeedRangeDiscoveryAndPartitionKeyOwnership(t *testing.T) {
 	require.Greater(t, service.routingReads.Load(), reads, "force refresh must reach native routing-map discovery")
 
 	key := NewPartitionKeyString("synthetic").AppendString("category").AppendString("item")
-	logical, err := container.GetFeedRangeForPartitionKey(t.Context(), key)
+	logical, err := container.GetFeedRangeForPartitionKey(t.Context(), key, nil)
 	require.NoError(t, err)
-	require.Equal(t, 3.5, logical.RequestCharge)
+	require.Zero(t, logical.Response)
 	parsed, err := ParseFeedRange(logical.FeedRange.String())
 	require.NoError(t, err)
 	require.Equal(t, logical.FeedRange, parsed)
-	require.Equal(t, logical.FeedRange.MinInclusive(), logical.FeedRange.MaxExclusive())
-	prefix, err := container.GetFeedRangeForPartitionKey(t.Context(), NewPartitionKeyString("synthetic"))
+	require.Equal(t, logical.FeedRange.minInclusive, logical.FeedRange.maxExclusive)
+	prefix, err := container.GetFeedRangeForPartitionKey(t.Context(), NewPartitionKeyString("synthetic"), nil)
 	require.NoError(t, err)
-	require.NotEqual(t, prefix.FeedRange.MinInclusive(), prefix.FeedRange.MaxExclusive())
+	require.NotEqual(t, prefix.FeedRange.minInclusive, prefix.FeedRange.maxExclusive)
 	parsedPrefix, err := ParseFeedRange(prefix.FeedRange.String())
 	require.NoError(t, err)
 	require.Equal(t, prefix.FeedRange, parsedPrefix)
@@ -84,8 +125,8 @@ func TestNativeFeedRangeListCopyEmpty(t *testing.T) {
 	discovered, err = inspectNativeFeedRangeList([][2]string{{"", "3f"}, {"3F", "FF"}}, 2, false)
 	require.NoError(t, err)
 	require.Len(t, discovered, 2)
-	require.Equal(t, "", discovered[0].MinInclusive())
-	require.Equal(t, "3F", discovered[0].MaxExclusive())
+	require.Equal(t, "", discovered[0].minInclusive)
+	require.Equal(t, "3F", discovered[0].maxExclusive)
 	discovered, err = inspectNativeFeedRangeList([][2]string{{"FF", "00"}}, 1, false)
 	require.Nil(t, discovered)
 	require.ErrorContains(t, err, "minimum exceeds maximum")

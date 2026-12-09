@@ -24,17 +24,18 @@ import (
 
 // This scripted service exercises the shipped driver's ABI, not service change-log fidelity.
 type changeFeedContractService struct {
-	mu            sync.Mutex
-	url           string
-	ranges        int
-	rangeBoundary string
-	rangeItems    bool
-	idleFirst     bool
-	headers       []http.Header
-	unexpected    []string
-	failureStatus int
-	routingReads  atomic.Int64
-	routingHook   func(http.ResponseWriter, *http.Request) bool
+	mu             sync.Mutex
+	url            string
+	ranges         int
+	rangeBoundary  string
+	rangeItems     bool
+	idleFirst      bool
+	headers        []http.Header
+	unexpected     []string
+	failureStatus  int
+	containerReads atomic.Int64
+	routingReads   atomic.Int64
+	routingHook    func(http.ResponseWriter, *http.Request) bool
 }
 
 func newChangeFeedContractService(t *testing.T, ranges int, idleFirst bool) *changeFeedContractService {
@@ -190,6 +191,7 @@ func (s *changeFeedContractService) serveHTTP(w http.ResponseWriter, r *http.Req
 		w.Header().Set("ETag", "position-1")
 		_, _ = fmt.Fprint(w, `{"Documents":[{"current":{"id":"first"},"metadata":{"operationType":"create"}}],"_count":1}`)
 	case strings.Contains(r.URL.Path, "/colls/"):
+		s.containerReads.Add(1)
 		rid := "AQIDBAUGBwg="
 		id := "items"
 		if strings.HasSuffix(r.URL.Path, "/other") {

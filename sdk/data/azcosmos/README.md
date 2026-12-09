@@ -796,13 +796,16 @@ Feed-range discovery and partition-key conversion use the published native v0.4.
 supported cgo targets. No preview build tag or local library override is required.
 
 `ContainerClient.GetFeedRanges(ctx, options)` returns copied `FeedRange` values in native order.
+Discovery returns a complete routing snapshot; pagination is tracked upstream
+([Azure/azure-sdk-for-rust#5752](https://github.com/Azure/azure-sdk-for-rust/issues/5752)).
 `ForceRefresh` is forwarded to the driver's routing-map cache; Go owns no topology cache.
 A failed forced refresh can return cached success
 ([Azure/azure-sdk-for-rust#5637](https://github.com/Azure/azure-sdk-for-rust/issues/5637)).
-`NewFeedRange(minInclusive, maxExclusive)` validates explicit hexadecimal EPK bounds without native
-code. `GetFeedRangeForPartitionKey` uses the container's partition definition and returns
-setup-read metadata. Subset and overlap comparisons operate on the copied bounds in Go, ignoring
-hexadecimal case and trailing zero bytes; adjacent half-open intervals do not overlap.
+`GetFeedRangeForPartitionKey(ctx, partitionKey, options)` uses the resolved native container's cached
+partition-key definition without an additional metadata read. Options may be nil.
+Obtain opaque ranges through discovery, partition-key conversion, or `ParseFeedRange`.
+Subset and overlap comparisons operate on the copied bounds in Go, ignoring hexadecimal case and
+trailing zero bytes; adjacent half-open intervals do not overlap.
 
 `FeedRange.String()` and `ParseFeedRange` use the driver's opaque representation, which preserves
 EPK bounds, not logical partition-key identity. Equal bounds denote one EPK, not an empty interval.

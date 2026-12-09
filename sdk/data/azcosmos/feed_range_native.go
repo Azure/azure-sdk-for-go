@@ -50,28 +50,29 @@ func (c *ContainerClient) getFeedRanges(ctx context.Context, forceRefresh bool) 
 }
 
 func (c *ContainerClient) getFeedRangeForPartitionKey(ctx context.Context, partitionKey PartitionKey) (FeedRangeResponse, error) {
-	_, container, setup, err := c.database.client.resolveFeedScope(ctx, c.database.id, c.id, partitionKey, false, OperationOptions{})
+	// Native conversion validates the key against the cached definition, without a metadata read.
+	_, container, _, err := c.database.client.resolveFeedScope(ctx, c.database.id, c.id, PartitionKey{}, true, OperationOptions{})
 	if err != nil {
-		return FeedRangeResponse{}, addSetupCharge(err, setup, "constructing partition key feed range")
+		return FeedRangeResponse{}, err
 	}
 	defer C.cosmos_container_ref_free(container)
 	components, freeComponents := partitionKey.toNative()
 	defer freeComponents()
 	var pk *C.cosmos_partition_key_t
 	if status := C.cosmos_partition_key_create(components, partitionKey.partitionKeyLen(), &pk); status != 0 {
-		return FeedRangeResponse{}, addSetupCharge(statusError(status, nil, "constructing partition key"), setup, "constructing partition key feed range")
+		return FeedRangeResponse{}, statusError(status, nil, "constructing partition key")
 	}
 	defer C.cosmos_partition_key_free(pk)
 	var owned C.cosmos_feed_range_owned_t
 	if status := C.cosmos_feed_range_for_partition_key(container, pk, &owned); status != 0 {
-		return FeedRangeResponse{}, addSetupCharge(statusError(status, nil, "constructing partition key feed range"), setup, "constructing partition key feed range")
+		return FeedRangeResponse{}, statusError(status, nil, "constructing partition key feed range")
 	}
 	defer C.cosmos_bytes_free(owned.storage)
 	result, err := copyNativeFeedRange(&owned._range)
 	if err != nil {
-		return FeedRangeResponse{}, addSetupCharge(err, setup, "copying partition key feed range")
+		return FeedRangeResponse{}, err
 	}
-	return FeedRangeResponse{Response: setup, FeedRange: result}, nil
+	return FeedRangeResponse{FeedRange: result}, nil
 }
 
 func copyFeedRangeEntries(count uintptr, read func(int) (FeedRange, error)) ([]FeedRange, error) {
@@ -102,7 +103,7 @@ func copyNativeFeedRange(value *C.cosmos_feed_range_t) (FeedRange, error) {
 	if err != nil {
 		return FeedRange{}, err
 	}
-	return NewFeedRange(minInclusive, maxExclusive)
+	return newFeedRange(minInclusive, maxExclusive)
 }
 
 // copyNativeFeedRangeBound reads the view through native memory. An empty bound's data is

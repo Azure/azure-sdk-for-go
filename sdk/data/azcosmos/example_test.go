@@ -670,7 +670,7 @@ func ExampleContainerClient_GetFeedRanges() {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)
 	}
-	catalog, err := container.GetFeedRangeForPartitionKey(context.TODO(), azcosmos.NewPartitionKeyString("catalog"))
+	catalog, err := container.GetFeedRangeForPartitionKey(context.TODO(), azcosmos.NewPartitionKeyString("catalog"), nil)
 	if err != nil {
 		closeClient()
 		// TODO: Update the following line with your application specific error handling logic
@@ -690,6 +690,6 @@ func ExampleContainerClient_GetFeedRanges() {
 			// TODO: Update the following line with your application specific error handling logic
 			log.Fatalf("ERROR: %s", err)
 		}
-		log.Printf("range [%q, %q) contains the catalog key: %t", restored.MinInclusive(), restored.MaxExclusive(), contains)
+		log.Printf("range %q contains the catalog key: %t", restored.String(), contains)
 	}
 }

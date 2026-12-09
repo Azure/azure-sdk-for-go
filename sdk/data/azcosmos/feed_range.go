@@ -15,7 +15,7 @@ import (
 	"unicode/utf8"
 )
 
-// FeedRange is an immutable effective-partition-key interval [MinInclusive, MaxExclusive).
+// FeedRange is an immutable effective-partition-key interval.
 // Equal bounds denote a single EPK, not an empty interval, as defined by the native driver.
 // Bounds compare as hexadecimal byte strings, ignoring case and trailing zero bytes.
 // It owns no native resources and can be shared across workers. Its zero value is invalid.
@@ -25,9 +25,9 @@ type FeedRange struct {
 	maxExclusive string
 }
 
-// NewFeedRange constructs an effective-partition-key interval from hexadecimal bounds.
+// newFeedRange constructs an effective-partition-key interval from hexadecimal bounds.
 // Empty minInclusive denotes the beginning of the key space; "FF" is its exclusive end.
-func NewFeedRange(minInclusive, maxExclusive string) (FeedRange, error) {
+func newFeedRange(minInclusive, maxExclusive string) (FeedRange, error) {
 	if strings.ContainsAny(minInclusive+maxExclusive, "\x00") {
 		return FeedRange{}, errors.New("azcosmos: feed range bounds must not contain a NUL byte")
 	}
@@ -92,7 +92,7 @@ func ParseFeedRange(serialized string) (FeedRange, error) {
 	if err := json.Unmarshal(canonical, &bounds); err != nil || bounds.Min == nil || bounds.Max == nil || bounds.IsMinInclusive == nil || bounds.IsMaxInclusive == nil || !*bounds.IsMinInclusive || *bounds.IsMaxInclusive {
 		return FeedRange{}, errors.New("azcosmos: invalid serialized feed range bounds")
 	}
-	return NewFeedRange(*bounds.Min, *bounds.Max)
+	return newFeedRange(*bounds.Min, *bounds.Max)
 }
 
 type feedRangeWireBounds struct {
@@ -149,12 +149,6 @@ func compareEPK(a, b string) int {
 // String returns the persistable native representation, or "" for the zero value.
 // Persist it with the container identity and that range's checkpoint, not a physical range ID.
 func (r FeedRange) String() string { return r.serialized }
-
-// MinInclusive returns the inclusive effective-partition-key lower bound.
-func (r FeedRange) MinInclusive() string { return r.minInclusive }
-
-// MaxExclusive returns the exclusive effective-partition-key upper bound.
-func (r FeedRange) MaxExclusive() string { return r.maxExclusive }
 
 // IsSubsetOf reports whether r is contained in other.
 // A point is a subset of any range containing it; an interval is never a subset of a point.
@@ -214,13 +208,18 @@ type GetFeedRangesOptions struct {
 	ForceRefresh bool
 }
 
+// GetFeedRangeForPartitionKeyOptions configures partition-key-to-feed-range conversion.
+type GetFeedRangeForPartitionKeyOptions struct {
+	// Placeholder for future optional parameters.
+}
+
 // GetFeedRangesResponse contains independently owned ranges in native order.
 type GetFeedRangesResponse struct {
 	Response
 	FeedRanges []FeedRange
 }
 
-// FeedRangeResponse contains a constructed range and any native setup-read metadata.
+// FeedRangeResponse contains a constructed range.
 type FeedRangeResponse struct {
 	Response
 	FeedRange FeedRange
@@ -245,10 +244,11 @@ func (c *ContainerClient) GetFeedRanges(ctx context.Context, options *GetFeedRan
 	return c.getFeedRanges(ctx, forceRefresh)
 }
 
-// GetFeedRangeForPartitionKey constructs a range using the container's native key definition.
+// GetFeedRangeForPartitionKey constructs a range using the container's cached native key definition.
 // Complete keys and hierarchical prefixes are normalized to persistable EPK bounds.
+// Container resolution may contact the service on a cache miss. options may be nil.
 // Use the original partition key when logical-key identity is required for reads.
-func (c *ContainerClient) GetFeedRangeForPartitionKey(ctx context.Context, partitionKey PartitionKey) (FeedRangeResponse, error) {
+func (c *ContainerClient) GetFeedRangeForPartitionKey(ctx context.Context, partitionKey PartitionKey, options *GetFeedRangeForPartitionKeyOptions) (FeedRangeResponse, error) {
 	if err := validateItemArguments(partitionKey); err != nil {
 		return FeedRangeResponse{}, err
 	}

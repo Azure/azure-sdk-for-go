@@ -20,9 +20,8 @@
 * Upgraded the native Cosmos driver to published v0.4.0 artifacts, enabling typed creation
   throughput with inherited headers and cursor request ABI version 2 without preview build
   flags ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
-* Added immutable `FeedRange` values with serialization and subset/overlap relations, plus native
-  discovery and partition-key conversion through `ContainerClient.GetFeedRanges` and
-  `ContainerClient.GetFeedRangeForPartitionKey` ([PR 28170](https://github.com/Azure/azure-sdk-for-go/pull/28170)).
+* Added `ContainerClient.GetFeedRanges` and
+  `ContainerClient.GetFeedRangeForPartitionKey` APIs ([PR 28170](https://github.com/Azure/azure-sdk-for-go/pull/28170)).
 * Added `ContainerClient.NewReadManyItemsPager[T]` for reading many items by `ItemIdentity`
   (ID and partition key, including hierarchical prefixes), with an optional filter predicate.
   Duplicate identities are deduplicated, missing items are omitted, and result order is unspecified.

@@ -18,7 +18,7 @@ func TestFeedRangeInvalidValues(t *testing.T) {
 		require.Error(t, err)
 	}
 	for _, bounds := range [][2]string{{"\x00", "FF"}, {"", "F\x00F"}} {
-		value, err := NewFeedRange(bounds[0], bounds[1])
+		value, err := newFeedRange(bounds[0], bounds[1])
 		require.Zero(t, value)
 		require.ErrorContains(t, err, "NUL")
 	}
@@ -39,26 +39,26 @@ func TestFeedRangeWireAndBounds(t *testing.T) {
 		{"", "FF", "", "FF", "eyJSYW5nZSI6eyJtaW4iOiIiLCJtYXgiOiJGRiIsImlzTWluSW5jbHVzaXZlIjp0cnVlLCJpc01heEluY2x1c2l2ZSI6ZmFsc2V9fQ=="},
 		{"3a0000", "3a00ff", "3A0000", "3A00FF", "eyJSYW5nZSI6eyJtaW4iOiIzQTAwMDAiLCJtYXgiOiIzQTAwRkYiLCJpc01pbkluY2x1c2l2ZSI6dHJ1ZSwiaXNNYXhJbmNsdXNpdmUiOmZhbHNlfX0="},
 	} {
-		r, err := NewFeedRange(tt.min, tt.max)
+		r, err := newFeedRange(tt.min, tt.max)
 		require.NoError(t, err)
-		require.Equal(t, tt.wantMin, r.MinInclusive())
-		require.Equal(t, tt.wantMax, r.MaxExclusive())
+		require.Equal(t, tt.wantMin, r.minInclusive)
+		require.Equal(t, tt.wantMax, r.maxExclusive)
 		require.Equal(t, tt.encoded, r.String())
 		parsed, err := ParseFeedRange(tt.encoded)
 		require.NoError(t, err)
 		require.Equal(t, r, parsed)
 	}
-	point, err := NewFeedRange("", "")
+	point, err := newFeedRange("", "")
 	require.NoError(t, err)
 	require.NotEmpty(t, point.String(), "empty bounds still form a valid point")
 	lowercase := base64.StdEncoding.EncodeToString([]byte(`{"Range":{"min":"3a0000","max":"3a00ff","isMinInclusive":true,"isMaxInclusive":false}}`))
 	parsed, err := ParseFeedRange(lowercase)
 	require.NoError(t, err)
-	require.Equal(t, "3A0000", parsed.MinInclusive())
-	require.Equal(t, "3A00FF", parsed.MaxExclusive())
+	require.Equal(t, "3A0000", parsed.minInclusive)
+	require.Equal(t, "3A00FF", parsed.maxExclusive)
 	require.Equal(t, "eyJSYW5nZSI6eyJtaW4iOiIzQTAwMDAiLCJtYXgiOiIzQTAwRkYiLCJpc01pbkluY2x1c2l2ZSI6dHJ1ZSwiaXNNYXhJbmNsdXNpdmUiOmZhbHNlfX0=", parsed.String())
 	for _, bounds := range [][2]string{{"F", "FF"}, {"GG", "FF"}, {"FF", "80"}, {"", "é"}, {"00", "0"}} {
-		value, err := NewFeedRange(bounds[0], bounds[1])
+		value, err := newFeedRange(bounds[0], bounds[1])
 		require.Zero(t, value)
 		require.Error(t, err, "%q", bounds)
 	}
@@ -97,9 +97,9 @@ func TestFeedRangeRelations(t *testing.T) {
 		{"80", "FF", "80", "80", false, true},
 		{"", "80", "80", "80", false, false},
 	} {
-		left, err := NewFeedRange(tt.aMin, tt.aMax)
+		left, err := newFeedRange(tt.aMin, tt.aMax)
 		require.NoError(t, err)
-		right, err := NewFeedRange(tt.bMin, tt.bMax)
+		right, err := newFeedRange(tt.bMin, tt.bMax)
 		require.NoError(t, err)
 		subset, err := left.IsSubsetOf(right)
 		require.NoError(t, err)
@@ -127,10 +127,10 @@ func TestFeedRangeDiscoveryLifetimeOrdering(t *testing.T) {
 	require.ErrorAs(t, err, &cosmosErr)
 	require.Equal(t, CodeClientClosed, cosmosErr.Code)
 
-	response, err := container.GetFeedRangeForPartitionKey(ctx, PartitionKey{})
+	response, err := container.GetFeedRangeForPartitionKey(ctx, PartitionKey{}, nil)
 	require.Zero(t, response)
 	require.ErrorContains(t, err, "partition key")
-	response, err = container.GetFeedRangeForPartitionKey(ctx, NewPartitionKeyString("synthetic"))
+	response, err = container.GetFeedRangeForPartitionKey(ctx, NewPartitionKeyString("synthetic"), nil)
 	require.Zero(t, response)
 	require.ErrorAs(t, err, &cosmosErr)
 	require.Equal(t, CodeClientClosed, cosmosErr.Code)

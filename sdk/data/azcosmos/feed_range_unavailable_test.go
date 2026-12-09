@@ -18,7 +18,7 @@ func TestFeedRangesRequireNativeDriver(t *testing.T) {
 	require.ErrorAs(t, err, &cosmosErr)
 	require.Equal(t, CodeClientError, cosmosErr.Code)
 	require.ErrorContains(t, err, "CGO_ENABLED=1")
-	response, err := newTestContainer(t).GetFeedRangeForPartitionKey(t.Context(), NewPartitionKeyString("synthetic"))
+	response, err := newTestContainer(t).GetFeedRangeForPartitionKey(t.Context(), NewPartitionKeyString("synthetic"), nil)
 	require.Zero(t, response)
 	require.ErrorAs(t, err, &cosmosErr)
 	require.Equal(t, CodeClientError, cosmosErr.Code)

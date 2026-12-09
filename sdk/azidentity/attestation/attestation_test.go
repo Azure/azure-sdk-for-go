@@ -15,6 +15,7 @@ import (
 	"net/url"
 	"os"
 	"runtime"
+	"strings"
 	"testing"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -79,6 +80,58 @@ func TestImportedAttestation(t *testing.T) {
 			assert.Equal(t, "bearer-token", tk.Token)
 			assert.Nil(t, tk.BindingCertificate)
 			assert.Equal(t, wantPaths, paths, "the blank import must activate capability discovery only for eligible requests")
+		})
+	}
+}
+
+// Environment-configured sources are authoritative: even a PoP-signaled request with
+// the import and a bindable transport must go directly to the configured endpoint.
+func TestImportedAttestationEnvironmentSources(t *testing.T) {
+	clearManagedIdentityEnvironment(t)
+	const endpoint = "https://identity.invalid/token"
+	for _, tc := range []struct {
+		name, method string
+		env          map[string]string
+	}{
+		{"Cloud Shell", http.MethodPost, map[string]string{"MSI_ENDPOINT": endpoint}},
+		{"Azure ML", http.MethodGet, map[string]string{"MSI_ENDPOINT": endpoint, "MSI_SECRET": "test"}},
+		{"App Service", http.MethodGet, map[string]string{"IDENTITY_ENDPOINT": endpoint, "IDENTITY_HEADER": "test"}},
+		{"Service Fabric", http.MethodGet, map[string]string{
+			"IDENTITY_ENDPOINT": endpoint, "IDENTITY_HEADER": "test", "IDENTITY_SERVER_THUMBPRINT": strings.Repeat("00", 20),
+		}},
+		{"Azure Arc", http.MethodGet, map[string]string{"IDENTITY_ENDPOINT": endpoint, "IMDS_ENDPOINT": endpoint}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for k, v := range tc.env {
+				t.Setenv(k, v)
+			}
+			calls := 0
+			cred, err := azidentity.NewManagedIdentityCredential(&azidentity.ManagedIdentityCredentialOptions{ClientOptions: azcore.ClientOptions{
+				Retry: policy.RetryOptions{MaxRetries: -1},
+				PerRetryPolicies: []policy.Policy{policyFunc(func(req *policy.Request) (*http.Response, error) {
+					r := req.Raw()
+					calls++
+					require.Equal(t, tc.method, r.Method)
+					require.Equal(t, endpoint, r.URL.Scheme+"://"+r.URL.Host+r.URL.Path)
+					if tc.name == "Azure Arc" {
+						// Stop at the initial challenge; no Arc key file is required.
+						return &http.Response{Request: r, StatusCode: http.StatusServiceUnavailable, Body: http.NoBody}, nil
+					}
+					return &http.Response{Request: r, StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(
+						`{"access_token":"sample","expires_in":900,"token_type":"Bearer"}`))}, nil
+				})},
+			}})
+			require.NoError(t, err)
+			tk, err := cred.GetToken(t.Context(), policy.TokenRequestOptions{Scopes: []string{rand.Text()}, EnableMTLSPoP: true})
+			require.Equal(t, 1, calls)
+			if tc.name == "Azure Arc" {
+				require.ErrorContains(t, err, "503")
+				return
+			}
+			require.NoError(t, err)
+			assert.Equal(t, "sample", tk.Token)
+			assert.Nil(t, tk.BindingCertificate)
+			assert.True(t, tk.RefreshOn.IsZero(), "non-IMDS sources must not get a KeyGuard retry hint")
 		})
 	}
 }

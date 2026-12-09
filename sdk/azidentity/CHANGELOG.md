@@ -20,7 +20,7 @@
   Expiration and earlier refresh times are unchanged.
   `DefaultAzureCredential` uses MSAL capability discovery with a ten-second probe deadline only
   for eligible PoP requests. Otherwise its initial probe is one headerless request with a
-  one-second deadline; when attestation is registered it expects HTTP 400, not a proxy response.
+  one-second deadline. As before, any response to that probe permits a token request.
 - `ManagedIdentityCredentialOptions.DisableMTLSPoP` and `DefaultAzureCredentialOptions.DisableMTLSPoP`
   opt managed identity out of bound-token acquisition.
 - mTLS PoP is supported only for managed identity in this release. Other credentials, such as
@@ -29,10 +29,16 @@
 
 ### Breaking Changes
 
+- Use keyed fields in `DefaultAzureCredentialOptions` literals. Positional literals written for
+  the preceding release no longer compile after the addition of `DisableMTLSPoP`.
+
 ### Bugs Fixed
 
 ### Other Changes
 
+- The preview MSAL dependency limits each managed identity HTTP call, including SDK retries
+  for that request, to 100 seconds. This also applies without attestation and can truncate
+  longer bearer retry budgets compared with 1.15.0. Shorter caller deadlines still apply.
 - Added `AuthenticationFailure` methods to `AuthenticationFailedError` and `AuthenticationRequiredError`.
   Other Azure SDK modules use them to classify credential errors. They aren't intended for
   application use and aren't covered by this module's compatibility guarantees.

@@ -11,9 +11,11 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
+	"weak"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
 	aztransport "github.com/Azure/azure-sdk-for-go/sdk/internal/transport"
@@ -24,9 +26,15 @@ type MTLSRequest struct {
 	Certificate *tls.Certificate
 }
 
-// MTLSReconnect asks transportPolicy to retire the rejected connection pool before the next send.
-type MTLSReconnect struct {
-	Certificate *tls.Certificate
+// RetireMTLSConnection removes the pool that sent the rejected binding, even
+// when the caller doesn't retry. An in-flight request may finish on the old pool.
+func RetireMTLSConnection(req *Request, cert *tls.Certificate) {
+	var last weak.Pointer[mtlsPool]
+	if req.OperationValue(&last) {
+		if pool := last.Value(); pool != nil && pool.matches(cert) {
+			pool.owner.retire(pool)
+		}
+	}
 }
 
 const mtlsTransportsPerBase = 8
@@ -60,6 +68,10 @@ func NewTokenBindingTransport(config *tls.Config, proxy func(*http.Request) (*ur
 }
 
 func checkBindingTLS(config *tls.Config) error {
+	if runtime.GOOS == "js" {
+		// Browser net/http uses Fetch, not the SDK transport's TLS configuration.
+		return errors.New("mTLS PoP isn't supported by the browser transport")
+	}
 	if config.MinVersion > tls.VersionTLS12 || (config.MaxVersion != 0 && config.MaxVersion < tls.VersionTLS12) ||
 		config.EncryptedClientHelloConfigList != nil {
 		return errors.New("mTLS PoP requires TLS 1.2 without ECH")
@@ -140,8 +152,9 @@ func checkedProxy(resolve func(*http.Request) (*url.URL, error)) func(*http.Requ
 }
 
 type mtlsPool struct {
-	cert *tls.Certificate // immutable, including the signer used by every handshake on this pool
-	tr   *http.Transport
+	cert  *tls.Certificate // immutable, including the signer used by every handshake on this pool
+	tr    *http.Transport
+	owner *tokenBindingTransport
 }
 
 var errBoundRedirect = errorinfo.NonRetriableError(errors.New("redirects aren't permitted for mTLS PoP"))
@@ -242,7 +255,7 @@ func (t *tokenBindingTransport) poolFor(cert *tls.Certificate) *mtlsPool {
 	tr.TLSNextProto = nil
 	tr.Protocols = new(http.Protocols)
 	tr.Protocols.SetHTTP1(true)
-	p := &mtlsPool{tr: tr, cert: cert}
+	p := &mtlsPool{tr: tr, cert: cert, owner: t}
 	t.pools = append(t.pools, p)
 	return p
 }

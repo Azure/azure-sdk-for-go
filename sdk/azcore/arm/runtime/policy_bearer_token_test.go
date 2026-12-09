@@ -23,34 +23,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestBearerPolicy_MTLSPoPAuxiliaryTenants(t *testing.T) {
-	b := NewBearerTokenPolicy(mockCredential{}, &armpolicy.BearerTokenOptions{
-		AuxiliaryTenants: []string{"other-tenant"}, Scopes: []string{scope},
-	})
-	req, err := runtime.NewRequest(context.Background(), http.MethodGet, "https://example.com")
-	require.NoError(t, err)
-	err = b.onRequest(req, func(azpolicy.TokenRequestOptions) error {
-		req.Raw().Header.Set(shared.HeaderAuthorization, "mtls_pop "+tokenValue)
-		return nil
-	})
-	require.ErrorContains(t, err, "auxiliary tenant")
-
-	// a bearer primary token doesn't make a bound auxiliary token acceptable
-	b = NewBearerTokenPolicy(mockCredential{getTokenImpl: func(_ context.Context, opts azpolicy.TokenRequestOptions) (azcore.AccessToken, error) {
-		require.Equal(t, "other-tenant", opts.TenantID)
-		require.False(t, opts.EnableMTLSPoP, "auxiliary tokens are never requested with PoP")
-		return azcore.AccessToken{Token: tokenValue, ExpiresOn: time.Now().Add(time.Hour), BindingCertificate: &tls.Certificate{}}, nil
-	}}, &armpolicy.BearerTokenOptions{AuxiliaryTenants: []string{"other-tenant"}, Scopes: []string{scope}})
-	req, err = runtime.NewRequest(context.Background(), http.MethodGet, "https://example.com")
-	require.NoError(t, err)
-	err = b.onRequest(req, func(azpolicy.TokenRequestOptions) error {
-		req.Raw().Header.Set(shared.HeaderAuthorization, shared.BearerTokenPrefix+tokenValue)
-		return nil
-	})
-	require.ErrorContains(t, err, "auxiliary tenant")
-	require.Empty(t, req.Raw().Header.Get(headerAuxiliaryAuthorization), "a bound auxiliary token must not be sent as a bearer token")
-}
-
 func TestBearerPolicy_MTLSPoP(t *testing.T) {
 	cred := mockCredential{getTokenImpl: func(_ context.Context, opts azpolicy.TokenRequestOptions) (azcore.AccessToken, error) {
 		require.False(t, opts.EnableMTLSPoP, "ARM doesn't automatically request PoP")
@@ -63,6 +35,51 @@ func TestBearerPolicy_MTLSPoP(t *testing.T) {
 	_, err = p.Do(req)
 	// A returned bound token must be honored even when it wasn't requested.
 	require.ErrorContains(t, err, "private key")
+}
+
+func TestBearerPolicy_MTLSPoPAuxiliaryTenants(t *testing.T) {
+	for _, boundTenant := range []string{"primary", "auxiliary"} {
+		t.Run(boundTenant, func(t *testing.T) {
+			calls := map[string]int{}
+			cred := mockCredential{getTokenImpl: func(_ context.Context, opts azpolicy.TokenRequestOptions) (azcore.AccessToken, error) {
+				require.False(t, opts.EnableMTLSPoP)
+				tenant := opts.TenantID
+				if tenant == "" {
+					tenant = "primary"
+				}
+				calls[tenant]++
+				tk := azcore.AccessToken{Token: tenant, ExpiresOn: time.Now().Add(time.Hour)}
+				if tenant == boundTenant && calls[tenant] == 1 {
+					tk.BindingCertificate = &tls.Certificate{}
+				}
+				return tk, nil
+			}}
+			srv, close := mock.NewTLSServer()
+			defer close()
+			srv.SetResponse()
+			p, err := NewPipeline("test", "v1.0.0", cred, runtime.PipelineOptions{}, &armpolicy.ClientOptions{
+				ClientOptions: azpolicy.ClientOptions{Transport: srv}, AuxiliaryTenants: []string{"auxiliary"},
+			})
+			require.NoError(t, err)
+			for i := range 3 {
+				req, err := runtime.NewRequest(t.Context(), http.MethodGet, srv.URL())
+				require.NoError(t, err)
+				res, err := p.Do(req)
+				if i == 0 {
+					require.ErrorContains(t, err, "auxiliary tenant")
+					require.ErrorAs(t, err, new(errorinfo.NonRetriable))
+					require.Zero(t, srv.Requests())
+					continue
+				}
+				require.NoError(t, err)
+				require.Equal(t, shared.BearerTokenPrefix+"primary", res.Request.Header.Get(shared.HeaderAuthorization))
+				require.Equal(t, shared.BearerTokenPrefix+"auxiliary", res.Request.Header.Get(headerAuxiliaryAuthorization))
+				require.NoError(t, res.Body.Close())
+			}
+			require.Equal(t, 2, calls[boundTenant])
+			require.Equal(t, 3, calls["primary"]+calls["auxiliary"], "cache both usable bearer tokens")
+		})
+	}
 }
 
 const (

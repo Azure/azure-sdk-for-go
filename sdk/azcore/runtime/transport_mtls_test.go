@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"runtime"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -33,10 +34,13 @@ func TestDefaultTransportCanBind(t *testing.T) {
 	res, err := p.Do(req)
 	require.NoError(t, err)
 	require.NoError(t, res.Body.Close())
-	require.True(t, checked)
+	require.Equal(t, runtime.GOOS != "js", checked)
 }
 
 func TestBoundTransportPostSeeOther(t *testing.T) {
+	if runtime.GOOS == "js" {
+		t.Skip("requires a transport with SDK-controlled TLS")
+	}
 	var posts, gets atomic.Int32
 	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == http.MethodPost {

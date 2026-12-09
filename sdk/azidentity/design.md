@@ -246,8 +246,8 @@ current `CGO_ENABLED=0` toolchain configuration.
 - Have MIC and DAC consult registration and MSAL capabilities for eligible requests.
 - Apply the agreed opt-out shape and preserve configuration immutability.
 - DAC's initial IMDS availability check sends one headerless request with a
-  one-second deadline. With registration it expects a missing-header HTTP 400;
-  without registration the legacy any-response test is unchanged. Only a PoP-signaled request on Windows amd64 IMDS,
+  one-second deadline. With or without registration, an HTTP response lets
+  ordinary acquisition proceed; the availability probe does not authenticate the request. Only a PoP-signaled request on Windows amd64 IMDS,
   with registration, no opt-out, and a bindable credential transport, uses
   MSAL capability discovery under a ten-second probe deadline. Neither probe
   retries; earlier caller deadlines win. Token acquisition uses the original context.

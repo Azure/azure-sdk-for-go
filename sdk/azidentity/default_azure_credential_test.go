@@ -14,6 +14,7 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -478,7 +479,7 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 			t.Run(tc.name, func(t *testing.T) {
 				srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
 				defer close()
-				srv.SetResponse(mock.WithStatusCode(http.StatusBadRequest))
+				srv.SetResponse(mock.WithStatusCode(http.StatusServiceUnavailable))
 				c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{
 					ClientOptions: azcore.ClientOptions{Transport: srv}, DisableMTLSPoP: tc.disable, dac: true,
 				})
@@ -503,30 +504,36 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 		}
 	})
 
-	t.Run("ordinary registered probe rejects a proxy and can recover", func(t *testing.T) {
-		srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
-		defer close()
-		srv.AppendResponse(mock.WithStatusCode(http.StatusForbidden), mock.WithBody([]byte("Forbidden by proxy")))
-		srv.AppendResponse(mock.WithStatusCode(http.StatusBadRequest), mock.WithBody([]byte("Required metadata header not specified or not correct")))
-		srv.AppendResponse(mock.WithBody(accessTokenRespSuccess))
-		c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{
-			dac: true, ClientOptions: azcore.ClientOptions{Transport: srv},
+	t.Run("bearer probe and token attempts have separate budgets", func(t *testing.T) {
+		synctest.Test(t, func(t *testing.T) {
+			const tryTimeout = 250 * time.Millisecond
+			var budgets []time.Duration
+			cred, err := NewDefaultAzureCredential(&DefaultAzureCredentialOptions{ClientOptions: policy.ClientOptions{
+				Retry: policy.RetryOptions{TryTimeout: tryTimeout},
+				Transport: &mockSTS{tokenRequestCallback: func(r *http.Request) *http.Response {
+					deadline, ok := r.Context().Deadline()
+					require.True(t, ok)
+					budgets = append(budgets, time.Until(deadline))
+					switch len(budgets) {
+					case 1:
+						require.Empty(t, r.Header.Get(headerMetadata))
+						return &http.Response{StatusCode: http.StatusServiceUnavailable, Body: http.NoBody}
+					case 2:
+						require.Equal(t, "true", r.Header.Get(headerMetadata))
+						return &http.Response{StatusCode: http.StatusNotFound, Header: http.Header{"Retry-After": {"1"}}, Body: http.NoBody}
+					default:
+						require.Equal(t, "true", r.Header.Get(headerMetadata))
+						return nil
+					}
+				}},
+			}})
+			require.NoError(t, err)
+			dacManagedIdentity(t, cred).mic.attestationAvailable = func() bool { return true }
+			tk, err := cred.GetToken(t.Context(), policy.TokenRequestOptions{Scopes: []string{uuid.NewString()}})
+			assert.Equal(t, []time.Duration{imdsProbeTimeout, tryTimeout, tryTimeout}, budgets)
+			require.NoError(t, err)
+			assert.Equal(t, tokenValue, tk.Token)
 		})
-		require.NoError(t, err)
-		c.mic.attestationAvailable = func() bool { return true }
-		c.mic.keyGuardPlatform, c.mic.bindableTransport = true, true
-		tro := policy.TokenRequestOptions{Scopes: []string{uuid.NewString()}}
-		tk, err := c.GetToken(t.Context(), tro)
-		var unavailable credentialUnavailable
-		require.ErrorAs(t, err, &unavailable)
-		assert.ErrorContains(t, err, "403")
-		assert.Zero(t, tk)
-		require.Equal(t, 1, srv.Requests(), "a proxy response mustn't trigger a token request")
-		require.True(t, c.mic.probeIMDS)
-		tk, err = c.GetToken(t.Context(), tro)
-		require.NoError(t, err)
-		assert.Equal(t, tokenValue, tk.Token)
-		assert.Equal(t, 3, srv.Requests(), "ACI's missing-metadata response permits acquisition")
 	})
 
 	t.Run("attested probe", func(t *testing.T) {

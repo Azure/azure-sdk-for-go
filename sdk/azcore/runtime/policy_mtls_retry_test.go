@@ -8,7 +8,10 @@ import (
 	"crypto/tls"
 	"encoding/base64"
 	"fmt"
+	"io"
 	"net/http"
+	"os"
+	"path/filepath"
 	"sync/atomic"
 	"testing"
 	"testing/synctest"
@@ -80,10 +83,6 @@ func TestMTLSPoPCAERejection(t *testing.T) {
 					if sends == 2 {
 						res.Header.Set("Test-Binding", "rejected")
 					}
-				case 3:
-					var reconnect exported.MTLSReconnect
-					require.True(t, req.OperationValue(&reconnect))
-					require.Same(t, &certs[1], reconnect.Certificate, "reconnect the claims resend's binding, not the initial binding")
 				}
 				return res, nil
 			})
@@ -97,6 +96,52 @@ func TestMTLSPoPCAERejection(t *testing.T) {
 			require.Equal(t, 4, sends)
 		})
 	}
+}
+
+func TestMTLSPoPClaimsRetryFileBody(t *testing.T) {
+	const payload = "seekable fixture"
+	path := filepath.Join(t.TempDir(), "payload")
+	require.NoError(t, os.WriteFile(path, []byte(payload), 0600))
+	file, err := os.Open(path)
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = file.Close() })
+
+	var acquired []string
+	cred := mockCredential{getTokenImpl: func(_ context.Context, opts policy.TokenRequestOptions) (exported.AccessToken, error) {
+		acquired = append(acquired, opts.Claims)
+		return exported.AccessToken{Token: fmt.Sprint(len(acquired)), ExpiresOn: time.Now().Add(time.Hour), BindingCertificate: &tls.Certificate{}}, nil
+	}}
+	auth := NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
+		AuthorizationHandler: policy.AuthorizationHandler{OnRequest: requestMTLSPoP},
+	})
+	sends := 0
+	p := bindingRetryPipeline(t, auth, func(req *policy.Request) (*http.Response, error) {
+		sends++
+		body, err := io.ReadAll(req.Raw().Body)
+		require.NoError(t, err)
+		require.Equal(t, payload, string(body))
+		require.Equal(t, "text/plain", req.Raw().Header.Get("Content-Type"))
+		require.Equal(t, fmt.Sprintf("mtls_pop %d", sends), req.Raw().Header.Get("Authorization"))
+		res := &http.Response{Header: make(http.Header), StatusCode: http.StatusOK, Body: http.NoBody}
+		switch sends {
+		case 1:
+			res.StatusCode = http.StatusUnauthorized
+			res.Header.Set("WWW-Authenticate", `Bearer error="insufficient_claims", claims="e30="`)
+		case 2:
+			res.StatusCode = http.StatusUnauthorized
+			res.Header.Set("Test-Binding", "rejected")
+		}
+		return res, nil
+	})
+	req := bindingRetryRequest(t)
+	req.Raw().Method = http.MethodPost
+	require.NoError(t, req.SetBody(file, "text/plain"))
+	res, err := p.Do(req)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusOK, res.StatusCode)
+	require.NoError(t, res.Body.Close())
+	require.Equal(t, 3, sends)
+	require.Equal(t, []string{"", "{}", "{}"}, acquired)
 }
 
 func TestMTLSPoPAnonymousAfterBound(t *testing.T) {
@@ -125,13 +170,6 @@ func TestMTLSPoPAnonymousAfterBound(t *testing.T) {
 				var v upstreamValue
 				require.True(t, req.OperationValue(&v))
 				require.Equal(t, upstreamValue("keep"), v)
-				var reconnect exported.MTLSReconnect
-				req.OperationValue(&reconnect)
-				if tc.rejection != "" {
-					require.Same(t, cert, reconnect.Certificate)
-				} else {
-					require.Nil(t, reconnect.Certificate)
-				}
 			}
 			calls := 0
 			auth := NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{

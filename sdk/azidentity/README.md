@@ -153,19 +153,27 @@ with retries disabled, under the caller's earlier deadline if there is one. If t
 request enables PoP on Windows x64 (the integration is imported, PoP isn't
 disabled, and the credential transport can bind), the probe delegates IMDS discovery to MSAL
 under a ten-second deadline, and MSAL must detect an IMDS source. Otherwise it sends a
-single request without the `Metadata` header under a one-second deadline. With the integration
-imported, it expects HTTP 400 for the missing header (including on Azure Container Instances);
-a proxy's 403 doesn't establish availability. Without the import, the legacy probe still
-accepts any HTTP response. After the
-probe, token acquisition uses the original caller context, not the probe deadline.
+single request without the `Metadata` header under a one-second deadline. As in earlier
+releases, any HTTP response to this reachability probe lets the credential attempt token
+acquisition, even when the integration is imported. The actual token request uses the
+original caller context and its configured retries, not the probe deadline.
 Selecting only `ManagedIdentityCredential` through `AZURE_TOKEN_CREDENTIALS`
 continues to skip this initial probe. A capability probe does not retry 404 on an IMDSv1-only
 host. The IMDS token endpoint still uses its normal retry policy, including retries on 404.
+MSAL's [native KeyGuard provisioning](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/695)
+can finish after the probe context expires. The credential discards that discovery result;
+ordinary bearer probes do not provision keys.
 
-**Preview limitation:** MSAL applies a 100-second deadline to each managed identity HTTP call,
-including ordinary bearer calls. A call through the SDK pipeline includes its retries.
-A shorter caller deadline still wins. This can cut short longer retry budgets that worked with
-MSAL v1.10.1.
+**Preview limitation:** The [pinned MSAL](https://github.com/AzureAD/microsoft-authentication-library-for-go/blob/3a911b0406f6d36b3f4fb5faf442f85c6d00f771/apps/managedidentity/managedidentity.go#L758-L776)
+applies a 100-second deadline to each managed identity HTTP call, including ordinary bearer
+calls without the import or with PoP disabled. One such call includes all SDK retries and
+backoff for that HTTP request. A shorter caller deadline still wins. Increasing `TryTimeout`
+or `MaxRetries` can't extend this limit. A slow endpoint can therefore exhaust its budget
+before an attempt that would have succeeded with
+[MSAL v1.10.1](https://github.com/AzureAD/microsoft-authentication-library-for-go/blob/v1.10.1/apps/managedidentity/managedidentity.go#L703-L713).
+MSAL also [serializes cold managed identity acquisitions](https://github.com/AzureAD/microsoft-authentication-library-for-go/blob/3a911b0406f6d36b3f4fb5faf442f85c6d00f771/apps/managedidentity/managedidentity.go#L863-L888)
+across the process. A request for a different resource can reach its own deadline while
+waiting, before sending an HTTP request.
 
 Bound resource connections use TLS 1.2 with client-certificate renegotiation, over HTTP/1.1.
 Key Vault requests the client certificate after the initial TLS handshake. Go's `crypto/tls`

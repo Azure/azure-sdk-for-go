@@ -343,7 +343,7 @@ func (b *BearerTokenPolicy) authenticateAndAuthorize(req *policy.Request, claims
 
 // OnRequest may intentionally leave the request anonymous. Retry clones headers but shares operation
 // values; a CAE resend shares both. Remove only this policy's previous bound authorization, not a
-// caller's Authorization header, other policies' values, or transport's pending MTLSReconnect.
+// caller's Authorization header or other policies' values.
 // Return the rejected authorization when retrying a binding.
 func (b *BearerTokenPolicy) clearBoundAuthorization(req *policy.Request) *authorizationChallenge {
 	var prior *requestAuthorization
@@ -412,13 +412,12 @@ func (b *BearerTokenPolicy) Do(req *policy.Request) (*http.Response, error) {
 				return nil, err
 			}
 			if retry {
-				// The service rejected the token's binding. Before the retry policy resends the request,
-				// expire the PoP token and close the certificate's idle connections, so the retry gets
-				// the credential's current token and a new handshake rather than repeating this request.
+				// Retire the rejected binding even if this operation won't retry.
+				// The next send needs the current token and a new handshake.
 				var mtls exported.MTLSRequest
 				if sent != nil && req.OperationValue(&mtls) && mtls.Certificate != nil && mtls.Certificate == sent.token.BindingCertificate {
+					exported.RetireMTLSConnection(req, mtls.Certificate)
 					sent.cache.reject(sent.token)
-					req.SetOperationValue(exported.MTLSReconnect(mtls))
 					sent.retry = true
 				}
 				return res, nil

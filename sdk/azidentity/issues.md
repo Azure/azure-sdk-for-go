@@ -553,9 +553,9 @@ The timeout doesn't cover key provisioning, though: `bindingStrengthFor` calls `
 
 **Resolution:** `managedIdentityClient.discover` distinguishes availability from
 binding strength. During initial chain selection, a bearer request gets one
-headerless IMDS request under a one-second deadline. When registered, expect HTTP
-400 for the missing header (including ACI's response), not a proxy's 403. Without
-registration, retain the legacy any-response check. Neither performs key provisioning.
+headerless IMDS request under a one-second deadline. Registration does not change
+the ordinary bearer probe: an HTTP response lets acquisition proceed. The probe
+does not provision a binding key or establish that a token request will succeed.
 Only a request signaling PoP on Windows amd64 IMDS, with registration, no opt-out
 and a bindable credential transport, uses `Capabilities()` under a ten-second
 probe deadline. Both probes disable retries and respect earlier caller deadlines.

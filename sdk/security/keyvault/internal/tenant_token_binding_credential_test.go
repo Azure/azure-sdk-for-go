@@ -73,6 +73,29 @@ func TestTenantTokenBindingCredential(t *testing.T) {
 	require.True(t, want.EnableMTLSPoP, "the caller's options must not be modified")
 }
 
+func TestTenantTokenBindingCredential_DefaultTenantAcrossScopes(t *testing.T) {
+	var calls []policy.TokenRequestOptions
+	c := tenantTokenBindingCredential{credential: credentialFunc(func(_ context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
+		calls = append(calls, tro)
+		if tro.TenantID == "" && tro.EnableMTLSPoP {
+			return azcore.AccessToken{}, &authenticationTestError{message: "AADSTS3921996"}
+		}
+		return azcore.AccessToken{Token: "fixture"}, nil
+	})}
+	vault := policy.TokenRequestOptions{Scopes: []string{"https://vault.azure.net/.default"}, EnableMTLSPoP: true, EnableCAE: true}
+	hsm := policy.TokenRequestOptions{Scopes: []string{"https://managedhsm.azure.net/.default"}, EnableMTLSPoP: true, EnableCAE: true, Claims: "renewal"}
+	named := hsm
+	named.TenantID = "named"
+	for _, tro := range []policy.TokenRequestOptions{vault, hsm, named} {
+		_, err := c.GetToken(context.Background(), tro)
+		require.NoError(t, err)
+	}
+	bearerVault := vault
+	bearerVault.EnableMTLSPoP = false
+	hsm.EnableMTLSPoP = false
+	require.Equal(t, []policy.TokenRequestOptions{vault, bearerVault, hsm, named}, calls)
+}
+
 func TestTenantTokenBindingCredential_FailureClassification(t *testing.T) {
 	denied := &authenticationTestError{message: "AADSTS3921996"}
 	unavailable := &authenticationTestError{message: "not configured", unavailable: true}

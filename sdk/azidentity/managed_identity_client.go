@@ -41,9 +41,9 @@ const (
 
 const (
 	imdsProbeTimeout = time.Second
-	// attestedIMDSProbeTimeout bounds DefaultAzureCredential's probe for a PoP-eligible request.
-	// That probe uses MSAL's capability discovery, which on IMDSv2 hosts provisions the binding
-	// key and can wait up to 10 seconds for a cross-process lock on it.
+	// attestedIMDSProbeTimeout is the context deadline for a PoP-eligible DAC probe.
+	// On IMDSv2 the pinned MSAL can wait up to 10 seconds for a cross-process key lock
+	// and perform native provisioning that doesn't observe the context.
 	attestedIMDSProbeTimeout = 10 * time.Second
 	// MSAL doesn't expose whether a sub-KeyGuard result is definitive. Don't let a cache
 	// keep a bearer token for hours after IMDSv2 or the key provider recovers.
@@ -363,7 +363,12 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 func (c *managedIdentityClient) discover(parent context.Context, requestPoP bool) (managedidentity.Capabilities, error) {
 	// A 404 from the IMDSv2 probe indicates a v1-only host, not a failed token request.
 	// Give MSAL each discovery response immediately. AcquireToken uses the original context and retries.
-	ctx := policy.WithRetryOptions(parent, policy.RetryOptions{MaxRetries: -1, TryTimeout: c.clientOptions.Retry.TryTimeout})
+	retry := policy.RetryOptions{MaxRetries: -1}
+	if requestPoP {
+		retry.TryTimeout = c.clientOptions.Retry.TryTimeout
+	}
+	// The single bearer probe has its own timeout, independent of token acquisition's TryTimeout.
+	ctx := policy.WithRetryOptions(parent, retry)
 	if c.probeIMDS {
 		timeout := imdsProbeTimeout
 		if requestPoP {
@@ -384,13 +389,9 @@ func (c *managedIdentityClient) discover(parent context.Context, requestPoP bool
 		if err != nil {
 			return caps, fmt.Errorf("failed to create IMDS probe request: %s", err)
 		}
-		var resp *http.Response
-		resp, err = c.azClient.Pipeline().Do(req)
-		if err == nil && c.attestationAvailable() && resp.StatusCode != http.StatusBadRequest {
-			// As in MSAL's IMDSv1 probe, expect 400 for the missing Metadata header, not e.g. a
-			// proxy's 403. Without the integration, retain the legacy any-response availability test.
-			err = fmt.Errorf("no managed identity endpoint detected: IMDS probe returned HTTP %d", resp.StatusCode)
-		}
+		// This is the ordinary DAC reachability probe, not a token request. Any HTTP response,
+		// including a transient 503, lets acquisition proceed with its normal retries and error handling.
+		_, err = c.azClient.Pipeline().Do(req)
 	}
 	if parent.Err() != nil {
 		return caps, parent.Err()

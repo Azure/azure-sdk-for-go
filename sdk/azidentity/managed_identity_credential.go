@@ -90,7 +90,7 @@ type ManagedIdentityCredentialOptions struct {
 	// DisableMTLSPoP prevents certificate-bound token acquisition, even when requested by the caller.
 	// By default, eligible requests use attested mTLS PoP when the application imports
 	// github.com/Azure/azure-sdk-for-go/sdk/azidentity/attestation and the host supports KeyGuard.
-	// Ordinary bearer requests are unchanged.
+	// This option has no effect on ordinary bearer requests.
 	DisableMTLSPoP bool
 
 	// ID of a managed identity the credential should authenticate. Set this field to use a specific identity instead of
@@ -133,7 +133,7 @@ func NewManagedIdentityCredential(options *ManagedIdentityCredentialOptions) (*M
 // When opts.EnableMTLSPoP is true, the optional azidentity/attestation integration is imported,
 // and the host supports KeyGuard, it requests an attested certificate-bound token.
 // Otherwise it requests an ordinary bearer token. DisableMTLSPoP opts out of bound tokens.
-// Attested acquisition requires Windows with Credential Guard, IMDSv2, and the native dependencies
+// Attested acquisition requires Windows x64 with Credential Guard, IMDSv2, and the native dependencies
 // documented by the attestation package. Once selected, attestation failures aren't downgraded.
 // Callers must inspect the returned BindingCertificate to determine the required authorization
 // scheme and transport. Azure SDK pipelines handle this automatically.

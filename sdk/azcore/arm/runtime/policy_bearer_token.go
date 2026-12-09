@@ -5,6 +5,7 @@ package runtime
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/http"
 	"strings"
@@ -19,6 +20,18 @@ import (
 )
 
 const headerAuxiliaryAuthorization = "x-ms-authorization-auxiliary"
+
+// Multi-tenant ARM requests require bearer tokens in both headers. Reject an
+// unusable credential result before either the primary or an auxiliary cache stores it.
+type auxiliaryTenantCredential struct{ azcore.TokenCredential }
+
+func (c auxiliaryTenantCredential) GetToken(ctx context.Context, opts azpolicy.TokenRequestOptions) (azcore.AccessToken, error) {
+	tk, err := c.TokenCredential.GetToken(ctx, opts)
+	if err == nil && tk.BindingCertificate != nil {
+		return azcore.AccessToken{}, errors.New("mTLS PoP doesn't support auxiliary tenant authentication")
+	}
+	return tk, err
+}
 
 // acquiringResourceState holds data for an auxiliary token request
 type acquiringResourceState struct {
@@ -55,6 +68,9 @@ func NewBearerTokenPolicy(cred azcore.TokenCredential, opts *armpolicy.BearerTok
 	if opts == nil {
 		opts = &armpolicy.BearerTokenOptions{}
 	}
+	if cred != nil && len(opts.AuxiliaryTenants) > 0 {
+		cred = auxiliaryTenantCredential{cred}
+	}
 	p := &BearerTokenPolicy{cred: cred}
 	p.auxResources = make(map[string]*temporal.Resource[azcore.AccessToken, acquiringResourceState], len(opts.AuxiliaryTenants))
 	for _, t := range opts.AuxiliaryTenants {
@@ -78,9 +94,6 @@ func (b *BearerTokenPolicy) onRequest(req *azpolicy.Request, authNZ func(azpolic
 	if err != nil || len(b.auxResources) == 0 {
 		return err
 	}
-	if strings.HasPrefix(req.Raw().Header.Get(shared.HeaderAuthorization), "mtls_pop ") {
-		return fmt.Errorf("mTLS PoP doesn't support auxiliary tenant authentication")
-	}
 	// add tokens for auxiliary tenants
 	as := acquiringResourceState{
 		ctx: req.Raw().Context(),
@@ -92,9 +105,6 @@ func (b *BearerTokenPolicy) onRequest(req *azpolicy.Request, authNZ func(azpolic
 		auxTk, err := er.Get(as)
 		if err != nil {
 			return err
-		}
-		if auxTk.BindingCertificate != nil {
-			return fmt.Errorf("mTLS PoP doesn't support auxiliary tenant authentication")
 		}
 		auxTokens = append(auxTokens, fmt.Sprintf("%s%s", shared.BearerTokenPrefix, auxTk.Token))
 	}

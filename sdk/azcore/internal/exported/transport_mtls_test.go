@@ -15,6 +15,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"runtime"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -33,6 +34,9 @@ type signerHandle struct {
 
 func testTransport(t *testing.T, config *tls.Config, proxy func(*http.Request) (*url.URL, error)) *tokenBindingTransport {
 	t.Helper()
+	if runtime.GOOS == "js" {
+		t.Skip("requires a transport with SDK-controlled TLS")
+	}
 	tr := NewTokenBindingTransport(config, proxy).(*tokenBindingTransport)
 	t.Cleanup(tr.CloseIdleConnections)
 	return tr
@@ -109,6 +113,9 @@ func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { retu
 
 func TestTransportPolicyMTLSPreservesCustomRouting(t *testing.T) {
 	for _, registered := range []bool{false, true} {
+		if registered && runtime.GOOS == "js" {
+			continue // the browser Fetch path doesn't dispatch http.Transport's registered protocols
+		}
 		calls := 0
 		handler := roundTripFunc(func(r *http.Request) (*http.Response, error) {
 			calls++
@@ -189,6 +196,9 @@ func TestTransportPolicyMTLSRoute(t *testing.T) {
 }
 
 func TestTransportPolicyMTLSProxyEnvironment(t *testing.T) {
+	if runtime.GOOS == "js" {
+		t.Skip("requires native HTTP transport and subprocesses")
+	}
 	// ProxyFromEnvironment snapshots the environment on first use. Isolate this test
 	// from other tests' snapshots. No network request is made.
 	if os.Getenv("AZCORE_TEST_BINDING_PROXY") == "" {
@@ -250,6 +260,27 @@ func TestTransportPolicyMTLSClient(t *testing.T) {
 	require.ErrorAs(t, err, new(*tls.CertificateVerificationError))
 }
 
+func TestTransportPolicyMTLSKeepsNormalHTTP2(t *testing.T) {
+	// Only the certificate-scoped pool should switch to TLS 1.2 and HTTP/1.1.
+	server := httptest.NewUnstartedServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
+	server.EnableHTTP2 = true
+	server.StartTLS()
+	defer server.Close()
+	tr := testTransport(t, &tls.Config{RootCAs: server.Client().Transport.(*http.Transport).TLSClientConfig.RootCAs}, nil)
+	tp := &transportPolicy{trans: &http.Client{Transport: tr}}
+	for _, protocol := range []int{2, 1, 2} {
+		req, err := NewRequest(t.Context(), http.MethodGet, server.URL)
+		require.NoError(t, err)
+		if protocol == 1 {
+			req.SetOperationValue(MTLSRequest{Certificate: &server.TLS.Certificates[0]})
+		}
+		res, err := tp.Do(req)
+		require.NoError(t, err)
+		require.NoError(t, res.Body.Close())
+		require.Equal(t, protocol, res.ProtoMajor)
+	}
+}
+
 func TestTransportPolicyMTLSOverlappingSigners(t *testing.T) {
 	tr := testTransport(t, nil, nil)
 	a := &tls.Certificate{Certificate: [][]byte{{1}}, PrivateKey: signerHandle{handle: []byte{1}}}
@@ -291,7 +322,7 @@ func TestTransportPolicyMTLSRetiresActivePool(t *testing.T) {
 	require.True(t, req.OperationValue(&selected))
 	old := selected.Value()
 	require.NotNil(t, old)
-	req.SetOperationValue(MTLSReconnect{Certificate: cert})
+	RetireMTLSConnection(req, cert)
 	second, err := tp.Do(req)
 	require.NoError(t, err)
 	defer second.Body.Close()

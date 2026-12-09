@@ -253,8 +253,7 @@ The initial DAC probe has two paths, both without retries:
   never retried as bearer by the credential.
 - Otherwise (including ordinary bearer, no import, opt-out, and other platforms),
   DAC sends **one** IMDS availability request without the `Metadata` header, with
-  a **1-second** timeout. When registered it expects HTTP 400 for the missing header,
-  not a proxy's 403; without registration it retains the legacy any-response check.
+  a **1-second** timeout. Any HTTP response lets DAC attempt normal token acquisition.
   It does not probe binding strength.
 
 The caller's earlier deadline wins in both cases. Token acquisition uses the

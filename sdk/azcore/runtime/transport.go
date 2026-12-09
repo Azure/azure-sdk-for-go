@@ -31,6 +31,7 @@ type TokenBindingTransportOptions struct {
 // Clients sharing the returned transport share connection pools. Use pipeline policies, rather
 // than wrapping the returned RoundTripper, to add middleware while retaining binding support.
 // Other custom transports remain usable unchanged for bearer and unauthenticated requests.
+// On js/wasm the browser controls TLS, so these transports support only unbound requests.
 func NewTokenBindingTransport(options *TokenBindingTransportOptions) http.RoundTripper {
 	if options == nil {
 		options = &TokenBindingTransportOptions{}

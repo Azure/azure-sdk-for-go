@@ -55,18 +55,6 @@ func (tp *transportPolicy) Do(req *Request) (*http.Response, error) {
 		return nil, errors.New("missing transporter")
 	}
 	trans := tp.trans
-	var reconnect MTLSReconnect
-	if req.OperationValue(&reconnect) && reconnect.Certificate != nil {
-		// Operation values persist across retries. Retire the exact generation that was rejected,
-		// even when the retry now carries a different certificate (or a bearer token).
-		req.SetOperationValue(MTLSReconnect{})
-		var last weak.Pointer[mtlsPool]
-		if _, t := tp.bindingTransport(); t != nil && req.OperationValue(&last) {
-			if pool := last.Value(); pool != nil && pool.matches(reconnect.Certificate) {
-				t.retire(pool)
-			}
-		}
-	}
 	var mtls MTLSRequest
 	if req.OperationValue(&mtls) && mtls.Certificate != nil {
 		if !strings.EqualFold(req.Raw().URL.Scheme, "https") {

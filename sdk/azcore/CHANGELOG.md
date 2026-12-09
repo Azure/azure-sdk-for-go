@@ -17,6 +17,10 @@
 
 ### Breaking Changes
 
+- Applications using positional `azcore.AccessToken` or `policy.TokenRequestOptions` literals must
+  switch to keyed fields, for example `policy.TokenRequestOptions{Scopes: scopes}`. Existing keyed
+  literals do not need to specify the new token-binding fields.
+
 ### Bugs Fixed
 
 ### Other Changes

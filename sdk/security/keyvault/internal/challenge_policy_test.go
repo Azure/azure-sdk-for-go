@@ -376,6 +376,72 @@ func TestChallengePolicy_DefaultTenantWrites(t *testing.T) {
 	}
 }
 
+func TestChallengePolicy_ColdCAE(t *testing.T) {
+	const scope = "https://vault.azure.net/.default"
+	for _, tc := range []struct{ name, audience, tenant string }{
+		{"claims only", "", ""},
+		{"scoped default tenant", `, scope="` + scope + `"`, ""},
+		{"scoped named tenant", `, resource="https://vault.azure.net", authorization="https://login.example/named"`, "named"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var sends atomic.Int32
+			server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				body, err := io.ReadAll(r.Body)
+				assert.NoError(t, err)
+				if sends.Add(1) == 1 {
+					assert.Empty(t, body)
+					assert.Empty(t, r.Header.Values("Authorization"))
+					w.Header().Set("WWW-Authenticate", `Bearer error="insufficient_claims", claims="dGVzdGluZzE="`+tc.audience)
+					w.WriteHeader(http.StatusUnauthorized)
+					_, _ = io.WriteString(w, "original challenge")
+					return
+				}
+				assert.Equal(t, "body", string(body))
+				assert.Equal(t, "Bearer fixture", r.Header.Get("Authorization"))
+			}))
+			defer server.Close()
+			var acquired []string
+			cred := credentialFunc(func(_ context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
+				assert.Equal(t, []string{scope}, tro.Scopes)
+				assert.Equal(t, tc.tenant, tro.TenantID)
+				assert.True(t, tro.EnableCAE)
+				acquired = append(acquired, tro.Claims)
+				// Force renewal on the next operation even if it can reuse the token cache.
+				return azcore.AccessToken{Token: "fixture", ExpiresOn: time.Now().Add(-time.Minute)}, nil
+			})
+			pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{
+				NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: true}),
+			}}, &policy.ClientOptions{Transport: server.Client()})
+			send := func() *http.Response {
+				req, err := runtime.NewRequest(context.Background(), http.MethodPost, server.URL)
+				require.NoError(t, err)
+				require.NoError(t, req.SetBody(streaming.NopCloser(strings.NewReader("body")), "text/plain"))
+				res, err := pl.Do(req)
+				require.NoError(t, err)
+				return res
+			}
+			res := send()
+			if tc.audience == "" {
+				assert.Equal(t, http.StatusUnauthorized, res.StatusCode)
+				body, err := runtime.Payload(res)
+				require.NoError(t, err)
+				assert.Equal(t, "original challenge", string(body))
+				assert.Empty(t, acquired)
+				assert.Equal(t, int32(1), sends.Load())
+				return
+			}
+			require.Equal(t, http.StatusOK, res.StatusCode)
+			require.NoError(t, res.Body.Close())
+			require.Equal(t, []string{"testing1"}, acquired)
+			// A later operation has the learned audience, not the first operation's claims requirement.
+			res = send()
+			require.NoError(t, res.Body.Close())
+			require.Equal(t, []string{"testing1", ""}, acquired)
+			require.Equal(t, int32(3), sends.Load())
+		})
+	}
+}
+
 func TestChallengePolicy_TwoCAEChallenges(t *testing.T) {
 	srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
 	defer close()
@@ -707,6 +773,7 @@ func TestChallengePolicy_AutomaticMTLSPoP(t *testing.T) {
 					assert.Empty(t, body, "the cold challenge must not send the request body")
 					assert.Empty(t, r.TLS.PeerCertificates)
 					assert.Empty(t, r.Header.Get("Authorization"))
+					assert.Empty(t, r.Header.Values(tokenBoundAuthHeader))
 					w.Header().Set("WWW-Authenticate", kvChallenge1)
 					w.WriteHeader(http.StatusUnauthorized)
 					return
@@ -807,6 +874,7 @@ func TestChallengePolicy_BindingValidationRetry(t *testing.T) {
 	}{
 		{name: "bounded with challenge", body: markerBody, status: 401, attempts: 3, challenge: true},
 		{name: "bounded without challenge", body: markerBody, status: 401, attempts: 3},
+		{name: "unrelated numeric metadata", body: `{"error":{"details":[{"measurement":1e400}],"message":"[MtlsCnfClaimRequestDataValidationFailed]"}}`, status: 401, attempts: 3},
 		{name: "recovery", body: markerBody, status: 401, attempts: 2, challenge: true, recover: true},
 		{name: "disabled retries", body: markerBody, status: 401, attempts: 1, challenge: true, disable: true},
 		{name: "operation override", body: markerBody, status: 401, attempts: 2, challenge: true, override: true},
@@ -888,7 +956,7 @@ func TestChallengePolicy_BindingValidationRetry(t *testing.T) {
 			}
 			require.Equal(t, int32(tc.attempts), calls.Load())
 			wantAcquisitions := 1
-			if tc.status == http.StatusUnauthorized && tc.body == markerBody && !tc.bearer {
+			if tc.status == http.StatusUnauthorized && tc.attempts > 1 {
 				// each binding rejection expires the token, so every attempt acquires one, without resending
 				// the challenge
 				wantAcquisitions = tc.attempts

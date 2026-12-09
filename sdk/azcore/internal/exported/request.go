@@ -253,6 +253,7 @@ func SetBody(req *Request, body io.ReadSeekCloser, contentType string, clobberCo
 	if size == 0 {
 		// treat an empty stream the same as a nil one: assign req a nil body
 		body = nil
+		req.req.GetBody = nil // a 307/308 must not reopen a body the caller removed
 		// RFC 9110 specifies a client shouldn't set Content-Length on a request containing no content
 		// (Del is a no-op when the header has no value)
 		req.req.Header.Del(shared.HeaderContentLength)

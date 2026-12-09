@@ -12,6 +12,7 @@ import (
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azadmin/backup"
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azadmin/ekm"
@@ -43,9 +44,9 @@ func TestClientsSignalMTLSPoP(t *testing.T) {
 				srv.AppendResponse(mock.WithBody([]byte(`{}`)))
 			}
 			// the clients signal PoP only through a transport that can present a client certificate
-			options := azcore.ClientOptions{Transport: &http.Client{Transport: &http.Transport{
+			options := azcore.ClientOptions{Transport: &http.Client{Transport: runtime.NewTokenBindingTransport(&runtime.TokenBindingTransportOptions{
 				TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
-			}}}
+			})}}
 			switch name {
 			case "backup":
 				client, err := backup.NewClient(endpoint, popCredential{t}, &backup.ClientOptions{ClientOptions: options, DisableChallengeResourceVerification: true})

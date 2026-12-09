@@ -2,7 +2,10 @@
 
 Issues found while reviewing the staged mTLS PoP changes, which add support via
 [AzureAD/microsoft-authentication-library-for-go#662](https://github.com/AzureAD/microsoft-authentication-library-for-go/pull/662).
-Each entry records the problem, the evidence, a proposed resolution, and its status.
+Each entry records the original problem and its disposition. The combined candidate
+for #28184 pins public MSAL Go `3a911b0406f6` in azidentity and the smoke app
+without a local MSAL replacement. Earlier review measurements and fixture results
+describe those revisions; neither this log nor smoke instructions are live evidence for this candidate.
 
 **Status values**
 
@@ -44,10 +47,10 @@ Each entry records the problem, the evidence, a proposed resolution, and its sta
 | [AZI-4](#azi-4-unreachable-and-redundant-checks-in-gettoken) | azidentity | Unreachable and redundant checks in GetToken | P2 | Fixed |
 | [AZI-5](#azi-5-designmd-ships-in-the-module) | azidentity | design.md ships in the module | P1 | Open |
 | [AZI-6](#azi-6-attestation-module-doesnt-isolate-native-code) | azidentity | Attestation module doesn't isolate native code | — | Won't fix |
-| [AZI-7](#azi-7-transient-keyguard-failure-selects-bearer-for-the-tokens-lifetime) | azidentity | Transient KeyGuard failure selects bearer for the token's lifetime | P2 | Fixed (mitigated) |
+| [AZI-7](#azi-7-transient-keyguard-failure-selects-bearer-for-the-tokens-lifetime) | azidentity | Transient KeyGuard failure selects bearer for the token's lifetime | P2 | Fixed |
 | [AZI-8](#azi-8-retained-client-options-share-the-callers-slices) | azidentity | Retained client options share the caller's slices | P2 | Fixed |
 | [KV-1](#kv-1-tenant-denial-detection-depends-on-error-text) | keyvault | Tenant-denial detection depends on error text | — | Won't fix |
-| [KV-2](#kv-2-extra-bearer-acquisition-after-tenant-denial) | keyvault | Extra bearer acquisition after tenant denial | — | Won't fix |
+| [KV-2](#kv-2-extra-bearer-acquisition-after-tenant-denial) | keyvault | Extra bearer acquisition after tenant denial | — | Fixed |
 | [KV-3](#kv-3-empty-tenant-id-shares-one-fallback-entry) | keyvault | Empty tenant ID shares one fallback entry | P2 | Not an issue |
 | [KV-4](#kv-4-go-accepts-wrappers-that-c-rejects) | keyvault | Go accepts wrappers that C# rejects | — | By design |
 | [TEST-1](#test-1-race-detector-not-run) | all | Race detector not run | P1 | Open |
@@ -62,17 +65,59 @@ Each entry records the problem, the evidence, a proposed resolution, and its sta
 
 The modules only build together through local replacements or a temporary workspace.
 
-- [azcore/go.mod](../azcore/go.mod) replaces `sdk/internal` with `../internal`.
-- [keyvault/internal/go.mod](../security/keyvault/internal/go.mod) replaces both `azcore` and `sdk/internal`.
-- [azidentity/go.mod](go.mod) requires released `azcore v1.23.3` and `internal v1.13.0`.
-  Neither has the new APIs, so `go build ./...` fails with undefined `errorinfo` symbols.
-- [attestation/go.mod](attestation/go.mod) requires `azidentity v1.16.0-beta.1`, which hasn't been published.
+- `sdk/azcore/go.mod` replaces `sdk/internal` with `../internal`.
+- `sdk/security/keyvault/internal/go.mod` replaces both `azcore` and `sdk/internal`.
+- `sdk/azidentity/go.mod` requires released `azcore v1.23.3` and `internal v1.13.0`,
+  but builds against their local replacements. The declared floors lack the new APIs.
+- `sdk/azidentity/attestation/go.mod` requires `azidentity v1.16.0-beta.1` and replaces
+  it with the local parent. Consumers don't inherit dependency modules' replacements.
 
-**Resolution:** release in dependency order:
-`sdk/internal` → `azcore` → `azidentity` → `azidentity/attestation` and `keyvault/internal` → Key Vault clients.
-Remove each `replace` directive and bump the `require` versions at each step.
-Until then, validate with a temporary `go.work`.
-That workspace needs a `replace` for `azidentity@v1.16.0-beta.1`.
+**Consumer check (2026-12-06):** The unchanged Dependency Check builds a fresh
+main module. It does not replace either `internal` module, even when both are in
+its package list. Its build failed on `exported.ResponseClassifier` with
+`sdk/internal v1.13.0` selected. A consumer replacing only the client under test
+also failed on `internal.NewTokenBindingPolicy` in Secrets, Keys, Certificates,
+and all four Admin subpackages with `keyvault/internal v1.2.0`. Neither the
+published tags nor the checked upstream `main` (`9002405f09c1`) provide these
+contracts. Passing a checkout build with `GOWORK=off` still uses the main
+module's own `replace` directives; it does not establish consumer compatibility.
+
+**Resolution:** split the work and bump each shipping module to an available,
+verified upstream prerequisite before releasing it:
+
+1. `sdk/internal`: release `exported.ResponseClassifier` and
+   `errorinfo.AuthenticationFailure` / `AuthenticationFailureInfo` (`Unavailable`,
+   `Chained`, `Causes`). Do not raise its Core/Identity floors to unreleased versions.
+2. `azcore`: require that `sdk/internal` release; release
+   `policy.TokenRequestOptions.EnableMTLSPoP`, `azcore.AccessToken.BindingCertificate`,
+   the auth/retry classifier handling, and `runtime.NewTokenBindingTransport` /
+   `TokenBindingTransportOptions`.
+3. `azidentity` and `keyvault/internal` can now proceed independently; both need
+   matching Core and SDK internals. Identity implements the typed credential errors
+   and `azidentity/internal/attestation.Register` / `Registered`; keep the public
+   MSAL floor `v1.11.0-beta.1.0.20261116231815-3a911b0406f6` (includes reboot
+   recovery). Key Vault shared publishes `NewTokenBindingPolicy` and its
+   challenge/tenant-fallback behavior.
+4. Release the four public Key Vault clients with the new shared-policy and Core
+   floors. Secrets also needs the new Identity for its credential-chain tests.
+   Then release optional `azidentity/attestation` with the real parent Identity
+   version and matching Secrets example/test dependencies. It needn't wait on the
+   other three clients.
+
+At each step remove temporary sibling replacements from **shipping** manifests,
+tidy from the module root with `GOWORK=off`, and rerun the unchanged gate plus
+an independent consumer building the actual packages. The Admin root alone
+doesn't compile `backup`, `ekm`, `rbac`, or `settings`. Check attestation
+explicitly as well: package discovery found no version constant for it.
+
+`RetryOptions.ShouldRetry` alone cannot stop authentication-challenge resends
+or return a response-body read error. Operation values use `reflect.Type` as
+their key: two privately defined classifier types don't match. Aliases to an
+unnamed function type would match each other, but not the staged named type,
+and unrelated values of the same signature could collide. Likewise, the return
+type of `AuthenticationFailure()` must match exactly; `NonRetriable` doesn't
+describe chained or unavailable causes. Neither alternative supplies the missing
+Core fields or Key Vault policy to an external build.
 
 The Key Vault clients (azsecrets, azkeys, azcertificates, azadmin) must be released too, not just have their dependencies bumped.
 Since [AZC-4](#azc-4-response-classifier-contract-is-implicit), each enables PoP by adding `internal.NewTokenBindingPolicy()` to its pipeline, and a client without that line stays bearer-only.
@@ -98,26 +143,20 @@ As a result, every time the bearer policy acquires a token again (refresh, 401 e
 - leaves the old pool idle until eviction at 8 entries;
 - keeps the old entry's `retainedSigner`, and so a reference to the binding key, until that eviction.
 
-**Fix:** [transport_mtls.go](../azcore/internal/exported/transport_mtls.go) now keys `clients` by the leaf certificate's DER encoding (`string(cert.Certificate[0])`).
-Each cache hit stores the newly acquired `*tls.Certificate` in the entry's `atomic.Pointer`, and `GetClientCertificate` reads it.
-New handshakes therefore use the latest signer, for example a new OS key handle after the previous one was closed, while established connections stay pooled.
-MSAL's own cache key also includes the signer's pointer; azcore can't, because every acquisition returns a new `retainedSigner`.
+**Original fix:** using leaf DER as the cache key allowed certificate copies to
+reuse a connection. Replacing the pool's signer on a hit, however, could change
+the OS key handle used for a different request already in flight.
 
-- An exact byte key needs no collision argument.
-- Go's `m[string(b)]` lookup doesn't allocate, so a bound request avoids a per-request SHA-256 and allocation.
-- The cache holds at most 8 leaf copies.
+**Combined candidate:** `mtlsPool.matches` in `azcore/internal/exported/transport_mtls.go`
+keeps the signer immutable for the lifetime of the pool. It can reuse a certificate
+copy with matching handshake data and the same RSA or ECDSA private-key pointer.
+For opaque signers, including OS handles, only the same certificate instance
+reuses the pool. Rotation or a different handle gets a separate pool.
 
-A rotated certificate has different DER and still gets a new pool.
-The certificate validity check now runs before the cache lookup.
-
-**Tests** ([policy_mtls_test.go](../azcore/runtime/policy_mtls_test.go)):
-
-- New `TestMTLSPoPReacquiredCertificateReusesConnection` runs a pipeline whose credential returns a new `*tls.Certificate` on each of 3 acquisitions.
-  It asserts the server sees 1 connection; before the fix it saw 3.
-- `TestMTLSPoPTransport` now asserts that a copy shares the client and that `GetClientCertificate` then returns the copy.
-  Its rotation loop uses re-issued certificates with distinct serial numbers instead of pointer copies.
-- New `TestMTLSPoPReacquiredCertificateUsesLatestSigner`: the first acquisition's signer fails; the second returns the same certificate with a working signer, and the request must succeed.
-  Both this and the `TestMTLSPoPTransport` assertion fail when the policy keeps the first certificate.
+**Tests:** `TestMTLSPoPReacquiredCertificateReusesConnection` and
+`TestMTLSPoPReacquiredCertificateUsesLatestSigner` in `azcore/runtime/policy_mtls_test.go`
+cover reuse and replacement. `TestTransportPolicyMTLSOverlappingSigners` checks
+that simultaneous same-leaf signers cannot replace each other.
 
 ### AZC-2: Authorization scheme check scans the whole token
 
@@ -143,7 +182,7 @@ It cut at the first `unicode.IsSpace` rune so that tab-separated values still ma
 
 **Rationale:**
 
-- **The SDK's own requests can't trigger it.** `BearerTokenPolicy` records the certificate and sets the scheme and `x-ms-tokenboundauth` together on every try (bound: `mtls_pop` plus the header; bearer: `Bearer`, header deleted).
+- **The SDK's own requests can't trigger it.** `BearerTokenPolicy` records the certificate and sets the scheme; Key Vault sets or removes `x-ms-tokenboundauth` after authorization.
   The scan could only catch headers from other code: `PerRetryPolicies`, `policy.WithHTTPHeader`, or pipelines with no bearer policy.
 - **It wasn't a security boundary.** A bound token sent without its certificate still goes only to the intended server over HTTPS, and it can't be used without the private key.
   The real guarantee, that a bound token is never sent as a bearer token, comes from the bearer policy choosing the scheme from `BindingCertificate`.
@@ -160,11 +199,11 @@ Revisit if this causes confusion in practice.
 **Priority:** P2 · **Status:** Not an issue
 
 The concern was that the new auxiliary-tenant check in
-[arm/runtime/policy_bearer_token.go](../azcore/arm/runtime/policy_bearer_token.go) returns a plain `fmt.Errorf`, so the retry policy would retry a deterministic failure.
+`azcore/arm/runtime/policy_bearer_token.go` returns a plain `fmt.Errorf`, so the retry policy would retry a deterministic failure.
 This path is defensive: ARM never requests PoP, so it only triggers if a credential returns a bound token nobody asked for.
 
 **Finding:** the error is already non-retriable.
-ARM's `onRequest` is the `AuthorizationHandler.OnRequest` of azcore's `BearerTokenPolicy`, and [`BearerTokenPolicy.Do`](../azcore/runtime/policy_bearer_token.go) wraps every `OnRequest` error with `errorinfo.NonRetriableError`.
+ARM's `onRequest` is the `AuthorizationHandler.OnRequest` of azcore's `BearerTokenPolicy`, and `BearerTokenPolicy.Do` wraps every `OnRequest` error with `errorinfo.NonRetriableError`.
 
 This was verified with a temporary pipeline test, since deleted:
 
@@ -208,21 +247,20 @@ Its Key Vault policy wraps that classifier, buffers the body explicitly, and rew
 
 **Fix (D):**
 
-- **[challenge_policy.go](../security/keyvault/internal/challenge_policy.go):**
+- **`sdk/security/keyvault/internal/challenge_policy.go`:**
   - New `NewTokenBindingPolicy()` per-call policy sets the classifier operation value before the retry policy runs, so it flows downward like every other use.
   - The classifier is now a stateless `classifyTokenBindingFailure` that reads `x-ms-tokenboundauth` from `res.Request`, the request as sent, instead of capturing the per-try request.
-  - `keyVaultAuthorizer.Do` simply delegates to the bearer policy.
-  - azcore's retry and bearer policies are unchanged.
+  - The authorizer delegates authentication to the bearer policy for the operation's tenant and scope.
 - **Compatibility gate:** the challenge policy requests PoP only for requests that passed through `NewTokenBindingPolicy`. `updateTokenRequestOptions` no longer stores `EnableMTLSPoP`; a new `tokenRequestOptions` helper sets it per request.
   Go selects one `keyvault/internal` version per build, so an already-released client can end up running this module's new challenge policy.
   Such a client stays bearer-only, rather than getting PoP with a challenge resend instead of a retry.
   `NewKeyVaultChallengePolicy`'s signature is unchanged; the module is released at v1.
-  The [mtls-pop-smoke](testdata/mtls-pop-smoke) app hit exactly this case.
+  The [smoke app][smoke] hit exactly this case.
   It replaced keyvault/internal locally but built the released `azsecrets v1.5.0`, so the live run failed with "SDK didn't propagate EnableMTLSPoP to the credential".
   Its go.mod now also replaces azsecrets, and `verifyBuild` requires that, so a mismatched build fails at startup with a clear message.
   Its unit tests reproduce the failure without the replacement and pass with it.
 - **Clients:** azsecrets, azkeys, azcertificates, and azadmin's backup, ekm, rbac and settings each add `PerCall: []policy.Policy{internal.NewTokenBindingPolicy()}`, one line in each handwritten `custom_client.go`.
-- **[ResponseClassifier doc](../internal/exported/exported.go)** now states the contract:
+- **`sdk/internal/exported.ResponseClassifier`** documents the contract:
   - set it before the retry policy;
   - it may run more than once and must return quickly when it doesn't apply;
   - read the body with `runtime.Payload`;
@@ -233,11 +271,11 @@ Its Key Vault policy wraps that classifier, buffers the body explicitly, and rew
   - New `TestChallengePolicy_MTLSPoPRequiresTokenBindingPolicy` covers the gate.
   - The `EnableMTLSPoP` assertion the baseline added to `TestChallengePolicy` is removed, because that pipeline has no per-call policy.
   - Every client's `mtls_pop_test.go` passes, confirming the wiring end to end.
-- **Pre-existing bug fixed along the way:** [azadmin/mtls_pop_test.go](../security/keyvault/azadmin/mtls_pop_test.go) didn't compile. It called the beta method name `GetEkmConnection`, which was renamed to `GetConnection` before release.
+- **Pre-existing bug fixed along the way:** `azadmin/mtls_pop_test.go` didn't compile. It called the beta method name `GetEkmConnection`, which was renamed to `GetConnection` before release.
 - **Docs:**
   - the keyvault/internal CHANGELOG and README;
   - the azidentity CHANGELOG and README: "Updated Key Vault clients", not "shared authentication";
-  - [design.md](design.md).
+  - the [design record][design].
 
 **Follow-up (optional):** a public response classifier on `policy.Request` (option A), matching C#, is a reasonable future feature on its own merits; it isn't required for this work.
 The retry policy could also call the classifier only for error responses, as C# does; that wasn't done here.
@@ -254,12 +292,12 @@ It was treated as a transient service-side condition, and C# behaves the same wa
 
 **Why it changed:** Vinay confirmed the C# behavior on #28119 and pointed out that both share a flaw. If the cause persists, for example a TLS-inspecting proxy that drops the client certificate, the retries only add latency. .NET will make the same change.
 
-**Fix:** when the classifier returns true, [policy_bearer_token.go](../azcore/runtime/policy_bearer_token.go)'s `handleChallenge` now:
-- expires `mtlsResource`, so the retry calls the credential again. MSAL usually returns its cached token, so this is cheap, but a rotated token or certificate is picked up.
-- sets a new `exported.MTLSReconnect` operation value naming the rejected certificate. `transportPolicy` handles it once, before it next sends the request, by closing that certificate's idle connections, so the retry makes a new handshake.
+**Fix:** when the classifier recognizes a rejected binding, `BearerTokenPolicy.handleChallenge` in `azcore/runtime/policy_bearer_token.go`:
+- expires the cache entry that authorized the rejected request, not a newer entry. The retry can pick up a rotated token or certificate.
+- sets `exported.MTLSReconnect` naming the rejected certificate. Before the next send, `transportPolicy` retires the matching pool that actually sent that request, so a replacement generation is not closed by a late rejection.
 
 The close has to happen at send time, not in `handleChallenge`: the rejected response is still being read then, so its connection isn't idle yet. The retry policy drains the response before its delay, which returns the connection to the pool.
-The certificate's transport is shared process-wide ([AZC-6](#azc-6-bound-connection-pools-arent-shared-across-clients)), so other clients' idle connections for that certificate close too. They reconnect on their next request.
+Other clients sharing that [binding transport](#azc-6-bound-connection-pools-arent-shared-across-clients) also stop using the retired pool.
 Retries remain bounded by the retry policy; the alternative of capping binding retries at one wasn't needed.
 
 **Tests:** `TestMTLSPoPBindingRejectionReconnects` (azcore) counts new TLS connections and acquisitions; both are 1 instead of 2 without the fix. The Key Vault retry tests now expect one acquisition per binding-rejected attempt.
@@ -279,42 +317,38 @@ The cost:
 
 The cache had been per pipeline since `mtlsPolicy` was introduced; [AZC-8](#azc-8-mtlspolicy-acts-as-a-transport-selector) didn't change this.
 
-**Fix:** [transport_mtls.go](../azcore/internal/exported/transport_mtls.go) replaces the per-pipeline cache with a process-wide cache of certificate-scoped *transports* (`mtlsTransports`). The connection pool lives in the transport, not the `http.Client`, so only the transport is shared.
+**Original fix:** a process-wide weak-key cache shared derived transports across
+pipelines using the same base. That design required runtime cleanup and assumed a
+caller-supplied `*http.Transport` could be cloned without losing routing behavior.
 
-- **Key:** the base `*http.Transport`, held as a `weak.Pointer`, and then the leaf certificate's DER encoding, as in [AZC-1](#azc-1-mtls-client-cache-is-keyed-by-certificate-pointer).
-  Pipelines whose clients share a base transport share each certificate's pool, even when their `http.Client` settings differ.
-  Different base transports never share connections, because a derived transport inherits its base's proxy, dialer, and TLS trust.
-- **Lifetime:** when the first transport is derived from a base, `runtime.AddCleanup` registers a cleanup on the base. After the base is collected, the cleanup removes its entries and closes their idle connections.
-  The derived transport must not reference its base, or the base would never be collected. `Clone` copies only configuration, and `TLSNextProto` is replaced.
-  A caller-supplied hook, such as a `DialContext` closure that captures its own transport, would keep the base alive; the per-base bound still limits what's retained.
-  Linker-allocated bases, such as `http.DefaultTransport`, are never collected, which is correct because they live for the whole process.
-- **Bound and eviction:** still 8 certificates per base transport, but eviction now removes the least recently used entry rather than an arbitrary one, since one pipeline's rotation can now evict another's certificate.
-- **Per request:** `clientFor` builds a small `http.Client` wrapper for each bound request, preserving the pipeline's `Timeout` and `Jar` and rejecting redirects.
-  The wrapper isn't cached, so after an eviction no pipeline keeps a transport the cache no longer manages.
-  `transportPolicy` no longer has cache fields.
-- **Pay for play:** only `clientFor` reaches the cache, and only for a request whose `MTLSRequest.Certificate` is non-nil. Without bound tokens the cache is never initialized, and nothing is registered with the runtime.
-- **Unchanged:** the certificate and transport validation, the TLS configuration of derived transports, keying by leaf DER, and presenting the most recently acquired copy of a certificate.
+**Combined candidate:** the SDK-owned `tokenBindingTransport` owns its pools.
+Clients using the default transport share its pools. For custom TLS or proxy
+settings, clients share pools only when they share the transport returned by
+`runtime.NewTokenBindingTransport`; separate transports never share connections.
 
-**Tests** ([transport_mtls_test.go](../azcore/internal/exported/transport_mtls_test.go)):
+- A transport keeps at most eight pools, evicting the least recently used.
+  [Certificate and signer identity](#azc-1-mtls-client-cache-is-keyed-by-certificate-pointer) determines reuse.
+- `transportPolicy.clientFor` copies the `http.Client` for a bound send, retaining
+  its timeout and cookie jar but rejecting redirects. Ordinary sends use the
+  original client. No global cache or GC callback is needed.
+- `TestTransportPolicyMTLSClient`, `TestTransportPolicyMTLSOverlappingSigners`,
+  and `TestTransportPolicyMTLSRetiresActivePool` in `azcore/internal/exported/transport_mtls_test.go`
+  cover pool identity and retirement.
 
-- `TestTransportPolicyMTLSClient` compares transports rather than clients. Its rotation loop now keeps the original certificate in use, and asserts that the original survives and that the oldest rotations are the ones evicted.
-- New `TestTransportPolicyMTLSSharedAcrossPipelines`: two pipelines over one base transport, with different `http.Client` values, make one authenticated connection, and a third pipeline over a cloned base makes its own.
-  It fails if the cache key isn't shared.
-- New `TestTransportPolicyMTLSReleasesCollectedBase`: once a base transport is unreachable, `runtime.GC` leads to its entries being removed (stable across 50 runs).
-
-All of azcore, keyvault/internal, and azkeys/azcertificates `TestClientSignalsMTLSPoP` pass against local azcore. azsecrets `TestClientMTLSPoP` passes for `bound` and `bearer`. Its `tenant fallback` and `tenant transition` subtests fail identically without this change: the temporary module file used released azidentity, because the local MSAL checkout lacks the mTLS API.
+At the original review, the azsecrets tenant subtests could not validate the
+combined changes: the test module selected released azidentity. That was a
+dependency mismatch, not a result for the candidate's pinned MSAL.
 The race detector wasn't run; see [TEST-1](#test-1-race-detector-not-run).
 
 ### AZC-7: Separate bearer and PoP token caches
 
 **Priority:** — · **Status:** By design
 
-`BearerTokenPolicy` now has both `mainResource` and `mtlsResource`
-([policy_bearer_token.go](../azcore/runtime/policy_bearer_token.go#L100)).
+`BearerTokenPolicy` has separate `mainResource` and `mtlsResource` caches in `azcore/runtime/policy_bearer_token.go`.
 
 **Reason:** `EnableMTLSPoP=false` means the caller can't accept a bound token.
 With a single cache, a handler that sets the flag per request could be given a cached bound token on a request that must stay bearer.
-The separation upholds the public contract. Its cost is covered in [KV-2](#kv-2-extra-bearer-acquisition-after-tenant-denial).
+The separation upholds the public contract. [KV-2](#kv-2-extra-bearer-acquisition-after-tenant-denial) explains how Key Vault retains the fallback bearer in the requesting cache.
 
 ### AZC-8: mtlsPolicy acts as a transport selector
 
@@ -340,21 +374,19 @@ The policy costs a few tens of nanoseconds per request when no certificate is pr
 
 **Fix: the selection is folded into `transportPolicy`**, so one place chooses each request's client.
 
-- **[pipeline.go](../azcore/internal/exported/pipeline.go):** `transportPolicy` is now a pointer type holding the base transport and, until [AZC-6](#azc-6-bound-connection-pools-arent-shared-across-clients) moved it to a process-wide cache, the certificate client cache.
+- **`azcore/internal/exported/pipeline.go`:** `transportPolicy` holds the pipeline's transport. [AZC-6](#azc-6-bound-connection-pools-arent-shared-across-clients) describes where its certificate pools live.
   `Do` reads the `MTLSRequest` operation value:
   - with no certificate, it uses the base transport;
   - with one, it requires HTTPS and uses that certificate's client.
 
   Bound requests now also get the "received nil response" check, which the separate policy skipped.
-- **[transport_mtls.go](../azcore/internal/exported/transport_mtls.go):** new file holding the `MTLSRequest` operation value type (set by the bearer policy), the `mtlsClient` cache entry (since AZC-6, `mtlsTransport`), and `transportPolicy.clientFor`.
-  The latter is the former `mtlsPolicy.client`, unchanged apart from using the already-defaulted pipeline transport as its base.
+- **`azcore/internal/exported/transport_mtls.go`:** defines the `MTLSRequest` operation value set by the bearer policy, `mtlsPool`, and `transportPolicy.clientFor`.
 - **runtime:** `policy_mtls.go` is deleted, `NewPipeline` no longer adds a separate policy, and the bearer policy sets `exported.MTLSRequest`.
 - **Placement:** the code went into `azcore/internal/exported` rather than a new internal package, to keep client selection with `transportPolicy`.
-- **Tests:** the four tests that call the cache directly moved to [transport_mtls_test.go](../azcore/internal/exported/transport_mtls_test.go): derivation and caching, unsupported configurations and HTTPS, redirects, and server trust.
-  The pipeline-level tests stay in [policy_mtls_test.go](../azcore/runtime/policy_mtls_test.go) as regression coverage, unchanged.
+- **Tests:** direct transport checks moved to `azcore/internal/exported/transport_mtls_test.go`. Pipeline-level tests remain in `azcore/runtime/policy_mtls_test.go`.
   All of azcore, keyvault/internal, the Key Vault clients' PoP tests, azidentity, attestation, and the smoke app pass.
 
-No public API changed.
+Moving policy selection did not itself change public API. Customizing the resource transport is covered by [AZC-13](#azc-13-wrapped-transports-fail-pop-requests).
 
 ### AZC-9: x-ms-tokenboundauth is set in azcore rather than per service
 
@@ -372,17 +404,17 @@ Go's ARM pipeline would have sent the header with a bound token nobody asked for
 
 **Fix (C# parity):**
 
-- **[policy_bearer_token.go](../azcore/runtime/policy_bearer_token.go):** no longer sets or deletes the header. It chooses only the `mtls_pop`/`Bearer` scheme and records the certificate.
-- **[challenge_policy.go](../security/keyvault/internal/challenge_policy.go):**
-  - A new `authorizeWith` helper wraps `authNZ` in both `authorize` and `authorizeOnChallenge`. After a successful authorization it sets the header for `mtls_pop ` authorization and deletes it otherwise.
+- **`azcore/runtime/policy_bearer_token.go`:** no longer sets or deletes the header. It chooses only the `mtls_pop`/`Bearer` scheme and records the certificate.
+- **`sdk/security/keyvault/internal/challenge_policy.go`:**
+  - `authorizeWith` wraps `authNZ`. After a successful authorization it sets the header for `mtls_pop ` authorization and deletes it otherwise.
   - This covers every authorization, including CAE: azcore's CAE path calls the handler's `OnRequest`.
   - The header name is now a `tokenBoundAuthHeader` constant shared with `classifyTokenBindingFailure`.
 - **Tests:**
-  - [policy_mtls_test.go](../azcore/runtime/policy_mtls_test.go): the bound-path assertions are removed, and one now asserts azcore does *not* set the header. The stale-header setup is removed, since clearing is no longer azcore's job.
+  - `azcore/runtime/policy_mtls_test.go`: the bound-path assertions are removed, and one now asserts azcore does *not* set the header. The stale-header setup is removed, since clearing is no longer azcore's job.
   - `TestChallengePolicy_AutomaticMTLSPoP` starts each request with a stale header, and checks it's replaced with `true` for bound tokens and removed for bearer tokens. Disabling the delete makes this test fail.
   - The azsecrets "tenant transition" test still covers clearing within one request (a bound attempt, then a bearer resend after a challenge).
   - The smoke app's `TestAutomaticPipeline` builds a plain azcore pipeline, so it now asserts the header is absent. Its live checks run through azsecrets, or set the header manually in `resourceGET`, and are unaffected.
-- **Docs:** the [keyvault/internal README](../security/keyvault/internal/README.md) and [design.md](design.md).
+- **Docs:** the [Key Vault shared policy][kv-policy] and the [design record][design].
 
 **Compatibility:** the new keyvault/internal already requires the new azcore. Released keyvault/internal versions never request PoP, so they behave the same with an azcore that no longer sets the header.
 
@@ -396,7 +428,7 @@ A credential returning a bearer primary token and a bound auxiliary token got pa
 
 ARM never requests PoP for auxiliary tokens, so this needs a credential that returns a bound token nobody asked for. azcore's contract is that authorization follows the returned token, as for the primary token (see [AZC-3](#azc-3-arm-auxiliary-tenant-error-is-retriable)).
 
-**Fix ([arm/runtime/policy_bearer_token.go](../azcore/arm/runtime/policy_bearer_token.go)):** a non-nil `BindingCertificate` on any auxiliary token fails with the same error as a bound primary token, before the request is sent.
+**Fix (`azcore/arm/runtime/policy_bearer_token.go`):** a non-nil `BindingCertificate` on any auxiliary token fails with the same error as a bound primary token, before the request is sent.
 It's non-retriable for the same reason as AZC-3.
 `TestBearerPolicy_MTLSPoPAuxiliaryTenants` now also covers a bearer primary token with a bound auxiliary token, and asserts the auxiliary header isn't set. It fails without the fix.
 
@@ -409,7 +441,7 @@ Found by Copilot code review on #28119.
 `Leaf` is optional. A credential returning only the DER chain skipped both checks, so a token whose certificate expired first stayed cached and failed every handshake until the token expired.
 MSAL always sets `Leaf` (`copyBindingCertificate`), so this affected only custom credentials.
 
-**Fix ([runtime/policy_bearer_token.go](../azcore/runtime/policy_bearer_token.go)):**
+**Fix (`azcore/runtime/policy_bearer_token.go`):**
 
 - A new `bindingCertificateNotAfter` uses `Leaf` when set and otherwise parses the leaf DER. It never modifies the caller's certificate.
   An unparseable leaf is ignored there; the handshake fails on its own, as before.
@@ -429,29 +461,35 @@ azcore's default transport sets a 90-second timeout, so the default configuratio
 **Considered and rejected: tracking in-flight requests**, as the review suggested, and retiring an evicted transport after its last response body finishes.
 net/http doesn't guarantee the connection is back in the pool by then. When a body is closed before EOF, `persistConn.readLoop` unblocks the caller's `Close`, then drains the rest of the body and returns the connection to the pool (`transport.go`, `errClosedEarly` case). So a close hook can run before the connection it's meant to close is idle.
 
-**Fix ([transport_mtls.go](../azcore/internal/exported/transport_mtls.go)):** a derived transport whose base has no idle timeout gets one (`mtlsIdleConnTimeout`, 90 seconds, matching azcore's default). A caller's own positive timeout is kept.
-Connections an evicted transport opens therefore close within the timeout once idle, after which the transport and certificate can be collected.
-**Test:** `TestTransportPolicyMTLSEvictedDuringRequest` gets a client, evicts its transport, sends a request through it, and asserts the server sees the connection close. It shortens the timeout to 50 ms. Without the fix the connection never closes; the test passed 20 runs in a row.
+**Fix:** bound pools in `azcore/internal/exported/transport_mtls.go` now derive
+only from the SDK-owned transport, which has a finite idle timeout. Eviction or
+retirement closes idle connections immediately; connections still in use do not
+remain open indefinitely after they become idle. `TestTransportPolicyMTLSRetiresActivePool`
+exercises retirement while a request is in flight.
 
 ### AZC-13: Wrapped transports fail PoP requests
 
 **Priority:** P1 · **Status:** Fixed
 
 Raised by Vinay on #28119 (blocking).
-Wrapping an `http.RoundTripper` or `Transporter` is idiomatic Go (otelhttp, logging, retries), but only a bare `*http.Client` over a standard `*http.Transport` can present a binding certificate.
-With any other transport, PoP requests failed in two places:
+Wrapping an `http.RoundTripper` or `Transporter` is idiomatic Go (otelhttp, logging, retries).
+The original implementation tried to derive a bound client from a caller-supplied `*http.Transport`. Wrappers could fail in two places:
 - **Managed identity acquisition:** `NewMtlsClient` returned an error when the credential's `ClientOptions.Transport` wasn't an `*http.Client`.
 - **Service requests:** `BearerTokenPolicy` requested PoP regardless of the pipeline's transport. When the credential returned a bound token, `transportPolicy` failed the request with a non-retriable error.
 
 Because importing `azidentity/attestation` activates PoP process-wide ([AZI-3](#azi-3-attestation-activation-is-process-wide)), a dependency's import could break an application that worked before.
 
 **Fix:** request PoP only when binding can work, so these configurations get bearer tokens, as they would without PoP support.
-- **azcore ([pipeline.go](../azcore/internal/exported/pipeline.go), [transport_mtls.go](../azcore/internal/exported/transport_mtls.go)):** `NewPipeline` evaluates the transport once with `bindableTransport` and records the result on `transportPolicy`.
-  The new `exported.CanBind(req)` reads it from the request's last policy, which is always `transportPolicy`, and also requires an HTTPS URL.
-  `clientFor` uses the same `bindableTransport`, so the gate and the transport can't disagree.
-  `BearerTokenPolicy` clears `EnableMTLSPoP` before acquisition when `CanBind` is false.
-  The plan had a first policy record the result as an operation value. Reading the terminal policy avoids that per-request cost.
-- **azidentity ([managed_identity_client.go](managed_identity_client.go)):** `mtlsTransportSupported` mirrors MSAL's requirements for its IMDSv2 mTLS client: a nil transport, or an `*http.Client` whose `Transport` is nil or an `*http.Transport` without custom TLS dialing.
+- **Resource client (azcore):** use the default SDK transport or set `ClientOptions.Transport`
+  to an `*http.Client` whose `Transport` is `runtime.NewTokenBindingTransport(options)`.
+  The factory supports custom TLS and proxy settings without cloning a caller's
+  transport or bypassing its routing. Use pipeline policies for middleware rather
+  than wrapping the returned round tripper. A plain `*http.Client` or `*http.Transport`
+  supplied by the caller does not opt in. `exported.CanBind(req)` checks the HTTPS
+  request, transport and proxy route before acquisition. If they cannot bind,
+  `BearerTokenPolicy` clears `EnableMTLSPoP`. A route that becomes incompatible
+  at send time fails rather than sending a bound token as bearer.
+- **Credential (azidentity):** `mtlsTransportSupported` in `managed_identity_client.go` mirrors MSAL's requirements for its IMDSv2 mTLS client: a nil transport, or an `*http.Client` whose `Transport` is nil or an `*http.Transport` without custom TLS dialing.
   It doesn't share azcore's check because MSAL permits TLS 1.3 for that request.
   When it's false, PoP isn't selected, and DAC's probe skips MSAL discovery ([AZI-1](#azi-1-dac-imds-probe-performs-binding-strength-discovery)).
   If the request asked for PoP and attestation is imported, the credential logs an `EventAuthentication` message explaining why it didn't request PoP.
@@ -461,17 +499,18 @@ Because importing `azidentity/attestation` activates PoP process-wide ([AZI-3](#
 
 This deliberately differs from C#, whose transport-update path doesn't request a bearer token when a custom transport can't accept the certificate.
 It isn't a fallback after a failure: the policy doesn't request PoP at all, so no bound token is ever presented as bearer.
-Vinay's alternative, an extension point that lets a wrapper expose its underlying `*http.Transport`, can be added later without changing this behavior.
+Exposing a wrapper's underlying `*http.Transport` would not preserve custom routing;
+the SDK-owned factory avoids that assumption.
 
 **Decision: no strict mode.** An application that imports attestation but uses a transport that can't bind gets bearer tokens, and only the logs say why.
 That matches other cases where PoP isn't possible, such as hosts without KeyGuard, and Go can't distinguish an intentional import from a transitive one.
 The README states that importing the integration permits PoP rather than requiring it. Revisit an opt-in "require PoP" option if customers ask for enforcement.
 
 **Tests:**
-- azcore: `TestCanBind`, plus `CanBind` assertions in `TestTransportPolicyMTLSUnsupportedConfiguration` for every unsupported transport; `TestMTLSPoPCustomTransport` checks the credential sees no PoP request and the request succeeds with bearer.
+- azcore: `TestCanBind` checks transport and TLS eligibility; `TestTransportPolicyMTLSPreservesCustomRouting` covers caller routing. `TestMTLSPoPCustomTransport` checks that the credential sees no PoP request and the request succeeds with bearer.
 - azidentity: `TestMTLSTransportSupported`, an "unbindable transport" case in `TestManagedIdentityCredential_Attestation`, and a "transport can't bind" case in the DAC probe regression test.
 - attestation (imported): "transport can't bind" for the credential, and "Key Vault transport can't bind" for the service client, both end to end.
-- Tests that relied on `mock.Server` to exercise PoP now use bindable `*http.Client` transports, so they don't pass for the wrong reason.
+- Resource tests exercising PoP use the default binding transport or an `*http.Client` configured with the factory.
 
 ### AZC-14: Bound connections depend on TLS 1.2 renegotiation
 
@@ -479,14 +518,14 @@ The README states that importing the integration permits PoP rather than requiri
 
 Raised by Vinay on #28119.
 Key Vault requests the client certificate after the initial handshake. Go's `crypto/tls` can respond only through TLS 1.2 renegotiation: its TLS 1.3 client answers a post-handshake `CertificateRequest` with an `unexpected_message` alert (`handlePostHandshakeMessage` in `crypto/tls/conn.go`), and renegotiation isn't defined in TLS 1.3.
-So `newMTLSTransport` pins bound connections to TLS 1.2 with `RenegotiateOnceAsClient`, and to HTTP/1.1, because HTTP/2 forbids renegotiation (RFC 9113, section 9.2.1).
+So `tokenBindingTransport.poolFor` pins bound connections to TLS 1.2 with `RenegotiateOnceAsClient`, and to HTTP/1.1, because HTTP/2 forbids renegotiation (RFC 9113, section 9.2.1).
 Consequences:
 - A base transport whose TLS config requires TLS 1.3 can't bind. Since [AZC-13](#azc-13-wrapped-transports-fail-pop-requests), such pipelines get bearer tokens instead of failing.
 - Bound traffic doesn't use HTTP/2. Bearer and unauthenticated requests keep the base transport's TLS and HTTP versions.
 - Go PoP depends on Key Vault's front end continuing to allow TLS 1.2 renegotiation.
 
-**Done:** the rationale is now documented in `newMTLSTransport`, the azidentity README, and `policy.ClientOptions.Transport`. That last doc comment also still described the pre-AZC-13 "fail explicitly" behavior, and is fixed.
-**Live check:** the [smoke app](testdata/mtls-pop-smoke/README.md) reads a secret through the SDK with a bound token, so it fails if Key Vault stops renegotiating. It runs on demand on KeyGuard hardware, not in CI.
+**Done:** the rationale is documented alongside the bound TLS configuration and in the azidentity README. `policy.ClientOptions.Transport` distinguishes ordinary custom transports from binding-capable ones.
+**On-demand live check:** the [smoke app][smoke] reads a secret through the SDK with a bound token, so it fails if Key Vault stops renegotiating. Running it requires KeyGuard hardware; the instructions are not a run result.
 **Remaining (human):** confirm with the Key Vault team that TLS 1.2 renegotiation will stay supported, and ask whether TLS 1.3 post-handshake authentication is planned. If Go adds post-handshake authentication to `crypto/tls`, bound connections can allow TLS 1.3.
 
 ---
@@ -495,37 +534,38 @@ Consequences:
 
 ### AZI-1: DAC IMDS probe performs binding-strength discovery
 
-**Priority:** P1 · **Status:** Fixed (MSAL discovery only when PoP is possible)
+**Priority:** P1 · **Status:** Fixed (capability discovery only for eligible PoP requests)
 
-`DefaultAzureCredential`'s first IMDS probe now calls MSAL's `Capabilities()`
-([managed_identity_client.go](managed_identity_client.go#L244)).
-It does so even when `azidentity/attestation` isn't imported, where only `Source` is used.
+The initial implementation called MSAL's `Capabilities()` for DAC's first IMDS
+probe, even without the attestation import, when only source availability mattered.
 
 Discovery also works out the binding strength. What that costs depends on the host:
 
-| Host | Before | Now (no attestation import) |
+| Host | Original availability probe | Unconditional capability probe (superseded) |
 |---|---|---|
 | IMDSv1-only VM | 1 request | 3 requests: IMDSv2 probe, IMDSv1 probe, compute metadata |
 | IMDSv2 Windows VM | 1 request | IMDSv2 probe, then creates and persists a KeyGuard CNG key |
 | IMDSv2 Linux VM | 1 request | IMDSv2 probe; the key provider fails immediately |
 
-All of this runs under the same 1-second `imdsProbeTimeout`.
+That discovery ran under the same 1-second `imdsProbeTimeout`.
 A timeout makes DAC skip managed identity and move to the next credential.
 The timeout doesn't cover key provisioning, though: `bindingStrengthFor` calls `getOrCreateKey`, which takes no context and can wait up to `bindingKeyLockTimeout` (10 seconds) for the cross-process key lock, plus the time to create the VBS key. So on an IMDSv2 Windows host the probe can block for well over a second. `Capabilities` then sees the expired context, returns an error, and caches nothing, so DAC reports a working managed identity as unavailable, and the key has been created anyway.
 
-**Decision:** rely on `Capabilities()`, which MSAL documents as intended for credential chains.
-Ask the MSAL owners for an option to discover only the source and skip the binding-strength work, and for key provisioning to honor the context's deadline.
-If they add it, use it when attestation isn't registered.
-Tracked in [AzureAD/microsoft-authentication-library-for-go#695](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/695).
-Copilot code review raised this again on #28119 (source-only discovery for the probe, plus the deadline gap above); the decision is unchanged. A regression test for DAC without the import on an IMDSv2-capable host should come with the fix.
+**Resolution:** `managedIdentityClient.discover` distinguishes availability from
+binding strength. During initial chain selection, a bearer request gets one
+headerless IMDS request under a one-second deadline. When registered, expect HTTP
+400 for the missing header (including ACI's response), not a proxy's 403. Without
+registration, retain the legacy any-response check. Neither performs key provisioning.
+Only a request signaling PoP on Windows amd64 IMDS, with registration, no opt-out
+and a bindable credential transport, uses `Capabilities()` under a ten-second
+probe deadline. Both probes disable retries and respect earlier caller deadlines.
+Token acquisition uses the original context. Selecting MIC alone in DAC skips
+the availability probe.
 
-**Resolution:** Vinay raised it on #28119 as well, so we fixed it in azidentity without waiting for MSAL.
-The probe uses MSAL discovery only when the credential could select PoP, meaning attestation is registered and `DisableMTLSPoP` isn't set.
-Otherwise DAC sends the original probe: a single header-less request through the azcore pipeline, with retries disabled, under the 1-second `imdsProbeTimeout`, that accepts any response (including ACI's 400).
-The attested probe runs under `attestedIMDSProbeTimeout` (10 seconds), which covers MSAL's `bindingKeyLockTimeout` in the common case.
-In the worst case it's still shorter than the lock wait plus key creation, so the deadline gap remains for attested DAC only.
-The regression test `TestDefaultAzureCredential_IMDS/probe_doesn't_discover_capabilities_without_PoP` fails if discovery runs without the import or with the opt-out.
-AzureAD/microsoft-authentication-library-for-go#695 stays open for source-only discovery and a context-aware key lock.
+`TestDefaultAzureCredential_IMDS` covers ordinary requests with the import, absent
+registration, opt-out, an unbindable transport, and an unsupported platform.
+[MSAL issue #695](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/695)
+records the separate request for source-only discovery and context-aware key provisioning.
 
 ### AZI-2: Error unwrapping is a new public behavior
 
@@ -552,22 +592,22 @@ Applications never needed it.
 
 **Fix:** a single `AuthenticationFailure` method, following the same pattern as the existing `NonRetriable` marker.
 
-- **[sdk/internal/errorinfo](../internal/errorinfo/errorinfo.go):**
+- **`sdk/internal/errorinfo`:**
   - The `AuthenticationFailure` interface and the `AuthenticationFailureInfo{Unavailable, Chained, Causes}` struct replace the `AuthenticationError` interface and three sentinel errors.
   - The struct allows fields to be added later. Each field's zero value means "no" or "unknown", so a mismatched module version is safe.
   - Go's `internal` import rule (verified) keeps applications from naming the type or the interface.
-- **[errors.go](errors.go):**
+- **`sdk/azidentity/errors.go`:**
   - `AuthenticationFailedError` and `credentialUnavailableError` implement `AuthenticationFailure()`, documented as being for Azure SDK modules and not covered by compatibility guarantees.
   - `Is` and `Unwrap` are removed, so `errors.Is` and `errors.As` behave exactly as in 1.15.0.
   - `AuthenticationRequiredError` gets the method through embedding, as it does `NonRetriable`.
-- **[chained_token_credential.go](chained_token_credential.go):** the extra `errors.As(err, &authFailedErr)` stop condition is reverted. It only existed because of `Unwrap`.
-- **[tenant_token_binding_credential.go](../security/keyvault/internal/tenant_token_binding_credential.go):**
+- **`sdk/azidentity/chained_token_credential.go`:** the extra `errors.As(err, &authFailedErr)` stop condition is reverted. It only existed because of `Unwrap`.
+- **`sdk/security/keyvault/internal/tenant_token_binding_credential.go`:**
   - The classifier type-asserts each node it visits to `errorinfo.AuthenticationFailure` and reads the info struct; the classification rules are unchanged.
   - `errors.Is` can't see causes any more, so cancellation is checked on each node visited.
 - **Changelogs:**
   - azidentity drops the unwrapping bullet and notes the SDK-only method under Other Changes.
   - sdk/internal describes the new `errorinfo` types.
-  - [design.md](design.md) is updated to match.
+  - The [design record][design] describes the same contract.
 - **Tests:**
   - `TestAuthenticationFailedErrorFromMSAL` and `TestChainedTokenCredential_AuthenticationFailure`, covering nested chains and all-unavailable chains, check the info returned and that causes are *not* reachable through `errors.Is`.
   - They replace the three unwrapping tests.
@@ -583,22 +623,23 @@ Applications never needed it.
 
 **Priority:** P2 · **Status:** Fixed (documented)
 
-Importing `azidentity/attestation` anywhere in the build turns on attested PoP for every managed identity credential in the process, even when the import is indirect.
-`ManagedIdentityCredentialOptions.DisableMTLSPoP` is the only way to opt out, and it's per credential.
-(Since review of #28119, `DefaultAzureCredentialOptions.DisableMTLSPoP` also opts out DAC's managed identity credential.)
-A library that imports attestation forces the behavior on every app that depends on it.
+Importing `azidentity/attestation` anywhere in the build permits attested PoP
+process-wide; it does not require PoP. MIC and DAC each have a per-credential
+`DisableMTLSPoP` option. A library's transitive import changes what eligible
+requests can do in every app that depends on it.
 
 **Decision:** accept the design and add guidance.
 A stray activation only affects requests that meet all of these:
 
 - the request comes from a managed identity credential that hasn't opted out;
 - a service policy signals PoP for it (today only updated Key Vault clients);
-- the host reports KeyGuard binding.
+- the resource route and credential transport can bind;
+- the process runs on Windows amd64 and IMDS discovery reports KeyGuard binding.
 
 Everything else stays bearer.
 A requirement in `go.mod` alone doesn't activate the integration; the package must be imported.
 
-**Fix:** the [package doc](attestation/attestation.go) and [README](attestation/README.md) now say that importing the package is an application-level decision and that libraries shouldn't import it.
+**Fix:** `attestation/attestation.go` and the [integration README][attestation] explain that importing the package is an application-level decision and that libraries shouldn't import it.
 The README also points to `DisableMTLSPoP` for keeping an individual credential on bearer authentication.
 
 ### AZI-4: Unreachable and redundant checks in GetToken
@@ -607,30 +648,29 @@ The README also points to `DisableMTLSPoP` for keeping an individual credential 
 
 In the PoP path of `managedIdentityClient.GetToken`:
 
-- `Capabilities()` returns an error only when the context is cancelled, so the branches for other errors can't currently run.
+- At the revision reviewed, `Capabilities()` returned errors only when the context was canceled, so the other error branches appeared unreachable.
 - `capabilities.IsMtlsPoPSupportedByHost()` was redundant.
   It's true whenever binding strength is above `None`, so the `>= MtlsBindingStrengthKeyGuard` check that followed already implied it.
 
-**Fix ([managed_identity_client.go](managed_identity_client.go)):**
+**Fix (`sdk/azidentity/managed_identity_client.go`):**
 
 - **Redundant call removed.** Selection is now just `MaxSupportedBindingStrength >= MtlsBindingStrengthKeyGuard`.
   A comment explains why the code doesn't use `IsMtlsPoPSupportedByHost`: it's also true for software keys, and MSAL binds only KeyGuard keys.
   The existing table test covers `None` ("unsupported host"), `Software` and `KeyGuard`.
-- **Error branches kept as defensive code, with a comment.** `Capabilities` is a beta MSAL API.
-  Simplifying to handle only cancellation would, if MSAL ever reported another failure, return a raw MSAL error, and `DefaultAzureCredential` would stop instead of moving on.
-  The branches keep the usual managed identity behavior: `credentialUnavailableError` when chained, `AuthenticationFailedError` otherwise.
-  `TestManagedIdentityCredential_CapabilityFailure` already exercises them through a fake.
+- **Error branches retained.** The pinned revision reports ordinary lower-strength
+  results without returning an error. A missing source during the DAC probe can
+  still let the chain continue; a canceled caller doesn't select bearer.
+  See [AZI-7](#azi-7-transient-keyguard-failure-selects-bearer-for-the-tokens-lifetime).
 
 ### AZI-5: design.md ships in the module
 
 **Priority:** P1 · **Status:** Open
 
-[design.md](design.md) is a 693-line implementation plan with sections such as "Implementation plan", "Validated baseline", and "Decision and implementation updates".
-It sits at the module root and would ship in the module zip.
-The [keyvault/internal README](../security/keyvault/internal/README.md#L33) links to it as the "implementation plan".
+The [design record][design] includes the implementation plan, historical
+validation, and decisions. It sits at the module root and would ship in the module zip.
 
 **Resolution:** move the content to the PR description or an engineering doc outside the module.
-Update or remove the Key Vault README link at the same time.
+The [Key Vault shared policy][kv-policy] documents its own behavior and no longer links to the plan.
 This file (`issues.md`) needs the same treatment before merge.
 
 ### AZI-6: Attestation module doesn't isolate native code
@@ -647,39 +687,43 @@ The DLL is loaded only when an attested acquisition actually runs.
 
 ### AZI-7: Transient KeyGuard failure selects bearer for the token's lifetime
 
-**Priority:** P2 · **Status:** Fixed (mitigated; [AzureAD/microsoft-authentication-library-for-go#694](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/694) tracks the proper fix)
+**Priority:** P2 · **Status:** Fixed
 
 Found by Copilot code review on #28119.
-When PoP is requested, `managedIdentityClient.GetToken` binds only if `Capabilities().MaxSupportedBindingStrength >= MtlsBindingStrengthKeyGuard` ([managed_identity_client.go](managed_identity_client.go#L287)).
+When PoP is requested, `managedIdentityClient.GetToken` binds only if discovery succeeds and `MaxSupportedBindingStrength >= MtlsBindingStrengthKeyGuard`.
 In MSAL v1.11.0-beta.1, `bindingStrengthFor` (`imdsv2_capabilities.go`) reports a key-provider failure as `Software` with an `ErrorReason` and no error, and marks the result unsettled, so MSAL's own cache re-asks after 30 seconds.
-azidentity selects bearer. Key Vault's PoP token cache then keeps that bearer token until it's due for refresh, typically hours, even after KeyGuard recovers.
+With that beta, azidentity selected bearer. Key Vault's PoP token cache could keep that bearer token until refresh, typically hours, even after KeyGuard recovered.
 
-**Why not fail instead, as the review suggested:** azidentity can't tell a transient failure from a permanent one.
+**Why beta.1 couldn't distinguish a transient failure from a permanent one:**
 
 - A Windows host without VBS fails key creation, which `bindingKeyCreateError` (`keyprovider_windows.go:294`) wraps as `ErrCredentialGuardNotAvailable`.
   `bindingStrengthFor` treats only `ErrMtlsNotSupportedForPlatform` as settled, so this permanent condition produces the same `Capabilities` as a briefly unavailable key storage provider.
 - MSAL documents that `ErrorReason` "is not a reliable signal that binding is unavailable" and sets it for settled cases too.
 - Failing on `Software` with an `ErrorReason` would therefore break every PoP-requesting call (Key Vault) on Windows hosts without VBS, which get bearer tokens today.
 
-MSAL already computes whether the result is settled (`bindingStrengthFor`'s third return); it just isn't exposed.
+**Interim mitigation (#28119):** cap bearer `RefreshOn` at five minutes on Windows
+when discovery reported less than KeyGuard with an `ErrorReason`. This reduced the
+delay after recovery but unnecessarily rechecked permanently unsupported hosts.
+[MSAL issue #694](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/694)
+records the need to distinguish an unsupported host from failed discovery.
 
-**MSAL's initial response:** a host without VBS shouldn't advertise KeyGuard, and on an eligible host a key-creation failure should fail the flow rather than downgrade.
-That's the intended behavior, but beta.1 doesn't implement it. `Capabilities` reports `Software` for any key-provider failure, and `AcquireToken` with `WithMtlsPoPMinStrength(KeyGuard)` returns `ErrMinStrengthNotMet` in both cases, because `enforceMinStrength` derives its answer from `Capabilities` before a key is created.
-Tracked in [AzureAD/microsoft-authentication-library-for-go#694](https://github.com/AzureAD/microsoft-authentication-library-for-go/issues/694).
+**Combined candidate:** use public `3a911b0406f6`, which recovers stale post-reboot
+keys without changing preselection policy. The later `54f0ba3a6889` turns a v1
+compute-metadata failure or an unrecognized Windows provider status (including
+`NTE_VBS_UNAVAILABLE`) into a discovery error. It also treats
+`ErrCredentialGuardNotAvailable` as definitive when repeated cross-process key
+replacement can return that same error. A token refresh can't repair a
+credential-lifetime negative capability cache.
 
-**Resolution:** ask the MSAL owners to expose it, for example a `Capabilities` field saying the binding strength is settled, or a sentinel error distinguishing "can't bind on this host" from "couldn't determine".
-With that, azidentity could return an error for an unsettled result, or return bearer with a short `RefreshOn` so the next acquisition re-checks.
-
-**Mitigation (applied at Vinay's request on #28119):** cap the bearer token's `RefreshOn` at 5 minutes (`bindingRecheckInterval`) when all of these hold:
-- PoP was requested and possible (attestation imported, not disabled, transport can bind),
-- discovery reported less than KeyGuard with an `ErrorReason`,
-- the OS is Windows (`keyGuardOS`). KeyGuard is Windows-only, so other hosts can't recover and shouldn't re-check.
-
-It never fails a call that works today: the token is still valid and its `ExpiresOn` is unchanged. The policy just asks again sooner, and the next acquisition re-runs `Capabilities`.
-The credential logs an `EventAuthentication` message with MSAL's `ErrorReason` when it applies the cap.
-**Known cost:** it relies on `ErrorReason`, which MSAL says isn't a reliable signal. Windows hosts without VBS look the same as a transient failure, so with attestation imported they re-check every 5 minutes. Each re-check may retry key creation; MSAL's token cache should serve the bearer token.
-**Follow-up:** when MSAL exposes whether the result is settled (#694), replace the `ErrorReason` condition with that signal. If MSAL instead fails the flow on key-creation failure, the condition no longer occurs and the cap can be deleted. The code comment points to the MSAL issue.
-**Test:** `TestManagedIdentityCredential_BindingRecheck` covers the capped case, a zero or earlier `RefreshOn`, no `ErrorReason`, non-Windows, no PoP request, and KeyGuard.
+At the recovery floor, these failures leave a detected source and a lower tier;
+MSAL expires transient answers after 30 seconds. On eligible Windows x64 requests,
+cap bearer `RefreshOn` at five minutes **regardless of `ErrorReason`**: a v1
+software result following temporary v2 loss can have no reason. Preserve earlier
+refresh times and expiration. There's no extra network probe for a definitive
+result in MSAL's cache. `TestManagedIdentityCredential_IMDSv1Discovery` exercises
+the public MSAL cache and token-request retries; `TestManagedIdentityCredential_BindingRecheck`
+models native provider outcomes and a later KeyGuard selection without touching CNG.
+After selection, attestation failures are returned; this rule never retries a failed bound request as bearer.
 
 ### AZI-8: Retained client options share the caller's slices
 
@@ -687,9 +731,9 @@ The credential logs an `EventAuthentication` message with MSAL's `ErrorReason` w
 
 Found by Copilot code review on #28119.
 `newManagedIdentityClient` keeps a copy of the caller's `ClientOptions`, and `NewMtlsClient` builds a new pipeline from it each time MSAL needs an mTLS client, long after construction.
-The copy still shared the caller's slices, so changing a policy in the caller's options after construction changed later mTLS pipelines but not the original one. The [configuration guideline](https://azure.github.io/azure-sdk/golang_introduction.html#configuration) says clients must not be affected by later changes to their options.
+The copy still shared the caller's slices, so changing a policy in the caller's options after construction changed later mTLS pipelines but not the original one. Copying the slices at construction keeps the configuration stable, consistent with the Go SDK's [client immutability guideline](https://azure.github.io/azure-sdk/golang_introduction.html#client-immutability).
 
-**Fix ([managed_identity_client.go](managed_identity_client.go)):** the constructor clones every slice the pipeline reads (`PerCallPolicies`, `PerRetryPolicies`, `Logging.AllowedHeaders`, `Logging.AllowedQueryParams`, `Retry.StatusCodes`) before building either pipeline, so both use the values from construction time.
+**Fix (`sdk/azidentity/managed_identity_client.go`):** the constructor clones every slice the pipeline reads (`PerCallPolicies`, `PerRetryPolicies`, `Logging.AllowedHeaders`, `Logging.AllowedQueryParams`, `Retry.StatusCodes`) before building either pipeline, so both use the values from construction time.
 `slices.Clone` keeps nil slices nil, so the defaulting of IMDS retry status codes is unchanged.
 **Test:** `TestManagedIdentityClient_MTLSFactory` replaces the caller's per-call policy after construction and asserts mTLS pipelines still run the original. It fails without the fix.
 
@@ -701,8 +745,8 @@ The copy still shared the caller's slices, so changing a policy in the caller's 
 
 **Priority:** — · **Status:** Won't fix
 
-`classifyAuthenticationFailure` matches `AADSTS3921996` in `err.Error()` text
-([tenant_token_binding_credential.go](../security/keyvault/internal/tenant_token_binding_credential.go#L98), [#L112](../security/keyvault/internal/tenant_token_binding_credential.go#L112)).
+`classifyAuthenticationFailure` in `sdk/security/keyvault/internal/tenant_token_binding_credential.go`
+matches `AADSTS3921996` in the text of individual errors, not a flattened chain message.
 
 **Reason:** C# does the same.
 
@@ -723,26 +767,29 @@ The keyvault/internal "inner message" test case covers the MSAL shape.
 
 ### KV-2: Extra bearer acquisition after tenant denial
 
-**Priority:** — · **Status:** Won't fix
+**Priority:** — · **Status:** Fixed
 
-After a denial, the fallback bearer token is stored in azcore's PoP cache.
-The next request has the flag cleared, so it uses the empty bearer cache and calls `GetToken` again.
-The azsecrets test records the sequence `[true, false, false, …]`.
+After a denial, the fallback bearer token was stored in azcore's PoP cache.
+Clearing the flag on the next lookup switched caches and called `GetToken` again.
 
-**Reason:** the second call is served from MSAL's in-memory token cache, with no network request.
-Avoiding it would weaken the cache separation in [AZC-7](#azc-7-separate-bearer-and-pop-token-caches).
+**Fix:** keep the service's PoP signal stable for cache lookup. The credential
+wrapper applies per-tenant bearer-only memory on acquisition instead. Subsequent
+reads reuse the fallback token without merging the [two caches](#azc-7-separate-bearer-and-pop-token-caches).
+The azsecrets `TestClientMTLSPoP` tenant-fallback case expects one PoP attempt and
+one bearer acquisition per fresh client, not another acquisition on the second read.
 
 ### KV-3: Empty tenant ID shares one fallback entry
 
 **Priority:** P2 · **Status:** Not an issue
 
-The fallback memory is keyed by `strings.ToLower(tro.TenantID)` in [tenant_token_binding_credential.go](../security/keyvault/internal/tenant_token_binding_credential.go).
+The fallback memory is keyed by `strings.ToLower(tro.TenantID)` in `tenantTokenBindingCredential`.
 The concern was that if `parseTenant` returns `""`, every such tenant shares one entry, so a denial for one would switch all of them to bearer.
 
 **Finding:** one shared entry is correct.
 
-- **When it can happen:** only through `authorizeOnChallenge`, when Key Vault's challenge has no `authorization` parameter.
-  `authorize` never authenticates with an empty tenant; it sends the unauthenticated request to get a challenge instead.
+- **When it can happen:** a valid challenge can supply a scope while leaving
+  tenant selection to the credential. The absence of a scope, not of a tenant,
+  determines whether the client must send an unauthenticated request first.
 - **Why sharing is right:** an empty `TenantID` means "use the credential's own default tenant".
   The memory belongs to one client and wraps one credential, so every request recorded under `""` goes to the same tenant.
 - **C# parity:** `TenantTokenBindingCredential.cs` keys both lookup and insert on `context.TenantId ?? string.Empty`.
@@ -772,7 +819,7 @@ During review, the tests passed for azcore, sdk/internal, azidentity (through a 
 They weren't run with `-race`, because cgo wasn't available.
 The new code has concurrent state:
 
-- the process-wide `mtlsTransports` cache in [transport_mtls.go](../azcore/internal/exported/transport_mtls.go), including its runtime cleanup;
+- the certificate pools on each SDK-owned `tokenBindingTransport`, including concurrent reuse and retirement;
 - `tenantTokenBindingCredential.bearerOnlyTenants`;
 - the two token caches;
 - `TestTenantTokenBindingCredential_Concurrent`.
@@ -785,3 +832,8 @@ The new code has concurrent state:
 - `azidentity/...`
 - `security/keyvault/internal/...`
 - the Key Vault client `mtls_pop_test.go` files
+
+[design]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/design.md
+[kv-policy]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/security/keyvault/internal/README.md#unreleased-mtls-proof-of-possession-integration
+[attestation]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md
+[smoke]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/testdata/mtls-pop-smoke/README.md

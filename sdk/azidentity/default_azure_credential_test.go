@@ -465,12 +465,15 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 		// MSAL's capability discovery provisions a binding key on IMDSv2 hosts, so the probe must not use it
 		// unless the credential might request PoP
 		for _, tc := range []struct {
-			name                          string
-			bindable, registered, disable bool
+			name                                      string
+			bindable, registered, disable, requestPoP bool
+			nonWindows                                bool
 		}{
-			{name: "attestation not imported", bindable: true},
-			{name: "PoP disabled", bindable: true, registered: true, disable: true},
-			{name: "transport can't bind", registered: true},
+			{name: "attestation not imported", bindable: true, requestPoP: true},
+			{name: "PoP disabled", bindable: true, registered: true, disable: true, requestPoP: true},
+			{name: "transport can't bind", registered: true, requestPoP: true},
+			{name: "ordinary request with integration", bindable: true, registered: true},
+			{name: "unsupported platform with integration", bindable: true, registered: true, requestPoP: true, nonWindows: true},
 		} {
 			t.Run(tc.name, func(t *testing.T) {
 				srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
@@ -482,6 +485,7 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 				require.NoError(t, err)
 				require.False(t, c.mic.bindableTransport)
 				c.mic.bindableTransport = tc.bindable
+				c.mic.keyGuardPlatform = !tc.nonWindows
 				c.mic.attestationAvailable = func() bool { return tc.registered }
 				c.mic.msalClient = fakeManagedIdentityClient{
 					capabilities: func(context.Context) (managedidentity.Capabilities, error) {
@@ -490,13 +494,39 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 					},
 					ar: public.AuthResult{AccessToken: tokenValue},
 				}
-				tk, err := c.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{t.Name()}, EnableMTLSPoP: true})
+				tk, err := c.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{t.Name()}, EnableMTLSPoP: tc.requestPoP})
 				require.NoError(t, err)
 				require.Equal(t, tokenValue, tk.Token)
 				assert.Equal(t, 1, srv.Requests(), "the probe should be a single request")
 				assert.False(t, c.mic.probeIMDS)
 			})
 		}
+	})
+
+	t.Run("ordinary registered probe rejects a proxy and can recover", func(t *testing.T) {
+		srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+		defer close()
+		srv.AppendResponse(mock.WithStatusCode(http.StatusForbidden), mock.WithBody([]byte("Forbidden by proxy")))
+		srv.AppendResponse(mock.WithStatusCode(http.StatusBadRequest), mock.WithBody([]byte("Required metadata header not specified or not correct")))
+		srv.AppendResponse(mock.WithBody(accessTokenRespSuccess))
+		c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{
+			dac: true, ClientOptions: azcore.ClientOptions{Transport: srv},
+		})
+		require.NoError(t, err)
+		c.mic.attestationAvailable = func() bool { return true }
+		c.mic.keyGuardPlatform, c.mic.bindableTransport = true, true
+		tro := policy.TokenRequestOptions{Scopes: []string{uuid.NewString()}}
+		tk, err := c.GetToken(t.Context(), tro)
+		var unavailable credentialUnavailable
+		require.ErrorAs(t, err, &unavailable)
+		assert.ErrorContains(t, err, "403")
+		assert.Zero(t, tk)
+		require.Equal(t, 1, srv.Requests(), "a proxy response mustn't trigger a token request")
+		require.True(t, c.mic.probeIMDS)
+		tk, err = c.GetToken(t.Context(), tro)
+		require.NoError(t, err)
+		assert.Equal(t, tokenValue, tk.Token)
+		assert.Equal(t, 3, srv.Requests(), "ACI's missing-metadata response permits acquisition")
 	})
 
 	t.Run("attested probe", func(t *testing.T) {
@@ -510,10 +540,7 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 		var paths []string
 		cred, err := NewDefaultAzureCredential(&DefaultAzureCredentialOptions{
 			ClientOptions: policy.ClientOptions{
-				Retry: policy.RetryOptions{
-					MaxRetries:  5,
-					StatusCodes: []int{http.StatusInternalServerError},
-				},
+				Retry:     policy.RetryOptions{StatusCodes: []int{http.StatusInternalServerError}},
 				Transport: srv,
 				PerCallPolicies: []policy.Policy{managedIdentityTestPolicy{do: func(req *policy.Request) {
 					raw := req.Raw()
@@ -531,11 +558,12 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 		require.NoError(t, err)
 		mic := dacManagedIdentity(t, cred)
 		mic.mic.attestationAvailable = func() bool { return true }
+		mic.mic.keyGuardPlatform = true
 		// the mock transport can't bind, but these requests don't select PoP
 		mic.mic.bindableTransport = true
 		// MSAL's process-wide token cache survives go test -count repetitions.
 		scope := t.Name() + uuid.NewString()
-		tk, err := cred.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{scope}})
+		tk, err := cred.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{scope}, EnableMTLSPoP: true})
 		require.NoError(t, err)
 		require.Equal(t, tokenValue, tk.Token)
 		_, err = cred.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{scope + "-second"}})
@@ -580,9 +608,10 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 	t.Run("MSAL delegation and caller context", func(t *testing.T) {
 		for _, timeout := range []time.Duration{2 * attestedIMDSProbeTimeout, 100 * time.Millisecond} {
 			t.Run(timeout.String(), func(t *testing.T) {
-				c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{dac: true})
+				c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{dac: true, ClientOptions: azcore.ClientOptions{Transport: &mockSTS{}}})
 				require.NoError(t, err)
 				c.mic.attestationAvailable = func() bool { return true }
+				c.mic.bindableTransport, c.mic.keyGuardPlatform = true, true
 				ctx, cancel := context.WithTimeout(context.Background(), timeout)
 				defer cancel()
 				parentDeadline, _ := ctx.Deadline()
@@ -606,8 +635,10 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 						return managedidentity.AuthResult{AccessToken: tokenValue}, nil
 					},
 				}
-				for range 2 {
-					_, err = c.mic.GetToken(ctx, testTRO)
+				for _, requestPoP := range []bool{true, false} {
+					tro := testTRO
+					tro.EnableMTLSPoP = requestPoP
+					_, err = c.mic.GetToken(ctx, tro)
 					require.NoError(t, err)
 				}
 				assert.Equal(t, 1, probes)
@@ -617,8 +648,9 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 	})
 
 	t.Run("no detected source", func(t *testing.T) {
-		c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{dac: true})
+		c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{dac: true, ClientOptions: azcore.ClientOptions{Transport: &mockSTS{}}})
 		require.NoError(t, err)
+		c.mic.bindableTransport, c.mic.keyGuardPlatform = true, true
 		c.mic.attestationAvailable = func() bool { return true }
 		c.mic.msalClient = fakeManagedIdentityClient{
 			capabilities: func(context.Context) (managedidentity.Capabilities, error) {
@@ -629,7 +661,9 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 				return managedidentity.AuthResult{}, nil
 			},
 		}
-		_, err = c.GetToken(context.Background(), testTRO)
+		tro := testTRO
+		tro.EnableMTLSPoP = true
+		_, err = c.GetToken(context.Background(), tro)
 		var unavailable credentialUnavailable
 		require.ErrorAs(t, err, &unavailable)
 		assert.ErrorContains(t, err, "offline discovery failure")
@@ -647,8 +681,10 @@ func TestDefaultAzureCredential_IMDS(t *testing.T) {
 		mic := dacManagedIdentity(t, c)
 		mic.mic.attestationAvailable = func() bool { return true }
 		// the mock transport can't bind, but discovery fails before PoP selection
-		mic.mic.bindableTransport = true
-		_, err = c.GetToken(context.Background(), testTRO)
+		mic.mic.bindableTransport, mic.mic.keyGuardPlatform = true, true
+		tro := testTRO
+		tro.EnableMTLSPoP = true
+		_, err = c.GetToken(context.Background(), tro)
 		require.ErrorContains(t, err, "no managed identity endpoint detected")
 		assert.Equal(t, 2, srv.Requests(), "only MSAL's v2 and v1 probes should run, without retries")
 	})
@@ -695,6 +731,7 @@ func TestDefaultAzureCredential_Attestation(t *testing.T) {
 		require.True(t, ok)
 		assert.False(t, mic.mic.attestationAvailable())
 		assert.False(t, mic.mic.disableMTLSPoP, "DAC must permit automatic PoP by default")
+		mic.mic.keyGuardPlatform = true
 		if registered {
 			mic.mic.attestationAvailable = func() bool { return true }
 		}
@@ -739,10 +776,11 @@ func TestDefaultAzureCredential_AttestedProbe(t *testing.T) {
 		msiEndpoint: "", msiSecret: "", arcIMDSEndpoint: "",
 	})
 	require.NoError(t, os.Unsetenv(azureClientID))
-	c, err := NewDefaultAzureCredential(nil)
+	c, err := NewDefaultAzureCredential(&DefaultAzureCredentialOptions{ClientOptions: azcore.ClientOptions{Transport: &mockSTS{}}})
 	require.NoError(t, err)
 	mic := dacManagedIdentity(t, c)
 	mic.mic.attestationAvailable = func() bool { return true }
+	mic.mic.bindableTransport, mic.mic.keyGuardPlatform = true, true
 	parent, cancel := context.WithTimeout(context.Background(), 2*attestedIMDSProbeTimeout)
 	defer cancel()
 	probes, acquisitions := 0, 0

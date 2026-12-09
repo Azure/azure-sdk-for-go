@@ -14,7 +14,7 @@ replace github.com/Azure/azure-sdk-for-go/sdk/azidentity => ../../
 require (
 	github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 // indirect
 	github.com/Azure/azure-sdk-for-go/sdk/storage/internal v0.1.0 // indirect
-	github.com/AzureAD/microsoft-authentication-library-for-go v1.11.0-beta.1 // indirect
+	github.com/AzureAD/microsoft-authentication-library-for-go v1.11.0-beta.1.0.20261116231815-3a911b0406f6 // indirect
 	github.com/apache/arrow-go/v18 v18.8.0 // indirect
 	github.com/goccy/go-json v0.12.0 // indirect
 	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect

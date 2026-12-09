@@ -8,9 +8,10 @@
 - Authentication policies automatically select bearer or mTLS PoP authorization from the returned token.
   Bound requests use certificate-specific connection pools, shared by clients with the same transport;
   bearer requests retain the configured transport. `BearerTokenPolicy` requests PoP only when the
-  pipeline's transport can present a binding certificate: an `*http.Client` whose `Transport` is `nil` or
-  an `*http.Transport` that permits TLS 1.2 without custom TLS dialing. Other transports get bearer tokens,
-  and each policy logs this once at `log.EventRequest`.
+  route supports TLS 1.2 with HTTP/1.1 and uses the SDK default transport or an `*http.Client` with
+  `Transport` created by `runtime.NewTokenBindingTransport`. This constructor supports custom TLS trust
+  and proxy selection. Other custom transports, including transports with registered HTTPS handlers,
+  are used unchanged with bearer tokens. HTTPS proxy routes are not eligible for binding.
 - PoP-aware service authorization handlers signal support per token request. Credentials may return
   bearer tokens; acquisition or bound-transport failures don't trigger an automatic bearer fallback.
 

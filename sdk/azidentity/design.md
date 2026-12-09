@@ -2,14 +2,14 @@
 
 ## Status
 
-- Last updated: 2026-11-18.
-- Working branch: `mtls-pop-1`, based on the existing mTLS PoP implementation.
-- Current phase: phases 2 through 5 implemented; phase 6 qualification passed for
-  the available fixture. Release ordering is documented; version changes and
-  publication are deferred by agreement.
-- Automatic managed identity eligibility selection and blank-import activation
-  are implemented, together with automatic Key Vault signaling, narrowly classified
-  tenant fallback, and bounded binding-error retries. Native MSAL behavior is unchanged.
+- Last updated: 2026-12-07 (combined candidate for PR #28184).
+- The default builds of azidentity and the smoke app use public MSAL Go
+  `v1.11.0-beta.1.0.20261116231815-3a911b0406f6`, the Windows reboot
+  recovery floor. Neither requires a local MSAL replacement.
+- Phases 2–6 below record earlier implementation and validation. The Windows results
+  describe the November fixture and revisions, not a live run of this candidate.
+  The smoke instructions and test commands are not live evidence. Release dependency
+  alignment and publication are still pending.
 - None of the mTLS PoP work to date has been released in any form. Public
   surface added by this work can be renamed or removed without a deprecation
   period or compatibility shim. Previously released SDK APIs remain unaffected.
@@ -67,20 +67,20 @@ as well, which must be documented.
 This table describes the agreed automatic SDK contract, checked against the
 [pinned C# sources](#reference-implementation) and implemented through phase 5.
 The [phase-6 qualification](#6-run-parity-validation-and-coordinate-releases)
-records the hardware-backed results and the cases covered only offline.
+summarizes the historical hardware-backed results and the cases covered only offline.
 The constraint-driven adaptations below are agreed; phase 5 retains the selected API names.
 
 | Condition | Intended outcome |
 | --- | --- |
 | Integration not imported | Do not select the attested PoP path; use ordinary authentication. |
 | Request does not ask for PoP, or managed identity PoP is explicitly disabled | Ordinary bearer acquisition; do not perform attestation. |
-| Imported, PoP-aware client, managed identity PoP permitted, host reports mTLS PoP support and at least KeyGuard binding strength | Automatic attested mTLS PoP. |
-| Capability discovery succeeds but the host does not meet the PoP/KeyGuard requirements | Ordinary managed identity bearer acquisition. |
+| Imported, eligible PoP request on Windows amd64 IMDS, managed identity PoP permitted, both transports can bind, MSAL discovers at least KeyGuard strength | Automatic attested mTLS PoP. |
+| An eligible Windows x64 request detects IMDS but MSAL reports less than KeyGuard | Ordinary bearer acquisition. Cap `RefreshOn` at five minutes, even when `ErrorReason` is empty; MSAL doesn't expose whether the result is definitive. |
 | Non-managed-identity credential selected | Preserve that credential's supported authentication behavior; the service's PoP signal is not a universal bound-token requirement. |
 | Capability discovery fails or is canceled | Preserve error, cancellation, and normal credential-chain classification; do not equate discovery failure with known lack of support. |
 | Token acquisition fails with the specifically classified tenant denial `AADSTS3921996` | Acquire a fresh bearer token with PoP disabled and remember the decision for that tenant in the Key Vault policy's credential wrapper for the client lifetime. |
 | Attestation selected but fails, including a missing or unusable native dependency | Surface the failure; do not silently retry without attestation. |
-| Bound Key Vault request receives HTTP 401 with `[MtlsCnfClaimRequestDataValidationFailed]` | Classify as retriable under the configured outer retry policy; do not downgrade to bearer or add an unbounded authentication resend loop. Before retrying, expire the PoP token and close the certificate's idle connections (revised in review of #28119; .NET is making the same change). |
+| Bound Key Vault request receives HTTP 401 with `[MtlsCnfClaimRequestDataValidationFailed]` | Use the configured outer retry policy, not a challenge resend or bearer downgrade. Expire the cache entry that authorized the rejected request and retire the pool that sent it before the next send; unrelated tokens and replacement pools are unaffected. |
 | RBAC denial, other binding failure, or unrelated network/service failure | Preserve normal retry/error handling; do not treat the failure as permission to downgrade to bearer. |
 | Custom transport cannot apply the binding certificate | Don't request PoP, so the credential returns a bearer token. Go deviates from C# here; see the constraint-driven adaptations. |
 
@@ -123,7 +123,11 @@ token's authorization scheme.
 | --- | --- | --- |
 | A Go module requirement does not initialize its packages; Go has no equivalent of the C# optional assembly lookup. | Documented blank import with process-wide registration. | Agreed |
 | Go options must preserve equivalent behavior for nil and zero-valued options; a plain enable bool cannot distinguish unset from explicitly false. | Use a MIC `DisableMTLSPoP bool` opt-out: the zero value permits automatic PoP when eligible. | Implemented |
-| Go and C# expose different transport extension mechanisms, and wrapping transports (otelhttp, logging) is idiomatic Go. | Preserve caller transport configuration for bearer and unauthenticated requests. Request PoP only when the transport can present the certificate: azcore records this per pipeline and `BearerTokenPolicy` clears `EnableMTLSPoP` otherwise; the managed identity credential applies MSAL's equivalent check to its own transport. Other transports get bearer tokens rather than errors. | Implemented in phases 2 and 5; revised in review of #28119 |
+| Go applications can wrap transports or customize routing that azcore cannot safely reproduce. | Leave the resource client's transport nil, or set it to an `*http.Client` whose `Transport` is `runtime.NewTokenBindingTransport(options)`. Use pipeline policies for middleware. `BearerTokenPolicy` clears `EnableMTLSPoP` before acquisition if the HTTPS route, TLS settings, or resource transport cannot bind. Other custom transports remain unchanged for bearer and unauthenticated requests. | Implemented |
+
+The credential-to-IMDS transport is separate. Leave it nil or use an `*http.Client`
+with a nil or standard `*http.Transport` without custom TLS dialing; MSAL configures
+that connection, not `runtime.NewTokenBindingTransport`.
 
 Record any additional deviation here with its concrete constraint, C# reference
 behavior, Go adaptation, behavioral impact, and approval status before adopting it.
@@ -137,9 +141,8 @@ and avoid enabling new service defaults before the underlying paths are ready.
 
 **Status: complete; implementation preparation was handled in phases 2 through 5.**
 
-- MIC uses a zero-value-friendly opt-out, initially `DisableMTLSPoP bool`.
-  Preserve DAC's enabled default and internal propagation without another public
-  DAC option.
+- MIC and DAC both default to permitting PoP. Each has a `DisableMTLSPoP`
+  opt-out; DAC passes its option to the chain's MIC.
 - Remove superseded unreleased enable fields, updating their tests, examples,
   and callers together. No deprecation layer is required.
 - Use a minimal internal registration hook with initialization limited to
@@ -147,9 +150,9 @@ and avoid enabling new service defaults before the underlying paths are ready.
   implementation; no public provider framework is needed.
 - Start with Key Vault clients using the shared authentication policy and
   validate secret reads first.
-- Keep ordinary bearer requests working with caller transports. If a bound
-  request cannot safely apply its certificate, fail explicitly without
-  downgrading or discarding caller configuration.
+- Keep ordinary bearer requests working with caller transports. Don't request PoP
+  on an unbindable route. If a bound token cannot be sent safely, return an
+  error rather than downgrading or discarding caller configuration.
 - Activation is process-wide and may occur through transitive imports. Document
   that behavior and test imported/unimported applications in separate processes.
 - Initial public names are best guesses, not implementation blockers. Schedule
@@ -170,9 +173,8 @@ implemented as part of this design sign-off.
 
 **Status: complete; focused offline regression suites, build, and vet passed.**
 
-Update the [authentication policy](../azcore/runtime/policy_bearer_token.go),
-[mTLS transport](../azcore/internal/exported/transport_mtls.go), and
-[pipeline integration](../azcore/runtime/pipeline.go):
+The azcore changes span `runtime/policy_bearer_token.go`,
+`internal/exported/transport_mtls.go`, and `runtime/pipeline.go`:
 
 - Allow automatic mode to handle either a bearer or certificate-bound token.
 - Use binding headers and a certificate-scoped transport for bound tokens.
@@ -190,9 +192,9 @@ bearer and bound paths, with no default service behavior change yet.
 
 **Implemented:**
 
-- Every runtime pipeline can lazily select a certificate-scoped transport when
-  a credential returns a binding certificate. Installing this support does not
-  enable PoP token requests globally or create extra HTTP clients for bearer reads.
+- Pipelines using the default SDK transport or `runtime.NewTokenBindingTransport`
+  can lazily select a certificate-scoped pool. This does not enable PoP token
+  requests globally or create extra HTTP clients for bearer reads.
 - Authorization handlers can signal PoP support per token request without the
   existing client enable flag. The returned token determines authorization and
   transport: a bearer response is permitted, and a bound response is never
@@ -210,14 +212,14 @@ bearer and bound paths, with no default service behavior change yet.
   pipeline-wide preference with a certificate-free cold-challenge path. Phase 5
   removes that preference and leaves unauthenticated requests on the caller's transport.
 
-[Offline and local-TLS regressions](../azcore/runtime/policy_mtls_test.go) cover
+Offline and local-TLS regressions in `azcore/runtime/policy_mtls_test.go` cover
 service-level signaling, ordinary bearer defaults, bearer and bound responses,
 TLS configuration and middleware preservation, cancellation, cold challenges,
 opaque custom transports, and a bound-to-bearer challenge followed by a retry and
 cached read. Existing certificate replacement, concurrency, trust, redirect, and
 expiration tests continue to pass.
 
-Validation, run from the [azcore module](../azcore):
+Phase-2 validation, run from `sdk/azcore`:
 
 | Command | Result |
 | --- | --- |
@@ -243,11 +245,12 @@ current `CGO_ENABLED=0` toolchain configuration.
   on its optional activation module.
 - Have MIC and DAC consult registration and MSAL capabilities for eligible requests.
 - Apply the agreed opt-out shape and preserve configuration immutability.
-- Preserve DAC's original single-request, one-second IMDS probe when PoP can't be
-  selected (attestation not imported, or the MIC opt-out set). When it can, probe
-  with MSAL discovery under a ten-second context, long enough for MSAL's binding-key
-  lock. In both cases disable probe retries and honor earlier caller deadlines and the
-  original acquisition context.
+- DAC's initial IMDS availability check sends one headerless request with a
+  one-second deadline. With registration it expects a missing-header HTTP 400;
+  without registration the legacy any-response test is unchanged. Only a PoP-signaled request on Windows amd64 IMDS,
+  with registration, no opt-out, and a bindable credential transport, uses
+  MSAL capability discovery under a ten-second probe deadline. Neither probe
+  retries; earlier caller deadlines win. Token acquisition uses the original context.
 - Keep the optional package importable on unsupported platforms without an
   initialization failure.
 
@@ -255,7 +258,7 @@ current `CGO_ENABLED=0` toolchain configuration.
 selection behavior. Test them in separate processes or binaries so registration
 cannot contaminate the no-import case.
 
-Implemented in the [optional module](attestation/README.md) and the existing MIC/MSAL
+Implemented in the [optional module][attestation] and the existing MIC/MSAL
 adapter. The parent module does not import the optional module. The registration hook
 only records availability, and credentials read it lazily during acquisition so
 construction during package initialization cannot permanently miss activation.
@@ -267,17 +270,18 @@ discovery of at least KeyGuard binding strength. Selected acquisitions pass PoP,
 attestation support, and minimum KeyGuard strength together to MSAL. Known unsupported
 hosts use bearer; discovery failures remain failures. Selected attestation errors
 don't enter legacy IMDS bearer error classification or continue the credential chain.
-DAC reuses its initial bounded-probe capabilities for eligibility when attestation is
-registered, and otherwise sends the original single probe request without consulting
-MSAL discovery. It retains the original acquisition context.
-No MSAL or native implementation changes were required.
+DAC uses the eligible probe's result for that acquisition rather than discovering
+capabilities twice. A detected IMDS source below KeyGuard is enough for bearer,
+not proof that KeyGuard will never be available. The five-minute `RefreshOn` cap
+preserves earlier refresh times and token expiry. It applies even to settled v1-only
+hosts because only MSAL can tell whether its answer is cached definitively.
 
 Parent tests cover no-import behavior, selection gates, immutable opt-out, discovery
 failure/cancellation, native-attestation failure, IMDS attestation rejection, binding
 certificates, and DAC probe reuse. A separate imported-module test binary verifies real
 registration and public API behavior against mocked IMDS, without native operations.
-The smoke app now blank-imports the module and no longer accepts `-attestation`;
-its explicit resource PoP signal remains until service integration is completed.
+At the phase-3 boundary, the smoke app blank-imported the module and no longer
+accepted `-attestation`; its explicit resource PoP signal was removed in phase 4.
 
 Validation from the relevant module, with `AZURE_RECORD_MODE=live` for fixture-free
 parent tests to avoid starting the recording proxy:
@@ -294,9 +298,8 @@ parent tests to avoid starting the recording proxy:
 | Optional module: Linux `go test -c` | Cross-compilation passed; not executed |
 
 Optional-module validation used a temporary local workspace with a version-specific
-replacement for the unreleased parent identity version. The releasable optional
-module has no replacements. Final dependency versions and release ordering remain
-phase 6 work.
+replacement for the unreleased parent identity version. The optional module had
+no replacements at this stage. Dependency versions and release ordering were deferred.
 
 No phase-3 hardware-backed live tests or race-detector runs were performed.
 Cross-platform checks are compilation only. At the phase-3 boundary, automatic
@@ -307,7 +310,7 @@ they are now implemented below.
 
 **Status: implemented and validated offline.**
 
-Update [shared Key Vault authentication](../security/keyvault/internal/challenge_policy.go):
+The shared Key Vault policy in `sdk/security/keyvault/internal/challenge_policy.go` must:
 
 - Signal PoP support automatically for authenticated requests.
 - Preserve unauthenticated challenge behavior and challenge-resource verification.
@@ -326,7 +329,7 @@ Update [shared Key Vault authentication](../security/keyvault/internal/challenge
 **Exit criterion:** real Key Vault SDK clients pass offline positive, ineligible,
 tenant-denial, and non-downgrade cases without customer enable flags.
 
-The [shared policy](../security/keyvault/internal/README.md) now signals PoP on
+The [shared policy][kv-policy] now signals PoP on
 authenticated requests, wraps the supplied credential for per-client tenant memory,
 and classifies binding-validation responses. All seven consumers (Secrets, Keys,
 Certificates, and Administration's Backup, EKM, RBAC, and Settings clients) add
@@ -353,9 +356,9 @@ The smoke app no longer sets the resource client's PoP enable flag.
   decisions without a public response-classifier option. Key Vault installs it from a
   per-call policy, ahead of the retry policy, so it flows down the pipeline like other
   operation values, and it reads the sent request from `res.Request`. `azcore` doesn't contain
-  Key Vault error codes. A classified binding response bypasses challenge resends
-  and token expiration, leaving count, delay, retry-after, cancellation, and operation
-  limits to the normal outer retry policy. Explicit `ShouldRetry` callbacks retain
+  Key Vault error codes. A classified binding response bypasses challenge resends,
+  expires the rejected token entry, and leaves count, delay, retry-after, cancellation,
+  and operation limits to the normal outer retry policy. Explicit `ShouldRetry` callbacks retain
   precedence; service classification can add responses beyond the status-code list.
 - Tenant keys are case-insensitive, and memory is local to the client's credential
   wrapper, including after a failed bearer acquisition. Fresh acquisition preserves
@@ -414,7 +417,7 @@ coordinated publication, and the live parity matrix remain phase 6.
 - Document process-wide activation, transitive imports, native prerequisites,
   unsupported environments, and exact fallback behavior.
 - Update relevant changelogs.
-- Make the primary [smoke app](testdata/mtls-pop-smoke/README.md) scenario use the
+- Make the primary [smoke app][smoke] scenario use the
   blank import and default options.
 - Preserve separate no-import and opt-out validation.
 - Keep local dependency replacements out of releasable module manifests.
@@ -435,7 +438,7 @@ PoP enable flags, and documentation accurately describes its limits.
 | `AccessToken.BindingCertificate` | Retained as the actual bearer/bound result discriminator. |
 | Registration and response/error bridges | Remain SDK-internal; no customer provider or strict-mode API. |
 
-The [compiled examples](attestation/example_test.go) demonstrate the blank import
+The compiled examples in `sdk/azidentity/attestation/example_test.go` demonstrate the blank import
 with `NewDefaultAzureCredential(nil)` and `azsecrets.NewClient(..., nil)`, and
 the MIC opt-out. README and package documentation cover lazy process-wide activation,
 transitive imports, prerequisites, known unsupported hosts, and the exact tenant-denial
@@ -448,10 +451,10 @@ the original transport, including an explicitly configured caller certificate.
 With ordinary defaults, the cold challenge remains certificate-free. Bound requests
 still require HTTPS, use certificate-specific pools, and reject redirects without
 reacquiring bearer tokens. Pipelines whose transport can't bind don't request PoP.
-Orphan bound authorization headers
-are rejected even without any enable flag.
+The SDK chooses the authorization scheme from the returned token; it does not
+scan arbitrary caller-supplied headers for orphan bound tokens.
 
-The [smoke app](testdata/mtls-pop-smoke/README.md) now starts with two real SDK reads
+The [smoke app][smoke] starts with two real SDK reads
 on a fresh client and credential, before direct token calls. This also makes DAC's
 first selection follow the automatic service path. Its wrapper validates bindings
 and selected UAMI client IDs. Explicit direct-token calls remain separate regression
@@ -479,20 +482,17 @@ affected local module directories rather than broad import patterns that select 
 unrelated optional cache module. Parent and public-client unit runs used
 `AZURE_RECORD_MODE=live` only to avoid the recording proxy; they didn't contact Azure.
 
-The identity module's existing local core replacement was removed. Releasable manifests
-now contain no local replacements; the standalone smoke app retains its application
-replacements. The unpublished parent identity version prevents ordinary isolated
-`go mod tidy` in the optional module. Dependency tidying therefore used a temporary
+At the phase-5 boundary the identity module's local core replacement was removed;
+the standalone smoke app retained its application replacements. The unpublished
+parent identity version prevented ordinary isolated `go mod tidy` in the optional
+module. Dependency tidying therefore used a temporary
 modfile with local replacements, stripped before writing the generated manifest back.
 Published Key Vault test dependency checksums were recorded separately.
 
-Source validation still requires matching local modules in a workspace or application
-replacements until matching feature-bearing dependency versions are published. The current VS Code
-language-server configuration still selects published core for identity and excludes the
-nested optional module, so its diagnostics aren't clean despite the successful workspace
-builds and vet. Configure the editor with the same local workspace before using its
-diagnostics as a validation signal; the [source-only setup](attestation/README.md#source-only-development)
-documents the commands. No editor settings or ignore rules were changed.
+The combined candidate uses local SDK replacements for unpublished modules and a
+public MSAL pin. These replacements do not propagate to consuming applications.
+Use the [source-only setup][source-setup] to select matching SDK modules in a
+workspace; configure the editor to use the same workspace.
 
 No phase-5 hardware-backed live tests or race-detector runs were performed.
 Phase 6 retains dependency/version coordination, the live activation/opt-out controls,
@@ -500,14 +500,15 @@ and the full on-demand hardware parity matrix.
 
 ### 6. Run parity validation and coordinate releases
 
-**Status: completed for the available fixture on 2026-11-18. Dependency version
-alignment and publication are explicitly deferred, not completed release work.**
+**Historical results for the available fixture on 2026-11-18.** They are not
+live qualification of PR #28184 or of published packages. Dependency version
+alignment and publication were deferred.
 
 #### Activation controls
 
 The standalone smoke app now has separate default-imported and `noattestation`
 builds, plus an imported MIC `-disable-mtls-pop` control. These are test-app
-controls, not another customer activation mechanism or a public DAC option.
+controls, not another customer activation mechanism. DAC also has its own SDK opt-out.
 The unimported dependency graph excludes the optional integration package, and
 each binary verifies its registration state.
 
@@ -555,14 +556,14 @@ go test .\apps\managedidentity `
 No race-detector run was performed (`CGO_ENABLED=0`). Portability checks used
 module directories, avoiding unrelated cached optional modules.
 
-#### Windows live qualification
+#### Historical Windows live qualification
 
 Runs used the approved Windows KeyGuard/IMDSv2 VM, token-binding-enabled public
 Azure Key Vault, and authorized system and user-assigned identities. Fixture
 identifiers and secret values are not embedded in reusable documentation.
 The Go smoke app used MSAL checkout `3a911b0`; its pre-existing modified live
-test was reused without changes. This is local-source qualification, not
-qualification of published package versions.
+test was reused without changes. These are results for that local-source build,
+not a live qualification of the combined candidate using the public module at that commit.
 
 | Scenario | Result |
 | --- | --- |
@@ -640,13 +641,13 @@ This is a dependency graph, not a requirement to serialize independent branches.
 SDK internals already have older core/identity test dependencies: do not blindly
 raise them and introduce a release bootstrap cycle. Distinguish runtime floors
 from test/example dependencies, especially in the optional module. Confirm the
-shipping MSAL/native versions provide the behavior tested with the smoke app's
-local MSAL replacement.
+shipping MSAL/native versions provide the behavior reported for the historical
+fixture; requalify the actual candidate rather than inferring parity from its pin.
 
 Human follow-up includes version/floor assignment, sums, changelogs and telemetry
 constants as appropriate, isolated builds/tests with published prerequisites and
 no local workspace/replacements, and the normal
-[release checklist](../../documentation/development/release.md).
+[release checklist](https://github.com/Azure/azure-sdk-for-go/blob/main/documentation/development/release.md).
 Release readiness, publishing, and approvals were not invoked.
 
 **Exit criterion met for the agreed scope:** focused offline suites, builds, and
@@ -706,3 +707,9 @@ parity target; changing that target requires an explicit decision:
 | 2026-11-17 | Approved and implemented phase 4 internal bridges. Automatic Key Vault request signaling, structured tenant-denial fallback, and bounded binding-validation retries passed focused and repeated offline tests across all seven consumers, real local TLS, builds, vet, and scoped cross-compilation. Hardware parity and release coordination remain pending. |
 | 2026-11-17 | Completed phase 5: retained the MIC opt-out and direct-request signal, removed the unreleased client enable flag and eager transport preparation, added compiled blank-import/default-client examples and imported SDK selection tests, moved automatic SDK smoke checks first, and removed the identity manifest's local replacement. Separate imported/unimported controls, core and consumer regressions, builds, vet, and Linux/macOS compilation passed. Editor workspace selection and source-only dependency constraints are documented; hardware parity and publication remain phase 6. |
 | 2026-11-18 | Completed phase 6 for the available fixture: added separate live bearer controls; repeated offline SDK/MSAL regressions, builds, vet, and cross-builds; passed MIC/DAC system/UAMI, client/process concurrency, identity isolation, real certificate reissuance, and Go/C# coexistence. Recorded live gaps and C# skips without counting them as passes. By agreement, documented release ordering only; dependency/version alignment and publication remain human follow-up. |
+| 2026-12-06 | Updated the selection and transport contract for the combined candidate. The November qualification record is unchanged; no new live result is reported here. |
+
+[attestation]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md
+[source-setup]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md#source-only-development
+[kv-policy]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/security/keyvault/internal/README.md
+[smoke]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/testdata/mtls-pop-smoke/README.md

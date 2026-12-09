@@ -70,8 +70,10 @@ Get started with our [examples][secrets_samples].
 
 With the coordinated unreleased SDK modules and the optional
 [attestation integration](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md), eligible managed
-identity requests automatically use attested mTLS PoP. No client enable flag is required.
-Other credentials and known unsupported hosts retain bearer authentication. See the
+identity requests automatically use attested mTLS PoP with the SDK's default transport.
+To supply custom TLS or proxy settings while retaining binding support, use
+`azcore/runtime.NewTokenBindingTransport` as an `http.Client`'s transport. No Key Vault
+enable flag is required. Other credentials and unsupported configurations retain bearer authentication. See the
 [shared authentication policy](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/security/keyvault/internal/README.md) for native prerequisites, narrowly
 classified tenant fallback, and bounded binding-validation retries.
 
@@ -149,5 +151,4 @@ This project has adopted the [Microsoft Open Source Code of Conduct][code_of_con
 [client_docs]: https://aka.ms/azsdk/go/keyvault-secrets/docs#Client
 [module_source]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/security/keyvault/azsecrets
 [secrets_samples]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets#pkg-examples
-
 

@@ -103,8 +103,8 @@ type ManagedIdentityCredentialOptions struct {
 
 	// dac indicates whether the credential is part of DefaultAzureCredential. When true, and the environment doesn't have
 	// configuration for a specific managed identity API, the credential tries to determine whether IMDS is available before
-	// sending its first token request. It delegates discovery to MSAL under a one-second timeout. After MSAL detects
-	// a source, token requests use the caller's context without the probe timeout.
+	// sending its first token request. It uses a single one-second probe unless this request is eligible for PoP,
+	// in which case MSAL probes binding strength under a ten-second timeout. Token acquisition uses the caller's context.
 	dac bool
 }
 

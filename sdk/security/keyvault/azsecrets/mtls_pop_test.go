@@ -21,6 +21,7 @@ import (
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets"
 	"github.com/stretchr/testify/assert"
@@ -31,6 +32,12 @@ type tokenCredentialFunc func(context.Context, policy.TokenRequestOptions) (azco
 
 func (c tokenCredentialFunc) GetToken(ctx context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
 	return c(ctx, tro)
+}
+
+func bindingClient(server *httptest.Server) *http.Client {
+	return &http.Client{Transport: runtime.NewTokenBindingTransport(&runtime.TokenBindingTransportOptions{
+		TLSClientConfig: server.Client().Transport.(*http.Transport).TLSClientConfig,
+	})}
 }
 
 func TestClientMTLSPoPCAE(t *testing.T) {
@@ -132,7 +139,7 @@ func TestClientMTLSPoPCAE(t *testing.T) {
 				return token, nil
 			})
 			client, err := azsecrets.NewClient(server.URL, cred, &azsecrets.ClientOptions{
-				ClientOptions:                        azcore.ClientOptions{Transport: server.Client()},
+				ClientOptions:                        azcore.ClientOptions{Transport: bindingClient(server)},
 				DisableChallengeResourceVerification: true, // loopback TLS server
 			})
 			require.NoError(t, err)
@@ -153,7 +160,10 @@ func TestClientMTLSPoP(t *testing.T) {
 			server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				if r.Header.Get("Authorization") == "" {
 					assert.Empty(t, r.TLS.PeerCertificates)
-					w.Header().Set("WWW-Authenticate", `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://vault.azure.net"`)
+					// This host is a custom gateway; the absolute Key Vault resource must win even
+					// though the gateway advertises its own relative scope first.
+					w.Header().Add("WWW-Authenticate", `Bearer authorization_uri="https://login.example/gateway", scope="read"`)
+					w.Header().Add("WWW-Authenticate", `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://vault.azure.net"`)
 					w.WriteHeader(http.StatusUnauthorized)
 					return
 				}
@@ -204,9 +214,10 @@ func TestClientMTLSPoP(t *testing.T) {
 				}), leaf,
 			}, nil)
 			require.NoError(t, err)
+			transport := bindingClient(server)
 			for clientIndex := range 2 {
 				client, err := azsecrets.NewClient(server.URL, chain, &azsecrets.ClientOptions{
-					ClientOptions:                        azcore.ClientOptions{Transport: server.Client()},
+					ClientOptions:                        azcore.ClientOptions{Transport: transport},
 					DisableChallengeResourceVerification: true,
 				})
 				require.NoError(t, err)
@@ -223,11 +234,11 @@ func TestClientMTLSPoP(t *testing.T) {
 			}
 			switch mode {
 			case "tenant transition":
-				require.Equal(t, []bool{true, true, false, false, true, true, false}, modes,
-					"a late tenant denial must clear the prior binding certificate and authorization headers")
+				require.Equal(t, []bool{true, true, false, true, true, false}, modes,
+					"a tenant change must replace the old token and cache the successful fallback")
 			case "tenant fallback":
-				require.Equal(t, []bool{true, false, false, true, false}, modes,
-					"fresh bearer acquisition and tenant memory must be isolated to each SDK client")
+				require.Equal(t, []bool{true, false, true, false}, modes,
+					"the next read must reuse the fallback token, but another client must acquire its own")
 			default:
 				require.Equal(t, []bool{true, true}, modes, "each client must signal PoP automatically and cache the actual returned token")
 			}

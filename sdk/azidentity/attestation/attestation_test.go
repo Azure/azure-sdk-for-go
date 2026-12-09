@@ -7,14 +7,19 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/tls"
+	"crypto/x509"
+	"io"
 	"net"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"os"
+	"runtime"
 	"testing"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	azruntime "github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	_ "github.com/Azure/azure-sdk-for-go/sdk/azidentity/attestation"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
@@ -38,7 +43,7 @@ func TestImportedAttestation(t *testing.T) {
 			srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
 			defer close()
 			wantPaths := []string{"/metadata/identity/oauth2/token"}
-			if tc.requestPoP && !tc.disable && !tc.unbindable {
+			if runtime.GOOS == "windows" && runtime.GOARCH == "amd64" && tc.requestPoP && !tc.disable && !tc.unbindable {
 				// A definitive v2 absence and Standard VM metadata avoid native operations on every platform.
 				srv.AppendResponse(mock.WithStatusCode(http.StatusNotFound))
 				srv.AppendResponse(mock.WithStatusCode(http.StatusBadRequest))
@@ -96,7 +101,7 @@ func TestImportedAttestationWithKeyVault(t *testing.T) {
 			identity, close := mock.NewServer()
 			defer close()
 			wantPaths := []string{"/metadata/identity/oauth2/token"}
-			if !tc.disable && !tc.unbindableKeyVault {
+			if runtime.GOOS == "windows" && runtime.GOARCH == "amd64" && !tc.disable && !tc.unbindableKeyVault {
 				identity.AppendResponse(mock.WithStatusCode(http.StatusNotFound))
 				identity.AppendResponse(mock.WithStatusCode(http.StatusBadRequest))
 				identity.AppendResponse(mock.WithBody([]byte(`{"securityProfile":{"securityType":"Standard"}}`)))
@@ -127,16 +132,25 @@ func TestImportedAttestationWithKeyVault(t *testing.T) {
 			require.NoError(t, err)
 			assert.Empty(t, paths, "construction must not discover capabilities or load native dependencies")
 
-			resource, closeResource := mock.NewTLSServer(mock.WithTransformAllRequestsToTestServerUrl())
-			defer closeResource()
-			resource.AppendResponse(mock.WithStatusCode(http.StatusUnauthorized), mock.WithHeader("WWW-Authenticate",
-				`Bearer authorization="https://login.microsoftonline.com/tenant" resource="https://vault.azure.net/`+rand.Text()+`"`))
-			resource.AppendResponse(mock.WithBody([]byte(`{"value":"test-value"}`)))
-			var resourceTransport policy.Transporter = redirectClient(t, resource)
+			challenge := `Bearer authorization="https://login.microsoftonline.com/tenant" resource="https://vault.azure.net/` + rand.Text() + `"`
+			resource := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+				if req.Header.Get("Authorization") == "" {
+					w.Header().Set("WWW-Authenticate", challenge)
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				_, _ = io.WriteString(w, `{"value":"test-value"}`)
+			}))
+			defer resource.Close()
+			roots := x509.NewCertPool()
+			roots.AddCert(resource.Certificate())
+			resourceTransport := &http.Client{Transport: azruntime.NewTokenBindingTransport(&azruntime.TokenBindingTransportOptions{
+				TLSClientConfig: &tls.Config{RootCAs: roots},
+			})}
 			if tc.unbindableKeyVault {
-				resourceTransport = resource
+				resourceTransport = resource.Client()
 			}
-			client, err := azsecrets.NewClient("https://test.vault.azure.net", cred, &azsecrets.ClientOptions{
+			client, err := azsecrets.NewClient(resource.URL, cred, &azsecrets.ClientOptions{
 				ClientOptions:                        azcore.ClientOptions{Transport: resourceTransport},
 				DisableChallengeResourceVerification: true,
 			})
@@ -160,8 +174,7 @@ func clearManagedIdentityEnvironment(t *testing.T) {
 	}
 }
 
-// redirectClient returns a client that sends all requests to srv. Unlike srv itself, it's a transport
-// that can bind tokens, so credentials and Azure SDK clients using it consider mTLS PoP.
+// redirectClient sends all IMDS requests to srv using a transport that MSAL can configure for PoP.
 func redirectClient(t *testing.T, srv *mock.Server) *http.Client {
 	u, err := url.Parse(srv.URL())
 	require.NoError(t, err)
@@ -169,8 +182,6 @@ func redirectClient(t *testing.T, srv *mock.Server) *http.Client {
 		DialContext: func(ctx context.Context, network, _ string) (net.Conn, error) {
 			return (&net.Dialer{}).DialContext(ctx, network, u.Host)
 		},
-		// the mock server's certificate is self-signed
-		TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
 	}}
 }
 

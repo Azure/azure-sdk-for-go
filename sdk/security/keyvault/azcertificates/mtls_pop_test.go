@@ -12,6 +12,7 @@ import (
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azcertificates"
 	"github.com/stretchr/testify/require"
@@ -32,9 +33,9 @@ func TestClientSignalsMTLSPoP(t *testing.T) {
 	srv.AppendResponse(mock.WithBody([]byte(`{}`)))
 	client, err := azcertificates.NewClient(srv.URL(), popCredential{t}, &azcertificates.ClientOptions{
 		// the client signals PoP only through a transport that can present a client certificate
-		ClientOptions: azcore.ClientOptions{Transport: &http.Client{Transport: &http.Transport{
+		ClientOptions: azcore.ClientOptions{Transport: &http.Client{Transport: runtime.NewTokenBindingTransport(&runtime.TokenBindingTransportOptions{
 			TLSClientConfig: &tls.Config{InsecureSkipVerify: true},
-		}}},
+		})}},
 		DisableChallengeResourceVerification: true,
 	})
 	require.NoError(t, err)

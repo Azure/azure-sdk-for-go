@@ -7,20 +7,32 @@ This module contains shared code for all the Key Vault SDKs, mainly the challeng
 The shared policy signals mTLS PoP support for requests from clients that add
 `NewTokenBindingPolicy` to their per-call policies: Secrets, Keys, Certificates, and
 Administration clients, including Managed HSM. Clients built without it keep bearer
-authentication. It preserves cold unauthenticated
-challenges, request-body protection, challenge-resource verification, and CAE handling.
+authentication. On the first unauthenticated request the policy withholds the body.
+Once it knows the scope, it authorizes subsequent requests and CAE resends even when
+the challenge leaves tenant selection to the credential.
 Credentials returning ordinary bearer tokens continue to work without a special transport.
+
+Challenge-resource verification is on by default. If a client explicitly disables it
+for a custom gateway, the policy still prefers a resource matching the vault domain.
+If none matches, it prefers the first absolute resource URL over a relative gateway
+scope such as `read`. The tenant and scope always come from the same challenge.
+An in-flight operation keeps its own authentication context on retry; another
+operation's tenant or scope change cannot supply its token.
 
 Eligible managed identity requests use the optional
 [attestation integration](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md).
 Customer code doesn't need a Key Vault PoP enable flag. Bound tokens use their binding
-certificates through the adaptive `azcore` transport. After each authorization, the shared
+certificates through the default SDK transport. To customize TLS or proxy settings while
+retaining binding support, use `runtime.NewTokenBindingTransport` as the transport of
+an `http.Client`. After each authorization, the shared
 policy sets `x-ms-tokenboundauth: true` for `mtls_pop` authorization and removes it otherwise.
 
 Only a specifically classified token-acquisition denial containing the complete error code
 `AADSTS3921996` permits a fresh acquisition with PoP disabled. The policy remembers this
 decision case-insensitively per tenant, within that client, until the client is recreated,
-even if the bearer acquisition fails. Authentication logging reports the first decision
+even if the bearer acquisition fails. After a successful fallback, subsequent reads
+use the cached bearer token until it needs renewal or the service challenges it.
+Authentication logging reports the first decision
 without tenant IDs or token contents. Cancellation, unclassified aggregate messages,
 unrelated terminal authentication failures, and attestation/native dependency errors
 don't permit fallback.

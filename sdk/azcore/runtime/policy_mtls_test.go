@@ -32,6 +32,19 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func bindingTestClient(t *testing.T, server *httptest.Server) *http.Client {
+	t.Helper()
+	var config *tls.Config
+	if server != nil {
+		config = server.Client().Transport.(*http.Transport).TLSClientConfig
+	}
+	client := &http.Client{Transport: NewTokenBindingTransport(&TokenBindingTransportOptions{
+		TLSClientConfig: config, Proxy: http.ProxyURL(nil),
+	})}
+	t.Cleanup(client.CloseIdleConnections)
+	return client
+}
+
 func TestMTLSPoPResourcePipeline(t *testing.T) {
 	var calls atomic.Int32
 	var cert tls.Certificate
@@ -74,7 +87,7 @@ func TestMTLSPoPResourcePipeline(t *testing.T) {
 		PerRetry: []policy.Policy{NewBearerTokenPolicy(cred, []string{scope}, &policy.BearerTokenOptions{
 			AuthorizationHandler: policy.AuthorizationHandler{OnRequest: requestMTLSPoP},
 		})},
-	}, &policy.ClientOptions{Transport: base})
+	}, &policy.ClientOptions{Transport: bindingTestClient(t, server)})
 	req, err := NewRequest(context.Background(), http.MethodGet, server.URL)
 	require.NoError(t, err)
 	resp, err := p.Do(req)
@@ -158,7 +171,7 @@ func TestMTLSPoPAdaptiveAuthentication(t *testing.T) {
 			p := NewPipeline("test", "v1.0.0", PipelineOptions{
 				PerRetry: []policy.Policy{auth},
 			}, &policy.ClientOptions{
-				Transport: base,
+				Transport: bindingTestClient(t, server),
 				PerRetryPolicies: []policy.Policy{exported.PolicyFunc(func(req *policy.Request) (*http.Response, error) {
 					middlewareCalls++
 					req.Raw().Header.Set("X-Test-Middleware", "preserved")
@@ -241,7 +254,7 @@ func TestMTLSPoPBoundToBearerChallenge(t *testing.T) {
 	p := NewPipeline("test", "v1.0.0", PipelineOptions{
 		PerRetry: []policy.Policy{auth},
 	}, &policy.ClientOptions{
-		Transport: server.Client(),
+		Transport: bindingTestClient(t, server),
 		Retry:     policy.RetryOptions{MaxRetries: 1, RetryDelay: time.Millisecond, MaxRetryDelay: time.Millisecond},
 	})
 	for range 2 {
@@ -307,7 +320,7 @@ func TestMTLSPoPTokenRenewal(t *testing.T) {
 	p := NewPipeline("test", "v1.0.0", PipelineOptions{
 		PerRetry: []policy.Policy{auth},
 	}, &policy.ClientOptions{
-		Transport: server.Client(),
+		Transport: bindingTestClient(t, server),
 		Retry:     policy.RetryOptions{MaxRetries: 1, RetryDelay: time.Millisecond, MaxRetryDelay: time.Millisecond},
 	})
 	for i := range 3 {
@@ -347,7 +360,7 @@ func TestMTLSPoPReacquiredCertificateReusesConnection(t *testing.T) {
 	}}, []string{scope}, &policy.BearerTokenOptions{
 		AuthorizationHandler: policy.AuthorizationHandler{OnRequest: requestMTLSPoP},
 	})
-	p := NewPipeline("test", "v1.0.0", PipelineOptions{PerRetry: []policy.Policy{auth}}, &policy.ClientOptions{Transport: server.Client()})
+	p := NewPipeline("test", "v1.0.0", PipelineOptions{PerRetry: []policy.Policy{auth}}, &policy.ClientOptions{Transport: bindingTestClient(t, server)})
 	for range 3 {
 		auth.mtlsResource.Expire()
 		req, err := NewRequest(context.Background(), http.MethodGet, server.URL)
@@ -383,7 +396,7 @@ func TestMTLSPoPReacquiredCertificateUsesLatestSigner(t *testing.T) {
 	})
 	p := NewPipeline("test", "v1.0.0", PipelineOptions{PerRetry: []policy.Policy{auth}}, &policy.ClientOptions{
 		Retry:     policy.RetryOptions{MaxRetries: -1},
-		Transport: server.Client(),
+		Transport: bindingTestClient(t, server),
 	})
 	req, err := NewRequest(context.Background(), http.MethodGet, server.URL)
 	require.NoError(t, err)
@@ -478,7 +491,7 @@ func TestMTLSPoPChallengeAuthentication(t *testing.T) {
 						},
 					},
 				})},
-			}, &policy.ClientOptions{Transport: base})
+			}, &policy.ClientOptions{Transport: bindingTestClient(t, server)})
 			for range 2 {
 				req, err := NewRequest(context.Background(), http.MethodGet, server.URL)
 				require.NoError(t, err)
@@ -507,7 +520,7 @@ func TestMTLSPoPDoesNotFallbackOnCredentialFailure(t *testing.T) {
 				PerRetry: []policy.Policy{NewBearerTokenPolicy(cred, []string{scope}, &policy.BearerTokenOptions{
 					AuthorizationHandler: policy.AuthorizationHandler{OnRequest: requestMTLSPoP},
 				})},
-			}, &policy.ClientOptions{Transport: &http.Client{}})
+			}, &policy.ClientOptions{Transport: bindingTestClient(t, nil)})
 			// nothing listens here, so a request reaching the transport fails with an error other than expected
 			req, err := NewRequest(context.Background(), http.MethodGet, "https://localhost:0")
 			require.NoError(t, err)
@@ -544,8 +557,8 @@ func TestMTLSPoPSeparateTokenCaches(t *testing.T) {
 				req, err := NewRequest(context.Background(), http.MethodGet, "https://example.com")
 				require.NoError(t, err)
 				// authorize within a pipeline whose transport can bind, without sending the request
-				_, err = exported.NewPipeline(nil, &http.Client{}, exported.PolicyFunc(func(req *policy.Request) (*http.Response, error) {
-					return &http.Response{}, b.authenticateAndAuthorize(req)(policy.TokenRequestOptions{Scopes: []string{scope}, EnableMTLSPoP: enabled})
+				_, err = exported.NewPipeline(nil, bindingTestClient(t, nil), exported.PolicyFunc(func(req *policy.Request) (*http.Response, error) {
+					return &http.Response{}, b.authenticateAndAuthorize(req, "", nil)(policy.TokenRequestOptions{Scopes: []string{scope}, EnableMTLSPoP: enabled})
 				})).Do(req)
 				require.NoError(t, err)
 				expected := "Bearer bearer-request"
@@ -595,7 +608,7 @@ func TestMTLSPoPBindingRejectionReconnects(t *testing.T) {
 		PerRetry: []policy.Policy{NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
 			AuthorizationHandler: policy.AuthorizationHandler{OnRequest: requestMTLSPoP},
 		})},
-	}, &policy.ClientOptions{Transport: server.Client(), Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1}})
+	}, &policy.ClientOptions{Transport: bindingTestClient(t, server), Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1}})
 	req, err := NewRequest(context.Background(), http.MethodGet, server.URL)
 	require.NoError(t, err)
 	resp, err := p.Do(req)

@@ -7,8 +7,10 @@ mTLS proof-of-possession (PoP) requests made through `ManagedIdentityCredential`
 This feature is in preview.
 For local builds, use application-level replacements for this
 module, `azidentity`, `azcore`, SDK internals, and shared Key Vault internals, as shown by the
-[on-demand smoke app](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/testdata/mtls-pop-smoke/README.md). The releasable module contains
-no local replacements.
+[on-demand smoke app](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/testdata/mtls-pop-smoke/README.md).
+The credential and smoke app use public MSAL Go `v1.11.0-beta.1.0.20261116231815-3a911b0406f6`,
+which includes [Windows reboot recovery](https://github.com/AzureAD/microsoft-authentication-library-for-go/pull/693).
+The `v1.11.0-beta.1` tag predates that fix.
 
 ## Activate the integration
 
@@ -61,10 +63,12 @@ Direct token callers set `policy.TokenRequestOptions.EnableMTLSPoP` and inspect 
 See the [identity documentation](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/README.md#managed-identity-mtls-proof-of-possession)
 for transport requirements.
 
-Ordinary bearer requests are unchanged. Without activation, when opted out, or when discovery
-successfully identifies an unsupported host, managed identity uses ordinary bearer acquisition.
-The package can be imported on unsupported platforms. Discovery failures aren't treated as
-known lack of support. Once attested acquisition is selected, the credential returns failures
+Ordinary bearer requests skip binding-strength discovery. Without activation, when opted out,
+or on unsupported platforms, managed identity uses ordinary bearer acquisition. When an eligible
+Windows x64 request detects IMDS but MSAL reports less than KeyGuard, the credential requests
+bearer with a `RefreshOn` hint no later than five minutes away: the reported strength can be
+temporary, even without a diagnostic. An earlier refresh time and token expiration are unchanged.
+Cancellation isn't a bearer decision. Once attested acquisition is selected, the credential returns failures
 without retrying unattested acquisition or continuing to another credential.
 
 The [Key Vault policy](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/security/keyvault/internal/README.md) handles the specifically

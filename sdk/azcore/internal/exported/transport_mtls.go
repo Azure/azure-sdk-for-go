@@ -5,259 +5,255 @@ package exported
 
 import (
 	"crypto"
+	"crypto/ecdsa"
+	"crypto/rsa"
 	"crypto/tls"
 	"errors"
 	"net/http"
-	"runtime"
+	"net/url"
+	"slices"
 	"strings"
 	"sync"
-	"sync/atomic"
-	"time"
-	"weak"
+
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
+	aztransport "github.com/Azure/azure-sdk-for-go/sdk/internal/transport"
 )
 
-// MTLSRequest is an operation value recording the binding certificate, if any, of the token authorizing
-// a request. Authentication policies set it; transportPolicy uses it to choose the request's client.
+// MTLSRequest records the binding certificate of the token authorizing a request.
 type MTLSRequest struct {
 	Certificate *tls.Certificate
 }
 
-// MTLSReconnect is an operation value asking transportPolicy to close the idle connections presenting
-// Certificate before it next sends the request. Authentication policies set it when the service rejected
-// a binding, so a retry doesn't reuse the connection that carried the rejected request.
+// MTLSReconnect asks transportPolicy to retire the rejected connection pool before the next send.
 type MTLSReconnect struct {
 	Certificate *tls.Certificate
 }
 
-// mtlsTransportsPerBase bounds the certificate-scoped transports derived from one base transport, so
-// certificate rotation doesn't accumulate connection pools
 const mtlsTransportsPerBase = 8
 
-// mtlsIdleConnTimeout is the idle timeout of derived transports whose base has none. It's a variable so
-// tests can shorten it.
-var mtlsIdleConnTimeout = 90 * time.Second
+// Only clone transports built by the SDK. Transport.Clone cannot copy handlers installed
+// by RegisterProtocol. Even http.DefaultTransport may have such a handler for "https".
+var sdkTransportTemplate = aztransport.DefaultHTTPClient.Transport.(*http.Transport).Clone()
 
-// mtlsTransport is a certificate-scoped transport and the most recently acquired copy of its certificate
-type mtlsTransport struct {
-	tr   *http.Transport
-	cert atomic.Pointer[tls.Certificate]
-	// lastUsed orders entries for eviction; guarded by mtlsTransports.mu
-	lastUsed uint64
+type tokenBindingTransport struct {
+	normal     *http.Transport
+	boundProxy func(*http.Request) (*url.URL, error)
+	// bindErr records incompatibilities before net/http initializes the normal transport's HTTP/2 settings.
+	bindErr error
+
+	mu    sync.Mutex
+	pools []*mtlsPool // least to most recently used
 }
 
-// mtlsTransports caches certificate-scoped transports for the whole process. Pipelines sharing a base
-// transport (by default, every pipeline) therefore share each certificate's connection pool, as they share
-// the base transport's pool for other requests. Base transports are held weakly: when one is collected,
-// its derived transports are closed and removed. Only requests authorized by bound tokens use this cache.
-var mtlsTransports struct {
-	mu   sync.Mutex
-	tick uint64
-	// bases maps a base transport to its derived transports, keyed by leaf certificate DER (see clientFor)
-	bases map[weak.Pointer[http.Transport]]map[string]*mtlsTransport
+// NewTokenBindingTransport creates a transport owned by the SDK, with private certificate-scoped pools.
+func NewTokenBindingTransport(config *tls.Config, proxy func(*http.Request) (*url.URL, error)) http.RoundTripper {
+	tr := sdkTransportTemplate.Clone()
+	if config != nil {
+		tr.TLSClientConfig = config.Clone()
+		// net/http can append to NextProtos during HTTP/2 initialization.
+		tr.TLSClientConfig.NextProtos = slices.Clone(config.NextProtos)
+	}
+	if proxy != nil {
+		tr.Proxy = proxy
+	}
+	return &tokenBindingTransport{normal: tr, boundProxy: checkedProxy(tr.Proxy), bindErr: checkBindingTLS(tr.TLSClientConfig)}
 }
 
-// clientFor returns the client for requests authorized by a token bound to cert. Each certificate gets
-// its own connection pool so rotation never reuses a connection authenticated with an old certificate.
-func (tp *transportPolicy) clientFor(cert *tls.Certificate) (*http.Client, error) {
-	// crypto/tls never reads private key material. To authenticate a client it calls Sign to prove
-	// possession of the key, so PrivateKey must implement crypto.Signer. This is what allows
-	// non-exportable keys: a KeyGuard key's Signer wraps an OS key handle and signs inside the VBS
-	// trustlet. Checking here reports a missing or unusable key clearly rather than mid-handshake.
-	var signer crypto.Signer
-	if cert != nil {
-		signer, _ = cert.PrivateKey.(crypto.Signer)
+func checkBindingTLS(config *tls.Config) error {
+	if config.MinVersion > tls.VersionTLS12 || (config.MaxVersion != 0 && config.MaxVersion < tls.VersionTLS12) ||
+		config.EncryptedClientHelloConfigList != nil {
+		return errors.New("mTLS PoP requires TLS 1.2 without ECH")
 	}
-	if signer == nil || len(cert.Certificate) == 0 {
-		return nil, errors.New("mTLS PoP requires a certificate with a private key that implements crypto.Signer")
+	if len(config.NextProtos) > 0 && !slices.Contains(config.NextProtos, "http/1.1") {
+		return errors.New("mTLS PoP requires HTTP/1.1")
 	}
-	client, base, err := bindableTransport(tp.trans)
-	if err != nil {
-		return nil, err
+	if config.CipherSuites != nil {
+		// Go ignores TLS 1.3 suites in this list: only configurable TLS 1.2 suites count.
+		for _, suites := range [][]*tls.CipherSuite{tls.CipherSuites(), tls.InsecureCipherSuites()} {
+			for _, suite := range suites {
+				if slices.Contains(suite.SupportedVersions, uint16(tls.VersionTLS12)) && slices.Contains(config.CipherSuites, suite.ID) {
+					return nil
+				}
+			}
+		}
+		return errors.New("mTLS PoP requires a TLS 1.2 cipher suite")
 	}
-	// The client is built for each request rather than cached, so that after an eviction no pipeline
-	// keeps using a transport the cache no longer manages. The connection pool is in the transport.
-	derived := *client
-	derived.Transport = mtlsTransportFor(base, cert)
-	derived.CheckRedirect = func(*http.Request, []*http.Request) error {
-		return errors.New("redirects aren't permitted for mTLS PoP")
-	}
-	return &derived, nil
+	return nil
 }
 
-// CanBind returns true when req can be authorized by a certificate-bound token, that is, when its URL is
-// HTTPS and its pipeline's transport can present a binding certificate. Authentication policies should
-// request bound tokens only when it returns true, because a bound request that can't present its
-// certificate fails without trying bearer authorization.
+func (t *tokenBindingTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+	return t.normal.RoundTrip(req)
+}
+
+func (t *tokenBindingTransport) CloseIdleConnections() {
+	t.normal.CloseIdleConnections()
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	for _, pool := range t.pools {
+		pool.tr.CloseIdleConnections()
+	}
+}
+
+func (tp *transportPolicy) bindingTransport() (*http.Client, *tokenBindingTransport) {
+	if client, ok := tp.trans.(*http.Client); ok && client != nil {
+		if base, ok := client.Transport.(*tokenBindingTransport); ok {
+			return client, base
+		}
+	}
+	return nil, nil
+}
+
+// CanBind checks the route before token acquisition. If a proxy policy depends on request
+// headers (which may not yet include authorization), the send-time decision is authoritative.
 func CanBind(req *Request) bool {
-	if !strings.EqualFold(req.Raw().URL.Scheme, "https") {
-		return false
-	}
-	// transportPolicy is always the last policy in a pipeline
-	if n := len(req.policies); n > 0 {
+	if n := len(req.policies); n > 0 && strings.EqualFold(req.Raw().URL.Scheme, "https") {
 		if tp, ok := req.policies[n-1].(*transportPolicy); ok {
-			return tp.canBind
+			if _, t := tp.bindingTransport(); t != nil && t.bindErr == nil {
+				_, err := t.boundProxy(req.Raw())
+				return err == nil
+			}
 		}
 	}
 	return false
 }
 
-// bindableTransport returns the client and transport from which clientFor derives certificate-scoped
-// clients, or an error explaining why trans can't present a binding certificate
-func bindableTransport(trans Transporter) (*http.Client, *http.Transport, error) {
-	client, ok := trans.(*http.Client)
-	if !ok || client == nil {
-		return nil, nil, errors.New("mTLS PoP requires Transport to be an *http.Client")
-	}
-	rt := client.Transport
-	if rt == nil {
-		rt = http.DefaultTransport
-	}
-	base, ok := rt.(*http.Transport)
-	if !ok || base == nil {
-		return nil, nil, errors.New("mTLS PoP requires a standard *http.Transport")
-	}
-	//nolint:staticcheck // Both hooks bypass TLSClientConfig.
-	if base.DialTLS != nil || base.DialTLSContext != nil {
-		return nil, nil, errors.New("mTLS PoP doesn't support custom TLS dialing")
-	}
-	if config := base.TLSClientConfig; config != nil &&
-		(config.MinVersion > tls.VersionTLS12 || (config.MaxVersion != 0 && config.MaxVersion < tls.VersionTLS12)) {
-		return nil, nil, errors.New("mTLS PoP requires TLS 1.2")
-	}
-	return client, base, nil
-}
-
-// closeIdleMTLSConnections closes the idle connections of the transport, derived from tp's transport, that
-// presents cert. The transport may be shared with other pipelines; their next requests open new connections.
-func (tp *transportPolicy) closeIdleMTLSConnections(cert *tls.Certificate) {
-	_, base, err := bindableTransport(tp.trans)
-	if err != nil || len(cert.Certificate) == 0 {
-		return
-	}
-	c := &mtlsTransports
-	c.mu.Lock()
-	t := c.bases[weak.Make(base)][string(cert.Certificate[0])]
-	c.mu.Unlock()
-	if t != nil {
-		t.tr.CloseIdleConnections()
-	}
-}
-
-// mtlsTransportFor returns the transport, derived from base, that presents cert
-func mtlsTransportFor(base *http.Transport, cert *tls.Certificate) *http.Transport {
-	// Credentials such as MSAL return a new *tls.Certificate for the same certificate on each
-	// acquisition, so transports are keyed by the leaf's DER encoding rather than the pointer.
-	// DER is canonical: the same certificate always has the same bytes, and a rotated certificate
-	// (new serial number, validity, signature) never does. The bytes include the public key, so
-	// equal keys imply the same private key, and a bound token's cnf claim (x5t#S256) is the
-	// SHA-256 of these bytes. Intermediates don't affect binding and are excluded. The string
-	// conversion stays inline because m[string(b)] doesn't allocate, whereas storing it in a
-	// variable copies the certificate on every call.
-	//
-	// Copies of a certificate share its key but may carry different signers, for example a new OS
-	// key handle after a previous one was closed. New handshakes therefore present the most recently
-	// acquired copy, while established connections, already authenticated, remain in the pool.
-	leaf := cert.Certificate[0]
-	// equal for the same base transport, without keeping it reachable
-	key := weak.Make(base)
-	c := &mtlsTransports
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.tick++
-
-	// derived is nil the first time base is used; reading a nil map is safe and simply misses
-	derived := c.bases[key]
-	if t := derived[string(leaf)]; t != nil {
-		// cache hit: present this copy on new handshakes and mark the entry recently used
-		t.cert.Store(cert)
-		t.lastUsed = c.tick
-		return t.tr
-	}
-
-	// cache miss: derive a transport for this certificate
-	entry := newMTLSTransport(base)
-
-	if derived == nil {
-		// first certificate for this base: create its map and remove the map when base is collected
-		derived = map[string]*mtlsTransport{}
-		if c.bases == nil {
-			c.bases = map[weak.Pointer[http.Transport]]map[string]*mtlsTransport{}
+// checkedProxy wraps the derived http.Transport's Proxy callback. net/http dials *this*
+// result; it never calls the caller's proxy policy again to re-resolve a checked route.
+func checkedProxy(resolve func(*http.Request) (*url.URL, error)) func(*http.Request) (*url.URL, error) {
+	return func(req *http.Request) (*url.URL, error) {
+		proxy, err := resolve(req)
+		if err != nil {
+			return nil, errorinfo.NonRetriableError(err)
 		}
-		c.bases[key] = derived
-		// arg must not reference base, or base would never be collected
-		runtime.AddCleanup(base, removeMTLSTransports, key)
-	}
-
-	if len(derived) >= mtlsTransportsPerBase {
-		// at capacity: evict the least recently used entry and close its idle connections
-		var lru string
-		var oldest *mtlsTransport
-		for k, t := range derived {
-			if oldest == nil || t.lastUsed < oldest.lastUsed {
-				lru, oldest = k, t
-			}
+		if proxy == nil {
+			return nil, nil
 		}
-		oldest.tr.CloseIdleConnections()
-		delete(derived, lru)
+		route := *proxy
+		switch route.Scheme {
+		case "http", "socks5", "socks5h":
+			return &route, nil
+		default:
+			// net/http uses TLSClientConfig for both legs of an HTTPS proxy connection.
+			return nil, errorinfo.NonRetriableError(errors.New("mTLS PoP doesn't support this proxy scheme"))
+		}
 	}
-
-	// store the certificate before publishing the entry, since GetClientCertificate reads it
-	entry.cert.Store(cert)
-	entry.lastUsed = c.tick
-	derived[string(leaf)] = entry
-	return entry.tr
 }
 
-// newMTLSTransport derives a transport from base, which bindableTransport accepted, that presents the
-// entry's certificate. The derived transport must not reference base; see mtlsTransportFor.
-func newMTLSTransport(base *http.Transport) *mtlsTransport {
-	tr := base.Clone()
-	config := tr.TLSClientConfig.Clone()
-	if config == nil {
-		config = &tls.Config{}
+type mtlsPool struct {
+	cert *tls.Certificate // immutable, including the signer used by every handshake on this pool
+	tr   *http.Transport
+}
+
+var errBoundRedirect = errorinfo.NonRetriableError(errors.New("redirects aren't permitted for mTLS PoP"))
+
+func (p *mtlsPool) RoundTrip(req *http.Request) (*http.Response, error) {
+	res, err := p.tr.RoundTrip(req)
+	if err != nil {
+		return nil, err
 	}
-	config.MinVersion = tls.VersionTLS12
-	// Key Vault requests the client certificate after the initial handshake, as MSAL's Key Vault sample
-	// shows. TLS 1.2 does that with renegotiation. TLS 1.3 instead uses post-handshake authentication,
-	// which crypto/tls doesn't implement: its client answers the request with an unexpected_message alert.
-	// So bound connections use TLS 1.2 with client renegotiation, and HTTP/1.1 because HTTP/2 forbids
-	// renegotiation (RFC 9113, section 9.2.1). Bearer requests keep the base transport's TLS and HTTP
-	// versions. If crypto/tls adds post-handshake authentication, bound connections can allow TLS 1.3.
-	config.MaxVersion = tls.VersionTLS12
+	// Refuse at the response boundary. http.Client can fail parsing a Location or
+	// reopening the body before calling CheckRedirect; that mustn't replay a completed send.
+	switch res.StatusCode {
+	case http.StatusMovedPermanently, http.StatusFound, http.StatusSeeOther, http.StatusTemporaryRedirect, http.StatusPermanentRedirect:
+		if res.Header.Get("Location") != "" {
+			res.Body.Close()
+			return nil, errBoundRedirect
+		}
+	}
+	return res, nil
+}
+
+// Same-leaf certificates can have independently valid (or closed) OS key handles. Never swap
+// the signer under an outstanding request. For Go pointer keys it's safe to share copies;
+// for opaque signers (including non-comparable values), use certificate instance identity.
+func (p *mtlsPool) matches(cert *tls.Certificate) bool {
+	if p.cert == cert {
+		return true
+	}
+	switch k := cert.PrivateKey.(type) {
+	case *rsa.PrivateKey:
+		if k != p.cert.PrivateKey {
+			return false
+		}
+	case *ecdsa.PrivateKey:
+		if k != p.cert.PrivateKey {
+			return false
+		}
+	default:
+		return false
+	}
+	return slices.EqualFunc(p.cert.Certificate, cert.Certificate, slices.Equal[[]byte]) &&
+		slices.Equal(p.cert.SupportedSignatureAlgorithms, cert.SupportedSignatureAlgorithms) &&
+		slices.Equal(p.cert.OCSPStaple, cert.OCSPStaple) &&
+		slices.EqualFunc(p.cert.SignedCertificateTimestamps, cert.SignedCertificateTimestamps, slices.Equal[[]byte])
+}
+
+func (tp *transportPolicy) clientFor(cert *tls.Certificate) (*http.Client, *mtlsPool, error) {
+	if cert == nil || len(cert.Certificate) == 0 || len(cert.Certificate[0]) == 0 {
+		return nil, nil, errors.New("mTLS PoP requires a certificate with a private key")
+	}
+	if signer, ok := cert.PrivateKey.(crypto.Signer); !ok || signer == nil {
+		return nil, nil, errors.New("mTLS PoP requires a private key that implements crypto.Signer")
+	}
+	client, base := tp.bindingTransport()
+	if base == nil {
+		return nil, nil, errors.New("mTLS PoP requires the default SDK transport or an *http.Client using runtime.NewTokenBindingTransport")
+	} else if base.bindErr != nil {
+		return nil, nil, base.bindErr
+	}
+	pool := base.poolFor(cert)
+	bound := *client
+	bound.Transport = pool
+	bound.CheckRedirect = func(*http.Request, []*http.Request) error {
+		return errBoundRedirect
+	}
+	return &bound, pool, nil
+}
+
+func (t *tokenBindingTransport) poolFor(cert *tls.Certificate) *mtlsPool {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	for i, p := range t.pools {
+		if p.matches(cert) {
+			copy(t.pools[i:], t.pools[i+1:])
+			t.pools[len(t.pools)-1] = p
+			return p
+		}
+	}
+	if len(t.pools) == mtlsTransportsPerBase {
+		t.pools[0].tr.CloseIdleConnections()
+		t.pools = slices.Delete(t.pools, 0, 1)
+	}
+	// Clone synchronizes with net/http's lazy HTTP/2 initialization. This transport was
+	// created here and never exposed to callers. Its finite SDK idle timeout also bounds
+	// connections that finish after the pool is retired.
+	tr := t.normal.Clone()
+	tr.Proxy = t.boundProxy
+	config := tr.TLSClientConfig
+	// crypto/tls requires TLS 1.2 for client renegotiation (used by Key Vault), which
+	// HTTP/2 forbids. Session resumption must not cross a binding or pool generation.
+	config.MinVersion, config.MaxVersion = tls.VersionTLS12, tls.VersionTLS12
 	config.Renegotiation = tls.RenegotiateOnceAsClient
 	config.Certificates = nil
-	// A shared session cache could resume a session authenticated with a different certificate.
 	config.ClientSessionCache = nil
-	entry := &mtlsTransport{tr: tr}
-	config.GetClientCertificate = func(*tls.CertificateRequestInfo) (*tls.Certificate, error) {
-		return entry.cert.Load(), nil
-	}
+	config.GetClientCertificate = func(*tls.CertificateRequestInfo) (*tls.Certificate, error) { return cert, nil }
 	config.NextProtos = []string{"http/1.1"}
-	tr.TLSClientConfig = config
 	tr.ForceAttemptHTTP2 = false
-	// Discard protocol callbacks that can retain the base transport and its connection pools.
-	tr.TLSNextProto = map[string]func(string, *tls.Conn) http.RoundTripper{}
+	tr.TLSNextProto = nil
 	tr.Protocols = new(http.Protocols)
 	tr.Protocols.SetHTTP1(true)
-	// Eviction closes a transport's idle connections, but a request that selected the transport just
-	// before eviction can still open one and return it to the pool afterward, where nothing would close
-	// it. Tracking in-flight requests can't prevent this, because net/http may return a connection to
-	// the pool after the response body's Close returns. A finite idle timeout ensures such connections
-	// close, after which the transport and its certificate can be collected.
-	if tr.IdleConnTimeout <= 0 {
-		tr.IdleConnTimeout = mtlsIdleConnTimeout
-	}
-	return entry
+	p := &mtlsPool{tr: tr, cert: cert}
+	t.pools = append(t.pools, p)
+	return p
 }
 
-// removeMTLSTransports releases the transports derived from a collected base transport
-func removeMTLSTransports(key weak.Pointer[http.Transport]) {
-	c := &mtlsTransports
-	c.mu.Lock()
-	derived := c.bases[key]
-	delete(c.bases, key)
-	c.mu.Unlock()
-	for _, t := range derived {
-		t.tr.CloseIdleConnections()
+// retire removes precisely the pool that sent the rejected request. An old or duplicate
+// rejection must not invalidate a later generation, or a different customer's signer.
+func (t *tokenBindingTransport) retire(pool *mtlsPool) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if i := slices.Index(t.pools, pool); i >= 0 {
+		t.pools = slices.Delete(t.pools, i, i+1)
+		pool.tr.CloseIdleConnections()
 	}
 }

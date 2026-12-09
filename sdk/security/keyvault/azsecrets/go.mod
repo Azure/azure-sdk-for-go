@@ -11,7 +11,7 @@ require (
 )
 
 require (
-	github.com/AzureAD/microsoft-authentication-library-for-go v1.11.0-beta.1 // indirect
+	github.com/AzureAD/microsoft-authentication-library-for-go v1.11.0-beta.1.0.20261116231815-3a911b0406f6 // indirect
 	github.com/golang-jwt/jwt/v5 v5.3.1 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/kylelemons/godebug v1.1.0 // indirect

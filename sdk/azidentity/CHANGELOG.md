@@ -14,10 +14,13 @@
   capabilities reporting KeyGuard support. Without the import, on a known unsupported host, or
   when the credential's transport can't present a binding certificate (for example, a wrapping
   `http.RoundTripper`), ordinary bearer acquisition is preserved. Selected attestation failures
-  aren't downgraded. When discovery on Windows reports a possibly transient key failure, the
-  bearer token is refreshed within 5 minutes so PoP can be selected once the host recovers.
-  When the module is imported, `DefaultAzureCredential` uses MSAL's IMDS discovery for its
-  initial managed identity probe, with a 10-second timeout to allow for binding key provisioning.
+  aren't downgraded. MSAL Go `v1.11.0-beta.1.0.20261116231815-3a911b0406f6` includes
+  Windows reboot recovery. When an eligible Windows x64 request detects IMDS but not KeyGuard,
+  the bearer token's `RefreshOn` is capped at five minutes, even without a diagnostic reason.
+  Expiration and earlier refresh times are unchanged.
+  `DefaultAzureCredential` uses MSAL capability discovery with a ten-second probe deadline only
+  for eligible PoP requests. Otherwise its initial probe is one headerless request with a
+  one-second deadline; when attestation is registered it expects HTTP 400, not a proxy response.
 - `ManagedIdentityCredentialOptions.DisableMTLSPoP` and `DefaultAzureCredentialOptions.DisableMTLSPoP`
   opt managed identity out of bound-token acquisition.
 - mTLS PoP is supported only for managed identity in this release. Other credentials, such as

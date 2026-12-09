@@ -56,10 +56,10 @@ type ClientOptions struct {
 
 	// Transport sets the transport for HTTP requests.
 	// Bearer and unauthenticated requests use it unchanged. Authentication policies request
-	// certificate-bound tokens only when it's nil or an *http.Client whose Transport is nil or an
-	// *http.Transport that permits TLS 1.2 without custom TLS dialing; other transports get bearer
-	// tokens. Bound requests use a derived transport with TLS 1.2, client renegotiation, and
-	// HTTP/1.1, and reject redirects.
+	// certificate-bound tokens only on compatible HTTPS routes, using the SDK default (nil)
+	// or an *http.Client with a Transport created by runtime.NewTokenBindingTransport.
+	// Other custom transports and HTTPS proxy routes get bearer tokens. Bound requests
+	// use TLS 1.2, client renegotiation, and HTTP/1.1, and reject redirects without retrying.
 	Transport Transporter
 
 	// PerCallPolicies contains custom policies to inject into the pipeline.

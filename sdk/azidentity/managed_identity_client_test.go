@@ -5,6 +5,7 @@ package azidentity
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/tls"
 	"errors"
 	"fmt"
@@ -16,6 +17,7 @@ import (
 	"runtime"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -170,6 +172,10 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 			tokenErr: managedidentity.ErrAttestationUnavailable,
 		},
 		{
+			name: "KeyGuard unavailable after selection", registered: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthKeyGuard,
+			tokenErr: managedidentity.ErrCredentialGuardNotAvailable,
+		},
+		{
 			name: "IMDS rejects attestation", registered: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthKeyGuard,
 			tokenErr: newAuthenticationFailedError(credNameManagedIdentity, "attestation rejected", &http.Response{
 				StatusCode: http.StatusBadRequest, Body: io.NopCloser(strings.NewReader("attestation rejected")),
@@ -181,6 +187,7 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 			options.Transport = tc.transport
 			c, err := NewManagedIdentityCredential(&options)
 			require.NoError(t, err)
+			c.mic.keyGuardPlatform = true
 			assert.False(t, c.mic.attestationAvailable(), "the parent module's test binary must not import the integration")
 			if tc.registered {
 				c.mic.attestationAvailable = func() bool { return true }
@@ -197,6 +204,7 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 				managedidentity.WithMtlsPoPMinStrength(managedidentity.MtlsBindingStrengthKeyGuard)(&want)
 			}
 			calls, probes := 0, 0
+			refresh := time.Now().UTC().Add(time.Hour)
 			c.mic.msalClient = fakeManagedIdentityClient{
 				capabilities: func(context.Context) (managedidentity.Capabilities, error) {
 					probes++
@@ -215,7 +223,9 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 					if tc.tokenErr != nil {
 						return managedidentity.AuthResult{}, tc.tokenErr
 					}
-					return managedidentity.AuthResult{AccessToken: tokenValue}, nil
+					ar := managedidentity.AuthResult{AccessToken: tokenValue}
+					ar.Metadata.RefreshOn = refresh
+					return ar, nil
 				},
 			}
 			var transportLogs int
@@ -225,7 +235,15 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 				}
 			})
 			defer log.SetListener(nil)
-			token, err := c.GetToken(context.Background(), policy.TokenRequestOptions{
+			var cred azcore.TokenCredential = c
+			next := NewFakeCredential()
+			if tc.tokenErr != nil {
+				next.SetResponse(azcore.AccessToken{Token: "weaker"}, nil)
+				cred, err = NewChainedTokenCredential([]azcore.TokenCredential{c, next}, nil)
+				require.NoError(t, err)
+			}
+			earliestRecheck := time.Now().Add(bindingRecheckInterval)
+			token, err := cred.GetToken(context.Background(), policy.TokenRequestOptions{
 				Scopes: []string{"https://vault.azure.net/.default"}, Claims: claims, EnableMTLSPoP: tc.requestPoP,
 			})
 			assert.Equal(t, 1, calls, "attestation failure must not trigger an unattested fallback")
@@ -243,9 +261,15 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 				var authErr *AuthenticationFailedError
 				require.ErrorAs(t, err, &authErr)
 				assert.Equal(t, azcore.AccessToken{}, token)
+				assert.Zero(t, next.getTokenCalls, "the chain must stop after selected attestation fails")
 			} else {
 				require.NoError(t, err)
 				assert.Equal(t, tokenValue, token.Token)
+				if discover && !selected {
+					assert.WithinRange(t, token.RefreshOn, earliestRecheck, time.Now().Add(bindingRecheckInterval))
+				} else {
+					assert.Equal(t, refresh, token.RefreshOn)
+				}
 			}
 		})
 	}
@@ -273,47 +297,256 @@ func TestManagedIdentityCredential_BindingCertificate(t *testing.T) {
 }
 
 func TestManagedIdentityCredential_BindingRecheck(t *testing.T) {
-	before := keyGuardOS
-	defer func() { keyGuardOS = before }()
-	now := time.Now()
+	setManagedIdentityTestIMDS(t)
 	for _, tc := range []struct {
-		name                           string
-		keyGuardOS, requestPoP, capped bool
-		strength                       managedidentity.MtlsBindingStrength
-		reason                         string
-		refreshOn                      time.Time
+		name, reason string
+		refreshAfter time.Duration
 	}{
-		{name: "possibly transient failure", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", refreshOn: now.Add(time.Hour), capped: true},
-		{name: "no RefreshOn", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", capped: true},
-		{name: "earlier RefreshOn", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", refreshOn: now.Add(time.Minute)},
-		{name: "no ErrorReason", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, refreshOn: now.Add(time.Hour)},
-		{name: "not Windows", requestPoP: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", refreshOn: now.Add(time.Hour)},
-		{name: "PoP not requested", keyGuardOS: true, strength: managedidentity.MtlsBindingStrengthSoftware, reason: "key provider failed", refreshOn: now.Add(time.Hour)},
-		{name: "KeyGuard", keyGuardOS: true, requestPoP: true, strength: managedidentity.MtlsBindingStrengthKeyGuard, reason: "unrelated", refreshOn: now.Add(time.Hour)},
+		{"Windows VBS unavailable", managedidentity.ErrCredentialGuardNotAvailable.Error(), time.Hour},
+		{"binding key repeatedly replaced by another process", "binding key kept being replaced", 0},
+		{"valid v1 after temporary v2 loss", "", time.Minute},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			keyGuardOS = tc.keyGuardOS
-			c, err := NewManagedIdentityCredential(nil)
+			// Reproduce the pinned MSAL's public result without touching the machine's key store.
+			c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{dac: true})
 			require.NoError(t, err)
+			c.mic.keyGuardPlatform = true
 			c.mic.attestationAvailable = func() bool { return true }
-			ar := managedidentity.AuthResult{AccessToken: tokenValue, ExpiresOn: now.Add(2 * time.Hour)}
-			ar.Metadata.RefreshOn = tc.refreshOn
+			probes, acquisitions := 0, 0
+			expiry := time.Now().UTC().Add(2 * time.Hour)
+			var refresh time.Time
+			if tc.refreshAfter != 0 {
+				refresh = time.Now().UTC().Add(tc.refreshAfter)
+			}
 			c.mic.msalClient = fakeManagedIdentityClient{
-				ar: ar,
 				capabilities: func(context.Context) (managedidentity.Capabilities, error) {
-					return managedidentity.Capabilities{
-						Source: managedidentity.DefaultToIMDS, MaxSupportedBindingStrength: tc.strength, ErrorReason: tc.reason,
-					}, nil
+					probes++
+					caps := managedidentity.Capabilities{Source: managedidentity.DefaultToIMDS}
+					if probes == 1 {
+						caps.MaxSupportedBindingStrength = managedidentity.MtlsBindingStrengthSoftware
+						caps.ErrorReason = tc.reason
+					} else {
+						caps.MaxSupportedBindingStrength = managedidentity.MtlsBindingStrengthKeyGuard
+					}
+					return caps, nil
+				},
+				acquireToken: func(_ context.Context, _ string, opts ...managedidentity.AcquireTokenOption) (managedidentity.AuthResult, error) {
+					acquisitions++
+					var got, want managedidentity.AcquireTokenOptions
+					for _, opt := range opts {
+						opt(&got)
+					}
+					managedidentity.WithClaims("")(&want)
+					ar := managedidentity.AuthResult{AccessToken: tokenValue, ExpiresOn: expiry}
+					ar.Metadata.RefreshOn = refresh
+					if acquisitions == 2 {
+						managedidentity.WithMtlsProofOfPossession()(&want)
+						managedidentity.WithAttestationSupport()(&want)
+						managedidentity.WithMtlsPoPMinStrength(managedidentity.MtlsBindingStrengthKeyGuard)(&want)
+						ar.BindingCertificate = &tls.Certificate{}
+					}
+					assert.Equal(t, want, got)
+					return ar, nil
 				},
 			}
-			token, err := c.GetToken(context.Background(), policy.TokenRequestOptions{Scopes: []string{t.Name()}, EnableMTLSPoP: tc.requestPoP})
+			tro := policy.TokenRequestOptions{Scopes: []string{t.Name()}, EnableMTLSPoP: true}
+			earliestRecheck := time.Now().Add(bindingRecheckInterval)
+			tk, err := c.GetToken(t.Context(), tro)
 			require.NoError(t, err)
-			if tc.capped {
-				assert.WithinDuration(t, time.Now().Add(bindingRecheckInterval), token.RefreshOn, 5*time.Second)
+			assert.Nil(t, tk.BindingCertificate)
+			assert.Equal(t, expiry, tk.ExpiresOn)
+			if tc.refreshAfter > 0 && tc.refreshAfter < bindingRecheckInterval {
+				assert.Equal(t, refresh, tk.RefreshOn)
 			} else {
-				assert.Equal(t, tc.refreshOn.UTC(), token.RefreshOn)
+				assert.WithinRange(t, tk.RefreshOn, earliestRecheck, time.Now().Add(bindingRecheckInterval))
 			}
-			assert.Equal(t, ar.ExpiresOn.UTC(), token.ExpiresOn, "the cap mustn't change the token's expiration")
+			tk, err = c.GetToken(t.Context(), tro)
+			require.NoError(t, err)
+			assert.NotNil(t, tk.BindingCertificate)
+			assert.Equal(t, refresh, tk.RefreshOn)
+			assert.Equal(t, 2, probes)
+			assert.Equal(t, 2, acquisitions)
+		})
+	}
+}
+
+func setManagedIdentityTestIMDS(t *testing.T) {
+	t.Helper()
+	setEnvironmentVariables(t, map[string]string{
+		identityEndpoint: "", identityHeader: "", identityServerThumbprint: "",
+		msiEndpoint: "", msiSecret: "", arcIMDSEndpoint: "",
+		"AZURE_POD_IDENTITY_AUTHORITY_HOST": "", "MSAL_MI_DISABLE_IMDS_V2": "",
+	})
+}
+
+func TestManagedIdentityCredential_IMDSv1Discovery(t *testing.T) {
+	setManagedIdentityTestIMDS(t)
+	for _, tc := range []struct {
+		name          string
+		v2, compute   int
+		shouldReprobe bool
+	}{
+		{"v1 only", http.StatusNotFound, http.StatusOK, false},
+		{"v1 only with unavailable compute document", http.StatusNotFound, http.StatusServiceUnavailable, true},
+		{"temporary v2 loss with valid v1 software strength and no reason", http.StatusServiceUnavailable, http.StatusOK, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			synctest.Test(t, func(t *testing.T) {
+				var v2, v1, compute, tokens int
+				c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{ClientOptions: azcore.ClientOptions{
+					// Leave the IMDS retry policy at its defaults. Intercept every attempt before the wire.
+					PerRetryPolicies: []policy.Policy{policyFunc(func(req *policy.Request) (*http.Response, error) {
+						r := req.Raw()
+						res := &http.Response{Request: r, StatusCode: http.StatusOK, Header: make(http.Header), Body: http.NoBody}
+						switch r.URL.Path {
+						case "/metadata/identity/getplatformmetadata":
+							v2++
+							res.StatusCode = tc.v2
+						case "/metadata/instance/compute":
+							compute++
+							res.StatusCode = tc.compute
+							res.Body = io.NopCloser(strings.NewReader(`{"securityProfile":{"securityType":"TrustedLaunch"}}`))
+						case "/metadata/identity/oauth2/token":
+							if r.Header.Get(headerMetadata) == "" {
+								v1++
+								res.StatusCode = http.StatusBadRequest
+							} else {
+								tokens++
+								if tokens == 1 {
+									res.StatusCode = http.StatusNotFound
+									res.Header.Set("x-ms-retry-after-ms", "1")
+								} else {
+									res.Body = io.NopCloser(strings.NewReader(string(accessTokenRespSuccess)))
+								}
+							}
+						default:
+							t.Fatalf("unexpected request: %s", r.URL.Path)
+						}
+						return res, nil
+					})},
+				}})
+				require.NoError(t, err)
+				c.mic.keyGuardPlatform = true
+				c.mic.attestationAvailable = func() bool { return true }
+				tro := policy.TokenRequestOptions{Scopes: []string{rand.Text()}, EnableMTLSPoP: true}
+				tk, err := c.GetToken(t.Context(), tro)
+				require.NoError(t, err)
+				assert.Equal(t, tokenValue, tk.Token)
+				assert.Nil(t, tk.BindingCertificate)
+				assert.Equal(t, time.Now().UTC().Add(bindingRecheckInterval), tk.RefreshOn)
+				assert.Equal(t, 2, tokens, "a real token request still retries 404")
+				assert.Equal(t, 1, v2, "a capability probe never uses token-acquisition retries")
+				assert.Equal(t, 1, v1)
+				assert.Equal(t, 1, compute)
+				// Reuse the same credential and MSAL client past the SDK's refresh hint. MSAL alone
+				// knows whether its discovery answer is definitive; a temporary answer must expire.
+				time.Sleep(time.Until(tk.RefreshOn))
+				_, err = c.GetToken(t.Context(), tro)
+				require.NoError(t, err)
+				if tc.shouldReprobe {
+					assert.Equal(t, 2, v2)
+				} else {
+					assert.Equal(t, 1, v2)
+				}
+			})
+		})
+	}
+}
+
+func TestManagedIdentityCredential_DiscoveryCancellation(t *testing.T) {
+	setManagedIdentityTestIMDS(t)
+	for _, dac := range []bool{false, true} {
+		t.Run(fmt.Sprintf("DAC probe=%t", dac), func(t *testing.T) {
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			attempts := 0
+			c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{dac: dac, ClientOptions: azcore.ClientOptions{
+				PerRetryPolicies: []policy.Policy{policyFunc(func(req *policy.Request) (*http.Response, error) {
+					attempts++
+					require.Equal(t, "/metadata/identity/getplatformmetadata", req.Raw().URL.Path)
+					cancel()
+					require.ErrorIs(t, req.Raw().Context().Err(), context.Canceled)
+					return nil, req.Raw().Context().Err()
+				})},
+			}})
+			require.NoError(t, err)
+			c.mic.keyGuardPlatform = true
+			c.mic.attestationAvailable = func() bool { return true }
+			tk, err := c.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{rand.Text()}, EnableMTLSPoP: true})
+			require.ErrorIs(t, err, context.Canceled)
+			assert.Zero(t, tk)
+			assert.Equal(t, 1, attempts)
+			assert.Equal(t, dac, c.mic.probeIMDS)
+		})
+	}
+	t.Run("success racing cancellation", func(t *testing.T) {
+		for _, stage := range []string{"discovery", "bearer acquisition", "selected acquisition"} {
+			t.Run(stage, func(t *testing.T) {
+				ctx, cancel := context.WithCancel(t.Context())
+				defer cancel()
+				c, err := NewManagedIdentityCredential(nil)
+				require.NoError(t, err)
+				c.mic.keyGuardPlatform = true
+				c.mic.attestationAvailable = func() bool { return true }
+				c.mic.msalClient = fakeManagedIdentityClient{
+					capabilities: func(context.Context) (managedidentity.Capabilities, error) {
+						caps := managedidentity.Capabilities{Source: managedidentity.DefaultToIMDS}
+						switch stage {
+						case "discovery":
+							cancel()
+						case "selected acquisition":
+							caps.MaxSupportedBindingStrength = managedidentity.MtlsBindingStrengthKeyGuard
+						}
+						return caps, nil
+					},
+					acquireToken: func(context.Context, string, ...managedidentity.AcquireTokenOption) (managedidentity.AuthResult, error) {
+						require.NotEqual(t, "discovery", stage, "a canceled capability result must not select bearer")
+						cancel()
+						return managedidentity.AuthResult{AccessToken: tokenValue}, nil
+					},
+				}
+				tk, err := c.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{t.Name()}, EnableMTLSPoP: true})
+				require.ErrorIs(t, err, context.Canceled)
+				assert.Zero(t, tk)
+			})
+		}
+	})
+}
+
+func TestManagedIdentityCredential_BearerTransportDeadline(t *testing.T) {
+	// App Service has no IMDS per-try timeout, so the deadline seen by the transport comes from
+	// MSAL or the caller. A caller's shorter deadline and cancellation must reach the wire.
+	setEnvironmentVariables(t, map[string]string{
+		identityEndpoint: "http://localhost/identity", identityHeader: "test", identityServerThumbprint: "",
+		msiEndpoint: "", msiSecret: "", arcIMDSEndpoint: "",
+	})
+	for _, timeout := range []time.Duration{5 * time.Second, 3 * time.Minute} {
+		t.Run(timeout.String(), func(t *testing.T) {
+			ctx, cancel := context.WithTimeout(context.Background(), timeout)
+			defer cancel()
+			want, _ := ctx.Deadline()
+			attempts := 0
+			c, err := NewManagedIdentityCredential(&ManagedIdentityCredentialOptions{ClientOptions: azcore.ClientOptions{
+				PerRetryPolicies: []policy.Policy{policyFunc(func(req *policy.Request) (*http.Response, error) {
+					attempts++
+					got, ok := req.Raw().Context().Deadline()
+					require.True(t, ok)
+					assert.False(t, got.After(want), "the caller's deadline must never be extended")
+					if timeout == 5*time.Second {
+						assert.Equal(t, want, got)
+					} else {
+						t.Logf("MSAL bearer transport deadline with %s caller budget: %s", timeout, time.Until(got).Round(time.Second))
+					}
+					cancel()
+					require.ErrorIs(t, req.Raw().Context().Err(), context.Canceled)
+					return nil, req.Raw().Context().Err()
+				})},
+			}})
+			require.NoError(t, err)
+			tk, err := c.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{rand.Text()}})
+			require.Error(t, err)
+			assert.Zero(t, tk)
+			assert.Equal(t, 1, attempts)
 		})
 	}
 }
@@ -330,6 +563,7 @@ func TestManagedIdentityCredential_CapabilityFailure(t *testing.T) {
 				require.NoError(t, err)
 				c.mic.attestationAvailable = func() bool { return true }
 				c.mic.chained = chained
+				c.mic.keyGuardPlatform = true
 				c.mic.msalClient = fakeManagedIdentityClient{
 					capabilities: func(context.Context) (managedidentity.Capabilities, error) {
 						return managedidentity.Capabilities{ErrorReason: "no source"}, expected

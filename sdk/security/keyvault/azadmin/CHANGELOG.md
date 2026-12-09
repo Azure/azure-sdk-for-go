@@ -4,9 +4,9 @@
 
 #### Features Added
 * The `backup`, `ekm`, `rbac`, and `settings` clients support certificate-bound mTLS proof-of-possession
-  (PoP) tokens. They signal PoP support on each token request; when the credential returns a bound token,
-  the client presents it with the token's certificate over mTLS. Otherwise they use bearer authentication
-  as before. Today only `azidentity.ManagedIdentityCredential` returns bound tokens, on eligible hosts with
+  (PoP) tokens. With a binding-capable transport they signal PoP support and present a bound token
+  with its certificate over mTLS. Otherwise they use bearer authentication as before.
+  Today only `azidentity.ManagedIdentityCredential` returns bound tokens, on eligible hosts with
   the `azidentity/attestation` module imported. See the azidentity README for requirements.
 
 #### Breaking Changes

@@ -6,6 +6,8 @@ package main
 import (
 	"context"
 	"crypto/tls"
+	"errors"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -13,6 +15,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -32,26 +35,56 @@ func TestLiveServiceBoundReads(t *testing.T) {
 	if op == "" {
 		t.Skip("set AZURE_POP_LIVE_OPERATION on an approved test VM")
 	}
-	require.True(t, attestationImported, "live bound reads require the default attestation build")
-	require.NoError(t, checkIMDSEnvironment())
-	suffix := map[string]string{"GetKey": ".vault.azure.net", "GetSettings": ".managedhsm.azure.net"}[op]
-	require.NotEmpty(t, suffix, "select GetKey or GetSettings")
-	u, err := url.Parse(os.Getenv("AZURE_POP_LIVE_ENDPOINT"))
-	require.NoError(t, err)
-	require.True(t, u.Scheme == "https" && u.User == nil && u.Port() == "" && u.RawQuery == "" &&
-		!u.ForceQuery && u.Fragment == "" && (u.Path == "" || u.Path == "/") &&
-		strings.HasSuffix(strings.ToLower(u.Hostname()), suffix), "expected a public Azure service origin")
-	key := os.Getenv("AZURE_POP_LIVE_KEY")
-	if op == "GetKey" {
-		require.NotEmpty(t, key, "set AZURE_POP_LIVE_KEY to an existing test key name")
-	}
-	file := os.Getenv("AZURE_POP_LIVE_RECORDING")
-	require.NotEmpty(t, file, "set AZURE_POP_LIVE_RECORDING to a new local file name")
-	cred, err := azidentity.NewManagedIdentityCredential(nil)
-	require.NoError(t, err)
 	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Minute)
 	defer cancel()
-	checkServiceReads(t, ctx, op, u.String(), key, file, cred, nil)
+	if err := liveServiceReads(ctx, op); err != nil {
+		t.Fatal(safeDetail(err))
+	}
+}
+
+func liveServiceReads(ctx context.Context, op string) error {
+	if !attestationImported {
+		return smokeError("live bound reads require the default attestation build")
+	}
+	suffix := map[string]string{"GetKey": ".vault.azure.net", "GetSettings": ".managedhsm.azure.net"}[op]
+	if suffix == "" {
+		return smokeError("select GetKey or GetSettings")
+	}
+	u, err := url.Parse(os.Getenv("AZURE_POP_LIVE_ENDPOINT"))
+	if err != nil || u.Scheme != "https" || u.User != nil || u.Port() != "" || u.RawQuery != "" ||
+		u.ForceQuery || u.Fragment != "" || (u.Path != "" && u.Path != "/") ||
+		!strings.HasSuffix(strings.ToLower(u.Hostname()), suffix) {
+		return smokeError("live endpoint validation: expected a public Azure service origin")
+	}
+	key := os.Getenv("AZURE_POP_LIVE_KEY")
+	if op == "GetKey" && key == "" {
+		return smokeError("set AZURE_POP_LIVE_KEY to an existing test key name")
+	}
+	file := os.Getenv("AZURE_POP_LIVE_RECORDING")
+	if file == "" {
+		return smokeError("set AZURE_POP_LIVE_RECORDING to a new local file name")
+	}
+	if err := checkIMDSEnvironment(); err != nil {
+		return err
+	}
+	cred, err := azidentity.NewManagedIdentityCredential(nil)
+	if err != nil {
+		return stageError("creating live credential", err)
+	}
+	return checkServiceReads(ctx, op, u.String(), key, file, cred, nil)
+}
+
+func TestLiveInputRedaction(t *testing.T) {
+	t.Setenv("AZURE_POP_LIVE_ENDPOINT", "https://private.vault.azure.net/%XX")
+	for _, op := range []string{"private operation", "GetKey", "GetSettings"} {
+		want := "live endpoint validation: expected a public Azure service origin"
+		if !attestationImported {
+			want = "live bound reads require the default attestation build"
+		} else if op == "private operation" {
+			want = "select GetKey or GetSettings"
+		}
+		require.EqualError(t, liveServiceReads(t.Context(), op), want)
+	}
 }
 
 func TestServiceBoundReads(t *testing.T) {
@@ -61,20 +94,23 @@ func TestServiceBoundReads(t *testing.T) {
 	} {
 		t.Run(tc.op, func(t *testing.T) {
 			token := testToken(t)
+			var deny atomic.Bool
 			srv := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				assert.Equal(t, http.MethodGet, r.Method)
-				assert.Equal(t, tc.path, r.URL.Path)
+				assert.True(t, r.URL.Path == tc.path, "unexpected operation path")
 				if r.Header.Get("Authorization") == "" {
-					assert.Empty(t, r.TLS.PeerCertificates)
+					assert.Zero(t, len(r.TLS.PeerCertificates))
 					w.Header().Set("WWW-Authenticate", `Bearer authorization="https://login.example/tenant", resource="`+tc.resource+`"`)
 					w.WriteHeader(http.StatusUnauthorized)
 					return
 				}
-				assert.Equal(t, "mtls_pop "+token.Token, r.Header.Get("Authorization"))
-				if assert.Len(t, r.TLS.PeerCertificates, 1) {
-					assert.Equal(t, token.BindingCertificate.Certificate[0], r.TLS.PeerCertificates[0].Raw)
-				}
+				assertBoundRequest(t, r, token)
 				w.Header().Set("Content-Type", "application/json")
+				if deny.Load() {
+					w.WriteHeader(http.StatusForbidden)
+					fmt.Fprintf(w, `{"error":{"code":%q,"message":%q}}`, r.URL.Path, r.Header.Get("Authorization"))
+					return
+				}
 				_, err := io.WriteString(w, `{}`)
 				assert.NoError(t, err)
 			}))
@@ -86,16 +122,29 @@ func TestServiceBoundReads(t *testing.T) {
 				return token, nil
 			})
 			file := filepath.Join(t.TempDir(), "reads.json")
-			checkServiceReads(t, t.Context(), tc.op, srv.URL, "test", file, cred, srv.Client())
+			client := boundTestClient(t, srv)
+			require.NoError(t, checkServiceReads(t.Context(), tc.op, srv.URL, "test", file, cred, client))
 			got, err := os.ReadFile(file)
 			require.NoError(t, err)
 			assert.JSONEq(t, `{"version":1,"operation":"`+tc.op+`","exchanges":[{"auth":"anonymous","status":401},{"auth":"mtls_pop","status":200},{"auth":"mtls_pop","status":200}]}`, string(got))
+
+			// No trace on service or credential failure; expose only the operation,
+			// read number, and safe diagnostic, not the driver's text or error code.
+			deny.Store(true)
+			file = filepath.Join(t.TempDir(), "private-recording.json")
+			err = checkServiceReads(t.Context(), tc.op, srv.URL, "test", file, cred, client)
+			require.EqualError(t, err, tc.op+" #1: HTTP 403")
+			failedCred := tokenCredentialFunc(func(context.Context, policy.TokenRequestOptions) (azcore.AccessToken, error) {
+				return azcore.AccessToken{}, errors.New("private driver text: " + token.Token)
+			})
+			err = checkServiceReads(t.Context(), tc.op, srv.URL, "test", file, failedCred, client)
+			require.EqualError(t, err, tc.op+" #1: details omitted")
+			require.NoFileExists(t, file)
 		})
 	}
 }
 
-func checkServiceReads(t *testing.T, ctx context.Context, op, endpoint, key, path string, credential azcore.TokenCredential, loopback *http.Client) {
-	t.Helper()
+func checkServiceReads(ctx context.Context, op, endpoint, key, path string, credential azcore.TokenCredential, loopback *http.Client) error {
 	var trace sdkTrace
 	opts := azcore.ClientOptions{PerRetryPolicies: []policy.Policy{&trace}, Retry: policy.RetryOptions{MaxRetries: -1}}
 	if loopback != nil {
@@ -106,21 +155,26 @@ func checkServiceReads(t *testing.T, ctx context.Context, op, endpoint, key, pat
 	switch op {
 	case "GetKey":
 		c, err := azkeys.NewClient(endpoint, checked, &azkeys.ClientOptions{ClientOptions: opts, DisableChallengeResourceVerification: loopback != nil})
-		require.NoError(t, err)
+		if err != nil {
+			return stageError("creating Keys client", err)
+		}
 		read = func(ctx context.Context) error { _, err := c.GetKey(ctx, key, "", nil); return err }
 	case "GetSettings":
 		c, err := settings.NewClient(endpoint, checked, &settings.ClientOptions{ClientOptions: opts, DisableChallengeResourceVerification: loopback != nil})
-		require.NoError(t, err)
+		if err != nil {
+			return stageError("creating HSM settings client", err)
+		}
 		read = func(ctx context.Context) error { _, err := c.GetSettings(ctx, nil); return err }
 	default:
-		t.Fatal("unknown read operation")
+		return smokeError("unknown read operation")
 	}
-	for range 2 {
+	for i := range 2 {
 		if err := read(ctx); err != nil {
-			// Service and credential errors may include fixture identifiers or body content.
-			t.Fatalf("%s failed (%T); no trace written", op, err)
+			return stageError(fmt.Sprintf("%s #%d", op, i+1), err)
 		}
 	}
-	require.NotZero(t, checked.calls.Load())
-	require.NoError(t, trace.write(path, op))
+	if checked.calls.Load() == 0 {
+		return smokeError("SDK reads never requested a bound token")
+	}
+	return recordTrace(trace, path, op)
 }

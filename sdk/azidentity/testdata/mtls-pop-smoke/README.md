@@ -1,8 +1,9 @@
 # Managed identity mTLS PoP smoke test
 
-This standalone, read-only app verifies the local `azidentity` and `azcore` changes
-against [MSAL's IMDSv2/mTLS PoP flow](https://github.com/AzureAD/microsoft-authentication-library-for-go/pull/662)
-using MSAL v1.11.0-beta.1 plus the merged [reboot-recovery fix](https://github.com/AzureAD/microsoft-authentication-library-for-go/pull/693).
+This standalone, read-only app is an on-demand check of the local `azidentity` and
+`azcore` integration with [MSAL's IMDSv2/mTLS PoP flow](https://github.com/AzureAD/microsoft-authentication-library-for-go/pull/662).
+The smoke module and production `azidentity` share the same MSAL pin:
+`v1.11.0-beta.1.0.20261116231815-3a911b0406f6` (the Windows reboot recovery commit).
 The identity, core, SDK-internal, Key Vault shared, and Key Vault Secrets modules are
 replaced with this checkout; replacements in a dependency's `go.mod` aren't inherited by an application.
 The executable checks those five SDK replacements in its build metadata. Secrets must be local
@@ -11,7 +12,6 @@ Secrets client stays bearer-only against the local shared module. The optional
 attestation integration is also replaced locally and blank-imported by the default
 build. A [separate negative-control build](#separate-activation-and-opt-out-checks)
 omits that import.
-The smoke module pins the public MSAL commit for reproducible builds. SDK dependency manifests are unchanged.
 
 The live smoke test is run on demand when a compatible VM and service fixture
 are available. It is not intended for normal CI or weekly live CI, which cannot
@@ -21,7 +21,7 @@ the routine regression coverage described below.
 ## Prerequisites
 
 - Go 1.26 or later to build.
-- Run on an Azure Windows VM with Credential Guard/VBS and KeyGuard available,
+- Run positive checks on an Azure Windows x64 (`windows/amd64`) VM with Credential Guard/VBS and KeyGuard available,
   native IMDSv2, and an assigned managed identity. Trusted Launch or Confidential
   VM configuration alone isn't proof that all these capabilities are enabled.
 - An existing **public Azure** Key Vault configured to accept certificate-bound
@@ -110,8 +110,8 @@ authentication fix:
 
 ```powershell
 $env:GOWORK = "off" # Use this app's replacements, not a parent development workspace.
-go test -count=1 ./...
-go build -trimpath -o .\mtls-pop-smoke.exe .
+go test -mod=readonly -count=1 ./...
+go build -mod=readonly -trimpath -o .\mtls-pop-smoke.exe .
 if ($LASTEXITCODE -ne 0) { throw "Build failed" }
 
 # System-assigned identity
@@ -131,7 +131,7 @@ Only one identity selector is permitted. Attestation selection is automatic.
 The default overall timeout is five
 minutes; override with `-timeout 10m`. To build elsewhere and copy to the VM,
 preserve the relative SDK module replacements and build with `GOOS=windows`
-and the VM's `GOARCH`. The VM doesn't need Go to run the executable.
+and `GOARCH=amd64`. The VM doesn't need Go to run the executable.
 Copy the newly built executable to the VM and run it there from a clean
 PowerShell session. Check `$LASTEXITCODE` immediately after the app exits.
 
@@ -148,7 +148,7 @@ the rest of the smoke run; check the executable's exit status separately.
 
 For an existing Key Vault key or Managed HSM, the smoke module also provides an
 opt-in, read-only test using the VM's system-assigned identity. From this module
-with `GOWORK=off`, build `go test -c -o service-reads.test.exe`. On the approved
+with `GOWORK=off`, build `go test -mod=readonly -trimpath -c -o service-reads.test.exe`. On the approved
 VM set `AZURE_POP_LIVE_OPERATION` to `GetKey` or `GetSettings`, `AZURE_POP_LIVE_ENDPOINT`
 to the corresponding public Azure service URL, and `AZURE_POP_LIVE_RECORDING`
 to a new JSON file. For `GetKey` also set `AZURE_POP_LIVE_KEY` to an existing
@@ -242,18 +242,25 @@ The first call on a cold DAC is an ordinary Key Vault SDK read. The shared polic
 requests PoP automatically, exercising the managed identity probe and bound-token
 acquisition before the explicit bearer and PoP regression checks. Both the SDK
 challenge cache and credential chain start cold; neither is pre-seeded.
-The probe is delegated to MSAL's `Capabilities` API under a one-second context
-deadline, or the caller's earlier deadline, with retries disabled. Acquisition
-then uses the original context. This is a probe/network deadline, not a
-one-second limit on attestation or the entire token/resource flow.
+The initial DAC probe has two paths, both without retries:
 
-Fixture-free DAC regressions in the ordinary `azidentity` suite verify real
-MSAL v2/v1 probe requests, one-second timeout/cancellation, no retries,
-recovery after timeout, caller-deadline preservation, no repeated discovery
-after success, reuse of bounded-probe capabilities for PoP selection, and propagation
-of attestation and minimum KeyGuard strength to MSAL. Real-MSAL probe tests simulate
-IMDSv1 discovery to avoid creating native keys. An unrelated HTTP response is no
-longer treated as proof that an IMDS source exists.
+- For an eligible PoP request on Windows x64 (native IMDS, attestation imported,
+  not opted out, binding-capable transports), DAC delegates to MSAL `Capabilities`
+  with a **10-second** timeout. Discovery can provision a binding key on IMDSv2;
+  the result determines whether KeyGuard strength is available. If IMDS is detected
+  below KeyGuard, the credential uses bearer with `RefreshOn` capped at five minutes
+  even without a diagnostic reason. A failure after selecting KeyGuard is returned,
+  never retried as bearer by the credential.
+- Otherwise (including ordinary bearer, no import, opt-out, and other platforms),
+  DAC sends **one** IMDS availability request without the `Metadata` header, with
+  a **1-second** timeout. When registered it expects HTTP 400 for the missing header,
+  not a proxy's 403; without registration it retains the legacy any-response check.
+  It does not probe binding strength.
+
+The caller's earlier deadline wins in both cases. Token acquisition uses the
+original context; neither probe timeout is an end-to-end limit. Fixture-free
+`azidentity` tests exercise both probe paths, deadline/cancellation and reuse
+of the initial capability result; mock IMDSv1 responses avoid native key creation.
 
 ### Certificate reissuance and cross-language coexistence
 
@@ -307,17 +314,16 @@ eligible-host scenario deliberately requires bound tokens. A bearer result isn't
 Binding-validation retries use the normal outer retry policy; this app continues to disable
 automatic retries to make its live checks explicit.
 
-JWT decoding checks the binding claim, **not the signature**. The resource
-requests establish server acceptance and enforcement. Token strings, private
-keys, secret values, and HTTP bodies aren't printed. A public certificate
-thumbprint and token expiry are printed for correlation. Failed direct resource
-requests report only the HTTP status and Key Vault error and inner error codes,
-not the error message or response body.
+JWT decoding checks the binding claim, **not the signature**. Resource requests
+on an approved fixture are needed to establish server acceptance and enforcement.
+Console failures identify the check and, when available, the HTTP status or a
+fixed diagnostic such as `deadline exceeded`. Neither console output nor the JSON
+trace includes token strings, certificate identifiers, fixture URLs or paths,
+secret values, driver messages, or response content (including service error codes).
 
-The direct resource transport uses TLS 1.2, client renegotiation, and
-`GetClientCertificate`, as required by the MSAL sample. Server certificate
-verification remains enabled and redirects are refused. The automatic path
-leaves this transport configuration to `azcore`.
+The direct HTTPS checks use dedicated transports, TLS 1.2, client renegotiation,
+and `GetClientCertificate`. They verify the server certificate and refuse
+redirects. The automatic SDK path leaves binding and connection pooling to `azcore`.
 
 ## Failure interpretation
 
@@ -325,16 +331,13 @@ leaves this transport configuration to `azcore`.
   identity assignment, Entra connectivity, and resource opt-in. The SDK selects bearer
   on a known unsupported host; the positive scenario requires a bound token and reports that as a
   smoke-test failure. Selected attestation failures don't continue to another credential.
-- IMDS reports "Attestation Token is missing / empty": rebuild from the current checkout,
-  retaining the attestation blank import and local module replacement, with the
-  attestation DLL and x64 Visual C++ runtime installed.
-  If attestation itself fails, inspect the reported native-library or attestation
-  error rather than disabling attestation.
+- If attestation is suspected, check that the default build includes the blank
+  import and that the attestation DLL and x64 Visual C++ runtime are installed.
+  Raw IMDS and native-library messages are intentionally omitted.
 - Direct request HTTP 403/404: check token-binding opt-in, network restrictions,
-  RBAC propagation, and secret existence. Use the reported Key Vault error and
-  inner error codes to distinguish authorization or network denials from
-  certificate-binding rejection. A successful token request alone does not
-  verify resource access.
+  RBAC propagation, and secret existence. The status alone doesn't distinguish
+  authorization, network, and binding failures. A successful token request alone
+  does not verify resource access.
 - Missing-certificate request succeeds: token binding isn't being enforced.
 - Missing-certificate request fails for another reason: inconclusive, not a pass.
 - Automatic SDK request fails before requesting a token: the resource client's
@@ -352,14 +355,19 @@ against a local TLS server. It requires one certificate-free, unauthenticated
 challenge followed by two successful, certificate-authenticated secret reads,
 with the PoP flag reaching the credential and its token cached.
 
-The [mTLS transport](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azcore/internal/exported/transport_mtls.go) leaves unauthenticated
-challenges on the caller's original transport. With ordinary transport defaults,
-no client certificate is sent. An explicitly configured client certificate remains
-the caller's choice; no binding certificate is installed before token acquisition.
-Bound requests use separate certificate-specific connection pools with HTTPS,
-server certificate verification, redirect rejection, and transport validation.
-This covers the failure originally reproduced on HEAD `dd45fa1ed0`, where the
-initial challenge failed before the credential was called.
+For the SDK **resource client**, leave `ClientOptions.Transport` unset, or pass
+an `*http.Client` whose `Transport` is the unwrapped result of
+`azcore/runtime.NewTokenBindingTransport`. The loopback Secrets, Keys and Managed
+HSM tests use the latter with their test server's root CA. A plain `*http.Client`
+(including one with a nil or ordinary `*http.Transport`) or a wrapped round
+tripper is not binding-capable. Use pipeline policies for middleware. Unsupported
+routes request bearer rather than PoP; they cannot send a returned bound token.
+
+Anonymous challenges use the ordinary connection pool without installing the
+token's certificate. Bound requests require HTTPS with TLS 1.2 renegotiation
+and HTTP/1.1, refuse redirects, and use separate certificate-scoped pools without
+TLS session resumption. The SDK checks proxy compatibility before acquisition
+and again for the outbound request. HTTPS proxies aren't supported for binding.
 
 ### Separate activation and opt-out checks
 
@@ -369,9 +377,9 @@ the imported executable:
 
 ```powershell
 $env:GOWORK = "off"
-go test ./... -count=1
-go test -tags noattestation ./... -count=1
-go build -trimpath -tags noattestation -o .\mtls-pop-smoke-noimport.exe .
+go test -mod=readonly -count=1 ./...
+go test -mod=readonly -tags=noattestation -count=1 ./...
+go build -mod=readonly -trimpath -tags=noattestation -o .\mtls-pop-smoke-noimport.exe .
 if ($LASTEXITCODE -ne 0) { throw "No-import build failed" }
 
 .\mtls-pop-smoke-noimport.exe `
@@ -407,16 +415,6 @@ Keep the parent identity suite and optional integration suite as separate binari
 as well. The integration test commands in the "Offline activation checks" section of the
 [attestation README](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/azidentity/attestation/README.md)
 provide routine imported/unimported and opt-out coverage without hardware.
-
-### Qualification record
-
-The phase-6 qualification run
-documented passing Windows MIC/DAC system/UAMI runs, shared/multiple-client and
-multiple-process concurrency, identity isolation, real certificate reissuance,
-sequential Go -> C# -> Go for both identities, and all six live bearer controls.
-It also recorded C# skips, unavailable live fault scenarios, compilation-only
-platform checks, and deferred release prerequisites. These results qualify local
-source builds, not published dependency versions.
 
 ### Offline regression coverage in normal CI
 
@@ -457,7 +455,7 @@ Run the focused suites from their respective module directories:
 
 ```powershell
 # sdk\azidentity
-go test -count=1 -run 'MTLSPoP|Attestation|BindingCertificate|MTLSFactory' .
+go test -count=1 -run 'MTLSPoP|Attestation|BindingCertificate|BindingRecheck|IMDSv1Discovery|DiscoveryCancellation|MTLSFactory|^TestDefaultAzureCredential_IMDS$' .
 
 # sdk\azcore
 go test -count=1 -run MTLSPoP ./runtime ./arm/runtime

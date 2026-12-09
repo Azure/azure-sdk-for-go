@@ -51,6 +51,10 @@ func (cf credentialFunc) GetToken(ctx context.Context, options policy.TokenReque
 	return cf(ctx, options)
 }
 
+func bindingClient(config *tls.Config) *http.Client {
+	return &http.Client{Transport: runtime.NewTokenBindingTransport(&runtime.TokenBindingTransportOptions{TLSClientConfig: config})}
+}
+
 func TestChallengePolicy(t *testing.T) {
 	accessToken := "***"
 	resource := "https://vault.azure.net"
@@ -299,6 +303,79 @@ func TestChallengePolicy_KVThenCAE(t *testing.T) {
 	require.Equal(t, tkReqs, 2)
 }
 
+func TestChallengePolicy_DefaultTenantWrites(t *testing.T) {
+	const scope = "https://vault.azure.net/.default"
+	for name, challenge := range map[string]string{
+		"scope only": `Bearer scope="` + scope + `"`,
+		"common":     `Bearer authorization_uri="https://login.example/common/oauth2/authorize", resource="https://vault.azure.net"`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			var requests atomic.Int32
+			server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				assert.Equal(t, http.MethodPost, r.Method)
+				body, err := io.ReadAll(r.Body)
+				assert.NoError(t, err)
+				n := requests.Add(1)
+				if n == 1 {
+					assert.Empty(t, r.Header.Get("Authorization"))
+					assert.Empty(t, r.Header.Get("Content-Type"))
+					assert.Empty(t, body)
+					w.Header().Set("WWW-Authenticate", challenge)
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				assert.Equal(t, "text/plain", r.Header.Get("Content-Type"))
+				switch n {
+				case 2:
+					assert.Equal(t, "first", string(body))
+					assert.Equal(t, "Bearer "+challengedToken, r.Header.Get("Authorization"))
+				case 3:
+					assert.Equal(t, "second", string(body))
+					assert.Equal(t, "Bearer "+challengedToken, r.Header.Get("Authorization"))
+					w.Header().Set("WWW-Authenticate", caeChallenge1)
+					w.WriteHeader(http.StatusUnauthorized)
+				case 4, 5:
+					assert.Equal(t, "second", string(body))
+					assert.Equal(t, "Bearer "+claimsToken, r.Header.Get("Authorization"))
+					if n == 4 {
+						w.WriteHeader(http.StatusServiceUnavailable)
+					}
+				default:
+					t.Errorf("unexpected request %d", n)
+				}
+			}))
+			defer server.Close()
+
+			var claims []string
+			cred := credentialFunc(func(_ context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
+				assert.Equal(t, []string{scope}, tro.Scopes)
+				assert.Empty(t, tro.TenantID)
+				assert.True(t, tro.EnableCAE)
+				claims = append(claims, tro.Claims)
+				token := challengedToken
+				if tro.Claims != "" {
+					token = claimsToken
+				}
+				return azcore.AccessToken{Token: token, ExpiresOn: time.Now().Add(time.Hour)}, nil
+			})
+			pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{
+				NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: true}),
+			}}, &policy.ClientOptions{Transport: server.Client(), Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1}})
+			for _, body := range []string{"first", "second"} {
+				req, err := runtime.NewRequest(context.Background(), http.MethodPost, server.URL)
+				require.NoError(t, err)
+				require.NoError(t, req.SetBody(streaming.NopCloser(strings.NewReader(body)), "text/plain"))
+				res, err := pl.Do(req)
+				require.NoError(t, err)
+				require.Equal(t, http.StatusOK, res.StatusCode)
+				require.NoError(t, res.Body.Close())
+			}
+			require.Equal(t, []string{"", "testing1"}, claims)
+			require.Equal(t, int32(5), requests.Load())
+		})
+	}
+}
+
 func TestChallengePolicy_TwoCAEChallenges(t *testing.T) {
 	srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
 	defer close()
@@ -396,21 +473,24 @@ func TestParseChallengeParams(t *testing.T) {
 func TestChallengePolicy_MissingTenant(t *testing.T) {
 	k := keyVaultAuthorizer{verifyChallengeResource: true}
 	previous := policy.TokenRequestOptions{Scopes: []string{"https://vault.azure.net/.default"}, TenantID: "prior"}
-	k.setTokenRequestOptions(previous)
-	req, err := http.NewRequest(http.MethodGet, "https://test.vault.azure.net", nil)
+	k.contextFor(previous)
+	req, err := runtime.NewRequest(context.Background(), http.MethodGet, "https://test.vault.azure.net")
 	require.NoError(t, err)
 	res := &http.Response{Header: make(http.Header)}
 	res.Header.Set("WWW-Authenticate", `Bearer authorization_uri="https://login.example/dstsv2/", resource="https://vault.azure.net"`)
-	assert.ErrorContains(t, k.updateTokenRequestOptions(res, req), "valid tenant")
-	assert.Equal(t, previous, k.getTokenRequestOptions())
+	_, err = k.acceptChallenge(req, res)
+	assert.ErrorContains(t, err, "valid tenant")
+	assert.Equal(t, previous, k.current.options)
 
 	res.Header.Set("WWW-Authenticate", `Bearer scope="https://vault.azure.net/.default"`)
-	require.NoError(t, k.updateTokenRequestOptions(res, req))
-	assert.Equal(t, policy.TokenRequestOptions{Scopes: previous.Scopes}, k.getTokenRequestOptions())
+	_, err = k.acceptChallenge(req, res)
+	require.NoError(t, err)
+	assert.Equal(t, policy.TokenRequestOptions{Scopes: previous.Scopes}, k.current.options)
 
 	res.Header["Www-Authenticate"] = []string{`Bearer realm="other"`, `Bearer authorization_uri="https://login.example/next",resource="https://vault.azure.net"`}
-	require.NoError(t, k.updateTokenRequestOptions(res, req))
-	assert.Equal(t, policy.TokenRequestOptions{Scopes: previous.Scopes, TenantID: "next"}, k.getTokenRequestOptions())
+	_, err = k.acceptChallenge(req, res)
+	require.NoError(t, err)
+	assert.Equal(t, policy.TokenRequestOptions{Scopes: previous.Scopes, TenantID: "next"}, k.current.options)
 }
 
 func TestChallengePolicy_SelectsVaultChallenge(t *testing.T) {
@@ -424,17 +504,47 @@ func TestChallengePolicy_SelectsVaultChallenge(t *testing.T) {
 		for _, fields := range [][]string{{gateway + ", " + vault}, {gateway, vault}, {vault, gateway}} {
 			k := keyVaultAuthorizer{verifyChallengeResource: verify}
 			res := &http.Response{Header: http.Header{"Www-Authenticate": fields}}
-			require.NoError(t, k.updateTokenRequestOptions(res, req))
-			require.Equal(t, policy.TokenRequestOptions{Scopes: []string{scope}, TenantID: tenant}, k.getTokenRequestOptions())
+			opts, err := k.parseTokenRequestOptions(res, req)
+			require.NoError(t, err)
+			require.Equal(t, policy.TokenRequestOptions{Scopes: []string{scope}, TenantID: tenant}, opts)
 		}
 		k := keyVaultAuthorizer{verifyChallengeResource: verify}
 		res := &http.Response{Header: http.Header{"Www-Authenticate": {
 			`Bearer authorization="https://login.example/gateway", resource="https://gateway.example"`,
 			`Bearer scope="https://vault.azure.net/.default"`,
 		}}}
-		require.NoError(t, k.updateTokenRequestOptions(res, req))
-		require.Equal(t, policy.TokenRequestOptions{Scopes: []string{scope}}, k.getTokenRequestOptions())
+		opts, err := k.parseTokenRequestOptions(res, req)
+		require.NoError(t, err)
+		require.Equal(t, policy.TokenRequestOptions{Scopes: []string{scope}}, opts)
 	}
+}
+
+func TestChallengePolicy_CustomGateway(t *testing.T) {
+	const relative = `Bearer authorization_uri="https://login.example/gateway", scope="read"`
+	const vault = `Bearer scope="https://vault.azure.net/.default"`
+	const custom = `Bearer authorization="https://login.example/custom", resource="api://private-resource"`
+	const match = `Bearer authorization="https://login.example/matched", resource="https://gateway.example"`
+	req, err := http.NewRequest(http.MethodGet, "https://app.gateway.example", nil)
+	require.NoError(t, err)
+	for _, tc := range []struct {
+		fields        []string
+		scope, tenant string
+	}{
+		{[]string{relative, vault}, "https://vault.azure.net/.default", ""},
+		{[]string{relative + ", " + vault}, "https://vault.azure.net/.default", ""},
+		{[]string{relative, vault, match}, "https://gateway.example/.default", "matched"},
+		{[]string{custom, vault}, "api://private-resource/.default", "custom"},
+		{[]string{relative}, "read/.default", "gateway"},
+	} {
+		k := keyVaultAuthorizer{verifyChallengeResource: false}
+		res := &http.Response{Header: http.Header{"Www-Authenticate": tc.fields}}
+		opts, err := k.parseTokenRequestOptions(res, req)
+		require.NoError(t, err)
+		require.Equal(t, policy.TokenRequestOptions{Scopes: []string{tc.scope}, TenantID: tc.tenant}, opts)
+	}
+	k := keyVaultAuthorizer{verifyChallengeResource: true}
+	_, err = k.parseTokenRequestOptions(&http.Response{Header: http.Header{"Www-Authenticate": {relative, vault}}}, req)
+	require.ErrorContains(t, err, "doesn't match the requested domain")
 }
 
 func TestChallengePolicy_TenantNeutralAlias(t *testing.T) {
@@ -448,8 +558,9 @@ func TestChallengePolicy_TenantNeutralAlias(t *testing.T) {
 		k := keyVaultAuthorizer{verifyChallengeResource: true}
 		res := &http.Response{Header: make(http.Header)}
 		res.Header.Set("WWW-Authenticate", fmt.Sprintf(`Bearer %s="https://login.microsoftonline.com/%s/oauth2/authorize", resource="https://vault.azure.net"`, tc.parameter, tc.segment))
-		require.NoError(t, k.updateTokenRequestOptions(res, req))
-		require.Equal(t, tc.want, k.getTokenRequestOptions().TenantID)
+		opts, err := k.parseTokenRequestOptions(res, req)
+		require.NoError(t, err)
+		require.Equal(t, tc.want, opts.TenantID)
 	}
 }
 
@@ -506,6 +617,84 @@ func TestChallengePolicy_ConcurrentRequests(t *testing.T) {
 	wg.Wait()
 }
 
+func TestChallengePolicy_TenantOnRetry(t *testing.T) {
+	// Interleave a second operation between a service response and its retry.
+	// Both use the same scope and transport but have distinct challenge tenants.
+	var tries atomic.Int32
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		auth := r.Header.Get("Authorization")
+		switch {
+		case auth == "":
+			w.Header().Set("WWW-Authenticate", kvChallenge1)
+			w.WriteHeader(http.StatusUnauthorized)
+		case r.URL.Path == "/first":
+			assert.Equal(t, "Bearer tenant", auth)
+			if tries.Add(1) == 1 {
+				w.WriteHeader(http.StatusServiceUnavailable)
+			}
+		case r.URL.Path == "/change" && auth == "Bearer tenant":
+			w.Header().Set("WWW-Authenticate", kvChallenge2)
+			w.WriteHeader(http.StatusUnauthorized)
+		default:
+			assert.Equal(t, "Bearer tenant2", auth)
+		}
+	}))
+	defer server.Close()
+
+	cred := credentialFunc(func(_ context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
+		return azcore.AccessToken{Token: tro.TenantID, ExpiresOn: time.Now().Add(time.Hour)}, nil
+	})
+	var get func(string)
+	pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{
+		NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: true}),
+	}}, &policy.ClientOptions{
+		Transport: server.Client(),
+		Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1, ShouldRetry: func(res *http.Response, _ error) bool {
+			if res != nil && res.StatusCode == http.StatusServiceUnavailable {
+				get("/change")
+				return true
+			}
+			return false
+		}},
+	})
+	get = func(path string) {
+		req, err := runtime.NewRequest(context.Background(), http.MethodGet, server.URL+path)
+		require.NoError(t, err)
+		res, err := pl.Do(req)
+		require.NoError(t, err)
+		require.Equal(t, http.StatusOK, res.StatusCode)
+		require.NoError(t, res.Body.Close())
+	}
+	get("/first")
+	get("/ordinary")
+	require.Equal(t, int32(2), tries.Load())
+}
+
+func TestChallengePolicy_RepeatedServiceChallenge(t *testing.T) {
+	srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+	defer close()
+	srv.AppendResponse(mock.WithStatusCode(http.StatusUnauthorized), mock.WithHeader("WWW-Authenticate", kvChallenge1))
+	srv.AppendResponse(mock.WithStatusCode(http.StatusUnauthorized), mock.WithHeader("WWW-Authenticate", kvChallenge2), mock.WithBody([]byte("second challenge")))
+	var tenants []string
+	cred := credentialFunc(func(_ context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
+		tenants = append(tenants, tro.TenantID)
+		return azcore.AccessToken{Token: "fixture", ExpiresOn: time.Now().Add(time.Hour)}, nil
+	})
+	pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{
+		NewKeyVaultChallengePolicy(cred, nil),
+	}}, &policy.ClientOptions{Transport: srv})
+	req, err := runtime.NewRequest(context.Background(), http.MethodGet, "https://test.vault.azure.net")
+	require.NoError(t, err)
+	res, err := pl.Do(req)
+	require.NoError(t, err)
+	require.Equal(t, http.StatusUnauthorized, res.StatusCode)
+	body, err := runtime.Payload(res)
+	require.NoError(t, err)
+	require.Equal(t, "second challenge", string(body))
+	require.Equal(t, []string{"tenant"}, tenants)
+	require.Equal(t, 2, srv.Requests())
+}
+
 func TestChallengePolicy_AutomaticMTLSPoP(t *testing.T) {
 	for _, bound := range []bool{false, true} {
 		t.Run(fmt.Sprint(bound), func(t *testing.T) {
@@ -559,7 +748,7 @@ func TestChallengePolicy_AutomaticMTLSPoP(t *testing.T) {
 					NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: true}),
 				},
 			}, &policy.ClientOptions{
-				Transport: server.Client(), Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1},
+				Transport: bindingClient(server.Client().Transport.(*http.Transport).TLSClientConfig), Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1},
 			})
 			for range 2 {
 				req, err := runtime.NewRequest(context.Background(), http.MethodPost, server.URL)
@@ -599,7 +788,7 @@ func TestChallengePolicy_MTLSPoPRequiresTokenBindingPolicy(t *testing.T) {
 		NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: true}),
 	}}, &policy.ClientOptions{
 		// a transport that can bind, so only the missing token binding policy prevents PoP
-		Transport: &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{InsecureSkipVerify: true}}},
+		Transport: bindingClient(&tls.Config{InsecureSkipVerify: true}),
 	})
 	req, err := runtime.NewRequest(context.Background(), http.MethodGet, srv.URL())
 	require.NoError(t, err)
@@ -663,7 +852,7 @@ func TestChallengePolicy_BindingValidationRetry(t *testing.T) {
 				return tk, nil
 			})
 			p := NewKeyVaultChallengePolicy(cred, nil).(*keyVaultAuthorizer)
-			p.setTokenRequestOptions(policy.TokenRequestOptions{
+			p.contextFor(policy.TokenRequestOptions{
 				TenantID: "tenant", Scopes: []string{"https://vault.azure.net/.default"}, EnableMTLSPoP: true,
 			})
 			retry := policy.RetryOptions{MaxRetries: 2, RetryDelay: -1}
@@ -680,7 +869,7 @@ func TestChallengePolicy_BindingValidationRetry(t *testing.T) {
 			pl := runtime.NewPipeline("", "", runtime.PipelineOptions{
 				PerCall:  []policy.Policy{NewTokenBindingPolicy()},
 				PerRetry: []policy.Policy{p},
-			}, &policy.ClientOptions{Transport: server.Client(), Retry: retry})
+			}, &policy.ClientOptions{Transport: bindingClient(server.Client().Transport.(*http.Transport).TLSClientConfig), Retry: retry})
 			ctx := context.Background()
 			if tc.override {
 				ctx = policy.WithRetryOptions(ctx, policy.RetryOptions{MaxRetries: 1, RetryDelay: -1})

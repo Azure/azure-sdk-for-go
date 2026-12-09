@@ -10,12 +10,14 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/exported"
 )
 
@@ -32,18 +34,25 @@ type KeyVaultChallengePolicyOptions struct {
 }
 
 type keyVaultAuthorizer struct {
-	// tro is the policy's authentication parameters. These are discovered from an authentication challenge
-	// elicited ahead of the first client request.
-	//
-	// Protected by troLock.
-	tro policy.TokenRequestOptions
-	// Lock protecting tro in case there are multiple concurrent initial requests.
-	troLock sync.RWMutex
-
 	verifyChallengeResource bool
-	credential              *tenantTokenBindingCredential
-	bearer                  *runtime.BearerTokenPolicy
+	credential              azcore.TokenCredential
+	mu                      sync.RWMutex
+	current                 *vaultAuthContext // most recent accepted challenge; protected by mu
 }
+
+// Each context owns its token cache. In-flight operations keep their context when another
+// operation discovers a new tenant or scope; new operations use the most recent context.
+type vaultAuthContext struct {
+	owner   *keyVaultAuthorizer
+	options policy.TokenRequestOptions
+	bearer  *runtime.BearerTokenPolicy
+}
+
+// BearerTokenPolicy handles CAE itself. Hand a service challenge back to the Key Vault
+// policy so it can select the right token cache before authorizing the resend.
+type vaultChallenge struct{ response *http.Response }
+
+func (*vaultChallenge) Error() string { return "Key Vault authentication challenge" }
 
 type reqBody struct {
 	body        io.ReadSeekCloser
@@ -57,22 +66,44 @@ func NewKeyVaultChallengePolicy(cred azcore.TokenCredential, opts *KeyVaultChall
 	kv := keyVaultAuthorizer{
 		verifyChallengeResource: !opts.DisableChallengeResourceVerification,
 	}
-	var wrapped azcore.TokenCredential
 	if cred != nil {
 		kv.credential = &tenantTokenBindingCredential{credential: cred}
-		wrapped = kv.credential
 	}
-	kv.bearer = runtime.NewBearerTokenPolicy(wrapped, nil, &policy.BearerTokenOptions{
-		AuthorizationHandler: policy.AuthorizationHandler{
-			OnRequest:   kv.authorize,
-			OnChallenge: kv.authorizeOnChallenge,
-		},
-	})
+	kv.contextFor(policy.TokenRequestOptions{})
 	return &kv
 }
 
 func (k *keyVaultAuthorizer) Do(req *policy.Request) (*http.Response, error) {
-	return k.bearer.Do(req)
+	var auth *vaultAuthContext
+	if !req.OperationValue(&auth) || auth.owner != k {
+		k.mu.RLock()
+		auth = k.current
+		k.mu.RUnlock()
+		req.SetOperationValue(auth)
+	}
+	res, err := auth.bearer.Do(req)
+	if err == nil {
+		return res, nil
+	}
+	var challenge *vaultChallenge
+	if !errors.As(err, &challenge) {
+		return res, err
+	}
+	auth, err = k.acceptChallenge(req, challenge.response)
+	if err != nil {
+		return challenge.response, errorinfo.NonRetriableError(err)
+	}
+	if err = req.RewindBody(); err != nil {
+		return challenge.response, err
+	}
+	runtime.Drain(challenge.response)
+	req.SetOperationValue(auth)
+	res, err = auth.bearer.Do(req)
+	if errors.As(err, &challenge) {
+		// At most one Key Vault challenge resend per try. Return a second challenge to the caller.
+		return challenge.response, nil
+	}
+	return res, err
 }
 
 // NewTokenBindingPolicy returns a policy that enables mTLS proof-of-possession authentication for a
@@ -118,19 +149,13 @@ func classifyTokenBindingFailure(res *http.Response) (bool, error) {
 	return strings.Contains(message, tokenBindingValidationFailure), nil
 }
 
-// tokenRequestOptions returns the options for authorizing req. It requests PoP only when the client
-// installed the policy returned by NewTokenBindingPolicy, because without it binding validation failures
-// can't be retried.
-func (k *keyVaultAuthorizer) tokenRequestOptions(req *policy.Request, tro policy.TokenRequestOptions) policy.TokenRequestOptions {
+// authorizeWith sets Key Vault's token-bound header to match the authorization scheme azcore
+// chose. Every authorization, including responses to CAE challenges, passes through here.
+func authorizeWith(req *policy.Request, authNZ func(policy.TokenRequestOptions) error, tro policy.TokenRequestOptions) error {
+	// Signal the same capability on cache lookup and refresh. The credential applies tenant denial
+	// memory only on acquisition, so a successful fallback remains in the cache that requested it.
 	var classify exported.ResponseClassifier
 	tro.EnableMTLSPoP = req.OperationValue(&classify)
-	return k.credential.effectiveRequestOptions(tro)
-}
-
-// authorizeWith authorizes req, then sets Key Vault's token-bound header to match the authorization
-// scheme azcore chose from the returned token. Every authorization, including responses to CAE
-// challenges, passes through authorize or authorizeOnChallenge, so the header can't go stale.
-func authorizeWith(req *policy.Request, authNZ func(policy.TokenRequestOptions) error, tro policy.TokenRequestOptions) error {
 	if err := authNZ(tro); err != nil {
 		return err
 	}
@@ -145,13 +170,11 @@ func authorizeWith(req *policy.Request, authNZ func(policy.TokenRequestOptions) 
 	return nil
 }
 
-func (k *keyVaultAuthorizer) authorize(req *policy.Request, authNZ func(policy.TokenRequestOptions) error) error {
-	tro := k.getTokenRequestOptions()
-	if len(tro.Scopes) == 0 || tro.TenantID == "" {
+func (a *vaultAuthContext) authorize(req *policy.Request, authNZ func(policy.TokenRequestOptions) error) error {
+	if len(a.options.Scopes) == 0 {
 		if body := req.Body(); body != nil {
-			// We don't know the scope or tenant ID because we haven't seen a challenge yet. We elicit one now by sending
-			// the request without authorization, first removing its body, if any. authorizeOnChallenge will reattach the
-			// body, authorize the request, and send it again.
+			// Withhold the body only when eliciting the first challenge. An empty tenant
+			// with a known scope means the credential should select its default tenant.
 			rb := reqBody{body, req.Raw().Header.Get("content-type")}
 			req.SetOperationValue(rb)
 			if err := req.SetBody(nil, ""); err != nil {
@@ -162,24 +185,22 @@ func (k *keyVaultAuthorizer) authorize(req *policy.Request, authNZ func(policy.T
 		return nil
 	}
 	// else we know the auth parameters and can authorize the request as normal
-	return authorizeWith(req, authNZ, k.tokenRequestOptions(req, tro))
+	return authorizeWith(req, authNZ, a.options)
 }
 
-func (k *keyVaultAuthorizer) authorizeOnChallenge(req *policy.Request, res *http.Response, authNZ func(policy.TokenRequestOptions) error) error {
-	// parse the challenge
-	if err := k.updateTokenRequestOptions(res, req.Raw()); err != nil {
-		return err
+func (k *keyVaultAuthorizer) acceptChallenge(req *policy.Request, res *http.Response) (*vaultAuthContext, error) {
+	tro, err := k.parseTokenRequestOptions(res, req.Raw())
+	if err != nil {
+		return nil, err
 	}
-	// reattach the request's original body, if it was removed by authorize(). If a bug prevents recovering
-	// the body, this policy will send the request without it and get a 400 response from Key Vault.
+	// Reattach the request body if authorize removed it to elicit a challenge.
 	var rb reqBody
 	if req.OperationValue(&rb) {
 		if err := req.SetBody(rb.body, rb.contentType); err != nil {
-			return err
+			return nil, err
 		}
 	}
-	// authenticate with the parameters supplied by Key Vault, authorize the request, send it again
-	return authorizeWith(req, authNZ, k.tokenRequestOptions(req, k.getTokenRequestOptions()))
+	return k.contextFor(tro), nil
 }
 
 // The authority identifies the tenant at /{tenant} or /dstsv2/{tenant}.
@@ -270,11 +291,11 @@ func parseChallengeParams(header string) (map[string]string, string, error) {
 	}
 }
 
-// updateTokenRequestOptions parses authentication parameters from Key Vault's challenge
-func (k *keyVaultAuthorizer) updateTokenRequestOptions(resp *http.Response, req *http.Request) error {
+// parseTokenRequestOptions parses authentication parameters from Key Vault's challenge.
+func (k *keyVaultAuthorizer) parseTokenRequestOptions(resp *http.Response, req *http.Request) (policy.TokenRequestOptions, error) {
 	headers := resp.Header.Values("WWW-Authenticate")
 	if len(headers) == 0 || (len(headers) == 1 && headers[0] == "") {
-		return errors.New("response has no WWW-Authenticate header for challenge authentication")
+		return policy.TokenRequestOptions{}, errors.New("response has no WWW-Authenticate header for challenge authentication")
 	}
 
 	// Strip down to auth and resource
@@ -282,6 +303,7 @@ func (k *keyVaultAuthorizer) updateTokenRequestOptions(resp *http.Response, req 
 	// "Bearer authorization=\"<site>\" scope=\"<site>\" resource=\"<resource>\""
 	var vals map[string]string
 	var scope string
+	var absolute bool
 	var matchErr error
 	// Prefer a vault-matching challenge even for clients that allow other
 	// resources. Never take the tenant from one challenge and the scope from another.
@@ -290,7 +312,7 @@ fields:
 		for h != "" {
 			params, rest, err := parseChallengeParams(h)
 			if err != nil {
-				return err
+				return policy.TokenRequestOptions{}, err
 			}
 			h = rest
 			candidate, ok := params["scope"]
@@ -301,12 +323,16 @@ fields:
 				continue
 			}
 			u, err := url.Parse(candidate)
-			if err == nil && strings.HasSuffix(req.URL.Host, "."+u.Host) {
+			if err == nil && u.Host != "" && strings.HasSuffix(req.URL.Host, "."+u.Host) {
 				scope, vals, matchErr = candidate, params, nil
 				break fields
 			}
-			if vals == nil {
-				scope, vals = candidate, params
+			// A custom gateway's hostname may not match any challenge. In that case
+			// prefer the first absolute resource to a gateway scope such as "read".
+			// If there is no absolute resource, keep the historical first candidate.
+			isAbsolute := err == nil && u.IsAbs() && u.Host != ""
+			if vals == nil || (!k.verifyChallengeResource && !absolute && isAbsolute) {
+				scope, vals, absolute = candidate, params, isAbsolute
 				if err != nil {
 					matchErr = fmt.Errorf("invalid challenge resource %q: %v", candidate, err)
 				} else {
@@ -316,10 +342,10 @@ fields:
 		}
 	}
 	if scope == "" {
-		return errors.New("could not find a valid resource in the WWW-Authenticate header")
+		return policy.TokenRequestOptions{}, errors.New("could not find a valid resource in the WWW-Authenticate header")
 	}
 	if k.verifyChallengeResource && matchErr != nil {
-		return matchErr
+		return policy.TokenRequestOptions{}, matchErr
 	}
 	if !strings.HasSuffix(scope, "/.default") {
 		scope += "/.default"
@@ -332,7 +358,7 @@ fields:
 	tenant := parseTenant(authority)
 	// Scope-only challenges keep the existing credential-default tenant behavior.
 	if ok && tenant == "" {
-		return errors.New("could not find a valid tenant in the WWW-Authenticate authorization URI")
+		return policy.TokenRequestOptions{}, errors.New("could not find a valid tenant in the WWW-Authenticate authorization URI")
 	}
 	if !canonical {
 		// These authorization endpoints describe the sign-in audience, not the
@@ -342,25 +368,27 @@ fields:
 			tenant = ""
 		}
 	}
-	k.setTokenRequestOptions(policy.TokenRequestOptions{
+	return policy.TokenRequestOptions{
 		TenantID: tenant,
 		Scopes:   []string{scope},
+	}, nil
+}
+
+func (k *keyVaultAuthorizer) contextFor(tro policy.TokenRequestOptions) *vaultAuthContext {
+	k.mu.Lock()
+	defer k.mu.Unlock()
+	if a := k.current; a != nil && a.options.TenantID == tro.TenantID && slices.Equal(a.options.Scopes, tro.Scopes) {
+		return a
+	}
+	a := &vaultAuthContext{owner: k, options: tro}
+	a.bearer = runtime.NewBearerTokenPolicy(k.credential, nil, &policy.BearerTokenOptions{
+		AuthorizationHandler: policy.AuthorizationHandler{
+			OnRequest: a.authorize,
+			OnChallenge: func(_ *policy.Request, res *http.Response, _ func(policy.TokenRequestOptions) error) error {
+				return &vaultChallenge{res}
+			},
+		},
 	})
-	return nil
-}
-
-// Returns a (possibly-zero) copy of TokenRequestOptions.
-//
-// The returned value's Scopes and other fields must not be modified.
-func (k *keyVaultAuthorizer) getTokenRequestOptions() policy.TokenRequestOptions {
-	k.troLock.RLock()
-	defer k.troLock.RUnlock()
-	return k.tro // Copy.
-}
-
-// After calling this function, tro.Scopes and other fields must not be modified.
-func (k *keyVaultAuthorizer) setTokenRequestOptions(tro policy.TokenRequestOptions) {
-	k.troLock.Lock()
-	defer k.troLock.Unlock()
-	k.tro = tro // Copy.
+	k.current = a
+	return a
 }

@@ -111,14 +111,17 @@ tokens whenever PoP isn't possible: on hosts without KeyGuard support, when PoP 
 a transport can't present the binding certificate (see below). Requests succeed either way, and
 there's no option to require PoP. To confirm PoP is in use, check the `azcore/log` output, which
 explains transport-related cases, or inspect `AccessToken.BindingCertificate` on direct token requests.
-On Windows, when capability discovery reports a key failure that may be transient, the bearer token
-is refreshed within 5 minutes so the credential can check again whether PoP is possible.
+The credential uses public MSAL Go `v1.11.0-beta.1.0.20261116231815-3a911b0406f6`,
+which includes Windows reboot recovery. For an eligible Windows x64 request, if MSAL detects
+IMDS but reports less than KeyGuard, the credential requests bearer and caps its `RefreshOn`
+at five minutes (or MSAL's earlier time). Even a valid IMDSv1 result can follow a temporary
+loss of IMDSv2. This hint lets caches recheck on subsequent use without changing token expiry.
 
 The target resource must support certificate-bound tokens. Updated Key Vault clients
 automatically signal PoP support, so ordinary Key Vault client construction
 doesn't need an enable flag. Other services aren't automatically opted in; their authentication
 policies must explicitly signal support per token request. There is no client-level PoP enable
-flag. Ordinary bearer requests remain unchanged. Without the import,
+flag. Ordinary bearer requests don't evaluate binding strength. Without the import,
 or when successful capability discovery reports an unsupported host, managed identity uses
 ordinary bearer acquisition. Discovery errors aren't treated as known lack of support.
 Set `ManagedIdentityCredentialOptions.DisableMTLSPoP: true` to opt a managed identity credential
@@ -147,25 +150,35 @@ for details. This preview requires coordinated unreleased SDK modules.
 Configure `AZURE_CLIENT_ID` to select a UAMI with `DefaultAzureCredential`.
 When the chain includes managed identity and other credentials, it first probes IMDS
 with retries disabled, under the caller's earlier deadline if there is one. If the
-managed identity credential could select PoP (the integration is imported, PoP isn't
-disabled, and its transport can bind), the probe delegates IMDS discovery to MSAL
+request enables PoP on Windows x64 (the integration is imported, PoP isn't
+disabled, and the credential transport can bind), the probe delegates IMDS discovery to MSAL
 under a ten-second deadline, and MSAL must detect an IMDS source. Otherwise it sends a
-single request under a one-second deadline, and any response indicates IMDS. After the
+single request without the `Metadata` header under a one-second deadline. With the integration
+imported, it expects HTTP 400 for the missing header (including on Azure Container Instances);
+a proxy's 403 doesn't establish availability. Without the import, the legacy probe still
+accepts any HTTP response. After the
 probe, token acquisition uses the original caller context, not the probe deadline.
 Selecting only `ManagedIdentityCredential` through `AZURE_TOKEN_CREDENTIALS`
-continues to skip this initial probe.
+continues to skip this initial probe. A capability probe does not retry 404 on an IMDSv1-only
+host. The IMDS token endpoint still uses its normal retry policy, including retries on 404.
+
+**Preview limitation:** MSAL applies a 100-second deadline to each managed identity HTTP call,
+including ordinary bearer calls. A call through the SDK pipeline includes its retries.
+A shorter caller deadline still wins. This can cut short longer retry budgets that worked with
+MSAL v1.10.1.
 
 Bound resource connections use TLS 1.2 with client-certificate renegotiation, over HTTP/1.1.
 Key Vault requests the client certificate after the initial TLS handshake. Go's `crypto/tls`
 supports that only through TLS 1.2 renegotiation, not TLS 1.3 post-handshake authentication, and
 HTTP/2 doesn't permit renegotiation. Bearer and unauthenticated requests keep the transport's own
 TLS and HTTP versions. Redirects and ARM
-auxiliary tenant authentication aren't supported for bound requests. PoP requires transports that
-can present the binding certificate: an `*http.Client` whose `Transport` is `nil` or a standard
-`*http.Transport` without custom TLS dialing, or a nil `ClientOptions.Transport`. Resource
-transports must also permit TLS 1.2. With any other transport, such as a wrapping
-`http.RoundTripper`, the credential and Azure SDK clients don't request PoP and authenticate with
-bearer tokens, as they did before PoP support. When the credential's own transport is the reason,
+auxiliary tenant authentication aren't supported for bound requests. Leave `ClientOptions.Transport`
+nil on both the credential and the resource client for the default PoP-capable configuration.
+For a custom **credential** transport, MSAL needs an `*http.Client` with a nil transport or a
+standard `*http.Transport` without custom TLS dialing. For a custom **resource client** transport,
+use an `*http.Client` whose transport is constructed with `azcore/runtime.NewTokenBindingTransport`
+and permits TLS 1.2 and HTTP/1.1. Other custom resource transports continue to use bearer tokens.
+When the credential's own transport is the reason,
 it logs an `EventAuthentication` message; when a client's transport is the reason, the client's
 authentication policy logs once at `log.EventRequest`. Ordinary bearer requests preserve the caller's
 transport configuration.

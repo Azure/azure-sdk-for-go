@@ -7,6 +7,7 @@ import (
 	"errors"
 	"net/http"
 	"strings"
+	"weak"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/sanitizer"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
@@ -47,8 +48,6 @@ type Transporter interface {
 // to a certificate (see MTLSRequest).
 type transportPolicy struct {
 	trans Transporter
-	// canBind is whether trans can present a binding certificate (see CanBind)
-	canBind bool
 }
 
 func (tp *transportPolicy) Do(req *Request) (*http.Response, error) {
@@ -58,19 +57,27 @@ func (tp *transportPolicy) Do(req *Request) (*http.Response, error) {
 	trans := tp.trans
 	var reconnect MTLSReconnect
 	if req.OperationValue(&reconnect) && reconnect.Certificate != nil {
-		// operation values persist across retries, so clear this one to close connections only once
+		// Operation values persist across retries. Retire the exact generation that was rejected,
+		// even when the retry now carries a different certificate (or a bearer token).
 		req.SetOperationValue(MTLSReconnect{})
-		tp.closeIdleMTLSConnections(reconnect.Certificate)
+		var last weak.Pointer[mtlsPool]
+		if _, t := tp.bindingTransport(); t != nil && req.OperationValue(&last) {
+			if pool := last.Value(); pool != nil && pool.matches(reconnect.Certificate) {
+				t.retire(pool)
+			}
+		}
 	}
 	var mtls MTLSRequest
 	if req.OperationValue(&mtls) && mtls.Certificate != nil {
 		if !strings.EqualFold(req.Raw().URL.Scheme, "https") {
 			return nil, errorinfo.NonRetriableError(errors.New("mTLS PoP requires HTTPS"))
 		}
-		client, err := tp.clientFor(mtls.Certificate)
+		client, pool, err := tp.clientFor(mtls.Certificate)
 		if err != nil {
 			return nil, errorinfo.NonRetriableError(err)
 		}
+		// A request can outlive its pipeline. It needn't keep a retired transport alive.
+		req.SetOperationValue(weak.Make(pool))
 		trans = client
 	}
 	resp, err := trans.Do(req.Raw())
@@ -92,8 +99,7 @@ func NewPipeline(s *sanitizer.Sanitizer, transport Transporter, policies ...Poli
 		s = sanitizer.New(sanitizer.Options{})
 	}
 	// transport policy must always be the last in the slice
-	_, _, err := bindableTransport(transport)
-	policies = append(policies, &transportPolicy{trans: transport, canBind: err == nil})
+	policies = append(policies, &transportPolicy{trans: transport})
 	return Pipeline{
 		policies:  policies,
 		sanitizer: s,

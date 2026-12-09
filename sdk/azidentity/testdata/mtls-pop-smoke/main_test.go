@@ -4,6 +4,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/ed25519"
 	"crypto/rand"
@@ -13,9 +14,12 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"io"
 	"math/big"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"os"
 	"path/filepath"
 	"runtime/debug"
@@ -32,6 +36,25 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func boundTestClient(t *testing.T, server *httptest.Server) *http.Client {
+	t.Helper()
+	roots := x509.NewCertPool()
+	roots.AddCert(server.Certificate())
+	client := &http.Client{Transport: runtime.NewTokenBindingTransport(&runtime.TokenBindingTransportOptions{
+		TLSClientConfig: &tls.Config{RootCAs: roots},
+	})}
+	t.Cleanup(client.CloseIdleConnections)
+	return client
+}
+
+func assertBoundRequest(t *testing.T, r *http.Request, token azcore.AccessToken) {
+	t.Helper()
+	assert.True(t, r.Header.Get("Authorization") == "mtls_pop "+token.Token, "expected bound authorization")
+	if assert.Equal(t, 1, len(r.TLS.PeerCertificates)) {
+		assert.True(t, bytes.Equal(token.BindingCertificate.Certificate[0], r.TLS.PeerCertificates[0].Raw), "expected token's certificate")
+	}
+}
 
 func testToken(t *testing.T) azcore.AccessToken {
 	t.Helper()
@@ -107,6 +130,45 @@ func TestConfiguration(t *testing.T) {
 	}
 }
 
+func TestCommandRedactsArguments(t *testing.T) {
+	for _, tc := range []struct {
+		args []string
+		code int
+		want string
+	}{
+		{[]string{"-timeout", "private-driver-output"}, 2, "invalid command-line arguments; use -help"},
+		{[]string{"-private-cert-id"}, 2, "invalid command-line arguments; use -help"},
+		{[]string{"-vault-url", "https://fixture.invalid/%XX"}, 1, "vault-url must be an HTTPS origin without credentials, path, query, or fragment"},
+	} {
+		var stderr strings.Builder
+		require.Equal(t, tc.code, command(tc.args, &stderr))
+		require.Equal(t, "FAIL: "+tc.want+"\n", stderr.String())
+	}
+}
+
+func TestCredentialFailureDiagnostics(t *testing.T) {
+	const private = "secret-driver-message\nhttps://fixture.invalid/private/token"
+	resp := &http.Response{StatusCode: 401, Status: private, Body: io.NopCloser(strings.NewReader(private))}
+	for _, tc := range []struct {
+		err  error
+		want string
+	}{
+		{fmt.Errorf("%s: %w", private, &azidentity.AuthenticationFailedError{RawResponse: resp}), "authentication failed: HTTP 401"},
+		{&azcore.ResponseError{StatusCode: 403, ErrorCode: private, RawResponse: resp}, "HTTP 403"},
+		{errors.New(private), "details omitted"},
+		{&url.Error{Op: private, URL: private, Err: errors.New(private)}, "HTTP request failed"},
+		{fmt.Errorf("%s: %w", private, context.DeadlineExceeded), "deadline exceeded"},
+	} {
+		cred := tokenCredentialFunc(func(context.Context, policy.TokenRequestOptions) (azcore.AccessToken, error) {
+			return azcore.AccessToken{}, tc.err
+		})
+		err := verifyBearerControl(t.Context(), configuration{}, cred, nil)
+		require.EqualError(t, err, "direct control acquisition: "+tc.want)
+		err = verifyIdentityIsolation(t.Context(), configuration{}, [2]azcore.TokenCredential{cred, nil}, nil)
+		require.EqualError(t, err, "identity #1 baseline: "+tc.want)
+	}
+}
+
 func TestDACEnvironment(t *testing.T) {
 	for _, name := range []string{
 		"AZURE_TENANT_ID", "AZURE_CLIENT_SECRET", "AZURE_CLIENT_CERTIFICATE_PATH",
@@ -150,10 +212,7 @@ func TestDACEnvironment(t *testing.T) {
 
 func TestValidateBound(t *testing.T) {
 	token := testToken(t)
-	hash := sha256.Sum256(token.BindingCertificate.Certificate[0])
-	thumbprint, err := validateBound(token, time.Now())
-	require.NoError(t, err)
-	assert.Equal(t, base64.RawURLEncoding.EncodeToString(hash[:]), thumbprint)
+	require.NoError(t, validateBound(token, time.Now()))
 
 	for _, tc := range []struct {
 		name    string
@@ -179,19 +238,18 @@ func TestValidateBound(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			tk := testToken(t)
 			tc.edit(&tk)
-			_, err := validateBound(tk, time.Now())
+			err := validateBound(tk, time.Now())
 			require.ErrorContains(t, err, tc.message)
 		})
 	}
-	_, err = validateBound(token, token.BindingCertificate.Leaf.NotBefore.Add(-time.Second))
+	err := validateBound(token, token.BindingCertificate.Leaf.NotBefore.Add(-time.Second))
 	require.ErrorContains(t, err, "isn't currently valid")
 	token.ExpiresOn = token.BindingCertificate.Leaf.NotAfter.Add(time.Hour)
-	_, err = validateBound(token, token.BindingCertificate.Leaf.NotAfter)
+	err = validateBound(token, token.BindingCertificate.Leaf.NotAfter)
 	require.ErrorContains(t, err, "isn't currently valid")
 	// Parsing DER, rather than trusting a potentially absent Leaf, also supports callers constructing certificates.
 	token.BindingCertificate.Leaf = nil
-	_, err = validateBound(token, time.Now())
-	require.NoError(t, err)
+	require.NoError(t, validateBound(token, time.Now()))
 }
 
 func TestValidateBearer(t *testing.T) {
@@ -211,42 +269,26 @@ func TestValidateRejection(t *testing.T) {
 	require.Error(t, validateRejection(http.StatusForbidden, []byte(`{"error":{"code":"Forbidden"}}`)))
 }
 
-func TestValidateResourceResponse(t *testing.T) {
-	require.NoError(t, validateResourceResponse(http.StatusOK, []byte(`{"value":"secret-value"}`)))
-	for _, tc := range []struct {
-		name, body string
-		want       []string
-	}{
-		{
-			name: "RBAC denial",
-			body: `{"error":{"code":"Forbidden","message":"sensitive-detail","innererror":{"code":"ForbiddenByRbac"}}}`,
-			want: []string{`code "Forbidden"`, `inner code "ForbiddenByRbac"`},
-		},
-		{
-			name: "binding rejection",
-			body: `{"error":{"code":"MissingClientCertificate","message":"sensitive-detail"}}`,
-			want: []string{`code "MissingClientCertificate"`},
-		},
-		{
-			name: "malformed response",
-			body: `<html>sensitive-detail</html>`,
-			want: []string{"couldn't decode Key Vault error response", "body omitted"},
-		},
-		{
-			name: "unexpected body",
-			body: `{"value":"secret-value"}`,
-			want: []string{"no Key Vault error code", "body omitted"},
-		},
-	} {
-		t.Run(tc.name, func(t *testing.T) {
-			err := validateResourceResponse(http.StatusForbidden, []byte(tc.body))
-			require.ErrorContains(t, err, "HTTP 403, want 200")
-			for _, want := range tc.want {
-				assert.Contains(t, err.Error(), want)
+func TestDirectResourceRedaction(t *testing.T) {
+	for _, negative := range []bool{false, true} {
+		server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if negative && len(r.TLS.PeerCertificates) != 0 {
+				return // require the separate missing-certificate request to fail
 			}
-			assert.NotContains(t, err.Error(), "sensitive-detail")
-			assert.NotContains(t, err.Error(), "secret-value")
-		})
+			w.WriteHeader(http.StatusForbidden)
+			fmt.Fprintf(w, `{"error":{"message":%q,"code":%q,"innererror":{"code":%q}}}`, r.Header.Get("Authorization"), r.Host, r.URL.Path)
+		}))
+		server.TLS = &tls.Config{ClientAuth: tls.RequestClientCert}
+		server.StartTLS()
+		t.Cleanup(server.Close)
+		roots := x509.NewCertPool()
+		roots.AddCert(server.Certificate())
+		err := verifyResource(t.Context(), server.URL+"/private-secret-name", testToken(t), roots)
+		if negative {
+			require.EqualError(t, err, "missing-certificate request: HTTP 403 without the required 4xx/MissingClientCertificate rejection")
+		} else {
+			require.EqualError(t, err, "direct bound resource request: HTTP 403, want 200; check vault opt-in, RBAC, network access, and secret name")
+		}
 	}
 }
 
@@ -255,7 +297,7 @@ func TestResourceGET(t *testing.T) {
 	var requests atomic.Int32
 	server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests.Add(1)
-		assert.Equal(t, "mtls_pop "+token.Token, r.Header.Get("Authorization"))
+		assert.True(t, r.Header.Get("Authorization") == "mtls_pop "+token.Token)
 		assert.Equal(t, "true", r.Header.Get("x-ms-tokenboundauth"))
 		assert.Equal(t, uint16(tls.VersionTLS12), r.TLS.Version)
 		if len(r.TLS.PeerCertificates) == 0 {
@@ -264,7 +306,7 @@ func TestResourceGET(t *testing.T) {
 			assert.NoError(t, err)
 			return
 		}
-		assert.Equal(t, token.BindingCertificate.Certificate[0], r.TLS.PeerCertificates[0].Raw)
+		assertBoundRequest(t, r, token)
 		_, err := w.Write([]byte(`{"value":"not-logged"}`))
 		assert.NoError(t, err)
 	}))
@@ -317,7 +359,7 @@ func TestResourceGETFailures(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	_, _, err = resourceGET(ctx, client, server.URL, "token")
-	require.ErrorIs(t, err, context.Canceled)
+	require.EqualError(t, err, "sending resource request: canceled")
 }
 
 type tokenCredentialFunc func(context.Context, policy.TokenRequestOptions) (azcore.AccessToken, error)
@@ -374,12 +416,9 @@ func TestAutomaticPipeline(t *testing.T) {
 	var requests atomic.Int32
 	server := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		requests.Add(1)
-		assert.Equal(t, "mtls_pop "+token.Token, r.Header.Get("Authorization"))
+		assertBoundRequest(t, r, token)
 		assert.Empty(t, r.Header.Get("x-ms-tokenboundauth"), "Key Vault's policy, not azcore, sets this service-specific header")
 		assert.Equal(t, uint16(tls.VersionTLS12), r.TLS.Version)
-		if assert.Len(t, r.TLS.PeerCertificates, 1) {
-			assert.Equal(t, token.BindingCertificate.Certificate[0], r.TLS.PeerCertificates[0].Raw)
-		}
 		w.WriteHeader(http.StatusOK)
 	}))
 	server.TLS = &tls.Config{MinVersion: tls.VersionTLS12, ClientAuth: tls.RequireAnyClientCert}
@@ -396,7 +435,7 @@ func TestAutomaticPipeline(t *testing.T) {
 				},
 			},
 		})},
-	}, &policy.ClientOptions{Transport: server.Client()})
+	}, &policy.ClientOptions{Transport: boundTestClient(t, server)})
 	for range 2 {
 		req, err := runtime.NewRequest(context.Background(), http.MethodGet, server.URL)
 		require.NoError(t, err)
@@ -426,11 +465,8 @@ func TestKeyVaultSDKColdChallenge(t *testing.T) {
 			return
 		}
 		assert.Equal(t, uint16(tls.VersionTLS12), r.TLS.Version)
-		assert.Equal(t, "mtls_pop "+token.Token, r.Header.Get("Authorization"))
+		assertBoundRequest(t, r, token)
 		assert.Equal(t, "true", r.Header.Get("x-ms-tokenboundauth"))
-		if assert.Len(t, r.TLS.PeerCertificates, 1) {
-			assert.Equal(t, token.BindingCertificate.Certificate[0], r.TLS.PeerCertificates[0].Raw)
-		}
 		w.Header().Set("Content-Type", "application/json")
 		_, err := w.Write([]byte(`{"value":"test-value"}`))
 		assert.NoError(t, err)
@@ -445,7 +481,7 @@ func TestKeyVaultSDKColdChallenge(t *testing.T) {
 	})}
 	client, err := azsecrets.NewClient(server.URL, credential, &azsecrets.ClientOptions{
 		ClientOptions: azcore.ClientOptions{
-			Transport:        server.Client(),
+			Transport:        boundTestClient(t, server),
 			Retry:            policy.RetryOptions{MaxRetries: -1},
 			PerRetryPolicies: []policy.Policy{&trace},
 		},
@@ -467,7 +503,7 @@ func TestKeyVaultSDKColdChallenge(t *testing.T) {
 	got, err := os.ReadFile(path)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{"version":1,"operation":"GetSecret","exchanges":[{"auth":"anonymous","status":401},{"auth":"mtls_pop","status":200},{"auth":"mtls_pop","status":200}]}`, string(got))
-	require.ErrorIs(t, trace.write(path, "GetSecret"), os.ErrExist)
+	require.EqualError(t, recordTrace(trace, path, "GetSecret"), "recording SDK trace: file already exists")
 }
 
 func TestSDKTraceRequiresSuccessfulBoundReads(t *testing.T) {
@@ -523,8 +559,9 @@ func TestBearerControl(t *testing.T) {
 			server.TLS = &tls.Config{ClientAuth: tls.RequestClientCert}
 			server.StartTLS()
 			defer server.Close()
+			// Exercise the credential opt-out, not bearer selection by an incapable transport.
 			options := &azsecrets.ClientOptions{
-				ClientOptions:                        azcore.ClientOptions{Transport: server.Client()},
+				ClientOptions:                        azcore.ClientOptions{Transport: boundTestClient(t, server)},
 				DisableChallengeResourceVerification: true,
 			}
 			err := verifyBearerControl(context.Background(), configuration{vaultURL: server.URL, secretName: "test-secret"}, credential, options)
@@ -534,6 +571,9 @@ func TestBearerControl(t *testing.T) {
 				require.NoError(t, err)
 				assert.Equal(t, 3, acquisitions, "ordinary, PoP-requested, and one cached SDK acquisition")
 				assert.Empty(t, options.PerRetryPolicies, "control observers must not mutate caller options")
+				options.Transport = server.Client() // nonbindable: the SDK doesn't request PoP
+				err = verifyBearerControl(t.Context(), configuration{vaultURL: server.URL, secretName: "test-secret"}, credential, options)
+				require.ErrorContains(t, err, "SDK didn't propagate EnableMTLSPoP")
 			}
 		})
 	}
@@ -551,11 +591,11 @@ func TestVerifyBuild(t *testing.T) {
 	info.Deps = append(info.Deps, &debug.Module{
 		Path: "github.com/Azure/azure-sdk-for-go/sdk/internal", Replace: &debug.Module{Path: "../../../internal"},
 	})
-	require.ErrorContains(t, verifyBuild(info), "security/keyvault/azsecrets")
+	require.ErrorContains(t, verifyBuild(info), "azsecrets")
 	info.Deps = append(info.Deps, &debug.Module{
 		Path: "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azsecrets", Replace: &debug.Module{Path: "../../../security/keyvault/azsecrets"},
 	})
-	require.ErrorContains(t, verifyBuild(info), "security/keyvault/internal")
+	require.ErrorContains(t, verifyBuild(info), "keyvault internal")
 	info.Deps = append(info.Deps, &debug.Module{
 		Path: "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal", Replace: &debug.Module{Path: "../../../security/keyvault/internal"},
 	})
@@ -578,16 +618,13 @@ func TestSDKConcurrency(t *testing.T) {
 			w.WriteHeader(http.StatusUnauthorized)
 			return
 		}
-		assert.Equal(t, "mtls_pop "+token.Token, r.Header.Get("Authorization"))
+		assertBoundRequest(t, r, token)
 		assert.Equal(t, "true", r.Header.Get("x-ms-tokenboundauth"))
-		if assert.Len(t, r.TLS.PeerCertificates, 1) {
-			assert.Equal(t, token.BindingCertificate.Certificate[0], r.TLS.PeerCertificates[0].Raw)
-		}
 		n := int(reads.Add(1)) - 1
 		if fail.Load() && n > 0 {
 			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusForbidden)
-			_, err := w.Write([]byte(`{"error":{"code":"Forbidden","message":"not-logged"}}`))
+			_, err := w.Write([]byte(`{"error":{"code":"not-logged","message":"not-logged"}}`))
 			assert.NoError(t, err)
 			return
 		}
@@ -610,7 +647,7 @@ func TestSDKConcurrency(t *testing.T) {
 	server.StartTLS()
 	defer server.Close()
 	options := &azsecrets.ClientOptions{
-		ClientOptions:                        azcore.ClientOptions{Transport: server.Client()},
+		ClientOptions:                        azcore.ClientOptions{Transport: boundTestClient(t, server)},
 		DisableChallengeResourceVerification: true,
 	}
 	credential := tokenCredentialFunc(func(context.Context, policy.TokenRequestOptions) (azcore.AccessToken, error) {
@@ -625,11 +662,11 @@ func TestSDKConcurrency(t *testing.T) {
 	reads.Store(0)
 	fail.Store(true)
 	err := verifySDKConcurrency(ctx, cfg, credential, options)
-	require.ErrorContains(t, err, "HTTP 403, code Forbidden")
+	require.ErrorContains(t, err, "HTTP 403")
 	assert.NotContains(t, err.Error(), "not-logged")
 	cancelled, stop := context.WithCancel(context.Background())
 	stop()
-	require.ErrorIs(t, verifySDKConcurrency(cancelled, cfg, credential, options), context.Canceled)
+	require.EqualError(t, verifySDKConcurrency(cancelled, cfg, credential, options), "1-client baseline: canceled")
 }
 
 func TestReadTokenIdentity(t *testing.T) {
@@ -678,10 +715,7 @@ func TestIdentityIsolation(t *testing.T) {
 			return
 		}
 		i := int(reads.Add(1)-1) % 2
-		assert.Equal(t, "mtls_pop "+tokens[i].Token, r.Header.Get("Authorization"))
-		if assert.Len(t, r.TLS.PeerCertificates, 1) {
-			assert.Equal(t, tokens[i].BindingCertificate.Certificate[0], r.TLS.PeerCertificates[0].Raw)
-		}
+		assertBoundRequest(t, r, tokens[i])
 		w.Header().Set("Content-Type", "application/json")
 		_, err := w.Write([]byte(`{"value":"not-logged"}`))
 		assert.NoError(t, err)
@@ -690,7 +724,7 @@ func TestIdentityIsolation(t *testing.T) {
 	server.StartTLS()
 	defer server.Close()
 	options := &azsecrets.ClientOptions{
-		ClientOptions:                        azcore.ClientOptions{Transport: server.Client()},
+		ClientOptions:                        azcore.ClientOptions{Transport: boundTestClient(t, server)},
 		DisableChallengeResourceVerification: true,
 	}
 	for _, tc := range []struct {

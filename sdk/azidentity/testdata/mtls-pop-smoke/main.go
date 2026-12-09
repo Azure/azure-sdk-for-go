@@ -16,6 +16,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"net/url"
 	"os"
@@ -27,6 +28,7 @@ import (
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	azlog "github.com/Azure/azure-sdk-for-go/sdk/azcore/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	internalattestation "github.com/Azure/azure-sdk-for-go/sdk/azidentity/internal/attestation"
@@ -34,6 +36,63 @@ import (
 )
 
 const vaultScope = "https://vault.azure.net/.default"
+
+func init() {
+	// Diagnostics must go through the fixture, even with AZURE_SDK_GO_LOGGING=all.
+	// net/http can also log unsolicited server data through the standard logger.
+	azlog.SetListener(nil)
+	log.SetOutput(io.Discard)
+}
+
+// smokeError contains only fixture-authored diagnostics, never text from an error,
+// flag, response or token. SDK errors remain intact inside the SDK pipeline.
+type smokeError string
+
+func (e smokeError) Error() string { return string(e) }
+
+func safeDetail(err error) string {
+	var local smokeError
+	var auth *azidentity.AuthenticationFailedError
+	var service *azcore.ResponseError
+	var request *url.Error
+	var file *os.PathError
+	switch {
+	case errors.As(err, &local):
+		return string(local)
+	case errors.As(err, &auth) && auth != nil:
+		if auth.RawResponse != nil {
+			return "authentication failed: " + httpStatus(auth.RawResponse.StatusCode)
+		}
+		return "authentication failed"
+	case errors.As(err, &service) && service != nil:
+		return httpStatus(service.StatusCode)
+	case errors.Is(err, context.Canceled):
+		return "canceled"
+	case errors.Is(err, context.DeadlineExceeded):
+		return "deadline exceeded"
+	case errors.Is(err, os.ErrExist):
+		return "file already exists"
+	case errors.Is(err, os.ErrPermission):
+		return "permission denied"
+	case errors.As(err, &request):
+		return "HTTP request failed"
+	case errors.As(err, &file):
+		return "file I/O failed"
+	default:
+		return "details omitted"
+	}
+}
+
+func httpStatus(code int) string {
+	if code < 100 || code > 599 {
+		return "HTTP status unavailable"
+	}
+	return fmt.Sprintf("HTTP %d", code)
+}
+
+func stageError(stage string, err error) error {
+	return smokeError(stage + ": " + safeDetail(err))
+}
 
 type configuration struct {
 	vaultURL, secretName           string
@@ -47,23 +106,37 @@ type configuration struct {
 }
 
 func main() {
+	os.Exit(command(os.Args[1:], os.Stderr))
+}
+
+func command(args []string, stderr io.Writer) int {
 	var cfg configuration
-	flag.StringVar(&cfg.vaultURL, "vault-url", "", "HTTPS URL of an mTLS PoP-enabled public Azure Key Vault (required)")
-	flag.StringVar(&cfg.secretName, "secret-name", "", "Existing secret the managed identity can read (required)")
-	flag.StringVar(&cfg.clientID, "client-id", "", "User-assigned identity client ID; omit all identity flags for system-assigned")
-	flag.StringVar(&cfg.objectID, "object-id", "", "User-assigned identity object ID (mutually exclusive with other identity flags)")
-	flag.StringVar(&cfg.resourceID, "resource-id", "", "User-assigned identity resource ID (mutually exclusive with other identity flags)")
-	flag.BoolVar(&cfg.dac, "dac", false, "Use DefaultAzureCredential; requires AZURE_TOKEN_CREDENTIALS=prod and matching AZURE_CLIENT_ID for UAMI")
-	flag.BoolVar(&cfg.disableMTLSPoP, "disable-mtls-pop", false, "Run the explicit bearer opt-out control (MIC or DAC) instead of the positive PoP checks")
-	flag.IntVar(&cfg.concurrency, "concurrency", 0, "Opt in to shared/multiple-client concurrent reads with 2-8 workers; zero disables")
-	flag.StringVar(&cfg.isolationClientID, "isolation-client-id", "", "Opt in to alternating system-assigned and this UAMI client ID; both must read the secret")
-	flag.DurationVar(&cfg.timeout, "timeout", 5*time.Minute, "Overall test timeout")
-	flag.StringVar(&cfg.recordSDK, "record-sdk", "", "Write a status-only JSON trace of the two positive SDK reads to a new file")
-	flag.Parse()
-	if err := run(context.Background(), cfg); err != nil {
-		fmt.Fprintln(os.Stderr, "FAIL:", err)
-		os.Exit(1)
+	fs := flag.NewFlagSet("mtls-pop-smoke", flag.ContinueOnError)
+	fs.SetOutput(io.Discard) // Parse errors echo argument names and values.
+	fs.StringVar(&cfg.vaultURL, "vault-url", "", "HTTPS URL of an mTLS PoP-enabled public Azure Key Vault (required)")
+	fs.StringVar(&cfg.secretName, "secret-name", "", "Existing secret the managed identity can read (required)")
+	fs.StringVar(&cfg.clientID, "client-id", "", "User-assigned identity client ID; omit all identity flags for system-assigned")
+	fs.StringVar(&cfg.objectID, "object-id", "", "User-assigned identity object ID (mutually exclusive with other identity flags)")
+	fs.StringVar(&cfg.resourceID, "resource-id", "", "User-assigned identity resource ID (mutually exclusive with other identity flags)")
+	fs.BoolVar(&cfg.dac, "dac", false, "Use DefaultAzureCredential; requires AZURE_TOKEN_CREDENTIALS=prod and matching AZURE_CLIENT_ID for UAMI")
+	fs.BoolVar(&cfg.disableMTLSPoP, "disable-mtls-pop", false, "Run the explicit bearer opt-out control (MIC or DAC) instead of the positive PoP checks")
+	fs.IntVar(&cfg.concurrency, "concurrency", 0, "Opt in to shared/multiple-client concurrent reads with 2-8 workers; zero disables")
+	fs.StringVar(&cfg.isolationClientID, "isolation-client-id", "", "Opt in to alternating system-assigned and this UAMI client ID; both must read the secret")
+	fs.DurationVar(&cfg.timeout, "timeout", 5*time.Minute, "Overall test timeout")
+	fs.StringVar(&cfg.recordSDK, "record-sdk", "", "Write a status-only JSON trace of the two positive SDK reads to a new file")
+	if err := fs.Parse(args); err == flag.ErrHelp {
+		fs.SetOutput(stderr)
+		fs.PrintDefaults()
+		return 0
+	} else if err != nil || fs.NArg() != 0 {
+		fmt.Fprintln(stderr, "FAIL: invalid command-line arguments; use -help")
+		return 2
 	}
+	if err := run(context.Background(), cfg); err != nil {
+		fmt.Fprintln(stderr, "FAIL:", safeDetail(err))
+		return 1
+	}
+	return 0
 }
 
 func run(ctx context.Context, cfg configuration) error {
@@ -71,18 +144,18 @@ func run(ctx context.Context, cfg configuration) error {
 		return err
 	}
 	if internalattestation.Registered() != attestationImported {
-		return errors.New("attestation activation doesn't match this smoke build's import configuration")
+		return smokeError("attestation activation doesn't match this smoke build's import configuration")
 	}
 	bearerControl := cfg.disableMTLSPoP || !attestationImported
 	if bearerControl && (cfg.concurrency != 0 || cfg.isolationClientID != "") {
-		return errors.New("concurrency and identity isolation are positive PoP checks; run bearer controls separately")
+		return smokeError("concurrency and identity isolation are positive PoP checks; run bearer controls separately")
 	}
 	if cfg.disableMTLSPoP && !attestationImported {
-		return errors.New("run disable-mtls-pop with the default imported build, and the no-import build without that flag")
+		return smokeError("run disable-mtls-pop with the default imported build, and the no-import build without that flag")
 	}
 	info, ok := debug.ReadBuildInfo()
 	if !ok {
-		return errors.New("Go build information is unavailable")
+		return smokeError("Go build information is unavailable")
 	}
 	if err := verifyBuild(info); err != nil {
 		return err
@@ -94,11 +167,11 @@ func run(ctx context.Context, cfg configuration) error {
 	defer cancel()
 	credential, err := newSmokeCredential(cfg)
 	if err != nil {
-		return fmt.Errorf("creating credential: %w", err)
+		return stageError("creating credential", err)
 	}
 	if bearerControl {
 		if err := verifyBearerControl(ctx, cfg, credential, nil); err != nil {
-			return fmt.Errorf("bearer control: %w", err)
+			return stageError("bearer control", err)
 		}
 		if cfg.disableMTLSPoP {
 			fmt.Println("PASS: imported integration with explicit opt-out returns bearer tokens and SDK reads remain bearer")
@@ -108,47 +181,45 @@ func run(ctx context.Context, cfg configuration) error {
 		return nil
 	}
 	if err := verifySDK(ctx, cfg, credential); err != nil {
-		return fmt.Errorf("automatic SDK mTLS PoP: %w", err)
+		return stageError("automatic SDK mTLS PoP", err)
 	}
 	fmt.Println("PASS: cold Key Vault SDK reads secret twice with automatic mTLS PoP signaling")
 	bearer, err := credential.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{vaultScope}})
 	if err != nil {
-		return fmt.Errorf("initial bearer acquisition: %w", err)
+		return stageError("initial bearer acquisition", err)
 	}
 	if err := validateBearer(bearer); err != nil {
-		return err
+		return stageError("initial bearer validation", err)
 	}
 	fmt.Println("PASS: ordinary bearer acquisition returns no binding certificate")
 
 	bound, err := credential.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{vaultScope}, EnableMTLSPoP: true})
 	if err != nil {
-		return fmt.Errorf("mTLS PoP acquisition (requires Windows, Credential Guard/KeyGuard, and IMDSv2): %w", err)
+		return stageError("mTLS PoP acquisition (requires Windows x64, Credential Guard/KeyGuard, and IMDSv2)", err)
 	}
-	thumbprint, err := validateBound(bound, time.Now())
-	if err != nil {
-		return err
+	if err := validateBound(bound, time.Now()); err != nil {
+		return stageError("mTLS PoP validation", err)
 	}
-	fmt.Printf("PASS: bound token cnf.x5t#S256 matches certificate %s; token expires %s\n",
-		thumbprint, bound.ExpiresOn.UTC().Format(time.RFC3339))
+	fmt.Println("PASS: bound token cnf.x5t#S256 matches the binding certificate")
 
 	target := strings.TrimRight(cfg.vaultURL, "/") + "/secrets/" + url.PathEscape(cfg.secretName) + "?api-version=7.4"
-	if err := verifyResource(ctx, target, bound); err != nil {
+	if err := verifyResource(ctx, target, bound, nil); err != nil {
 		return err
 	}
 	fmt.Println("PASS: direct mTLS resource request succeeds; same token without certificate returns MissingClientCertificate")
 
 	bearer, err = credential.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{vaultScope}})
 	if err != nil {
-		return fmt.Errorf("bearer acquisition after mTLS PoP: %w", err)
+		return stageError("bearer acquisition after mTLS PoP", err)
 	}
 	if err := validateBearer(bearer); err != nil {
-		return err
+		return stageError("bearer validation after mTLS PoP", err)
 	}
 	fmt.Println("PASS: bearer acquisition remains unbound after mTLS PoP acquisition")
 
 	if cfg.concurrency > 0 {
 		if err := verifySDKConcurrency(ctx, cfg, credential, nil); err != nil {
-			return fmt.Errorf("concurrent SDK mTLS PoP: %w", err)
+			return stageError("concurrent SDK mTLS PoP", err)
 		}
 		fmt.Printf("PASS: %d concurrent reads with one client and with two clients sharing a credential\n", cfg.concurrency)
 	}
@@ -159,11 +230,11 @@ func run(ctx context.Context, cfg configuration) error {
 				ID: id,
 			})
 			if err != nil {
-				return fmt.Errorf("creating identity-isolation credential #%d: %w", i+1, err)
+				return stageError(fmt.Sprintf("creating identity-isolation credential #%d", i+1), err)
 			}
 		}
 		if err := verifyIdentityIsolation(ctx, cfg, credentials, nil); err != nil {
-			return fmt.Errorf("identity isolation: %w", err)
+			return stageError("identity isolation", err)
 		}
 		fmt.Println("PASS: alternating system-assigned/UAMI SDK reads retain distinct token identities")
 	}
@@ -173,15 +244,15 @@ func run(ctx context.Context, cfg configuration) error {
 
 func (c configuration) validate() error {
 	if c.recordSDK != "" && (c.disableMTLSPoP || !attestationImported) {
-		return errors.New("record-sdk requires the positive PoP mode")
+		return smokeError("record-sdk requires the positive PoP mode")
 	}
 	u, err := url.Parse(c.vaultURL)
 	if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil ||
 		u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || (u.Path != "" && u.Path != "/") {
-		return errors.New("vault-url must be an HTTPS origin without credentials, path, query, or fragment")
+		return smokeError("vault-url must be an HTTPS origin without credentials, path, query, or fragment")
 	}
 	if c.secretName == "" || strings.ContainsAny(c.secretName, "/\\?#") || c.timeout <= 0 {
-		return errors.New("secret-name must be a nonempty secret name and timeout must be positive")
+		return smokeError("secret-name must be a nonempty secret name and timeout must be positive")
 	}
 	selectors := 0
 	for _, id := range []string{c.clientID, c.objectID, c.resourceID} {
@@ -190,13 +261,13 @@ func (c configuration) validate() error {
 		}
 	}
 	if selectors > 1 {
-		return errors.New("specify at most one of client-id, object-id, and resource-id")
+		return smokeError("specify at most one of client-id, object-id, and resource-id")
 	}
 	if c.concurrency != 0 && (c.concurrency < 2 || c.concurrency > 8) {
-		return errors.New("concurrency must be zero (disabled) or between 2 and 8")
+		return smokeError("concurrency must be zero (disabled) or between 2 and 8")
 	}
 	if c.dac && (c.objectID != "" || c.resourceID != "" || c.isolationClientID != "") {
-		return errors.New("dac supports only client-id selection; run identity isolation separately without dac")
+		return smokeError("dac supports only client-id selection; run identity isolation separately without dac")
 	}
 	return nil
 }
@@ -220,7 +291,7 @@ func checkIMDSEnvironment() error {
 		"MSAL_MI_DISABLE_IMDS_V2",
 	} {
 		if os.Getenv(name) != "" {
-			return fmt.Errorf("%s is set; run from a clean Azure VM environment using native IMDS", name)
+			return smokeError(name + " is set; run from a clean Azure VM environment using native IMDS")
 		}
 	}
 	return nil
@@ -228,22 +299,22 @@ func checkIMDSEnvironment() error {
 
 func validateDACEnvironment(cfg configuration) error {
 	if os.Getenv("AZURE_TOKEN_CREDENTIALS") != "prod" {
-		return errors.New("dac requires AZURE_TOKEN_CREDENTIALS=prod to exercise probing without developer-credential fallback")
+		return smokeError("dac requires AZURE_TOKEN_CREDENTIALS=prod to exercise probing without developer-credential fallback")
 	}
 	for _, name := range []string{
 		"AZURE_TENANT_ID", "AZURE_CLIENT_SECRET", "AZURE_CLIENT_CERTIFICATE_PATH",
 		"AZURE_USERNAME", "AZURE_PASSWORD", "AZURE_FEDERATED_TOKEN_FILE",
 	} {
 		if os.Getenv(name) != "" {
-			return fmt.Errorf("%s is set; dac smoke requires EnvironmentCredential and WorkloadIdentityCredential to be unconfigured", name)
+			return smokeError(name + " is set; dac smoke requires EnvironmentCredential and WorkloadIdentityCredential to be unconfigured")
 		}
 	}
 	id, set := os.LookupEnv("AZURE_CLIENT_ID")
 	if cfg.clientID == "" && set {
-		return errors.New("unset AZURE_CLIENT_ID for system-assigned dac smoke")
+		return smokeError("unset AZURE_CLIENT_ID for system-assigned dac smoke")
 	}
 	if cfg.clientID != "" && (!set || !strings.EqualFold(id, cfg.clientID)) {
-		return errors.New("AZURE_CLIENT_ID must match client-id for UAMI dac smoke")
+		return smokeError("AZURE_CLIENT_ID must match client-id for UAMI dac smoke")
 	}
 	return nil
 }
@@ -270,13 +341,12 @@ func verifyBuild(info *debug.BuildInfo) error {
 		for _, dep := range info.Deps {
 			if dep.Path == path && dep.Replace != nil && dep.Replace.Path != "" &&
 				(dep.Replace.Version == "" || dep.Replace.Version == "(devel)") {
-				fmt.Printf("Using local %s: %s\n", name, dep.Replace.Path)
 				local = true
 				break
 			}
 		}
 		if !local {
-			return fmt.Errorf("%s must be replaced with this checkout; dependency replace directives aren't transitive", name)
+			return smokeError("build verification: missing local replacement for " + strings.ReplaceAll(name, "/", " "))
 		}
 	}
 	return nil
@@ -284,37 +354,37 @@ func verifyBuild(info *debug.BuildInfo) error {
 
 func validateBearer(token azcore.AccessToken) error {
 	if token.Token == "" || !token.ExpiresOn.After(time.Now()) || token.BindingCertificate != nil {
-		return errors.New("bearer acquisition must return a nonempty, unexpired token without a binding certificate")
+		return smokeError("bearer acquisition must return a nonempty, unexpired token without a binding certificate")
 	}
 	return nil
 }
 
-func validateBound(token azcore.AccessToken, now time.Time) (string, error) {
+func validateBound(token azcore.AccessToken, now time.Time) error {
 	cert := token.BindingCertificate
 	if token.Token == "" || !token.ExpiresOn.After(now) || cert == nil || len(cert.Certificate) == 0 || cert.PrivateKey == nil {
-		return "", errors.New("mTLS PoP must return a nonempty, unexpired token and a binding certificate with a private key")
+		return smokeError("mTLS PoP must return a nonempty, unexpired token and a binding certificate with a private key")
 	}
 	leaf, err := x509.ParseCertificate(cert.Certificate[0])
 	if err != nil {
-		return "", fmt.Errorf("parsing binding certificate: %w", err)
+		return smokeError("parsing binding certificate failed")
 	}
 	if now.Before(leaf.NotBefore) || !now.Before(leaf.NotAfter) {
-		return "", errors.New("binding certificate isn't currently valid")
+		return smokeError("binding certificate isn't currently valid")
 	}
 	signer, ok := cert.PrivateKey.(crypto.Signer)
 	if !ok {
-		return "", errors.New("binding private key doesn't implement crypto.Signer")
+		return smokeError("binding private key doesn't implement crypto.Signer")
 	}
 	publicKey, err := x509.MarshalPKIXPublicKey(signer.Public())
 	if err != nil {
-		return "", fmt.Errorf("marshaling binding public key: %w", err)
+		return smokeError("marshaling binding public key failed")
 	}
 	if !bytes.Equal(publicKey, leaf.RawSubjectPublicKeyInfo) {
-		return "", errors.New("binding private key doesn't match the leaf certificate")
+		return smokeError("binding private key doesn't match the leaf certificate")
 	}
 	payload, err := tokenPayload(token.Token)
 	if err != nil {
-		return "", err
+		return err
 	}
 	var claims struct {
 		Confirmation struct {
@@ -322,24 +392,24 @@ func validateBound(token azcore.AccessToken, now time.Time) (string, error) {
 		} `json:"cnf"`
 	}
 	if err := json.Unmarshal(payload, &claims); err != nil {
-		return "", fmt.Errorf("decoding bound token claims: %w", err)
+		return smokeError("decoding bound token claims failed")
 	}
 	hash := sha256.Sum256(leaf.Raw)
 	thumbprint := base64.RawURLEncoding.EncodeToString(hash[:])
 	if claims.Confirmation.Thumbprint != thumbprint {
-		return "", errors.New("bound token cnf.x5t#S256 is missing or doesn't match the binding certificate")
+		return smokeError("bound token cnf.x5t#S256 is missing or doesn't match the binding certificate")
 	}
-	return thumbprint, nil
+	return nil
 }
 
 func tokenPayload(token string) ([]byte, error) {
 	parts := strings.Split(token, ".")
 	if len(parts) != 3 {
-		return nil, errors.New("access token isn't a three-part JWT")
+		return nil, smokeError("access token isn't a three-part JWT")
 	}
 	payload, err := base64.RawURLEncoding.DecodeString(parts[1])
 	if err != nil {
-		return nil, fmt.Errorf("decoding token payload: %w", err)
+		return nil, smokeError("decoding token payload failed")
 	}
 	return payload, nil
 }
@@ -360,16 +430,16 @@ func readTokenIdentity(token string) (tokenIdentity, error) {
 		TenantID string `json:"tid"`
 	}
 	if err := json.Unmarshal(payload, &claims); err != nil {
-		return tokenIdentity{}, errors.New("decoding token identity claims failed")
+		return tokenIdentity{}, smokeError("decoding token identity claims failed")
 	}
 	if claims.AppID == "" {
 		claims.AppID = claims.AZP
 	}
 	if claims.AppID == "" || claims.ObjectID == "" || claims.TenantID == "" {
-		return tokenIdentity{}, errors.New("token identity requires appid/azp, oid, and tid claims")
+		return tokenIdentity{}, smokeError("token identity requires appid/azp, oid, and tid claims")
 	}
 	if claims.AZP != "" && !strings.EqualFold(claims.AppID, claims.AZP) {
-		return tokenIdentity{}, errors.New("token appid and azp claims disagree")
+		return tokenIdentity{}, smokeError("token appid and azp claims disagree")
 	}
 	return tokenIdentity{strings.ToLower(claims.AppID), strings.ToLower(claims.ObjectID), strings.ToLower(claims.TenantID)}, nil
 }
@@ -393,7 +463,7 @@ func newResourceClient(cert *tls.Certificate, roots *x509.CertPool) *http.Client
 			},
 		},
 		CheckRedirect: func(*http.Request, []*http.Request) error {
-			return errors.New("redirects aren't permitted for mTLS PoP")
+			return smokeError("redirects aren't permitted for mTLS PoP")
 		},
 	}
 }
@@ -401,72 +471,49 @@ func newResourceClient(cert *tls.Certificate, roots *x509.CertPool) *http.Client
 func resourceGET(ctx context.Context, client *http.Client, target, token string) (int, []byte, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, target, nil)
 	if err != nil {
-		return 0, nil, err
+		return 0, nil, stageError("creating resource request", err)
 	}
 	req.Header.Set("Authorization", "mtls_pop "+token)
 	req.Header.Set("x-ms-tokenboundauth", "true")
 	resp, err := client.Do(req)
 	if err != nil {
-		return 0, nil, err
+		return 0, nil, stageError("sending resource request", err)
 	}
 	defer resp.Body.Close()
 	const maxBody = 1 << 20
 	body, err := io.ReadAll(io.LimitReader(resp.Body, maxBody+1))
 	if err != nil {
-		return resp.StatusCode, nil, fmt.Errorf("reading resource response: %w", err)
+		return resp.StatusCode, nil, stageError("reading resource response ("+httpStatus(resp.StatusCode)+")", err)
 	}
 	if len(body) > maxBody {
-		return resp.StatusCode, nil, errors.New("resource response exceeds 1 MiB")
+		return resp.StatusCode, nil, smokeError("resource response exceeds 1 MiB")
 	}
 	return resp.StatusCode, body, nil
 }
 
-func verifyResource(ctx context.Context, target string, token azcore.AccessToken) error {
-	client := newResourceClient(token.BindingCertificate, nil)
+func verifyResource(ctx context.Context, target string, token azcore.AccessToken, roots *x509.CertPool) error {
+	client := newResourceClient(token.BindingCertificate, roots)
 	defer client.CloseIdleConnections()
-	status, body, err := resourceGET(ctx, client, target, token.Token)
+	status, _, err := resourceGET(ctx, client, target, token.Token)
 	if err != nil {
-		return fmt.Errorf("direct bound resource request: %w", err)
+		return stageError("direct bound resource request", err)
 	}
-	if err := validateResourceResponse(status, body); err != nil {
-		return fmt.Errorf("direct bound resource request: %w", err)
+	if status != http.StatusOK {
+		return smokeError("direct bound resource request: " + httpStatus(status) + ", want 200; check vault opt-in, RBAC, network access, and secret name")
 	}
 	// A separate transport prevents the negative request from reusing an authenticated connection.
-	withoutCert := newResourceClient(nil, nil)
+	withoutCert := newResourceClient(nil, roots)
 	defer withoutCert.CloseIdleConnections()
-	status, body, err = resourceGET(ctx, withoutCert, target, token.Token)
+	status, body, err := resourceGET(ctx, withoutCert, target, token.Token)
 	if err != nil {
-		return fmt.Errorf("missing-certificate request failed without an HTTP rejection; this isn't proof of binding: %w", err)
+		return stageError("missing-certificate request failed without an HTTP rejection; this isn't proof of binding", err)
 	}
 	return validateRejection(status, body)
 }
 
-func validateResourceResponse(status int, body []byte) error {
-	if status == http.StatusOK {
-		return nil
-	}
-	// Only report error codes, never a secret value, error message, or raw response body.
-	var response struct {
-		Error struct {
-			Code       string `json:"code"`
-			InnerError struct {
-				Code string `json:"code"`
-			} `json:"innererror"`
-		} `json:"error"`
-	}
-	if err := json.Unmarshal(body, &response); err != nil {
-		return fmt.Errorf("HTTP %d, want 200 (couldn't decode Key Vault error response; body omitted)", status)
-	}
-	if response.Error.Code == "" {
-		return fmt.Errorf("HTTP %d, want 200 (no Key Vault error code in response; body omitted)", status)
-	}
-	return fmt.Errorf("HTTP %d, want 200 (Key Vault code %q, inner code %q; check vault opt-in, RBAC, network access, and secret name)",
-		status, response.Error.Code, response.Error.InnerError.Code)
-}
-
 func validateRejection(status int, body []byte) error {
 	if status < 400 || status >= 500 || !bytes.Contains(body, []byte("MissingClientCertificate")) {
-		return fmt.Errorf("missing-certificate request: HTTP %d without the required 4xx/MissingClientCertificate rejection", status)
+		return smokeError("missing-certificate request: " + httpStatus(status) + " without the required 4xx/MissingClientCertificate rejection")
 	}
 	return nil
 }
@@ -481,7 +528,7 @@ type checkedCredential struct {
 
 func (c *checkedCredential) GetToken(ctx context.Context, options policy.TokenRequestOptions) (azcore.AccessToken, error) {
 	if !options.EnableMTLSPoP {
-		return azcore.AccessToken{}, errors.New("SDK didn't propagate EnableMTLSPoP to the credential")
+		return azcore.AccessToken{}, smokeError("SDK didn't propagate EnableMTLSPoP to the credential")
 	}
 	token, err := c.credential.GetToken(ctx, options)
 	if err != nil {
@@ -492,7 +539,7 @@ func (c *checkedCredential) GetToken(ctx context.Context, options policy.TokenRe
 			return azcore.AccessToken{}, err
 		}
 	} else {
-		if _, err := validateBound(token, time.Now()); err != nil {
+		if err := validateBound(token, time.Now()); err != nil {
 			return azcore.AccessToken{}, err
 		}
 	}
@@ -502,10 +549,10 @@ func (c *checkedCredential) GetToken(ctx context.Context, options policy.TokenRe
 			return azcore.AccessToken{}, err
 		}
 		if c.identity != nil && got != *c.identity {
-			return azcore.AccessToken{}, errors.New("credential returned a token for a different identity")
+			return azcore.AccessToken{}, smokeError("credential returned a token for a different identity")
 		}
 		if c.clientID != "" && !strings.EqualFold(got.clientID, c.clientID) {
-			return azcore.AccessToken{}, errors.New("credential returned a token for a different managed identity client ID")
+			return azcore.AccessToken{}, smokeError("credential returned a token for a different managed identity client ID")
 		}
 	}
 	c.calls.Add(1)
@@ -525,14 +572,21 @@ func verifySDK(ctx context.Context, cfg configuration, credential azcore.TokenCr
 	}
 	for i := 1; i <= 2; i++ {
 		if err := readSecret(ctx, client, cfg.secretName); err != nil {
-			return fmt.Errorf("GetSecret #%d: %w", i, err)
+			return stageError(fmt.Sprintf("GetSecret #%d", i), err)
 		}
 	}
 	if checked.calls.Load() == 0 {
-		return errors.New("SDK resource calls never requested a bound token")
+		return smokeError("SDK resource calls never requested a bound token")
 	}
 	if cfg.recordSDK != "" {
-		return trace.write(cfg.recordSDK, "GetSecret")
+		return recordTrace(trace, cfg.recordSDK, "GetSecret")
+	}
+	return nil
+}
+
+func recordTrace(trace sdkTrace, path, operation string) error {
+	if err := trace.write(path, operation); err != nil {
+		return stageError("recording SDK trace", err)
 	}
 	return nil
 }
@@ -541,7 +595,7 @@ func verifyBearerControl(ctx context.Context, cfg configuration, credential azco
 	for _, requestPoP := range []bool{false, true} {
 		token, err := credential.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{vaultScope}, EnableMTLSPoP: requestPoP})
 		if err != nil {
-			return fmt.Errorf("direct control acquisition: %w", err)
+			return stageError("direct control acquisition", err)
 		}
 		if err := validateBearer(token); err != nil {
 			return err
@@ -560,11 +614,11 @@ func verifyBearerControl(ctx context.Context, cfg configuration, credential azco
 	}
 	for i := 1; i <= 2; i++ {
 		if err := readSecret(ctx, client, cfg.secretName); err != nil {
-			return fmt.Errorf("control GetSecret #%d: %w", i, err)
+			return stageError(fmt.Sprintf("control GetSecret #%d", i), err)
 		}
 	}
 	if checked.calls.Load() == 0 || observer.anonymous != 1 || observer.authenticated != 2 {
-		return errors.New("bearer control didn't observe one cold challenge and two authenticated SDK reads")
+		return smokeError("bearer control didn't observe one cold challenge and two authenticated SDK reads")
 	}
 	return nil
 }
@@ -575,13 +629,13 @@ type bearerControlPolicy struct {
 
 func (p *bearerControlPolicy) Do(req *policy.Request) (*http.Response, error) {
 	if req.Raw().Header.Get("x-ms-tokenboundauth") != "" {
-		return nil, errors.New("bearer control unexpectedly sent a token-binding header")
+		return nil, smokeError("bearer control unexpectedly sent a token-binding header")
 	}
 	if authorization := req.Raw().Header.Get("Authorization"); authorization == "" {
 		p.anonymous++
 	} else {
 		if !strings.HasPrefix(authorization, "Bearer ") {
-			return nil, errors.New("bearer control unexpectedly sent non-bearer authorization")
+			return nil, smokeError("bearer control unexpectedly sent non-bearer authorization")
 		}
 		p.authenticated++
 	}
@@ -594,17 +648,19 @@ func newSecretClient(cfg configuration, credential azcore.TokenCredential, optio
 		cp = *options
 	}
 	cp.Retry.MaxRetries = -1
-	return azsecrets.NewClient(cfg.vaultURL, credential, &cp)
+	client, err := azsecrets.NewClient(cfg.vaultURL, credential, &cp)
+	if err != nil {
+		return nil, stageError("creating Secrets client", err)
+	}
+	return client, nil
 }
 
 func readSecret(ctx context.Context, client *azsecrets.Client, name string) error {
 	_, err := client.GetSecret(ctx, name, "", nil)
-	// Don't print the response body: it may contain a secret value.
-	var response *azcore.ResponseError
-	if errors.As(err, &response) {
-		return fmt.Errorf("HTTP %d, code %s", response.StatusCode, response.ErrorCode)
+	if err != nil {
+		return smokeError(safeDetail(err))
 	}
-	return err
+	return nil
 }
 
 func verifySDKConcurrency(ctx context.Context, cfg configuration, credential azcore.TokenCredential, options *azsecrets.ClientOptions) error {
@@ -619,30 +675,33 @@ func verifySDKConcurrency(ctx context.Context, cfg configuration, credential azc
 			clients[i] = client
 		}
 		if err := readSecret(ctx, clients[0], cfg.secretName); err != nil {
-			return fmt.Errorf("%d-client baseline: %w", clientCount, err)
+			return stageError(fmt.Sprintf("%d-client baseline", clientCount), err)
 		}
 		cx, cancel := context.WithCancel(ctx)
 		var wg sync.WaitGroup
-		results := make([]error, cfg.concurrency)
+		var first sync.Once
+		var failure error
 		start := make(chan struct{})
 		for i := range cfg.concurrency {
 			wg.Go(func() {
 				<-start
 				if err := readSecret(cx, clients[i%len(clients)], cfg.secretName); err != nil {
-					results[i] = fmt.Errorf("%d-client read #%d: %w", clientCount, i+1, err)
-					cancel()
+					first.Do(func() {
+						failure = stageError(fmt.Sprintf("%d-client read #%d", clientCount, i+1), err)
+						cancel()
+					})
 				}
 			})
 		}
 		close(start)
 		wg.Wait()
 		cancel()
-		if err := errors.Join(results...); err != nil {
-			return err
+		if failure != nil {
+			return failure
 		}
 	}
 	if checked.calls.Load() == 0 {
-		return errors.New("concurrent SDK reads never requested a bound token")
+		return smokeError("concurrent SDK reads never requested a bound token")
 	}
 	return nil
 }
@@ -654,7 +713,7 @@ func verifyIdentityIsolation(ctx context.Context, cfg configuration, credentials
 		checked[i] = &checkedCredential{credential: credential}
 		token, err := checked[i].GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{vaultScope}, EnableMTLSPoP: true})
 		if err != nil {
-			return fmt.Errorf("identity #%d baseline: %w", i+1, err)
+			return stageError(fmt.Sprintf("identity #%d baseline", i+1), err)
 		}
 		identities[i], err = readTokenIdentity(token.Token)
 		if err != nil {
@@ -663,13 +722,13 @@ func verifyIdentityIsolation(ctx context.Context, cfg configuration, credentials
 		checked[i].identity = &identities[i]
 	}
 	if !strings.EqualFold(identities[1].clientID, cfg.isolationClientID) {
-		return errors.New("UAMI token doesn't match isolation-client-id")
+		return smokeError("UAMI token doesn't match isolation-client-id")
 	}
 	if identities[0].clientID == identities[1].clientID || identities[0].objectID == identities[1].objectID {
-		return errors.New("system-assigned and UAMI tokens must identify different principals")
+		return smokeError("system-assigned and UAMI tokens must identify different principals")
 	}
 	if identities[0].tenantID != identities[1].tenantID {
-		return errors.New("system-assigned and UAMI tokens must belong to the same tenant")
+		return smokeError("system-assigned and UAMI tokens must belong to the same tenant")
 	}
 	var clients [2]*azsecrets.Client
 	for i := range clients {
@@ -683,10 +742,10 @@ func verifyIdentityIsolation(ctx context.Context, cfg configuration, credentials
 		for i := range clients {
 			// Reenter each credential even when the SDK's own token cache is warm.
 			if _, err := checked[i].GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{vaultScope}, EnableMTLSPoP: true}); err != nil {
-				return fmt.Errorf("identity #%d round #%d: %w", i+1, round+1, err)
+				return stageError(fmt.Sprintf("identity #%d round #%d", i+1, round+1), err)
 			}
 			if err := readSecret(ctx, clients[i], cfg.secretName); err != nil {
-				return fmt.Errorf("identity #%d SDK round #%d: %w", i+1, round+1, err)
+				return stageError(fmt.Sprintf("identity #%d SDK round #%d", i+1, round+1), err)
 			}
 		}
 	}

@@ -72,10 +72,52 @@ func (r *replacer) Do() error {
 
 func main() {
 	r := replacer{}
+	// Request bodies must not collide with the emitter's method options.
+	for _, name := range []string{
+		"CreateJob",
+		"CreateJobSchedule",
+		"CreateNodeUser",
+		"CreatePool",
+		"CreateTask",
+		"DeallocateNode",
+		"DisableJob",
+		"DisableNodeScheduling",
+		"EnablePoolAutoScale",
+		"EvaluatePoolAutoScale",
+		"RebootNode",
+		"ReimageNode",
+		"RemoveNode",
+		"ReplacePool",
+		"ResizePool",
+		"TerminateJob",
+		"UpdateJob",
+		"UpdateJobSchedule",
+		"UpdateNodeUser",
+		"UpdatePool",
+		"UploadNodeLogs",
+	} {
+		r.Replace([]string{"models.go", "models_serde.go"}, `\b`+name+`Options\b`, name+"Content")
+		r.Replace([]string{"client.go"}, `(\b\w+ )`+name+`Options([,)])`, "${1}"+name+"Content${2}")
+		r.Replace([]string{"options.go"}, `(\bOptions \*)`+name+`Options\b`, "${1}"+name+"Content")
+	}
+	r.Replace([]string{"client.go", "models.go", "models_serde.go", "responses.go"}, `\bEtag\b`, "ETag")
 	for before, after := range map[string]string{
-		"OcpBatchFileIsdirectory":    "OCPBatchFileIsDirectory",
-		"OcpBatchFile((?:Mode|URL))": "OCPBatchFile$1",
-		"OcpCreationTime":            "OCPCreationTime",
+		"OsDisk":                     "OSDisk",
+		"ReadIoGiB":                  "ReadIOGiB",
+		"WriteIoGiB":                 "WriteIOGiB",
+		"ReadIops":                   "ReadIOPS",
+		"WriteIops":                  "WriteIOPS",
+		"SkipWithdrawFromVnet":       "SkipWithdrawFromVNet",
+		"DynamicVnetAssignmentScope": "DynamicVNetAssignmentScope",
+	} {
+		r.Replace([]string{"models.go", "models_serde.go"}, `\b`+before+`\b`, after)
+	}
+	for before, after := range map[string]string{
+		`\bRequest(?i:id)\b`:               "RequestID",
+		`\bOcp(?i:BatchFileIsdirectory)\b`: "OCPBatchFileIsDirectory",
+		`\bOcp(?i:BatchFileMode)\b`:        "OCPBatchFileMode",
+		`\bOcp(?i:BatchFileURL)\b`:         "OCPBatchFileURL",
+		`\bOcp(?i:CreationTime)\b`:         "OCPCreationTime",
 	} {
 		r.Replace([]string{"client.go", "responses.go"}, before, after)
 	}
@@ -92,18 +134,11 @@ func main() {
 		"$1*azcore.ETag",
 	)
 	for before, after := range map[string]string{
-		`(\*\w+\.If(None)?Match)`: "string($1)",
-		`(\w+\.ETag = )(&\w+)`:    "${1}(*azcore.ETag)($2)",
+		`(\[\]string\{)(\*\w+\.If(?:None)?Match)(\})`: "${1}string(${2})${3}",
+		`(\w+\.ETag = )(&\w+)`:                        "${1}(*azcore.ETag)($2)",
 	} {
 		r.Replace([]string{"client.go"}, before, after)
 	}
-	// add import for azcore.ETag. This would break if
-	// the emitter added another import to these files
-	r.Replace(
-		[]string{"models.go", "options.go"},
-		`import "time"`,
-		"import (\n\t\"time\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore\"\n)",
-	)
 	if err := r.Do(); err != nil {
 		log.Fatal(err)
 	}

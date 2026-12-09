@@ -1,5 +1,11 @@
 # Release History
 
+## 0.4.19 (2026-12-08)
+
+### Features Added
+
+- Updated changelog generation to read `apiVersions` from `testdata/_metadata.json` and include package API version(s) at the top of `### Features Added` for new packages and updates.
+
 ## 0.4.18 (2026-11-03)
 
 ### Bugs Fixed

@@ -22,6 +22,8 @@ type Changelog struct {
 	RemovedPackage bool `json:"removedPackage,omitempty"`
 	// Modified contains the details of a modified package. This is nil when either NewPackage or RemovedPackage is true
 	Modified *report.Package `json:"modified,omitempty"`
+	// APIVersions maps service names to REST API versions from testdata/_metadata.json
+	APIVersions map[string]string `json:"apiVersions,omitempty"`
 }
 
 // HasBreakingChanges returns if this report of changelog contains breaking changes
@@ -53,7 +55,7 @@ func (c Changelog) ToCompactMarkdown() string {
 	if c.RemovedPackage {
 		return "This package was removed"
 	}
-	return writeChangelogForPackage(c.Modified)
+	return writeChangelogForPackage(c.Modified, c.APIVersions)
 }
 
 // Seperate change summary text get
@@ -77,24 +79,33 @@ func (c Changelog) GetBreakingChangeItems() []string {
 	return getBreakingChanges(c.Modified.BreakingChanges)
 }
 
-func writeChangelogForPackage(r *report.Package) string {
-	if r == nil || r.IsEmpty() {
+func writeChangelogForPackage(r *report.Package, apiVersions map[string]string) string {
+	apiVersionItem := formatAPIVersions(apiVersions)
+	if (r == nil || r.IsEmpty()) && apiVersionItem == "" {
 		return "### Other Changes\n"
 	}
 
 	md := &markdown.Writer{}
 
 	// write breaking changes
-	breakings := getBreakingChanges(r.BreakingChanges)
-	if len(breakings) > 0 {
-		md.WriteHeader("Breaking Changes")
-		for _, item := range breakings {
-			md.WriteListItem(item)
+	if r != nil {
+		breakings := getBreakingChanges(r.BreakingChanges)
+		if len(breakings) > 0 {
+			md.WriteHeader("Breaking Changes")
+			for _, item := range breakings {
+				md.WriteListItem(item)
+			}
 		}
 	}
 
 	// write additional changes
-	additives := getAdditiveChanges(r.AdditiveChanges)
+	var additives []string
+	if apiVersionItem != "" {
+		additives = append(additives, apiVersionItem)
+	}
+	if r != nil {
+		additives = append(additives, getAdditiveChanges(r.AdditiveChanges)...)
+	}
 	if len(additives) > 0 {
 		md.WriteHeader("Features Added")
 		for _, item := range additives {

@@ -35,6 +35,12 @@
 # ServiceLabel: %Azure.Identity
 # ServiceOwners:                                                   @Azure/azure-sdk-write-identity @rickwinter @xirzec
 
+# PRLabel: %Batch
+/sdk/batch/                                                        @iwang2 @lilinvictorms @xingwu1
+
+# ServiceLabel: %Batch
+# ServiceOwners:                                                   @iwang2 @lilinvictorms @xingwu1
+
 # PRLabel: %Container Service
 /sdk/resourcemanager/containerservice/                             @elvazhu521 @FumingZhang
 
@@ -193,9 +199,6 @@
 
 # ServiceLabel: %Azure.Spring - Cosmos
 # ServiceOwners:                                                   @kushagraThapar @Pilchie
-
-# ServiceLabel: %Batch
-# ServiceOwners:                                                   @bgklein @cRui861 @dpwatrous @gingi @mksuni @mscurrell @paterasMSFT
 
 # ServiceLabel: %BatchAI
 # ServiceOwners:                                                   @matthchr

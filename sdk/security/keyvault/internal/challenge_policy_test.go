@@ -11,6 +11,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -362,13 +363,20 @@ func TestChallengePolicy_DefaultTenantWrites(t *testing.T) {
 				NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: true}),
 			}}, &policy.ClientOptions{Transport: server.Client(), Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1}})
 			for _, body := range []string{"first", "second"} {
+				// Unlike a no-op closer, a file cannot be rewound after net/http closes it.
+				f, err := os.CreateTemp(t.TempDir(), "body")
+				require.NoError(t, err)
+				t.Cleanup(func() { _ = f.Close() })
+				_, err = f.WriteString(body)
+				require.NoError(t, err)
 				req, err := runtime.NewRequest(context.Background(), http.MethodPost, server.URL)
 				require.NoError(t, err)
-				require.NoError(t, req.SetBody(streaming.NopCloser(strings.NewReader(body)), "text/plain"))
+				require.NoError(t, req.SetBody(f, "text/plain"))
 				res, err := pl.Do(req)
 				require.NoError(t, err)
 				require.Equal(t, http.StatusOK, res.StatusCode)
 				require.NoError(t, res.Body.Close())
+				require.ErrorIs(t, f.Close(), os.ErrClosed, "the completed operation must have closed its body")
 			}
 			require.Equal(t, []string{"", "testing1"}, claims)
 			require.Equal(t, int32(5), requests.Load())

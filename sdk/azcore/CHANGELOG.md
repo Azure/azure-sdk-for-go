@@ -23,6 +23,9 @@
 
 ### Bugs Fixed
 
+- Challenge resends no longer allow the HTTP transport to close the original request body before
+  an outer retry finishes with it, including when the body is backed by a file.
+
 ### Other Changes
 
 ## 1.24.1 (2026-12-07)

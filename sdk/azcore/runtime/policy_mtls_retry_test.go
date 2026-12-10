@@ -104,7 +104,12 @@ func TestMTLSPoPClaimsRetryFileBody(t *testing.T) {
 	require.NoError(t, os.WriteFile(path, []byte(payload), 0600))
 	file, err := os.Open(path)
 	require.NoError(t, err)
-	t.Cleanup(func() { _ = file.Close() })
+	source := &countedBody{ReadSeekCloser: file}
+	t.Cleanup(func() {
+		if source.closes == 0 {
+			_ = file.Close()
+		}
+	})
 
 	var acquired []string
 	cred := mockCredential{getTokenImpl: func(_ context.Context, opts policy.TokenRequestOptions) (exported.AccessToken, error) {
@@ -119,6 +124,8 @@ func TestMTLSPoPClaimsRetryFileBody(t *testing.T) {
 		sends++
 		body, err := io.ReadAll(req.Raw().Body)
 		require.NoError(t, err)
+		// Like net/http, the transport closes the body on every send, including a 401.
+		require.NoError(t, req.Raw().Body.Close())
 		require.Equal(t, payload, string(body))
 		require.Equal(t, "text/plain", req.Raw().Header.Get("Content-Type"))
 		require.Equal(t, fmt.Sprintf("mtls_pop %d", sends), req.Raw().Header.Get("Authorization"))
@@ -135,13 +142,16 @@ func TestMTLSPoPClaimsRetryFileBody(t *testing.T) {
 	})
 	req := bindingRetryRequest(t)
 	req.Raw().Method = http.MethodPost
-	require.NoError(t, req.SetBody(file, "text/plain"))
+	require.NoError(t, req.SetBody(source, "text/plain"))
 	res, err := p.Do(req)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, res.StatusCode)
 	require.NoError(t, res.Body.Close())
 	require.Equal(t, 3, sends)
 	require.Equal(t, []string{"", "{}", "{}"}, acquired)
+	require.Equal(t, 1, source.closes)
+	_, err = file.Seek(0, io.SeekStart)
+	require.ErrorIs(t, err, os.ErrClosed)
 }
 
 func TestMTLSPoPAnonymousAfterBound(t *testing.T) {

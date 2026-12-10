@@ -34,6 +34,9 @@
 
 ### Bugs Fixed
 
+- IMDSv2 binding discovery and bound-token acquisition refuse redirects without changing the
+  caller's redirect policy for ordinary bearer requests.
+
 ### Other Changes
 
 - The preview MSAL dependency limits each managed identity HTTP call, including SDK retries

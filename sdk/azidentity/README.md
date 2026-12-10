@@ -183,7 +183,9 @@ TLS and HTTP versions. Redirects and ARM
 auxiliary tenant authentication aren't supported for bound requests. Leave `ClientOptions.Transport`
 nil on both the credential and the resource client for the default PoP-capable configuration.
 For a custom **credential** transport, MSAL needs an `*http.Client` with a nil transport or a
-standard `*http.Transport` without custom TLS dialing. For a custom **resource client** transport,
+standard `*http.Transport` without custom TLS dialing. IMDSv2 binding discovery and bound-token
+acquisition do not follow redirects, even if the client's `CheckRedirect` callback permits them.
+Ordinary bearer requests retain the caller's redirect policy. For a custom **resource client** transport,
 use an `*http.Client` whose transport is constructed with `azcore/runtime.NewTokenBindingTransport`
 and permits TLS 1.2 and HTTP/1.1. Other custom resource transports continue to use bearer tokens.
 When the credential's own transport is the reason,

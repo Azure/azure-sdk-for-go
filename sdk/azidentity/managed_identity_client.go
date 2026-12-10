@@ -11,6 +11,7 @@ import (
 	"runtime"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -51,7 +52,9 @@ const (
 )
 
 type managedIdentityClient struct {
-	azClient                      *azcore.Client
+	azClient *azcore.Client
+	// MSAL uses this adapter, not net/http directly, for the pre-certificate IMDSv2 legs.
+	imdsPoPClient                 func() (*azcore.Client, error)
 	imds, probeIMDS, userAssigned bool
 	// chained indicates whether the client is part of a credential chain. If true, the client will return
 	// a credentialUnavailableError instead of an AuthenticationFailedError for an unexpected IMDS response.
@@ -60,7 +63,7 @@ type managedIdentityClient struct {
 	// configurableClient is set when a source (Service Fabric or mTLS) requires MSAL to
 	// configure the transport. MSAL applies certificate pinning and the redirect policy via
 	// ConfigureClient, preserving the azcore pipeline's middleware. Its client field holds the
-	// caller-supplied base until ConfigureClient replaces it with the augmented client.
+	// source-specific base until ConfigureClient replaces it with the augmented client.
 	configurableClient configurableClient
 	clientOptions      azcore.ClientOptions
 	// ownsClient is true when ConfigureClient installed a client MSAL built, rather than a caller's base
@@ -161,13 +164,20 @@ func newManagedIdentityClient(options *ManagedIdentityCredentialOptions) (*manag
 		cp.Transport = &c.configurableClient
 	}
 
-	c.azClient, err = azcore.NewClient(module, version, azruntime.PipelineOptions{
-		Tracing: azruntime.TracingOptions{
-			Namespace: traceNamespace,
-		},
-	}, &cp)
+	c.azClient, err = newManagedIdentityPipeline(&cp)
 	if err != nil {
 		return nil, err
+	}
+	if c.imds && c.bindableTransport {
+		c.imdsPoPClient = sync.OnceValues(func() (*azcore.Client, error) {
+			opts := c.clientOptions
+			client, err := imdsPoPHTTPClient(opts.Transport)
+			if err != nil {
+				return nil, err
+			}
+			opts.Transport = client
+			return newManagedIdentityPipeline(&opts)
+		})
 	}
 
 	id := managedidentity.SystemAssigned()
@@ -233,22 +243,41 @@ func mtlsTransportSupported(trans policy.Transporter) bool {
 	return ok && tr != nil && tr.DialTLS == nil && tr.DialTLSContext == nil
 }
 
+type imdsPoPContextKey struct{}
+
+func newManagedIdentityPipeline(opts *azcore.ClientOptions) (*azcore.Client, error) {
+	return azcore.NewClient(module, version, azruntime.PipelineOptions{
+		Tracing: azruntime.TracingOptions{Namespace: traceNamespace},
+	}, opts)
+}
+
+func imdsPoPHTTPClient(trans policy.Transporter) (*http.Client, error) {
+	base := transport.DefaultHTTPClient
+	if trans != nil {
+		var ok bool
+		if base, ok = trans.(*http.Client); !ok || base == nil {
+			return nil, errors.New(credNameManagedIdentity + ": mTLS requires ClientOptions.Transport to be an *http.Client")
+		}
+	}
+	// Keep the caller's routing and timeouts, but return the first redirect
+	// response to MSAL. Neither discovery nor bound acquisition follows it.
+	client := *base
+	client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	return &client, nil
+}
+
 // NewMtlsClient gives MSAL a certificate-scoped pipeline without changing the shared
 // acquisition pipeline or the caller's transport.
 func (c *managedIdentityClient) NewMtlsClient() (managedidentity.ClientConfigurer, error) {
 	child := &managedIdentityClient{}
 	cp := c.clientOptions
-	if cp.Transport != nil {
-		base, ok := cp.Transport.(*http.Client)
-		if !ok || base == nil {
-			return nil, errors.New(credNameManagedIdentity + ": mTLS requires ClientOptions.Transport to be an *http.Client")
-		}
-		child.configurableClient.client = base
+	base, err := imdsPoPHTTPClient(cp.Transport)
+	if err != nil {
+		return nil, err
 	}
+	child.configurableClient.client = base
 	cp.Transport = &child.configurableClient
-	client, err := azcore.NewClient(module, version, azruntime.PipelineOptions{
-		Tracing: azruntime.TracingOptions{Namespace: traceNamespace},
-	}, &cp)
+	client, err := newManagedIdentityPipeline(&cp)
 	if err != nil {
 		return nil, err
 	}
@@ -257,6 +286,13 @@ func (c *managedIdentityClient) NewMtlsClient() (managedidentity.ClientConfigure
 }
 
 func (c *managedIdentityClient) Do(r *http.Request) (*http.Response, error) {
+	if c.imdsPoPClient != nil && r.Context().Value(imdsPoPContextKey{}) == true {
+		client, err := c.imdsPoPClient()
+		if err != nil {
+			return nil, err
+		}
+		return doForClient(client, r)
+	}
 	return doForClient(c.azClient, r)
 }
 
@@ -290,7 +326,11 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 	opts := []managedidentity.AcquireTokenOption{managedidentity.WithClaims(tro.Claims)}
 	mtls := false
 	if c.probeIMDS || requestPoP {
-		capabilities, err := c.discover(ctx, requestPoP)
+		discoveryCtx := ctx
+		if requestPoP {
+			discoveryCtx = context.WithValue(ctx, imdsPoPContextKey{}, true)
+		}
+		capabilities, err := c.discover(discoveryCtx, requestPoP)
 		if err != nil {
 			return azcore.AccessToken{}, err
 		}
@@ -302,6 +342,7 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 		// software keys; MSAL binds only KeyGuard keys
 		mtls = capabilities.MaxSupportedBindingStrength >= managedidentity.MtlsBindingStrengthKeyGuard
 		if mtls {
+			ctx = discoveryCtx
 			opts = append(opts, managedidentity.WithMtlsProofOfPossession(), managedidentity.WithAttestationSupport(),
 				managedidentity.WithMtlsPoPMinStrength(managedidentity.MtlsBindingStrengthKeyGuard))
 		}

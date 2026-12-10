@@ -12,12 +12,13 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/sanitizer"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/shared"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
-	"github.com/Azure/azure-sdk-for-go/sdk/internal/exported"
+	internalexported "github.com/Azure/azure-sdk-for-go/sdk/internal/exported"
 )
 
 const (
@@ -119,16 +120,10 @@ func (p *retryPolicy) Do(req *policy.Request) (resp *http.Response, err error) {
 	setDefaults(&options)
 	// Exponential retry algorithm: ((2 ^ attempt) - 1) * delay * random(0.8, 1.2)
 	// When to retry: connection failure or temporary/timeout.
-	var rwbody *retryableRequestBody
-	if req.Body() != nil {
-		// wrap the body so we control when it's actually closed.
-		// do this outside the for loop so defers don't accumulate.
-		rwbody = &retryableRequestBody{body: req.Body()}
-		defer func() {
-			// Match net/http behavior: after a request has produced either a response
-			// or a transport error, request body close errors are not surfaced to callers.
-			_ = rwbody.realClose()
-		}()
+	req, owner := exported.WithOriginalBodyHeld(req)
+	if owner != nil {
+		// As in net/http, the request body close error doesn't replace the result of the send.
+		defer func() { _ = owner.Close() }()
 	}
 	try := int32(1)
 	for {
@@ -141,10 +136,6 @@ func (p *retryPolicy) Do(req *policy.Request) (resp *http.Response, err error) {
 		err = req.RewindBody()
 		if err != nil {
 			return
-		}
-		// RewindBody() restores Raw().Body to its original state, so set our rewindable after
-		if rwbody != nil {
-			req.Raw().Body = rwbody
 		}
 
 		var clone *policy.Request
@@ -159,7 +150,7 @@ func (p *retryPolicy) Do(req *policy.Request) (resp *http.Response, err error) {
 			// if the body was already downloaded or there was an error it's safe to cancel the context now
 			if err != nil {
 				tryCancel()
-			} else if exported.PayloadDownloaded(resp) {
+			} else if internalexported.PayloadDownloaded(resp) {
 				tryCancel()
 			} else {
 				// must cancel the context after the body has been read and closed
@@ -168,7 +159,7 @@ func (p *retryPolicy) Do(req *policy.Request) (resp *http.Response, err error) {
 		}
 		classifiedRetry := false
 		if err == nil {
-			var classify exported.ResponseClassifier
+			var classify internalexported.ResponseClassifier
 			if clone.OperationValue(&classify) && classify != nil {
 				classifiedRetry, err = classify(resp)
 				if err != nil {
@@ -248,35 +239,6 @@ func (p *retryPolicy) Do(req *policy.Request) (resp *http.Response, err error) {
 // Deprecated: use [policy.WithRetryOptions] instead.
 func WithRetryOptions(parent context.Context, options policy.RetryOptions) context.Context {
 	return policy.WithRetryOptions(parent, options)
-}
-
-// ********** The following type/methods implement the retryableRequestBody (a ReadSeekCloser)
-
-// This struct is used when sending a body to the network
-type retryableRequestBody struct {
-	body io.ReadSeeker // Seeking is required to support retries
-}
-
-// Read reads a block of data from an inner stream and reports progress
-func (b *retryableRequestBody) Read(p []byte) (n int, err error) {
-	return b.body.Read(p)
-}
-
-func (b *retryableRequestBody) Seek(offset int64, whence int) (offsetFromStart int64, err error) {
-	return b.body.Seek(offset, whence)
-}
-
-func (b *retryableRequestBody) Close() error {
-	// We don't want the underlying transport to close the request body on transient failures so this is a nop.
-	// The retry policy closes the request body upon success.
-	return nil
-}
-
-func (b *retryableRequestBody) realClose() error {
-	if c, ok := b.body.(io.Closer); ok {
-		return c.Close()
-	}
-	return nil
 }
 
 // ********** The following type/methods implement the contextCancelReadCloser

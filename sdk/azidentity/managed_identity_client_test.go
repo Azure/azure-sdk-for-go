@@ -206,14 +206,16 @@ func TestManagedIdentityCredential_Attestation(t *testing.T) {
 			calls, probes := 0, 0
 			refresh := time.Now().UTC().Add(time.Hour)
 			c.mic.msalClient = fakeManagedIdentityClient{
-				capabilities: func(context.Context) (managedidentity.Capabilities, error) {
+				capabilities: func(ctx context.Context) (managedidentity.Capabilities, error) {
 					probes++
+					assert.Equal(t, true, ctx.Value(imdsPoPContextKey{}))
 					return managedidentity.Capabilities{
 						Source: managedidentity.DefaultToIMDS, MaxSupportedBindingStrength: tc.strength, ErrorReason: tc.reason,
 					}, nil
 				},
-				acquireToken: func(_ context.Context, resource string, opts ...managedidentity.AcquireTokenOption) (managedidentity.AuthResult, error) {
+				acquireToken: func(ctx context.Context, resource string, opts ...managedidentity.AcquireTokenOption) (managedidentity.AuthResult, error) {
 					calls++
+					assert.Equal(t, selected, ctx.Value(imdsPoPContextKey{}) == true)
 					assert.Equal(t, "https://vault.azure.net", resource)
 					var got managedidentity.AcquireTokenOptions
 					for _, opt := range opts {
@@ -601,6 +603,11 @@ func TestManagedIdentityClient_MTLSFactory(t *testing.T) {
 	}))
 	defer server.Close()
 	base := server.Client()
+	var redirectCalls int
+	base.CheckRedirect = func(*http.Request, []*http.Request) error {
+		redirectCalls++
+		return nil
+	}
 	var policyCalls int
 	opts := &ManagedIdentityCredentialOptions{ClientOptions: azcore.ClientOptions{
 		Transport: base,
@@ -622,7 +629,11 @@ func TestManagedIdentityClient_MTLSFactory(t *testing.T) {
 	assert.NotSame(t, first, second)
 	var configured *http.Client
 	augment := func(got *http.Client) (*http.Client, error) {
-		assert.Same(t, base, got)
+		assert.NotSame(t, base, got)
+		assert.Same(t, base.Transport, got.Transport)
+		require.NotNil(t, got.CheckRedirect)
+		assert.ErrorIs(t, got.CheckRedirect(nil, nil), http.ErrUseLastResponse)
+		assert.Zero(t, redirectCalls)
 		copy := *got
 		configured = &copy
 		return configured, nil
@@ -637,6 +648,8 @@ func TestManagedIdentityClient_MTLSFactory(t *testing.T) {
 	require.Nil(t, c.configurableClient.client, "the shared pipeline must not be reconfigured")
 	first.CloseIdleConnections()
 	c.CloseIdleConnections()
+	require.NoError(t, base.CheckRedirect(nil, nil), "the caller's policy must not be modified")
+	require.Equal(t, 1, redirectCalls)
 	expectedErr := errors.New("augmentation failed")
 	require.ErrorIs(t, second.ConfigureClient(func(*http.Client) (*http.Client, error) { return nil, expectedErr }), expectedErr)
 }
@@ -656,6 +669,46 @@ func TestManagedIdentityClient_MTLSFactoryCustomTransport(t *testing.T) {
 	c := &managedIdentityClient{clientOptions: azcore.ClientOptions{Transport: srv}}
 	_, err := c.NewMtlsClient()
 	require.ErrorContains(t, err, "*http.Client")
+}
+
+func TestManagedIdentityClient_DiscoveryRedirectPolicy(t *testing.T) {
+	setEnvironmentVariables(t, map[string]string{
+		identityEndpoint: "", identityHeader: "", identityServerThumbprint: "",
+		msiEndpoint: "", msiSecret: "", arcIMDSEndpoint: "",
+	})
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Location", "/")
+		w.WriteHeader(http.StatusFound)
+	}))
+	defer srv.Close()
+	base := srv.Client()
+	callbacks := 0
+	base.CheckRedirect = func(*http.Request, []*http.Request) error {
+		callbacks++
+		return http.ErrUseLastResponse
+	}
+	c, err := newManagedIdentityClient(&ManagedIdentityCredentialOptions{
+		ClientOptions: azcore.ClientOptions{Transport: base},
+	})
+	require.NoError(t, err)
+	for _, marked := range []bool{false, true, false} {
+		ctx := t.Context()
+		if marked {
+			ctx = context.WithValue(ctx, imdsPoPContextKey{}, true)
+		}
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, srv.URL, nil)
+		require.NoError(t, err)
+		before := callbacks
+		res, err := c.Do(req)
+		require.NoError(t, err)
+		require.Equal(t, http.StatusFound, res.StatusCode)
+		require.NoError(t, res.Body.Close())
+		if marked {
+			require.Equal(t, before, callbacks)
+		} else {
+			require.Equal(t, before+1, callbacks)
+		}
+	}
 }
 
 func TestMTLSTransportSupported(t *testing.T) {
@@ -689,7 +742,7 @@ func TestManagedIdentityClient_MTLSFactoryCleanup(t *testing.T) {
 	assert.Zero(t, baseTransport.closed, "an unconfigured child must not close the caller's pool")
 	childTransport := &managedIdentityIdleTransport{}
 	require.NoError(t, child.ConfigureClient(func(got *http.Client) (*http.Client, error) {
-		require.Same(t, base, got)
+		require.Same(t, base.Transport, got.Transport)
 		return &http.Client{Transport: childTransport}, nil
 	}))
 	child.CloseIdleConnections()

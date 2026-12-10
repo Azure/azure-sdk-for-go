@@ -48,6 +48,7 @@ func EncodeByteArray(v []byte, format Base64Encoding) string {
 type Request struct {
 	req      *http.Request
 	body     io.ReadSeekCloser
+	heldBody *heldRequestBody
 	policies []Policy
 	values   opValues
 }
@@ -97,8 +98,12 @@ func NewRequestFromRequest(req *http.Request) (*Request, error) {
 
 		// SetBody also takes care of updating the http.Request's body
 		// as well, so they should stay in-sync from this point.
+		getBody := req.GetBody
 		if err := policyReq.SetBody(readSeekCloser, req.Header.Get("Content-Type")); err != nil {
 			return nil, err
+		}
+		if getBody != nil && policyReq.body != nil {
+			req.GetBody = getBody
 		}
 	}
 
@@ -144,6 +149,36 @@ func NewRequestForNextLink(ctx context.Context, httpMethod, endpoint, nextLink s
 
 // Body returns the original body specified when the Request was created.
 func (req *Request) Body() io.ReadSeekCloser {
+	return req.body
+}
+
+type heldRequestBody struct {
+	nopCloser
+	source io.ReadSeekCloser
+}
+
+// WithOriginalBodyHeld gives retry a request whose transport may close and rewind
+// the original body any number of times. Retry must close the returned owner, if any.
+func WithOriginalBodyHeld(req *Request) (*Request, io.Closer) {
+	owner := req.transportBody()
+	if owner == nil || owner == req.heldBody {
+		return req, nil
+	}
+	r := *req
+	r.heldBody = &heldRequestBody{nopCloser: nopCloser{owner}, source: owner}
+	// Policies can save Body(), remove it, and pass it back to SetBody. If
+	// equality can't identify this stream, lend them a stable handle instead.
+	if v := reflect.ValueOf(owner); !v.Comparable() || !v.Equal(v) {
+		r.body = r.heldBody
+		r.heldBody.source = r.body
+	}
+	return &r, owner
+}
+
+func (req *Request) transportBody() io.ReadSeekCloser {
+	if held := req.heldBody; held != nil && req.body == held.source {
+		return held
+	}
 	return req.body
 }
 
@@ -196,7 +231,7 @@ func (req *Request) RewindBody() error {
 	if req.body != nil {
 		// Reset the stream back to the beginning and restore the body
 		_, err := req.body.Seek(0, io.SeekStart)
-		req.req.Body = req.body
+		req.req.Body = req.transportBody()
 		return err
 	}
 	return nil
@@ -264,14 +299,17 @@ func SetBody(req *Request, body io.ReadSeekCloser, contentType string, clobberCo
 		}
 		req.req.Header.Set(shared.HeaderContentLength, strconv.FormatInt(size, 10))
 		req.Raw().GetBody = func() (io.ReadCloser, error) {
-			_, err := body.Seek(0, io.SeekStart) // Seek back to the beginning of the stream
-			return body, err
+			if _, err := body.Seek(0, io.SeekStart); err != nil {
+				return nil, err
+			}
+			// Unlike a factory that opens a fresh handle, this replay borrows the stream.
+			return NopCloser(body), nil
 		}
 	}
 	// keep a copy of the body argument.  this is to handle cases
 	// where req.Body is replaced, e.g. httputil.DumpRequest and friends.
 	req.body = body
-	req.req.Body = body
+	req.req.Body = req.transportBody()
 	req.req.ContentLength = size
 	if contentType == "" {
 		// Del is a no-op when the header has no value

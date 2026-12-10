@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2025-06-01/BatchAccountCreate_BYOS.json
-func ExampleAccountClient_BeginCreate_batchAccountCreateByos() {
+func ExampleAccountClient_BeginCreate_batchAccountCreateBYOS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

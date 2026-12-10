@@ -2,5 +2,40 @@
   "apiVersions": {
     "Microsoft.AzureStackHCI": "2026-10-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.AzureStackHCI",
+      "apiVersion": "2026-10-01",
+      "resourceTypes": [
+        "clusters",
+        "clusters/arcSettings",
+        "clusters/arcSettings/extensions",
+        "clusters/deploymentSettings",
+        "clusters/jobs",
+        "clusters/publishers",
+        "clusters/publishers/offers",
+        "clusters/publishers/offers/skus",
+        "clusters/securitySettings",
+        "clusters/updateSummaries",
+        "clusters/updates",
+        "clusters/updates/updateRuns",
+        "edgeDevices",
+        "edgeDevices/jobs",
+        "edgeMachines",
+        "edgeMachines/deploymentSettings",
+        "edgeMachines/disks",
+        "edgeMachines/disks/jobs",
+        "edgeMachines/disks/privilegedJobs",
+        "edgeMachines/jobs",
+        "edgeMachines/networkAdapters",
+        "edgeMachines/networkAdapters/jobs",
+        "edgeMachines/securitySettings",
+        "edgeMachines/volumes",
+        "locations",
+        "locations/osImages",
+        "locations/validatedSolutionRecipes"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

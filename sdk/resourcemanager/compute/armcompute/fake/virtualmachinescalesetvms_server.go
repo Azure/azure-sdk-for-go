@@ -155,8 +155,8 @@ func (v *VirtualMachineScaleSetVMsServerTransport) dispatchToMethodFake(req *htt
 	go func() {
 		var intercepted bool
 		var res result
-		if virtualMachineScaleSetVMSServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = virtualMachineScaleSetVMSServerTransportInterceptor.Do(req)
+		if virtualMachineScaleSetVMsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = virtualMachineScaleSetVMsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -1113,7 +1113,7 @@ func (v *VirtualMachineScaleSetVMsServerTransport) dispatchSimulateEviction(req 
 }
 
 // set this to conditionally intercept incoming requests to VirtualMachineScaleSetVMsServerTransport
-var virtualMachineScaleSetVMSServerTransportInterceptor interface {
+var virtualMachineScaleSetVMsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

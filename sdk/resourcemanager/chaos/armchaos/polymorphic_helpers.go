@@ -14,6 +14,9 @@ func unmarshalExperimentActionClassification(rawMsg json.RawMessage) (Experiment
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ExperimentActionClassification
 	switch m["type"] {
 	case string(ExperimentActionTypeContinuous):
@@ -58,6 +61,9 @@ func unmarshalTargetFilterClassification(rawMsg json.RawMessage) (TargetFilterCl
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TargetFilterClassification
 	switch m["type"] {
 	case string(FilterTypeSimple):
@@ -78,6 +84,9 @@ func unmarshalTargetSelectorClassification(rawMsg json.RawMessage) (TargetSelect
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TargetSelectorClassification
 	switch m["type"] {
@@ -120,6 +129,9 @@ func unmarshalWorkspaceDiscoveryWarningClassification(rawMsg json.RawMessage) (W
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WorkspaceDiscoveryWarningClassification
 	switch m["reason"] {

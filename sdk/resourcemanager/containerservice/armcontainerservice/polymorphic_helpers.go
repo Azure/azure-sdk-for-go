@@ -14,6 +14,9 @@ func unmarshalUpgradeInsightImpactedResourceClassification(rawMsg json.RawMessag
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b UpgradeInsightImpactedResourceClassification
 	switch m["kind"] {
 	case string(ImpactedResourceKindArm):
@@ -55,6 +58,9 @@ func unmarshalUpgradeInsightPropertiesClassification(rawMsg json.RawMessage) (Up
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b UpgradeInsightPropertiesClassification
 	switch m["upgradeType"] {

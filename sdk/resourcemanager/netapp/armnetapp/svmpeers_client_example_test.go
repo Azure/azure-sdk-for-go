@@ -73,7 +73,7 @@ func ExampleSVMPeersClient_NewListByParentPager() {
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armnetapp.SVMPeersClientListByParentResponse{
-		// 	SvmPeerListResult: armnetapp.SvmPeerListResult{
+		// 	SVMPeerListResult: armnetapp.SVMPeerListResult{
 		// 		Value: []*armnetapp.SVMPeer{
 		// 			{
 		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contosoNetAppRg/providers/Microsoft.NetApp/externalClusters/contoso-external-cluster/clusterPeers/peerA/svmPeers/svm-peerA"),

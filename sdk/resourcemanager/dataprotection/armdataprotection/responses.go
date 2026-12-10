@@ -24,7 +24,7 @@ type BackupInstancesClientDeleteResponse struct {
 // BackupInstancesClientGetBackupInstanceOperationResultResponse contains the response from method BackupInstancesClient.GetBackupInstanceOperationResult.
 type BackupInstancesClientGetBackupInstanceOperationResultResponse struct {
 	// BackupInstance Resource
-	BackupInstanceResource
+	BackupInstanceResource *BackupInstanceResource
 }
 
 // BackupInstancesClientGetResponse contains the response from method BackupInstancesClient.Get.
@@ -135,9 +135,10 @@ type BackupPoliciesClientListResponse struct {
 
 // BackupVaultOperationResultsClientGetResponse contains the response from method BackupVaultOperationResultsClient.Get.
 type BackupVaultOperationResultsClientGetResponse struct {
-	// Backup Vault Resource
-	BackupVaultResource
 	AzureAsyncOperation *string
+
+	// Backup Vault Resource
+	BackupVaultResource *BackupVaultResource
 	Location            *string
 	RetryAfter          *int32
 }
@@ -255,7 +256,7 @@ type ExportJobsClientTriggerResponse struct {
 // ExportJobsOperationResultClientGetResponse contains the response from method ExportJobsOperationResultClient.Get.
 type ExportJobsOperationResultClientGetResponse struct {
 	// The result for export jobs containing blob details.
-	ExportJobsResult
+	ExportJobsResult *ExportJobsResult
 }
 
 // FetchCrossRegionRestoreJobClientGetResponse contains the response from method FetchCrossRegionRestoreJobClient.Get.
@@ -290,11 +291,12 @@ type JobsClientListResponse struct {
 
 // OperationResultClientGetResponse contains the response from method OperationResultClient.Get.
 type OperationResultClientGetResponse struct {
-	// Operation Job Extended Info
-	OperationJobExtendedInfo
 	AzureAsyncOperation *string
 	Location            *string
-	RetryAfter          *int32
+
+	// Operation Job Extended Info
+	OperationJobExtendedInfo *OperationJobExtendedInfo
+	RetryAfter               *int32
 }
 
 // OperationStatusBackupVaultContextClientGetResponse contains the response from method OperationStatusBackupVaultContextClient.Get.

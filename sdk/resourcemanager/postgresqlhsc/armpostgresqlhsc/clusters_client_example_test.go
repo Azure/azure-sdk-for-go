@@ -863,7 +863,7 @@ func ExampleClustersClient_BeginCreate_createANewClusterWithAzureActiveDirectory
 }
 
 // Generated from example definition: 2023-03-02-preview/ClusterCreateWithCMK.json
-func ExampleClustersClient_BeginCreate_createANewClusterWithCustomerManagedKeyCmkDataEncryption() {
+func ExampleClustersClient_BeginCreate_createANewClusterWithCustomerManagedKeyCMKDataEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

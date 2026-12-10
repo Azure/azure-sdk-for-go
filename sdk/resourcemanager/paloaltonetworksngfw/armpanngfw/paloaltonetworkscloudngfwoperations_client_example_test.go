@@ -134,7 +134,7 @@ func ExamplePaloAltoNetworksCloudngfwOperationsClient_ListProductSerialNumberSta
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armpanngfw.PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse{
-	// 	ProductSerialNumberStatus: armpanngfw.ProductSerialNumberStatus{
+	// 	ProductSerialNumberStatus: &armpanngfw.ProductSerialNumberStatus{
 	// 		SerialNumber: to.Ptr("1234567890"),
 	// 		Status: to.Ptr(armpanngfw.ProductSerialStatusValuesAllocated),
 	// 	},
@@ -160,7 +160,7 @@ func ExamplePaloAltoNetworksCloudngfwOperationsClient_ListProductSerialNumberSta
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armpanngfw.PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse{
-	// 	ProductSerialNumberStatus: armpanngfw.ProductSerialNumberStatus{
+	// 	ProductSerialNumberStatus: &armpanngfw.ProductSerialNumberStatus{
 	// 		Status: to.Ptr(armpanngfw.ProductSerialStatusValuesAllocated),
 	// 	},
 	// }

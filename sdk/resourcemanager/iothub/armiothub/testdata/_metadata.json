@@ -2,5 +2,20 @@
   "apiVersions": {
     "Microsoft.Devices": "2026-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Devices",
+      "apiVersion": "2026-11-01",
+      "resourceTypes": [
+        "IotHubs",
+        "IotHubs/certificates",
+        "IotHubs/eventHubEndpoints",
+        "IotHubs/eventHubEndpoints/ConsumerGroups",
+        "IotHubs/jobs",
+        "iotHubs",
+        "iotHubs/privateEndpointConnections"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

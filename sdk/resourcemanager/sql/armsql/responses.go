@@ -749,7 +749,7 @@ type FirewallRulesClientListByServerResponse struct {
 // FirewallRulesClientReplaceResponse contains the response from method FirewallRulesClient.Replace.
 type FirewallRulesClientReplaceResponse struct {
 	// A server firewall rule.
-	FirewallRule
+	FirewallRule *FirewallRule
 }
 
 // GeoBackupPoliciesClientCreateOrUpdateResponse contains the response from method GeoBackupPoliciesClient.CreateOrUpdate.

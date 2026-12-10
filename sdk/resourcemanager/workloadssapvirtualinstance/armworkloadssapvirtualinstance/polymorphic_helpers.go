@@ -14,6 +14,9 @@ func unmarshalFileShareConfigurationClassification(rawMsg json.RawMessage) (File
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b FileShareConfigurationClassification
 	switch m["configurationType"] {
 	case string(FileShareConfigurationTypeCreateAndMount):
@@ -39,6 +42,9 @@ func unmarshalInfrastructureConfigurationClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b InfrastructureConfigurationClassification
 	switch m["deploymentType"] {
 	case string(SAPDeploymentTypeSingleServer):
@@ -62,6 +68,9 @@ func unmarshalOSConfigurationClassification(rawMsg json.RawMessage) (OSConfigura
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b OSConfigurationClassification
 	switch m["osType"] {
 	case string(OSTypeLinux):
@@ -84,6 +93,9 @@ func unmarshalSAPConfigurationClassification(rawMsg json.RawMessage) (SAPConfigu
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SAPConfigurationClassification
 	switch m["configurationType"] {
@@ -110,6 +122,9 @@ func unmarshalSAPSizingRecommendationResultClassification(rawMsg json.RawMessage
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SAPSizingRecommendationResultClassification
 	switch m["deploymentType"] {
 	case string(SAPDeploymentTypeSingleServer):
@@ -133,6 +148,9 @@ func unmarshalSingleServerCustomResourceNamesClassification(rawMsg json.RawMessa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SingleServerCustomResourceNamesClassification
 	switch m["namingPatternType"] {
 	case string(NamingPatternTypeFullResourceName):
@@ -153,6 +171,9 @@ func unmarshalSoftwareConfigurationClassification(rawMsg json.RawMessage) (Softw
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SoftwareConfigurationClassification
 	switch m["softwareInstallationType"] {
@@ -178,6 +199,9 @@ func unmarshalThreeTierCustomResourceNamesClassification(rawMsg json.RawMessage)
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ThreeTierCustomResourceNamesClassification
 	switch m["namingPatternType"] {

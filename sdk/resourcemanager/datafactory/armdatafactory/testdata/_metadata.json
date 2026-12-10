@@ -2,5 +2,26 @@
   "apiVersions": {
     "Microsoft.DataFactory": "2018-06-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DataFactory",
+      "apiVersion": "2018-06-01",
+      "resourceTypes": [
+        "factories",
+        "factories/adfcdcs",
+        "factories/credentials",
+        "factories/dataflows",
+        "factories/datasets",
+        "factories/globalParameters",
+        "factories/integrationRuntimes",
+        "factories/linkedservices",
+        "factories/managedVirtualNetworks",
+        "factories/managedVirtualNetworks/managedPrivateEndpoints",
+        "factories/pipelines",
+        "factories/privateEndpointConnections",
+        "factories/triggers"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

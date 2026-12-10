@@ -210,7 +210,7 @@ func (client *ExternalSVMsClient) deleteCreateRequest(ctx context.Context, resou
 //   - properties - The resource properties to be updated.
 //   - options - ExternalSVMsClientBeginUpdateOptions contains the optional parameters for the ExternalSVMsClient.BeginUpdate
 //     method.
-func (client *ExternalSVMsClient) BeginUpdate(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSvmTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions) (*runtime.Poller[ExternalSVMsClientUpdateResponse], error) {
+func (client *ExternalSVMsClient) BeginUpdate(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSVMTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions) (*runtime.Poller[ExternalSVMsClientUpdateResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.update(ctx, resourceGroupName, externalClusterName, externalSvmName, properties, options)
 		if err != nil {
@@ -229,7 +229,7 @@ func (client *ExternalSVMsClient) BeginUpdate(ctx context.Context, resourceGroup
 
 // update - Patch the specified External SVM
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *ExternalSVMsClient) update(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSvmTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions) (*http.Response, error) {
+func (client *ExternalSVMsClient) update(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSVMTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions) (*http.Response, error) {
 	var err error
 	const operationName = "ExternalSVMsClient.BeginUpdate"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
@@ -251,7 +251,7 @@ func (client *ExternalSVMsClient) update(ctx context.Context, resourceGroupName 
 }
 
 // updateCreateRequest creates the update request.
-func (client *ExternalSVMsClient) updateCreateRequest(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSvmTagsUpdate, _ *ExternalSVMsClientBeginUpdateOptions) (*policy.Request, error) {
+func (client *ExternalSVMsClient) updateCreateRequest(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSVMTagsUpdate, _ *ExternalSVMsClientBeginUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalClusters/{externalClusterName}/externalSvms/{externalSvmName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -421,7 +421,7 @@ func (client *ExternalSVMsClient) listByParentHandleResponse(resp *http.Response
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.ExternalSvmListResult); err != nil {
+	if err := runtime.UnmarshalAsJSON(resp, &result.ExternalSVMListResult); err != nil {
 		return ExternalSVMsClientListByParentResponse{}, err
 	}
 	return result, nil

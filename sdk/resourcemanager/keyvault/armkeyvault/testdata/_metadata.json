@@ -2,5 +2,26 @@
   "apiVersions": {
     "Microsoft.KeyVault": "2026-10-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.KeyVault",
+      "apiVersion": "2026-10-01-preview",
+      "resourceTypes": [
+        "locations",
+        "locations/deletedManagedHSMs",
+        "locations/deletedVaults",
+        "managedHSMs",
+        "managedHSMs/keys",
+        "managedHSMs/keys/versions",
+        "managedHSMs/privateEndpointConnections",
+        "vaults",
+        "vaults/keys",
+        "vaults/keys/versions",
+        "vaults/networkSecurityPerimeterConfigurations",
+        "vaults/privateEndpointConnections",
+        "vaults/secrets"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

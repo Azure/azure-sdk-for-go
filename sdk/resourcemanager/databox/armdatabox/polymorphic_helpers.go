@@ -14,6 +14,9 @@ func unmarshalCommonJobDetailsClassification(rawMsg json.RawMessage) (CommonJobD
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CommonJobDetailsClassification
 	switch m["jobDetailsType"] {
 	case string(ClassDiscriminatorDataBox):
@@ -40,6 +43,9 @@ func unmarshalCommonJobSecretsClassification(rawMsg json.RawMessage) (CommonJobS
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b CommonJobSecretsClassification
 	switch m["jobSecretsType"] {
@@ -68,6 +74,9 @@ func unmarshalCommonScheduleAvailabilityRequestClassification(rawMsg json.RawMes
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CommonScheduleAvailabilityRequestClassification
 	switch m["skuName"] {
 	case string(SKUNameDataBox):
@@ -92,6 +101,9 @@ func unmarshalCopyLogDetailsClassification(rawMsg json.RawMessage) (CopyLogDetai
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b CopyLogDetailsClassification
 	switch m["copyLogDetailsType"] {
@@ -139,6 +151,9 @@ func unmarshalDataAccountDetailsClassification(rawMsg json.RawMessage) (DataAcco
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DataAccountDetailsClassification
 	switch m["dataAccountType"] {
 	case string(DataAccountTypeManagedDisk):
@@ -162,6 +177,9 @@ func unmarshalDatacenterAddressResponseClassification(rawMsg json.RawMessage) (D
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DatacenterAddressResponseClassification
 	switch m["datacenterAddressType"] {
 	case string(DatacenterAddressTypeDatacenterAddressInstruction):
@@ -184,6 +202,9 @@ func unmarshalValidationInputRequestClassification(rawMsg json.RawMessage) (Vali
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ValidationInputRequestClassification
 	switch m["validationType"] {
@@ -234,6 +255,9 @@ func unmarshalValidationInputResponseClassification(rawMsg json.RawMessage) (Val
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ValidationInputResponseClassification
 	switch m["validationType"] {

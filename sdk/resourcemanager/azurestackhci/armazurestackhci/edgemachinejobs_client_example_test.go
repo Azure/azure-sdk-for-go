@@ -69,7 +69,7 @@ func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpd
 }
 
 // Generated from example definition: 2026-10-01/EdgeMachineJobs_CreateOrUpdate_DownloadOs.json
-func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateDownloadOS() {
+func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateDownloadOs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -194,7 +194,7 @@ func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpd
 }
 
 // Generated from example definition: 2026-10-01/EdgeMachineJobs_CreateOrUpdate_ProvisionOs.json
-func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateProvisionOS() {
+func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateProvisionOs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -477,7 +477,7 @@ func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpd
 }
 
 // Generated from example definition: 2026-10-01/EdgeMachineJobs_CreateOrUpdate_UpdateOs.json
-func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateUpdateOS() {
+func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateUpdateOs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -769,7 +769,7 @@ func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetCollectLog() {
 }
 
 // Generated from example definition: 2026-10-01/EdgeMachineJobs_Get_ProvisionOs.json
-func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetProvisionOS() {
+func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetProvisionOs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

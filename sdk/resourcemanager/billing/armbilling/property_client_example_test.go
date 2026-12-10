@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2024-04-01/billingPropertyGetMCA.json
-func ExamplePropertyClient_Get_billingPropertyGetMca() {
+func ExamplePropertyClient_Get_billingPropertyGetMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -65,7 +65,7 @@ func ExamplePropertyClient_Get_billingPropertyGetMca() {
 }
 
 // Generated from example definition: 2024-04-01/billingPropertyGetMOSP.json
-func ExamplePropertyClient_Get_billingPropertyGetMosp() {
+func ExamplePropertyClient_Get_billingPropertyGetMOSP() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -112,7 +112,7 @@ func ExamplePropertyClient_Get_billingPropertyGetMosp() {
 }
 
 // Generated from example definition: 2024-04-01/billingPropertyGetMPA.json
-func ExamplePropertyClient_Get_billingPropertyGetMpa() {
+func ExamplePropertyClient_Get_billingPropertyGetMPA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

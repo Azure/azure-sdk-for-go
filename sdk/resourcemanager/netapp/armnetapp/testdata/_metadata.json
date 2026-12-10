@@ -2,5 +2,45 @@
   "apiVersions": {
     "Microsoft.NetApp": "2026-09-15-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.NetApp",
+      "apiVersion": "2026-09-15-preview",
+      "resourceTypes": [
+        "activeDirectoryConfigs",
+        "elasticAccounts",
+        "elasticAccounts/elasticBackupPolicies",
+        "elasticAccounts/elasticBackupVaults",
+        "elasticAccounts/elasticBackupVaults/elasticBackups",
+        "elasticAccounts/elasticCapacityPools",
+        "elasticAccounts/elasticCapacityPools/elasticVolumes",
+        "elasticAccounts/elasticCapacityPools/elasticVolumes/elasticSnapshots",
+        "elasticAccounts/elasticSnapshotPolicies",
+        "externalCacheConnections",
+        "externalClusters",
+        "externalClusters/clusterPeers",
+        "externalClusters/clusterPeers/svmPeers",
+        "externalClusters/externalSvms",
+        "externalClusters/externalSvms/externalCaches",
+        "locations",
+        "locations/quotaLimits",
+        "locations/regionInfos",
+        "netAppAccounts",
+        "netAppAccounts/backupPolicies",
+        "netAppAccounts/backupVaults",
+        "netAppAccounts/backupVaults/backups",
+        "netAppAccounts/capacityPools",
+        "netAppAccounts/capacityPools/caches",
+        "netAppAccounts/capacityPools/volumes",
+        "netAppAccounts/capacityPools/volumes/buckets",
+        "netAppAccounts/capacityPools/volumes/ransomwareReports",
+        "netAppAccounts/capacityPools/volumes/snapshots",
+        "netAppAccounts/capacityPools/volumes/volumeQuotaRules",
+        "netAppAccounts/quotaLimits",
+        "netAppAccounts/snapshotPolicies",
+        "netAppAccounts/volumeGroups"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

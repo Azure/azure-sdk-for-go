@@ -2,5 +2,28 @@
   "apiVersions": {
     "Microsoft.EventHub": "2026-07-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.EventHub",
+      "apiVersion": "2026-07-01-preview",
+      "resourceTypes": [
+        "clusters",
+        "clusters/upgradePreferences",
+        "namespaces",
+        "namespaces/applicationGroups",
+        "namespaces/authorizationRules",
+        "namespaces/disasterRecoveryConfigs",
+        "namespaces/disasterRecoveryConfigs/authorizationRules",
+        "namespaces/eventhubs",
+        "namespaces/eventhubs/authorizationRules",
+        "namespaces/eventhubs/consumergroups",
+        "namespaces/eventhubs/fabricShortcuts",
+        "namespaces/networkRuleSets",
+        "namespaces/networkSecurityPerimeterConfigurations",
+        "namespaces/privateEndpointConnections",
+        "namespaces/schemagroups"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

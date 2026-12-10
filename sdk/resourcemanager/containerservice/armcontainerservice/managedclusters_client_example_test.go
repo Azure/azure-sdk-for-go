@@ -974,7 +974,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithCo
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_CustomCATrustCertificates.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithCustomCaTrustCertificatesPopulated() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithCustomCATrustCertificatesPopulated() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1732,7 +1732,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedCluster
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_EnableAIToolchainOperator.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithAiToolchainOperatorEnabled() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithAIToolchainOperatorEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2471,7 +2471,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedPrivateCluste
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_EnableManagedCloudShell.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedPrivateClusterWithAksManagedCloudShellResources() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedPrivateClusterWithAKSManagedCloudShellResources() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2710,7 +2710,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createOrUpdateManagedClust
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_EnableUltraSSD.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithUltraSsdEnabled() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithUltraSSDEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2885,7 +2885,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithUl
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_EnabledFIPS.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithClusterLevelFipsEnabled() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithClusterLevelFIPSEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3062,7 +3062,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithCl
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_GPUMIG.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithGpumig() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithGPUMIG() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3255,7 +3255,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithGp
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_HTTPProxy.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithHttpProxyConfigured() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithHTTPProxyConfigured() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3933,7 +3933,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterUsingA
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_ManagedNATGateway.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithAksManagedNatGatewayAsOutboundType() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithAKSManagedNATGatewayAsOutboundType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -4429,7 +4429,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithNo
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_OSSKU.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithOssku() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithOSSKU() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -4622,7 +4622,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithOs
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_PPG.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithPpg() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithPPG() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -5345,7 +5345,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedPrivateCluste
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_PrivateClusterPublicFQDN.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedPrivateClusterWithPublicFqdnSpecified() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedPrivateClusterWithPublicFQDNSpecified() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -6127,7 +6127,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedCluster
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_UpdateWindowsGmsa.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedClusterWithWindowsGMsaEnabled() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedClusterWithWindowsGMSAEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -6331,7 +6331,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedCluster
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_UpdateWithAHUB.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedClusterWithEnableAhub() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedClusterWithEnableAHUB() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -6531,7 +6531,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedCluster
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_UpdateWithEnableAzureRBAC.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateAadManagedClusterWithEnableAzureRbac() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateAADManagedClusterWithEnableAzureRBAC() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -7096,7 +7096,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_createUpdateManagedCluster
 }
 
 // Generated from example definition: 2026-09-02-preview/ManagedClustersCreate_UserAssignedNATGateway.json
-func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithUserAssignedNatGatewayAsOutboundType() {
+func ExampleManagedClustersClient_BeginCreateOrUpdate_createManagedClusterWithUserAssignedNATGatewayAsOutboundType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -7882,7 +7882,7 @@ func ExampleManagedClustersClient_GetCommandResult_commandFailedResult() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcontainerservice.ManagedClustersClientGetCommandResultResponse{
-	// 	RunCommandResult: armcontainerservice.RunCommandResult{
+	// 	RunCommandResult: &armcontainerservice.RunCommandResult{
 	// 		ID: to.Ptr("def7b3ea71bd4f7e9d226ddbc0f00ad9"),
 	// 		Properties: &armcontainerservice.CommandResultProperties{
 	// 			ProvisioningState: to.Ptr("failed"),
@@ -7911,7 +7911,7 @@ func ExampleManagedClustersClient_GetCommandResult_commandSucceedResult() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcontainerservice.ManagedClustersClientGetCommandResultResponse{
-	// 	RunCommandResult: armcontainerservice.RunCommandResult{
+	// 	RunCommandResult: &armcontainerservice.RunCommandResult{
 	// 		ID: to.Ptr("def7b3ea71bd4f7e9d226ddbc0f00ad9"),
 	// 		Properties: &armcontainerservice.CommandResultProperties{
 	// 			ExitCode: to.Ptr[int32](0),

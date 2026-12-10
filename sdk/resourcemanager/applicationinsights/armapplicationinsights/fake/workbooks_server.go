@@ -264,18 +264,29 @@ func (w *WorkbooksServerTransport) dispatchNewListByResourceGroupPager(req *http
 			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 		}
 		qp := req.URL.Query()
+		rawQP, err := parseRawURIQuery(req.URL.RawQuery)
+		if err != nil {
+			return nil, err
+		}
 		resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
 		if err != nil {
 			return nil, err
 		}
-		tagsParam := splitHelper(qp.Get("tags"), ",")
+		var tagsParam []string
+		if rawQP.Has("tags") {
+			parsed, parseErr := parseURIQueryArray(rawQP.Get("tags"), func(v string) (string, error) { return v, nil })
+			if parseErr != nil {
+				return nil, parseErr
+			}
+			tagsParam = parsed
+		}
 		sourceIDParam := getOptional(qp.Get("sourceId"))
 		canFetchContentParam, err := parseOptional(qp.Get("canFetchContent"), strconv.ParseBool)
 		if err != nil {
 			return nil, err
 		}
 		var options *armapplicationinsights.WorkbooksClientListByResourceGroupOptions
-		if len(tagsParam) > 0 || sourceIDParam != nil || canFetchContentParam != nil {
+		if tagsParam != nil || sourceIDParam != nil || canFetchContentParam != nil {
 			options = &armapplicationinsights.WorkbooksClientListByResourceGroupOptions{
 				Tags:            tagsParam,
 				SourceID:        sourceIDParam,
@@ -316,13 +327,24 @@ func (w *WorkbooksServerTransport) dispatchNewListBySubscriptionPager(req *http.
 			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 		}
 		qp := req.URL.Query()
-		tagsParam := splitHelper(qp.Get("tags"), ",")
+		rawQP, err := parseRawURIQuery(req.URL.RawQuery)
+		if err != nil {
+			return nil, err
+		}
+		var tagsParam []string
+		if rawQP.Has("tags") {
+			parsed, parseErr := parseURIQueryArray(rawQP.Get("tags"), func(v string) (string, error) { return v, nil })
+			if parseErr != nil {
+				return nil, parseErr
+			}
+			tagsParam = parsed
+		}
 		canFetchContentParam, err := parseOptional(qp.Get("canFetchContent"), strconv.ParseBool)
 		if err != nil {
 			return nil, err
 		}
 		var options *armapplicationinsights.WorkbooksClientListBySubscriptionOptions
-		if len(tagsParam) > 0 || canFetchContentParam != nil {
+		if tagsParam != nil || canFetchContentParam != nil {
 			options = &armapplicationinsights.WorkbooksClientListBySubscriptionOptions{
 				Tags:            tagsParam,
 				CanFetchContent: canFetchContentParam,

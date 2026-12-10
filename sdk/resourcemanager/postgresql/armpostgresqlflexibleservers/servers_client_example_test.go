@@ -595,7 +595,7 @@ func ExampleServersClient_BeginMigrateNetworkMode() {
 }
 
 // Generated from example definition: 2026-10-01/ServersRestart.json
-func ExampleServersClient_BeginRestart_restartPostgreSqlDatabaseEngineInAServer() {
+func ExampleServersClient_BeginRestart_restartPostgreSQLDatabaseEngineInAServer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -616,7 +616,7 @@ func ExampleServersClient_BeginRestart_restartPostgreSqlDatabaseEngineInAServer(
 }
 
 // Generated from example definition: 2026-10-01/ServersRestartWithFailover.json
-func ExampleServersClient_BeginRestart_restartPostgreSqlDatabaseEngineInAServerWithAForcedFailoverToStandbyServer() {
+func ExampleServersClient_BeginRestart_restartPostgreSQLDatabaseEngineInAServerWithAForcedFailoverToStandbyServer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -871,7 +871,7 @@ func ExampleServersClient_BeginUpdate_updateAnExistingServer() {
 }
 
 // Generated from example definition: 2026-10-01/ServersUpdateFIPS.json
-func ExampleServersClient_BeginUpdate_enableOrDisableFipsModeOnAnExistingServer() {
+func ExampleServersClient_BeginUpdate_enableOrDisableFIPSModeOnAnExistingServer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1021,7 +1021,7 @@ func ExampleServersClient_BeginUpdate_updateAnExistingServerWithDataEncryptionBa
 }
 
 // Generated from example definition: 2026-10-01/ServersUpdateWithMajorVersionUpgrade.json
-func ExampleServersClient_BeginUpdate_updateAnExistingServerToUpgradeTheMajorVersionOfPostgreSqlDatabaseEngine() {
+func ExampleServersClient_BeginUpdate_updateAnExistingServerToUpgradeTheMajorVersionOfPostgreSQLDatabaseEngine() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1090,7 +1090,7 @@ func ExampleServersClient_BeginUpdate_updateAnExistingServerWithMicrosoftEntraAu
 }
 
 // Generated from example definition: 2026-10-01/ServersUpdateWithPremiumSsdV2.json
-func ExampleServersClient_BeginUpdate_updateTheStoragePerformanceOfAServerUsingPremiumSsdV2() {
+func ExampleServersClient_BeginUpdate_updateTheStoragePerformanceOfAServerUsingPremiumSSDV2() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

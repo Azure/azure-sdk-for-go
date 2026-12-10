@@ -513,7 +513,7 @@ func ExampleVolumeGroupsClient_BeginCreate_volumeGroupsCreateCustom() {
 }
 
 // Generated from example definition: 2026-09-15-preview/VolumeGroups_Create_Custom_SMB.json
-func ExampleVolumeGroupsClient_BeginCreate_volumeGroupsCreateCustomSmb() {
+func ExampleVolumeGroupsClient_BeginCreate_volumeGroupsCreateCustomSMB() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2090,7 +2090,7 @@ func ExampleVolumeGroupsClient_Get_volumeGroupsGetCustom() {
 }
 
 // Generated from example definition: 2026-09-15-preview/VolumeGroups_Get_Custom_SMB.json
-func ExampleVolumeGroupsClient_Get_volumeGroupsGetCustomSmb() {
+func ExampleVolumeGroupsClient_Get_volumeGroupsGetCustomSMB() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

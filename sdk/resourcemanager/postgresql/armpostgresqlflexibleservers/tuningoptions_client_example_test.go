@@ -222,7 +222,7 @@ func ExampleTuningOptionsClient_NewListRecommendationsPager_listAvailableIndexRe
 }
 
 // Generated from example definition: 2026-10-01/TuningOptionsListIndexRecommendationsFilteredForCreateIndex.json
-func ExampleTuningOptionsClient_NewListRecommendationsPager_listAvailableIndexRecommendationsFilteredToExclusivelyGetThoseOfCreateIndexType() {
+func ExampleTuningOptionsClient_NewListRecommendationsPager_listAvailableIndexRecommendationsFilteredToExclusivelyGetThoseOfCREATEINDEXType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -469,7 +469,7 @@ func ExampleTuningOptionsClient_NewListRecommendationsPager_listAvailableTableRe
 }
 
 // Generated from example definition: 2026-10-01/TuningOptionsListTableRecommendationsFilteredForAnalyzeTable.json
-func ExampleTuningOptionsClient_NewListRecommendationsPager_listAvailableTableRecommendationsFilteredToExclusivelyGetThoseOfAnalyzeTableType() {
+func ExampleTuningOptionsClient_NewListRecommendationsPager_listAvailableTableRecommendationsFilteredToExclusivelyGetThoseOfANALYZETABLEType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

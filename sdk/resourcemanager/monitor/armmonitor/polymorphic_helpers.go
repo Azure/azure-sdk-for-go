@@ -14,6 +14,9 @@ func unmarshalMetricAlertCriteriaClassification(rawMsg json.RawMessage) (MetricA
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MetricAlertCriteriaClassification
 	switch m["odata.type"] {
 	case string(OdatatypeMicrosoftAzureMonitorMultipleResourceMultipleMetricCriteria):
@@ -40,6 +43,9 @@ func unmarshalMultiMetricCriteriaClassification(rawMsg json.RawMessage) (MultiMe
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MultiMetricCriteriaClassification
 	switch m["criterionType"] {
@@ -82,6 +88,9 @@ func unmarshalMultiPromQLCriteriaClassification(rawMsg json.RawMessage) (MultiPr
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MultiPromQLCriteriaClassification
 	switch m["criterionType"] {

@@ -189,7 +189,7 @@ func ExampleVolumesClient_BeginCreateOrUpdate_volumesCreateOrUpdate() {
 }
 
 // Generated from example definition: 2026-09-15-preview/Volumes_CreateOrUpdate_SMB.json
-func ExampleVolumesClient_BeginCreateOrUpdate_volumesCreateOrUpdateSmb() {
+func ExampleVolumesClient_BeginCreateOrUpdate_volumesCreateOrUpdateSMB() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

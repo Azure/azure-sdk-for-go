@@ -96,7 +96,7 @@ func (client *QueryKeysClient) createCreateRequest(ctx context.Context, resource
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	if options != nil && options.ClientRequestID != nil {
-		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
+		req.Raw().Header["X-Ms-Client-Request-Id"] = []string{*options.ClientRequestID}
 	}
 	return req, nil
 }
@@ -172,7 +172,7 @@ func (client *QueryKeysClient) deleteCreateRequest(ctx context.Context, resource
 	reqQP.Set("api-version", version20261101)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	if options != nil && options.ClientRequestID != nil {
-		req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
+		req.Raw().Header["X-Ms-Client-Request-Id"] = []string{*options.ClientRequestID}
 	}
 	return req, nil
 }
@@ -239,7 +239,7 @@ func (client *QueryKeysClient) listBySearchServiceCreateRequest(ctx context.Cont
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 		if options != nil && options.ClientRequestID != nil {
-			req.Raw().Header["x-ms-client-request-id"] = []string{*options.ClientRequestID}
+			req.Raw().Header["X-Ms-Client-Request-Id"] = []string{*options.ClientRequestID}
 		}
 	}
 	return req, nil

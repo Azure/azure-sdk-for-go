@@ -2,5 +2,26 @@
   "apiVersions": {
     "Microsoft.AzureResilienceManagement": "2026-10-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.AzureResilienceManagement",
+      "apiVersion": "2026-10-01",
+      "resourceTypes": [
+        "drills",
+        "drills/drillResources",
+        "drills/drillRuns",
+        "drills/drillRuns/drillRunResources",
+        "goalAssignments",
+        "goalAssignments/goalResources",
+        "recoveryPlans",
+        "recoveryPlans/recoveryJobs",
+        "recoveryPlans/recoveryJobs/recoveryJobResources",
+        "recoveryPlans/recoveryResources",
+        "unifiedResilienceItems",
+        "usagePlans",
+        "usagePlans/enrollments"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

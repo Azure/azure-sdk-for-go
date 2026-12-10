@@ -53,7 +53,7 @@ func ExampleRoutesClient_BeginCreateOrUpdate_createRoute() {
 }
 
 // Generated from example definition: 2026-05-01/RouteTableRouteCreateEcmp.json
-func ExampleRoutesClient_BeginCreateOrUpdate_createEcmpRoute() {
+func ExampleRoutesClient_BeginCreateOrUpdate_createECMPRoute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

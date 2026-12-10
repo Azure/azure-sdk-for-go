@@ -199,7 +199,7 @@ func ExampleWorkspaceEvaluationsClient_Get_readAInProgressTemplateEvaluationInde
 }
 
 // Generated from example definition: 2026-11-01/WorkspaceEvaluations_Get_Latest.json
-func ExampleWorkspaceEvaluationsClient_Get_readLatestAsAnAliasWhileReturningTheCanonicalGaEvaluationIdentity() {
+func ExampleWorkspaceEvaluationsClient_Get_readLatestAsAnAliasWhileReturningTheCanonicalGAEvaluationIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

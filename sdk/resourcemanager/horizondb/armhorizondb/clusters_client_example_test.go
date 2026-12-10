@@ -14,7 +14,7 @@ import (
 )
 
 // Generated from example definition: 2026-10-01-preview/Clusters_CreateOrReplace.json
-func ExampleClustersClient_BeginCreateOrReplace_createOrReplaceAHorizonDbCluster() {
+func ExampleClustersClient_BeginCreateOrReplace_createOrReplaceAHorizonDBCluster() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -96,7 +96,7 @@ func ExampleClustersClient_BeginCreateOrReplace_createOrReplaceAHorizonDbCluster
 }
 
 // Generated from example definition: 2026-10-01-preview/Clusters_CreateOrReplaceCrossRegionPointInTimeRestore.json
-func ExampleClustersClient_BeginCreateOrReplace_restoreAHorizonDbClusterAcrossAzureRegionsFromTheLatestAvailableBackup() {
+func ExampleClustersClient_BeginCreateOrReplace_restoreAHorizonDBClusterAcrossAzureRegionsFromTheLatestAvailableBackup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -160,7 +160,7 @@ func ExampleClustersClient_BeginCreateOrReplace_restoreAHorizonDbClusterAcrossAz
 }
 
 // Generated from example definition: 2026-10-01-preview/Clusters_CreateOrReplaceMinimumDefaults.json
-func ExampleClustersClient_BeginCreateOrReplace_createAPostgreSql18HorizonDbClusterWithMinimumConfigurationAndServiceDefaults() {
+func ExampleClustersClient_BeginCreateOrReplace_createAPostgreSQL18HorizonDBClusterWithMinimumConfigurationAndServiceDefaults() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -215,7 +215,7 @@ func ExampleClustersClient_BeginCreateOrReplace_createAPostgreSql18HorizonDbClus
 }
 
 // Generated from example definition: 2026-10-01-preview/Clusters_CreateOrReplacePointInTimeRestore.json
-func ExampleClustersClient_BeginCreateOrReplace_restoreAHorizonDbClusterToAPointInTime() {
+func ExampleClustersClient_BeginCreateOrReplace_restoreAHorizonDBClusterToAPointInTime() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -278,7 +278,7 @@ func ExampleClustersClient_BeginCreateOrReplace_restoreAHorizonDbClusterToAPoint
 }
 
 // Generated from example definition: 2026-10-01-preview/Clusters_CreateOrReplaceWithDataEncryption.json
-func ExampleClustersClient_BeginCreateOrReplace_createAHorizonDbClusterWithCustomerManagedKeyDataEncryption() {
+func ExampleClustersClient_BeginCreateOrReplace_createAHorizonDBClusterWithCustomerManagedKeyDataEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -434,7 +434,7 @@ func ExampleClustersClient_BeginFailover() {
 }
 
 // Generated from example definition: 2026-10-01-preview/Clusters_Update.json
-func ExampleClustersClient_BeginUpdate_updateAHorizonDbCluster() {
+func ExampleClustersClient_BeginUpdate_updateAHorizonDBCluster() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -509,7 +509,7 @@ func ExampleClustersClient_BeginUpdate_updateAHorizonDbCluster() {
 }
 
 // Generated from example definition: 2026-10-01-preview/Clusters_UpdateDataEncryption.json
-func ExampleClustersClient_BeginUpdate_rotateTheCustomerManagedKeyUsedByAHorizonDbCluster() {
+func ExampleClustersClient_BeginUpdate_rotateTheCustomerManagedKeyUsedByAHorizonDBCluster() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -579,7 +579,7 @@ func ExampleClustersClient_BeginUpdate_rotateTheCustomerManagedKeyUsedByAHorizon
 }
 
 // Generated from example definition: 2026-10-01-preview/Clusters_Get.json
-func ExampleClustersClient_Get_getAHorizonDbCluster() {
+func ExampleClustersClient_Get_getAHorizonDBCluster() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -671,7 +671,7 @@ func ExampleClustersClient_Get_getAClusterAfterPoolCreationWhileItHadNoExistingP
 }
 
 // Generated from example definition: 2026-10-01-preview/Clusters_GetMinimumDefaults.json
-func ExampleClustersClient_Get_getAMinimumHorizonDbClusterWithMaterializedServiceDefaults() {
+func ExampleClustersClient_Get_getAMinimumHorizonDBClusterWithMaterializedServiceDefaults() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

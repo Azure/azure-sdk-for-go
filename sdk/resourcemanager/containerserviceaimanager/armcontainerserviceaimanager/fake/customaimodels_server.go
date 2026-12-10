@@ -79,8 +79,8 @@ func (c *CustomAIModelsServerTransport) dispatchToMethodFake(req *http.Request, 
 	go func() {
 		var intercepted bool
 		var res result
-		if customAiModelsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = customAiModelsServerTransportInterceptor.Do(req)
+		if customAIModelsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = customAIModelsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -342,7 +342,7 @@ func (c *CustomAIModelsServerTransport) dispatchNewListPager(req *http.Request) 
 }
 
 // set this to conditionally intercept incoming requests to CustomAIModelsServerTransport
-var customAiModelsServerTransportInterceptor interface {
+var customAIModelsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

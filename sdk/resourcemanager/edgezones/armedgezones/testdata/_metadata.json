@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.EdgeZones": "2026-10-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.EdgeZones",
+      "apiVersion": "2026-10-01",
+      "resourceTypes": [
+        "extendedZones"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -2,5 +2,20 @@
   "apiVersions": {
     "Microsoft.Cache": "2024-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Cache",
+      "apiVersion": "2024-11-01",
+      "resourceTypes": [
+        "redis",
+        "redis/accessPolicies",
+        "redis/accessPolicyAssignments",
+        "redis/firewallRules",
+        "redis/linkedServers",
+        "redis/patchSchedules",
+        "redis/privateEndpointConnections"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

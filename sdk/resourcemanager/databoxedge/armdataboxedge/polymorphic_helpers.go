@@ -14,6 +14,9 @@ func unmarshalAddonClassification(rawMsg json.RawMessage) (AddonClassification, 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AddonClassification
 	switch m["kind"] {
 	case string(AddonTypeArcForKubernetes):
@@ -55,6 +58,9 @@ func unmarshalRoleClassification(rawMsg json.RawMessage) (RoleClassification, er
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RoleClassification
 	switch m["kind"] {
@@ -101,6 +107,9 @@ func unmarshalTriggerClassification(rawMsg json.RawMessage) (TriggerClassificati
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TriggerClassification
 	switch m["kind"] {

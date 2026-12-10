@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateAAAARecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createAaaaRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createAAAARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -215,7 +215,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createARecordsetWithAliasTargetResou
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateCNAMERecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createCnameRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createCNAMERecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -263,7 +263,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createCnameRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateCaaRecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createCaaRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createCAARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -319,7 +319,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createCaaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateDSRecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createDsRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createDSRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -381,7 +381,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createDsRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateMXRecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createMxRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createMXRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -435,7 +435,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createMxRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateNAPTRRecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createNaptrRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createNAPTRRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -497,7 +497,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createNaptrRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateNSRecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createNsRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createNSRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -549,7 +549,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createNsRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdatePTRRecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createPtrRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createPTRRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -601,7 +601,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createPtrRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateSOARecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createSoaRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createSOARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -661,7 +661,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createSoaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateSRVRecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createSrvRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createSRVRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -719,7 +719,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createSrvRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateTLSARecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createTlsaRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createTLSARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -777,7 +777,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createTlsaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/CreateOrUpdateTXTRecordset.json
-func ExampleRecordSetsClient_CreateOrUpdate_createTxtRecordset() {
+func ExampleRecordSetsClient_CreateOrUpdate_createTXTRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -835,7 +835,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_createTxtRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteAAAARecordset.json
-func ExampleRecordSetsClient_Delete_deleteAaaaRecordset() {
+func ExampleRecordSetsClient_Delete_deleteAAAARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -879,7 +879,7 @@ func ExampleRecordSetsClient_Delete_deleteARecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteCNAMERecordset.json
-func ExampleRecordSetsClient_Delete_deleteCnameRecordset() {
+func ExampleRecordSetsClient_Delete_deleteCNAMERecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -901,7 +901,7 @@ func ExampleRecordSetsClient_Delete_deleteCnameRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteCaaRecordset.json
-func ExampleRecordSetsClient_Delete_deleteCaaRecordset() {
+func ExampleRecordSetsClient_Delete_deleteCAARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -923,7 +923,7 @@ func ExampleRecordSetsClient_Delete_deleteCaaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteDSRecordset.json
-func ExampleRecordSetsClient_Delete_deleteDsRecordset() {
+func ExampleRecordSetsClient_Delete_deleteDSRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -945,7 +945,7 @@ func ExampleRecordSetsClient_Delete_deleteDsRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteMXRecordset.json
-func ExampleRecordSetsClient_Delete_deleteMxRecordset() {
+func ExampleRecordSetsClient_Delete_deleteMXRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -967,7 +967,7 @@ func ExampleRecordSetsClient_Delete_deleteMxRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteNAPTRRecordset.json
-func ExampleRecordSetsClient_Delete_deleteNaptrRecordset() {
+func ExampleRecordSetsClient_Delete_deleteNAPTRRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -989,7 +989,7 @@ func ExampleRecordSetsClient_Delete_deleteNaptrRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteNSRecordset.json
-func ExampleRecordSetsClient_Delete_deleteNsRecordset() {
+func ExampleRecordSetsClient_Delete_deleteNSRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1011,7 +1011,7 @@ func ExampleRecordSetsClient_Delete_deleteNsRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeletePTRRecordset.json
-func ExampleRecordSetsClient_Delete_deletePtrRecordset() {
+func ExampleRecordSetsClient_Delete_deletePTRRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1033,7 +1033,7 @@ func ExampleRecordSetsClient_Delete_deletePtrRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteSRVRecordset.json
-func ExampleRecordSetsClient_Delete_deleteSrvRecordset() {
+func ExampleRecordSetsClient_Delete_deleteSRVRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1055,7 +1055,7 @@ func ExampleRecordSetsClient_Delete_deleteSrvRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteTLSARecordset.json
-func ExampleRecordSetsClient_Delete_deleteTlsaRecordset() {
+func ExampleRecordSetsClient_Delete_deleteTLSARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1077,7 +1077,7 @@ func ExampleRecordSetsClient_Delete_deleteTlsaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/DeleteTXTRecordset.json
-func ExampleRecordSetsClient_Delete_deleteTxtRecordset() {
+func ExampleRecordSetsClient_Delete_deleteTXTRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1099,7 +1099,7 @@ func ExampleRecordSetsClient_Delete_deleteTxtRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetAAAARecordset.json
-func ExampleRecordSetsClient_Get_getAaaaRecordset() {
+func ExampleRecordSetsClient_Get_getAAAARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1179,7 +1179,7 @@ func ExampleRecordSetsClient_Get_getARecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetCNAMERecordset.json
-func ExampleRecordSetsClient_Get_getCnameRecordset() {
+func ExampleRecordSetsClient_Get_getCNAMERecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1217,7 +1217,7 @@ func ExampleRecordSetsClient_Get_getCnameRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetCaaRecordset.json
-func ExampleRecordSetsClient_Get_getCaaRecordset() {
+func ExampleRecordSetsClient_Get_getCAARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1259,7 +1259,7 @@ func ExampleRecordSetsClient_Get_getCaaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetDSRecordset.json
-func ExampleRecordSetsClient_Get_getDsRecordset() {
+func ExampleRecordSetsClient_Get_getDSRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1304,7 +1304,7 @@ func ExampleRecordSetsClient_Get_getDsRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetMXRecordset.json
-func ExampleRecordSetsClient_Get_getMxRecordset() {
+func ExampleRecordSetsClient_Get_getMXRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1345,7 +1345,7 @@ func ExampleRecordSetsClient_Get_getMxRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetNAPTRRecordset.json
-func ExampleRecordSetsClient_Get_getNaptrRecordset() {
+func ExampleRecordSetsClient_Get_getNAPTRRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1390,7 +1390,7 @@ func ExampleRecordSetsClient_Get_getNaptrRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetNSRecordset.json
-func ExampleRecordSetsClient_Get_getNsRecordset() {
+func ExampleRecordSetsClient_Get_getNSRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1430,7 +1430,7 @@ func ExampleRecordSetsClient_Get_getNsRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetPTRRecordset.json
-func ExampleRecordSetsClient_Get_getPtrRecordset() {
+func ExampleRecordSetsClient_Get_getPTRRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1470,7 +1470,7 @@ func ExampleRecordSetsClient_Get_getPtrRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetSOARecordset.json
-func ExampleRecordSetsClient_Get_getSoaRecordset() {
+func ExampleRecordSetsClient_Get_getSOARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1514,7 +1514,7 @@ func ExampleRecordSetsClient_Get_getSoaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetSRVRecordset.json
-func ExampleRecordSetsClient_Get_getSrvRecordset() {
+func ExampleRecordSetsClient_Get_getSRVRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1557,7 +1557,7 @@ func ExampleRecordSetsClient_Get_getSrvRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetTLSARecordset.json
-func ExampleRecordSetsClient_Get_getTlsaRecordset() {
+func ExampleRecordSetsClient_Get_getTLSARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1600,7 +1600,7 @@ func ExampleRecordSetsClient_Get_getTlsaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/GetTXTRecordset.json
-func ExampleRecordSetsClient_Get_getTxtRecordset() {
+func ExampleRecordSetsClient_Get_getTXTRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1815,7 +1815,7 @@ func ExampleRecordSetsClient_NewListByDNSZonePager() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListAAAARecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listAaaaRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listAAAARecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1915,7 +1915,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listARecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListCNAMERecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listCnameRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listCNAMERecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1963,7 +1963,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listCnameRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListCaaRecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listCaaRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listCAARecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2015,7 +2015,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listCaaRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListDSRecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listDsRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listDSRecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2070,7 +2070,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listDsRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListMXRecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listMxRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listMXRecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2121,7 +2121,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listMxRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListNAPTRRecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listNaptrRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listNAPTRRecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2176,7 +2176,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listNaptrRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListNSRecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listNsRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listNSRecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2226,7 +2226,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listNsRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListPTRRecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listPtrRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listPTRRecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2276,7 +2276,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listPtrRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListSOARecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listSoaRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listSOARecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2330,7 +2330,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listSoaRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListSRVRecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listSrvRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listSRVRecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2383,7 +2383,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listSrvRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListTLSARecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listTlsaRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listTLSARecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2436,7 +2436,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listTlsaRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/ListTXTRecordset.json
-func ExampleRecordSetsClient_NewListByTypePager_listTxtRecordsets() {
+func ExampleRecordSetsClient_NewListByTypePager_listTXTRecordsets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2489,7 +2489,7 @@ func ExampleRecordSetsClient_NewListByTypePager_listTxtRecordsets() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchAAAARecordset.json
-func ExampleRecordSetsClient_Update_patchAaaaRecordset() {
+func ExampleRecordSetsClient_Update_patchAAAARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2581,7 +2581,7 @@ func ExampleRecordSetsClient_Update_patchARecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchCNAMERecordset.json
-func ExampleRecordSetsClient_Update_patchCnameRecordset() {
+func ExampleRecordSetsClient_Update_patchCNAMERecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2625,7 +2625,7 @@ func ExampleRecordSetsClient_Update_patchCnameRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchCaaRecordset.json
-func ExampleRecordSetsClient_Update_patchCaaRecordset() {
+func ExampleRecordSetsClient_Update_patchCAARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2673,7 +2673,7 @@ func ExampleRecordSetsClient_Update_patchCaaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchDSRecordset.json
-func ExampleRecordSetsClient_Update_patchDsRecordset() {
+func ExampleRecordSetsClient_Update_patchDSRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2724,7 +2724,7 @@ func ExampleRecordSetsClient_Update_patchDsRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchMXRecordset.json
-func ExampleRecordSetsClient_Update_patchMxRecordset() {
+func ExampleRecordSetsClient_Update_patchMXRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2771,7 +2771,7 @@ func ExampleRecordSetsClient_Update_patchMxRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchNAPTRRecordset.json
-func ExampleRecordSetsClient_Update_patchNaptrRecordset() {
+func ExampleRecordSetsClient_Update_patchNAPTRRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2822,7 +2822,7 @@ func ExampleRecordSetsClient_Update_patchNaptrRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchNSRecordset.json
-func ExampleRecordSetsClient_Update_patchNsRecordset() {
+func ExampleRecordSetsClient_Update_patchNSRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2868,7 +2868,7 @@ func ExampleRecordSetsClient_Update_patchNsRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchPTRRecordset.json
-func ExampleRecordSetsClient_Update_patchPtrRecordset() {
+func ExampleRecordSetsClient_Update_patchPTRRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2914,7 +2914,7 @@ func ExampleRecordSetsClient_Update_patchPtrRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchSOARecordset.json
-func ExampleRecordSetsClient_Update_patchSoaRecordset() {
+func ExampleRecordSetsClient_Update_patchSOARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2964,7 +2964,7 @@ func ExampleRecordSetsClient_Update_patchSoaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchSRVRecordset.json
-func ExampleRecordSetsClient_Update_patchSrvRecordset() {
+func ExampleRecordSetsClient_Update_patchSRVRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3013,7 +3013,7 @@ func ExampleRecordSetsClient_Update_patchSrvRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchTLSARecordset.json
-func ExampleRecordSetsClient_Update_patchTlsaRecordset() {
+func ExampleRecordSetsClient_Update_patchTLSARecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3062,7 +3062,7 @@ func ExampleRecordSetsClient_Update_patchTlsaRecordset() {
 }
 
 // Generated from example definition: 2023-07-01-preview/PatchTXTRecordset.json
-func ExampleRecordSetsClient_Update_patchTxtRecordset() {
+func ExampleRecordSetsClient_Update_patchTXTRecordset() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

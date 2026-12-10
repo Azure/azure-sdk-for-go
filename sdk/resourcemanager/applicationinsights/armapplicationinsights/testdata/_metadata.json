@@ -13,5 +13,60 @@
     "WorkbooksApi": "2023-06-01",
     "WorkbookTemplatesApi": "2020-11-20"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2015-05-01",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2020-03-01-preview",
+      "resourceTypes": [
+        "components",
+        "components/linkedStorageAccounts"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2020-11-20",
+      "resourceTypes": [
+        "workbooktemplates"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2021-03-08",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2021-10-14",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2022-06-15",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2023-06-01",
+      "resourceTypes": [
+        "workbooks",
+        "workbooks/revisions"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2024-02-01-preview",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2025-01-23-preview",
+      "resourceTypes": []
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -53,8 +53,8 @@ func (g *GenerateGCPTemplateServerTransport) dispatchToMethodFake(req *http.Requ
 	go func() {
 		var intercepted bool
 		var res result
-		if generateGcpTemplateServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = generateGcpTemplateServerTransportInterceptor.Do(req)
+		if generateGCPTemplateServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = generateGCPTemplateServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -106,7 +106,7 @@ func (g *GenerateGCPTemplateServerTransport) dispatchPost(req *http.Request) (*h
 }
 
 // set this to conditionally intercept incoming requests to GenerateGCPTemplateServerTransport
-var generateGcpTemplateServerTransportInterceptor interface {
+var generateGCPTemplateServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

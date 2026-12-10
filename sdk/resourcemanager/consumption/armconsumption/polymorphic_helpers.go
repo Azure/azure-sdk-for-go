@@ -14,6 +14,9 @@ func unmarshalChargeSummaryClassification(rawMsg json.RawMessage) (ChargeSummary
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ChargeSummaryClassification
 	switch m["kind"] {
 	case string(ChargeSummaryKindLegacy):
@@ -56,6 +59,9 @@ func unmarshalLegacyReservationRecommendationPropertiesClassification(rawMsg jso
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b LegacyReservationRecommendationPropertiesClassification
 	switch m["scope"] {
 	case "ManagementGroup":
@@ -81,6 +87,9 @@ func unmarshalModernReservationRecommendationPropertiesClassification(rawMsg jso
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ModernReservationRecommendationPropertiesClassification
 	switch m["scope"] {
 	case "ManagementGroup":
@@ -105,6 +114,9 @@ func unmarshalReservationRecommendationClassification(rawMsg json.RawMessage) (R
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ReservationRecommendationClassification
 	switch m["kind"] {
@@ -147,6 +159,9 @@ func unmarshalUsageDetailClassification(rawMsg json.RawMessage) (UsageDetailClas
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b UsageDetailClassification
 	switch m["kind"] {

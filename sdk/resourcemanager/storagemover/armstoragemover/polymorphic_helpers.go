@@ -14,6 +14,9 @@ func unmarshalEndpointBasePropertiesClassification(rawMsg json.RawMessage) (Endp
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EndpointBasePropertiesClassification
 	switch m["endpointType"] {
 	case string(EndpointTypeAzureMultiCloudConnector):
@@ -46,6 +49,9 @@ func unmarshalEndpointBaseUpdatePropertiesClassification(rawMsg json.RawMessage)
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b EndpointBaseUpdatePropertiesClassification
 	switch m["endpointType"] {

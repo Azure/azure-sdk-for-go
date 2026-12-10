@@ -49,7 +49,7 @@ func ExampleClient_ConvertGraphRunbookContent_getGraphicalRunbookContentFromRawC
 }
 
 // Generated from example definition: 2024-10-23/serializeGraphRunbookContent.json
-func ExampleClient_ConvertGraphRunbookContent_getGraphicalRawRunbookContentFromGraphicalRunbookJsonObject() {
+func ExampleClient_ConvertGraphRunbookContent_getGraphicalRawRunbookContentFromGraphicalRunbookJSONObject() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

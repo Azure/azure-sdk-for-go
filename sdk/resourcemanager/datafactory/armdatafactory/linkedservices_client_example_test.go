@@ -151,7 +151,7 @@ func ExampleLinkedServicesClient_Get() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armdatafactory.LinkedServicesClientGetResponse{
-	// 	LinkedServiceResource: armdatafactory.LinkedServiceResource{
+	// 	LinkedServiceResource: &armdatafactory.LinkedServiceResource{
 	// 		Name: to.Ptr("exampleLinkedService"),
 	// 		Type: to.Ptr("Microsoft.DataFactory/factories/linkedservices"),
 	// 		Etag: to.Ptr("1500474f-0000-0200-0000-5cbe090d0000"),

@@ -60,7 +60,7 @@ type ChargesClientListResponse struct {
 // CreditsClientGetResponse contains the response from method CreditsClient.Get.
 type CreditsClientGetResponse struct {
 	// A credit summary resource.
-	CreditSummary
+	CreditSummary *CreditSummary
 }
 
 // EventsClientListByBillingAccountResponse contains the response from method EventsClient.NewListByBillingAccountPager.
@@ -127,7 +127,7 @@ type PriceSheetClientGetResponse struct {
 // ReservationRecommendationDetailsClientGetResponse contains the response from method ReservationRecommendationDetailsClient.Get.
 type ReservationRecommendationDetailsClientGetResponse struct {
 	// Reservation recommendation details.
-	ReservationRecommendationDetailsModel
+	ReservationRecommendationDetailsModel *ReservationRecommendationDetailsModel
 }
 
 // ReservationRecommendationsClientListResponse contains the response from method ReservationRecommendationsClient.NewListPager.
@@ -187,7 +187,7 @@ type ReservationsSummariesClientListResponse struct {
 // TagsClientGetResponse contains the response from method TagsClient.Get.
 type TagsClientGetResponse struct {
 	// A resource listing all tags.
-	TagsResult
+	TagsResult *TagsResult
 }
 
 // UsageDetailsClientListResponse contains the response from method UsageDetailsClient.NewListPager.

@@ -1550,7 +1550,7 @@ func ExampleTasksClient_Update_tasksUpdateWithLoginIdentity() {
 }
 
 // Generated from example definition: 2025-03-01-preview/ManagedIdentity/TasksUpdate_WithMSICustomCredentials.json
-func ExampleTasksClient_Update_tasksUpdateWithMsiCustomCredentials() {
+func ExampleTasksClient_Update_tasksUpdateWithMSICustomCredentials() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

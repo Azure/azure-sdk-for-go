@@ -2,5 +2,40 @@
   "apiVersions": {
     "Microsoft.EventGrid": "2025-07-15-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.EventGrid",
+      "apiVersion": "2025-07-15-preview",
+      "resourceTypes": [
+        "domains",
+        "domains/eventSubscriptions",
+        "domains/topics",
+        "domains/topics/eventSubscriptions",
+        "eventSubscriptions",
+        "extensionTopics",
+        "namespaces",
+        "namespaces/caCertificates",
+        "namespaces/clientGroups",
+        "namespaces/clients",
+        "namespaces/permissionBindings",
+        "namespaces/topicSpaces",
+        "namespaces/topics",
+        "namespaces/topics/eventSubscriptions",
+        "partnerConfigurations",
+        "partnerDestinations",
+        "partnerNamespaces",
+        "partnerNamespaces/channels",
+        "partnerRegistrations",
+        "partnerTopics",
+        "partnerTopics/eventSubscriptions",
+        "systemTopics",
+        "systemTopics/eventSubscriptions",
+        "topicTypes",
+        "topics",
+        "topics/eventSubscriptions",
+        "verifiedPartners"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

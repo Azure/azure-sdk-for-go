@@ -14,6 +14,9 @@ func unmarshalAddDisksProviderSpecificInputClassification(rawMsg json.RawMessage
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AddDisksProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -37,6 +40,9 @@ func unmarshalApplianceSpecificDetailsClassification(rawMsg json.RawMessage) (Ap
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ApplianceSpecificDetailsClassification
 	switch m["instanceType"] {
 	case "InMageRcm":
@@ -58,6 +64,9 @@ func unmarshalApplyClusterRecoveryPointProviderSpecificInputClassification(rawMs
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ApplyClusterRecoveryPointProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -78,6 +87,9 @@ func unmarshalApplyRecoveryPointProviderSpecificInputClassification(rawMsg json.
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ApplyRecoveryPointProviderSpecificInputClassification
 	switch m["instanceType"] {
@@ -108,6 +120,9 @@ func unmarshalClusterProviderSpecificRecoveryPointDetailsClassification(rawMsg j
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ClusterProviderSpecificRecoveryPointDetailsClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -128,6 +143,9 @@ func unmarshalClusterTestFailoverProviderSpecificInputClassification(rawMsg json
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ClusterTestFailoverProviderSpecificInputClassification
 	switch m["instanceType"] {
@@ -150,6 +168,9 @@ func unmarshalClusterUnplannedFailoverProviderSpecificInputClassification(rawMsg
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ClusterUnplannedFailoverProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -170,6 +191,9 @@ func unmarshalConfigurationSettingsClassification(rawMsg json.RawMessage) (Confi
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ConfigurationSettingsClassification
 	switch m["instanceType"] {
@@ -198,6 +222,9 @@ func unmarshalCreateProtectionIntentProviderSpecificDetailsClassification(rawMsg
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CreateProtectionIntentProviderSpecificDetailsClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -218,6 +245,9 @@ func unmarshalDisableProtectionProviderSpecificInputClassification(rawMsg json.R
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DisableProtectionProviderSpecificInputClassification
 	switch m["instanceType"] {
@@ -240,6 +270,9 @@ func unmarshalEnableMigrationProviderSpecificInputClassification(rawMsg json.Raw
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EnableMigrationProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "VMwareCbt":
@@ -260,6 +293,9 @@ func unmarshalEnableProtectionProviderSpecificInputClassification(rawMsg json.Ra
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b EnableProtectionProviderSpecificInputClassification
 	switch m["instanceType"] {
@@ -291,6 +327,9 @@ func unmarshalEventProviderSpecificDetailsClassification(rawMsg json.RawMessage)
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b EventProviderSpecificDetailsClassification
 	switch m["instanceType"] {
@@ -329,6 +368,9 @@ func unmarshalEventSpecificDetailsClassification(rawMsg json.RawMessage) (EventS
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EventSpecificDetailsClassification
 	switch m["instanceType"] {
 	case "JobStatus":
@@ -349,6 +391,9 @@ func unmarshalFabricSpecificCreateNetworkMappingInputClassification(rawMsg json.
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b FabricSpecificCreateNetworkMappingInputClassification
 	switch m["instanceType"] {
@@ -375,6 +420,9 @@ func unmarshalFabricSpecificCreationInputClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b FabricSpecificCreationInputClassification
 	switch m["instanceType"] {
 	case "Azure":
@@ -399,6 +447,9 @@ func unmarshalFabricSpecificDetailsClassification(rawMsg json.RawMessage) (Fabri
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b FabricSpecificDetailsClassification
 	switch m["instanceType"] {
@@ -431,6 +482,9 @@ func unmarshalFabricSpecificUpdateNetworkMappingInputClassification(rawMsg json.
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b FabricSpecificUpdateNetworkMappingInputClassification
 	switch m["instanceType"] {
 	case "AzureToAzure":
@@ -456,6 +510,9 @@ func unmarshalGroupTaskDetailsClassification(rawMsg json.RawMessage) (GroupTaskD
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b GroupTaskDetailsClassification
 	switch m["instanceType"] {
 	case "InlineWorkflowTaskDetails":
@@ -480,6 +537,9 @@ func unmarshalJobDetailsClassification(rawMsg json.RawMessage) (JobDetailsClassi
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b JobDetailsClassification
 	switch m["instanceType"] {
@@ -516,6 +576,9 @@ func unmarshalMigrateProviderSpecificInputClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MigrateProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "VMwareCbt":
@@ -537,6 +600,9 @@ func unmarshalMigrationProviderSpecificSettingsClassification(rawMsg json.RawMes
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MigrationProviderSpecificSettingsClassification
 	switch m["instanceType"] {
 	case "VMwareCbt":
@@ -557,6 +623,9 @@ func unmarshalNetworkMappingFabricSpecificSettingsClassification(rawMsg json.Raw
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b NetworkMappingFabricSpecificSettingsClassification
 	switch m["instanceType"] {
@@ -583,6 +652,9 @@ func unmarshalPlannedFailoverProviderSpecificFailoverInputClassification(rawMsg 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PlannedFailoverProviderSpecificFailoverInputClassification
 	switch m["instanceType"] {
 	case "HyperVReplicaAzure":
@@ -607,6 +679,9 @@ func unmarshalPolicyProviderSpecificDetailsClassification(rawMsg json.RawMessage
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b PolicyProviderSpecificDetailsClassification
 	switch m["instanceType"] {
@@ -649,6 +724,9 @@ func unmarshalPolicyProviderSpecificInputClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PolicyProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -688,6 +766,9 @@ func unmarshalProtectionContainerMappingProviderSpecificDetailsClassification(ra
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ProtectionContainerMappingProviderSpecificDetailsClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -713,6 +794,9 @@ func unmarshalProtectionProfileCustomDetailsClassification(rawMsg json.RawMessag
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ProtectionProfileCustomDetailsClassification
 	switch m["resourceType"] {
 	case "Existing":
@@ -735,6 +819,9 @@ func unmarshalProviderSpecificRecoveryPointDetailsClassification(rawMsg json.Raw
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ProviderSpecificRecoveryPointDetailsClassification
 	switch m["instanceType"] {
@@ -761,6 +848,9 @@ func unmarshalRecoveryAvailabilitySetCustomDetailsClassification(rawMsg json.Raw
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RecoveryAvailabilitySetCustomDetailsClassification
 	switch m["resourceType"] {
 	case "Existing":
@@ -781,6 +871,9 @@ func unmarshalRecoveryPlanActionDetailsClassification(rawMsg json.RawMessage) (R
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecoveryPlanActionDetailsClassification
 	switch m["instanceType"] {
@@ -806,6 +899,9 @@ func unmarshalRecoveryPlanProviderSpecificDetailsClassification(rawMsg json.RawM
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecoveryPlanProviderSpecificDetailsClassification
 	switch m["instanceType"] {
@@ -846,6 +942,9 @@ func unmarshalRecoveryPlanProviderSpecificFailoverInputClassification(rawMsg jso
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecoveryPlanProviderSpecificFailoverInputClassification
 	switch m["instanceType"] {
@@ -899,6 +998,9 @@ func unmarshalRecoveryPlanProviderSpecificInputClassification(rawMsg json.RawMes
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RecoveryPlanProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -939,6 +1041,9 @@ func unmarshalRecoveryProximityPlacementGroupCustomDetailsClassification(rawMsg 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RecoveryProximityPlacementGroupCustomDetailsClassification
 	switch m["resourceType"] {
 	case "Existing":
@@ -960,6 +1065,9 @@ func unmarshalRecoveryResourceGroupCustomDetailsClassification(rawMsg json.RawMe
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RecoveryResourceGroupCustomDetailsClassification
 	switch m["resourceType"] {
 	case "Existing":
@@ -980,6 +1088,9 @@ func unmarshalRecoveryVirtualNetworkCustomDetailsClassification(rawMsg json.RawM
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecoveryVirtualNetworkCustomDetailsClassification
 	switch m["resourceType"] {
@@ -1004,6 +1115,9 @@ func unmarshalRemoveDisksProviderSpecificInputClassification(rawMsg json.RawMess
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RemoveDisksProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -1024,6 +1138,9 @@ func unmarshalReplicationClusterProviderSpecificSettingsClassification(rawMsg js
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ReplicationClusterProviderSpecificSettingsClassification
 	switch m["instanceType"] {
@@ -1046,6 +1163,9 @@ func unmarshalReplicationProtectionIntentProviderSpecificSettingsClassification(
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ReplicationProtectionIntentProviderSpecificSettingsClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -1066,6 +1186,9 @@ func unmarshalReplicationProviderSpecificContainerCreationInputClassification(ra
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ReplicationProviderSpecificContainerCreationInputClassification
 	switch m["instanceType"] {
@@ -1111,6 +1234,9 @@ func unmarshalReplicationProviderSpecificContainerMappingInputClassification(raw
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ReplicationProviderSpecificContainerMappingInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -1133,6 +1259,9 @@ func unmarshalReplicationProviderSpecificSettingsClassification(rawMsg json.RawM
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ReplicationProviderSpecificSettingsClassification
 	switch m["instanceType"] {
@@ -1173,6 +1302,9 @@ func unmarshalReplicationProviderSpecificUpdateContainerMappingInputClassificati
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ReplicationProviderSpecificUpdateContainerMappingInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -1196,6 +1328,9 @@ func unmarshalResumeReplicationProviderSpecificInputClassification(rawMsg json.R
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ResumeReplicationProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "VMwareCbt":
@@ -1217,6 +1352,9 @@ func unmarshalResyncProviderSpecificInputClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ResyncProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "VMwareCbt":
@@ -1237,6 +1375,9 @@ func unmarshalReverseReplicationProviderSpecificInputClassification(rawMsg json.
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ReverseReplicationProviderSpecificInputClassification
 	switch m["instanceType"] {
@@ -1269,6 +1410,9 @@ func unmarshalSharedDiskReplicationProviderSpecificSettingsClassification(rawMsg
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SharedDiskReplicationProviderSpecificSettingsClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -1289,6 +1433,9 @@ func unmarshalStorageAccountCustomDetailsClassification(rawMsg json.RawMessage) 
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b StorageAccountCustomDetailsClassification
 	switch m["resourceType"] {
@@ -1311,6 +1458,9 @@ func unmarshalSwitchClusterProtectionProviderSpecificInputClassification(rawMsg 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SwitchClusterProtectionProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -1331,6 +1481,9 @@ func unmarshalSwitchProtectionProviderSpecificInputClassification(rawMsg json.Ra
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SwitchProtectionProviderSpecificInputClassification
 	switch m["instanceType"] {
@@ -1353,6 +1506,9 @@ func unmarshalSwitchProviderSpecificInputClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SwitchProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "InMageAzureV2":
@@ -1373,6 +1529,9 @@ func unmarshalTaskTypeDetailsClassification(rawMsg json.RawMessage) (TaskTypeDet
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TaskTypeDetailsClassification
 	switch m["instanceType"] {
@@ -1409,6 +1568,9 @@ func unmarshalTestFailoverProviderSpecificInputClassification(rawMsg json.RawMes
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TestFailoverProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "A2A":
@@ -1438,6 +1600,9 @@ func unmarshalTestMigrateProviderSpecificInputClassification(rawMsg json.RawMess
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TestMigrateProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "VMwareCbt":
@@ -1458,6 +1623,9 @@ func unmarshalUnplannedFailoverProviderSpecificInputClassification(rawMsg json.R
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b UnplannedFailoverProviderSpecificInputClassification
 	switch m["instanceType"] {
@@ -1488,6 +1656,9 @@ func unmarshalUpdateApplianceForReplicationProtectedItemProviderSpecificInputCla
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b UpdateApplianceForReplicationProtectedItemProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "InMageRcm":
@@ -1509,6 +1680,9 @@ func unmarshalUpdateMigrationItemProviderSpecificInputClassification(rawMsg json
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b UpdateMigrationItemProviderSpecificInputClassification
 	switch m["instanceType"] {
 	case "VMwareCbt":
@@ -1529,6 +1703,9 @@ func unmarshalUpdateReplicationProtectedItemProviderInputClassification(rawMsg j
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b UpdateReplicationProtectedItemProviderInputClassification
 	switch m["instanceType"] {

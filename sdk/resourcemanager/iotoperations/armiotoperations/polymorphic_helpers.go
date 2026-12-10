@@ -14,6 +14,9 @@ func unmarshalAkriConnectorTemplateAllocationClassification(rawMsg json.RawMessa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AkriConnectorTemplateAllocationClassification
 	switch m["policy"] {
 	case string(AkriConnectorTemplateAllocationPolicyBucketized):
@@ -34,6 +37,9 @@ func unmarshalAkriConnectorTemplateManagedConfigurationSettingsClassification(ra
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b AkriConnectorTemplateManagedConfigurationSettingsClassification
 	switch m["managedConfigurationType"] {
@@ -58,6 +64,9 @@ func unmarshalAkriConnectorTemplateRuntimeConfigurationClassification(rawMsg jso
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AkriConnectorTemplateRuntimeConfigurationClassification
 	switch m["runtimeConfigurationType"] {
 	case string(AkriConnectorTemplateRuntimeConfigurationTypeManagedConfiguration):
@@ -79,6 +88,9 @@ func unmarshalAkriConnectorsMqttAuthenticationClassification(rawMsg json.RawMess
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AkriConnectorsMqttAuthenticationClassification
 	switch m["method"] {
 	case string(AkriConnectorsMqttAuthenticationMethodServiceAccountToken):
@@ -99,6 +111,9 @@ func unmarshalAkriConnectorsRegistrySettingsClassification(rawMsg json.RawMessag
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b AkriConnectorsRegistrySettingsClassification
 	switch m["registrySettingsType"] {
@@ -123,6 +138,9 @@ func unmarshalAkriConnectorsTagDigestSettingsClassification(rawMsg json.RawMessa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AkriConnectorsTagDigestSettingsClassification
 	switch m["tagDigestType"] {
 	case string(AkriConnectorsTagDigestTypeDigest):
@@ -146,6 +164,9 @@ func unmarshalBrokerRetainMessagesPolicyClassification(rawMsg json.RawMessage) (
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BrokerRetainMessagesPolicyClassification
 	switch m["mode"] {
 	case string(BrokerPersistencePolicyModeCustom):
@@ -166,6 +187,9 @@ func unmarshalBrokerStateStorePolicyClassification(rawMsg json.RawMessage) (Brok
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b BrokerStateStorePolicyClassification
 	switch m["mode"] {
@@ -188,6 +212,9 @@ func unmarshalBrokerSubscriberQueuePolicyClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BrokerSubscriberQueuePolicyClassification
 	switch m["mode"] {
 	case string(BrokerPersistencePolicyModeCustom):
@@ -208,6 +235,9 @@ func unmarshalDataflowDestinationHeaderActionClassification(rawMsg json.RawMessa
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DataflowDestinationHeaderActionClassification
 	switch m["actionType"] {
@@ -253,6 +283,9 @@ func unmarshalDataflowGraphDestinationHeaderActionClassification(rawMsg json.Raw
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DataflowGraphDestinationHeaderActionClassification
 	switch m["actionType"] {
 	case string(DataflowGraphDestinationHeaderActionTypeAddIfNotPresent):
@@ -296,6 +329,9 @@ func unmarshalDataflowGraphNodeClassification(rawMsg json.RawMessage) (DataflowG
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DataflowGraphNodeClassification
 	switch m["nodeType"] {
@@ -341,6 +377,9 @@ func unmarshalDataflowOpenTelemetryAuthenticationClassification(rawMsg json.RawM
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DataflowOpenTelemetryAuthenticationClassification
 	switch m["method"] {
 	case string(DataflowOpenTelemetryAuthenticationMethodAnonymous):
@@ -365,6 +404,9 @@ func unmarshalRegistryEndpointAuthenticationClassification(rawMsg json.RawMessag
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RegistryEndpointAuthenticationClassification
 	switch m["method"] {
@@ -392,6 +434,9 @@ func unmarshalRegistryEndpointTrustedSigningKeyClassification(rawMsg json.RawMes
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RegistryEndpointTrustedSigningKeyClassification
 	switch m["type"] {

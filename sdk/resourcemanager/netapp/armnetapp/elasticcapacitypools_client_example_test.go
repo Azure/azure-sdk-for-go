@@ -116,7 +116,7 @@ func ExampleElasticCapacityPoolsClient_BeginCreateOrUpdate_elasticCapacityPoolsC
 }
 
 // Generated from example definition: 2026-09-15-preview/ElasticCapacityPools_CreateOrUpdateCMK.json
-func ExampleElasticCapacityPoolsClient_BeginCreateOrUpdate_elasticCapacityPoolsCreateOrUpdateCmk() {
+func ExampleElasticCapacityPoolsClient_BeginCreateOrUpdate_elasticCapacityPoolsCreateOrUpdateCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

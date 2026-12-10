@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate.json
-func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePlGatewayFastpathCapability() {
+func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLGatewayFastpathCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -55,7 +55,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 }
 
 // Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_NAT64.json
-func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkApplianceNat64Capability() {
+func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkApplianceNAT64Capability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -94,7 +94,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 }
 
 // Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLGateway.json
-func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePlGatewayCapability() {
+func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLGatewayCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -136,7 +136,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 }
 
 // Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLIPForwarders.json
-func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePlipForwardersCapability() {
+func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLIPForwardersCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

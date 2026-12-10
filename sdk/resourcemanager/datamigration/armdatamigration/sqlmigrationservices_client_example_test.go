@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2025-09-01-preview/CreateOrUpdateSqlMigrationServiceMAX.json
-func ExampleSQLMigrationServicesClient_BeginCreateOrUpdate_createOrUpdateSqlMigrationServiceWithMaximumParameters() {
+func ExampleSQLMigrationServicesClient_BeginCreateOrUpdate_createOrUpdateSQLMigrationServiceWithMaximumParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -53,7 +53,7 @@ func ExampleSQLMigrationServicesClient_BeginCreateOrUpdate_createOrUpdateSqlMigr
 }
 
 // Generated from example definition: 2025-09-01-preview/CreateOrUpdateSqlMigrationServiceMIN.json
-func ExampleSQLMigrationServicesClient_BeginCreateOrUpdate_createOrUpdateSqlMigrationServiceWithMinimumParameters() {
+func ExampleSQLMigrationServicesClient_BeginCreateOrUpdate_createOrUpdateSQLMigrationServiceWithMinimumParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

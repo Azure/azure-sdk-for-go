@@ -679,7 +679,7 @@ type ExternalSVMsClientGetResponse struct {
 // ExternalSVMsClientListByParentResponse contains the response from method ExternalSVMsClient.NewListByParentPager.
 type ExternalSVMsClientListByParentResponse struct {
 	// The response of a ExternalSvm list operation.
-	ExternalSvmListResult
+	ExternalSVMListResult
 }
 
 // ExternalSVMsClientUpdateResponse contains the response from method ExternalSVMsClient.BeginUpdate.
@@ -838,7 +838,7 @@ type SVMPeersClientGetResponse struct {
 // SVMPeersClientListByParentResponse contains the response from method SVMPeersClient.NewListByParentPager.
 type SVMPeersClientListByParentResponse struct {
 	// The response of a SvmPeer list operation.
-	SvmPeerListResult
+	SVMPeerListResult
 }
 
 // SnapshotPoliciesClientCreateResponse contains the response from method SnapshotPoliciesClient.Create.

@@ -14,7 +14,7 @@ import (
 )
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/ConnectAPIPolling.json
-func ExampleDataConnectorsClient_Connect_connectAnApiPollingDataConnector() {
+func ExampleDataConnectorsClient_Connect_connectAnAPIPollingDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -47,7 +47,7 @@ func ExampleDataConnectorsClient_Connect_connectAnApiPollingDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/ConnectAPIPollingV2Logs.json
-func ExampleDataConnectorsClient_Connect_connectAnApiPollingV2LogsDataConnector() {
+func ExampleDataConnectorsClient_Connect_connectAnAPIPollingV2LogsDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -83,7 +83,7 @@ func ExampleDataConnectorsClient_Connect_connectAnApiPollingV2LogsDataConnector(
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CreateAPIPolling.json
-func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAApiPollingDataConnector() {
+func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAAPIPollingDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -387,7 +387,7 @@ func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesADynamics365Data
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CreateGenericUI.json
-func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAGenericUiDataConnector() {
+func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAGenericUIDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -688,7 +688,7 @@ func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAGenericUiDataCo
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CreateGoogleCloudPlatform.json
-func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAGcpDataConnector() {
+func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAGCPDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1026,7 +1026,7 @@ func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAnOffice365DataC
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CreateOfficePowerBIDataConnector.json
-func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAnOfficePowerBiDataConnector() {
+func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAnOfficePowerBIDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1292,7 +1292,7 @@ func ExampleDataConnectorsClient_CreateOrUpdate_createsOrUpdatesAThreatIntellige
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/DeleteAPIPolling.json
-func ExampleDataConnectorsClient_Delete_deleteAApiPollingDataConnector() {
+func ExampleDataConnectorsClient_Delete_deleteAAPIPollingDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1314,7 +1314,7 @@ func ExampleDataConnectorsClient_Delete_deleteAApiPollingDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/DeleteGenericUI.json
-func ExampleDataConnectorsClient_Delete_deleteAGenericUiDataConnector() {
+func ExampleDataConnectorsClient_Delete_deleteAGenericUIDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1336,7 +1336,7 @@ func ExampleDataConnectorsClient_Delete_deleteAGenericUiDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/DeleteGoogleCloudPlatform.json
-func ExampleDataConnectorsClient_Delete_deleteAGcpDataConnector() {
+func ExampleDataConnectorsClient_Delete_deleteAGCPDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1446,7 +1446,7 @@ func ExampleDataConnectorsClient_Delete_deleteAnOffice365DataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/DeleteOfficePowerBIDataConnetor.json
-func ExampleDataConnectorsClient_Delete_deleteAnOfficePowerBiDataConnector() {
+func ExampleDataConnectorsClient_Delete_deleteAnOfficePowerBIDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1534,7 +1534,7 @@ func ExampleDataConnectorsClient_Disconnect() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetAPIPolling.json
-func ExampleDataConnectorsClient_Get_getAApiPollingDataConnector() {
+func ExampleDataConnectorsClient_Get_getAAPIPollingDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1755,7 +1755,7 @@ func ExampleDataConnectorsClient_Get_getAnAwsS3DataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetAzureActiveDirectoryById.json
-func ExampleDataConnectorsClient_Get_getAnAadipAzureActiveDirectoryIdentityProtectionDataConnector() {
+func ExampleDataConnectorsClient_Get_getAnAADIPAzureActiveDirectoryIdentityProtectionDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1792,7 +1792,7 @@ func ExampleDataConnectorsClient_Get_getAnAadipAzureActiveDirectoryIdentityProte
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetAzureAdvancedThreatProtectionById.json
-func ExampleDataConnectorsClient_Get_getAnAatpDataConnector() {
+func ExampleDataConnectorsClient_Get_getAnAATPDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1829,7 +1829,7 @@ func ExampleDataConnectorsClient_Get_getAnAatpDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetAzureSecurityCenterById.json
-func ExampleDataConnectorsClient_Get_getAAscDataConnector() {
+func ExampleDataConnectorsClient_Get_getAASCDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1903,7 +1903,7 @@ func ExampleDataConnectorsClient_Get_getADynamics365DataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetGenericUI.json
-func ExampleDataConnectorsClient_Get_getAGenericUiDataConnector() {
+func ExampleDataConnectorsClient_Get_getAGenericUIDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2068,7 +2068,7 @@ func ExampleDataConnectorsClient_Get_getAGenericUiDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetGoogleCloudPlatformById.json
-func ExampleDataConnectorsClient_Get_getAGcpDataConnector() {
+func ExampleDataConnectorsClient_Get_getAGCPDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2148,7 +2148,7 @@ func ExampleDataConnectorsClient_Get_getAIoTDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetMicrosoftCloudAppSecurityById.json
-func ExampleDataConnectorsClient_Get_getAMcasDataConnector() {
+func ExampleDataConnectorsClient_Get_getAMCASDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2188,7 +2188,7 @@ func ExampleDataConnectorsClient_Get_getAMcasDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetMicrosoftDefenderAdvancedThreatProtectionById.json
-func ExampleDataConnectorsClient_Get_getAMdatpDataConnector() {
+func ExampleDataConnectorsClient_Get_getAMDATPDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2225,7 +2225,7 @@ func ExampleDataConnectorsClient_Get_getAMdatpDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetMicrosoftInsiderRiskManagementById.json
-func ExampleDataConnectorsClient_Get_getAnOfficeIrmDataConnector() {
+func ExampleDataConnectorsClient_Get_getAnOfficeIRMDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2382,7 +2382,7 @@ func ExampleDataConnectorsClient_Get_getAMicrosoftThreatProtectionDataConnector(
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetOffice365AdvancedThreatProtectionById.json
-func ExampleDataConnectorsClient_Get_getAnOfficeAtpDataConnector() {
+func ExampleDataConnectorsClient_Get_getAnOfficeATPDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2499,7 +2499,7 @@ func ExampleDataConnectorsClient_Get_getAnOffice365DataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetOfficePowerBIDataConnetorById.json
-func ExampleDataConnectorsClient_Get_getAnOffice365PowerBiDataConnector() {
+func ExampleDataConnectorsClient_Get_getAnOffice365PowerBIDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2682,7 +2682,7 @@ func ExampleDataConnectorsClient_Get_getARestApiPollerDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetThreatIntelligenceById.json
-func ExampleDataConnectorsClient_Get_getATiDataConnector() {
+func ExampleDataConnectorsClient_Get_getATIDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2720,7 +2720,7 @@ func ExampleDataConnectorsClient_Get_getATiDataConnector() {
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/GetThreatIntelligenceTaxiiById.json
-func ExampleDataConnectorsClient_Get_getATiTaxiiDataConnector() {
+func ExampleDataConnectorsClient_Get_getATITaxiiDataConnector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

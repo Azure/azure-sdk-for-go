@@ -513,7 +513,7 @@ func ExampleVaultsClient_BeginCreateOrUpdate_createOrUpdateAVaultWithProtectionK
 }
 
 // Generated from example definition: 2026-10-01-preview/createVaultWithoutIdentity.json
-func ExampleVaultsClient_BeginCreateOrUpdate_removeAllUserAssignedIdentitiesAndTheirCertificatesFromAVaultUsingPut() {
+func ExampleVaultsClient_BeginCreateOrUpdate_removeAllUserAssignedIdentitiesAndTheirCertificatesFromAVaultUsingPUT() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1107,7 +1107,7 @@ func ExampleVaultsClient_NewListPager() {
 }
 
 // Generated from example definition: 2026-10-01-preview/removeVaultWithIdentity.json
-func ExampleVaultsClient_Update_removeAllUserAssignedIdentitiesAndTheirCertificatesFromAVaultUsingPatch() {
+func ExampleVaultsClient_Update_removeAllUserAssignedIdentitiesAndTheirCertificatesFromAVaultUsingPATCH() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1352,7 +1352,7 @@ func ExampleVaultsClient_Update_updateAnExistingVault() {
 }
 
 // Generated from example definition: 2026-10-01-preview/updateVaultPreservingIdentity.json
-func ExampleVaultsClient_Update_preserveExistingUserAssignedIdentitiesByOmittingIdentityFromPatch() {
+func ExampleVaultsClient_Update_preserveExistingUserAssignedIdentitiesByOmittingIdentityFromPATCH() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1408,7 +1408,7 @@ func ExampleVaultsClient_Update_preserveExistingUserAssignedIdentitiesByOmitting
 }
 
 // Generated from example definition: 2026-10-01-preview/updateVaultRemoveIdentity.json
-func ExampleVaultsClient_Update_removeOnlyTheSpecifiedUserAssignedIdentityUsingANullPatchEntry() {
+func ExampleVaultsClient_Update_removeOnlyTheSpecifiedUserAssignedIdentityUsingANullPATCHEntry() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

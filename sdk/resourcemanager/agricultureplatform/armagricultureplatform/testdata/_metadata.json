@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.AgriculturePlatform": "2024-06-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.AgriculturePlatform",
+      "apiVersion": "2024-06-01-preview",
+      "resourceTypes": [
+        "agriServices"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

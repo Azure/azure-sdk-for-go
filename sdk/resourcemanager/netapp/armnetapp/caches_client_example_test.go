@@ -88,7 +88,7 @@ func ExampleCachesClient_BeginCreateOrUpdate_cachesCreateOrUpdate() {
 }
 
 // Generated from example definition: 2026-09-15-preview/Caches_CreateOrUpdate_SMB.json
-func ExampleCachesClient_BeginCreateOrUpdate_cachesCreateOrUpdateSmb() {
+func ExampleCachesClient_BeginCreateOrUpdate_cachesCreateOrUpdateSMB() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -1396,7 +1396,7 @@ func ExampleApplicationGatewaysClient_BeginCreateOrUpdate_createBasicV2Applicati
 }
 
 // Generated from example definition: 2026-05-01/ApplicationGatewayCreateBasicWafV2.json
-func ExampleApplicationGatewaysClient_BeginCreateOrUpdate_createBasicWafV2ApplicationGateway() {
+func ExampleApplicationGatewaysClient_BeginCreateOrUpdate_createBasicWAFV2ApplicationGateway() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2984,7 +2984,7 @@ func ExampleApplicationGatewaysClient_Get_getBasicV2ApplicationGateway() {
 }
 
 // Generated from example definition: 2026-05-01/ApplicationGatewayGetBasicWafV2.json
-func ExampleApplicationGatewaysClient_Get_getBasicWafV2ApplicationGateway() {
+func ExampleApplicationGatewaysClient_Get_getBasicWAFV2ApplicationGateway() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

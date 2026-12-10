@@ -14,6 +14,9 @@ func unmarshalDistributeVersionerClassification(rawMsg json.RawMessage) (Distrib
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DistributeVersionerClassification
 	switch m["scheme"] {
 	case "Latest":
@@ -36,6 +39,9 @@ func unmarshalImageTemplateCustomizerClassification(rawMsg json.RawMessage) (Ima
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ImageTemplateCustomizerClassification
 	switch m["type"] {
@@ -85,6 +91,9 @@ func unmarshalImageTemplateDistributorClassification(rawMsg json.RawMessage) (Im
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ImageTemplateDistributorClassification
 	switch m["type"] {
 	case "ManagedImage":
@@ -128,6 +137,9 @@ func unmarshalImageTemplateInVMValidatorClassification(rawMsg json.RawMessage) (
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ImageTemplateInVMValidatorClassification
 	switch m["type"] {
@@ -173,6 +185,9 @@ func unmarshalImageTemplateSourceClassification(rawMsg json.RawMessage) (ImageTe
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ImageTemplateSourceClassification
 	switch m["type"] {
 	case "ManagedImage":
@@ -197,6 +212,9 @@ func unmarshalTriggerPropertiesClassification(rawMsg json.RawMessage) (TriggerPr
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TriggerPropertiesClassification
 	switch m["kind"] {

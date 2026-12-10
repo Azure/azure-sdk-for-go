@@ -307,7 +307,7 @@ func ExampleForecastClient_Usage_billingAccountForecast() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.ForecastClientUsageResponse{
-	// 	ForecastResult: armcostmanagement.ForecastResult{
+	// 	ForecastResult: &armcostmanagement.ForecastResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("Microsoft.CostManagement/query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/providers/Microsoft.CostManagement/query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -436,7 +436,7 @@ func ExampleForecastClient_Usage_billingProfileForecast() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.ForecastClientUsageResponse{
-	// 	ForecastResult: armcostmanagement.ForecastResult{
+	// 	ForecastResult: &armcostmanagement.ForecastResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("Microsoft.CostManagement/query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/billingProfiles/13579/providers/Microsoft.CostManagement/query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -565,7 +565,7 @@ func ExampleForecastClient_Usage_departmentForecast() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.ForecastClientUsageResponse{
-	// 	ForecastResult: armcostmanagement.ForecastResult{
+	// 	ForecastResult: &armcostmanagement.ForecastResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("Microsoft.CostManagement/query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/departments/123/providers/Microsoft.CostManagement/query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -694,7 +694,7 @@ func ExampleForecastClient_Usage_enrollmentAccountForecast() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.ForecastClientUsageResponse{
-	// 	ForecastResult: armcostmanagement.ForecastResult{
+	// 	ForecastResult: &armcostmanagement.ForecastResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("Microsoft.CostManagement/query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/enrollmentAccounts/456/providers/Microsoft.CostManagement/query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -823,7 +823,7 @@ func ExampleForecastClient_Usage_invoiceSectionForecast() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.ForecastClientUsageResponse{
-	// 	ForecastResult: armcostmanagement.ForecastResult{
+	// 	ForecastResult: &armcostmanagement.ForecastResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("Microsoft.CostManagement/query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/billingProfiles/13579/invoiceSections/9876/providers/Microsoft.CostManagement/query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -952,7 +952,7 @@ func ExampleForecastClient_Usage_resourceGroupForecast() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.ForecastClientUsageResponse{
-	// 	ForecastResult: armcostmanagement.ForecastResult{
+	// 	ForecastResult: &armcostmanagement.ForecastResult{
 	// 		Name: to.Ptr("55312978-ba1b-415c-9304-cfd9c43c0481"),
 	// 		Type: to.Ptr("Microsoft.CostManagement/query"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ScreenSharingTest-peer/providers/Microsoft.CostManagement/query/00000000-0000-0000-0000-000000000000"),
@@ -1062,7 +1062,7 @@ func ExampleForecastClient_Usage_subscriptionForecast() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.ForecastClientUsageResponse{
-	// 	ForecastResult: armcostmanagement.ForecastResult{
+	// 	ForecastResult: &armcostmanagement.ForecastResult{
 	// 		Name: to.Ptr("55312978-ba1b-415c-9304-cfd9c43c0481"),
 	// 		Type: to.Ptr("Microsoft.CostManagement/query"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CostManagement/query/00000000-0000-0000-0000-000000000000"),

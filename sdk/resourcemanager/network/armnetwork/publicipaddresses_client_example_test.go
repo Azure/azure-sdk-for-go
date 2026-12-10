@@ -167,7 +167,7 @@ func ExamplePublicIPAddressesClient_BeginCreateOrUpdate_createPublicIPAddressDef
 }
 
 // Generated from example definition: 2026-05-01/PublicIpAddressCreateDns.json
-func ExamplePublicIPAddressesClient_BeginCreateOrUpdate_createPublicIPAddressDns() {
+func ExamplePublicIPAddressesClient_BeginCreateOrUpdate_createPublicIPAddressDNS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -219,7 +219,7 @@ func ExamplePublicIPAddressesClient_BeginCreateOrUpdate_createPublicIPAddressDns
 }
 
 // Generated from example definition: 2026-05-01/PublicIpAddressCreateDnsWithDomainNameLabelScope.json
-func ExamplePublicIPAddressesClient_BeginCreateOrUpdate_createPublicIPAddressDnsWithDomainNameLabelScope() {
+func ExamplePublicIPAddressesClient_BeginCreateOrUpdate_createPublicIPAddressDNSWithDomainNameLabelScope() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

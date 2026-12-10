@@ -93,10 +93,21 @@ func (d *DeletedWorkbooksServerTransport) dispatchNewListBySubscriptionPager(req
 			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 		}
 		qp := req.URL.Query()
+		rawQP, err := parseRawURIQuery(req.URL.RawQuery)
+		if err != nil {
+			return nil, err
+		}
 		categoryParam := getOptional(armapplicationinsights.CategoryType(qp.Get("category")))
-		tagsParam := splitHelper(qp.Get("tags"), ",")
+		var tagsParam []string
+		if rawQP.Has("tags") {
+			parsed, parseErr := parseURIQueryArray(rawQP.Get("tags"), func(v string) (string, error) { return v, nil })
+			if parseErr != nil {
+				return nil, parseErr
+			}
+			tagsParam = parsed
+		}
 		var options *armapplicationinsights.DeletedWorkbooksClientListBySubscriptionOptions
-		if categoryParam != nil || len(tagsParam) > 0 {
+		if categoryParam != nil || tagsParam != nil {
 			options = &armapplicationinsights.DeletedWorkbooksClientListBySubscriptionOptions{
 				Category: categoryParam,
 				Tags:     tagsParam,

@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use when reviewing any pull request in the Azure SDK for Go repository, including Go source, go.mod, docs, samples, and CI or tooling changes. Applies the Azure SDK for Go design and implementation guidelines to client constructors, service methods, options structs, pagers, pollers, error handling, models, pipeline and logging, dependencies, docs, tests, and examples, and suppresses comments on generated code.
+description: Use when reviewing any pull request in the Azure SDK for Go repository, including Go source, go.mod, docs, samples, and CI or tooling changes. Applies the Azure SDK for Go design and implementation guidelines to client constructors, service methods, options structs, pagers, pollers, error handling, models, pipeline and logging, dependencies, docs, tests, and examples, and suppresses comments on generated code. Also records the decided API contracts and deliberate guideline exceptions of the Cosmos DB v2 module (`sdk/data/azcosmos`).
 ---
 
 # Azure SDK for Go Code Review
@@ -122,6 +122,7 @@ These are breaking-change risks and deserve a comment every time.
 
 - Return `*runtime.Pager[T]`, named `New<Operation>Pager`.
 - The pager constructor performs **no I/O**: it takes no `context.Context` and returns no `error`.
+- `sdk/data/azcosmos` v2 uses its own pager types on purpose — see [Cosmos DB v2](#cosmos-db-v2-sdkdataazcosmos).
 
 ### Long-running operations
 
@@ -136,6 +137,7 @@ These are breaking-change risks and deserve a comment every time.
 - HTTP failures must carry the response and originating request — use `runtime.NewResponseError()`
   (or `azcore.ResponseError`), not a hand-rolled `fmt.Errorf` that drops the response.
 - **Don't invent error types.** Use types from the service, the standard library, or `azcore`.
+  (`sdk/data/azcosmos` v2 returns its own `*azcosmos.Error` by decision — see [Cosmos DB v2](#cosmos-db-v2-sdkdataazcosmos).)
 - Use distinct types so callers can tell a client-side parameter error from a transport/marshalling failure.
 - Error messages should be actionable and name the parameter or operation involved.
 
@@ -148,6 +150,7 @@ These are breaking-change risks and deserve a comment every time.
 ## Service implementation
 
 Judge the changed behavior, not whether a particular helper name appears in the diff.
+`sdk/data/azcosmos` v2 has no `azcore` pipeline (native driver) — see [Cosmos DB v2](#cosmos-db-v2-sdkdataazcosmos).
 
 - **Pipeline.** REST calls go through the `azcore` pipeline with the standard policies (telemetry, retry,
   authentication, response downloader, distributed tracing, logging, transport). Flag a hand-rolled
@@ -272,6 +275,73 @@ would pick up. See the [release checklist](../../../documentation/development/re
 - Breaking changes to stable public APIs require a major version bump and a migration note. Preview APIs can change
   between prerelease versions without a major bump, but breaking changes should still be documented.
 - New or changed exported APIs should have accompanying examples and README updates.
+
+## Cosmos DB v2 (`sdk/data/azcosmos`)
+
+The v2 module runs on a native driver rather than the `azcore` pipeline and deviates from several guidelines on
+purpose. The decisions live in [`sdk/data/azcosmos/docs/api-review.md`](../../../sdk/data/azcosmos/docs/api-review.md),
+which is still a draft: read the matching row before commenting, and phrase anything marked provisional as a
+question. Everything not listed here follows the rules above.
+
+**Deliberate exceptions — don't flag these, but do flag drift from them.**
+
+- **No `azcore` pipeline.** `ClientOptions` doesn't embed `azcore.ClientOptions` (transport, retry and policy knobs
+  would be silently ignored), and there is no `*azcore.ResponseError` or `RawResponse`. Flag a new option that
+  implies an `azcore` knob.
+- **Constructors take a leading `ctx`, connect eagerly, and return a nil client on failure.** `NewContainer` also
+  does I/O; `NewDatabase` is local. There is no connection-string constructor. `Close() error` takes no `ctx` and
+  waits for in-flight work.
+- **Options and responses are named per operation without a client prefix** (`QueryOptions`,
+  `ReadThroughputOptions`) even though the package has three clients; operation names already carry the resource
+  noun. Don't ask for a prefix.
+- **`*azcosmos.Error` replaces `*azcore.ResponseError`.** Callers branch on `Code`, never on `Error()` text. `Code`
+  is neither a retry instruction nor proof that a write didn't commit. `FromWire` is false for client-produced
+  failures and for the three statuses the driver converts to 503/2031x (403/3, 403/1008, 404/1002).
+  Argument mistakes (empty ID, missing partition key) are plain `errors.New` values with no exported sentinel.
+- **Custom pagers** (`QueryItemsPager[T]`, `ReadManyItemsPager[T]`, `ChangeFeedPager`, `ManagementPager[T]`) have
+  `More`, `NextPage` and `Close`, because `runtime.Pager` can't free a native cursor. Constructors still do no I/O.
+  An empty page or empty token doesn't signal the end — use `More`. Pagers aren't safe for concurrent use.
+- **Shared `ManagementQueryOptions`, `ManagementPager[T]` and `ManagementQueryResponse[T]`** are an exception to the
+  per-operation options rule. They are data-plane queries; "Management" doesn't mean ARM here.
+
+**Contracts to protect.**
+
+- **Options inheritance.** `OperationOptions` resolves request → client → runtime → driver. Unset is a nil pointer,
+  a zero enum, or a nil slice/map, and an empty non-nil slice/map *clears* the inherited value. Flag a new plain
+  `bool` or scalar whose zero value would silently override an inherited default (the v1
+  `EnableContentResponseOnWrite` trap), and a zero `EndToEndTimeout`, which must be rejected. Management options
+  share `Operation OperationOptions` and must document which fields apply.
+- **Cancellation and failure.** Each write method's docs say a cancelled or timed-out write may still commit. A
+  context cancelled before submission returns the raw context error; in flight it's `CodeOperationCancelled`,
+  which unwraps to `context.Canceled`. A failed call returns a zero response, with metadata on `*Error`.
+- **Responses and session tokens.** Responses have no `RawResponse`, so a header callers need gets a typed field.
+  Database and container properties are returned by value. The client captures session tokens itself: an empty
+  `SessionToken` uses the captured one and a non-empty one replaces it. Don't require callers to forward tokens.
+- **Preconditions.** Item operations take `Precondition` (`IfMatch`/`IfNoneMatch`, returning
+  `(Precondition, error)`); batch, container replace and throughput replace take `*azcore.ETag`. Unifying them is
+  deferred past the first preview, so flag a third shape rather than the split itself.
+- **Custom headers and priority.** `CustomHeaders` is pass-through for headers with no typed Cosmos option — flag a
+  Cosmos-specific header sent that way. SDK-set headers win conflicts, and Gateway V2 may ignore custom headers.
+  `ThroughputControl` fields (`PriorityLevel`, `ThroughputBucket`) inherit independently. Don't document an
+  explicit bucket of 0 as supported; that is still open.
+- **Availability.** `Routing` orders regions and is client-level only; `ExcludedRegions` works per client or per
+  request. Hedging is on by default, and precedence is `AZURE_COSMOS_HEDGING_ENABLED_OVERRIDE`, then
+  `HedgingEnabled` (request → client → runtime → `AZURE_COSMOS_HEDGING_ENABLED`), then `AvailabilityStrategy`;
+  hedged reads can cost extra RUs, and docs should say so. Retry counts are per-operation budgets. Per-request
+  `EndpointUnavailabilityTTL` changes when that request may reuse a marked endpoint, not how the driver probes
+  recovery.
+- **Items, batch, throughput.** Item `id` and partition key are explicit arguments; the SDK doesn't compare them
+  with the body. A batch targets one logical partition key, and `TransactionalBatchResponse.Success` is true when
+  every operation result is 2xx or 304 — an outer 207 is not a rollback verdict. `ReadThroughput` returns nil
+  properties with no error when there is no offer; replacing without one returns a `CodeClientError` 404 with
+  sub-status 20301. Offer operations, reads included, and management mutations need a key-auth client.
+- **Names and zero values.** Keep v1 field names where the unit is in the name
+  (`AnalyticalStoreTimeToLiveInSeconds`, JSON tag unchanged). An exported scalar whose zero value differs from the
+  service default (`IndexingPolicy.Automatic`) is a GA-breaking risk — ask for a pointer.
+- **Diagnostics.** The `Diagnostics` JSON shape isn't a stable contract, and logging is parked pending the driver
+  log callback. Don't review it as one.
+- **Breaking changes from v1** need a `CHANGELOG.md` entry and an update to the migration skill under
+  `sdk/data/azcosmos/skills/migrate-v1-to-v2`.
 
 ## Comment style
 

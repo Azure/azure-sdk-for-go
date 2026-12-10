@@ -87,7 +87,7 @@ type AccountProperties struct {
 
 	// READ-ONLY; The provisioning state of the Maps account resource, Account updates can only be performed on terminal states.
 	// Terminal states: `Succeeded` and `Failed`
-	ProvisioningState *string
+	ProvisioningState *ResourceProvisioningState
 
 	// READ-ONLY; A unique identifier for the Maps Account
 	UniqueID *string
@@ -138,15 +138,52 @@ type AccountUpdateParameters struct {
 	Kind *Kind
 
 	// The map account properties.
-	Properties *AccountProperties
+	Properties *AccountUpdateProperties
 
 	// The SKU of this account.
-	SKU *SKU
+	SKU *SKUUpdate
 
 	// Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this
-	// resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater
-	// than 128 characters and value no greater than 256 characters.
+	// resource across resource groups.
 	Tags map[string]*string
+}
+
+// AccountUpdateProperties - Maps account properties that can be updated without applying creation defaults.
+type AccountUpdateProperties struct {
+	// Specifies CORS rules for the Blob service. You can include up to five CorsRule elements in the request. If no CorsRule
+	// elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Blob service.
+	Cors *CorsRules
+
+	// Allows toggle functionality on Azure Policy to disable Azure Maps local authentication support. This will disable Shared
+	// Keys and Shared Access Signature Token authentication from any usage.
+	DisableLocalAuth *bool
+
+	// All encryption configuration for a resource.
+	Encryption *Encryption
+
+	// The array of associated resources to the Maps account. Linked resource in the array cannot individually update, you must
+	// update all linked resources in the array together. These resources may be used on operations on the Azure Maps REST API.
+	// Access is controlled by the Maps Account Managed Identity(s) permissions to those resource(s).
+	LinkedResources []*LinkedResource
+
+	// List of additional data processing regions for the Maps Account, which may result in requests being processed in another
+	// geography. Some features or results may be restricted to specific regions. By default, Maps REST APIs process requests
+	// according to the account location or the [geographic scope](https://learn.microsoft.com/azure/azure-maps/geographic-scope).
+	Locations []*LocationsItem
+
+	// Property to specify whether the Maps Account will accept traffic from public internet. If set to 'disabled' all traffic
+	// except private endpoint traffic and that that originates from trusted services will be blocked.
+	PublicNetworkAccess *PublicNetworkAccess
+
+	// READ-ONLY; List of private endpoint connections associated with the Maps Account.
+	PrivateEndpointConnections []*PrivateEndpointConnection
+
+	// READ-ONLY; The provisioning state of the Maps account resource, Account updates can only be performed on terminal states.
+	// Terminal states: `Succeeded` and `Failed`
+	ProvisioningState *ResourceProvisioningState
+
+	// READ-ONLY; A unique identifier for the Maps Account
+	UniqueID *string
 }
 
 // Accounts - A list of Maps Accounts.
@@ -169,65 +206,6 @@ type CorsRule struct {
 type CorsRules struct {
 	// The list of CORS rules. You can include up to five CorsRule elements in the request.
 	CorsRules []*CorsRule
-}
-
-// Creator - An Azure resource which represents Maps Creator product and provides ability to manage private location data.
-type Creator struct {
-	// REQUIRED; The geo-location where the resource lives
-	Location *string
-
-	// REQUIRED; The Creator resource properties.
-	Properties *CreatorProperties
-
-	// Resource tags.
-	Tags map[string]*string
-
-	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-	ID *string
-
-	// READ-ONLY; The name of the resource
-	Name *string
-
-	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
-	SystemData *SystemData
-
-	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-	Type *string
-}
-
-// CreatorList - A list of Creator resources.
-type CreatorList struct {
-	// REQUIRED; The Creator items on this page
-	Value []*Creator
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// CreatorProperties - Creator resource properties
-type CreatorProperties struct {
-	// REQUIRED; The storage units to be allocated. Integer values from 1 to 100, inclusive.
-	StorageUnits *int32
-
-	// The consumed storage unit size in bytes for the creator resource.
-	ConsumedStorageUnitSizeInBytes *int32
-
-	// The total allocated storage unit size in bytes for the creator resource.
-	TotalStorageUnitSizeInBytes *int32
-
-	// READ-ONLY; The state of the resource provisioning, terminal states: Succeeded, Failed, Canceled
-	ProvisioningState *string
-}
-
-// CreatorUpdateParameters - Parameters used to update an existing Creator resource.
-type CreatorUpdateParameters struct {
-	// Creator resource properties.
-	Properties *CreatorProperties
-
-	// Gets or sets a list of key value pairs that describe the resource. These tags can be used in viewing and grouping this
-	// resource (across resource groups). A maximum of 15 tags can be provided for a resource. Each tag must have a key no greater
-	// than 128 characters and value no greater than 256 characters.
-	Tags map[string]*string
 }
 
 // CustomerManagedKeyEncryption - Customer-managed key encryption properties for the resource.
@@ -522,6 +500,12 @@ type SKU struct {
 
 	// READ-ONLY; Gets the sku tier. This is based on the SKU name.
 	Tier *string
+}
+
+// SKUUpdate - SKU properties that can be updated on a Maps account.
+type SKUUpdate struct {
+	// The name of the SKU, in standard format (such as G2).
+	Name *Name
 }
 
 // SystemData - Metadata pertaining to creation and last modification of the resource.

@@ -11,14 +11,14 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-10-01-preview/PrivateLinkResources_Get.json
+// Generated from example definition: 2026-12-01/PrivateLinkResources_Get.json
 func ExamplePrivateLinkResourcesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -33,28 +33,28 @@ func ExamplePrivateLinkResourcesClient_Get() {
 	// 	PrivateLinkResource: armmaps.PrivateLinkResource{
 	// 		Name: to.Ptr("mapsAccount"),
 	// 		Type: to.Ptr("Microsoft.Maps/accounts/privateLinkResources"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateLinkResources/mapsAccount"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateLinkResources/mapsAccount"),
 	// 		Properties: &armmaps.PrivateLinkResourceProperties{
 	// 			GroupID: to.Ptr("mapsAccount"),
 	// 			RequiredMembers: []*string{
 	// 				to.Ptr("myMapsAccount"),
 	// 			},
 	// 			RequiredZoneNames: []*string{
-	// 				to.Ptr("privatelink.eastus.maps.azure.com"),
+	// 				to.Ptr("privatelink.account.maps.azure.com"),
 	// 			},
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/PrivateLinkResources_List.json
+// Generated from example definition: 2026-12-01/PrivateLinkResources_List.json
 func ExamplePrivateLinkResourcesClient_NewListByAccountPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -75,14 +75,14 @@ func ExamplePrivateLinkResourcesClient_NewListByAccountPager() {
 		// 			{
 		// 				Name: to.Ptr("mapsAccount"),
 		// 				Type: to.Ptr("Microsoft.Maps/accounts/privateLinkResources"),
-		// 				ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateLinkResources/mapsAccount"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateLinkResources/mapsAccount"),
 		// 				Properties: &armmaps.PrivateLinkResourceProperties{
 		// 					GroupID: to.Ptr("mapsAccount"),
 		// 					RequiredMembers: []*string{
 		// 						to.Ptr("myMapsAccount"),
 		// 					},
 		// 					RequiredZoneNames: []*string{
-		// 						to.Ptr("privatelink.eastus.account.maps.azure.com"),
+		// 						to.Ptr("privatelink.account.maps.azure.com"),
 		// 					},
 		// 				},
 		// 			},

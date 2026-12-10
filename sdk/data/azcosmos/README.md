@@ -790,6 +790,26 @@ position used originally. Keep the last saved checkpoint if a page fetch fails a
 to open a new pager. A checkpoint does not acknowledge application processing or guarantee
 exactly-once delivery.
 
+### Feed ranges
+
+Feed-range discovery and partition-key conversion use the published native v0.4.0 driver on
+supported cgo targets. No preview build tag or local library override is required.
+
+`ContainerClient.GetFeedRanges(ctx, options)` returns copied `FeedRange` values in native order.
+Discovery returns a complete routing snapshot and is not paginated.
+`ForceRefresh` is forwarded to the driver's routing-map cache; Go owns no topology cache.
+A failed forced refresh can return cached success.
+`GetFeedRangeForPartitionKey(ctx, partitionKey, options)` uses the resolved native container's cached
+partition-key definition without an additional metadata read. Options may be nil.
+Obtain opaque ranges through discovery, partition-key conversion, or `ParseFeedRange`.
+Subset and overlap comparisons operate on the copied bounds in Go, ignoring hexadecimal case and
+trailing zero bytes; adjacent half-open intervals do not overlap.
+
+`FeedRange.String()` and `ParseFeedRange` use the driver's opaque representation, which preserves
+EPK bounds, not logical partition-key identity. Equal bounds denote one EPK, not an empty interval.
+The copied values own no native handles and remain valid after the discovery client is closed.
+Range-scoped query and change-feed reads are not available yet.
+
 ### Running the end-to-end tests
 
 The tests in `emulator_test.go`, `diagnostics_emulator_test.go`, `change_feed_emulator_test.go`,

@@ -660,3 +660,36 @@ func ExamplePartitionKey_hierarchical() {
 
 	log.Printf("built a partition key with %d components", pk.Len())
 }
+
+// Feed-range discovery requires a supported cgo build that can reach the native driver.
+func ExampleContainerClient_GetFeedRanges() {
+	container, closeClient := exampleContainer()
+	discovered, err := container.GetFeedRanges(context.TODO(), nil)
+	if err != nil {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
+	catalog, err := container.GetFeedRangeForPartitionKey(context.TODO(), azcosmos.NewPartitionKeyString("catalog"), nil)
+	if err != nil {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
+	// Feed ranges own no native resources, so they remain usable after the client closes.
+	closeClient()
+	for _, feedRange := range discovered.FeedRanges {
+		// Persist the string form with the container identity; ParseFeedRange restores it later.
+		restored, err := azcosmos.ParseFeedRange(feedRange.String())
+		if err != nil {
+			// TODO: Update the following line with your application specific error handling logic
+			log.Fatalf("ERROR: %s", err)
+		}
+		contains, err := catalog.FeedRange.IsSubsetOf(restored)
+		if err != nil {
+			// TODO: Update the following line with your application specific error handling logic
+			log.Fatalf("ERROR: %s", err)
+		}
+		log.Printf("range %q contains the catalog key: %t", restored.String(), contains)
+	}
+}

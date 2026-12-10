@@ -59,6 +59,33 @@ func TestPatchOperationsOwnValuesAtAppendTime(t *testing.T) {
 	}`, string(body))
 }
 
+func TestPatchOperationsSetCondition(t *testing.T) {
+	var operations PatchOperations
+	require.NoError(t, operations.SetCondition("from c where c.count = 1"))
+	require.NoError(t, operations.AppendSet("/count", 2))
+	copied := operations
+	require.NoError(t, copied.SetCondition(`from c where c["display name"] = "a\\b"`))
+
+	body, err := copied.marshal()
+	require.NoError(t, err)
+	require.JSONEq(t, `{"condition":"from c where c[\"display name\"] = \"a\\\\b\"","operations":[{"op":"set","path":"/count","value":2}]}`, string(body))
+	body, err = operations.marshal()
+	require.NoError(t, err)
+	require.JSONEq(t, `{"condition":"from c where c.count = 1","operations":[{"op":"set","path":"/count","value":2}]}`, string(body))
+}
+
+func TestPatchOperationsRejectInvalidCondition(t *testing.T) {
+	for _, condition := range []string{"", " \t\n", "from c where c.name = '\xff'"} {
+		var operations PatchOperations
+		require.NoError(t, operations.AppendSet("/count", 2))
+		first := operations.SetCondition(condition)
+		require.Error(t, first)
+		require.ErrorIs(t, operations.SetCondition("from c where c.count = 1"), first)
+		_, err := operations.marshal()
+		require.ErrorIs(t, err, first)
+	}
+}
+
 func TestPatchOperationsCopiesDoNotAliasAppends(t *testing.T) {
 	var original PatchOperations
 	require.NoError(t, original.AppendSet("/first", 1))
@@ -207,6 +234,7 @@ func TestPatchOperationsDoNotImposeServerOperationLimit(t *testing.T) {
 
 func TestPatchOperationsNilReceiverReturnsError(t *testing.T) {
 	var operations *PatchOperations
+	require.Error(t, operations.SetCondition("from c where c.count = 1"))
 	require.Error(t, operations.AppendSet("/value", 1))
 	require.Error(t, operations.AppendRemove("/value"))
 	require.Error(t, operations.AppendMove("/source", "/destination"))

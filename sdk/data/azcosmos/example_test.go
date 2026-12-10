@@ -498,6 +498,10 @@ func ExampleContainerClient_PatchItem() {
 	pk := azcosmos.NewPartitionKeyString("gear-surf-surfboards")
 
 	var operations azcosmos.PatchOperations
+	if err := operations.SetCondition("from c where c.quantity < 5"); err != nil {
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
 	if err := operations.AppendSet("/quantity", 5); err != nil {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)
@@ -507,7 +511,9 @@ func ExampleContainerClient_PatchItem() {
 		log.Fatalf("ERROR: %s", err)
 	}
 
-	response, err := container.PatchItem(context.TODO(), pk, "item-1", operations, nil)
+	response, err := container.PatchItem(context.TODO(), pk, "item-1", operations, &azcosmos.PatchItemOptions{
+		Strategy: azcosmos.PatchStrategyServerSide,
+	})
 	if err != nil {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)

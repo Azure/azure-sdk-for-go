@@ -39,9 +39,12 @@
   hierarchical partition keys, owned builders, Rust-compatible conditional options,
   ordered raw result metadata, and cancellation behavior consistent with point operations.
   Submitted batches may still commit after cancellation. Results preserve HTTP 304 and
-  207 without inferring transaction commitment or rollback. Prefix batches and transactional PATCH
+  207. Prefix batches and transactional PATCH
   are not exposed.
   See [PR 27708](https://github.com/Azure/azure-sdk-for-go/pull/27708).
+* Added `TransactionalBatchResponse.Success`, which reports whether a batch committed. It is
+  derived from operation statuses (all 2xx or HTTP 304) because a committed batch containing a
+  not-modified conditional read reports an outer HTTP 207.
 * Added database/container management: `Client.CreateDatabase`;
   `DatabaseClient.Read`, `DatabaseClient.Delete`, `DatabaseClient.CreateContainer`;
   `ContainerClient.Read`, `ContainerClient.Delete`; and the

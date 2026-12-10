@@ -166,9 +166,9 @@ func WithOriginalBodyHeld(req *Request) (*Request, io.Closer) {
 	}
 	r := *req
 	r.heldBody = &heldRequestBody{nopCloser: nopCloser{owner}, source: owner}
-	// Policies can save Body(), remove it, and pass it back to SetBody. If
-	// equality can't identify this stream, lend them a stable handle instead.
-	if v := reflect.ValueOf(owner); !v.Comparable() || !v.Equal(v) {
+	// Policies can save Body() and pass it back to SetBody. Lend them a stable
+	// handle if transportBody can't recognize the source (e.g. it contains NaN).
+	if !reflect.ValueOf(owner).Comparable() || r.transportBody() != r.heldBody {
 		r.body = r.heldBody
 		r.heldBody.source = r.body
 	}

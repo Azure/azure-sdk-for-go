@@ -317,7 +317,7 @@ func TestTransportPolicyMTLSRetiresActivePool(t *testing.T) {
 	tp := &transportPolicy{trans: &http.Client{Transport: tr}}
 	first, err := tp.Do(req)
 	require.NoError(t, err)
-	defer first.Body.Close()
+	defer func() { assert.NoError(t, first.Body.Close()) }()
 	var selected weak.Pointer[mtlsPool]
 	require.True(t, req.OperationValue(&selected))
 	old := selected.Value()
@@ -325,7 +325,7 @@ func TestTransportPolicyMTLSRetiresActivePool(t *testing.T) {
 	RetireMTLSConnection(req, cert)
 	second, err := tp.Do(req)
 	require.NoError(t, err)
-	defer second.Body.Close()
+	defer func() { assert.NoError(t, second.Body.Close()) }()
 	body, err := io.ReadAll(second.Body)
 	require.NoError(t, err)
 	require.Equal(t, "done", string(body))

@@ -169,7 +169,7 @@ func (p *mtlsPool) RoundTrip(req *http.Request) (*http.Response, error) {
 	switch res.StatusCode {
 	case http.StatusMovedPermanently, http.StatusFound, http.StatusSeeOther, http.StatusTemporaryRedirect, http.StatusPermanentRedirect:
 		if res.Header.Get("Location") != "" {
-			res.Body.Close()
+			_ = res.Body.Close() // A close error must not replace the non-retriable redirect error.
 			return nil, errBoundRedirect
 		}
 	}

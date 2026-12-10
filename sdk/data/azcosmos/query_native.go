@@ -30,8 +30,11 @@ func (c *Client) openQuery(ctx context.Context, req *queryRequest) (queryCursor,
 		return nil, setup, err
 	}
 	defer C.cosmos_container_ref_free(container)
-	request, release, status := buildNativeQueryRequest(req, req.options.Operation, container)
+	request, release, status, err := buildNativeQueryRequest(req, req.options.Operation, container)
 	defer release()
+	if err != nil {
+		return nil, setup, err
+	}
 	if status != 0 {
 		return nil, setup, statusError(status, nil, "building query")
 	}
@@ -95,20 +98,23 @@ func (result completionResult) queryPage(setup Response) (queryPage, error) {
 		result.nextContinuation, result.httpStatus == 0)
 }
 
-func buildNativeQueryRequest(req *queryRequest, options OperationOptions, container *C.cosmos_container_ref_t) (C.cosmos_operation_request_t, func(), C.cosmos_status_code_t) {
+func buildNativeQueryRequest(req *queryRequest, options OperationOptions, container *C.cosmos_container_ref_t) (C.cosmos_operation_request_t, func(), C.cosmos_status_code_t, error) {
 	request, freeFeed, status := buildNativeFeedRequest(req.partitionKey, req.fullContainer || req.rangeScope,
 		req.options.Feed, req.options.SessionToken, options, container)
 	if status == 0 && req.rangeScope {
-		freeRange, rangeStatus := setNativeFeedRange(&request, req.feedRange)
+		freeRange, rangeStatus, err := setNativeFeedRange(&request, req.feedRange)
 		releaseFeed := freeFeed
 		freeFeed = func() {
 			freeRange()
 			releaseFeed()
 		}
+		if err != nil {
+			return request, freeFeed, 0, err
+		}
 		status = rangeStatus
 	}
 	if status != 0 {
-		return request, freeFeed, status
+		return request, freeFeed, status, nil
 	}
 	request.kind = C.COSMOS_OPERATION_KIND_QUERY_ITEMS
 	body := C.CBytes(req.body)
@@ -126,7 +132,7 @@ func buildNativeQueryRequest(req *queryRequest, options OperationOptions, contai
 	}
 	request.populate_index_metrics = nativeOptionalBool(req.options.PopulateIndexMetrics)
 	request.populate_query_metrics = nativeOptionalBool(req.options.PopulateQueryMetrics)
-	return request, release, 0
+	return request, release, 0, nil
 }
 
 func buildNativeFeedRequest(partitionKey PartitionKey, fullContainer bool, feed FeedOptions, sessionToken SessionToken,
@@ -191,8 +197,11 @@ type nativeQueryOptions struct {
 }
 
 func inspectNativeFullQuery(req *queryRequest) (nativeQueryOptions, error) {
-	request, release, status := buildNativeQueryRequest(req, req.options.Operation, nil)
+	request, release, status, err := buildNativeQueryRequest(req, req.options.Operation, nil)
 	defer release()
+	if err != nil {
+		return nativeQueryOptions{}, err
+	}
 	if status != 0 {
 		return nativeQueryOptions{}, statusError(status, nil, "inspecting query")
 	}

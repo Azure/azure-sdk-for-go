@@ -25,8 +25,11 @@ func (c *Client) openChangeFeed(ctx context.Context, req *changeFeedRequest) (ch
 		return nil, setup, err
 	}
 	defer C.cosmos_container_ref_free(container)
-	request, release, status := buildNativeChangeFeedRequest(req, container)
+	request, release, status, err := buildNativeChangeFeedRequest(req, container)
 	defer release()
+	if err != nil {
+		return nil, setup, err
+	}
 	if status != 0 {
 		return nil, setup, statusError(status, nil, "building change feed")
 	}
@@ -37,17 +40,20 @@ func (c *Client) openChangeFeed(ctx context.Context, req *changeFeedRequest) (ch
 	return &nativeChangeFeedCursor{cursor}, setup, nil
 }
 
-func buildNativeChangeFeedRequest(req *changeFeedRequest, container *C.cosmos_container_ref_t) (C.cosmos_cursor_request_t, func(), C.cosmos_status_code_t) {
+func buildNativeChangeFeedRequest(req *changeFeedRequest, container *C.cosmos_container_ref_t) (C.cosmos_cursor_request_t, func(), C.cosmos_status_code_t, error) {
 	var request C.cosmos_cursor_request_t
 	C.cosmos_cursor_request_init(&request) //nolint:gocritic // dupSubExpr targets cgo-generated code.
 	common, freeCommon, status := buildNativeFeedRequest(req.partitionKey, req.fullContainer || req.rangeScope,
 		req.options.Feed, req.options.SessionToken, req.options.Operation, container)
 	if status == 0 && req.rangeScope {
-		freeRange, rangeStatus := setNativeFeedRange(&common, req.feedRange)
+		freeRange, rangeStatus, err := setNativeFeedRange(&common, req.feedRange)
 		releaseCommon := freeCommon
 		freeCommon = func() {
 			freeRange()
 			releaseCommon()
+		}
+		if err != nil {
+			return request, freeCommon, 0, err
 		}
 		status = rangeStatus
 	}
@@ -58,14 +64,14 @@ func buildNativeChangeFeedRequest(req *changeFeedRequest, container *C.cosmos_co
 	}
 	request.start_from = C.uint32_t(req.startFrom.kind)
 	if status != 0 || req.startFrom.kind != 3 {
-		return request, freeCommon, status
+		return request, freeCommon, status, nil
 	}
 	timestamp, allocation := toNativeString(req.startFrom.time.Format(time.RFC3339Nano))
 	request.start_time = timestamp
 	return request, func() {
 		C.free(allocation)
 		freeCommon()
-	}, 0
+	}, 0, nil
 }
 
 type nativeChangeFeedCursor struct {
@@ -144,8 +150,11 @@ type nativeChangeFeedOptions struct {
 }
 
 func inspectNativeFullChangeFeed(req *changeFeedRequest) (nativeChangeFeedOptions, error) {
-	request, release, status := buildNativeChangeFeedRequest(req, nil)
+	request, release, status, err := buildNativeChangeFeedRequest(req, nil)
 	defer release()
+	if err != nil {
+		return nativeChangeFeedOptions{}, err
+	}
 	if status != 0 {
 		return nativeChangeFeedOptions{}, statusError(status, nil, "inspecting change feed")
 	}

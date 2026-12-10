@@ -15,6 +15,7 @@ import (
 	"sync"
 	"testing"
 	"time"
+	"unsafe"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -59,6 +60,30 @@ func TestNativeFeedRangeForPartitionKeyUsesCachedDefinition(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestNativeFeedRangeAllocationFailure(t *testing.T) {
+	allocate := allocateNativeFeedRangeBounds
+	allocateNativeFeedRangeBounds = func() unsafe.Pointer { return nil }
+	t.Cleanup(func() { allocateNativeFeedRangeBounds = allocate })
+
+	feedRange, err := newFeedRange("20", "40")
+	require.NoError(t, err)
+	req, err := newQueryRequest(NewQuery("SELECT * FROM c"), NewFeedScopeForFeedRange(feedRange), nil)
+	require.NoError(t, err)
+
+	_, err = inspectNativePartitionScopedQuery(&req)
+	require.ErrorContains(t, err, "allocating native feed range bounds failed")
+	var cosmosErr *Error
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeClientError, cosmosErr.Code)
+
+	changeFeed, err := newChangeFeedRequest(NewFeedScopeForFeedRange(feedRange), NewChangeFeedStartFromBeginning(), nil)
+	require.NoError(t, err)
+	_, err = inspectNativePartitionScopedChangeFeed(&changeFeed)
+	require.ErrorContains(t, err, "allocating native feed range bounds failed")
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeClientError, cosmosErr.Code)
 }
 
 func TestNativeFeedRangeDiscoveryAndPartitionKeyOwnership(t *testing.T) {
@@ -350,7 +375,7 @@ func TestNativeScopedChangeFeedResumesWithTheSameRange(t *testing.T) {
 
 	before := len(service.observed())
 	fresh := service.container(t, "items")
-	resumed := fresh.NewChangeFeedPager(scope, NewChangeFeedStartFromNow(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
+	resumed := fresh.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
 	defer func() { require.NoError(t, resumed.Close()) }()
 	page, err = resumed.NextPage(t.Context())
 	require.NoError(t, err)

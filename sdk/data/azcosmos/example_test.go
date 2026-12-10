@@ -96,6 +96,7 @@ func ExampleContainerClient_NewChangeFeedPager_feedRanges() {
 	ctx := context.TODO()
 	discovered, err := container.GetFeedRanges(ctx, nil)
 	if err != nil {
+		closeClient()
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)
 	}
@@ -127,6 +128,7 @@ func ExampleContainerClient_NewChangeFeedPager_feedRanges() {
 	checkpoints := make(map[string]string)
 	for result := range completed {
 		if result.err != nil {
+			closeClient()
 			// TODO: Update the following line with your application specific error handling logic
 			log.Fatalf("ERROR: %s", result.err)
 		}

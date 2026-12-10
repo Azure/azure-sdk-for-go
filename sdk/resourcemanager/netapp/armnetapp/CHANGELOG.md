@@ -3,6 +3,7 @@
 ## 12.0.1 (2026-12-08)
 ### Other Changes
 
+- Upgraded to Microsoft.NetApp API version 2026-10-01.
 
 ## 12.1.0-beta.1 (2026-11-26)
 ### Features Added

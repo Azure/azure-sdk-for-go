@@ -1,5 +1,16 @@
 # Release History
 
+## 4.0.0 (2026-12-09)
+### Breaking Changes
+
+- Field `UserAssignedIdentityClientID` of struct `AzureFileVolume` has been removed
+
+### Features Added
+
+- Package API version: Microsoft.ContainerInstance to `2026-07-01`.
+- New field `UserManagedIdentityClientID` in struct `AzureFileVolume`
+
+
 ## 3.0.0 (2026-11-09)
 ### Breaking Changes
 

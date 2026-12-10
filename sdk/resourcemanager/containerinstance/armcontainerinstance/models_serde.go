@@ -106,7 +106,7 @@ func (a AzureFileVolume) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "storageAccountKey", a.StorageAccountKey)
 	populate(objectMap, "storageAccountKeyReference", a.StorageAccountKeyReference)
 	populate(objectMap, "storageAccountName", a.StorageAccountName)
-	populate(objectMap, "userAssignedIdentityClientId", a.UserAssignedIdentityClientID)
+	populate(objectMap, "userManagedIdentityClientId", a.UserManagedIdentityClientID)
 	return json.Marshal(objectMap)
 }
 
@@ -134,8 +134,8 @@ func (a *AzureFileVolume) UnmarshalJSON(data []byte) error {
 		case "storageAccountName":
 			err = unpopulate(val, "StorageAccountName", &a.StorageAccountName)
 			delete(rawMsg, key)
-		case "userAssignedIdentityClientId":
-			err = unpopulate(val, "UserAssignedIdentityClientID", &a.UserAssignedIdentityClientID)
+		case "userManagedIdentityClientId":
+			err = unpopulate(val, "UserManagedIdentityClientID", &a.UserManagedIdentityClientID)
 			delete(rawMsg, key)
 		}
 		if err != nil {

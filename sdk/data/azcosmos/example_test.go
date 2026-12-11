@@ -92,7 +92,6 @@ func ExampleFeedRange_scopedQuery() {
 // container, scope, mode and start it came from, so key the stored token by the range.
 func ExampleContainerClient_NewChangeFeedPager_feedRanges() {
 	container, closeClient := exampleContainer()
-	defer closeClient()
 	ctx := context.TODO()
 	discovered, err := container.GetFeedRanges(ctx, nil)
 	if err != nil {
@@ -135,6 +134,7 @@ func ExampleContainerClient_NewChangeFeedPager_feedRanges() {
 		// Replace this in-memory store with durable application storage.
 		checkpoints[result.feedRange.String()] = result.token
 	}
+	closeClient()
 }
 
 func ExampleContainerClient_NewChangeFeedPager() {

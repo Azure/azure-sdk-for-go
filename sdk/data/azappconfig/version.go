@@ -5,5 +5,5 @@ package azappconfig
 
 const (
 	moduleName    = "github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig"
-	moduleVersion = "v2.3.2"
+	moduleVersion = "v2.3.3-beta.1"
 )

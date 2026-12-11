@@ -157,6 +157,11 @@ const (
 	RequirementTypeAny RequirementType = generated.RequirementTypeAny
 )
 
+// PossibleRequirementTypeValues returns the possible values for the RequirementType const type.
+func PossibleRequirementTypeValues() []RequirementType {
+	return generated.PossibleRequirementTypeValues()
+}
+
 // StatusOverride overrides the enabled state of a feature flag when a variant is chosen.
 type StatusOverride = generated.StatusOverride
 
@@ -170,3 +175,8 @@ const (
 	// Force the feature flag to be disabled.
 	StatusOverrideDisabled StatusOverride = generated.StatusOverrideDisabled
 )
+
+// PossibleStatusOverrideValues returns the possible values for the StatusOverride const type.
+func PossibleStatusOverrideValues() []StatusOverride {
+	return generated.PossibleStatusOverrideValues()
+}

@@ -14,6 +14,9 @@ func unmarshalClientConnectionCountRuleClassification(rawMsg json.RawMessage) (C
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ClientConnectionCountRuleClassification
 	switch m["type"] {
 	case string(ClientConnectionCountRuleDiscriminatorThrottleByJwtCustomClaimRule):
@@ -57,6 +60,9 @@ func unmarshalClientTrafficControlRuleClassification(rawMsg json.RawMessage) (Cl
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ClientTrafficControlRuleClassification
 	switch m["type"] {

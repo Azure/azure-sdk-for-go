@@ -2,5 +2,16 @@
   "apiVersions": {
     "NewRelic.Observability": "2026-06-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "NewRelic.Observability",
+      "apiVersion": "2026-06-01",
+      "resourceTypes": [
+        "monitors",
+        "monitors/monitoredSubscriptions",
+        "monitors/tagRules"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

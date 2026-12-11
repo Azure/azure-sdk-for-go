@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/TriggerRestore_ALR_IaasVMRestoreRequest.json
-func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestoreRequest() {
+func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVmWithIaasVMRestoreRequest() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -55,7 +55,7 @@ func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestore
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/TriggerRestore_ALR_IaasVMRestoreRequest_DataDiskEncryption.json
-func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestoreRequestWithIdentityBasedRestoreDetailsAndPerDiskEncryptionSettings() {
+func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVmWithIaasVMRestoreRequestWithIdentityBasedRestoreDetailsAndPerDiskEncryptionSettings() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -119,7 +119,7 @@ func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestore
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/TriggerRestore_ALR_IaasVMRestoreRequest_DataDiskEncryption_SingleEntry.json
-func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestoreRequestWithIdentityBasedRestoreDetailsAndDataDiskEncryptionSettings() {
+func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVmWithIaasVMRestoreRequestWithIdentityBasedRestoreDetailsAndDataDiskEncryptionSettings() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -170,7 +170,7 @@ func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestore
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/TriggerRestore_ALR_IaasVMRestoreRequest_IdentityBasedRestoreDetails.json
-func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestoreRequestWithIdentityBasedRestoreDetails() {
+func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVmWithIaasVMRestoreRequestWithIdentityBasedRestoreDetails() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -214,7 +214,7 @@ func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestore
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/TriggerRestore_ALR_IaasVMRestoreWithRehydrationRequest.json
-func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVMWithIaasVMRestoreWithRehydrationRequest() {
+func ExampleRestoresClient_BeginTrigger_restoreToNewAzureIaasVmWithIaasVMRestoreWithRehydrationRequest() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

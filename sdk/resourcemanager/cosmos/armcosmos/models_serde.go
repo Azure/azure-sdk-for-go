@@ -2824,6 +2824,9 @@ func (d DataTransferServiceResourceProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "status", d.Status)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "serviceType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4550,6 +4553,9 @@ func (g GraphAPIComputeServiceResourceProperties) MarshalJSON() ([]byte, error) 
 	populate(objectMap, "status", g.Status)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "serviceType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6175,6 +6181,9 @@ func (m MaterializedViewsBuilderServiceResourceProperties) MarshalJSON() ([]byte
 	populate(objectMap, "status", m.Status)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "serviceType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11391,6 +11400,9 @@ func (s SQLDedicatedGatewayServiceResourceProperties) MarshalJSON() ([]byte, err
 	populate(objectMap, "status", s.Status)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "serviceType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}

@@ -90,7 +90,7 @@ func ExampleLocalUsersClient_CreateOrUpdate_createLocalUser() {
 }
 
 // Generated from example definition: 2026-09-01/LocalUserCreateNFSv3Enabled.json
-func ExampleLocalUsersClient_CreateOrUpdate_createNfSv3EnabledLocalUser() {
+func ExampleLocalUsersClient_CreateOrUpdate_createNFSv3EnabledLocalUser() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -402,7 +402,7 @@ func ExampleLocalUsersClient_NewListPager_listLocalUsers() {
 }
 
 // Generated from example definition: 2026-09-01/LocalUsersListNFSv3Enabled.json
-func ExampleLocalUsersClient_NewListPager_listNfSv3EnabledLocalUsers() {
+func ExampleLocalUsersClient_NewListPager_listNFSv3EnabledLocalUsers() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

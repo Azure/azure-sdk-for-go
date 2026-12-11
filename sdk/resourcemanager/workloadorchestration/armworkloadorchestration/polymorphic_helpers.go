@@ -14,6 +14,9 @@ func unmarshalJobParameterBaseClassification(rawMsg json.RawMessage) (JobParamet
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b JobParameterBaseClassification
 	switch m["jobType"] {
 	case string(JobTypeDeploy):
@@ -34,6 +37,9 @@ func unmarshalJobStepStatisticsBaseClassification(rawMsg json.RawMessage) (JobSt
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b JobStepStatisticsBaseClassification
 	switch m["statisticsType"] {

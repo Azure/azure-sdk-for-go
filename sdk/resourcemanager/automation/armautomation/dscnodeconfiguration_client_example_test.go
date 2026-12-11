@@ -114,7 +114,7 @@ func ExampleDscNodeConfigurationClient_Get() {
 }
 
 // Generated from example definition: 2024-10-23/listDscNodeConfigurations.json
-func ExampleDscNodeConfigurationClient_NewListByAutomationAccountPager_listDscNodeConfigurationsByAutomationAccount() {
+func ExampleDscNodeConfigurationClient_NewListByAutomationAccountPager_listDSCNodeConfigurationsByAutomationAccount() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -173,7 +173,7 @@ func ExampleDscNodeConfigurationClient_NewListByAutomationAccountPager_listDscNo
 }
 
 // Generated from example definition: 2024-10-23/listPagedDscNodeConfigurationsWithNameFilter.json
-func ExampleDscNodeConfigurationClient_NewListByAutomationAccountPager_listPagedDscNodeConfigurationsByAutomationAccountWithNameFilter() {
+func ExampleDscNodeConfigurationClient_NewListByAutomationAccountPager_listPagedDSCNodeConfigurationsByAutomationAccountWithNameFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -235,7 +235,7 @@ func ExampleDscNodeConfigurationClient_NewListByAutomationAccountPager_listPaged
 }
 
 // Generated from example definition: 2024-10-23/listPagedDscNodeConfigurationsWithNoFilter.json
-func ExampleDscNodeConfigurationClient_NewListByAutomationAccountPager_listPagedDscNodeConfigurationsByAutomationAccountWithNoFilter() {
+func ExampleDscNodeConfigurationClient_NewListByAutomationAccountPager_listPagedDSCNodeConfigurationsByAutomationAccountWithNoFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

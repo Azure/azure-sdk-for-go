@@ -126,7 +126,7 @@ func ExampleMaintenanceEventsClient_Get() {
 }
 
 // Generated from example definition: 2026-10-01-preview/MaintenanceEvents_List.json
-func ExampleMaintenanceEventsClient_NewListPager_listMaintenanceEventsForAHorizonDbPool() {
+func ExampleMaintenanceEventsClient_NewListPager_listMaintenanceEventsForAHorizonDBPool() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -193,7 +193,7 @@ func ExampleMaintenanceEventsClient_NewListPager_listMaintenanceEventsForAHorizo
 }
 
 // Generated from example definition: 2026-10-01-preview/MaintenanceEvents_ListWithFilter.json
-func ExampleMaintenanceEventsClient_NewListPager_listUpcomingMaintenanceEventsForAHorizonDbPool() {
+func ExampleMaintenanceEventsClient_NewListPager_listUpcomingMaintenanceEventsForAHorizonDBPool() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

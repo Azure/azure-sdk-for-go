@@ -31,7 +31,7 @@ type ExternalSVMsServer struct {
 
 	// BeginUpdate is the fake for method ExternalSVMsClient.BeginUpdate
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
-	BeginUpdate func(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties armnetapp.ExternalSvmTagsUpdate, options *armnetapp.ExternalSVMsClientBeginUpdateOptions) (resp azfake.PollerResponder[armnetapp.ExternalSVMsClientUpdateResponse], errResp azfake.ErrorResponder)
+	BeginUpdate func(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties armnetapp.ExternalSVMTagsUpdate, options *armnetapp.ExternalSVMsClientBeginUpdateOptions) (resp azfake.PollerResponder[armnetapp.ExternalSVMsClientUpdateResponse], errResp azfake.ErrorResponder)
 
 	// Get is the fake for method ExternalSVMsClient.Get
 	// HTTP status codes to indicate success: http.StatusOK
@@ -81,8 +81,8 @@ func (e *ExternalSVMsServerTransport) dispatchToMethodFake(req *http.Request, me
 	go func() {
 		var intercepted bool
 		var res result
-		if externalSvMSServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = externalSvMSServerTransportInterceptor.Do(req)
+		if externalSVMsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = externalSVMsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -224,7 +224,7 @@ func (e *ExternalSVMsServerTransport) dispatchBeginUpdate(req *http.Request) (*h
 		if len(matches) < 5 {
 			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 		}
-		body, err := server.UnmarshalRequestAsJSON[armnetapp.ExternalSvmTagsUpdate](req)
+		body, err := server.UnmarshalRequestAsJSON[armnetapp.ExternalSVMTagsUpdate](req)
 		if err != nil {
 			return nil, err
 		}
@@ -343,7 +343,7 @@ func (e *ExternalSVMsServerTransport) dispatchNewListByParentPager(req *http.Req
 }
 
 // set this to conditionally intercept incoming requests to ExternalSVMsServerTransport
-var externalSvMSServerTransportInterceptor interface {
+var externalSVMsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

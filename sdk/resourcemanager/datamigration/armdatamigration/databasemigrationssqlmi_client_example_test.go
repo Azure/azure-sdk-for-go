@@ -362,7 +362,7 @@ func ExampleDatabaseMigrationsSQLMiClient_BeginDelete() {
 }
 
 // Generated from example definition: 2025-09-01-preview/SqlMiGetDatabaseMigration.json
-func ExampleDatabaseMigrationsSQLMiClient_Get_getSqlMiDatabaseMigrationWithoutTheExpandParameter() {
+func ExampleDatabaseMigrationsSQLMiClient_Get_getSqlMIDatabaseMigrationWithoutTheExpandParameter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -407,7 +407,7 @@ func ExampleDatabaseMigrationsSQLMiClient_Get_getSqlMiDatabaseMigrationWithoutTh
 }
 
 // Generated from example definition: 2025-09-01-preview/SqlMiGetDatabaseMigrationExpanded.json
-func ExampleDatabaseMigrationsSQLMiClient_Get_getSqlMiDatabaseMigrationWithTheExpandParameter() {
+func ExampleDatabaseMigrationsSQLMiClient_Get_getSqlMIDatabaseMigrationWithTheExpandParameter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

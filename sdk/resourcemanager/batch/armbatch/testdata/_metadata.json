@@ -2,5 +2,21 @@
   "apiVersions": {
     "Microsoft.Batch": "2025-06-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Batch",
+      "apiVersion": "2025-06-01",
+      "resourceTypes": [
+        "batchAccounts",
+        "batchAccounts/applications",
+        "batchAccounts/applications/versions",
+        "batchAccounts/detectors",
+        "batchAccounts/networkSecurityPerimeterConfigurations",
+        "batchAccounts/pools",
+        "batchAccounts/privateEndpointConnections",
+        "batchAccounts/privateLinkResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

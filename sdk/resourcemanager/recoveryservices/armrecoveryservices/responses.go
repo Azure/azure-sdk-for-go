@@ -42,7 +42,7 @@ type DeletedVaultsClientUndeleteResponse struct {
 // OperationsClientGetOperationResultResponse contains the response from method OperationsClient.GetOperationResult.
 type OperationsClientGetOperationResultResponse struct {
 	// Resource information, as returned by the resource provider.
-	Vault
+	Vault *Vault
 }
 
 // OperationsClientListResponse contains the response from method OperationsClient.NewListPager.

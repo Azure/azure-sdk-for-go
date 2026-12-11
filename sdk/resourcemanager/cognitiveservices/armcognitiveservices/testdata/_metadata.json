@@ -2,5 +2,55 @@
   "apiVersions": {
     "Microsoft.CognitiveServices": "2026-11-15-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.CognitiveServices",
+      "apiVersion": "2026-11-15-preview",
+      "resourceTypes": [
+        "accounts",
+        "accounts/adapterDeployments",
+        "accounts/arcDeployments",
+        "accounts/attachedAksClusters",
+        "accounts/capabilityHosts",
+        "accounts/commitmentPlans",
+        "accounts/computes",
+        "accounts/connections",
+        "accounts/costControls",
+        "accounts/defenderForAISettings",
+        "accounts/deployments",
+        "accounts/encryptionScopes",
+        "accounts/managedComputeDeployments",
+        "accounts/managedNetworks",
+        "accounts/managedNetworks/outboundRules",
+        "accounts/networkSecurityPerimeterConfigurations",
+        "accounts/privateEndpointConnections",
+        "accounts/projects",
+        "accounts/projects/applications",
+        "accounts/projects/applications/agentDeployments",
+        "accounts/projects/capabilityHosts",
+        "accounts/projects/connections",
+        "accounts/projects/costControls",
+        "accounts/projects/workbenches",
+        "accounts/raiBindings",
+        "accounts/raiBlocklists",
+        "accounts/raiBlocklists/raiBlocklistItems",
+        "accounts/raiPolicies",
+        "accounts/raiRegos",
+        "accounts/raiToolLabels",
+        "accounts/raitopics",
+        "accounts/testRaiExternalSafetyProvider",
+        "commitmentPlans",
+        "commitmentPlans/accountAssociations",
+        "locations",
+        "locations/computeOperations",
+        "locations/raiContentFilters",
+        "locations/resourceGroups",
+        "locations/resourceGroups/deletedAccounts",
+        "quotaTiers",
+        "raiExternalSafetyProviders",
+        "raiPolicy"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

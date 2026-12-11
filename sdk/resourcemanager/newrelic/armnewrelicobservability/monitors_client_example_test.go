@@ -1315,7 +1315,7 @@ func ExampleMonitorsClient_SwitchBilling_monitorsSwitchBillingMaximumSetGen() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armnewrelicobservability.MonitorsClientSwitchBillingResponse{
-	// 	NewRelicMonitorResource: armnewrelicobservability.NewRelicMonitorResource{
+	// 	NewRelicMonitorResource: &armnewrelicobservability.NewRelicMonitorResource{
 	// 		Name: to.Ptr("fteaqmtwspcfgyopqzrepiqu"),
 	// 		Type: to.Ptr("hdj"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/NewRelic.Observability/monitors/myMonitor"),
@@ -1406,7 +1406,7 @@ func ExampleMonitorsClient_SwitchBilling_monitorsSwitchBillingMinimumSetGen() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armnewrelicobservability.MonitorsClientSwitchBillingResponse{
-	// 	NewRelicMonitorResource: armnewrelicobservability.NewRelicMonitorResource{
+	// 	NewRelicMonitorResource: &armnewrelicobservability.NewRelicMonitorResource{
 	// 		Name: to.Ptr("fteaqmtwspcfgyopqzrepiqu"),
 	// 		Type: to.Ptr("hdj"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/NewRelic.Observability/monitors/myMonitor"),
@@ -1477,7 +1477,7 @@ func ExampleMonitorsClient_SwitchBilling_monitorsSwitchBillingMinimumSetGen() {
 }
 
 // Generated from example definition: 2026-06-01/Monitors_VmHostPayload_MaximumSet_Gen.json
-func ExampleMonitorsClient_VMHostPayload_monitorsVMHostPayloadMaximumSetGen() {
+func ExampleMonitorsClient_VMHostPayload_monitorsVmHostPayloadMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1502,7 +1502,7 @@ func ExampleMonitorsClient_VMHostPayload_monitorsVMHostPayloadMaximumSetGen() {
 }
 
 // Generated from example definition: 2026-06-01/Monitors_VmHostPayload_MinimumSet_Gen.json
-func ExampleMonitorsClient_VMHostPayload_monitorsVMHostPayloadMinimumSetGen() {
+func ExampleMonitorsClient_VMHostPayload_monitorsVmHostPayloadMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

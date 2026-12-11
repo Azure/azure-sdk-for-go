@@ -58,8 +58,8 @@ func (c *CreateAndAssociatePLFilterServerTransport) dispatchToMethodFake(req *ht
 	go func() {
 		var intercepted bool
 		var res result
-		if createAndAssociatePlFilterServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = createAndAssociatePlFilterServerTransportInterceptor.Do(req)
+		if createAndAssociatePLFilterServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = createAndAssociatePLFilterServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -138,7 +138,7 @@ func (c *CreateAndAssociatePLFilterServerTransport) dispatchBeginCreate(req *htt
 }
 
 // set this to conditionally intercept incoming requests to CreateAndAssociatePLFilterServerTransport
-var createAndAssociatePlFilterServerTransportInterceptor interface {
+var createAndAssociatePLFilterServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

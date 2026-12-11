@@ -27,7 +27,7 @@ func ExampleProtectedItemClient_BeginCreate() {
 		Properties: &armrecoveryservicesdatareplication.ProtectedItemModelProperties{
 			PolicyName:               to.Ptr("tjoeiynplt"),
 			ReplicationExtensionName: to.Ptr("jwxdo"),
-			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIProtectedItemModelCustomProperties{
+			CustomProperties: &armrecoveryservicesdatareplication.ProtectedItemModelCustomProperties{
 				InstanceType: to.Ptr("ProtectedItemModelCustomProperties"),
 			},
 		},
@@ -140,7 +140,7 @@ func ExampleProtectedItemClient_BeginCreate() {
 	// 					Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 	// 				},
 	// 			},
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIProtectedItemModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.ProtectedItemModelCustomProperties{
 	// 				InstanceType: to.Ptr("ProtectedItemModelCustomProperties"),
 	// 			},
 	// 		},
@@ -194,7 +194,7 @@ func ExampleProtectedItemClient_BeginPlannedFailover() {
 	}
 	poller, err := clientFactory.NewProtectedItemClient().BeginPlannedFailover(ctx, "rgrecoveryservicesdatareplication", "4", "d", armrecoveryservicesdatareplication.PlannedFailoverModel{
 		Properties: &armrecoveryservicesdatareplication.PlannedFailoverModelProperties{
-			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIPlannedFailoverModelCustomProperties{
+			CustomProperties: &armrecoveryservicesdatareplication.PlannedFailoverModelCustomProperties{
 				InstanceType: to.Ptr("PlannedFailoverModelCustomProperties"),
 			},
 		},
@@ -212,7 +212,7 @@ func ExampleProtectedItemClient_BeginPlannedFailover() {
 	// res = armrecoveryservicesdatareplication.ProtectedItemClientPlannedFailoverResponse{
 	// 	PlannedFailoverModel: armrecoveryservicesdatareplication.PlannedFailoverModel{
 	// 		Properties: &armrecoveryservicesdatareplication.PlannedFailoverModelProperties{
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIPlannedFailoverModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.PlannedFailoverModelCustomProperties{
 	// 				InstanceType: to.Ptr("PlannedFailoverModelCustomProperties"),
 	// 			},
 	// 		},
@@ -233,7 +233,7 @@ func ExampleProtectedItemClient_BeginUpdate() {
 	}
 	poller, err := clientFactory.NewProtectedItemClient().BeginUpdate(ctx, "rgswagger_2024-09-01", "4", "d", armrecoveryservicesdatareplication.ProtectedItemModelUpdate{
 		Properties: &armrecoveryservicesdatareplication.ProtectedItemModelPropertiesUpdate{
-			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIProtectedItemModelCustomPropertiesUpdate{
+			CustomProperties: &armrecoveryservicesdatareplication.ProtectedItemModelCustomPropertiesUpdate{
 				InstanceType: to.Ptr("ProtectedItemModelCustomPropertiesUpdate"),
 			},
 		},
@@ -253,7 +253,7 @@ func ExampleProtectedItemClient_BeginUpdate() {
 	// 		Properties: &armrecoveryservicesdatareplication.ProtectedItemModelProperties{
 	// 			PolicyName: to.Ptr("tjoeiynplt"),
 	// 			ReplicationExtensionName: to.Ptr("jwxdo"),
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIProtectedItemModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.ProtectedItemModelCustomProperties{
 	// 				InstanceType: to.Ptr("ProtectedItemModelCustomProperties"),
 	// 			},
 	// 			CorrelationID: to.Ptr("mvxvtcqwgp"),
@@ -481,7 +481,7 @@ func ExampleProtectedItemClient_Get() {
 	// 					Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 	// 				},
 	// 			},
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIProtectedItemModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.ProtectedItemModelCustomProperties{
 	// 				InstanceType: to.Ptr("ProtectedItemModelCustomProperties"),
 	// 			},
 	// 		},
@@ -622,7 +622,7 @@ func ExampleProtectedItemClient_NewListPager() {
 		// 							Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 		// 						},
 		// 					},
-		// 					CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIProtectedItemModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.ProtectedItemModelCustomProperties{
 		// 						InstanceType: to.Ptr("ProtectedItemModelCustomProperties"),
 		// 					},
 		// 				},

@@ -14,6 +14,9 @@ func unmarshalBackupPolicyClassification(rawMsg json.RawMessage) (BackupPolicyCl
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BackupPolicyClassification
 	switch m["type"] {
 	case string(BackupPolicyTypeContinuous):
@@ -36,6 +39,9 @@ func unmarshalServiceResourceCreateUpdatePropertiesClassification(rawMsg json.Ra
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ServiceResourceCreateUpdatePropertiesClassification
 	switch m["serviceType"] {
@@ -63,6 +69,9 @@ func unmarshalServiceResourcePropertiesClassification(rawMsg json.RawMessage) (S
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ServiceResourcePropertiesClassification
 	switch m["serviceType"] {

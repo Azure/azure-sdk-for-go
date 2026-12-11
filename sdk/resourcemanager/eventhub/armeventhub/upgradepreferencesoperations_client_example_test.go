@@ -157,7 +157,7 @@ func ExampleUpgradePreferencesOperationsClient_UpgradeNow() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armeventhub.UpgradePreferencesOperationsClientUpgradeNowResponse{
-	// 	UpgradePreferences: armeventhub.UpgradePreferences{
+	// 	UpgradePreferences: &armeventhub.UpgradePreferences{
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.EventHub/clusters/contoso-cluster/upgradePreferences/default"),
 	// 		Name: to.Ptr("default"),
 	// 		Properties: &armeventhub.UpgradePreferencesProperties{

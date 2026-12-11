@@ -34,7 +34,7 @@ func ExampleRaiPoliciesClient_BeginDelete_deleteRaiPolicy() {
 }
 
 // Generated from example definition: 2026-11-15-preview/DeleteRaiPolicyAcs.json
-func ExampleRaiPoliciesClient_BeginDelete_deleteAnAcsPolicy() {
+func ExampleRaiPoliciesClient_BeginDelete_deleteAnACSPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -255,7 +255,7 @@ func ExampleRaiPoliciesClient_CreateOrUpdate_putRaiPolicy() {
 }
 
 // Generated from example definition: 2026-11-15-preview/PutRaiPolicyAcs.json
-func ExampleRaiPoliciesClient_CreateOrUpdate_createAnAcsPolicyWithOptionalPolicyDependencies() {
+func ExampleRaiPoliciesClient_CreateOrUpdate_createAnACSPolicyWithOptionalPolicyDependencies() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -492,7 +492,7 @@ func ExampleRaiPoliciesClient_CreateOrUpdate_createAnAcsPolicyWithOptionalPolicy
 }
 
 // Generated from example definition: 2026-11-15-preview/PutRaiPolicyAcsWithAnnotationsAndEgress.json
-func ExampleRaiPoliciesClient_CreateOrUpdate_createAnAcsPolicyWithOptionalAnnotationsAndAnEgressCompanion() {
+func ExampleRaiPoliciesClient_CreateOrUpdate_createAnACSPolicyWithOptionalAnnotationsAndAnEgressCompanion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -799,7 +799,7 @@ func ExampleRaiPoliciesClient_CreateOrUpdate_createAnAcsPolicyWithOptionalAnnota
 }
 
 // Generated from example definition: 2026-11-15-preview/PutRaiPolicyAcsWithoutTools.json
-func ExampleRaiPoliciesClient_CreateOrUpdate_createAnAcsPolicyWithoutAToolCatalog() {
+func ExampleRaiPoliciesClient_CreateOrUpdate_createAnACSPolicyWithoutAToolCatalog() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1048,7 +1048,7 @@ func ExampleRaiPoliciesClient_CreateOrUpdate_putRaiPolicyWithEgress() {
 }
 
 // Generated from example definition: 2026-11-15-preview/UpdateRaiPolicyAcs.json
-func ExampleRaiPoliciesClient_CreateOrUpdate_replaceAnAcsPolicyConditionally() {
+func ExampleRaiPoliciesClient_CreateOrUpdate_replaceAnACSPolicyConditionally() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1372,7 +1372,7 @@ func ExampleRaiPoliciesClient_Get_getRaiPolicy() {
 }
 
 // Generated from example definition: 2026-11-15-preview/GetRaiPolicyAcs.json
-func ExampleRaiPoliciesClient_Get_getAnAcsPolicy() {
+func ExampleRaiPoliciesClient_Get_getAnACSPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1504,7 +1504,7 @@ func ExampleRaiPoliciesClient_Get_getAnAcsPolicy() {
 }
 
 // Generated from example definition: 2026-11-15-preview/GetRaiPolicyAcsWithAnnotationsAndEgress.json
-func ExampleRaiPoliciesClient_Get_getAnAcsPolicyWithOptionalAnnotationsAndAnEgressCompanion() {
+func ExampleRaiPoliciesClient_Get_getAnACSPolicyWithOptionalAnnotationsAndAnEgressCompanion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1792,7 +1792,7 @@ func ExampleRaiPoliciesClient_NewListPager_listRaiPolicies() {
 }
 
 // Generated from example definition: 2026-11-15-preview/ListRaiPoliciesAcsWithAnnotationsAndEgress.json
-func ExampleRaiPoliciesClient_NewListPager_listAcsPoliciesWithOptionalAnnotationsAndEgressCompanions() {
+func ExampleRaiPoliciesClient_NewListPager_listACSPoliciesWithOptionalAnnotationsAndEgressCompanions() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

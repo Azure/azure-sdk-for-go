@@ -815,7 +815,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAddi
 }
 
 // Generated from example definition: 2026-05-01/AzureFirewallPutWithAfcConfiguration.json
-func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAfcControlPlane() {
+func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAFCControlPlane() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -908,7 +908,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAfcC
 }
 
 // Generated from example definition: 2026-05-01/AzureFirewallPutWithAiSecurityAddOn.json
-func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAiSecurityAddOn() {
+func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAISecurityAddOn() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -999,7 +999,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAiSe
 }
 
 // Generated from example definition: 2026-05-01/AzureFirewallPutWithIpGroups.json
-func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithIPGroups() {
+func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithIpGroups() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1712,7 +1712,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithMana
 }
 
 // Generated from example definition: 2026-05-01/AzureFirewallPutWithTcpIdleTimeout.json
-func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithTcpIdleTimeout() {
+func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithTCPIdleTimeout() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2786,7 +2786,7 @@ func ExampleAzureFirewallsClient_Get_getAzureFirewallWithAdditionalProperties() 
 }
 
 // Generated from example definition: 2026-05-01/AzureFirewallGetWithAfcConfiguration.json
-func ExampleAzureFirewallsClient_Get_getAzureFirewallWithAfcControlPlane() {
+func ExampleAzureFirewallsClient_Get_getAzureFirewallWithAFCControlPlane() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2848,7 +2848,7 @@ func ExampleAzureFirewallsClient_Get_getAzureFirewallWithAfcControlPlane() {
 }
 
 // Generated from example definition: 2026-05-01/AzureFirewallGetWithIpGroups.json
-func ExampleAzureFirewallsClient_Get_getAzureFirewallWithIPGroups() {
+func ExampleAzureFirewallsClient_Get_getAzureFirewallWithIpGroups() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

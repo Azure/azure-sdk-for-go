@@ -85,7 +85,7 @@ func ExampleExternalSVMsClient_BeginUpdate() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewExternalSVMsClient().BeginUpdate(ctx, "contosoNetAppRg", "contoso-external-cluster", "contoso-svm", armnetapp.ExternalSvmTagsUpdate{
+	poller, err := clientFactory.NewExternalSVMsClient().BeginUpdate(ctx, "contosoNetAppRg", "contoso-external-cluster", "contoso-svm", armnetapp.ExternalSVMTagsUpdate{
 		Tags: map[string]*string{
 			"environment": to.Ptr("production"),
 		},
@@ -178,7 +178,7 @@ func ExampleExternalSVMsClient_NewListByParentPager() {
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armnetapp.ExternalSVMsClientListByParentResponse{
-		// 	ExternalSvmListResult: armnetapp.ExternalSvmListResult{
+		// 	ExternalSVMListResult: armnetapp.ExternalSVMListResult{
 		// 		Value: []*armnetapp.ExternalSVM{
 		// 			{
 		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contosoNetAppRg/providers/Microsoft.NetApp/externalClusters/contoso-external-cluster/externalSvms/contoso-svm"),

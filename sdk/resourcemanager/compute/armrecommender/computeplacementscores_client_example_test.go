@@ -136,7 +136,7 @@ func ExampleComputePlacementScoresClient_Post_returnsComputeVMPlacementScoresFor
 }
 
 // Generated from example definition: 2026-10-05-preview/GenerateComputePlacementScoresWithoutDesiredLocation.json
-func ExampleComputePlacementScoresClient_Post_returnsComputeVMPlacementScoresUsingTheRequestUriLocationAsTheDesiredLocationWhenDesiredLocationsIsNotSpecified() {
+func ExampleComputePlacementScoresClient_Post_returnsComputeVMPlacementScoresUsingTheRequestURILocationAsTheDesiredLocationWhenDesiredLocationsIsNotSpecified() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -99,7 +99,7 @@ func ExampleRoutingRulesClient_CreateOrUpdate_createAnRoutingRule() {
 }
 
 // Generated from example definition: 2026-05-01/NetworkManagerRoutingRulePutEcmp.json
-func ExampleRoutingRulesClient_CreateOrUpdate_createAnEcmpRoutingRule() {
+func ExampleRoutingRulesClient_CreateOrUpdate_createAnECMPRoutingRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -2,5 +2,18 @@
   "apiVersions": {
     "Microsoft.Databricks": "2026-01-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Databricks",
+      "apiVersion": "2026-01-01",
+      "resourceTypes": [
+        "accessConnectors",
+        "workspaces",
+        "workspaces/privateEndpointConnections",
+        "workspaces/privateLinkResources",
+        "workspaces/virtualNetworkPeerings"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

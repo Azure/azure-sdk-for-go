@@ -191,7 +191,7 @@ func (client *SVMPeersClient) listByParentHandleResponse(resp *http.Response, su
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.SvmPeerListResult); err != nil {
+	if err := runtime.UnmarshalAsJSON(resp, &result.SVMPeerListResult); err != nil {
 		return SVMPeersClientListByParentResponse{}, err
 	}
 	return result, nil

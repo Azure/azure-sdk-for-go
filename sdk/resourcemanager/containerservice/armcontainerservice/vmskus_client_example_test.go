@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-09-02-preview/ListAvailableContainerServiceVmSkus.json
-func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSkUsForALocation() {
+func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSKUsForALocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -211,7 +211,7 @@ func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSkUsFor
 }
 
 // Generated from example definition: 2026-09-02-preview/ListAvailableContainerServiceVmSkusWithExtendedLocations.json
-func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSkUsWithExtendedLocationInformation() {
+func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSKUsWithExtendedLocationInformation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

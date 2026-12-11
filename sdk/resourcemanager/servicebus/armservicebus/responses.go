@@ -190,7 +190,7 @@ type NamespacesClientRegenerateKeysResponse struct {
 // NamespacesClientUpdateResponse contains the response from method NamespacesClient.Update.
 type NamespacesClientUpdateResponse struct {
 	// Description of a namespace resource.
-	SBNamespace
+	SBNamespace *SBNamespace
 }
 
 // NetworkSecurityPerimeterConfigurationClientListResponse contains the response from method NetworkSecurityPerimeterConfigurationClient.NewListPager.

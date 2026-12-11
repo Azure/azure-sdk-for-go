@@ -172,7 +172,7 @@ func ExampleServersClient_BeginImportDatabase_importsToANewDatabase() {
 }
 
 // Generated from example definition: 2026-08-01-preview/ImportNewDatabaseWithManagedIdentity.json
-func ExampleServersClient_BeginImportDatabase_importsToANewDatabaseUsingManagedIdentityForTheSqlServerAndStorageAccount() {
+func ExampleServersClient_BeginImportDatabase_importsToANewDatabaseUsingManagedIdentityForTheSQLServerAndStorageAccount() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -220,7 +220,7 @@ func ExampleServersClient_BeginImportDatabase_importsToANewDatabaseUsingManagedI
 }
 
 // Generated from example definition: 2026-08-01-preview/ImportNewDatabaseWithNetworkIsolation.json
-func ExampleServersClient_BeginImportDatabase_importsToANewDatabaseUsingPrivateLinkForTheSqlServerAndStorageAccount() {
+func ExampleServersClient_BeginImportDatabase_importsToANewDatabaseUsingPrivateLinkForTheSQLServerAndStorageAccount() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

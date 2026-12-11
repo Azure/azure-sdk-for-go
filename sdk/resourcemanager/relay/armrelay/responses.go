@@ -275,7 +275,7 @@ type WCFRelaysClientGetAuthorizationRuleResponse struct {
 // WCFRelaysClientGetResponse contains the response from method WCFRelaysClient.Get.
 type WCFRelaysClientGetResponse struct {
 	// Description of the WCF relay resource.
-	WcfRelay
+	WcfRelay *WcfRelay
 }
 
 // WCFRelaysClientListAuthorizationRulesResponse contains the response from method WCFRelaysClient.NewListAuthorizationRulesPager.

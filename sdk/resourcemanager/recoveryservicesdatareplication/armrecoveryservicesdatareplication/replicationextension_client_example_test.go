@@ -25,7 +25,7 @@ func ExampleReplicationExtensionClient_BeginCreate() {
 	}
 	poller, err := clientFactory.NewReplicationExtensionClient().BeginCreate(ctx, "rgrecoveryservicesdatareplication", "4", "g16yjJ", armrecoveryservicesdatareplication.ReplicationExtensionModel{
 		Properties: &armrecoveryservicesdatareplication.ReplicationExtensionModelProperties{
-			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIReplicationExtensionModelCustomProperties{
+			CustomProperties: &armrecoveryservicesdatareplication.ReplicationExtensionModelCustomProperties{
 				InstanceType: to.Ptr("ReplicationExtensionModelCustomProperties"),
 			},
 		},
@@ -44,7 +44,7 @@ func ExampleReplicationExtensionClient_BeginCreate() {
 	// 	ReplicationExtensionModel: armrecoveryservicesdatareplication.ReplicationExtensionModel{
 	// 		Properties: &armrecoveryservicesdatareplication.ReplicationExtensionModelProperties{
 	// 			ProvisioningState: to.Ptr(armrecoveryservicesdatareplication.ProvisioningStateCanceled),
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIReplicationExtensionModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.ReplicationExtensionModelCustomProperties{
 	// 				InstanceType: to.Ptr("ReplicationExtensionModelCustomProperties"),
 	// 			},
 	// 		},
@@ -106,7 +106,7 @@ func ExampleReplicationExtensionClient_Get() {
 	// 	ReplicationExtensionModel: armrecoveryservicesdatareplication.ReplicationExtensionModel{
 	// 		Properties: &armrecoveryservicesdatareplication.ReplicationExtensionModelProperties{
 	// 			ProvisioningState: to.Ptr(armrecoveryservicesdatareplication.ProvisioningStateCanceled),
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIReplicationExtensionModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.ReplicationExtensionModelCustomProperties{
 	// 				InstanceType: to.Ptr("ReplicationExtensionModelCustomProperties"),
 	// 			},
 	// 		},
@@ -153,7 +153,7 @@ func ExampleReplicationExtensionClient_NewListPager() {
 		// 			{
 		// 				Properties: &armrecoveryservicesdatareplication.ReplicationExtensionModelProperties{
 		// 					ProvisioningState: to.Ptr(armrecoveryservicesdatareplication.ProvisioningStateCanceled),
-		// 					CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIReplicationExtensionModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.ReplicationExtensionModelCustomProperties{
 		// 						InstanceType: to.Ptr("ReplicationExtensionModelCustomProperties"),
 		// 					},
 		// 				},

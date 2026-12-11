@@ -142,7 +142,7 @@ type MonitorsClientResubscribeResponse struct {
 // MonitorsClientSwitchBillingResponse contains the response from method MonitorsClient.SwitchBilling.
 type MonitorsClientSwitchBillingResponse struct {
 	// A Monitor Resource by NewRelic
-	NewRelicMonitorResource
+	NewRelicMonitorResource *NewRelicMonitorResource
 
 	// The Retry-After header can indicate how long the client should wait before polling the operation status.
 	RetryAfter *int32

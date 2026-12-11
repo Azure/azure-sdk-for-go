@@ -46,7 +46,7 @@ func ExampleManagedEnvironmentsStoragesClient_CreateOrUpdate_createOrUpdateEnvir
 }
 
 // Generated from example definition: 2026-07-01/ManagedEnvironmentsStorages_CreateOrUpdate_NfsAzureFile.json
-func ExampleManagedEnvironmentsStoragesClient_CreateOrUpdate_createOrUpdateEnvironmentsStorageForNfsAzureFile() {
+func ExampleManagedEnvironmentsStoragesClient_CreateOrUpdate_createOrUpdateEnvironmentsStorageForNFSAzureFile() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -148,7 +148,7 @@ func ExampleManagedEnvironmentsStoragesClient_Get_getAEnvironmentsStorage() {
 }
 
 // Generated from example definition: 2026-07-01/ManagedEnvironmentsStorages_Get_NfsAzureFile.json
-func ExampleManagedEnvironmentsStoragesClient_Get_getAEnvironmentsStorageForNfsAzureFile() {
+func ExampleManagedEnvironmentsStoragesClient_Get_getAEnvironmentsStorageForNFSAzureFile() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

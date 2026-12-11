@@ -2554,6 +2554,15 @@ type ExternalSVM struct {
 	Type *string
 }
 
+// ExternalSVMListResult - The response of a ExternalSvm list operation.
+type ExternalSVMListResult struct {
+	// REQUIRED; The ExternalSvm items on this page
+	Value []*ExternalSVM
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // ExternalSVMProperties - External SVM properties
 type ExternalSVMProperties struct {
 	// REQUIRED; Name of the external ONTAP SVM (different from Azure resource name). Must be unique across the cluster.
@@ -2566,17 +2575,8 @@ type ExternalSVMProperties struct {
 	SVMPeerResourceIDs []*string
 }
 
-// ExternalSvmListResult - The response of a ExternalSvm list operation.
-type ExternalSvmListResult struct {
-	// REQUIRED; The ExternalSvm items on this page
-	Value []*ExternalSVM
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// ExternalSvmTagsUpdate - The type used for updating tags in ExternalSvm resources.
-type ExternalSvmTagsUpdate struct {
+// ExternalSVMTagsUpdate - The type used for updating tags in ExternalSvm resources.
+type ExternalSVMTagsUpdate struct {
 	// Resource tags.
 	Tags map[string]*string
 }
@@ -3507,6 +3507,15 @@ type SVMPeer struct {
 	Type *string
 }
 
+// SVMPeerListResult - The response of a SvmPeer list operation.
+type SVMPeerListResult struct {
+	// REQUIRED; The SvmPeer items on this page
+	Value []*SVMPeer
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // SVMPeerProperties - SVM Peer properties
 type SVMPeerProperties struct {
 	// READ-ONLY; Command to accept the peer relationship
@@ -3802,15 +3811,6 @@ type SvmPeerCommandResponseProperties struct {
 	// A command that needs to be run on the external ONTAP to accept svm peering. Will only be present if <code>svmPeeringStatus</code>
 	// is <code>pending</code>
 	SvmPeeringCommand *string
-}
-
-// SvmPeerListResult - The response of a SvmPeer list operation.
-type SvmPeerListResult struct {
-	// REQUIRED; The SvmPeer items on this page
-	Value []*SVMPeer
-
-	// The link to the next page of items
-	NextLink *string
 }
 
 // SystemData - Metadata pertaining to creation and last modification of the resource.

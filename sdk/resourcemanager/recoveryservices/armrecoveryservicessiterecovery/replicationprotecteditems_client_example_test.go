@@ -262,7 +262,7 @@ func ExampleReplicationProtectedItemsClient_BeginCreate_enablesProtection() {
 }
 
 // Generated from example definition: 2026-11-01/ReplicationProtectedItems_Create_A2ACvm.json
-func ExampleReplicationProtectedItemsClient_BeginCreate_enablesProtectionForAnA2AConfidentialVMWithCmkDiskEncryption() {
+func ExampleReplicationProtectedItemsClient_BeginCreate_enablesProtectionForAnA2AConfidentialVMWithCMKDiskEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -356,7 +356,7 @@ func ExampleReplicationProtectedItemsClient_BeginCreate_enablesProtectionForAnA2
 }
 
 // Generated from example definition: 2026-11-01/ReplicationProtectedItems_Create_InMageRcmEdgeZone.json
-func ExampleReplicationProtectedItemsClient_BeginCreate_enablesProtectionForAnInMageRcmVMInAnExtendedLocation() {
+func ExampleReplicationProtectedItemsClient_BeginCreate_enablesProtectionForAnInMageRCMVMInAnExtendedLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -441,7 +441,7 @@ func ExampleReplicationProtectedItemsClient_BeginDelete() {
 	}
 	poller, err := clientFactory.NewReplicationProtectedItemsClient().BeginDelete(ctx, "resourceGroupPS1", "vault1", "cloud1", "cloud_6d224fc6-f326-5d35-96de-fbf51efb3179", "c0c14913-3d7a-48ea-9531-cc99e0e686e6", armrecoveryservicessiterecovery.DisableProtectionInput{
 		Properties: &armrecoveryservicessiterecovery.DisableProtectionInputProperties{
-			ReplicationProviderInput: &armrecoveryservicessiterecovery.InMageDisableProtectionProviderSpecificInput{
+			ReplicationProviderInput: &armrecoveryservicessiterecovery.DisableProtectionProviderSpecificInput{
 				InstanceType: to.Ptr("DisableProtectionProviderSpecificInput"),
 			},
 		},
@@ -1520,7 +1520,7 @@ func ExampleReplicationProtectedItemsClient_BeginUpdate_updatesTheTargetConfiden
 }
 
 // Generated from example definition: 2026-11-01/ReplicationProtectedItems_Update_A2ADualStack.json
-func ExampleReplicationProtectedItemsClient_BeginUpdate_updatesTheRecoveryIPConfigsOfADualStackIPv4AndIpv6A2AProtectedItem() {
+func ExampleReplicationProtectedItemsClient_BeginUpdate_updatesTheRecoveryIPConfigsOfADualStackIPv4AndIPv6A2AProtectedItem() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1846,7 +1846,7 @@ func ExampleReplicationProtectedItemsClient_Get_getsTheDetailsOfAReplicationProt
 }
 
 // Generated from example definition: 2026-11-01/ReplicationProtectedItems_Get_A2ACvm.json
-func ExampleReplicationProtectedItemsClient_Get_getsTheDetailsOfAnA2AConfidentialVMWithCmkDiskEncryption() {
+func ExampleReplicationProtectedItemsClient_Get_getsTheDetailsOfAnA2AConfidentialVMWithCMKDiskEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

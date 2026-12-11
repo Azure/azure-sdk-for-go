@@ -3,5 +3,29 @@
     "NeuroShield.Management": "2026-10-01-preview",
     "Microsoft.NetworkSecurity": "2026-11-03-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.NetworkSecurity",
+      "apiVersion": "2026-10-01-preview",
+      "resourceTypes": [
+        "neuroShields",
+        "neuroShields/protectedResources",
+        "neuroShields/protectedResources/findings",
+        "neuroShields/protectedResources/mitigations",
+        "neuroShields/summary"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.NetworkSecurity",
+      "apiVersion": "2026-11-03-preview",
+      "resourceTypes": [
+        "agentFabrics",
+        "agentFabrics/clusterAssociations",
+        "agentFabrics/egressTrustBundles",
+        "agentFabrics/members",
+        "policyGroups"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

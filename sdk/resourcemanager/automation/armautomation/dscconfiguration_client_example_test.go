@@ -153,7 +153,7 @@ func ExampleDscConfigurationClient_GetContent() {
 }
 
 // Generated from example definition: 2024-10-23/getAllDscConfigurations.json
-func ExampleDscConfigurationClient_NewListByAutomationAccountPager_getDscConfiguration() {
+func ExampleDscConfigurationClient_NewListByAutomationAccountPager_getDSCConfiguration() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -195,7 +195,7 @@ func ExampleDscConfigurationClient_NewListByAutomationAccountPager_getDscConfigu
 }
 
 // Generated from example definition: 2024-10-23/getPagedDscConfigurationsWithNoFilter.json
-func ExampleDscConfigurationClient_NewListByAutomationAccountPager_listPagedDscConfigurationsWithNoFilter() {
+func ExampleDscConfigurationClient_NewListByAutomationAccountPager_listPagedDSCConfigurationsWithNoFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -266,7 +266,7 @@ func ExampleDscConfigurationClient_NewListByAutomationAccountPager_listPagedDscC
 }
 
 // Generated from example definition: 2024-10-23/getPagedlDscConfigurationsWithNameFilter.json
-func ExampleDscConfigurationClient_NewListByAutomationAccountPager_listPagedDscConfigurationsWithNameFilter() {
+func ExampleDscConfigurationClient_NewListByAutomationAccountPager_listPagedDSCConfigurationsWithNameFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

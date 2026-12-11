@@ -3057,7 +3057,7 @@ func ExampleVirtualMachineScaleSetVMsClient_NewListPager_virtualMachineScaleSetV
 }
 
 // Generated from example definition: 2026-04-01/virtualMachineScaleSetExamples/VirtualMachineScaleSetVM_List_WithResiliencyView.json
-func ExampleVirtualMachineScaleSetVMsClient_NewListPager_listVmssVMSWithResilientVmdeletionStatus() {
+func ExampleVirtualMachineScaleSetVMsClient_NewListPager_listVmssVMsWithResilientVMDeletionStatus() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

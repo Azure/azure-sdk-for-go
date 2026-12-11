@@ -73,7 +73,7 @@ func ExampleReplicationFabricsClient_BeginCreate() {
 	}
 	poller, err := clientFactory.NewReplicationFabricsClient().BeginCreate(ctx, "resourceGroupPS1", "vault1", "cloud1", armrecoveryservicessiterecovery.FabricCreationInput{
 		Properties: &armrecoveryservicessiterecovery.FabricCreationInputProperties{
-			CustomDetails: &armrecoveryservicessiterecovery.AzureFabricCreationInput{
+			CustomDetails: &armrecoveryservicessiterecovery.FabricSpecificCreationInput{
 				InstanceType: to.Ptr("FabricSpecificCreationInput"),
 			},
 		},

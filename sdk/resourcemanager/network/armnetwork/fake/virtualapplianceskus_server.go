@@ -63,8 +63,8 @@ func (v *VirtualApplianceSKUsServerTransport) dispatchToMethodFake(req *http.Req
 	go func() {
 		var intercepted bool
 		var res result
-		if virtualApplianceSkUsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = virtualApplianceSkUsServerTransportInterceptor.Do(req)
+		if virtualApplianceSKUsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = virtualApplianceSKUsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -151,7 +151,7 @@ func (v *VirtualApplianceSKUsServerTransport) dispatchNewListPager(req *http.Req
 }
 
 // set this to conditionally intercept incoming requests to VirtualApplianceSKUsServerTransport
-var virtualApplianceSkUsServerTransportInterceptor interface {
+var virtualApplianceSKUsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

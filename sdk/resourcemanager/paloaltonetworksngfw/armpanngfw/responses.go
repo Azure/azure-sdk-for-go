@@ -422,7 +422,7 @@ type PaloAltoNetworksCloudngfwOperationsClientListCloudManagerTenantsResponse st
 // PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse contains the response from method PaloAltoNetworksCloudngfwOperationsClient.ListProductSerialNumberStatus.
 type PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse struct {
 	// Product serial and status for the service
-	ProductSerialNumberStatus
+	ProductSerialNumberStatus *ProductSerialNumberStatus
 }
 
 // PaloAltoNetworksCloudngfwOperationsClientListSupportInfoResponse contains the response from method PaloAltoNetworksCloudngfwOperationsClient.ListSupportInfo.

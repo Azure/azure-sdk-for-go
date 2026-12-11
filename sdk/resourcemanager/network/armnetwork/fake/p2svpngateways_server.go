@@ -117,8 +117,8 @@ func (p *P2SVPNGatewaysServerTransport) dispatchToMethodFake(req *http.Request, 
 	go func() {
 		var intercepted bool
 		var res result
-		if p2SvpnGatewaysServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = p2SvpnGatewaysServerTransportInterceptor.Do(req)
+		if p2SVPNGatewaysServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = p2SVPNGatewaysServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -636,7 +636,7 @@ func (p *P2SVPNGatewaysServerTransport) dispatchNewListPager(req *http.Request) 
 }
 
 // set this to conditionally intercept incoming requests to P2SVPNGatewaysServerTransport
-var p2SvpnGatewaysServerTransportInterceptor interface {
+var p2SVPNGatewaysServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

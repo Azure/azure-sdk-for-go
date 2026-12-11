@@ -2,5 +2,26 @@
   "apiVersions": {
     "Microsoft.DeviceRegistry": "2026-03-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DeviceRegistry",
+      "apiVersion": "2026-03-01-preview",
+      "resourceTypes": [
+        "assetEndpointProfiles",
+        "assets",
+        "billingContainers",
+        "namespaces",
+        "namespaces/assets",
+        "namespaces/credentials",
+        "namespaces/credentials/policies",
+        "namespaces/devices",
+        "namespaces/discoveredAssets",
+        "namespaces/discoveredDevices",
+        "schemaRegistries",
+        "schemaRegistries/schemas",
+        "schemaRegistries/schemas/schemaVersions"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

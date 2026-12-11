@@ -339,7 +339,7 @@ func ExampleNeuroShieldsClient_Update_updateNeuroShieldResource() {
 }
 
 // Generated from example definition: 2026-10-01-preview/NeuroShields_Update_OmittedProperties.json
-func ExampleNeuroShieldsClient_Update_updateTagsWhilePreservingOmittedPatchProperties() {
+func ExampleNeuroShieldsClient_Update_updateTagsWhilePreservingOmittedPATCHProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

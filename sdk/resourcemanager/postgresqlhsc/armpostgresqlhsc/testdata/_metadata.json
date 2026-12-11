@@ -2,5 +2,22 @@
   "apiVersions": {
     "Microsoft.DBforPostgreSQL": "2023-03-02-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DBforPostgreSQL",
+      "apiVersion": "2023-03-02-preview",
+      "resourceTypes": [
+        "serverGroupsv2",
+        "serverGroupsv2/configurations",
+        "serverGroupsv2/coordinatorConfigurations",
+        "serverGroupsv2/firewallRules",
+        "serverGroupsv2/nodeConfigurations",
+        "serverGroupsv2/privateEndpointConnections",
+        "serverGroupsv2/privateLinkResources",
+        "serverGroupsv2/roles",
+        "serverGroupsv2/servers"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

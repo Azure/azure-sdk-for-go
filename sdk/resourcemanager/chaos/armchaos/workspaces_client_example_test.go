@@ -547,7 +547,7 @@ func ExampleWorkspacesClient_BeginUpdate_updateAWorkspaceInAResourceGroup() {
 }
 
 // Generated from example definition: 2026-11-01/Workspaces_Update_ChangeKeyVault.json
-func ExampleWorkspacesClient_BeginUpdate_updateAWorkspaceWithAValidatedKeyAndResourceIdInAnotherVault() {
+func ExampleWorkspacesClient_BeginUpdate_updateAWorkspaceWithAValidatedKeyAndResourceIDInAnotherVault() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -609,7 +609,7 @@ func ExampleWorkspacesClient_BeginUpdate_updateAWorkspaceWithAValidatedKeyAndRes
 }
 
 // Generated from example definition: 2026-11-01/Workspaces_Update_EmptyCustomerKeyPatch.json
-func ExampleWorkspacesClient_BeginUpdate_updateAWorkspaceWithAnEmptyCmkPatchAndRetainItsExistingKeyUrl() {
+func ExampleWorkspacesClient_BeginUpdate_updateAWorkspaceWithAnEmptyCMKPatchAndRetainItsExistingKeyURL() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -728,7 +728,7 @@ func ExampleWorkspacesClient_BeginUpdate_updateWorkspaceTagsWithoutChangingCusto
 }
 
 // Generated from example definition: 2026-11-01/Workspaces_Update_ReplaceCustomerKey.json
-func ExampleWorkspacesClient_BeginUpdate_updateOnlyTheCustomerKeyUriOfAnEncryptedWorkspace() {
+func ExampleWorkspacesClient_BeginUpdate_updateOnlyTheCustomerKeyURIOfAnEncryptedWorkspace() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -940,7 +940,7 @@ func ExampleWorkspacesClient_Get_getAWorkspaceServiceApplicationBeforeCustomerKe
 }
 
 // Generated from example definition: 2026-11-01/Workspaces_Get_EncryptionPending.json
-func ExampleWorkspacesClient_Get_getACmkCreatedWorkspaceWhileItsCustomerKeyIsBeingReplaced() {
+func ExampleWorkspacesClient_Get_getACMKCreatedWorkspaceWhileItsCustomerKeyIsBeingReplaced() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1166,7 +1166,7 @@ func ExampleWorkspacesClient_NewListPager_listAllWorkspacesInAResourceGroup() {
 }
 
 // Generated from example definition: 2026-11-01/Workspaces_List_EncryptionPending.json
-func ExampleWorkspacesClient_NewListPager_listCmkCreatedWorkspacesWithCustomerKeyReplacementPending() {
+func ExampleWorkspacesClient_NewListPager_listCMKCreatedWorkspacesWithCustomerKeyReplacementPending() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

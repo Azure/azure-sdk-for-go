@@ -2,5 +2,15 @@
   "apiVersions": {
     "Microsoft.AppLink": "2026-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.AppLink",
+      "apiVersion": "2026-08-01-preview",
+      "resourceTypes": [
+        "appLinks",
+        "appLinks/appLinkMembers"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

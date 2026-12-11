@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-08-01-preview/ManagedInstanceDtcUpdateEnableDtc.json
-func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstanceDtcSettingsByEnablingDtc() {
+func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstanceDTCSettingsByEnablingDTC() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -68,7 +68,7 @@ func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstance
 }
 
 // Generated from example definition: 2026-08-01-preview/ManagedInstanceDtcUpdateMax.json
-func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstanceDtcSettingsWithAllOptionalParametersSpecified() {
+func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstanceDTCSettingsWithAllOptionalParametersSpecified() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

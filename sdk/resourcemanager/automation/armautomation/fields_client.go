@@ -47,10 +47,10 @@ func NewFieldsClient(subscriptionID string, credential azcore.TokenCredential, o
 // NewListByTypePager - Retrieve a list of fields of a given type identified by module name.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - automationAccountName - The name of the automation account.
-//   - moduleName - The module name.
+//   - moduleNameParam - The module name.
 //   - typeName - The name of type.
 //   - options - FieldsClientListByTypeOptions contains the optional parameters for the FieldsClient.NewListByTypePager method.
-func (client *FieldsClient) NewListByTypePager(resourceGroupName string, automationAccountName string, moduleName string, typeName string, options *FieldsClientListByTypeOptions) *runtime.Pager[FieldsClientListByTypeResponse] {
+func (client *FieldsClient) NewListByTypePager(resourceGroupName string, automationAccountName string, moduleNameParam string, typeName string, options *FieldsClientListByTypeOptions) *runtime.Pager[FieldsClientListByTypeResponse] {
 	return runtime.NewPager(runtime.PagingHandler[FieldsClientListByTypeResponse]{
 		More: func(page FieldsClientListByTypeResponse) bool {
 			return page.NextLink != nil && len(*page.NextLink) > 0
@@ -61,7 +61,7 @@ func (client *FieldsClient) NewListByTypePager(resourceGroupName string, automat
 			if page != nil {
 				nextLink = *page.NextLink
 			}
-			req, err := client.listByTypeCreateRequest(ctx, resourceGroupName, automationAccountName, moduleName, typeName, nextLink, options)
+			req, err := client.listByTypeCreateRequest(ctx, resourceGroupName, automationAccountName, moduleNameParam, typeName, nextLink, options)
 			if err != nil {
 				return FieldsClientListByTypeResponse{}, err
 			}
@@ -76,7 +76,7 @@ func (client *FieldsClient) NewListByTypePager(resourceGroupName string, automat
 }
 
 // listByTypeCreateRequest creates the ListByType request.
-func (client *FieldsClient) listByTypeCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, typeName string, nextLink string, _ *FieldsClientListByTypeOptions) (*policy.Request, error) {
+func (client *FieldsClient) listByTypeCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, typeName string, nextLink string, _ *FieldsClientListByTypeOptions) (*policy.Request, error) {
 	firstPage := nextLink == ""
 	var req *policy.Request
 	var err error
@@ -94,10 +94,10 @@ func (client *FieldsClient) listByTypeCreateRequest(ctx context.Context, resourc
 			return nil, errors.New("parameter automationAccountName cannot be empty")
 		}
 		urlPath = strings.ReplaceAll(urlPath, "{automationAccountName}", url.PathEscape(automationAccountName))
-		if moduleName == "" {
-			return nil, errors.New("parameter moduleName cannot be empty")
+		if moduleNameParam == "" {
+			return nil, errors.New("parameter moduleNameParam cannot be empty")
 		}
-		urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleName))
+		urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleNameParam))
 		if typeName == "" {
 			return nil, errors.New("parameter typeName cannot be empty")
 		}

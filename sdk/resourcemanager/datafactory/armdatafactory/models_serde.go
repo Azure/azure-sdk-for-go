@@ -378,6 +378,9 @@ func (a AmazonMWSLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -509,6 +512,9 @@ func (a AmazonMWSObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -582,6 +588,9 @@ func (a AmazonMWSSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AmazonMWSSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -742,6 +751,9 @@ func (a AmazonRdsForOracleLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -852,6 +864,9 @@ func (a AmazonRdsForOracleSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AmazonRdsForOracleSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -935,6 +950,9 @@ func (a AmazonRdsForOracleTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1038,6 +1056,9 @@ func (a AmazonRdsForSQLServerLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1234,6 +1255,9 @@ func (a AmazonRdsForSQLServerSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AmazonRdsForSqlServerSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1323,6 +1347,9 @@ func (a AmazonRdsForSQLServerTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1426,6 +1453,9 @@ func (a AmazonRedshiftLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1541,6 +1571,9 @@ func (a AmazonRedshiftSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AmazonRedshiftSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1615,6 +1648,9 @@ func (a AmazonRedshiftTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1722,6 +1758,9 @@ func (a AmazonS3CompatibleLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1829,6 +1868,9 @@ func (a AmazonS3CompatibleLocation) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1895,6 +1937,9 @@ func (a AmazonS3CompatibleReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", a.WildcardFolderPath)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -1981,6 +2026,9 @@ func (a AmazonS3Dataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2108,6 +2156,9 @@ func (a AmazonS3LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2219,6 +2270,9 @@ func (a AmazonS3Location) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2285,6 +2339,9 @@ func (a AmazonS3ReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", a.WildcardFolderPath)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2369,6 +2426,9 @@ func (a AppFiguresLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2471,6 +2531,9 @@ func (a AppendVariableActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", a.UserProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2598,6 +2661,9 @@ func (a AsanaLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2697,6 +2763,9 @@ func (a AvroDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2800,6 +2869,9 @@ func (a AvroFormat) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AvroFormat"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2856,6 +2928,9 @@ func (a AvroSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", a.WriteBatchTimeout)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2928,6 +3003,9 @@ func (a AvroSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AvroSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -2992,6 +3070,9 @@ func (a AvroWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AvroWriteSettings"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3110,6 +3191,9 @@ func (a AzureBatchLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3229,6 +3313,9 @@ func (a AzureBlobDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3354,6 +3441,9 @@ func (a AzureBlobFSDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3465,6 +3555,9 @@ func (a AzureBlobFSLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3599,6 +3692,9 @@ func (a AzureBlobFSLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureBlobFSLocation"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3661,6 +3757,9 @@ func (a AzureBlobFSReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", a.WildcardFolderPath)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3744,6 +3843,9 @@ func (a AzureBlobFSSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", a.WriteBatchTimeout)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3817,6 +3919,9 @@ func (a AzureBlobFSSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureBlobFSSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3885,6 +3990,9 @@ func (a AzureBlobFSWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureBlobFSWriteSettings"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -3948,6 +4056,9 @@ func (a AzureBlobStorageLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4090,6 +4201,9 @@ func (a AzureBlobStorageLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureBlobStorageLocation"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4153,6 +4267,9 @@ func (a AzureBlobStorageReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", a.WildcardFolderPath)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4236,6 +4353,9 @@ func (a AzureBlobStorageWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureBlobStorageWriteSettings"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4302,6 +4422,9 @@ func (a AzureDataExplorerCommandActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", a.UserProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4435,6 +4558,9 @@ func (a AzureDataExplorerLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4551,6 +4677,9 @@ func (a AzureDataExplorerSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", a.WriteBatchTimeout)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4628,6 +4757,9 @@ func (a AzureDataExplorerSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureDataExplorerSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4702,6 +4834,9 @@ func (a AzureDataExplorerTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4774,6 +4909,9 @@ func (a AzureDataLakeAnalyticsLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4897,6 +5035,9 @@ func (a AzureDataLakeStoreDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5008,6 +5149,9 @@ func (a AzureDataLakeStoreLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5133,6 +5277,9 @@ func (a AzureDataLakeStoreLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureDataLakeStoreLocation"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5194,6 +5341,9 @@ func (a AzureDataLakeStoreReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", a.WildcardFolderPath)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5283,6 +5433,9 @@ func (a AzureDataLakeStoreSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", a.WriteBatchTimeout)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5354,6 +5507,9 @@ func (a AzureDataLakeStoreSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureDataLakeStoreSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5416,6 +5572,9 @@ func (a AzureDataLakeStoreWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureDataLakeStoreWriteSettings"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5481,6 +5640,9 @@ func (a AzureDatabricksDeltaLakeDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5580,6 +5742,9 @@ func (a AzureDatabricksDeltaLakeExportCommand) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureDatabricksDeltaLakeExportCommand"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5630,6 +5795,9 @@ func (a AzureDatabricksDeltaLakeImportCommand) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureDatabricksDeltaLakeImportCommand"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5684,6 +5852,9 @@ func (a AzureDatabricksDeltaLakeLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5752,6 +5923,9 @@ func (a AzureDatabricksDeltaLakeSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", a.WriteBatchTimeout)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5824,6 +5998,9 @@ func (a AzureDatabricksDeltaLakeSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureDatabricksDeltaLakeSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5937,6 +6114,9 @@ func (a AzureDatabricksLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6106,6 +6286,9 @@ func (a AzureFileStorageLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6239,6 +6422,9 @@ func (a AzureFileStorageLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureFileStorageLocation"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6299,6 +6485,9 @@ func (a AzureFileStorageReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", a.WildcardFolderPath)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6381,6 +6570,9 @@ func (a AzureFileStorageWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureFileStorageWriteSettings"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6444,6 +6636,9 @@ func (a AzureFunctionActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", a.UserProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6558,6 +6753,9 @@ func (a AzureFunctionLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6671,6 +6869,9 @@ func (a AzureKeyVaultLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6810,6 +7011,9 @@ func (a AzureMLBatchExecutionActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", a.UserProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -6923,6 +7127,9 @@ func (a AzureMLExecutePipelineActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", a.UserProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7053,6 +7260,9 @@ func (a AzureMLLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7174,6 +7384,9 @@ func (a AzureMLServiceLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7298,6 +7511,9 @@ func (a AzureMLUpdateResourceActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", a.UserProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7439,6 +7655,9 @@ func (a AzureMariaDBLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7541,6 +7760,9 @@ func (a AzureMariaDBSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureMariaDBSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7612,6 +7834,9 @@ func (a AzureMariaDBTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7684,6 +7909,9 @@ func (a AzureMySQLLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7786,6 +8014,9 @@ func (a AzureMySQLSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", a.WriteBatchTimeout)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7856,6 +8087,9 @@ func (a AzureMySQLSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureMySqlSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7927,6 +8161,9 @@ func (a AzureMySQLTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8030,6 +8267,9 @@ func (a AzurePostgreSQLLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8210,6 +8450,9 @@ func (a AzurePostgreSQLSink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeMethod", a.WriteMethod)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8313,6 +8556,9 @@ func (a AzurePostgreSQLSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzurePostgreSqlSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8384,6 +8630,9 @@ func (a AzurePostgreSQLTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8491,6 +8740,9 @@ func (a AzureQueueSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", a.WriteBatchTimeout)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8557,6 +8809,9 @@ func (a AzureSQLDWLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8772,6 +9027,9 @@ func (a AzureSQLDWTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8879,6 +9137,9 @@ func (a AzureSQLDatabaseLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9096,6 +9357,9 @@ func (a AzureSQLMILinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9315,6 +9579,9 @@ func (a AzureSQLMITableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9431,6 +9698,9 @@ func (a AzureSQLSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", a.WriteBehavior)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9531,6 +9801,9 @@ func (a AzureSQLSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureSqlSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9620,6 +9893,9 @@ func (a AzureSQLTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9729,6 +10005,9 @@ func (a AzureSearchIndexDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9829,6 +10108,9 @@ func (a AzureSearchIndexSink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", a.WriteBehavior)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9898,6 +10180,9 @@ func (a AzureSearchLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -9999,6 +10284,9 @@ func (a AzureStorageLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10108,6 +10396,9 @@ func (a AzureSynapseArtifactsLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10211,6 +10502,9 @@ func (a AzureTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", a.TypeProperties)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10314,6 +10608,9 @@ func (a AzureTableSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", a.WriteBatchTimeout)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10394,6 +10691,9 @@ func (a AzureTableSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "AzureTableSource"
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10466,6 +10766,9 @@ func (a AzureTableStorageLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", a.Version)
 	if a.AdditionalProperties != nil {
 		for key, val := range a.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10616,6 +10919,9 @@ func (b BinaryDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", b.TypeProperties)
 	if b.AdditionalProperties != nil {
 		for key, val := range b.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10714,6 +11020,9 @@ func (b BinaryReadSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "BinaryReadSettings"
 	if b.AdditionalProperties != nil {
 		for key, val := range b.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10766,6 +11075,9 @@ func (b BinarySink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", b.WriteBatchTimeout)
 	if b.AdditionalProperties != nil {
 		for key, val := range b.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10835,6 +11147,9 @@ func (b BinarySource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "BinarySource"
 	if b.AdditionalProperties != nil {
 		for key, val := range b.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10900,6 +11215,9 @@ func (b BlobEventsTrigger) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", b.TypeProperties)
 	if b.AdditionalProperties != nil {
 		for key, val := range b.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11011,6 +11329,9 @@ func (b BlobSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", b.WriteBatchTimeout)
 	if b.AdditionalProperties != nil {
 		for key, val := range b.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11093,6 +11414,9 @@ func (b BlobSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "BlobSource"
 	if b.AdditionalProperties != nil {
 		for key, val := range b.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11161,6 +11485,9 @@ func (b BlobTrigger) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", b.TypeProperties)
 	if b.AdditionalProperties != nil {
 		for key, val := range b.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11286,6 +11613,9 @@ func (c CassandraLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", c.Version)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11401,6 +11731,9 @@ func (c CassandraSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "CassandraSource"
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11475,6 +11808,9 @@ func (c CassandraTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11577,6 +11913,9 @@ func (c ChainingTrigger) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11910,6 +12249,9 @@ func (c CommonDataServiceForAppsEntityDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -12009,6 +12351,9 @@ func (c CommonDataServiceForAppsLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", c.Version)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -12155,6 +12500,9 @@ func (c CommonDataServiceForAppsSink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", c.WriteBehavior)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -12236,6 +12584,9 @@ func (c CommonDataServiceForAppsSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "CommonDataServiceForAppsSource"
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -12375,6 +12726,9 @@ func (c ConcurLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", c.Version)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -12498,6 +12852,9 @@ func (c ConcurObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -12571,6 +12928,9 @@ func (c ConcurSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ConcurSource"
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -12710,6 +13070,9 @@ func (c ControlActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", c.UserProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -12781,6 +13144,9 @@ func (c CopyActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", c.UserProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13146,6 +13512,9 @@ func (c CosmosDbLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", c.Version)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13285,6 +13654,9 @@ func (c CosmosDbMongoDbAPICollectionDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13384,6 +13756,9 @@ func (c CosmosDbMongoDbAPILinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", c.Version)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13486,6 +13861,9 @@ func (c CosmosDbMongoDbAPISink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", c.WriteBehavior)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13558,6 +13936,9 @@ func (c CosmosDbMongoDbAPISource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "CosmosDbMongoDbApiSource"
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13635,6 +14016,9 @@ func (c CosmosDbSQLAPICollectionDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13735,6 +14119,9 @@ func (c CosmosDbSQLAPISink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", c.WriteBehavior)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13807,6 +14194,9 @@ func (c CosmosDbSQLAPISource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "CosmosDbSqlApiSource"
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13882,6 +14272,9 @@ func (c CouchbaseLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", c.Version)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -13984,6 +14377,9 @@ func (c CouchbaseSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "CouchbaseSource"
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -14055,6 +14451,9 @@ func (c CouchbaseTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -14440,6 +14839,9 @@ func (c CustomActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", c.UserProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -14597,6 +14999,9 @@ func (c CustomDataSourceLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", c.Version)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -14665,6 +15070,9 @@ func (c CustomDataset) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -14736,6 +15144,9 @@ func (c CustomEventsTrigger) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", c.TypeProperties)
 	if c.AdditionalProperties != nil {
 		for key, val := range c.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -15614,6 +16025,9 @@ func (d DataLakeAnalyticsUSQLActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", d.UserProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -15786,6 +16200,9 @@ func (d DatabricksJobActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", d.UserProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -15895,6 +16312,9 @@ func (d DatabricksNotebookActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", d.UserProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -16008,6 +16428,9 @@ func (d DatabricksSparkJarActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", d.UserProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -16121,6 +16544,9 @@ func (d DatabricksSparkPythonActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", d.UserProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -16618,6 +17044,9 @@ func (d DataworldLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", d.Version)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -16715,6 +17144,9 @@ func (d Db2LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", d.Version)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -16841,6 +17273,9 @@ func (d Db2Source) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "Db2Source"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -16912,6 +17347,9 @@ func (d Db2TableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", d.TypeProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17022,6 +17460,9 @@ func (d DeleteActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", d.UserProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17173,6 +17614,9 @@ func (d DelimitedTextDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", d.TypeProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17304,6 +17748,9 @@ func (d DelimitedTextReadSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "DelimitedTextReadSettings"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17360,6 +17807,9 @@ func (d DelimitedTextSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", d.WriteBatchTimeout)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17433,6 +17883,9 @@ func (d DelimitedTextSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "DelimitedTextSource"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17500,6 +17953,9 @@ func (d DelimitedTextWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "DelimitedTextWriteSettings"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17624,6 +18080,9 @@ func (d DocumentDbCollectionDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", d.TypeProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17725,6 +18184,9 @@ func (d DocumentDbCollectionSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", d.WriteBehavior)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17799,6 +18261,9 @@ func (d DocumentDbCollectionSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "DocumentDbCollectionSource"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -17906,6 +18371,9 @@ func (d DrillLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", d.Version)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18008,6 +18476,9 @@ func (d DrillSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "DrillSource"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18079,6 +18550,9 @@ func (d DrillTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", d.TypeProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18151,6 +18625,9 @@ func (d DynamicsAXLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", d.Version)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18266,6 +18743,9 @@ func (d DynamicsAXResourceDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", d.TypeProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18367,6 +18847,9 @@ func (d DynamicsAXSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "DynamicsAXSource"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18441,6 +18924,9 @@ func (d DynamicsCrmEntityDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", d.TypeProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18540,6 +19026,9 @@ func (d DynamicsCrmLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", d.Version)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18690,6 +19179,9 @@ func (d DynamicsCrmSink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", d.WriteBehavior)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18771,6 +19263,9 @@ func (d DynamicsCrmSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "DynamicsCrmSource"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18839,6 +19334,9 @@ func (d DynamicsEntityDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", d.TypeProperties)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18938,6 +19436,9 @@ func (d DynamicsLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", d.Version)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -19088,6 +19589,9 @@ func (d DynamicsSink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", d.WriteBehavior)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -19169,6 +19673,9 @@ func (d DynamicsSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "DynamicsSource"
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -19235,6 +19742,9 @@ func (e EloquaLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", e.Version)
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -19354,6 +19864,9 @@ func (e EloquaObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", e.TypeProperties)
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -19427,6 +19940,9 @@ func (e EloquaSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "EloquaSource"
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -19657,6 +20173,9 @@ func (e ExcelDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", e.TypeProperties)
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -19780,6 +20299,9 @@ func (e ExcelSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ExcelSource"
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -19849,6 +20371,9 @@ func (e ExecuteDataFlowActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", e.UserProperties)
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -20016,6 +20541,9 @@ func (e ExecutePipelineActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", e.UserProperties)
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -20235,6 +20763,9 @@ func (e ExecuteSSISPackageActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", e.UserProperties)
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -20383,6 +20914,9 @@ func (e ExecuteWranglingDataflowActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", e.UserProperties)
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -20457,6 +20991,9 @@ func (e ExecutionActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", e.UserProperties)
 	if e.AdditionalProperties != nil {
 		for key, val := range e.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21223,6 +21760,9 @@ func (f FailActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", f.UserProperties)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21323,6 +21863,9 @@ func (f FileServerLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", f.Version)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21424,6 +21967,9 @@ func (f FileServerLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "FileServerLocation"
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21484,6 +22030,9 @@ func (f FileServerReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", f.WildcardFolderPath)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21566,6 +22115,9 @@ func (f FileServerWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "FileServerWriteSettings"
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21628,6 +22180,9 @@ func (f FileShareDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", f.TypeProperties)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21752,6 +22307,9 @@ func (f FileSystemSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", f.WriteBatchTimeout)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21821,6 +22379,9 @@ func (f FileSystemSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "FileSystemSource"
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -21888,6 +22449,9 @@ func (f FilterActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", f.UserProperties)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -22075,6 +22639,9 @@ func (f ForEachActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", f.UserProperties)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -22272,6 +22839,9 @@ func (f FtpReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", f.WildcardFolderPath)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -22353,6 +22923,9 @@ func (f FtpServerLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", f.Version)
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -22470,6 +23043,9 @@ func (f FtpServerLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "FtpServerLocation"
 	if f.AdditionalProperties != nil {
 		for key, val := range f.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -22554,6 +23130,9 @@ func (g GetMetadataActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", g.UserProperties)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -22901,6 +23480,9 @@ func (g GoogleAdWordsLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", g.Version)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23056,6 +23638,9 @@ func (g GoogleAdWordsObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", g.TypeProperties)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23129,6 +23714,9 @@ func (g GoogleAdWordsSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "GoogleAdWordsSource"
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23233,6 +23821,9 @@ func (g GoogleBigQueryLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", g.Version)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23372,6 +23963,9 @@ func (g GoogleBigQueryObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", g.TypeProperties)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23445,6 +24039,9 @@ func (g GoogleBigQuerySource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "GoogleBigQuerySource"
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23545,6 +24142,9 @@ func (g GoogleBigQueryV2LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", g.Version)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23664,6 +24264,9 @@ func (g GoogleBigQueryV2ObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", g.TypeProperties)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23737,6 +24340,9 @@ func (g GoogleBigQueryV2Source) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "GoogleBigQueryV2Source"
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23806,6 +24412,9 @@ func (g GoogleCloudStorageLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", g.Version)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23909,6 +24518,9 @@ func (g GoogleCloudStorageLocation) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "version", g.Version)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -23975,6 +24587,9 @@ func (g GoogleCloudStorageReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", g.WildcardFolderPath)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24059,6 +24674,9 @@ func (g GoogleSheetsLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", g.Version)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24191,6 +24809,9 @@ func (g GreenplumLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", g.Version)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24325,6 +24946,9 @@ func (g GreenplumSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "GreenplumSource"
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24396,6 +25020,9 @@ func (g GreenplumTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", g.TypeProperties)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24468,6 +25095,9 @@ func (h HBaseLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", h.Version)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24603,6 +25233,9 @@ func (h HBaseObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", h.TypeProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24676,6 +25309,9 @@ func (h HBaseSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "HBaseSource"
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24748,6 +25384,9 @@ func (h HDInsightHiveActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", h.UserProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -24878,6 +25517,9 @@ func (h HDInsightLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", h.Version)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -25010,6 +25652,9 @@ func (h HDInsightMapReduceActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", h.UserProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -25140,6 +25785,9 @@ func (h HDInsightOnDemandLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", h.Version)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -25372,6 +26020,9 @@ func (h HDInsightPigActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", h.UserProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -25497,6 +26148,9 @@ func (h HDInsightSparkActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", h.UserProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -25630,6 +26284,9 @@ func (h HDInsightStreamingActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", h.UserProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -25778,6 +26435,9 @@ func (h HTTPDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", h.TypeProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -25897,6 +26557,9 @@ func (h HTTPLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", h.Version)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26023,6 +26686,9 @@ func (h HTTPReadSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "HttpReadSettings"
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26089,6 +26755,9 @@ func (h HTTPServerLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "HttpServerLocation"
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26145,6 +26814,9 @@ func (h HTTPSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "HttpSource"
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26208,6 +26880,9 @@ func (h HdfsLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", h.Version)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26313,6 +26988,9 @@ func (h HdfsLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "HdfsLocation"
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26373,6 +27051,9 @@ func (h HdfsReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", h.WildcardFolderPath)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26457,6 +27138,9 @@ func (h HdfsSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "HdfsSource"
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26558,6 +27242,9 @@ func (h HiveLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", h.Version)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26721,6 +27408,9 @@ func (h HiveObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", h.TypeProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26794,6 +27484,9 @@ func (h HiveSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "HiveSource"
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26863,6 +27556,9 @@ func (h HubspotLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", h.Version)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -26986,6 +27682,9 @@ func (h HubspotObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", h.TypeProperties)
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27059,6 +27758,9 @@ func (h HubspotSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "HubspotSource"
 	if h.AdditionalProperties != nil {
 		for key, val := range h.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27130,6 +27832,9 @@ func (i IcebergDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", i.TypeProperties)
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27231,6 +27936,9 @@ func (i IcebergSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", i.WriteBatchTimeout)
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27297,6 +28005,9 @@ func (i IcebergWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "IcebergWriteSettings"
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27346,6 +28057,9 @@ func (i IfConditionActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", i.UserProperties)
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27485,6 +28199,9 @@ func (i ImpalaLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", i.Version)
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27628,6 +28345,9 @@ func (i ImpalaObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", i.TypeProperties)
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27701,6 +28421,9 @@ func (i ImpalaSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ImpalaSource"
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27812,6 +28535,9 @@ func (i InformixLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", i.Version)
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27926,6 +28652,9 @@ func (i InformixSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", i.WriteBatchTimeout)
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -27996,6 +28725,9 @@ func (i InformixSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "InformixSource"
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -28067,6 +28799,9 @@ func (i InformixTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", i.TypeProperties)
 	if i.AdditionalProperties != nil {
 		for key, val := range i.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29268,6 +30003,9 @@ func (j JSONDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", j.TypeProperties)
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29376,6 +30114,9 @@ func (j JSONFormat) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "JsonFormat"
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29440,6 +30181,9 @@ func (j JSONReadSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "JsonReadSettings"
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29493,6 +30237,9 @@ func (j JSONSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", j.WriteBatchTimeout)
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29566,6 +30313,9 @@ func (j JSONSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "JsonSource"
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29630,6 +30380,9 @@ func (j JSONWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "JsonWriteSettings"
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29681,6 +30434,9 @@ func (j JiraLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", j.Version)
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29804,6 +30560,9 @@ func (j JiraObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", j.TypeProperties)
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29877,6 +30636,9 @@ func (j JiraSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "JiraSource"
 	if j.AdditionalProperties != nil {
 		for key, val := range j.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -29981,6 +30743,9 @@ func (l LakeHouseLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", l.Version)
 	if l.AdditionalProperties != nil {
 		for key, val := range l.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -30106,6 +30871,9 @@ func (l LakeHouseLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "LakeHouseLocation"
 	if l.AdditionalProperties != nil {
 		for key, val := range l.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -30165,6 +30933,9 @@ func (l LakeHouseReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", l.WildcardFolderPath)
 	if l.AdditionalProperties != nil {
 		for key, val := range l.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -30248,6 +31019,9 @@ func (l LakeHouseTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", l.TypeProperties)
 	if l.AdditionalProperties != nil {
 		for key, val := range l.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -30354,6 +31128,9 @@ func (l LakeHouseTableSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", l.WriteBatchTimeout)
 	if l.AdditionalProperties != nil {
 		for key, val := range l.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -30430,6 +31207,9 @@ func (l LakeHouseTableSource) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "versionAsOf", l.VersionAsOf)
 	if l.AdditionalProperties != nil {
 		for key, val := range l.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -30497,6 +31277,9 @@ func (l LakeHouseWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "LakeHouseWriteSettings"
 	if l.AdditionalProperties != nil {
 		for key, val := range l.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -31080,6 +31863,9 @@ func (l LookupActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", l.UserProperties)
 	if l.AdditionalProperties != nil {
 		for key, val := range l.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -31194,6 +31980,9 @@ func (m MagentoLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", m.Version)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -31309,6 +32098,9 @@ func (m MagentoObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -31382,6 +32174,9 @@ func (m MagentoSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MagentoSource"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -31448,6 +32243,9 @@ func (m ManagedIdentityCredential) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -31530,6 +32328,9 @@ func (m ManagedIntegrationRuntime) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -31753,6 +32554,9 @@ func (m ManagedIntegrationRuntimeStatus) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -32708,6 +33512,9 @@ func (m MariaDBLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", m.Version)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -32838,6 +33645,9 @@ func (m MariaDBSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MariaDBSource"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -32909,6 +33719,9 @@ func (m MariaDBTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -32981,6 +33794,9 @@ func (m MarketoLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", m.Version)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33100,6 +33916,9 @@ func (m MarketoObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33173,6 +33992,9 @@ func (m MarketoSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MarketoSource"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33273,6 +34095,9 @@ func (m MicrosoftAccessLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", m.Version)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33387,6 +34212,9 @@ func (m MicrosoftAccessSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", m.WriteBatchTimeout)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33456,6 +34284,9 @@ func (m MicrosoftAccessSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MicrosoftAccessSource"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33524,6 +34355,9 @@ func (m MicrosoftAccessTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33625,6 +34459,9 @@ func (m MongoDbAtlasCollectionDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33724,6 +34561,9 @@ func (m MongoDbAtlasLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", m.Version)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33826,6 +34666,9 @@ func (m MongoDbAtlasSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", m.WriteBehavior)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33898,6 +34741,9 @@ func (m MongoDbAtlasSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MongoDbAtlasSource"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -33975,6 +34821,9 @@ func (m MongoDbCollectionDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34128,6 +34977,9 @@ func (m MongoDbLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", m.Version)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34257,6 +35109,9 @@ func (m MongoDbSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MongoDbSource"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34325,6 +35180,9 @@ func (m MongoDbV2CollectionDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34424,6 +35282,9 @@ func (m MongoDbV2LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", m.Version)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34522,6 +35383,9 @@ func (m MongoDbV2Sink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", m.WriteBehavior)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34594,6 +35458,9 @@ func (m MongoDbV2Source) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MongoDbV2Source"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34667,6 +35534,9 @@ func (m MultiplePipelineTrigger) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MultiplePipelineTrigger"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34727,6 +35597,9 @@ func (m MySQLLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", m.Version)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34885,6 +35758,9 @@ func (m MySQLSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "MySqlSource"
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -34956,6 +35832,9 @@ func (m MySQLTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", m.TypeProperties)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35055,6 +35934,9 @@ func (n NetezzaLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", n.Version)
 	if n.AdditionalProperties != nil {
 		for key, val := range n.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35214,6 +36096,9 @@ func (n NetezzaSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "NetezzaSource"
 	if n.AdditionalProperties != nil {
 		for key, val := range n.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35291,6 +36176,9 @@ func (n NetezzaTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", n.TypeProperties)
 	if n.AdditionalProperties != nil {
 		for key, val := range n.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35429,6 +36317,9 @@ func (o ODataLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", o.Version)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35576,6 +36467,9 @@ func (o ODataResourceDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", o.TypeProperties)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35676,6 +36570,9 @@ func (o ODataSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ODataSource"
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35745,6 +36642,9 @@ func (o OdbcLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", o.Version)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35859,6 +36759,9 @@ func (o OdbcSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", o.WriteBatchTimeout)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -35929,6 +36832,9 @@ func (o OdbcSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "OdbcSource"
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -36000,6 +36906,9 @@ func (o OdbcTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", o.TypeProperties)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -36101,6 +37010,9 @@ func (o Office365Dataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", o.TypeProperties)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -36204,6 +37116,9 @@ func (o Office365LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", o.Version)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -36329,6 +37244,9 @@ func (o Office365Source) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "userScopeFilterUri", o.UserScopeFilterURI)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -36738,6 +37656,9 @@ func (o OracleCloudStorageLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", o.Version)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -36841,6 +37762,9 @@ func (o OracleCloudStorageLocation) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "version", o.Version)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -36907,6 +37831,9 @@ func (o OracleCloudStorageReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", o.WildcardFolderPath)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -36991,6 +37918,9 @@ func (o OracleLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", o.Version)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37187,6 +38117,9 @@ func (o OracleServiceCloudLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", o.Version)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37306,6 +38239,9 @@ func (o OracleServiceCloudObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", o.TypeProperties)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37379,6 +38315,9 @@ func (o OracleServiceCloudSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "OracleServiceCloudSource"
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37449,6 +38388,9 @@ func (o OracleSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", o.WriteBatchTimeout)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37523,6 +38465,9 @@ func (o OracleSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "OracleSource"
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37606,6 +38551,9 @@ func (o OracleTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", o.TypeProperties)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37715,6 +38663,9 @@ func (o OrcDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", o.TypeProperties)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37814,6 +38765,9 @@ func (o OrcFormat) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "OrcFormat"
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37870,6 +38824,9 @@ func (o OrcSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", o.WriteBatchTimeout)
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -37942,6 +38899,9 @@ func (o OrcSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "OrcSource"
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38004,6 +38964,9 @@ func (o OrcWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "OrcWriteSettings"
 	if o.AdditionalProperties != nil {
 		for key, val := range o.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38122,6 +39085,9 @@ func (p ParquetDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", p.TypeProperties)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38221,6 +39187,9 @@ func (p ParquetFormat) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ParquetFormat"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38270,6 +39239,9 @@ func (p ParquetReadSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ParquetReadSettings"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38323,6 +39295,9 @@ func (p ParquetSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", p.WriteBatchTimeout)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38396,6 +39371,9 @@ func (p ParquetSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ParquetSource"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38461,6 +39439,9 @@ func (p ParquetWriteSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ParquetWriteSettings"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38515,6 +39496,9 @@ func (p PaypalLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", p.Version)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38634,6 +39618,9 @@ func (p PaypalObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", p.TypeProperties)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38707,6 +39694,9 @@ func (p PaypalSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "PaypalSource"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38811,6 +39801,9 @@ func (p PhoenixLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", p.Version)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -38950,6 +39943,9 @@ func (p PhoenixObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", p.TypeProperties)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -39023,6 +40019,9 @@ func (p PhoenixSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "PhoenixSource"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -39628,6 +40627,9 @@ func (p PostgreSQLLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", p.Version)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -39730,6 +40732,9 @@ func (p PostgreSQLSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "PostgreSqlSource"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -39801,6 +40806,9 @@ func (p PostgreSQLTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", p.TypeProperties)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -39908,6 +40916,9 @@ func (p PostgreSQLV2LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", p.Version)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -40078,6 +41089,9 @@ func (p PostgreSQLV2Source) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "PostgreSqlV2Source"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -40149,6 +41163,9 @@ func (p PostgreSQLV2TableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", p.TypeProperties)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -40459,6 +41476,9 @@ func (p PrestoLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", p.Version)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -40610,6 +41630,9 @@ func (p PrestoObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", p.TypeProperties)
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -40683,6 +41706,9 @@ func (p PrestoSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "PrestoSource"
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -41129,6 +42155,9 @@ func (q QuickBooksLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", q.Version)
 	if q.AdditionalProperties != nil {
 		for key, val := range q.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -41260,6 +42289,9 @@ func (q QuickBooksObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", q.TypeProperties)
 	if q.AdditionalProperties != nil {
 		for key, val := range q.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -41333,6 +42365,9 @@ func (q QuickBooksSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "QuickBooksSource"
 	if q.AdditionalProperties != nil {
 		for key, val := range q.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -41402,6 +42437,9 @@ func (q QuickbaseLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", q.Version)
 	if q.AdditionalProperties != nil {
 		for key, val := range q.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -41684,6 +42722,9 @@ func (r RelationalSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "RelationalSource"
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -41752,6 +42793,9 @@ func (r RelationalTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", r.TypeProperties)
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -41884,6 +42928,9 @@ func (r RerunTumblingWindowTrigger) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", r.TypeProperties)
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -41983,6 +43030,9 @@ func (r ResponsysLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", r.Version)
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -42102,6 +43152,9 @@ func (r ResponsysObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", r.TypeProperties)
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -42175,6 +43228,9 @@ func (r ResponsysSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ResponsysSource"
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -42246,6 +43302,9 @@ func (r RestResourceDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", r.TypeProperties)
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -42361,6 +43420,9 @@ func (r RestServiceLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", r.Version)
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -42539,6 +43601,9 @@ func (r RestSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", r.WriteBatchTimeout)
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -42625,6 +43690,9 @@ func (r RestSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "RestSource"
 	if r.AdditionalProperties != nil {
 		for key, val := range r.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -42894,6 +43962,9 @@ func (s SQLDWSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -42993,6 +44064,9 @@ func (s SQLDWSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SqlDWSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -43117,6 +44191,9 @@ func (s SQLMISink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -43217,6 +44294,9 @@ func (s SQLMISource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SqlMISource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -43339,6 +44419,9 @@ func (s SQLServerLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -43541,6 +44624,9 @@ func (s SQLServerSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -43641,6 +44727,9 @@ func (s SQLServerSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SqlServerSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -43731,6 +44820,9 @@ func (s SQLServerStoredProcedureActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", s.UserProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -43839,6 +44931,9 @@ func (s SQLServerTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -43955,6 +45050,9 @@ func (s SQLSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -44054,6 +45152,9 @@ func (s SQLSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SqlSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -44496,6 +45597,9 @@ func (s SalesforceLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -44609,6 +45713,9 @@ func (s SalesforceMarketingCloudLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -44728,6 +45835,9 @@ func (s SalesforceMarketingCloudObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -44801,6 +45911,9 @@ func (s SalesforceMarketingCloudSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SalesforceMarketingCloudSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -44872,6 +45985,9 @@ func (s SalesforceObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -44971,6 +46087,9 @@ func (s SalesforceServiceCloudLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45090,6 +46209,9 @@ func (s SalesforceServiceCloudObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45192,6 +46314,9 @@ func (s SalesforceServiceCloudSink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45268,6 +46393,9 @@ func (s SalesforceServiceCloudSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SalesforceServiceCloudSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45337,6 +46465,9 @@ func (s SalesforceServiceCloudV2LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45452,6 +46583,9 @@ func (s SalesforceServiceCloudV2ObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45558,6 +46692,9 @@ func (s SalesforceServiceCloudV2Sink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45635,6 +46772,9 @@ func (s SalesforceServiceCloudV2Source) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SalesforceServiceCloudV2Source"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45710,6 +46850,9 @@ func (s SalesforceSink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45787,6 +46930,9 @@ func (s SalesforceSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SalesforceSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45859,6 +47005,9 @@ func (s SalesforceV2LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -45974,6 +47123,9 @@ func (s SalesforceV2ObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46080,6 +47232,9 @@ func (s SalesforceV2Sink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46160,6 +47315,9 @@ func (s SalesforceV2Source) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SalesforceV2Source"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46241,6 +47399,9 @@ func (s SapBWLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46355,6 +47516,9 @@ func (s SapBwCubeDataset) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SapBwCube"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46425,6 +47589,9 @@ func (s SapBwSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SapBwSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46494,6 +47661,9 @@ func (s SapCloudForCustomerLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46601,6 +47771,9 @@ func (s SapCloudForCustomerResourceDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46702,6 +47875,9 @@ func (s SapCloudForCustomerSink) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "writeBehavior", s.WriteBehavior)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46776,6 +47952,9 @@ func (s SapCloudForCustomerSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SapCloudForCustomerSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46848,6 +48027,9 @@ func (s SapEccLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -46955,6 +48137,9 @@ func (s SapEccResourceDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47056,6 +48241,9 @@ func (s SapEccSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SapEccSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47128,6 +48316,9 @@ func (s SapHanaLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47272,6 +48463,9 @@ func (s SapHanaSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SapHanaSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47352,6 +48546,9 @@ func (s SapHanaTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47455,6 +48652,9 @@ func (s SapOdpLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47618,6 +48818,9 @@ func (s SapOdpResourceDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47725,6 +48928,9 @@ func (s SapOdpSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SapOdpSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47803,6 +49009,9 @@ func (s SapOpenHubLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -47940,6 +49149,9 @@ func (s SapOpenHubSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SapOpenHubSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -48020,6 +49232,9 @@ func (s SapOpenHubTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -48127,6 +49342,9 @@ func (s SapTableLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -48321,6 +49539,9 @@ func (s SapTableResourceDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -48429,6 +49650,9 @@ func (s SapTableSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SapTableSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -48521,6 +49745,9 @@ func (s ScheduleTrigger) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -48715,6 +49942,9 @@ func (s ScriptActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", s.UserProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49062,6 +50292,9 @@ func (s SelfHostedIntegrationRuntime) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49223,6 +50456,9 @@ func (s SelfHostedIntegrationRuntimeStatus) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49402,6 +50638,9 @@ func (s ServiceNowLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49533,6 +50772,9 @@ func (s ServiceNowObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49606,6 +50848,9 @@ func (s ServiceNowSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ServiceNowSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49706,6 +50951,9 @@ func (s ServiceNowV2LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49829,6 +51077,9 @@ func (s ServiceNowV2ObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49903,6 +51154,9 @@ func (s ServiceNowV2Source) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ServiceNowV2Source"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -49972,6 +51226,9 @@ func (s ServicePrincipalCredential) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50066,6 +51323,9 @@ func (s SetVariableActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", s.UserProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50169,6 +51429,9 @@ func (s SftpLocation) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SftpLocation"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50229,6 +51492,9 @@ func (s SftpReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "wildcardFolderPath", s.WildcardFolderPath)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50313,6 +51579,9 @@ func (s SftpServerLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50446,6 +51715,9 @@ func (s SftpWriteSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "useTempFileRename", s.UseTempFileRename)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50539,6 +51811,9 @@ func (s SharePointOnlineListLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50662,6 +51937,9 @@ func (s SharePointOnlineListResourceDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50734,6 +52012,9 @@ func (s SharePointOnlineListSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SharePointOnlineListSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50800,6 +52081,9 @@ func (s ShopifyLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50915,6 +52199,9 @@ func (s ShopifyObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -50988,6 +52275,9 @@ func (s ShopifySource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ShopifySource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51088,6 +52378,9 @@ func (s SmartsheetLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51187,6 +52480,9 @@ func (s SnowflakeDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51287,6 +52583,9 @@ func (s SnowflakeExportCopyCommand) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SnowflakeExportCopyCommand"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51341,6 +52640,9 @@ func (s SnowflakeImportCopyCommand) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SnowflakeImportCopyCommand"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51398,6 +52700,9 @@ func (s SnowflakeLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51592,6 +52897,9 @@ func (s SnowflakeSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", s.WriteBatchTimeout)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51664,6 +52972,9 @@ func (s SnowflakeSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SnowflakeSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51732,6 +53043,9 @@ func (s SnowflakeV2Dataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51804,6 +53118,9 @@ func (s SnowflakeV2LinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51872,6 +53189,9 @@ func (s SnowflakeV2Sink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", s.WriteBatchTimeout)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -51944,6 +53264,9 @@ func (s SnowflakeV2Source) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SnowflakeV2Source"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -52076,6 +53399,9 @@ func (s SparkLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -52227,6 +53553,9 @@ func (s SparkObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -52300,6 +53629,9 @@ func (s SparkSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SparkSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -52369,6 +53701,9 @@ func (s SquareLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -52496,6 +53831,9 @@ func (s SquareObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -52569,6 +53907,9 @@ func (s SquareSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SquareSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -53263,6 +54604,9 @@ func (s SwitchActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", s.UserProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -53398,6 +54742,9 @@ func (s SybaseLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", s.Version)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -53516,6 +54863,9 @@ func (s SybaseSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "SybaseSource"
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -53587,6 +54937,9 @@ func (s SybaseTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", s.TypeProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -53689,6 +55042,9 @@ func (s SynapseNotebookActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", s.UserProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -53948,6 +55304,9 @@ func (s SynapseSparkJobDefinitionActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", s.UserProperties)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54101,6 +55460,9 @@ func (t TabularSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "TabularSource"
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54162,6 +55524,9 @@ func (t TarGZipReadSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "TarGZipReadSettings"
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54208,6 +55573,9 @@ func (t TarReadSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "TarReadSettings"
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54259,6 +55627,9 @@ func (t TeamDeskLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", t.Version)
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54367,6 +55738,9 @@ func (t TeradataImportCommand) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "TeradataImportCommand"
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54418,6 +55792,9 @@ func (t TeradataLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", t.Version)
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54591,6 +55968,9 @@ func (t TeradataSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBatchTimeout", t.WriteBatchTimeout)
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54663,6 +56043,9 @@ func (t TeradataSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "TeradataSource"
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54740,6 +56123,9 @@ func (t TeradataTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", t.TypeProperties)
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -54848,6 +56234,9 @@ func (t TextFormat) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "TextFormat"
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -55398,6 +56787,9 @@ func (t TumblingWindowTrigger) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", t.TypeProperties)
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -55555,6 +56947,9 @@ func (t TwilioLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", t.Version)
 	if t.AdditionalProperties != nil {
 		for key, val := range t.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -55653,6 +57048,9 @@ func (u UntilActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", u.UserProperties)
 	if u.AdditionalProperties != nil {
 		for key, val := range u.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -55890,6 +57288,9 @@ func (v ValidationActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", v.UserProperties)
 	if v.AdditionalProperties != nil {
 		for key, val := range v.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56068,6 +57469,9 @@ func (v VerticaLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", v.Version)
 	if v.AdditionalProperties != nil {
 		for key, val := range v.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56186,6 +57590,9 @@ func (v VerticaSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "VerticaSource"
 	if v.AdditionalProperties != nil {
 		for key, val := range v.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56257,6 +57664,9 @@ func (v VerticaTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", v.TypeProperties)
 	if v.AdditionalProperties != nil {
 		for key, val := range v.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56330,6 +57740,9 @@ func (w WaitActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", w.UserProperties)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56426,6 +57839,9 @@ func (w WarehouseLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", w.Version)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56564,6 +57980,9 @@ func (w WarehouseSink) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "writeBehavior", w.WriteBehavior)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56651,6 +58070,9 @@ func (w WarehouseSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "WarehouseSource"
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56737,6 +58159,9 @@ func (w WarehouseTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", w.TypeProperties)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -56843,6 +58268,9 @@ func (w WebActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", w.UserProperties)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57147,6 +58575,9 @@ func (w WebHookActivity) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "userProperties", w.UserProperties)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57270,6 +58701,9 @@ func (w WebLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", w.Version)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57366,6 +58800,9 @@ func (w WebSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "WebSource"
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57431,6 +58868,9 @@ func (w WebTableDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", w.TypeProperties)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57579,6 +59019,9 @@ func (x XMLDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", x.TypeProperties)
 	if x.AdditionalProperties != nil {
 		for key, val := range x.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57689,6 +59132,9 @@ func (x XMLReadSettings) MarshalJSON() ([]byte, error) {
 	populateAny(objectMap, "validationMode", x.ValidationMode)
 	if x.AdditionalProperties != nil {
 		for key, val := range x.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57753,6 +59199,9 @@ func (x XMLSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "XmlSource"
 	if x.AdditionalProperties != nil {
 		for key, val := range x.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57822,6 +59271,9 @@ func (x XeroLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", x.Version)
 	if x.AdditionalProperties != nil {
 		for key, val := range x.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -57945,6 +59397,9 @@ func (x XeroObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", x.TypeProperties)
 	if x.AdditionalProperties != nil {
 		for key, val := range x.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -58018,6 +59473,9 @@ func (x XeroSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "XeroSource"
 	if x.AdditionalProperties != nil {
 		for key, val := range x.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -58087,6 +59545,9 @@ func (z ZendeskLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", z.Version)
 	if z.AdditionalProperties != nil {
 		for key, val := range z.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -58195,6 +59656,9 @@ func (z ZipDeflateReadSettings) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ZipDeflateReadSettings"
 	if z.AdditionalProperties != nil {
 		for key, val := range z.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -58246,6 +59710,9 @@ func (z ZohoLinkedService) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "version", z.Version)
 	if z.AdditionalProperties != nil {
 		for key, val := range z.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -58365,6 +59832,9 @@ func (z ZohoObjectDataset) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "typeProperties", z.TypeProperties)
 	if z.AdditionalProperties != nil {
 		for key, val := range z.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -58438,6 +59908,9 @@ func (z ZohoSource) MarshalJSON() ([]byte, error) {
 	objectMap["type"] = "ZohoSource"
 	if z.AdditionalProperties != nil {
 		for key, val := range z.AdditionalProperties {
+			if key == "type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}

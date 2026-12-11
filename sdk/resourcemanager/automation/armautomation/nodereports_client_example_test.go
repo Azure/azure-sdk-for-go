@@ -108,7 +108,7 @@ func ExampleNodeReportsClient_GetContent() {
 }
 
 // Generated from example definition: 2024-10-23/listDscNodeReportsByNode.json
-func ExampleNodeReportsClient_NewListByNodePager_listDscReportsByNodeId() {
+func ExampleNodeReportsClient_NewListByNodePager_listDSCReportsByNodeId() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -373,7 +373,7 @@ func ExampleNodeReportsClient_NewListByNodePager_listDscReportsByNodeId() {
 }
 
 // Generated from example definition: 2024-10-23/listPagedDscNodeReportsByNode.json
-func ExampleNodeReportsClient_NewListByNodePager_listPagedDscReportsByNodeId() {
+func ExampleNodeReportsClient_NewListByNodePager_listPagedDSCReportsByNodeId() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

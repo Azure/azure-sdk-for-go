@@ -273,7 +273,7 @@ type ProtectableContainersClientListResponse struct {
 // ProtectedItemOperationResultsClientGetResponse contains the response from method ProtectedItemOperationResultsClient.Get.
 type ProtectedItemOperationResultsClientGetResponse struct {
 	// Base class for backup items.
-	ProtectedItemResource
+	ProtectedItemResource *ProtectedItemResource
 }
 
 // ProtectedItemOperationStatusesClientGetResponse contains the response from method ProtectedItemOperationStatusesClient.Get.
@@ -302,7 +302,7 @@ type ProtectedItemsClientGetResponse struct {
 // ProtectionContainerOperationResultsClientGetResponse contains the response from method ProtectionContainerOperationResultsClient.Get.
 type ProtectionContainerOperationResultsClientGetResponse struct {
 	// Base class for container with backup items. Containers with specific workloads are derived from this class.
-	ProtectionContainerResource
+	ProtectionContainerResource *ProtectionContainerResource
 }
 
 // ProtectionContainerRefreshOperationResultsClientGetResponse contains the response from method ProtectionContainerRefreshOperationResultsClient.Get.
@@ -369,7 +369,7 @@ type ProtectionIntentClientValidateResponse struct {
 // ProtectionPoliciesClientCreateOrUpdateResponse contains the response from method ProtectionPoliciesClient.CreateOrUpdate.
 type ProtectionPoliciesClientCreateOrUpdateResponse struct {
 	// Base class for backup policy. Workload-specific backup policies are derived from this class.
-	ProtectionPolicyResource
+	ProtectionPolicyResource *ProtectionPolicyResource
 }
 
 // ProtectionPoliciesClientDeleteResponse contains the response from method ProtectionPoliciesClient.BeginDelete.
@@ -397,9 +397,6 @@ type ProtectionPolicyOperationStatusesClientGetResponse struct {
 
 // RecoveryPointsClientGetRPExtendedInfoOperationResultResponse contains the response from method RecoveryPointsClient.GetRPExtendedInfoOperationResult.
 type RecoveryPointsClientGetRPExtendedInfoOperationResultResponse struct {
-	// List of the additional details of recovery points.
-	RPExtendedInfoResourceList
-
 	// A link to the shared fabric level operation status endpoint, which reports the status of the long
 	// running operation whose result this endpoint returns.
 	AzureAsyncOperation *string
@@ -407,6 +404,9 @@ type RecoveryPointsClientGetRPExtendedInfoOperationResultResponse struct {
 	// A link to this endpoint, which a caller polling for the result of the prior getRPExtendedInfo
 	// operation can keep using while that operation is still running.
 	Location *string
+
+	// List of the additional details of recovery points.
+	RPExtendedInfoResourceList *RPExtendedInfoResourceList
 
 	// The Retry-After header can indicate how long the client should wait before polling the operation status.
 	RetryAfter *int32
@@ -487,7 +487,7 @@ type ValidateOperationClientTriggerResponse struct {
 
 // ValidateOperationResultsClientGetResponse contains the response from method ValidateOperationResultsClient.Get.
 type ValidateOperationResultsClientGetResponse struct {
-	ValidateOperationsResponse
+	ValidateOperationsResponse *ValidateOperationsResponse
 }
 
 // ValidateOperationStatusesClientGetResponse contains the response from method ValidateOperationStatusesClient.Get.

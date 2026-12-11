@@ -48,16 +48,16 @@ func NewModuleClient(subscriptionID string, credential azcore.TokenCredential, o
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - automationAccountName - The name of the automation account.
-//   - moduleName - The module name.
+//   - moduleNameParam - The module name.
 //   - parameters - The create or update parameters for module.
 //   - options - ModuleClientCreateOrUpdateOptions contains the optional parameters for the ModuleClient.CreateOrUpdate method.
-func (client *ModuleClient) CreateOrUpdate(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, parameters ModuleCreateOrUpdateParameters, options *ModuleClientCreateOrUpdateOptions) (ModuleClientCreateOrUpdateResponse, error) {
+func (client *ModuleClient) CreateOrUpdate(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, parameters ModuleCreateOrUpdateParameters, options *ModuleClientCreateOrUpdateOptions) (ModuleClientCreateOrUpdateResponse, error) {
 	var err error
 	const operationName = "ModuleClient.CreateOrUpdate"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
-	req, err := client.createOrUpdateCreateRequest(ctx, resourceGroupName, automationAccountName, moduleName, parameters, options)
+	req, err := client.createOrUpdateCreateRequest(ctx, resourceGroupName, automationAccountName, moduleNameParam, parameters, options)
 	if err != nil {
 		return ModuleClientCreateOrUpdateResponse{}, err
 	}
@@ -70,7 +70,7 @@ func (client *ModuleClient) CreateOrUpdate(ctx context.Context, resourceGroupNam
 }
 
 // createOrUpdateCreateRequest creates the CreateOrUpdate request.
-func (client *ModuleClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, parameters ModuleCreateOrUpdateParameters, _ *ModuleClientCreateOrUpdateOptions) (*policy.Request, error) {
+func (client *ModuleClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, parameters ModuleCreateOrUpdateParameters, _ *ModuleClientCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/modules/{moduleName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -84,10 +84,10 @@ func (client *ModuleClient) createOrUpdateCreateRequest(ctx context.Context, res
 		return nil, errors.New("parameter automationAccountName cannot be empty")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{automationAccountName}", url.PathEscape(automationAccountName))
-	if moduleName == "" {
-		return nil, errors.New("parameter moduleName cannot be empty")
+	if moduleNameParam == "" {
+		return nil, errors.New("parameter moduleNameParam cannot be empty")
 	}
-	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleName))
+	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleNameParam))
 	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {
 		return nil, err
@@ -119,15 +119,15 @@ func (client *ModuleClient) createOrUpdateHandleResponse(resp *http.Response, su
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - automationAccountName - The name of the automation account.
-//   - moduleName - The module name.
+//   - moduleNameParam - The module name.
 //   - options - ModuleClientDeleteOptions contains the optional parameters for the ModuleClient.Delete method.
-func (client *ModuleClient) Delete(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, options *ModuleClientDeleteOptions) (ModuleClientDeleteResponse, error) {
+func (client *ModuleClient) Delete(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, options *ModuleClientDeleteOptions) (ModuleClientDeleteResponse, error) {
 	var err error
 	const operationName = "ModuleClient.Delete"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
-	req, err := client.deleteCreateRequest(ctx, resourceGroupName, automationAccountName, moduleName, options)
+	req, err := client.deleteCreateRequest(ctx, resourceGroupName, automationAccountName, moduleNameParam, options)
 	if err != nil {
 		return ModuleClientDeleteResponse{}, err
 	}
@@ -143,7 +143,7 @@ func (client *ModuleClient) Delete(ctx context.Context, resourceGroupName string
 }
 
 // deleteCreateRequest creates the Delete request.
-func (client *ModuleClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, _ *ModuleClientDeleteOptions) (*policy.Request, error) {
+func (client *ModuleClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, _ *ModuleClientDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/modules/{moduleName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -157,10 +157,10 @@ func (client *ModuleClient) deleteCreateRequest(ctx context.Context, resourceGro
 		return nil, errors.New("parameter automationAccountName cannot be empty")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{automationAccountName}", url.PathEscape(automationAccountName))
-	if moduleName == "" {
-		return nil, errors.New("parameter moduleName cannot be empty")
+	if moduleNameParam == "" {
+		return nil, errors.New("parameter moduleNameParam cannot be empty")
 	}
-	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleName))
+	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleNameParam))
 	req, err := runtime.NewRequest(ctx, http.MethodDelete, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {
 		return nil, err
@@ -175,15 +175,15 @@ func (client *ModuleClient) deleteCreateRequest(ctx context.Context, resourceGro
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - automationAccountName - The name of the automation account.
-//   - moduleName - The module name.
+//   - moduleNameParam - The module name.
 //   - options - ModuleClientGetOptions contains the optional parameters for the ModuleClient.Get method.
-func (client *ModuleClient) Get(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, options *ModuleClientGetOptions) (ModuleClientGetResponse, error) {
+func (client *ModuleClient) Get(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, options *ModuleClientGetOptions) (ModuleClientGetResponse, error) {
 	var err error
 	const operationName = "ModuleClient.Get"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
-	req, err := client.getCreateRequest(ctx, resourceGroupName, automationAccountName, moduleName, options)
+	req, err := client.getCreateRequest(ctx, resourceGroupName, automationAccountName, moduleNameParam, options)
 	if err != nil {
 		return ModuleClientGetResponse{}, err
 	}
@@ -196,7 +196,7 @@ func (client *ModuleClient) Get(ctx context.Context, resourceGroupName string, a
 }
 
 // getCreateRequest creates the Get request.
-func (client *ModuleClient) getCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, _ *ModuleClientGetOptions) (*policy.Request, error) {
+func (client *ModuleClient) getCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, _ *ModuleClientGetOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/modules/{moduleName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -210,10 +210,10 @@ func (client *ModuleClient) getCreateRequest(ctx context.Context, resourceGroupN
 		return nil, errors.New("parameter automationAccountName cannot be empty")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{automationAccountName}", url.PathEscape(automationAccountName))
-	if moduleName == "" {
-		return nil, errors.New("parameter moduleName cannot be empty")
+	if moduleNameParam == "" {
+		return nil, errors.New("parameter moduleNameParam cannot be empty")
 	}
-	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleName))
+	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleNameParam))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {
 		return nil, err
@@ -318,16 +318,16 @@ func (client *ModuleClient) listByAutomationAccountHandleResponse(resp *http.Res
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - automationAccountName - The name of the automation account.
-//   - moduleName - The module name.
+//   - moduleNameParam - The module name.
 //   - parameters - The update parameters for module.
 //   - options - ModuleClientUpdateOptions contains the optional parameters for the ModuleClient.Update method.
-func (client *ModuleClient) Update(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, parameters ModuleUpdateParameters, options *ModuleClientUpdateOptions) (ModuleClientUpdateResponse, error) {
+func (client *ModuleClient) Update(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, parameters ModuleUpdateParameters, options *ModuleClientUpdateOptions) (ModuleClientUpdateResponse, error) {
 	var err error
 	const operationName = "ModuleClient.Update"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
-	req, err := client.updateCreateRequest(ctx, resourceGroupName, automationAccountName, moduleName, parameters, options)
+	req, err := client.updateCreateRequest(ctx, resourceGroupName, automationAccountName, moduleNameParam, parameters, options)
 	if err != nil {
 		return ModuleClientUpdateResponse{}, err
 	}
@@ -340,7 +340,7 @@ func (client *ModuleClient) Update(ctx context.Context, resourceGroupName string
 }
 
 // updateCreateRequest creates the Update request.
-func (client *ModuleClient) updateCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, parameters ModuleUpdateParameters, _ *ModuleClientUpdateOptions) (*policy.Request, error) {
+func (client *ModuleClient) updateCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, parameters ModuleUpdateParameters, _ *ModuleClientUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/modules/{moduleName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -354,10 +354,10 @@ func (client *ModuleClient) updateCreateRequest(ctx context.Context, resourceGro
 		return nil, errors.New("parameter automationAccountName cannot be empty")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{automationAccountName}", url.PathEscape(automationAccountName))
-	if moduleName == "" {
-		return nil, errors.New("parameter moduleName cannot be empty")
+	if moduleNameParam == "" {
+		return nil, errors.New("parameter moduleNameParam cannot be empty")
 	}
-	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleName))
+	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleNameParam))
 	req, err := runtime.NewRequest(ctx, http.MethodPatch, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {
 		return nil, err

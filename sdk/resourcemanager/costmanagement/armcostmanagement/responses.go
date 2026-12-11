@@ -166,7 +166,7 @@ type ForecastClientExternalCloudProviderUsageResponse struct {
 // ForecastClientUsageResponse contains the response from method ForecastClient.Usage.
 type ForecastClientUsageResponse struct {
 	// Result of forecast. It contains all columns listed under groupings and aggregation.
-	ForecastResult
+	ForecastResult *ForecastResult
 }
 
 // GenerateBenefitUtilizationSummariesReportClientGenerateByBillingAccountResponse contains the response from method GenerateBenefitUtilizationSummariesReportClient.BeginGenerateByBillingAccount.
@@ -286,7 +286,7 @@ type QueryClientUsageByExternalCloudProviderTypeResponse struct {
 // QueryClientUsageResponse contains the response from method QueryClient.Usage.
 type QueryClientUsageResponse struct {
 	// Result of query. It contains all columns listed under groupings and aggregation.
-	QueryResult
+	QueryResult *QueryResult
 }
 
 // ScheduledActionsClientCheckNameAvailabilityByScopeResponse contains the response from method ScheduledActionsClient.CheckNameAvailabilityByScope.

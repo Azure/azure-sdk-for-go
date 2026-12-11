@@ -2,5 +2,24 @@
   "apiVersions": {
     "Microsoft.ManagedNetworkFabric": "2025-07-15"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ManagedNetworkFabric",
+      "apiVersion": "2025-07-15",
+      "resourceTypes": [
+        "l2IsolationDomains",
+        "l3IsolationDomains",
+        "l3IsolationDomains/externalNetworks",
+        "l3IsolationDomains/internalNetworks",
+        "networkBootstrapDevices",
+        "networkBootstrapDevices/networkBootstrapInterfaces",
+        "networkDevices",
+        "networkDevices/networkInterfaces",
+        "networkFabrics",
+        "networkFabrics/networkToNetworkInterconnects",
+        "networkMonitors"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

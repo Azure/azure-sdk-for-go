@@ -2,5 +2,21 @@
   "apiVersions": {
     "Microsoft.ComputeLimit": "2026-07-31"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ComputeLimit",
+      "apiVersion": "2026-07-31",
+      "resourceTypes": [
+        "locations",
+        "locations/features",
+        "locations/guestSubscriptions",
+        "locations/sharedLimitCaps",
+        "locations/sharedLimitCaps/memberCapOverrides",
+        "locations/sharedLimits",
+        "locations/trustedHostSubscriptions",
+        "locations/vmFamilies"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -17,6 +17,9 @@ func unmarshalDataConnectionClassification(rawMsg json.RawMessage) (armkusto.Dat
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armkusto.DataConnectionClassification
 	switch m["kind"] {
 	case string(armkusto.DataConnectionKindCosmosDb):
@@ -47,6 +50,9 @@ func unmarshalDatabaseClassification(rawMsg json.RawMessage) (armkusto.DatabaseC
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armkusto.DatabaseClassification
 	switch m["kind"] {

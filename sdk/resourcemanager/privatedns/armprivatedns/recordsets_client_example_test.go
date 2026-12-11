@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-06-01-preview/PTMLinkRecordSetAPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZonePtmLinkARecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZonePTMLinkARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -63,7 +63,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZonePtmLinkARecordSet()
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAAAAPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneAaaaRecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZoneAAAARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -116,7 +116,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneAaaaRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneARecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZoneARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -169,7 +169,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneARecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetCNAMEPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneCnameRecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZoneCNAMERecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -218,7 +218,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneCnameRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetMXPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneMxRecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZoneMXRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -273,7 +273,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneMxRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetPTRPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZonePtrRecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZonePTRRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -326,7 +326,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZonePtrRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSOAPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneSoaRecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZoneSOARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -387,7 +387,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneSoaRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSRVPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneSrvRecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZoneSRVRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -446,7 +446,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneSrvRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetTXTPut.json
-func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneTxtRecordSet() {
+func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDNSZoneTXTRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -505,7 +505,7 @@ func ExampleRecordSetsClient_CreateOrUpdate_putPrivateDnsZoneTxtRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAAAADelete.json
-func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneAaaaRecordSet() {
+func ExampleRecordSetsClient_Delete_deletePrivateDNSZoneAAAARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -527,7 +527,7 @@ func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneAaaaRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetADelete.json
-func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneARecordSet() {
+func ExampleRecordSetsClient_Delete_deletePrivateDNSZoneARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -549,7 +549,7 @@ func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneARecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetCNAMEDelete.json
-func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneCnameRecordSet() {
+func ExampleRecordSetsClient_Delete_deletePrivateDNSZoneCNAMERecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -571,7 +571,7 @@ func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneCnameRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetMXDelete.json
-func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneMxRecordSet() {
+func ExampleRecordSetsClient_Delete_deletePrivateDNSZoneMXRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -593,7 +593,7 @@ func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneMxRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetPTRDelete.json
-func ExampleRecordSetsClient_Delete_deletePrivateDnsZonePtrRecordSet() {
+func ExampleRecordSetsClient_Delete_deletePrivateDNSZonePTRRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -615,7 +615,7 @@ func ExampleRecordSetsClient_Delete_deletePrivateDnsZonePtrRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSRVDelete.json
-func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneSrvRecordSet() {
+func ExampleRecordSetsClient_Delete_deletePrivateDNSZoneSRVRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -637,7 +637,7 @@ func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneSrvRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetTXTDelete.json
-func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneTxtRecordSet() {
+func ExampleRecordSetsClient_Delete_deletePrivateDNSZoneTXTRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -659,7 +659,7 @@ func ExampleRecordSetsClient_Delete_deletePrivateDnsZoneTxtRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/PTMLinkRecordSetAGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZonePtmLinkARecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZonePTMLinkARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -699,7 +699,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZonePtmLinkARecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAAAAGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZoneAaaaRecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZoneAAAARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -740,7 +740,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZoneAaaaRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZoneARecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZoneARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -781,7 +781,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZoneARecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetCNAMEGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZoneCnameRecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZoneCNAMERecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -820,7 +820,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZoneCnameRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetMXGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZoneMxRecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZoneMXRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -862,7 +862,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZoneMxRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetPTRGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZonePtrRecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZonePTRRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -903,7 +903,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZonePtrRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSOAGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZoneSoaRecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZoneSOARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -948,7 +948,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZoneSoaRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSRVGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZoneSrvRecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZoneSRVRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -992,7 +992,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZoneSrvRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetTXTGet.json
-func ExampleRecordSetsClient_Get_getPrivateDnsZoneTxtRecordSet() {
+func ExampleRecordSetsClient_Get_getPrivateDNSZoneTXTRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1036,7 +1036,7 @@ func ExampleRecordSetsClient_Get_getPrivateDnsZoneTxtRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAAAAList.json
-func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneAaaaRecordSets() {
+func ExampleRecordSetsClient_NewListByTypePager_getPrivateDNSZoneAAAARecordSets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1103,7 +1103,7 @@ func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneAaaaRecordSets(
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAList.json
-func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneARecordSets() {
+func ExampleRecordSetsClient_NewListByTypePager_getPrivateDNSZoneARecordSets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1170,7 +1170,7 @@ func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneARecordSets() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetCNAMEList.json
-func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneCnameRecordSets() {
+func ExampleRecordSetsClient_NewListByTypePager_getPrivateDNSZoneCNAMERecordSets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1218,7 +1218,7 @@ func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneCnameRecordSets
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetMXList.json
-func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneMxRecordSets() {
+func ExampleRecordSetsClient_NewListByTypePager_getPrivateDNSZoneMXRecordSets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1287,7 +1287,7 @@ func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneMxRecordSets() 
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetPTRList.json
-func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZonePtrRecordSets() {
+func ExampleRecordSetsClient_NewListByTypePager_getPrivateDNSZonePTRRecordSets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1338,7 +1338,7 @@ func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZonePtrRecordSets()
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSOAList.json
-func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneSoaRecordSets() {
+func ExampleRecordSetsClient_NewListByTypePager_getPrivateDNSZoneSOARecordSets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1392,7 +1392,7 @@ func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneSoaRecordSets()
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSRVList.json
-func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneSrvRecordSets() {
+func ExampleRecordSetsClient_NewListByTypePager_getPrivateDNSZoneSRVRecordSets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1446,7 +1446,7 @@ func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneSrvRecordSets()
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetTXTList.json
-func ExampleRecordSetsClient_NewListByTypePager_getPrivateDnsZoneTxtRecordSets() {
+func ExampleRecordSetsClient_NewListByTypePager_getPrivateDNSZoneTXTRecordSets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1588,7 +1588,7 @@ func ExampleRecordSetsClient_NewListPager() {
 }
 
 // Generated from example definition: 2026-06-01-preview/PTMLinkRecordSetAPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZonePtmLinkARecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZonePTMLinkARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1634,7 +1634,7 @@ func ExampleRecordSetsClient_Update_patchPrivateDnsZonePtmLinkARecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAAAAPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZoneAaaaRecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZoneAAAARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1681,7 +1681,7 @@ func ExampleRecordSetsClient_Update_patchPrivateDnsZoneAaaaRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetAPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZoneARecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZoneARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1728,7 +1728,7 @@ func ExampleRecordSetsClient_Update_patchPrivateDnsZoneARecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetCNAMEPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZoneCnameRecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZoneCNAMERecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1773,7 +1773,7 @@ func ExampleRecordSetsClient_Update_patchPrivateDnsZoneCnameRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetMXPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZoneMxRecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZoneMXRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1821,7 +1821,7 @@ func ExampleRecordSetsClient_Update_patchPrivateDnsZoneMxRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetPTRPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZonePtrRecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZonePTRRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1868,7 +1868,7 @@ func ExampleRecordSetsClient_Update_patchPrivateDnsZonePtrRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSOAPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZoneSoaRecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZoneSOARecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1919,7 +1919,7 @@ func ExampleRecordSetsClient_Update_patchPrivateDnsZoneSoaRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetSRVPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZoneSrvRecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZoneSRVRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1969,7 +1969,7 @@ func ExampleRecordSetsClient_Update_patchPrivateDnsZoneSrvRecordSet() {
 }
 
 // Generated from example definition: 2026-06-01-preview/RecordSetTXTPatch.json
-func ExampleRecordSetsClient_Update_patchPrivateDnsZoneTxtRecordSet() {
+func ExampleRecordSetsClient_Update_patchPrivateDNSZoneTXTRecordSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

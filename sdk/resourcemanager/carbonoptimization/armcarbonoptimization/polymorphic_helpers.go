@@ -14,6 +14,9 @@ func unmarshalCarbonEmissionDataClassification(rawMsg json.RawMessage) (CarbonEm
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CarbonEmissionDataClassification
 	switch m["dataType"] {
 	case string(ResponseDataTypeEnumItemDetailsData):

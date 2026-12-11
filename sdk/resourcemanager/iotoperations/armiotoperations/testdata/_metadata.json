@@ -2,5 +2,26 @@
   "apiVersions": {
     "Microsoft.IoTOperations": "2026-07-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.IoTOperations",
+      "apiVersion": "2026-07-01",
+      "resourceTypes": [
+        "instances",
+        "instances/akriConnectorTemplates",
+        "instances/akriConnectorTemplates/connectors",
+        "instances/akriServices",
+        "instances/brokers",
+        "instances/brokers/authentications",
+        "instances/brokers/authorizations",
+        "instances/brokers/listeners",
+        "instances/dataflowEndpoints",
+        "instances/dataflowProfiles",
+        "instances/dataflowProfiles/dataflowGraphs",
+        "instances/dataflowProfiles/dataflows",
+        "instances/registryEndpoints"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

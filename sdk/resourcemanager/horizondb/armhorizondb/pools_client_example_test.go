@@ -253,7 +253,7 @@ func ExamplePoolsClient_BeginStop() {
 }
 
 // Generated from example definition: 2026-10-01-preview/Pools_Update.json
-func ExamplePoolsClient_BeginUpdate_updateASingleHorizonDbPoolComputeProperty() {
+func ExamplePoolsClient_BeginUpdate_updateASingleHorizonDBPoolComputeProperty() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -315,7 +315,7 @@ func ExamplePoolsClient_BeginUpdate_updateASingleHorizonDbPoolComputeProperty() 
 }
 
 // Generated from example definition: 2026-10-01-preview/Pools_UpdateHighAvailabilityMode.json
-func ExamplePoolsClient_BeginUpdate_requireZoneRedundantPlacementForAHorizonDbPool() {
+func ExamplePoolsClient_BeginUpdate_requireZoneRedundantPlacementForAHorizonDBPool() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -374,7 +374,7 @@ func ExamplePoolsClient_BeginUpdate_requireZoneRedundantPlacementForAHorizonDbPo
 }
 
 // Generated from example definition: 2026-10-01-preview/Pools_UpdateParameterGroupDefault.json
-func ExamplePoolsClient_BeginUpdate_switchAHorizonDbPoolBackToItsCorrespondingDefaultParameterGroup() {
+func ExamplePoolsClient_BeginUpdate_switchAHorizonDBPoolBackToItsCorrespondingDefaultParameterGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -431,7 +431,7 @@ func ExamplePoolsClient_BeginUpdate_switchAHorizonDbPoolBackToItsCorrespondingDe
 }
 
 // Generated from example definition: 2026-10-01-preview/Pools_UpdateParameterGroupImmediate.json
-func ExamplePoolsClient_BeginUpdate_associateAHorizonDbPoolWithAParameterGroupImmediately() {
+func ExamplePoolsClient_BeginUpdate_associateAHorizonDBPoolWithAParameterGroupImmediately() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -488,7 +488,7 @@ func ExamplePoolsClient_BeginUpdate_associateAHorizonDbPoolWithAParameterGroupIm
 }
 
 // Generated from example definition: 2026-10-01-preview/Pools_UpdateParameterGroupPendingReboot.json
-func ExamplePoolsClient_BeginUpdate_associateAHorizonDbPoolWithAParameterGroupPendingReboot() {
+func ExamplePoolsClient_BeginUpdate_associateAHorizonDBPoolWithAParameterGroupPendingReboot() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

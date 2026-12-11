@@ -14,6 +14,9 @@ func unmarshalBlobAccessPointConnectionPropertiesClassification(rawMsg json.RawM
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BlobAccessPointConnectionPropertiesClassification
 	switch m["connectionType"] {
 	case string(BlobAccessPointConnectionTypeEndpoint):
@@ -36,6 +39,9 @@ func unmarshalBlobAccessPointConnectionPropertiesUpdateClassification(rawMsg jso
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b BlobAccessPointConnectionPropertiesUpdateClassification
 	switch m["connectionType"] {
@@ -60,6 +66,9 @@ func unmarshalBlobAccessPointRemoteAuthPropertiesClassification(rawMsg json.RawM
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BlobAccessPointRemoteAuthPropertiesClassification
 	switch m["authType"] {
 	case string(BlobAccessPointRemoteAuthTypeAccessKey):
@@ -81,6 +90,9 @@ func unmarshalBlobAccessPointRemoteAuthPropertiesUpdateClassification(rawMsg jso
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BlobAccessPointRemoteAuthPropertiesUpdateClassification
 	switch m["authType"] {
 	case string(BlobAccessPointRemoteAuthTypeAccessKey):
@@ -101,6 +113,9 @@ func unmarshalBlobAccessPointSourcePropertiesClassification(rawMsg json.RawMessa
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b BlobAccessPointSourcePropertiesClassification
 	switch m["sourceType"] {
@@ -135,6 +150,9 @@ func unmarshalBlobAccessPointSourcePropertiesUpdateClassification(rawMsg json.Ra
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BlobAccessPointSourcePropertiesUpdateClassification
 	switch m["sourceType"] {
 	case string(BlobAccessPointSourceTypeAzureNetAppFiles):
@@ -168,6 +186,9 @@ func unmarshalConnectorAuthPropertiesClassification(rawMsg json.RawMessage) (Con
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ConnectorAuthPropertiesClassification
 	switch m["type"] {
 	case string(StorageConnectorAuthTypeManagedIdentity):
@@ -188,6 +209,9 @@ func unmarshalConnectorAuthPropertiesUpdateClassification(rawMsg json.RawMessage
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ConnectorAuthPropertiesUpdateClassification
 	switch m["type"] {
@@ -210,6 +234,9 @@ func unmarshalConnectorConnectionClassification(rawMsg json.RawMessage) (Connect
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ConnectorConnectionClassification
 	switch m["type"] {
 	case string(StorageConnectorConnectionTypeDataShare):
@@ -231,6 +258,9 @@ func unmarshalConnectorSourceClassification(rawMsg json.RawMessage) (ConnectorSo
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ConnectorSourceClassification
 	switch m["type"] {
 	case string(StorageConnectorSourceTypeDataShare):
@@ -251,6 +281,9 @@ func unmarshalConnectorSourceUpdateClassification(rawMsg json.RawMessage) (Conne
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ConnectorSourceUpdateClassification
 	switch m["type"] {

@@ -14,6 +14,9 @@ func unmarshalBackupStoreDetailsClassification(rawMsg json.RawMessage) (BackupSt
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BackupStoreDetailsClassification
 	switch m["objectType"] {
 	case "FullBackupStoreDetails":
@@ -34,6 +37,9 @@ func unmarshalOperationProgressResponseTypeClassification(rawMsg json.RawMessage
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b OperationProgressResponseTypeClassification
 	switch m["objectType"] {

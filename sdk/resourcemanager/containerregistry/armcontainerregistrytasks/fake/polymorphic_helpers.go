@@ -17,6 +17,9 @@ func unmarshalRunRequestClassification(rawMsg json.RawMessage) (armcontainerregi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armcontainerregistrytasks.RunRequestClassification
 	switch m["type"] {
 	case "DockerBuildRequest":

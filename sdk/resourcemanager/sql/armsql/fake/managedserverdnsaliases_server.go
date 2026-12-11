@@ -81,8 +81,8 @@ func (m *ManagedServerDNSAliasesServerTransport) dispatchToMethodFake(req *http.
 	go func() {
 		var intercepted bool
 		var res result
-		if managedServerDnsAliasesServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = managedServerDnsAliasesServerTransportInterceptor.Do(req)
+		if managedServerDNSAliasesServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = managedServerDNSAliasesServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -343,7 +343,7 @@ func (m *ManagedServerDNSAliasesServerTransport) dispatchNewListByManagedInstanc
 }
 
 // set this to conditionally intercept incoming requests to ManagedServerDNSAliasesServerTransport
-var managedServerDnsAliasesServerTransportInterceptor interface {
+var managedServerDNSAliasesServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

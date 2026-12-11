@@ -108,7 +108,7 @@ func ExampleAccountsClient_BeginCancelPaymentTerms() {
 }
 
 // Generated from example definition: 2024-04-01/billingAccountUpdateWithPONumber.json
-func ExampleAccountsClient_BeginUpdate_billingAccountUpdateWithPoNumber() {
+func ExampleAccountsClient_BeginUpdate_billingAccountUpdateWithPONumber() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -271,7 +271,7 @@ func ExampleAccountsClient_ConfirmTransition() {
 }
 
 // Generated from example definition: 2024-04-01/billingAccountWithExpandForPONumber.json
-func ExampleAccountsClient_Get_billingAccountWithExpandForPoNumber() {
+func ExampleAccountsClient_Get_billingAccountWithExpandForPONumber() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -456,7 +456,7 @@ func ExampleAccountsClient_Get_billingAccountsGet() {
 }
 
 // Generated from example definition: 2024-04-01/billingAccountsGetEA.json
-func ExampleAccountsClient_Get_billingAccountsGetEa() {
+func ExampleAccountsClient_Get_billingAccountsGetEA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -763,7 +763,7 @@ func ExampleAccountsClient_NewListPager_billingAccountsList() {
 }
 
 // Generated from example definition: 2024-04-01/billingAccountsListWithExpandForPONumber.json
-func ExampleAccountsClient_NewListPager_billingAccountsListWithExpandForPoNumber() {
+func ExampleAccountsClient_NewListPager_billingAccountsListWithExpandForPONumber() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

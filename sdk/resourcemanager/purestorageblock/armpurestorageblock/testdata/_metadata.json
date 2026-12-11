@@ -2,5 +2,22 @@
   "apiVersions": {
     "PureStorage.Block": "2026-05-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "PureStorage.Block",
+      "apiVersion": "2026-05-01-preview",
+      "resourceTypes": [
+        "storagePools",
+        "storagePools/avsStorageContainers",
+        "storagePools/avsStorageContainers/volumes",
+        "storagePools/avsVms",
+        "storagePools/avsVms/avsVmVolumes",
+        "storagePools/recoverableVolumeGroups",
+        "storagePools/volumeGroups",
+        "storagePools/volumeGroups/snapshots",
+        "storagePools/volumeGroups/volumes"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -14,6 +14,9 @@ func unmarshalRunRequestClassification(rawMsg json.RawMessage) (RunRequestClassi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RunRequestClassification
 	switch m["type"] {
 	case "DockerBuildRequest":
@@ -41,6 +44,9 @@ func unmarshalTaskStepPropertiesClassification(rawMsg json.RawMessage) (TaskStep
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TaskStepPropertiesClassification
 	switch m["type"] {
 	case string(StepTypeDocker):
@@ -65,6 +71,9 @@ func unmarshalTaskStepUpdateParametersClassification(rawMsg json.RawMessage) (Ta
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TaskStepUpdateParametersClassification
 	switch m["type"] {

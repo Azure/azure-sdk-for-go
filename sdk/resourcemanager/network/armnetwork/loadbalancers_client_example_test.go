@@ -1158,7 +1158,7 @@ func ExampleLoadBalancersClient_BeginCreateOrUpdate_createLoadBalancerWithGlobal
 }
 
 // Generated from example definition: 2026-05-01/LoadBalancerCreateStandardSku.json
-func ExampleLoadBalancersClient_BeginCreateOrUpdate_createLoadBalancerWithStandardSku() {
+func ExampleLoadBalancersClient_BeginCreateOrUpdate_createLoadBalancerWithStandardSKU() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2723,7 +2723,7 @@ func ExampleLoadBalancersClient_Get_getLoadBalancer() {
 }
 
 // Generated from example definition: 2026-05-01/LoadBalancerGetInboundNatRulePortMapping.json
-func ExampleLoadBalancersClient_Get_getLoadBalancerWithInboundNatRulePortMapping() {
+func ExampleLoadBalancersClient_Get_getLoadBalancerWithInboundNATRulePortMapping() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

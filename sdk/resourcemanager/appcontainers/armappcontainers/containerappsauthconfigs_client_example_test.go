@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-07-01/AuthConfigs_BlobStorageTokenStore_ClientId_CreateOrUpdate.json
-func ExampleContainerAppsAuthConfigsClient_CreateOrUpdate_createOrUpdateContainerAppAuthConfigWithMsiClientIdBlobStorageTokenStore() {
+func ExampleContainerAppsAuthConfigsClient_CreateOrUpdate_createOrUpdateContainerAppAuthConfigWithMsiClientIDBlobStorageTokenStore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

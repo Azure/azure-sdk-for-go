@@ -62,7 +62,7 @@ type CredentialOperationsClientDeleteResponse struct {
 // CredentialOperationsClientGetResponse contains the response from method CredentialOperationsClient.Get.
 type CredentialOperationsClientGetResponse struct {
 	// Credential resource type.
-	CredentialResource
+	CredentialResource *CredentialResource
 }
 
 // CredentialOperationsClientListByFactoryResponse contains the response from method CredentialOperationsClient.NewListByFactoryPager.
@@ -137,7 +137,7 @@ type DatasetsClientDeleteResponse struct {
 // DatasetsClientGetResponse contains the response from method DatasetsClient.Get.
 type DatasetsClientGetResponse struct {
 	// Dataset resource type.
-	DatasetResource
+	DatasetResource *DatasetResource
 }
 
 // DatasetsClientListByFactoryResponse contains the response from method DatasetsClient.NewListByFactoryPager.
@@ -196,7 +196,7 @@ type FactoriesClientGetGitHubAccessTokenResponse struct {
 // FactoriesClientGetResponse contains the response from method FactoriesClient.Get.
 type FactoriesClientGetResponse struct {
 	// Factory resource type.
-	Factory
+	Factory *Factory
 }
 
 // FactoriesClientListByResourceGroupResponse contains the response from method FactoriesClient.NewListByResourceGroupPager.
@@ -319,7 +319,7 @@ type IntegrationRuntimesClientGetMonitoringDataResponse struct {
 // IntegrationRuntimesClientGetResponse contains the response from method IntegrationRuntimesClient.Get.
 type IntegrationRuntimesClientGetResponse struct {
 	// Integration runtime resource type.
-	IntegrationRuntimeResource
+	IntegrationRuntimeResource *IntegrationRuntimeResource
 }
 
 // IntegrationRuntimesClientGetStatusResponse contains the response from method IntegrationRuntimesClient.GetStatus.
@@ -398,7 +398,7 @@ type LinkedServicesClientDeleteResponse struct {
 // LinkedServicesClientGetResponse contains the response from method LinkedServicesClient.Get.
 type LinkedServicesClientGetResponse struct {
 	// Linked service resource type.
-	LinkedServiceResource
+	LinkedServiceResource *LinkedServiceResource
 }
 
 // LinkedServicesClientListByFactoryResponse contains the response from method LinkedServicesClient.NewListByFactoryPager.
@@ -491,7 +491,7 @@ type PipelinesClientDeleteResponse struct {
 // PipelinesClientGetResponse contains the response from method PipelinesClient.Get.
 type PipelinesClientGetResponse struct {
 	// Pipeline resource type.
-	PipelineResource
+	PipelineResource *PipelineResource
 }
 
 // PipelinesClientListByFactoryResponse contains the response from method PipelinesClient.NewListByFactoryPager.
@@ -565,7 +565,7 @@ type TriggersClientGetEventSubscriptionStatusResponse struct {
 // TriggersClientGetResponse contains the response from method TriggersClient.Get.
 type TriggersClientGetResponse struct {
 	// Trigger resource type.
-	TriggerResource
+	TriggerResource *TriggerResource
 }
 
 // TriggersClientListByFactoryResponse contains the response from method TriggersClient.NewListByFactoryPager.

@@ -2,5 +2,18 @@
   "apiVersions": {
     "Microsoft.StandbyPool": "2025-10-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.StandbyPool",
+      "apiVersion": "2025-10-01",
+      "resourceTypes": [
+        "standbyContainerGroupPools",
+        "standbyContainerGroupPools/runtimeViews",
+        "standbyVirtualMachinePools",
+        "standbyVirtualMachinePools/runtimeViews",
+        "standbyVirtualMachinePools/standbyVirtualMachines"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

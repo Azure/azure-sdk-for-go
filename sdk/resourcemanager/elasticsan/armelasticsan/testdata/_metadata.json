@@ -2,5 +2,18 @@
   "apiVersions": {
     "Microsoft.ElasticSan": "2026-05-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ElasticSan",
+      "apiVersion": "2026-05-01-preview",
+      "resourceTypes": [
+        "elasticSans",
+        "elasticSans/privateEndpointConnections",
+        "elasticSans/volumegroups",
+        "elasticSans/volumegroups/snapshots",
+        "elasticSans/volumegroups/volumes"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

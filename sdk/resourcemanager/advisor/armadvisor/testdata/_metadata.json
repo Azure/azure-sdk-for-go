@@ -2,5 +2,21 @@
   "apiVersions": {
     "Microsoft.Advisor": "2025-05-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Advisor",
+      "apiVersion": "2025-05-01-preview",
+      "resourceTypes": [
+        "advisorScore",
+        "assessments",
+        "metadata",
+        "recommendations",
+        "recommendations/suppressions",
+        "resiliencyReviews",
+        "triageRecommendations",
+        "triageResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

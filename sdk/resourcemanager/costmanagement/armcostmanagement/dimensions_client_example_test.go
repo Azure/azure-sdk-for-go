@@ -761,7 +761,7 @@ func ExampleDimensionsClient_NewListPager_enrollmentAccountDimensionsListWithFil
 }
 
 // Generated from example definition: 2025-03-01/MCABillingAccountDimensionsList.json
-func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListMca() {
+func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -824,7 +824,7 @@ func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListMca() {
 }
 
 // Generated from example definition: 2025-03-01/MCABillingAccountDimensionsListExpandAndTop.json
-func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListExpandAndTopMca() {
+func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListExpandAndTopMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -899,7 +899,7 @@ func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListExpandAndT
 }
 
 // Generated from example definition: 2025-03-01/MCABillingAccountDimensionsListWithFilter.json
-func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListWithFilterMca() {
+func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListWithFilterMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -955,7 +955,7 @@ func ExampleDimensionsClient_NewListPager_billingAccountDimensionsListWithFilter
 }
 
 // Generated from example definition: 2025-03-01/MCABillingProfileDimensionsList.json
-func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListMca() {
+func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1018,7 +1018,7 @@ func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListMca() {
 }
 
 // Generated from example definition: 2025-03-01/MCABillingProfileDimensionsListExpandAndTop.json
-func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListExpandAndTopMca() {
+func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListExpandAndTopMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1093,7 +1093,7 @@ func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListExpandAndT
 }
 
 // Generated from example definition: 2025-03-01/MCABillingProfileDimensionsListWithFilter.json
-func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListWithFilterMca() {
+func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListWithFilterMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1149,7 +1149,7 @@ func ExampleDimensionsClient_NewListPager_billingProfileDimensionsListWithFilter
 }
 
 // Generated from example definition: 2025-03-01/MCACustomerDimensionsList.json
-func ExampleDimensionsClient_NewListPager_customerDimensionsListMca() {
+func ExampleDimensionsClient_NewListPager_customerDimensionsListMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1212,7 +1212,7 @@ func ExampleDimensionsClient_NewListPager_customerDimensionsListMca() {
 }
 
 // Generated from example definition: 2025-03-01/MCACustomerDimensionsListExpandAndTop.json
-func ExampleDimensionsClient_NewListPager_customerDimensionsListExpandAndTopMca() {
+func ExampleDimensionsClient_NewListPager_customerDimensionsListExpandAndTopMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1287,7 +1287,7 @@ func ExampleDimensionsClient_NewListPager_customerDimensionsListExpandAndTopMca(
 }
 
 // Generated from example definition: 2025-03-01/MCACustomerDimensionsListWithFilter.json
-func ExampleDimensionsClient_NewListPager_customerDimensionsListWithFilterMca() {
+func ExampleDimensionsClient_NewListPager_customerDimensionsListWithFilterMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1343,7 +1343,7 @@ func ExampleDimensionsClient_NewListPager_customerDimensionsListWithFilterMca() 
 }
 
 // Generated from example definition: 2025-03-01/MCAInvoiceSectionDimensionsList.json
-func ExampleDimensionsClient_NewListPager_invoiceSectionDimensionsListMca() {
+func ExampleDimensionsClient_NewListPager_invoiceSectionDimensionsListMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1406,7 +1406,7 @@ func ExampleDimensionsClient_NewListPager_invoiceSectionDimensionsListMca() {
 }
 
 // Generated from example definition: 2025-03-01/MCAInvoiceSectionDimensionsListExpandAndTop.json
-func ExampleDimensionsClient_NewListPager_invoiceSectionDimensionsListExpandAndTopMca() {
+func ExampleDimensionsClient_NewListPager_invoiceSectionDimensionsListExpandAndTopMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1481,7 +1481,7 @@ func ExampleDimensionsClient_NewListPager_invoiceSectionDimensionsListExpandAndT
 }
 
 // Generated from example definition: 2025-03-01/MCAInvoiceSectionDimensionsListWithFilter.json
-func ExampleDimensionsClient_NewListPager_invoiceSectionDimensionsListWithFilterMca() {
+func ExampleDimensionsClient_NewListPager_invoiceSectionDimensionsListWithFilterMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

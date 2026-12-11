@@ -14,6 +14,9 @@ func unmarshalClusterJobPropertiesClassification(rawMsg json.RawMessage) (Cluste
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ClusterJobPropertiesClassification
 	switch m["jobType"] {
 	case string(HciJobTypeAddServer):
@@ -38,6 +41,9 @@ func unmarshalEdgeDeviceClassification(rawMsg json.RawMessage) (EdgeDeviceClassi
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b EdgeDeviceClassification
 	switch m["kind"] {
@@ -79,6 +85,9 @@ func unmarshalEdgeDeviceJobClassification(rawMsg json.RawMessage) (EdgeDeviceJob
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EdgeDeviceJobClassification
 	switch m["kind"] {
 	case string(EdgeDeviceKindHCI):
@@ -119,6 +128,9 @@ func unmarshalEdgeMachineDiskJobPropertiesClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EdgeMachineDiskJobPropertiesClassification
 	switch m["jobType"] {
 	case string(DiskJobTypeCreateVolume):
@@ -142,6 +154,9 @@ func unmarshalEdgeMachineDiskPrivilegedJobPropertiesClassification(rawMsg json.R
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EdgeMachineDiskPrivilegedJobPropertiesClassification
 	switch m["jobType"] {
 	case string(PrivilegedJobTypeDeleteVolume):
@@ -162,6 +177,9 @@ func unmarshalEdgeMachineJobPropertiesClassification(rawMsg json.RawMessage) (Ed
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b EdgeMachineJobPropertiesClassification
 	switch m["jobType"] {
@@ -190,6 +208,9 @@ func unmarshalEdgeMachineNetworkAdapterJobPropertiesClassification(rawMsg json.R
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EdgeMachineNetworkAdapterJobPropertiesClassification
 	switch m["jobType"] {
 	case string(NetworkAdapterJobTypeApplyConfiguration):
@@ -214,6 +235,9 @@ func unmarshalHciEdgeDeviceJobPropertiesClassification(rawMsg json.RawMessage) (
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b HciEdgeDeviceJobPropertiesClassification
 	switch m["jobType"] {

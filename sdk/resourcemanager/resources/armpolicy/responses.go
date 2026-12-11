@@ -19,13 +19,13 @@ type AssignmentsClientCreateResponse struct {
 // AssignmentsClientDeleteByIDResponse contains the response from method AssignmentsClient.DeleteByID.
 type AssignmentsClientDeleteByIDResponse struct {
 	// The policy assignment.
-	Assignment
+	Assignment *Assignment
 }
 
 // AssignmentsClientDeleteResponse contains the response from method AssignmentsClient.Delete.
 type AssignmentsClientDeleteResponse struct {
 	// The policy assignment.
-	Assignment
+	Assignment *Assignment
 }
 
 // AssignmentsClientGetByIDResponse contains the response from method AssignmentsClient.GetByID.

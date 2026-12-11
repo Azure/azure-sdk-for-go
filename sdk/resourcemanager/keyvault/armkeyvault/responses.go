@@ -133,7 +133,7 @@ type ManagedHsmsClientGetDeletedResponse struct {
 // ManagedHsmsClientGetResponse contains the response from method ManagedHsmsClient.Get.
 type ManagedHsmsClientGetResponse struct {
 	// Resource information with extended details.
-	ManagedHsm
+	ManagedHsm *ManagedHsm
 }
 
 // ManagedHsmsClientListByResourceGroupResponse contains the response from method ManagedHsmsClient.NewListByResourceGroupPager.
@@ -198,7 +198,7 @@ type PrivateEndpointConnectionsClientDeleteResponse struct {
 // PrivateEndpointConnectionsClientGetResponse contains the response from method PrivateEndpointConnectionsClient.Get.
 type PrivateEndpointConnectionsClientGetResponse struct {
 	// Private endpoint connection resource.
-	PrivateEndpointConnection
+	PrivateEndpointConnection *PrivateEndpointConnection
 }
 
 // PrivateEndpointConnectionsClientListByResourceResponse contains the response from method PrivateEndpointConnectionsClient.NewListByResourcePager.

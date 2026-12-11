@@ -17,6 +17,9 @@ func unmarshalBaseAdminRuleClassification(rawMsg json.RawMessage) (armnetwork.Ba
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armnetwork.BaseAdminRuleClassification
 	switch m["kind"] {
 	case string(armnetwork.AdminRuleKindCustom):
@@ -39,6 +42,9 @@ func unmarshalVirtualNetworkApplianceCapabilityClassification(rawMsg json.RawMes
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armnetwork.VirtualNetworkApplianceCapabilityClassification
 	switch m["kind"] {

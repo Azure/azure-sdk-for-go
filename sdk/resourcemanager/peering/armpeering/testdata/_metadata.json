@@ -2,5 +2,20 @@
   "apiVersions": {
     "Microsoft.Peering": "2025-05-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Peering",
+      "apiVersion": "2025-05-01",
+      "resourceTypes": [
+        "peerAsns",
+        "peeringServices",
+        "peeringServices/connectionMonitorTests",
+        "peeringServices/prefixes",
+        "peerings",
+        "peerings/registeredAsns",
+        "peerings/registeredPrefixes"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

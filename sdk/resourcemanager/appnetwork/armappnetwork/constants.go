@@ -5,7 +5,7 @@
 package armappnetwork
 
 const (
-	version20260801Preview string = "2026-08-01-preview"
+	version20261101 string = "2026-11-01"
 )
 
 // ActionType - Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.

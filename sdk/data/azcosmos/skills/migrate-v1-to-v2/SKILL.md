@@ -51,7 +51,7 @@ git grep -nE 'NewClientFromConnectionString|ThroughputProperties|ReadThroughput|
 ```
 
 Also look for calls to `ContainerClient.Replace` and `TransactionalBatch.PatchItem`. Check each hit
-against [Not in this preview](#not-in-this-preview) before you edit anything.
+against the v2 mapping and [Not in this preview](#not-in-this-preview) before you edit anything.
 
 ### 2. Check the platform gate
 
@@ -99,12 +99,16 @@ ReadMany, change feed, batch), and before you tell the user something has no equ
     existing data might use such IDs: keep validation on, or set `to.Ptr(false)`.
 - **Decision**: clients without `ClientOptions.Runtime` share one process-wide runtime, and
   same-account clients on a runtime share caches and cached credentials. Give each identity for one
-  account its own `NewRuntime`. `Telemetry.ApplicationID` → `RuntimeOptions.ApplicationID`.
+  account its own `NewRuntime`. To rotate a key or switch identity, create the replacement client
+  with a fresh runtime; closing the old client does not clear its cached credential.
+  `Telemetry.ApplicationID` → `RuntimeOptions.ApplicationID`.
 - **Decision**, then **Reach out** if nothing fits: v2 has no `Transport`, `Retry`, per-call or
   per-retry policies, or azcore logging and telemetry options. Offer the `OperationOptions` controls
   (`ThrottlingRetry`, `EndToEndTimeout`, `MaxFailoverRetryCount`, `ExcludedRegions`, `CustomHeaders`).
-- **Decision**: `KeyCredential` has no `Update`. To rotate keys, build a new client and close the old
-  one, or move to Microsoft Entra ID with `NewClient`.
+- **Decision**: `KeyCredential` has no `Update`. To rotate keys or switch to Microsoft Entra ID,
+  create a fresh `Runtime` and build the replacement client on it; a new client on the old or
+  process-wide runtime can continue using that runtime's cached credential. After moving work to the
+  replacement client, close the old client and its owned runtime.
 
 v2 has no `NewClientFromConnectionString`. Parse the string, and never log it or the key:
 
@@ -145,9 +149,11 @@ func newClientFromConnectionString(ctx context.Context, connectionString string,
   that can read account metadata.
 - `DatabaseResponse.DatabaseProperties` and `ContainerResponse.ContainerProperties` are values, not
   pointers. Remove nil checks.
-- **Check docs**, then **Reach out**: v2 doesn't model conditional database read or delete,
-  `PopulateQuotaInfo`, `ConflictResolutionPolicy`, `VectorEmbeddingPolicy`, `FullTextPolicy`,
-  `AnalyticalStoreTimeToLiveInSeconds`, or spatial, vector and full-text indexes.
+- **Check docs**, then **Reach out**: v2 doesn't model conditional database read or delete, or
+  `ReadContainerOptions.PopulateQuotaInfo`. The current preview does model
+  `ConflictResolutionPolicy`, `VectorEmbeddingPolicy`, `FullTextPolicy`,
+  `AnalyticalStoreTimeToLiveInSeconds`, and spatial, vector and full-text indexes; these retain
+  their v1 field names on `ContainerProperties` and `IndexingPolicy`.
 
 #### Items and partition keys
 
@@ -208,8 +214,8 @@ for pager.More() {
   `QueryOptions.Feed.ContinuationToken` and the same query and scope. `PageSizeHint` moved to `Feed`.
   **Decision**: v2 tokens aren't the service continuation header, so restart queries from stored v1
   tokens instead of resuming them.
-- **Decision**: cross-partition aggregates such as `COUNT` and `SUM` are rejected. Scope the query to
-  one partition, or aggregate in the app. **Reach out** if neither works.
+- Cross-partition `COUNT` and `SUM` are supported. Keep the full-container scope when migrating
+  these queries; no single-partition or application-side aggregation workaround is needed.
 - `ReadManyItems` → `NewReadManyItemsPager[T](azcosmos.NewReadManyItemsSelection(...), opts)`.
   Missing items are omitted, and the order isn't specified.
 - `ReadChangeFeed` → `NewChangeFeedPager(scope, startFrom, opts)`. **Decision**: pick the start with
@@ -222,8 +228,10 @@ for pager.More() {
 
 - Build with `container.NewTransactionalBatch(pk)`. `CreateItem`, `UpsertItem` and `ReplaceItem` take
   models or `json.RawMessage`. Every builder method returns an error; after one, the batch is unusable.
-- `TransactionalBatchResponse.Success` is gone. `err == nil` doesn't mean every operation succeeded,
-  so check each `OperationResults[i].StatusCode`.
+- `TransactionalBatchResponse.Success` is gone. When execution returns a response, treat 2xx and
+  304 operation statuses as successful; other statuses indicate an operation-level failure.
+  A transport, execution, or decoding error still does not establish whether submitted writes
+  committed, so don't treat an error as proof of rollback.
 - Batch `PatchItem` isn't available (**Reach out**). For create-only behavior use `CreateItem`, not
   upsert with `IfNoneMatchETag`. Set `Operation.EnableContentResponseOnWrite` when you need read bodies.
 
@@ -259,22 +267,31 @@ list of every **Decision** taken, every **Check docs** item, and every feature t
 
 If the code uses any of these, stop. Tell the user the v1 feature has no v2 equivalent in this
 preview, point them to the README and CHANGELOG of the v2 version they use, and suggest they
-**Reach out**. Don't build a substitute. For throughput, the README says to configure it separately.
+**Reach out**. Don't build a substitute. Recheck the installed version's CHANGELOG: preview APIs
+can differ between versions.
 
-If the CHANGELOG of the v2 version in `go.mod` lists `ReadThroughput`, migrate throughput reads with
-this change: a database or container without its own offer now returns success with
-`ThroughputProperties == nil`, where v1 returned a 404 error. Replace the 404 check with a nil check.
-`BeginReplaceThroughput` on such a resource still fails with `StatusCode` 404 and
-`SubStatusClientNoThroughputOfferForResource`. Throughput reads and replaces need a `NewClientWithKey`
-client; on a `NewClient` (Entra ID) client they fail before sending (**Decision**: key-auth client,
-or manage throughput outside the app).
-
-| v1 feature | v1 symbols |
+| Unavailable v1 feature | v1 symbols |
 | --- | --- |
-| Throughput on create, read and replace | `ThroughputProperties`, `NewManualThroughputProperties`, `NewAutoscaleThroughputProperties*`, `ReadThroughput`, `ReplaceThroughput` |
-| Database and container query pagers | `Client.NewQueryDatabasesPager`, `DatabaseClient.NewQueryContainersPager` |
-| Container replace | `ContainerClient.Replace` |
-| Feed ranges | `ContainerClient.ReadFeedRanges`, `FeedRange`, `ChangeFeedOptions.FeedRange` |
 | Transactional batch patch | `TransactionalBatch.PatchItem` |
+| Range-scoped change feed | `ChangeFeedOptions.FeedRange`, `ChangeFeedResponse.FeedRange` |
 | Item and query options | `PreTriggers`, `PostTriggers`, `IndexingDirective`, `DedicatedGatewayRequestOptions`, `EnableScanInQuery`, `ResponseContinuationTokenLimitInKB`, `QueryOptions.QueryEngine`, `ReadManyItemsOptions.MaxConcurrency`, `PatchOperations.SetCondition` |
-| Container and database settings | See [Databases and containers](#databases-and-containers) |
+| Conditional database operations and quota information | `ReadDatabaseOptions.IfMatchEtag`, `ReadDatabaseOptions.IfNoneMatchEtag`, `DeleteDatabaseOptions.IfMatchEtag`, `DeleteDatabaseOptions.IfNoneMatchEtag`, `ReadContainerOptions.PopulateQuotaInfo` |
+
+## Available in this preview
+
+The current preview includes throughput reads and replacement. A database or container without its
+own offer now returns success with `ThroughputProperties == nil` from `ReadThroughput`, where v1
+returned a 404 error; replace the 404 check with a nil check. `BeginReplaceThroughput` on such a
+resource still fails with `StatusCode` 404 and `SubStatusClientNoThroughputOfferForResource`.
+Throughput reads and replaces need a `NewClientWithKey` client; on a `NewClient` (Entra ID) client
+they fail before sending (**Decision**: use a key-auth client, or manage throughput outside the app).
+
+| v1 API | v2 preview mapping |
+| --- | --- |
+| `CreateDatabaseOptions.ThroughputProperties`, `CreateContainerOptions.ThroughputProperties` | `CreateDatabaseOptions.Throughput`, `CreateContainerOptions.Throughput`. |
+| `ReadThroughput`, `ReplaceThroughput` | `ReadThroughput`, `BeginReplaceThroughput`; see the no-offer and key-auth behavior above. |
+| `Client.NewQueryDatabasesPager`, `DatabaseClient.NewQueryContainersPager` | Same names; return `*ManagementPager[T]`. |
+| `ContainerClient.Replace` | Same name; `ReplaceContainerOptions` supports `IfMatchETag`. |
+| `ContainerClient.ReadFeedRanges`, `FeedRange` | `ContainerClient.GetFeedRanges`, `GetFeedRangeForPartitionKey`, `ParseFeedRange`; range-scoped query and change-feed reads are not available. |
+| `ConflictResolutionPolicy`, `VectorEmbeddingPolicy`, `FullTextPolicy`, `AnalyticalStoreTimeToLiveInSeconds` | Same field names on `ContainerProperties`. |
+| `IndexingPolicy.SpatialIndexes`, `VectorIndexes`, `FullTextIndexes` | Same field names on `IndexingPolicy`. |

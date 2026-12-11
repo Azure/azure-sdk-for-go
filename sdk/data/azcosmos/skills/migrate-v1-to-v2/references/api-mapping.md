@@ -36,7 +36,7 @@ model with `ID`, `Category` and `Quantity` fields, and imports of `context`, `er
 | `NewClientWithKey(endpoint, cred, o)` | `NewClientWithKey(ctx, endpoint, cred, o)`. Same. |
 | `NewClientFromConnectionString(s, o)` | None. Parse the string; see the recipe in SKILL.md. |
 | `NewKeyCredential(key)` | `NewKeyCredential(key)`, unchanged signature. |
-| `KeyCredential.Update(key)` | None. **Decision**: new client per key, or Entra ID via `NewClient`. |
+| `KeyCredential.Update(key)` | None. **Decision**: create a replacement client on a fresh `Runtime` for a new key or Entra identity; reusing the old/default runtime can reuse its cached credential. |
 | `Client.Close()` | `Client.Close() error`. Later calls fail with `CodeClientClosed`. |
 | `Client.Endpoint()` | `Client.Endpoint()` |
 
@@ -67,8 +67,9 @@ Other `OperationOptions` controls: `ExcludedRegions` (nil inherits, non-nil empt
 
 Clients that don't set `ClientOptions.Runtime` share one process-wide runtime. Same-account clients on
 one runtime share caches and cached credentials. Use an owned runtime for an `ApplicationID` or to
-isolate identities (**Decision**). `Runtime.Close` releases the owner's reference; attached clients
-keep the runtime alive until they close.
+isolate identities (**Decision**). To rotate a key or switch identity, use a fresh runtime for the
+replacement client; closing the old client does not clear its cached credential. `Runtime.Close`
+releases the owner's reference; attached clients keep the runtime alive until they close.
 
 ```go
 rt, err := azcosmos.NewRuntime(&azcosmos.RuntimeOptions{ApplicationID: "orders-service"})
@@ -89,20 +90,20 @@ defer client.Close()
 | --- | --- |
 | `Client.NewDatabase(id)` | Same. Local, no I/O. |
 | `Client.NewContainer(dbID, cID)`, `DatabaseClient.NewContainer(id)` | `Client.NewContainer(ctx, dbID, cID)`, `DatabaseClient.NewContainer(ctx, id)`. Reads metadata; `CodeNotFound` if missing. |
-| `CreateDatabase(ctx, props, o)`, `CreateContainer(ctx, props, o)` | Same shape. Key-auth client required. Options hold only `Operation`. |
+| `CreateDatabase(ctx, props, o)`, `CreateContainer(ctx, props, o)` | Same shape. Key-auth client required. Options hold `Operation` and optional `Throughput`. |
 | `DatabaseClient.Delete`, `ContainerClient.Delete` | Same shape. Key-auth client required. |
-| `CreateDatabaseOptions.ThroughputProperties`, `CreateContainerOptions.ThroughputProperties` | None (not in this preview). |
-| `ReadThroughput`, `ReplaceThroughput` | None (not in this preview). In versions whose CHANGELOG lists them: no own offer → `ReadThroughput` succeeds with nil `ThroughputProperties` (v1: 404 error); `BeginReplaceThroughput` → 404 with `SubStatusClientNoThroughputOfferForResource`. |
-| `NewQueryDatabasesPager`, `NewQueryContainersPager` | None (not in this preview). |
-| `ContainerClient.Replace` | None (not in this preview). |
-| `ContainerClient.ReadFeedRanges`, `FeedRange` | None (not in this preview). |
+| `CreateDatabaseOptions.ThroughputProperties`, `CreateContainerOptions.ThroughputProperties` | `CreateDatabaseOptions.Throughput`, `CreateContainerOptions.Throughput`. |
+| `ReadThroughput`, `ReplaceThroughput` | `ReadThroughput`, `BeginReplaceThroughput`. No own offer → `ReadThroughput` succeeds with nil `ThroughputProperties` (v1: 404 error); `BeginReplaceThroughput` → 404 with `SubStatusClientNoThroughputOfferForResource`. |
+| `NewQueryDatabasesPager`, `NewQueryContainersPager` | Same names; return `*ManagementPager[DatabaseProperties]` and `*ManagementPager[ContainerProperties]`. |
+| `ContainerClient.Replace` | Same name; `ReplaceContainerOptions` supports conditional replacement with `IfMatchETag`. |
+| `ContainerClient.ReadFeedRanges`, `FeedRange` | `ContainerClient.GetFeedRanges`, `GetFeedRangeForPartitionKey`, and `ParseFeedRange`. Feed-range discovery is available; range-scoped query and change-feed reads are not. |
 | `ReadDatabaseOptions`/`DeleteDatabaseOptions` `IfMatchEtag`, `IfNoneMatchEtag` | None. |
 | `ReadContainerOptions.PopulateQuotaInfo` | None. |
 | `DatabaseResponse.DatabaseProperties *DatabaseProperties` | `DatabaseProperties` value |
 | `ContainerResponse.ContainerProperties *ContainerProperties` | `ContainerProperties` value |
 | `resp.ETag` on database and container responses | `resp.DatabaseProperties.ETag`, `resp.ContainerProperties.ETag` |
-| `ContainerProperties.AnalyticalStoreTimeToLiveInSeconds`, `ConflictResolutionPolicy`, `VectorEmbeddingPolicy`, `FullTextPolicy` | None in this preview. If the CHANGELOG of the v2 version in `go.mod` lists them, they keep their v1 names. |
-| `IndexingPolicy.SpatialIndexes`, `VectorIndexes`, `FullTextIndexes` | None in this preview; same CHANGELOG check and v1 names. `IncludedPaths`, `ExcludedPaths`, `CompositeIndexes` remain. |
+| `ContainerProperties.AnalyticalStoreTimeToLiveInSeconds`, `ConflictResolutionPolicy`, `VectorEmbeddingPolicy`, `FullTextPolicy` | Same field names on `ContainerProperties`. |
+| `IndexingPolicy.SpatialIndexes`, `VectorIndexes`, `FullTextIndexes` | Same field names on `IndexingPolicy`; `IncludedPaths`, `ExcludedPaths`, `CompositeIndexes` remain. |
 | `PartitionKeyDefinition{Kind, Paths, Version}` | Same fields. `Kind` is inferred when empty (one path is hash, more are hierarchical), and version 0 creates version 2. |
 
 `CreateDatabase`, `CreateContainer` and both `Delete` calls return an error without reaching the
@@ -193,8 +194,8 @@ _, err := container.PatchItem(ctx, azcosmos.NewPartitionKeyString("catalog"), "i
 | `EnableScanInQuery`, `ResponseContinuationTokenLimitInKB`, `DedicatedGatewayRequestOptions`, `QueryEngine` | None. |
 
 v2 query tokens are opaque driver planner tokens, not the service `x-ms-continuation` header that v1
-returned. Resume only with the same query and scope. Cross-partition aggregates such as `COUNT` and
-`SUM` are rejected. New options: `QueryPlanMode`, `Feed.MaxFanOut`.
+returned. Resume only with the same query and scope. Cross-partition `COUNT` and `SUM` are supported;
+keep the full-container scope for these queries. New options: `QueryPlanMode`, `Feed.MaxFanOut`.
 
 ```go
 pager := container.NewQueryItemsPager[Product](q, scope, &azcosmos.QueryOptions{
@@ -292,7 +293,7 @@ token, err := pager.ContinuationToken(ctx) // persist this, then poll again late
 | `PatchItem(id, ops, o)` | None (not in this preview). |
 | `TransactionalBatchItemOptions{IfMatchETag}` | Per-operation options: `IfMatchETag` on read, upsert, replace and delete; `IfNoneMatchETag` on read and upsert |
 | `TransactionalBatchOptions{SessionToken, ConsistencyLevel, EnableContentResponseOnWrite, PriorityLevel, ThroughputBucket}` | `{Operation, SessionToken}` |
-| `TransactionalBatchResponse.Success` | None. Check every `OperationResults[i].StatusCode`. |
+| `TransactionalBatchResponse.Success` | No direct replacement. Treat 2xx and 304 operation statuses as successful; other statuses indicate operation-level failure. |
 | `TransactionalBatchResult.StatusCode int32`, `RequestCharge float32` | `int`, `float64`; `SubStatus` and `RetryAfter` are new |
 
 A batch holds 1 to 100 operations for one complete partition key; prefixes are rejected. After any
@@ -314,11 +315,14 @@ if err != nil {
 	return err
 }
 for i, r := range resp.OperationResults {
-	if r.StatusCode >= 300 {
+	if (r.StatusCode < 200 || r.StatusCode >= 300) && r.StatusCode != 304 {
 		return fmt.Errorf("batch operation %d failed with status %d", i, r.StatusCode)
 	}
 }
 ```
+
+HTTP 304 is a successful conditional-read result. A transport, execution, or decoding error still
+does not establish whether submitted writes committed; do not treat an error as proof of rollback.
 
 ## Errors
 
@@ -327,11 +331,12 @@ for i, r := range resp.OperationResults {
 | `errors.As(err, &respErr)` with `*azcore.ResponseError` | `errors.As(err, &cosmosErr)` with `*azcosmos.Error` |
 | `StatusCode == 400` | `Code == CodeBadRequest` |
 | `StatusCode == 401` / `403` | `CodeUnauthorized` / `CodeForbidden`; token acquisition failure is `CodeAuthenticationFailed` |
-| `StatusCode == 404` | `CodeNotFound`. A lagging session replica is `CodeSessionUnavailable`, not `CodeNotFound`. |
+| `StatusCode == 404` | Usually `CodeNotFound`. Wire 404/1002 is `CodeSessionUnavailable`; if the driver exhausts retries for that session failure, it converts it to synthetic 503/20310, currently `CodeServiceUnavailable` with `FromWire == false`. |
+| `StatusCode == 410` | `CodeGone`, except wire 410/1002 is `CodePartitionKeyRangeGone`. |
 | `StatusCode == 409` | `CodeConflict` |
 | `StatusCode == 412` | `CodePreconditionFailed` |
 | `StatusCode == 429` | `CodeThrottled`; honor `Error.RetryAfter` if you turn off built-in retries |
-| `StatusCode == 408` / `503` | `CodeRequestTimeout` / `CodeServiceUnavailable` |
+| `StatusCode == 408` / `503` | `CodeRequestTimeout` / `CodeServiceUnavailable`. Synthetic 503/20310 has the same current code; inspect `FromWire` and `SubStatus`. |
 | `DiagnosticsFromError(err)` | `cosmosErr.Diagnostics` |
 | `errors.Is(err, context.Canceled)` | Same; the error is `CodeOperationCancelled` and a write may still commit |
 

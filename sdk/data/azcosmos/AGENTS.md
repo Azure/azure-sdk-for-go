@@ -83,7 +83,9 @@ Protect these API contracts during review:
 - **Options inheritance:** `OperationOptions` resolves request → client → runtime → driver. Nil
   pointers, zero enums, and nil slices/maps mean unset; an empty non-nil slice/map clears an
   inherited value. Avoid plain booleans or scalars when zero would override an inherited default.
-  Reject a zero `EndToEndTimeout`; document which management option fields apply.
+  `EndToEndTimeout` accepts zero and explicit non-negative values below one second are clamped to one second;
+  negative values are rejected. Rejecting zero remains a proposal until the API review decides it.
+  Document which management option fields apply.
 - **Cancellation and failure:** a cancelled or timed-out write may still commit. Cancellation
   before submission returns the raw context error; in-flight cancellation is
   `CodeOperationCancelled`, which unwraps to `context.Canceled`. Failed calls return a zero response;

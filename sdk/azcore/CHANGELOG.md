@@ -1,12 +1,30 @@
 # Release History
 
-## 1.24.2-beta.1 (Unreleased)
+## 1.25.0-beta.1 (Unreleased)
 
 ### Features Added
 
+- Added `TokenRequestOptions.EnableMTLSPoP` and `AccessToken.BindingCertificate` for certificate-bound tokens.
+- Authentication policies automatically select bearer or mTLS PoP authorization from the returned token.
+  Bound requests use certificate-specific connection pools, shared by clients with the same transport;
+  bearer requests retain the configured transport. `BearerTokenPolicy` requests PoP only when the
+  route supports TLS 1.2 with HTTP/1.1 and uses the SDK default transport or an `*http.Client` with
+  `Transport` created by `runtime.NewTokenBindingTransport`. This constructor supports custom TLS trust
+  and proxy selection. Other custom transports, including transports with registered HTTPS handlers,
+  are used unchanged with bearer tokens. HTTPS proxy routes are not eligible for binding.
+- PoP-aware service authorization handlers signal support per token request. Credentials may return
+  bearer tokens; acquisition or bound-transport failures don't trigger an automatic bearer fallback.
+
 ### Breaking Changes
 
+- Applications using positional `azcore.AccessToken` or `policy.TokenRequestOptions` literals must
+  switch to keyed fields, for example `policy.TokenRequestOptions{Scopes: scopes}`. Existing keyed
+  literals do not need to specify the new token-binding fields.
+
 ### Bugs Fixed
+
+- Challenge resends no longer allow the HTTP transport to close the original request body before
+  an outer retry finishes with it, including when the body is backed by a file.
 
 ### Other Changes
 

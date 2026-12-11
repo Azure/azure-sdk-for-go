@@ -1,8 +1,13 @@
 # Release History
 
-## 1.13.2-beta.1 (Unreleased)
+## 1.14.0-beta.1 (Unreleased)
 
 ### Features Added
+
+- Added `errorinfo.AuthenticationFailure` and `errorinfo.AuthenticationFailureInfo`, which let SDK
+  modules classify credential errors without depending on azidentity, and
+  `exported.ResponseClassifier`, a request-scoped response classifier shared by the authentication
+  and retry policies.
 
 ### Breaking Changes
 

@@ -55,6 +55,11 @@ type ClientOptions struct {
 	TracingProvider tracing.Provider
 
 	// Transport sets the transport for HTTP requests.
+	// Bearer and unauthenticated requests use it unchanged. Authentication policies request
+	// certificate-bound tokens only on compatible HTTPS routes, using the SDK default (nil)
+	// or an *http.Client with a Transport created by runtime.NewTokenBindingTransport.
+	// Other custom transports and HTTPS proxy routes get bearer tokens. Bound requests
+	// use TLS 1.2, client renegotiation, and HTTP/1.1, and reject redirects without retrying.
 	Transport Transporter
 
 	// PerCallPolicies contains custom policies to inject into the pipeline.
@@ -118,6 +123,8 @@ type RetryOptions struct {
 	//   http.StatusGatewayTimeout      504
 	// Specifying values will replace the default values.
 	// Specifying an empty slice will disable retries for HTTP status codes.
+	// Service-specific response classification may identify additional retryable
+	// responses. Use ShouldRetry to override that classification.
 	StatusCodes []int
 
 	// ShouldRetry evaluates if the retry policy should retry the request.

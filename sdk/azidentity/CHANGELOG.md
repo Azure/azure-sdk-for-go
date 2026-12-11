@@ -1,14 +1,50 @@
 # Release History
 
-## 1.15.1-beta.1 (Unreleased)
+## 1.16.0-beta.1 (Unreleased)
 
 ### Features Added
 
+- `ManagedIdentityCredential` supports certificate-bound mTLS PoP tokens on Windows hosts with
+  Credential Guard and IMDSv2. Set `policy.TokenRequestOptions.EnableMTLSPoP` when requesting
+  tokens directly. Updated Key Vault clients automatically signal PoP support without credential
+  or service-client enable flags.
+- Importing the optional `github.com/Azure/azure-sdk-for-go/sdk/azidentity/attestation` module
+  enables automatic attested mTLS PoP selection for eligible managed identity requests, including
+  those made through `DefaultAzureCredential`. Selection requires a PoP request and MSAL
+  capabilities reporting KeyGuard support. Without the import, on a known unsupported host, or
+  when the credential's transport can't present a binding certificate (for example, a wrapping
+  `http.RoundTripper`), ordinary bearer acquisition is preserved. Selected attestation failures
+  aren't downgraded. MSAL Go `v1.11.0-beta.1.0.20261116231815-3a911b0406f6` includes
+  Windows reboot recovery. When an eligible Windows x64 request detects IMDS but not KeyGuard,
+  the bearer token's `RefreshOn` is capped at five minutes, even without a diagnostic reason.
+  Expiration and earlier refresh times are unchanged.
+  `DefaultAzureCredential` uses MSAL capability discovery with a ten-second probe deadline only
+  for eligible PoP requests. Otherwise its initial probe is one headerless request with a
+  one-second deadline. As before, any response to that probe permits a token request.
+- `ManagedIdentityCredentialOptions.DisableMTLSPoP` and `DefaultAzureCredentialOptions.DisableMTLSPoP`
+  opt managed identity out of bound-token acquisition.
+- mTLS PoP is supported only for managed identity in this release. Other credentials, such as
+  `ClientCertificateCredential` and `ClientAssertionCredential` (including managed identity used as a
+  federated identity credential), return bearer tokens when PoP is requested.
+
 ### Breaking Changes
+
+- Use keyed fields in `DefaultAzureCredentialOptions` literals. Positional literals written for
+  the preceding release no longer compile after the addition of `DisableMTLSPoP`.
 
 ### Bugs Fixed
 
+- IMDSv2 binding discovery and bound-token acquisition refuse redirects without changing the
+  caller's redirect policy for ordinary bearer requests.
+
 ### Other Changes
+
+- The preview MSAL dependency limits each managed identity HTTP call, including SDK retries
+  for that request, to 100 seconds. This also applies without attestation and can truncate
+  longer bearer retry budgets compared with 1.15.0. Shorter caller deadlines still apply.
+- Added `AuthenticationFailure` methods to `AuthenticationFailedError` and `AuthenticationRequiredError`.
+  Other Azure SDK modules use them to classify credential errors. They aren't intended for
+  application use and aren't covered by this module's compatibility guarantees.
 
 ## 1.15.0 (2026-10-14)
 

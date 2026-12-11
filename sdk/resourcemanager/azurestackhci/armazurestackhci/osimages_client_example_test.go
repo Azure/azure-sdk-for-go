@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/OsImages_Get_MaximumSet_Gen.json
+// Generated from example definition: 2027-01-01/OsImages_Get_MaximumSet_Gen.json
 func ExampleOsImagesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -46,7 +46,7 @@ func ExampleOsImagesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/OsImages_ListBySubscriptionLocationResource_MaximumSet_Gen.json
+// Generated from example definition: 2027-01-01/OsImages_ListBySubscriptionLocationResource_MaximumSet_Gen.json
 func ExampleOsImagesClient_NewListBySubscriptionLocationResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-10-01/DeleteUpdates.json
+// Generated from example definition: 2027-01-01/DeleteUpdates.json
 func ExampleUpdatesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -39,7 +39,7 @@ func ExampleUpdatesClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/PostUpdates.json
+// Generated from example definition: 2027-01-01/PostUpdates.json
 func ExampleUpdatesClient_BeginPost() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -65,7 +65,7 @@ func ExampleUpdatesClient_BeginPost() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Updates_Prepare.json
+// Generated from example definition: 2027-01-01/Updates_Prepare.json
 func ExampleUpdatesClient_BeginPrepare() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -86,7 +86,7 @@ func ExampleUpdatesClient_BeginPrepare() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/GetUpdates.json
+// Generated from example definition: 2027-01-01/GetUpdates.json
 func ExampleUpdatesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -139,7 +139,7 @@ func ExampleUpdatesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ListUpdates.json
+// Generated from example definition: 2027-01-01/ListUpdates.json
 func ExampleUpdatesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -201,7 +201,7 @@ func ExampleUpdatesClient_NewListPager() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/PutUpdates.json
+// Generated from example definition: 2027-01-01/PutUpdates.json
 func ExampleUpdatesClient_Put() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

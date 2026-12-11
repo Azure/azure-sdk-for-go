@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/ValidateOwnershipVouchers_ByResourceGroup.json
+// Generated from example definition: 2027-01-01/ValidateOwnershipVouchers_ByResourceGroup.json
 func ExampleOwnershipVouchersClient_Validate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -62,6 +62,35 @@ type ArcSettingsClientUpdateOptions struct {
 	// placeholder for future optional parameters
 }
 
+// CapacitySettingsClientBeginCreateOrUpdateOptions contains the optional parameters for the CapacitySettingsClient.BeginCreateOrUpdate
+// method.
+type CapacitySettingsClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// CapacitySettingsClientBeginDeleteOptions contains the optional parameters for the CapacitySettingsClient.BeginDelete method.
+type CapacitySettingsClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// CapacitySettingsClientGetOptions contains the optional parameters for the CapacitySettingsClient.Get method.
+type CapacitySettingsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// CapacitySettingsClientListByClustersOptions contains the optional parameters for the CapacitySettingsClient.NewListByClustersPager
+// method.
+type CapacitySettingsClientListByClustersOptions struct {
+	// placeholder for future optional parameters
+}
+
+// CapacitySettingsClientUpdateOptions contains the optional parameters for the CapacitySettingsClient.Update method.
+type CapacitySettingsClientUpdateOptions struct {
+	// placeholder for future optional parameters
+}
+
 // ClusterJobsClientBeginCreateOrUpdateOptions contains the optional parameters for the ClusterJobsClient.BeginCreateOrUpdate
 // method.
 type ClusterJobsClientBeginCreateOrUpdateOptions struct {
@@ -333,6 +362,53 @@ type EdgeMachineDisksClientGetOptions struct {
 
 // EdgeMachineDisksClientListOptions contains the optional parameters for the EdgeMachineDisksClient.NewListPager method.
 type EdgeMachineDisksClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// EdgeMachineGPUJobsClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeMachineGPUJobsClient.BeginCreateOrUpdate
+// method.
+type EdgeMachineGPUJobsClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// EdgeMachineGPUJobsClientBeginDeleteOptions contains the optional parameters for the EdgeMachineGPUJobsClient.BeginDelete
+// method.
+type EdgeMachineGPUJobsClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// EdgeMachineGPUJobsClientGetOptions contains the optional parameters for the EdgeMachineGPUJobsClient.Get method.
+type EdgeMachineGPUJobsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// EdgeMachineGPUJobsClientListOptions contains the optional parameters for the EdgeMachineGPUJobsClient.NewListPager method.
+type EdgeMachineGPUJobsClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// EdgeMachineGPUsClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeMachineGPUsClient.BeginCreateOrUpdate
+// method.
+type EdgeMachineGPUsClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// EdgeMachineGPUsClientBeginDeleteOptions contains the optional parameters for the EdgeMachineGPUsClient.BeginDelete method.
+type EdgeMachineGPUsClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// EdgeMachineGPUsClientGetOptions contains the optional parameters for the EdgeMachineGPUsClient.Get method.
+type EdgeMachineGPUsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// EdgeMachineGPUsClientListOptions contains the optional parameters for the EdgeMachineGPUsClient.NewListPager method.
+type EdgeMachineGPUsClientListOptions struct {
 	// placeholder for future optional parameters
 }
 

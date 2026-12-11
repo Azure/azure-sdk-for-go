@@ -1,16 +1,10 @@
 # Release History
 
-## 2.3.2-beta.1 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 2.3.2 (2026-12-10)
 
 ### Bugs Fixed
 
 * `NewListSettingsPager` and `NewListRevisionsPager` now send `SettingSelector.AcceptDateTime` as the `Accept-Datetime` header instead of the `after` query parameter. `NewCheckSettingsPager` and `NewListSettingsForSnapshotPager` now send it on every page, and pagers follow only `rel="next"` links ([#27980](https://github.com/Azure/azure-sdk-for-go/issues/27980)).
-
-### Other Changes
 
 ## 2.3.1 (2026-11-19)
 

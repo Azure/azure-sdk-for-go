@@ -55,6 +55,68 @@ the corresponding Rust implementation.
 - Prefer Microsoft Entra ID authentication. Account-key APIs must not log, format, or include keys
   in errors.
 
+## API Review
+
+Use [`docs/api-review.md`](docs/api-review.md) as the source of truth for v2 API decisions. It is a
+review-in-progress: **Decided** marks agreed outcomes, **Proposed** marks suggestions, and **Open**
+marks unresolved questions. Check the matching entry before raising an API-shape concern.
+
+The following are deliberate exceptions to the general Go SDK guidelines; don't flag them by
+themselves, but do flag drift from the documented contracts:
+
+- v2 uses the native driver, not the `azcore` pipeline. `ClientOptions` does not embed
+  `azcore.ClientOptions`; there is no `*azcore.ResponseError` or `RawResponse`.
+- Constructors take a leading `ctx` and connect eagerly. `NewContainer` also performs I/O,
+  `NewDatabase` is local, and there is no connection-string constructor. `Close() error` waits for
+  in-flight work.
+- Options and responses use operation-oriented names rather than client prefixes.
+- `*azcosmos.Error` is the classified operation error. Callers branch on `Code`, not error text;
+  the code is neither a retry instruction nor proof that a write did not commit.
+- Custom pagers (`QueryItemsPager[T]`, `ReadManyItemsPager[T]`, `ChangeFeedPager`,
+  `ManagementPager[T]`) own native cursors and expose `More`, `NextPage`, and `Close`. An empty
+  page or token does not signal the end; use `More`. Pagers are not safe for concurrent use.
+- `ManagementQueryOptions`, `ManagementPager[T]`, and `ManagementQueryResponse[T]` are shared
+  types for data-plane queries; "Management" does not mean ARM.
+
+Protect these API contracts during review:
+
+- **Options inheritance:** `OperationOptions` resolves request → client → runtime → driver. Nil
+  pointers, zero enums, and nil slices/maps mean unset; an empty non-nil slice/map clears an
+  inherited value. Avoid plain booleans or scalars when zero would override an inherited default.
+  `EndToEndTimeout` accepts zero and explicit non-negative values below one second are clamped to one second;
+  negative values are rejected. Rejecting zero remains a proposal until the API review decides it.
+  Document which management option fields apply.
+- **Cancellation and failure:** a cancelled or timed-out write may still commit. Cancellation
+  before submission returns the raw context error; in-flight cancellation is
+  `CodeOperationCancelled`, which unwraps to `context.Canceled`. Failed calls return a zero response;
+  failure metadata belongs on `*Error`.
+- **Responses and session tokens:** response headers needed by callers require typed fields.
+  Database and container properties are values. The client captures session tokens itself; an
+  empty token uses the captured token, and a non-empty token replaces it.
+- **Preconditions:** item operations use `Precondition`; batch, container replace, and throughput
+  replace use `*azcore.ETag`. This split is deferred; flag a third shape, not the existing split.
+- **Custom headers and priority:** `CustomHeaders` is for headers without a typed Cosmos option;
+  SDK-set headers win conflicts and Gateway V2 may ignore custom headers. Priority and throughput
+  bucket inherit independently. Explicit bucket zero remains open and must not be documented as
+  supported.
+- **Availability:** `Routing` orders regions; `ExcludedRegions` applies per client or request.
+  Hedging is on by default, can increase RU cost, and follows the precedence documented in
+  `api-review.md`. Retry counts are per-operation budgets. Per-request
+  `EndpointUnavailabilityTTL` controls when that request may reuse a marked endpoint, not the
+  driver's recovery probe interval.
+- **Items, batch, throughput:** item `id` and partition key are explicit and aren't compared with
+  the body. A batch targets one logical partition key; `TransactionalBatchResponse.Success` means
+  every operation result is 2xx or 304, not that an outer 207 is a rollback verdict. Throughput
+  operations and management mutations require key authentication.
+- **Names and zero values:** preserve v1 field names that include units, such as
+  `AnalyticalStoreTimeToLiveInSeconds`. An exported scalar whose zero value differs from the
+  service default (for example `IndexingPolicy.Automatic`) is a GA-breaking risk.
+- **Diagnostics:** the `Diagnostics` JSON shape is not a stable contract; logging remains parked
+  pending the driver log callback.
+
+Breaking changes from v1 need a `CHANGELOG.md` entry and an update to the migration skill at
+[`skills/migrate-v1-to-v2`](skills/migrate-v1-to-v2).
+
 ## Client Lifetime and Concurrency
 
 - `Client` is long-lived, safe for concurrent use, and owns native resources and caches. Do not

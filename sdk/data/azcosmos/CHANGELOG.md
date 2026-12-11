@@ -22,6 +22,10 @@
   flags ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
 * Added `ContainerClient.GetFeedRanges` and
   `ContainerClient.GetFeedRangeForPartitionKey` APIs ([PR 28170](https://github.com/Azure/azure-sdk-for-go/pull/28170)).
+* Added `NewFeedScopeForFeedRange` so `ContainerClient.NewQueryItemsPager` and
+  `ContainerClient.NewChangeFeedPager` can read one feed range returned by `GetFeedRanges`.
+  Builds without the native driver return an error on the first read instead of reading the
+  whole container ([PR 28171](https://github.com/Azure/azure-sdk-for-go/pull/28171)).
 * Added `ContainerClient.NewReadManyItemsPager[T]` for reading many items by `ItemIdentity`
   (ID and partition key, including hierarchical prefixes), with an optional filter predicate.
   Duplicate identities are deduplicated, missing items are omitted, and result order is unspecified.

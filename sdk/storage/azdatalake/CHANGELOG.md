@@ -1,8 +1,8 @@
 # Release History
 
-### 1.8.0-beta.2 (Unreleased)
+## 1.8.0-beta.2 (Unreleased)
 
-#### Bugs Fixed
+### Bugs Fixed
 * Fixed a data race in `file.Client.UploadStream` when `Concurrency` is greater than 1: the flush position was accumulated inside the concurrent upload goroutines. It is now accumulated in the single reading goroutine.
 
 ## 1.8.0-beta.1 (2026-11-13)

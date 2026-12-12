@@ -81,7 +81,8 @@ func newDriverUnavailableError() *Error {
 	return &Error{
 		Code: CodeClientError,
 		Message: "azcosmos: this build cannot reach the Cosmos driver. " +
-			"v2 requires CGO_ENABLED=1, a supported target, and a target-compatible C toolchain",
+			"v2 requires CGO_ENABLED=1, a supported target, and a target-compatible C toolchain; " +
+			"on musl Linux such as Alpine, also build with -tags musl",
 	}
 }
 

@@ -1,7 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License.
 
-//go:build cgo && ((darwin && !ios && arm64) || (linux && !android && amd64))
+//go:build cgo && ((darwin && !ios && arm64) || (linux && !android && (amd64 || arm64)))
 
 // Package e2e ports the shared Cosmos SDK functional E2E certification scenarios
 // (Azure/azure-sdk-for-rust's sdk/cosmos/e2e_tests) into source-native Go tests against the

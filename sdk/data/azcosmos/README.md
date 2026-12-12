@@ -20,13 +20,14 @@ This walkthrough installs the module, signs in with Microsoft Entra ID, and writ
 * An Azure subscription or free Azure Cosmos DB trial account.
 * An Azure Cosmos DB for NoSQL account. See [Create an Azure Cosmos DB account](#create-an-azure-cosmos-db-account).
 * Go 1.27 or later.
-* A supported platform: glibc `linux/amd64` or `darwin/arm64`, with `CGO_ENABLED=1` (the default when a
+* A supported platform: glibc `linux/amd64` and `linux/arm64`, `darwin/arm64`, or musl (Alpine)
+  `linux/amd64` and `linux/arm64` built with `-tags musl`, with `CGO_ENABLED=1` (the default when a
   C compiler such as `gcc` or Xcode's command line tools is on your `PATH`).
-  Windows, Intel macOS (`darwin/amd64`), `linux/arm64` and WebAssembly are not supported yet. On those
+  Windows, Intel macOS (`darwin/amd64`) and WebAssembly are not supported yet. On those
   targets, and on any target with `CGO_ENABLED=0`, code still compiles, but `NewClient` fails with
   "this build cannot reach the Cosmos driver".
-  Alpine and other musl distributions are not supported yet either. With cgo enabled on musl `linux/amd64`
-  the build itself fails with "the linux/amd64 driver requires glibc".
+  On Alpine and other musl distributions, build with `-tags musl`; without it, cgo builds fail with
+  "the linux/amd64 driver requires glibc; build with -tags musl" (or `linux/arm64`).
   See [Building with the driver](#building-with-the-driver).
 * The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) for the setup commands below.
 
@@ -153,7 +154,8 @@ log.Printf("read %s: quantity %d, charged %.2f RU", stored.ID, stored.Quantity, 
 ```
 
 If `NewClient` reports that the build cannot reach the Cosmos driver, check that `go env CGO_ENABLED GOOS GOARCH`
-shows `1` and a supported platform, and that a C compiler is installed.
+shows `1` and a supported platform, and that a C compiler is installed. On Alpine or another musl
+distribution, also build with `-tags musl`.
 A `Forbidden` error right after the role assignment usually clears once the assignment takes effect.
 
 ### More examples
@@ -201,8 +203,8 @@ provisional API does not support Go 1.26.
 Its `ci.yml` pins analysis compiler and linter versions. Repository-wide PR analysis
 honors those pins only while checking this module; other packages keep their existing tools.
 
-The driver binding is selected automatically when cgo is enabled on glibc `linux/amd64` or
-`darwin/arm64`. No build tag or linker environment variable is required:
+The driver binding is selected automatically when cgo is enabled on glibc `linux/amd64`,
+glibc `linux/arm64` or `darwin/arm64`. No build tag or linker environment variable is required:
 
 ```sh
 go build ./...
@@ -216,9 +218,29 @@ runtime sidecar is required; the resulting executable is self-contained.
 `CGO_ENABLED=0` and unsupported platforms select `driver_stub.go`. That diagnostic build keeps the
 API compilable, but operations report that the driver is unavailable.
 
-Alpine and other musl-based Linux distributions are not supported yet. The Linux archive
-is built for glibc, and the build reports that limitation explicitly rather than linking Rust code
-compiled for a different libc ABI.
+**Alpine and other musl distributions.** The glibc and musl archives use the same
+`GOOS`/`GOARCH`, so Go can't tell them apart from the target alone. On Alpine and other
+musl-based Linux distributions, opt in to the musl archives with the `musl` build tag, on
+`linux/amd64` or `linux/arm64`:
+
+```sh
+apk add --no-cache gcc musl-dev
+go build -tags musl ./...
+```
+
+The tag must be set for every build, test and vet command, for example through
+`GOFLAGS=-tags=musl`. Mismatches fail instead of linking Rust code compiled for a different
+libc ABI:
+
+* Without the tag, a musl build fails with "the linux/amd64 driver requires glibc; build with
+  -tags musl" (or `linux/arm64`).
+* With the tag, a glibc C toolchain fails with "this C toolchain targets glibc; remove -tags musl".
+
+The tag has no effect on `darwin/arm64` or on stub targets. The resulting executable links musl
+libc dynamically, so it needs the musl loader at run time; use an Alpine-based image rather than
+`scratch`.
+[`eng/scripts/test-linux.sh`](eng/scripts/test-linux.sh) checks archive selection and runs the
+module tests on a glibc or Alpine host or container.
 
 `azurecosmosdriver.h` is copied byte-for-byte from the pinned driver distribution modules
 (v0.4.0) because this package's cgo files need the ABI declarations in their own include path.
@@ -234,6 +256,8 @@ Native completion tests additionally check packed signed 32-bit statuses, copied
 and diagnostics snapshots using a local HTTP server, without an emulator or live account.
 CI executes the native tests on Linux/amd64 in `DriverEmulator`; `DarwinNativeCompile`
 compiles and links the Darwin/arm64 tests without executing them on the hosted macOS agent.
+`LinuxNative` runs `eng/scripts/test-linux.sh` in glibc `linux/arm64` and Alpine `linux/amd64` and
+`linux/arm64` containers; the arm64 lanes execute under QEMU emulation on amd64 agents.
 
 The native driver owns throttle and session retries; Go submits once and exposes the driver's
 attempt count and final status on responses and errors. When attached by the driver,

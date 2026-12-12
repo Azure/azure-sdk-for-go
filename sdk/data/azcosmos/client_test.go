@@ -91,6 +91,7 @@ func TestInitializeReportsUnavailableDriver(t *testing.T) {
 	var cosmosErr *Error
 	require.ErrorAs(t, err, &cosmosErr)
 	require.Contains(t, cosmosErr.Message, "cannot reach the Cosmos driver")
+	require.Contains(t, cosmosErr.Message, "-tags musl")
 }
 
 func TestAccountConstructorsRejectInvalidContext(t *testing.T) {

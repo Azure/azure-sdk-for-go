@@ -1,5 +1,25 @@
 # Release History
 
+## 13.0.0-beta.1 (2026-12-14)
+### Breaking Changes
+
+- Function `*ExternalSVMsClient.BeginUpdate` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSvmTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions)` to `(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSVMTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions)`
+- Struct `ExternalSvmListResult` has been removed
+- Struct `ExternalSvmTagsUpdate` has been removed
+- Struct `SvmPeerListResult` has been removed
+- Field `ExternalSvmListResult` of struct `ExternalSVMsClientListByParentResponse` has been removed
+- Field `SvmPeerListResult` of struct `SVMPeersClientListByParentResponse` has been removed
+
+### Features Added
+
+- Package API version: Microsoft.NetApp to `2026-10-15-preview`.
+- New struct `ExternalSVMListResult`
+- New struct `ExternalSVMTagsUpdate`
+- New struct `SVMPeerListResult`
+- New anonymous field `ExternalSVMListResult` in struct `ExternalSVMsClientListByParentResponse`
+- New anonymous field `SVMPeerListResult` in struct `SVMPeersClientListByParentResponse`
+
+
 ## 12.0.1 (2026-12-08)
 ### Other Changes
 

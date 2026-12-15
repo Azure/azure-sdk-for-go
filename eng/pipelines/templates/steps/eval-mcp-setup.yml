@@ -1,0 +1,6 @@
+# No-op MCP setup for azure-sdk-for-go skill evals.
+# Ensures the artifacts/mcp directory exists for BuildMcp's mcp-servers artifact output.
+
+steps:
+  - script: mkdir -p "$(Build.SourcesDirectory)/artifacts/mcp"
+    displayName: 'Prepare empty MCP artifact directory'

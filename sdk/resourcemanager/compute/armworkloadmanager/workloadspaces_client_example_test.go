@@ -46,8 +46,23 @@ func ExampleWorkloadSpacesClient_BeginCreateOrUpdate() {
 	// 		Name: to.Ptr("managed-agents-prod"),
 	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces"),
 	// 		Location: to.Ptr("eastus2"),
+	// 		Tags: map[string]*string{
+	// 			"environment": to.Ptr("Production"),
+	// 		},
 	// 		Properties: &armworkloadmanager.WorkloadSpaceProperties{
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.WorkloadSpaceStatePendingConfiguration),
+	// 			OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+	// 				KubernetesBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 				ServerlessBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 				RuntimeLink: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 			},
 	// 		},
 	// 	},
 	// }
@@ -113,6 +128,18 @@ func ExampleWorkloadSpacesClient_BeginUpdate() {
 	// 		},
 	// 		Properties: &armworkloadmanager.WorkloadSpaceProperties{
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.WorkloadSpaceStatePendingConfiguration),
+	// 			OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+	// 				KubernetesBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 				ServerlessBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 				RuntimeLink: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 			},
 	// 		},
 	// 	},
 	// }
@@ -147,6 +174,24 @@ func ExampleWorkloadSpacesClient_Get() {
 	// 		},
 	// 		Properties: &armworkloadmanager.WorkloadSpaceProperties{
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.WorkloadSpaceStateReady),
+	// 			OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+	// 				KubernetesBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateSucceeded),
+	// 				},
+	// 				ServerlessBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateSucceeded),
+	// 				},
+	// 				RuntimeLink: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateSucceeded),
+	// 				},
+	// 				Capabilities: []*armworkloadmanager.CapabilityDependencyStatus{
+	// 					{
+	// 						Name: to.Ptr("agentSandbox"),
+	// 						State: to.Ptr(armworkloadmanager.DependencyStateSucceeded),
+	// 					},
+	// 				},
+	// 			},
 	// 		},
 	// 	},
 	// }
@@ -184,6 +229,18 @@ func ExampleWorkloadSpacesClient_NewListByResourceGroupPager() {
 		// 				Location: to.Ptr("eastus2"),
 		// 				Properties: &armworkloadmanager.WorkloadSpaceProperties{
 		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+		// 					State: to.Ptr(armworkloadmanager.WorkloadSpaceStatePendingConfiguration),
+		// 					OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+		// 						KubernetesBinding: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 						ServerlessBinding: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 						RuntimeLink: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 					},
 		// 				},
 		// 			},
 		// 		},
@@ -224,6 +281,18 @@ func ExampleWorkloadSpacesClient_NewListBySubscriptionPager() {
 		// 				Location: to.Ptr("eastus2"),
 		// 				Properties: &armworkloadmanager.WorkloadSpaceProperties{
 		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+		// 					State: to.Ptr(armworkloadmanager.WorkloadSpaceStatePendingConfiguration),
+		// 					OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+		// 						KubernetesBinding: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 						ServerlessBinding: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 						RuntimeLink: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 					},
 		// 				},
 		// 			},
 		// 		},

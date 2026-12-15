@@ -679,7 +679,7 @@ type ExternalSVMsClientGetResponse struct {
 // ExternalSVMsClientListByParentResponse contains the response from method ExternalSVMsClient.NewListByParentPager.
 type ExternalSVMsClientListByParentResponse struct {
 	// The response of a ExternalSvm list operation.
-	ExternalSvmListResult
+	ExternalSVMListResult
 }
 
 // ExternalSVMsClientUpdateResponse contains the response from method ExternalSVMsClient.BeginUpdate.
@@ -838,7 +838,7 @@ type SVMPeersClientGetResponse struct {
 // SVMPeersClientListByParentResponse contains the response from method SVMPeersClient.NewListByParentPager.
 type SVMPeersClientListByParentResponse struct {
 	// The response of a SvmPeer list operation.
-	SvmPeerListResult
+	SVMPeerListResult
 }
 
 // SnapshotPoliciesClientCreateResponse contains the response from method SnapshotPoliciesClient.Create.
@@ -908,44 +908,6 @@ type SnapshotsClientRestoreFilesResponse struct {
 type SnapshotsClientUpdateResponse struct {
 	// Snapshot of a Volume
 	Snapshot
-}
-
-// SubvolumesClientCreateResponse contains the response from method SubvolumesClient.BeginCreate.
-type SubvolumesClientCreateResponse struct {
-	// Subvolume Information properties
-	// Deprecated. This resource type will be removed in a future API version.
-	SubvolumeInfo
-}
-
-// SubvolumesClientDeleteResponse contains the response from method SubvolumesClient.BeginDelete.
-type SubvolumesClientDeleteResponse struct {
-	// placeholder for future response values
-}
-
-// SubvolumesClientGetMetadataResponse contains the response from method SubvolumesClient.BeginGetMetadata.
-type SubvolumesClientGetMetadataResponse struct {
-	// Result of the post subvolume and action is to get metadata of the subvolume.
-	SubvolumeModel
-}
-
-// SubvolumesClientGetResponse contains the response from method SubvolumesClient.Get.
-type SubvolumesClientGetResponse struct {
-	// Subvolume Information properties
-	// Deprecated. This resource type will be removed in a future API version.
-	SubvolumeInfo
-}
-
-// SubvolumesClientListByVolumeResponse contains the response from method SubvolumesClient.NewListByVolumePager.
-type SubvolumesClientListByVolumeResponse struct {
-	// List of Subvolumes
-	SubvolumesList
-}
-
-// SubvolumesClientUpdateResponse contains the response from method SubvolumesClient.BeginUpdate.
-type SubvolumesClientUpdateResponse struct {
-	// Subvolume Information properties
-	// Deprecated. This resource type will be removed in a future API version.
-	SubvolumeInfo
 }
 
 // VolumeGroupsClientCreateResponse contains the response from method VolumeGroupsClient.BeginCreate.

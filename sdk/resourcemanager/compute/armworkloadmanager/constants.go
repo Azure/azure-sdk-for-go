@@ -14,12 +14,36 @@ type CapabilityKind string
 const (
 	// CapabilityKindAgentSandbox - Enables isolated agent sandbox execution.
 	CapabilityKindAgentSandbox CapabilityKind = "AgentSandbox"
+	// CapabilityKindPodSnapshotRestore - Enables workload pod snapshot and restore.
+	CapabilityKindPodSnapshotRestore CapabilityKind = "PodSnapshotRestore"
 )
 
 // PossibleCapabilityKindValues returns the possible values for the CapabilityKind const type.
 func PossibleCapabilityKindValues() []CapabilityKind {
 	return []CapabilityKind{
 		CapabilityKindAgentSandbox,
+		CapabilityKindPodSnapshotRestore,
+	}
+}
+
+// CapabilityState - The readiness of a capability.
+type CapabilityState string
+
+const (
+	// CapabilityStateFailed - The capability failed.
+	CapabilityStateFailed CapabilityState = "Failed"
+	// CapabilityStatePending - Capability configuration is pending.
+	CapabilityStatePending CapabilityState = "Pending"
+	// CapabilityStateReady - The provider capability profile is enabled; workload runtime readiness is not verified.
+	CapabilityStateReady CapabilityState = "Ready"
+)
+
+// PossibleCapabilityStateValues returns the possible values for the CapabilityState const type.
+func PossibleCapabilityStateValues() []CapabilityState {
+	return []CapabilityState{
+		CapabilityStateFailed,
+		CapabilityStatePending,
+		CapabilityStateReady,
 	}
 }
 
@@ -47,18 +71,48 @@ func PossibleCreatedByTypeValues() []CreatedByType {
 	}
 }
 
+// DependencyState - The state of a dependency involved in composing a workload space.
+type DependencyState string
+
+const (
+	// DependencyStateFailed - The dependency failed.
+	DependencyStateFailed DependencyState = "Failed"
+	// DependencyStateInProgress - Work on the dependency is in progress.
+	DependencyStateInProgress DependencyState = "InProgress"
+	// DependencyStateNotRequested - The dependency was not requested.
+	DependencyStateNotRequested DependencyState = "NotRequested"
+	// DependencyStatePending - The dependency is pending.
+	DependencyStatePending DependencyState = "Pending"
+	// DependencyStateSucceeded - The dependency is ready.
+	DependencyStateSucceeded DependencyState = "Succeeded"
+)
+
+// PossibleDependencyStateValues returns the possible values for the DependencyState const type.
+func PossibleDependencyStateValues() []DependencyState {
+	return []DependencyState{
+		DependencyStateFailed,
+		DependencyStateInProgress,
+		DependencyStateNotRequested,
+		DependencyStatePending,
+		DependencyStateSucceeded,
+	}
+}
+
 // EgressMode - The egress ownership mode for a managed runtime.
 type EgressMode string
 
 const (
 	// EgressModeCustomerManaged - The customer supplies and manages the egress configuration.
 	EgressModeCustomerManaged EgressMode = "CustomerManaged"
+	// EgressModeServiceManaged - Workload Manager supplies and manages the egress configuration.
+	EgressModeServiceManaged EgressMode = "ServiceManaged"
 )
 
 // PossibleEgressModeValues returns the possible values for the EgressMode const type.
 func PossibleEgressModeValues() []EgressMode {
 	return []EgressMode{
 		EgressModeCustomerManaged,
+		EgressModeServiceManaged,
 	}
 }
 
@@ -164,6 +218,66 @@ func PossibleRuntimeBindingProvisioningModeValues() []RuntimeBindingProvisioning
 	}
 }
 
+// RuntimeOwnership - The ownership of the provider resource associated with a runtime binding.
+type RuntimeOwnership string
+
+const (
+	// RuntimeOwnershipCreated - Workload Manager created the provider resource.
+	RuntimeOwnershipCreated RuntimeOwnership = "Created"
+	// RuntimeOwnershipReferenced - The provider resource is customer-owned.
+	RuntimeOwnershipReferenced RuntimeOwnership = "Referenced"
+)
+
+// PossibleRuntimeOwnershipValues returns the possible values for the RuntimeOwnership const type.
+func PossibleRuntimeOwnershipValues() []RuntimeOwnership {
+	return []RuntimeOwnership{
+		RuntimeOwnershipCreated,
+		RuntimeOwnershipReferenced,
+	}
+}
+
+// RuntimeState - The readiness of a runtime binding or link, separate from provisioning state.
+type RuntimeState string
+
+const (
+	// RuntimeStateFailed - The runtime failed.
+	RuntimeStateFailed RuntimeState = "Failed"
+	// RuntimeStatePending - Runtime configuration is pending.
+	RuntimeStatePending RuntimeState = "Pending"
+	// RuntimeStateProvisioning - The runtime is being provisioned.
+	RuntimeStateProvisioning RuntimeState = "Provisioning"
+	// RuntimeStateReady - Resource registration or readiness checks succeeded; this is not a live provider health signal.
+	RuntimeStateReady RuntimeState = "Ready"
+)
+
+// PossibleRuntimeStateValues returns the possible values for the RuntimeState const type.
+func PossibleRuntimeStateValues() []RuntimeState {
+	return []RuntimeState{
+		RuntimeStateFailed,
+		RuntimeStatePending,
+		RuntimeStateProvisioning,
+		RuntimeStateReady,
+	}
+}
+
+// SystemAssignedServiceIdentityType - Type of managed service identity (either system assigned, or none).
+type SystemAssignedServiceIdentityType string
+
+const (
+	// SystemAssignedServiceIdentityTypeNone - No managed system identity.
+	SystemAssignedServiceIdentityTypeNone SystemAssignedServiceIdentityType = "None"
+	// SystemAssignedServiceIdentityTypeSystemAssigned - System assigned managed system identity.
+	SystemAssignedServiceIdentityTypeSystemAssigned SystemAssignedServiceIdentityType = "SystemAssigned"
+)
+
+// PossibleSystemAssignedServiceIdentityTypeValues returns the possible values for the SystemAssignedServiceIdentityType const type.
+func PossibleSystemAssignedServiceIdentityTypeValues() []SystemAssignedServiceIdentityType {
+	return []SystemAssignedServiceIdentityType{
+		SystemAssignedServiceIdentityTypeNone,
+		SystemAssignedServiceIdentityTypeSystemAssigned,
+	}
+}
+
 // VersionPolicy - The version selection policy for a capability.
 type VersionPolicy string
 
@@ -176,5 +290,29 @@ const (
 func PossibleVersionPolicyValues() []VersionPolicy {
 	return []VersionPolicy{
 		VersionPolicyServiceManaged,
+	}
+}
+
+// WorkloadSpaceState - The customer-visible readiness of a workload space.
+type WorkloadSpaceState string
+
+const (
+	// WorkloadSpaceStateDeleting - The space is being deleted.
+	WorkloadSpaceStateDeleting WorkloadSpaceState = "Deleting"
+	// WorkloadSpaceStateFailed - The space or one of its dependencies failed.
+	WorkloadSpaceStateFailed WorkloadSpaceState = "Failed"
+	// WorkloadSpaceStatePendingConfiguration - The space needs runtime configuration.
+	WorkloadSpaceStatePendingConfiguration WorkloadSpaceState = "PendingConfiguration"
+	// WorkloadSpaceStateReady - The composed runtime environment is ready.
+	WorkloadSpaceStateReady WorkloadSpaceState = "Ready"
+)
+
+// PossibleWorkloadSpaceStateValues returns the possible values for the WorkloadSpaceState const type.
+func PossibleWorkloadSpaceStateValues() []WorkloadSpaceState {
+	return []WorkloadSpaceState{
+		WorkloadSpaceStateDeleting,
+		WorkloadSpaceStateFailed,
+		WorkloadSpaceStatePendingConfiguration,
+		WorkloadSpaceStateReady,
 	}
 }

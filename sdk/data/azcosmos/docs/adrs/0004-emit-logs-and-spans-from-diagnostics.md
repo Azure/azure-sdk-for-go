@@ -73,19 +73,19 @@ Go builds one internal **completion path** that runs after every operation, and 
 independent outputs to it. Each output is off by default and enabled separately. None needs a
 driver or ABI change.
 
-| Output | Enabled by | Phase |
-| --- | --- | --- |
-| P0a: `DiagnosticsHandler` on every operation | Application sets the handler | First preview |
-| P0b: `CosmosOperation` and `CosmosOperationSampled` logs | Application subscribes to `azcore/log` and picks the event | First preview |
-| P1: one span per operation or page | Application sets `ClientOptions.TracingProvider` | A later preview; required for GA |
+| Output | Enabled by |
+| --- | --- |
+| Diagnostics handler: `DiagnosticsHandler` on every operation | Application sets the handler |
+| Operation logs: `CosmosOperation` and `CosmosOperationSampled` | Application subscribes to `azcore/log` and picks the event |
+| Operation spans: one span per operation or page | Application sets `ClientOptions.TracingProvider` |
 
 1. **Completion path.** Every native operation, meaning each item call, transactional batch,
    query, read-many, change-feed, or management page, and each management call, reports its
    outcome through one internal observer after the client lifetime guard is released. With
    default options it publishes nothing.
-2. **P0a.** `DiagnosticsHandler` is invoked from the completion path, so it covers every
+2. **Diagnostics handler.** `DiagnosticsHandler` is invoked from the completion path, so it covers every
    operation, not only items. Its signature does not change.
-3. **P0b.** The completion path writes one of two `azcore/log` events, selected with
+3. **Operation logs.** The completion path writes one of two `azcore/log` events, selected with
    `log.SetEvents`:
    - `CosmosOperation`: one entry for every operation or page, not rate limited, with a `reason`
      that flags failures and threshold breaches. This is what `AZURE_SDK_GO_LOGGING=all` writes,
@@ -101,19 +101,18 @@ driver or ABI change.
    threshold defaults match Rust: 1 s for point operations, 3 s for other operations, and
    1000 RU. Applications override them per client through `ClientOptions.DiagnosticsThresholds`;
    failures always count. Pagers are judged one page at a time: thresholds are never summed
-   across a logical query, whose total cost has no bound. P0b only selects what the SDK writes;
-   full diagnostics stay on every response, error, handler call, and span.
-4. **P1.** With a tracing provider set, the completion path opens one client span per operation
-   or page with Rust's attribute names. There are no per-attempt child spans. Unlike Rust's
-   tail-sampled `CosmosTracingHandler`, every operation gets a span; the application's
-   OpenTelemetry sampler controls volume. Spans are not required for the first preview, but must
-   ship in a preview before general availability so they are validated by real applications.
-5. **Load test before preview.** The v2 load-test harness measures each configuration against the
+   across a logical query, whose total cost has no bound. Operation logs only select what the SDK
+   writes; full diagnostics stay on every response, error, handler call, and span.
+4. **Operation spans.** With a tracing provider set, the completion path opens one client span per
+   operation or page with Rust's attribute names. There are no per-attempt child spans. Unlike
+   Rust's tail-sampled `CosmosTracingHandler`, every operation gets a span; the application's
+   OpenTelemetry sampler controls volume.
+5. **Load test before release.** The v2 load-test harness measures each configuration against the
    current branch. With default options, throughput, p99 latency, and allocations must stay within
    run-to-run noise.
 
 **Long term,** as the driver and native API grow, the completion path picks up new data without
-changing the preview API:
+changing the public API:
 
 - **Driver-internal logs** are written by the native library to stderr or a file when an
   environment variable enables them. Go adds no API or callback for them.
@@ -123,16 +122,16 @@ changing the preview API:
   has no metrics.
 - **Decision reasons, per-attempt activity IDs, and driver-computed thresholds** are copied when
   the native API exposes them, so every language SDK selects the same operations.
-- **`log/slog` output** is revisited before general availability.
+- **`log/slog` output** is added if Azure SDK guidance for Go adopts it.
 
 [Specification 0002][spec-0002] describes the completion path, examples, costs, load tests, the
-limits of working outside the driver, and the path to general availability.
+limits of working outside the driver, how the design grows with the driver, and the rollout.
 
 ## Consequences and exceptions
 
 - `DiagnosticsHandler` is called more often: once per page for pagers, and for batch and
   management operations. Handlers that assumed item-only calls must check `Operation`. This is a
-  preview behavior change and must be noted in the changelog.
+  behavior change and must be noted in the changelog.
 - The handler stays synchronous on the caller's goroutine. Slow handlers add latency; applications
   that need asynchronous processing hand off inside the handler.
 - With no listener, no handler, and no tracing provider, each operation pays a few nil and boolean
@@ -164,7 +163,7 @@ limits of working outside the driver, and the path to general availability.
 - [`azcore/log`][azcore-log] and [`azcore/tracing`][azcore-tracing]
 
 [spec-0002]: ../specs/0002-go-v2-logging-and-diagnostics.md
-[spec-thresholds]: ../specs/0002-go-v2-logging-and-diagnostics.md#5-p0b-operation-log
+[spec-thresholds]: ../specs/0002-go-v2-logging-and-diagnostics.md#5-operation-logs
 [python-logging]: https://github.com/Azure/azure-sdk-for-python/blob/f7650d820740a6af5333e5708953a62d3a8efbcd/sdk/cosmos/azure-cosmos/docs/api-review.md#logging
 [spec-diagnostics]: ../specs/0001-go-v2-ffi-design.md#diagnostics-cost-and-contract
 [rust-adr-0014]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0014-diagnostics-collection-and-emission.md

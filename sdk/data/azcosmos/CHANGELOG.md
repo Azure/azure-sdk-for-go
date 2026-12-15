@@ -147,6 +147,8 @@
   item type, and `Items` is now `[]ChangeFeedItem[T]` instead of raw `[][]byte`. Removed
   `DecodeChangeFeedItem`; use `json.RawMessage` as `T` for raw images. Live entries are envelopes,
   so v1 code that unmarshalled each raw item directly into a model must read `Current` instead.
+  Empty delete images (`"current":{}`) decode as nil; `ChangeFeedMetadata` adds `ID` and
+  `PartitionKey` to identify deleted items.
 * Replaced the eager `Diagnostics.JSON` string field with the lazy `Diagnostics.JSON() (string,
   error)` method. The method renders only fields exposed by the current native ABI and copied into
   the Go-owned snapshot; it does not reproduce the native driver's full diagnostics JSON schema.

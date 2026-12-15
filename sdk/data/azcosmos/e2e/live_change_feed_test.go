@@ -249,12 +249,9 @@ func newLiveChangeFeedProgress(ids []string) *liveChangeFeedProgress {
 
 func (p *liveChangeFeedProgress) accept(items []azcosmos.ChangeFeedItem[liveChangeFeedDocument]) error {
 	for _, item := range items {
-		// Live service entries are always envelopes; metadata distinguishes them from plain documents.
-		if item.Metadata == nil {
-			return errors.New("change-feed entry is not an envelope")
-		}
+		// LatestVersion entries may omit metadata, so only the current image is required.
 		if item.Current == nil || item.Current.ID == "" {
-			return errors.New("change-feed envelope has no current ID")
+			return errors.New("change-feed entry has no current ID")
 		}
 		id := item.Current.ID
 		seen, expected := p.seen[id]
@@ -318,13 +315,17 @@ func TestLiveChangeFeedProgress(t *testing.T) {
 	require.NoError(t, progress.accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{change("second")}))
 	require.Zero(t, progress.remaining)
 	require.ErrorContains(t, progress.accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{change("first")}), "replayed")
-	plain := change("second")
-	plain.Metadata = nil
+	noMetadata := change("third")
+	noMetadata.Metadata = nil
+	withoutMetadata := newLiveChangeFeedProgress([]string{"third"})
+	require.NoError(t, withoutMetadata.accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{noMetadata}),
+		"LatestVersion entries may omit metadata")
+	require.Zero(t, withoutMetadata.remaining)
 	noCurrent := change("second")
 	noCurrent.Current = nil
 	for name, item := range map[string]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{
 		"foreign": change("foreign"), "replayed": change("first"),
-		"plain document": plain, "no current": noCurrent, "empty ID": change(""),
+		"no current": noCurrent, "empty ID": change(""),
 	} {
 		t.Run(name, func(t *testing.T) {
 			require.Error(t, progress.accept([]azcosmos.ChangeFeedItem[liveChangeFeedDocument]{item}),

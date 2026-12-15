@@ -335,6 +335,10 @@ func TestDecodeChangeFeedItem(t *testing.T) {
 		{"metadata-only envelope", `{"metadata":{"operationType":"delete","lsn":4}}`,
 			ChangeFeedItem[document]{Metadata: &ChangeFeedMetadata{OperationType: "delete", LSN: to(int64(4))}}},
 		{"null metadata-only envelope", `{"metadata":null}`, ChangeFeedItem[document]{}},
+		{"full-fidelity delete", `{"current":{},"previous":{ },"metadata":{"operationType":"delete","id":"a","partitionKey":["pk",1]}}`,
+			ChangeFeedItem[document]{Metadata: &ChangeFeedMetadata{OperationType: "delete", ID: to("a"), PartitionKey: json.RawMessage(`["pk",1]`)}}},
+		{"null delete identity", `{"current":{},"metadata":{"operationType":"delete","id":null,"partitionKey":null}}`,
+			ChangeFeedItem[document]{Metadata: &ChangeFeedMetadata{OperationType: "delete"}}},
 		{"plain document", `{"id":"plain","n":2,"_ts":1}`, ChangeFeedItem[document]{Current: &document{ID: "plain", N: 2}}},
 		{"plain document with reserved properties", `{"id":"plain","current":{"id":"x"},"previous":{"id":"y"},"metadata":{"lsn":1}}`,
 			ChangeFeedItem[document]{Current: &document{ID: "plain"}}},
@@ -367,6 +371,14 @@ func TestDecodeChangeFeedItem(t *testing.T) {
 	require.JSONEq(t, plain, string(*got.Current), "a plain document keeps its reserved-name properties")
 	require.Nil(t, got.Previous)
 	require.Nil(t, got.Metadata)
+	calls := 0
+	modelDecodeHook = func() error { calls++; return nil }
+	t.Cleanup(func() { modelDecodeHook = nil })
+	strict, err := decodeChangeFeedItem[callbackModel]([]byte(`{"current":{},"previous":7,"metadata":{"operationType":"delete"}}`))
+	require.NoError(t, err, "an empty image must not reach a model that cannot decode {}")
+	require.Nil(t, strict.Current)
+	require.Equal(t, callbackModel(7), *strict.Previous)
+	require.Equal(t, 1, calls)
 }
 
 func TestChangeFeedPagerDecodeFailureRetainsCheckpoint(t *testing.T) {

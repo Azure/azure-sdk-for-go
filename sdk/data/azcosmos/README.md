@@ -783,6 +783,9 @@ current image, the previous image, and metadata when the service provides them. 
 `json.RawMessage` as `T` to keep the raw JSON of each image. Don't unmarshal a whole change
 into your model: live change-feed entries are envelopes, not plain documents. Older emulator
 builds that return plain documents decode into `Current` with nil `Previous` and `Metadata`.
+LatestVersion entries can omit `Metadata`. An AllVersionsAndDeletes delete has a nil `Current`
+(the service sends an empty image); use `Metadata.ID` and `Metadata.PartitionKey` to identify the
+deleted item.
 
 After processing a successful page (including an idle page), call `pager.ContinuationToken(ctx)`
 before closing the pager. Save that opaque token, not the page ETag. To resume, pass it in

@@ -63,6 +63,28 @@ func (q Query) body() ([]byte, error) {
 type FeedScope struct {
 	partitionKey  PartitionKey
 	fullContainer bool
+	feedRange     FeedRange
+	rangeScope    bool
+}
+
+// NewFeedScopeForFeedRange targets exactly the supplied effective-partition-key interval, for
+// example one range returned by ContainerClient.GetFeedRanges. A range built from a complete
+// partition key is a single effective-partition-key point, which the service cannot read;
+// use NewFeedScopeForPartitionKey for one logical partition.
+// Checkpoints do not record the range, so resume with the same container, query or change-feed
+// mode, start position and feed range.
+func NewFeedScopeForFeedRange(feedRange FeedRange) FeedScope {
+	return FeedScope{feedRange: feedRange, rangeScope: true}
+}
+
+func (s FeedScope) validate() error {
+	if s.rangeScope {
+		return s.feedRange.validate()
+	}
+	if !s.fullContainer {
+		return validateItemArguments(s.partitionKey)
+	}
+	return nil
 }
 
 // NewFeedScopeForPartitionKey targets one logical partition or a hierarchical key prefix.

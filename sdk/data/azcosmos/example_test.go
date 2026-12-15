@@ -13,6 +13,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"sync"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
@@ -53,6 +54,85 @@ func ExampleContainerClient_NewQueryItemsPager() {
 		closeClient()
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)
+	}
+	closeClient()
+}
+
+// A discovered feed range scopes a query to one slice of the container's effective partition keys.
+func ExampleFeedRange_scopedQuery() {
+	container, closeClient := exampleContainer()
+	discovered, err := container.GetFeedRanges(context.TODO(), nil)
+	if err != nil || len(discovered.FeedRanges) == 0 {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %v (%d feed ranges)", err, len(discovered.FeedRanges))
+	}
+	feedRange := discovered.FeedRanges[0]
+	pager := container.NewQueryItemsPager[json.RawMessage](azcosmos.NewQuery("SELECT * FROM c"),
+		azcosmos.NewFeedScopeForFeedRange(feedRange), nil)
+	for pager.More() {
+		page, err := pager.NextPage(context.TODO())
+		if err != nil {
+			closeErr := pager.Close()
+			closeClient()
+			// TODO: Update the following line with your application specific error handling logic
+			log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
+		}
+		log.Printf("received %d items for one EPK range", len(page.Items))
+	}
+	if err := pager.Close(); err != nil {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
+	closeClient()
+}
+
+// Each discovered range gets its own pager and its own checkpoint. A token is valid only for the
+// container, scope, mode and start it came from, so key the stored token by the range.
+func ExampleContainerClient_NewChangeFeedPager_feedRanges() {
+	container, closeClient := exampleContainer()
+	ctx := context.TODO()
+	discovered, err := container.GetFeedRanges(ctx, nil)
+	if err != nil {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
+	type checkpoint struct {
+		feedRange azcosmos.FeedRange
+		token     string
+		err       error
+	}
+	completed := make(chan checkpoint, len(discovered.FeedRanges))
+	var workers sync.WaitGroup
+	for _, feedRange := range discovered.FeedRanges {
+		workers.Go(func() {
+			token, err := func() (token string, err error) {
+				scope := azcosmos.NewFeedScopeForFeedRange(feedRange)
+				pager := container.NewChangeFeedPager(scope, azcosmos.NewChangeFeedStartFromBeginning(), nil)
+				defer func() { err = errors.Join(err, pager.Close()) }()
+				page, err := pager.NextPage(ctx)
+				if err != nil {
+					return "", err
+				}
+				log.Printf("process %d envelopes for one range", len(page.Items))
+				return pager.ContinuationToken(ctx)
+			}()
+			completed <- checkpoint{feedRange: feedRange, token: token, err: err}
+		})
+	}
+	workers.Wait()
+	close(completed)
+	checkpoints := make(map[string]string)
+	for result := range completed {
+		if result.err != nil {
+			closeClient()
+			// TODO: Update the following line with your application specific error handling logic
+			log.Fatalf("ERROR: %s", result.err)
+		}
+		// Replace this in-memory store with durable application storage.
+		checkpoints[result.feedRange.String()] = result.token
 	}
 	closeClient()
 }

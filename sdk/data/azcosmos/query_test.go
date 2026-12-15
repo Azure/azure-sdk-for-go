@@ -113,6 +113,7 @@ func TestQueryPagerArgumentAndLifetimeOrdering(t *testing.T) {
 		{"empty query", Query{}, scope, nil, "query text"},
 		{"blank query", NewQuery(" \t"), scope, nil, "query text"},
 		{"empty scope", NewQuery("SELECT * FROM c"), FeedScope{}, nil, "partition key"},
+		{"zero feed range", NewQuery("SELECT * FROM c"), NewFeedScopeForFeedRange(FeedRange{}), nil, "feed range"},
 		{"negative hint", NewQuery("SELECT * FROM c"), scope, &QueryOptions{Feed: FeedOptions{PageSizeHint: -1}}, "page size hint"},
 		{"invalid token", NewQuery("SELECT * FROM c"), scope, &QueryOptions{Feed: FeedOptions{ContinuationToken: "a\x00b"}}, "continuation token"},
 		{"invalid consistency", NewQuery("SELECT * FROM c"), scope, &QueryOptions{Operation: OperationOptions{ConsistencyStrategy: "invalid"}}, "consistency"},

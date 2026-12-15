@@ -354,8 +354,9 @@ diagnostics, and each language SDK decides which logs, spans, or metrics to emit
 Until Go emits them, use `ClientOptions.DiagnosticsHandler` for item operations and the
 `Diagnostics` field on responses and errors.
 
-**Proposed release gate:** define the Go emission policy (log events, OpenTelemetry spans and
-metrics, sampling, and redaction) and decide whether a native log bridge is needed.
+**Proposed release gate:** [ADR-0004][adr-0004] proposes the Go emission policy: sampled
+`azcore/log` operation logs, operation spans, and the diagnostics handler on every operation, with
+no native log callback. [Specification 0002][spec-0002] has the details.
 
 ## 7. Distribution, build, platform, and ABI compatibility
 
@@ -565,4 +566,6 @@ default branches.
 [rust-with-runtime]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos/src/clients/cosmos_client_builder.rs
 [rust-spec-0020-cancel]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/specs/0020-native-async-invocation.md#4-cancellation
 [rust-adr-0014]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0014-diagnostics-collection-and-emission.md
+[adr-0004]: ../adrs/0004-emit-logs-and-spans-from-diagnostics.md
+[spec-0002]: 0002-go-v2-logging-and-diagnostics.md
 [rust-native]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos_driver_native/src/lib.rs

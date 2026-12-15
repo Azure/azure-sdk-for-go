@@ -1,0 +1,127 @@
+<!--
+Copyright (c) Microsoft Corporation. All rights reserved.
+Licensed under the MIT License.
+-->
+
+# ADR-0004 — Emit Go logs and spans from driver diagnostics
+
+<!-- cSpell:ignore azcosmos azlog azotel cgo entrancy slog -->
+
+**Status:** Proposed
+**Date:** 2026-12-15
+
+## Context
+
+The Rust driver collects a diagnostics context for every operation. The Go binding copies a typed
+subset of it onto `Response.Diagnostics` and `Error.Diagnostics`
+([specification 0001][spec-diagnostics]). Go emits almost nothing from it today:
+
+- Two `azcore/log` events: `CosmosDiagnostics`, when copying diagnostics fails, and
+  `CosmosRouting`, when an application region is not recognized.
+- `ClientOptions.DiagnosticsHandler`, which runs only for item operations. Queries, read-many,
+  change feed, transactional batch, and management operations never reach it.
+- No operation log, no OpenTelemetry span, no metric, and no driver-internal log. The native
+  library installs no log subscriber, so driver log events are dropped.
+
+V1 wrote request, response, retry, and query-engine `azcore/log` events and created OpenTelemetry
+spans through the azcore pipeline. V2 does not use that pipeline, so none of them carry over.
+
+Rust [ADR-0014][rust-adr-0014] separates collection from emission: the driver collects, and each
+language SDK decides what to log, trace, or measure. Cross-SDK guidance for the driver-based SDKs
+adds four constraints:
+
+- No per-log-event callback from the driver into the host SDK.
+- Log only failed operations or operations that cross latency or request-charge thresholds, capped
+  at about 100 entries a minute so an outage cannot flood the application's logs.
+- Use the language's own logging infrastructure.
+- Build OpenTelemetry in the SDK from the diagnostics context. Driver-internal logs are written by
+  the driver itself to stderr or a file when an environment variable enables them.
+
+The Rust SDK implements this as an ordered [`DiagnosticsHandler` chain][rust-handler] that runs
+once per operation, including query pages, with opt-in sampled-logging, tracing, and metrics
+handlers. The Python preview ships operation logging, Azure Core tracing, and diagnostics, and
+defers metrics.
+
+## Alternatives considered
+
+- **Forward driver log events to Go through a cgo callback.** Rejected: it crosses the ABI on the
+  hot path for every event, adds re-entrancy and panic hazards, and conflicts with the cross-SDK
+  direction.
+- **Keep emission in application code through `DiagnosticsHandler`.** Rejected: every application
+  would reimplement sampling and rate limiting, and the handler misses every non-item operation.
+- **Log every operation when logging is enabled.** Rejected as the default: an outage would write
+  one entry per failed operation. Applications that want every operation can use the handler.
+- **Make `log/slog` the primary logger now.** Deferred: Azure SDK for Go modules log through
+  `azcore/log`, and a slog surface should follow azcore guidance rather than lead it.
+- **Depend on OpenTelemetry from the core module.** Deferred: azcore's `tracing.Provider` and the
+  `azotel` bridge already connect to OpenTelemetry without adding the dependency.
+- **Have the driver compute thresholds and sampling.** Deferred: it would keep decisions identical
+  across SDKs but needs new ABI. Go can apply the same rules to the copied diagnostics now.
+
+## Decision
+
+Go emits logs and spans from the diagnostics it already copies, through one completion path shared
+by every operation. The work ships in two horizons.
+
+**Short term, for the preview, without driver or ABI changes:**
+
+1. **One completion path.** Every native operation, meaning each item call, transactional batch,
+   query, read-many, change-feed, or management page, and each management call, reports its
+   outcome through one internal observer after the client lifetime guard is released.
+   `DiagnosticsHandler` is invoked from that observer, so it covers every operation, not only items.
+2. **Sampled operation log.** The observer writes the `azcore/log` event `CosmosOperation` for
+   operations that fail or cross a [`DiagnosticsThresholds`][spec-thresholds] bound. The defaults
+   match Rust: 1 s for point operations, 3 s for other operations, and 1000 RU. Each client allows
+      100 entries per 60 s, then up to 10 more failures, and reports dropped entries in one
+      suppression notice. Nothing is evaluated unless an `azcore/log` listener subscribes to the event.
+3. **Operation spans.** With `ClientOptions.TracingProvider` set, the observer opens one client
+   span per operation or page and closes it with Rust's attribute names. There are no per-attempt
+   child spans. This step is additive and may follow the preview without breaking the API.
+
+**Long term, each needing driver, ABI, or ecosystem work:**
+
+4. **Driver-internal logs** are written by the native library to stderr or a file when an
+   environment variable enables them. Go adds no API or callback for them.
+5. **Per-attempt spans and metrics** need attempt start offsets in the ABI. They ship from an
+   opt-in OpenTelemetry sub-module, because azcore tracing cannot backdate spans and has no metrics.
+6. **`log/slog` output and driver-computed thresholds** are revisited before general availability.
+
+[Specification 0002][spec-0002] describes the observer, events, options, costs, and tests.
+
+## Consequences and exceptions
+
+- `DiagnosticsHandler` is called more often: once per page for pagers, and for batch and
+  management operations. Handlers that assumed item-only calls must check `Operation`. This is a
+  preview behavior change and must be noted in the changelog.
+- The handler stays synchronous on the caller's goroutine. Slow handlers add latency; applications
+  that need asynchronous processing hand off inside the handler.
+- With no listener, no handler, and no tracing provider, each operation pays a few nil and boolean
+  checks. When logging is enabled, it adds a threshold comparison, and a summary JSON render only
+  for the operations that are written.
+- Logged entries are operation summaries. V1's per-request, per-response, and per-retry events do
+  not return; retries are visible as diagnostics attempts.
+- `azcore/log` listeners are process-wide, but rate limits are per client. Many clients in one
+  process can together exceed 100 entries a minute.
+- Entries never contain item IDs, partition-key values, query text, or document bodies.
+- This replaces the "parked pending driver log callback" position for logging: no callback is
+  planned, and emission no longer waits on one.
+- Changing the event name, thresholds, rate limit, or span attributes after general availability
+  requires a new ADR.
+
+## Authoritative references
+
+- [Specification 0002, logging and diagnostics emission][spec-0002]
+- [Specification 0001, diagnostics cost and contract][spec-diagnostics]
+- Rust [ADR-0014][rust-adr-0014], [diagnostics contract][rust-spec-0018],
+  [`DiagnosticsHandler`][rust-handler], and [sampled logging][rust-logging]
+- [`azcore/log`][azcore-log] and [`azcore/tracing`][azcore-tracing]
+
+[spec-0002]: ../specs/0002-go-v2-logging-and-diagnostics.md
+[spec-thresholds]: ../specs/0002-go-v2-logging-and-diagnostics.md#4-sampled-operation-log
+[spec-diagnostics]: ../specs/0001-go-v2-ffi-design.md#diagnostics-cost-and-contract
+[rust-adr-0014]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0014-diagnostics-collection-and-emission.md
+[rust-spec-0018]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/specs/0018-diagnostics-contract.md
+[rust-handler]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos/src/diagnostics/handler.rs
+[rust-logging]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos/src/diagnostics/logging/handler.rs
+[azcore-log]: ../../../../azcore/log/log.go
+[azcore-tracing]: ../../../../azcore/tracing/tracing.go

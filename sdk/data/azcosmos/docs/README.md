@@ -24,9 +24,11 @@ Files are named `NNNN-kebab-case-title.md`, numbered in order of creation.
 | --- | --- | --- |
 | [0001](adrs/0001-go-v2-on-rust-driver.md) | Build Go Cosmos V2 on the shared Rust driver | Accepted |
 | [0002](adrs/0002-share-runtime-caches-and-credentials.md) | Share metadata caches and credentials across clients on a runtime | Accepted |
+| [0004](adrs/0004-emit-logs-and-spans-from-diagnostics.md) | Emit Go logs and spans from driver diagnostics | Proposed |
 
 ## Specifications
 
 | Number | Specification |
 | --- | --- |
 | [0001](specs/0001-go-v2-ffi-design.md) | Go Cosmos V2 FFI design |
+| [0002](specs/0002-go-v2-logging-and-diagnostics.md) | Go Cosmos V2 logging and diagnostics emission |

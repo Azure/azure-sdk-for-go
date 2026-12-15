@@ -39,8 +39,9 @@ adds four constraints:
 
 The Rust SDK implements this as an ordered [`DiagnosticsHandler` chain][rust-handler] that runs
 once per operation, including query pages, with opt-in sampled-logging, tracing, and metrics
-handlers. The Python preview ships operation logging, Azure Core tracing, and diagnostics, and
-defers metrics.
+handlers. The [Python vNext preview][python-logging] logs one summary for every call or page, with
+volume controlled by log level, builds per-attempt `cosmosdb.request` spans from per-attempt
+summaries the driver returns, and defers metrics.
 
 ## Alternatives considered
 
@@ -49,8 +50,10 @@ defers metrics.
   direction.
 - **Keep emission in application code through `DiagnosticsHandler`.** Rejected: every application
   would reimplement sampling and rate limiting, and the handler misses every non-item operation.
-- **Log every operation when logging is enabled.** Rejected as the default: an outage would write
-  one entry per failed operation. Applications that want every operation can use the handler.
+- **Log every operation when logging is enabled, as Python does.** Not the default: Python
+  controls volume with log levels, but `azcore/log` has none, so `AZURE_SDK_GO_LOGGING=all` would
+  print every operation. Applications that want every operation use the handler. A second,
+  explicitly selected every-call event remains an [open question][spec-open-questions].
 - **Make `log/slog` the primary logger now.** Deferred: Azure SDK for Go modules log through
   `azcore/log`, and a slog surface should follow azcore guidance rather than lead it.
 - **Depend on OpenTelemetry from the core module.** Deferred: azcore's `tracing.Provider` and the
@@ -78,8 +81,11 @@ driver or ABI change.
    operation, not only items. Its signature does not change.
 3. **P0b.** The completion path writes the `azcore/log` event `CosmosOperation` for operations
    that fail or cross a [`DiagnosticsThresholds`][spec-thresholds] bound. The defaults match Rust:
-   1 s for point operations, 3 s for other operations, and 1000 RU. Each client allows 100 entries
-   per 60 s, then up to 10 more failures, and reports dropped entries in one suppression notice.
+   1 s for point operations, 3 s for other operations, and 1000 RU. Applications override them
+   per client through `ClientOptions.DiagnosticsThresholds`; failures are always logged. Each
+   client allows 100 entries per 60 s, then up to 10 more failures, and reports dropped entries in
+   one suppression notice. P0b only selects what the SDK writes; full diagnostics stay on every
+   response, error, handler call, and span.
 4. **P1.** With a tracing provider set, the completion path opens one client span per operation
    or page with Rust's attribute names. There are no per-attempt child spans.
 5. **Load test before preview.** The v2 load-test harness measures each configuration against the
@@ -133,6 +139,8 @@ limits of working outside the driver, and the path to general availability.
 
 [spec-0002]: ../specs/0002-go-v2-logging-and-diagnostics.md
 [spec-thresholds]: ../specs/0002-go-v2-logging-and-diagnostics.md#5-p0b-sampled-operation-log
+[spec-open-questions]: ../specs/0002-go-v2-logging-and-diagnostics.md#11-open-questions
+[python-logging]: https://github.com/Azure/azure-sdk-for-python/blob/f7650d820740a6af5333e5708953a62d3a8efbcd/sdk/cosmos/azure-cosmos/docs/api-review.md#logging
 [spec-diagnostics]: ../specs/0001-go-v2-ffi-design.md#diagnostics-cost-and-contract
 [rust-adr-0014]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0014-diagnostics-collection-and-emission.md
 [rust-spec-0018]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/specs/0018-diagnostics-contract.md

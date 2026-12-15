@@ -56,6 +56,27 @@ flowchart TD
 P0a and P0b can ship separately. P0a is the smallest change: it moves today's item-only `defer`
 into the shared completion path.
 
+The outputs answer different needs. None of them limits what diagnostics exist: every response
+and error still carries full `Diagnostics`.
+
+| Need | Use |
+| --- | --- |
+| Inspect diagnostics for one call | `resp.Diagnostics` or `Error.Diagnostics`, as today |
+| See every call, with application code: per-tenant metrics, custom logs, alerts | P0a handler |
+| Get problem calls in the logs with no code: failures, slow, or expensive calls | P0b log |
+| See Cosmos calls inside the application's distributed traces | P1 spans |
+
+### How azcore is used
+
+- **P0b** writes through `azcore/log`, so applications keep their existing `log.SetListener` and
+  `AZURE_SDK_GO_LOGGING` setup and add no Cosmos-specific code.
+- **P1** creates spans through `azcore/tracing.Provider`. Applications pass
+  `azotel.NewTracingProvider`, so the module takes no OpenTelemetry dependency.
+- **P0a** does not use azcore. It is a plain Go callback.
+- V2 does not use the azcore HTTP pipeline, so v1's per-request and per-retry log events and
+  pipeline spans do not carry over. `azcore/log` has events but no levels, and azcore has no
+  metrics API.
+
 ## 2. Today and after, by example
 
 ### Today
@@ -233,6 +254,61 @@ type ClientOptions struct {
 `azcore/log` has events, not levels; `reason` stands in for Rust's WARN/INFO split. Operations
 with nil diagnostics are logged only on failure.
 
+P0b decides only which calls the SDK writes to the log on its own. It does not reduce the
+diagnostics on responses, errors, the handler, or spans.
+
+### Setting the thresholds
+
+Thresholds are set once per client:
+
+```go
+client, err := azcosmos.NewClient(endpoint, cred, &azcosmos.ClientOptions{
+	DiagnosticsThresholds: &azcosmos.DiagnosticsThresholds{
+		PointOperationLatency: 200 * time.Millisecond,
+		RequestCharge:         500,
+		// NonPointOperationLatency is zero, so it keeps the 3s default.
+	},
+})
+
+// Nothing is written until a listener subscribes.
+log.SetListener(func(e log.Event, msg string) { slog.Info(msg, "event", e) })
+log.SetEvents(azcosmos.EventOperation)
+```
+
+- A nil `DiagnosticsThresholds` uses the defaults. A zero field keeps its own default.
+- The point or non-point latency threshold is chosen by the call site's `point` flag in
+  [section 3](#3-completion-path). The charge threshold applies to every operation.
+- Failures are always logged, whatever the thresholds.
+- Limitations in the preview, tracked as open questions:
+  - Zero means "default", so thresholds cannot express "log every call"; see
+    [comparison with Python and Rust](#comparison-with-python-and-rust).
+  - Thresholds are client-wide, so a slow analytics query and a latency-sensitive point read
+    share them. A per-request override can be added later without breaking the API.
+  - There is no environment variable for thresholds, unlike `AZURE_SDK_GO_LOGGING`.
+
+### Comparison with Python and Rust
+
+| | Python vNext | Rust | Go P0b, as proposed |
+| --- | --- | --- | --- |
+| Which calls are logged | Every call: one summary per call or page; retries are not separate entries | Failures and threshold breaches | Failures and threshold breaches |
+| Volume control | Log level: INFO with `enable_diagnostics_logging`, DEBUG with `logging_enable` | Thresholds and 100 entries a minute | Thresholds and 100 entries a minute |
+| Destination | Logger passed to the client, or `azure.cosmos.diagnostics` | `tracing` crate | `azcore/log` |
+
+Source: the [Python vNext API review][python-logging].
+
+Go follows Rust because `azcore/log` has no levels. An event that logged every call would print
+every operation whenever an application sets `AZURE_SDK_GO_LOGGING=all`. Applications that want
+every call today use the P0a handler.
+
+An option for parity with both SDKs is two events, selected with `log.SetEvents`:
+
+| Event | Writes | Parity |
+| --- | --- | --- |
+| `CosmosOperationSampled` | Failures and threshold breaches, rate limited | Rust |
+| `CosmosOperation` | One summary for every call or page; not written unless explicitly selected | Python |
+
+This is [open question 2](#11-open-questions).
+
 ### Rate limit
 
 Each client uses a fixed 60-second window of 100 entries for any reason. After those, up to 10
@@ -388,8 +464,8 @@ GA readiness for this area means:
 ## 11. Open questions
 
 1. Should P0a and P0b ship together, or P0a first?
-2. One `CosmosOperation` event with `reason`, or separate failure and threshold events so
-   `SetEvents` can select failures only?
+2. Sampled logging only, as in Rust, or also a second event that logs every call, as in Python?
+   See [comparison with Python and Rust](#comparison-with-python-and-rust).
 3. Should the rate limit be configurable in the preview?
 4. Should `DiagnosticsHandler` stay one function or become a slice, like Rust's handler chain?
 5. Should spans ship in the preview or just after?
@@ -397,6 +473,10 @@ GA readiness for this area means:
    `CosmosDiagnosticsSampled`.
 7. Which driver capabilities in section 9 should we request first: the log file, or attempt
    start offsets?
+8. Should thresholds have a per-request override, an environment variable, or both?
+9. Python builds per-attempt `cosmosdb.request` spans from a per-attempt summary the driver
+   returns. What does that summary contain, such as start time and activity ID, and can the Go
+   native API expose the same data for per-attempt spans?
 
 [adr-0004]: ../adrs/0004-emit-logs-and-spans-from-diagnostics.md
 [spec-0001-diagnostics]: 0001-go-v2-ffi-design.md#diagnostics-cost-and-contract
@@ -408,3 +488,4 @@ GA readiness for this area means:
 [management]: ../../operation_native_management.go
 [management-page]: ../../management_pager.go
 [handler-test]: ../../diagnostics_handler_emulator_test.go
+[python-logging]: https://github.com/Azure/azure-sdk-for-python/blob/f7650d820740a6af5333e5708953a62d3a8efbcd/sdk/cosmos/azure-cosmos/docs/api-review.md#logging

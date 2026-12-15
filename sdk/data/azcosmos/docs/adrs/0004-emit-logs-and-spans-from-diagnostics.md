@@ -87,7 +87,9 @@ driver or ABI change.
    one suppression notice. P0b only selects what the SDK writes; full diagnostics stay on every
    response, error, handler call, and span.
 4. **P1.** With a tracing provider set, the completion path opens one client span per operation
-   or page with Rust's attribute names. There are no per-attempt child spans.
+   or page with Rust's attribute names. There are no per-attempt child spans. Unlike Rust's
+   tail-sampled `CosmosTracingHandler`, every operation gets a span; the application's
+   OpenTelemetry sampler controls volume.
 5. **Load test before preview.** The v2 load-test harness measures each configuration against the
    current branch. With default options, throughput, p99 latency, and allocations must stay within
    run-to-run noise.

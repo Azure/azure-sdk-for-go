@@ -280,32 +280,39 @@ log.SetEvents(azcosmos.EventOperation)
   [section 3](#3-completion-path). The charge threshold applies to every operation.
 - Failures are always logged, whatever the thresholds.
 - Limitations in the preview, tracked as open questions:
-  - Zero means "default", so thresholds cannot express "log every call"; see
-    [comparison with Python and Rust](#comparison-with-python-and-rust).
+  - Zero means "default", so thresholds cannot express "log every call". Rust treats zero as a
+    real threshold. See [comparison with Python and Rust](#comparison-with-python-and-rust).
   - Thresholds are client-wide, so a slow analytics query and a latency-sensitive point read
     share them. A per-request override can be added later without breaking the API.
   - There is no environment variable for thresholds, unlike `AZURE_SDK_GO_LOGGING`.
 
 ### Comparison with Python and Rust
 
+"Sampled" here means tail-based sampling: the decision is made after the operation completes,
+from its outcome. It is not random sampling, and successful operations under every threshold
+are never logged.
+
 | | Python vNext | Rust | Go P0b, as proposed |
 | --- | --- | --- | --- |
-| Which calls are logged | Every call: one summary per call or page; retries are not separate entries | Failures and threshold breaches | Failures and threshold breaches |
-| Volume control | Log level: INFO with `enable_diagnostics_logging`, DEBUG with `logging_enable` | Thresholds and 100 entries a minute | Thresholds and 100 entries a minute |
+| How logging is turned on | Client options | Register a handler on the client builder; none by default | Subscribe an `azcore/log` listener |
+| Which calls are logged | Every call: one summary per call or page; retries are not separate entries | Application chooses: `SamplingLogHandler` logs failures and threshold breaches; `TracingLogHandler` on its own logs every call | Failures and threshold breaches |
+| Volume control | Log level: INFO with `enable_diagnostics_logging`, DEBUG with `logging_enable` | Choice of handler; thresholds and rate limit configurable; WARN for failures, INFO otherwise | Thresholds; fixed rate limit |
 | Destination | Logger passed to the client, or `azure.cosmos.diagnostics` | `tracing` crate | `azcore/log` |
 
-Source: the [Python vNext API review][python-logging].
+Sources: the [Python vNext API review][python-logging] and Rust's
+[sampled logging handler][rust-logging].
 
-Go follows Rust because `azcore/log` has no levels. An event that logged every call would print
-every operation whenever an application sets `AZURE_SDK_GO_LOGGING=all`. Applications that want
-every call today use the P0a handler.
+Go P0b matches Rust's `SamplingLogHandler`. Go has no equivalent of logging every call, because
+`azcore/log` has no levels: an every-call event would print every operation whenever an
+application sets `AZURE_SDK_GO_LOGGING=all`. Applications that want every call today use the P0a
+handler.
 
 An option for parity with both SDKs is two events, selected with `log.SetEvents`:
 
 | Event | Writes | Parity |
 | --- | --- | --- |
-| `CosmosOperationSampled` | Failures and threshold breaches, rate limited | Rust |
-| `CosmosOperation` | One summary for every call or page; not written unless explicitly selected | Python |
+| `CosmosOperationSampled` | Failures and threshold breaches, rate limited | Rust `SamplingLogHandler` |
+| `CosmosOperation` | One summary for every call or page; not written unless explicitly selected | Python; Rust `TracingLogHandler` on its own |
 
 This is [open question 2](#11-open-questions).
 
@@ -315,8 +322,9 @@ Each client uses a fixed 60-second window of 100 entries for any reason. After t
 more failures are written from a reserve, so an outage that starts late in a busy window is still
 visible. Later entries in the window are dropped, and the next window starts with one
 `reason=suppressed` entry carrying the dropped count. The limits match Rust's
-`DEFAULT_MAX_PER_WINDOW`, `DEFAULT_FAILURE_RESERVE`, and `DEFAULT_WINDOW`, and are fixed in the
-preview.
+`DEFAULT_MAX_PER_WINDOW`, `DEFAULT_FAILURE_RESERVE`, and `DEFAULT_WINDOW`. Rust lets
+applications change them through `RateLimiterConfig`; Go fixes them in the preview
+([open question 3](#11-open-questions)).
 
 ### Format and privacy
 
@@ -353,6 +361,13 @@ the native call and ends in the completion path. Its name is the operation name.
 
 Failed operations set `tracing.SpanStatusError`. There are no per-attempt child spans; see
 [section 8](#8-what-go-cannot-see-from-outside-the-driver).
+
+This differs from Rust's `CosmosTracingHandler`, which is tail-sampled like its log handler: it
+emits only for failed or threshold-breaching operations, rate limited, as a span tree backdated
+after completion with one child span per attempt. Go starts a live span for every operation
+because `azcore/tracing` cannot backdate spans and the native API has no attempt start times;
+applications reduce volume with their OpenTelemetry sampler. Matching Rust needs the opt-in
+OpenTelemetry module in [section 9](#9-path-to-general-availability).
 
 ## 7. Defaults, cost, and load testing
 
@@ -464,8 +479,8 @@ GA readiness for this area means:
 ## 11. Open questions
 
 1. Should P0a and P0b ship together, or P0a first?
-2. Sampled logging only, as in Rust, or also a second event that logs every call, as in Python?
-   See [comparison with Python and Rust](#comparison-with-python-and-rust).
+2. Sampled logging only, or also a second event that logs every call, as Python does and as Rust
+   allows? See [comparison with Python and Rust](#comparison-with-python-and-rust).
 3. Should the rate limit be configurable in the preview?
 4. Should `DiagnosticsHandler` stay one function or become a slice, like Rust's handler chain?
 5. Should spans ship in the preview or just after?
@@ -489,3 +504,4 @@ GA readiness for this area means:
 [management-page]: ../../management_pager.go
 [handler-test]: ../../diagnostics_handler_emulator_test.go
 [python-logging]: https://github.com/Azure/azure-sdk-for-python/blob/f7650d820740a6af5333e5708953a62d3a8efbcd/sdk/cosmos/azure-cosmos/docs/api-review.md#logging
+[rust-logging]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/azure_data_cosmos/src/diagnostics/logging/handler.rs

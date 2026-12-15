@@ -573,6 +573,38 @@ func TestEmulatorPatchItem(t *testing.T) {
 		"unsafe automatic PATCH records retry deduplication state on the item")
 }
 
+func TestEmulatorPatchCondition(t *testing.T) {
+	container := emulatorContainer(t)
+	ctx := t.Context()
+	id := uniqueItemID(t)
+	pk := NewPartitionKeyString(id)
+	_, err := container.CreateItem(ctx, pk, id, map[string]any{"id": id, "pk": id, "count": 0}, nil)
+	require.NoError(t, err)
+	trackEmulatorItem(t, container, pk, id)
+
+	var ops PatchOperations
+	require.NoError(t, ops.SetCondition("from c where c.count = 0"))
+	require.NoError(t, ops.AppendIncrement("/count", 1))
+	_, err = container.PatchItem(ctx, pk, id, ops, &PatchItemOptions{Strategy: PatchStrategyClientSide})
+	var localErr *Error
+	require.ErrorAs(t, err, &localErr)
+	require.Equal(t, http.StatusBadRequest, localErr.StatusCode)
+	require.False(t, localErr.FromWire)
+
+	options := &PatchItemOptions{Strategy: PatchStrategyServerSide}
+	patched, err := container.PatchItem(ctx, pk, id, ops, options)
+	require.NoError(t, err)
+	requireItemFields(t, patched.Value, map[string]any{"count": float64(1)})
+
+	_, err = container.PatchItem(ctx, pk, id, ops, options)
+	failure := requireWireErrorDetails(t, err, CodePreconditionFailed, http.StatusPreconditionFailed)
+	require.Equal(t, 1110, failure.SubStatus)
+	stored, err := container.ReadItem(ctx, pk, id, nil)
+	require.NoError(t, err)
+	require.Equal(t, patched.ETag, stored.ETag)
+	requireItemFields(t, stored.Value, map[string]any{"count": float64(1)})
+}
+
 func TestEmulatorPatchContentResponse(t *testing.T) {
 	for _, tt := range []struct {
 		name          string

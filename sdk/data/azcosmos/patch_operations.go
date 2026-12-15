@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"reflect"
+	"strings"
 	"unicode/utf8"
 )
 
@@ -34,11 +35,32 @@ type patchOperation struct {
 // Patch execution uses the driver's automatic strategy by default; [PatchItemOptions.Strategy] can
 // select an explicit strategy. Operations that are not intrinsically retry-safe can use a
 // client-side read-modify-write path, which permanently adds the internal _azsdkPatchTracking
-// property to the item. A stable tracking ID across separate PatchItem calls is not exposed yet,
-// so deduplication applies only within one call.
+// property to the item. Reuse [PatchItemOptions.TrackingID] when retrying the same tracked patch
+// across calls; duplicate suppression lasts only while the item's tracking entry is retained.
 type PatchOperations struct {
 	operations []patchOperation
+	condition  string
 	err        error
+}
+
+// SetCondition sets or replaces the SQL predicate for the patch, for example "from c where c.count = 0".
+// A blank or invalid UTF-8 condition returns an error and prevents the patch from being sent.
+//
+// A condition requires server-side execution. Set [PatchItemOptions.Strategy] to [PatchStrategyServerSide]
+// if automatic execution would choose client-side read-modify-write. A false predicate leaves the
+// item unchanged and returns [CodePreconditionFailed] (HTTP 412, sub-status 1110).
+func (p *PatchOperations) SetCondition(condition string) error {
+	if err := p.checkError(); err != nil {
+		return err
+	}
+	if strings.TrimSpace(condition) == "" {
+		return p.setError(errors.New("azcosmos: patch condition must not be blank"))
+	}
+	if !utf8.ValidString(condition) {
+		return p.setError(errors.New("azcosmos: patch condition must contain valid UTF-8"))
+	}
+	p.condition = condition
+	return nil
 }
 
 // AppendAdd appends an operation that adds a value at path.
@@ -113,12 +135,16 @@ func (p *PatchOperations) appendValue(op string, path string, value any, numberO
 	return nil
 }
 
-func (p *PatchOperations) prepareAppend(op string, path string) error {
+func (p *PatchOperations) checkError() error {
 	if p == nil {
 		return errors.New("azcosmos: PatchOperations must not be nil")
 	}
-	if p.err != nil {
-		return p.err
+	return p.err
+}
+
+func (p *PatchOperations) prepareAppend(op string, path string) error {
+	if err := p.checkError(); err != nil {
+		return err
 	}
 	if err := validatePatchPath(path); err != nil {
 		return p.setError(fmt.Errorf("azcosmos: patch %s path: %w", op, err))
@@ -149,8 +175,10 @@ func (p PatchOperations) marshal() ([]byte, error) {
 	}
 	return json.Marshal(struct {
 		Operations []patchOperation `json:"operations"`
+		Condition  string           `json:"condition,omitempty"`
 	}{
 		Operations: p.operations,
+		Condition:  p.condition,
 	})
 }
 

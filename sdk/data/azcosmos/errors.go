@@ -50,7 +50,7 @@ const (
 	// because the container was split or recreated, so cached routing information is stale.
 	CodePartitionKeyRangeGone Code = "PartitionKeyRangeGone"
 
-	// CodePreconditionFailed means an ETag precondition did not hold.
+	// CodePreconditionFailed means an ETag precondition or PATCH filter predicate did not hold.
 	CodePreconditionFailed Code = "PreconditionFailed"
 
 	// CodeThrottled means the request exceeded the provisioned throughput. Callers that disable

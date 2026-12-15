@@ -67,7 +67,7 @@ func TestDiagnosticsHandlerReportsEveryPagerPage(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, []OperationDiagnostic{{Operation: "ReadManyItems", DatabaseID: "db", ContainerID: "items", Diagnostics: diagnostics}}, recorder.take())
 
-	changeFeed := &ChangeFeedPager{client: client, cursor: &testChangeFeedCursor{}, req: changeFeedRequest{databaseID: "db", containerID: "items"}}
+	changeFeed := &ChangeFeedPager[json.RawMessage]{client: client, cursor: &testChangeFeedCursor{}, req: changeFeedRequest{databaseID: "db", containerID: "items"}}
 	_, err = changeFeed.NextPage(t.Context())
 	require.NoError(t, err)
 	require.Equal(t, []OperationDiagnostic{{Operation: "ReadChangeFeed", DatabaseID: "db", ContainerID: "items"}}, recorder.take())

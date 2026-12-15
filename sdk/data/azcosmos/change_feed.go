@@ -4,8 +4,11 @@
 package azcosmos
 
 import (
+	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"time"
 
@@ -62,11 +65,10 @@ type ChangeFeedOptions struct {
 
 // ChangeFeedResponse contains one native change-feed page.
 // Empty and HTTP 304 pages remain pollable. One idle range does not imply container-wide catch-up.
-type ChangeFeedResponse struct {
+type ChangeFeedResponse[T any] struct {
 	Response
-	// Items contains independently owned raw JSON feed entries in feed order.
-	// Use DecodeChangeFeedItem to read entries that are change envelopes into a typed model.
-	Items [][]byte
+	// Items contains the decoded changes in feed order.
+	Items []ChangeFeedItem[T]
 	// ETag is the page's service position, not a resumable planner checkpoint.
 	ETag azcore.ETag
 	// SessionToken is the session token returned for this page.
@@ -74,7 +76,13 @@ type ChangeFeedResponse struct {
 }
 
 // ChangeFeedItem contains the item images and metadata supplied for one change.
-// Each field is nil when its value is absent or null.
+// Each field is nil when its value is absent or null. An empty current or previous image, which
+// the service sends for some deletes, is also nil; use Metadata.ID and Metadata.PartitionKey to
+// identify the deleted item. Use json.RawMessage as T to keep raw images.
+// If the backend returns a plain document instead of a change envelope, as some emulator
+// versions do, Current holds that document and Previous and Metadata are nil. An entry is read as
+// an envelope only when its top-level properties are all current, previous or metadata, so the
+// one ambiguous case is a plain document whose only properties are those names.
 type ChangeFeedItem[T any] struct {
 	Current  *T                  `json:"current"`
 	Previous *T                  `json:"previous"`
@@ -82,35 +90,125 @@ type ChangeFeedItem[T any] struct {
 }
 
 // ChangeFeedMetadata describes a change. The feed mode determines which fields are available.
+// LatestVersion entries can omit metadata entirely.
 type ChangeFeedMetadata struct {
 	// OperationType is the operation reported by the service, such as "create", "replace",
 	// or "delete". It is empty if not supplied. Other values can be returned.
 	OperationType string `json:"operationType"`
 	// LSN is the logical sequence number, or nil if not supplied.
 	LSN *int64 `json:"lsn"`
+	// ID is the deleted item's ID for AllVersionsAndDeletes deletes, or nil if not supplied.
+	ID *string `json:"id"`
+	// PartitionKey is the deleted item's partition key as raw JSON, an array with one value per
+	// key level, for AllVersionsAndDeletes deletes. It is nil if not supplied.
+	PartitionKey json.RawMessage `json:"partitionKey"`
 }
 
-// DecodeChangeFeedItem decodes one change envelope from ChangeFeedResponse.Items.
-// It returns the zero item and an error if raw is not an envelope or a field fails to decode.
-// If the backend returns a plain document instead, decode it directly into the document model.
-// Unknown fields are ignored in the typed result but remain available in raw.
-func DecodeChangeFeedItem[T any](raw []byte) (ChangeFeedItem[T], error) {
+// changeFeedPage is one native page whose entries are independently owned raw JSON.
+type changeFeedPage struct {
+	Response
+	Items        [][]byte
+	ETag         azcore.ETag
+	SessionToken SessionToken
+}
+
+// decodeChangeFeedItem decodes one change. Like the Rust SDK, an object is an envelope only when
+// it is non-empty and every top-level key is exactly current, previous or metadata; any other
+// object is a plain document and becomes Current.
+func decodeChangeFeedItem[T any](raw []byte) (ChangeFeedItem[T], error) {
+	if trimmed := bytes.TrimLeft(raw, " \t\r\n"); len(trimmed) == 0 || trimmed[0] != '{' {
+		return ChangeFeedItem[T]{}, errors.New("azcosmos: expected a change feed JSON object")
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return ChangeFeedItem[T]{}, err
+	}
+	if !isChangeFeedEnvelope(fields) {
+		document, err := unmarshalModel[T](raw)
+		if err != nil {
+			return ChangeFeedItem[T]{}, err
+		}
+		return ChangeFeedItem[T]{Current: &document}, nil
+	}
 	var envelope struct {
-		Current  json.RawMessage `json:"current"`
-		Previous json.RawMessage `json:"previous"`
-		Metadata json.RawMessage `json:"metadata"`
+		Current  json.RawMessage     `json:"current"`
+		Previous json.RawMessage     `json:"previous"`
+		Metadata *ChangeFeedMetadata `json:"metadata"`
 	}
 	if err := json.Unmarshal(raw, &envelope); err != nil {
 		return ChangeFeedItem[T]{}, err
 	}
-	if envelope.Current == nil && envelope.Previous == nil && envelope.Metadata == nil {
-		return ChangeFeedItem[T]{}, errors.New("azcosmos: expected a change feed envelope")
-	}
-	var item ChangeFeedItem[T]
-	if err := json.Unmarshal(raw, &item); err != nil {
+	current, err := decodeChangeFeedImage[T](envelope.Current)
+	if err != nil {
 		return ChangeFeedItem[T]{}, err
 	}
-	return item, nil
+	previous, err := decodeChangeFeedImage[T](envelope.Previous)
+	if err != nil {
+		return ChangeFeedItem[T]{}, err
+	}
+	if envelope.Metadata != nil && string(envelope.Metadata.PartitionKey) == "null" {
+		envelope.Metadata.PartitionKey = nil
+	}
+	return ChangeFeedItem[T]{Current: current, Previous: previous, Metadata: envelope.Metadata}, nil
+}
+
+// decodeChangeFeedImage returns nil for an absent, null or empty-object image. Like the Rust SDK,
+// this keeps models that require properties from rejecting delete envelopes with "current":{}.
+func decodeChangeFeedImage[T any](raw json.RawMessage) (*T, error) {
+	trimmed := bytes.TrimSpace(raw)
+	if len(trimmed) == 0 || string(trimmed) == "null" ||
+		(trimmed[0] == '{' && len(bytes.TrimSpace(trimmed[1:len(trimmed)-1])) == 0) {
+		return nil, nil
+	}
+	image, err := unmarshalModel[T](trimmed)
+	if err != nil {
+		return nil, err
+	}
+	return &image, nil
+}
+
+func isChangeFeedEnvelope(fields map[string]json.RawMessage) bool {
+	if len(fields) == 0 {
+		return false
+	}
+	for key := range fields {
+		switch key {
+		case "current", "previous", "metadata":
+		default:
+			return false
+		}
+	}
+	return true
+}
+
+func decodeChangeFeedItems[T any](ctx context.Context, page changeFeedPage) (ChangeFeedResponse[T], error) {
+	result := ChangeFeedResponse[T]{Response: page.Response, ETag: page.ETag, SessionToken: page.SessionToken}
+	if page.Items != nil {
+		result.Items = make([]ChangeFeedItem[T], len(page.Items))
+	}
+	for i, raw := range page.Items {
+		if err := ctx.Err(); err != nil {
+			return ChangeFeedResponse[T]{}, changeFeedCancelled(page, err)
+		}
+		item, err := decodeChangeFeedItem[T](raw)
+		if err != nil {
+			failure := changeFeedResponseError(page, err)
+			failure.Message = fmt.Sprintf("decoding change feed item at index %d", i)
+			return ChangeFeedResponse[T]{}, failure
+		}
+		result.Items[i] = item
+	}
+	if err := ctx.Err(); err != nil {
+		return ChangeFeedResponse[T]{}, changeFeedCancelled(page, err)
+	}
+	return result, nil
+}
+
+func changeFeedCancelled(page changeFeedPage, cause error) *Error {
+	failure := changeFeedResponseError(page, cause)
+	failure.Code = CodeOperationCancelled
+	failure.Message = "decoding change feed page"
+	return failure
 }
 
 type changeFeedRequest struct {
@@ -167,19 +265,19 @@ func newChangeFeedRequest(scope FeedScope, startFrom ChangeFeedStartFrom, option
 	return req, nil
 }
 
-func decodeChangeFeedPage(body []byte, page ChangeFeedResponse) (ChangeFeedResponse, error) {
+func decodeChangeFeedPage(body []byte, page changeFeedPage) (changeFeedPage, error) {
 	if len(body) == 0 {
 		return page, nil
 	}
 	items, err := decodeFeedItems(body)
 	if err != nil {
-		return ChangeFeedResponse{}, changeFeedResponseError(page, err)
+		return changeFeedPage{}, changeFeedResponseError(page, err)
 	}
 	page.Items = items
 	return page, nil
 }
 
-func changeFeedResponseError(page ChangeFeedResponse, cause error) *Error {
+func changeFeedResponseError(page changeFeedPage, cause error) *Error {
 	return &Error{
 		Code: CodeSerializationFailed, Message: "decoding change feed response",
 		Diagnostics: page.Diagnostics, StatusCode: page.StatusCode, SubStatus: page.SubStatus,

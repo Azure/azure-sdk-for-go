@@ -225,7 +225,7 @@ func TestDiagnosticsHandlerIncludesSetupCompletions(t *testing.T) {
 	setup := &Diagnostics{AttemptCount: 1, TotalRequestCharge: 1.25}
 	page := &Diagnostics{AttemptCount: 1, TotalRequestCharge: 2.5}
 
-	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, page, nil)
+	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, "", page, nil)
 	events := recorder.take()
 	require.Len(t, events, 1)
 	require.Equal(t, 3.75, events[0].Diagnostics.TotalRequestCharge)
@@ -234,17 +234,17 @@ func TestDiagnosticsHandlerIncludesSetupCompletions(t *testing.T) {
 	// A failed page reports its own diagnostics after setup. setupChargeError may also copy the
 	// setup snapshot onto an error that has none, which must not double count.
 	failed := &Error{Code: CodeThrottled, StatusCode: 429, Diagnostics: page}
-	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, nil, failed)
+	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, "", nil, failed)
 	events = recorder.take()
 	require.Len(t, events, 1)
 	require.Equal(t, 3.75, events[0].Diagnostics.TotalRequestCharge)
 	require.ErrorIs(t, events[0].Error, failed)
 	backfilled := &Error{Code: CodeClientError, Diagnostics: setup}
-	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, nil, backfilled)
+	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, "", nil, backfilled)
 	require.Same(t, setup, recorder.take()[0].Diagnostics)
 
 	// Later pages have no setup and keep their own snapshot.
-	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{nil}, page, nil)
+	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{nil}, "", page, nil)
 	require.Same(t, page, recorder.take()[0].Diagnostics)
 }
 
@@ -269,7 +269,7 @@ func TestThroughputPollerReportsAfterReleasingLock(t *testing.T) {
 			}
 			return managementResult{response: ItemResponse{Response: Response{RequestCharge: 3, Diagnostics: invalid}}, body: []byte(`{}`)}, nil
 		},
-		report: func(_ context.Context, diagnostics *Diagnostics, err error) {
+		report: func(_ context.Context, _ string, diagnostics *Diagnostics, err error) {
 			// Done and Result take the poller lock, so they deadlock if Poll still holds it.
 			done := poller.Done()
 			_, _ = poller.Result()

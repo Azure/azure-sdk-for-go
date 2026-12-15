@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"net/url"
 	"sync"
+	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 )
@@ -46,6 +47,10 @@ type ClientOptions struct {
 	// zero value, DiagnosticsVerbosityDefault, resolves to DiagnosticsVerbositySummary. It applies
 	// to every operation on the client; there is no per-operation override.
 	DiagnosticsVerbosity DiagnosticsVerbosity
+	// DiagnosticsThresholds selects which successful operations [EventOperationSampled] reports
+	// and caps its entries per minute. Nil uses the defaults; a zero field keeps its default.
+	// Thresholds apply only to that log event, never to responses, errors or the handler.
+	DiagnosticsThresholds *DiagnosticsThresholds
 	// ResourceNameValidation controls whether the client rejects unsafe user-defined resource
 	// names, including item IDs supplied to create and upsert, before sending a request. Nil keeps
 	// the driver default, which is enabled.
@@ -74,6 +79,10 @@ type Client struct {
 	// beforeItemAcquire is a test hook for observing the boundary before an item operation enters
 	// the client's lifetime guard.
 	beforeItemAcquire func()
+
+	// operationLog writes EventOperationSampled entries. It is nil for clients built directly in
+	// tests, which then write none.
+	operationLog *operationLogger
 
 	// driver holds the resources the client owns in the driver. It is nil in builds that are not
 	// bound to the driver, where operations report that the driver is unavailable.
@@ -182,6 +191,7 @@ func newClientWithContext(
 		client.options = *options
 		client.options.Routing = options.Routing.clone()
 		client.options.Operation = options.Operation.clone()
+		client.options.DiagnosticsThresholds = options.DiagnosticsThresholds.clone()
 		if options.ResourceNameValidation != nil {
 			enabled := *options.ResourceNameValidation
 			client.options.ResourceNameValidation = &enabled
@@ -193,6 +203,7 @@ func newClientWithContext(
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
+	client.operationLog = newOperationLogger(client.options.DiagnosticsThresholds, time.Now)
 	client.runtime = client.options.Runtime
 	if client.runtime == nil && driverAvailable {
 		client.runtime, err = defaultRuntime()
@@ -331,6 +342,9 @@ func (o ClientOptions) validate() error {
 	case DiagnosticsVerbosityDefault, DiagnosticsVerbositySummary, DiagnosticsVerbosityDetailed:
 	default:
 		return fmt.Errorf("azcosmos: ClientOptions.DiagnosticsVerbosity: unrecognized %s", o.DiagnosticsVerbosity)
+	}
+	if err := o.DiagnosticsThresholds.validate(); err != nil {
+		return err
 	}
 	return o.Operation.validate()
 }

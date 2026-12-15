@@ -84,7 +84,7 @@ func (p *ManagementPager[T]) NextPage(ctx context.Context) (ManagementQueryRespo
 	var observed bool
 	page, err := p.nextPage(ctx, &observed)
 	if observed {
-		p.client.reportDiagnostics(ctx, p.request.kind.name(), p.request.databaseID, "", page.Diagnostics, err)
+		p.client.reportDiagnostics(ctx, p.request.kind.name(), p.request.databaseID, "", page.ActivityID, page.Diagnostics, err)
 	}
 	return page, err
 }

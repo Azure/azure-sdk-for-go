@@ -392,7 +392,7 @@ func (c *ContainerClient) executeItem(ctx context.Context, req itemRequest, incl
 	}
 	defer func() {
 		release()
-		c.database.client.reportDiagnostics(ctx, req.kind.name(), req.databaseID, req.containerID, response.Diagnostics, resultErr)
+		c.database.client.reportDiagnostics(ctx, req.kind.name(), req.databaseID, req.containerID, response.ActivityID, response.Diagnostics, resultErr)
 	}()
 
 	if err := ctx.Err(); err != nil {

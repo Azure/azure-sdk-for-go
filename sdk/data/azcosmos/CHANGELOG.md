@@ -6,6 +6,10 @@
 
 ### Features Added
 
+* Added the opt-in `EventOperationSampled` (`CosmosOperationSampled`) azcore log event. It writes
+  one rate-limited line, with diagnostics JSON, for each failed operation or pager page, and for
+  each one that exceeds `ClientOptions.DiagnosticsThresholds` (defaults: 1s point, 3s non-point,
+  1000 RU). Nothing is written unless an azcore log listener is set.
 * `ClientOptions.DiagnosticsHandler` now reports every operation, not only item calls: transactional
   batches, database, container and throughput management, feed-range lookups, and each page of
   query, read-many, change-feed and management pagers. Handlers that assumed item calls should

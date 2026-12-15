@@ -33,6 +33,10 @@ type FileSystemsServer struct {
 	// HTTP status codes to indicate success: http.StatusOK
 	Get func(ctx context.Context, resourceGroupName string, filesystemName string, options *armdellstorage.FileSystemsClientGetOptions) (resp azfake.Responder[armdellstorage.FileSystemsClientGetResponse], errResp azfake.ErrorResponder)
 
+	// LatestLinkedSaaS is the fake for method FileSystemsClient.LatestLinkedSaaS
+	// HTTP status codes to indicate success: http.StatusOK
+	LatestLinkedSaaS func(ctx context.Context, resourceGroupName string, filesystemName string, options *armdellstorage.FileSystemsClientLatestLinkedSaaSOptions) (resp azfake.Responder[armdellstorage.FileSystemsClientLatestLinkedSaaSResponse], errResp azfake.ErrorResponder)
+
 	// NewListByResourceGroupPager is the fake for method FileSystemsClient.NewListByResourceGroupPager
 	// HTTP status codes to indicate success: http.StatusOK
 	NewListByResourceGroupPager func(resourceGroupName string, options *armdellstorage.FileSystemsClientListByResourceGroupOptions) (resp azfake.PagerResponder[armdellstorage.FileSystemsClientListByResourceGroupResponse])
@@ -96,6 +100,8 @@ func (f *FileSystemsServerTransport) dispatchToMethodFake(req *http.Request, met
 				res.resp, res.err = f.dispatchBeginDelete(req)
 			case "FileSystemsClient.Get":
 				res.resp, res.err = f.dispatchGet(req)
+			case "FileSystemsClient.LatestLinkedSaaS":
+				res.resp, res.err = f.dispatchLatestLinkedSaaS(req)
 			case "FileSystemsClient.NewListByResourceGroupPager":
 				res.resp, res.err = f.dispatchNewListByResourceGroupPager(req)
 			case "FileSystemsClient.NewListBySubscriptionPager":
@@ -237,6 +243,39 @@ func (f *FileSystemsServerTransport) dispatchGet(req *http.Request) (*http.Respo
 		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
 	}
 	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).FileSystemResource, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (f *FileSystemsServerTransport) dispatchLatestLinkedSaaS(req *http.Request) (*http.Response, error) {
+	if f.srv.LatestLinkedSaaS == nil {
+		return nil, &nonRetriableError{errors.New("fake for method LatestLinkedSaaS not implemented")}
+	}
+	const regexStr = `/subscriptions/(?P<subscriptionId>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/resourceGroups/(?P<resourceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Dell\.Storage/filesystems/(?P<filesystemName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/latestLinkedSaaS`
+	regex := regexp.MustCompile(regexStr)
+	matches := regex.FindStringSubmatch(req.URL.EscapedPath())
+	if len(matches) < 4 {
+		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
+	}
+	resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
+	if err != nil {
+		return nil, err
+	}
+	filesystemNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("filesystemName")])
+	if err != nil {
+		return nil, err
+	}
+	respr, errRespr := f.srv.LatestLinkedSaaS(req.Context(), resourceGroupNameParam, filesystemNameParam, nil)
+	if respErr := server.GetError(errRespr, req); respErr != nil {
+		return nil, respErr
+	}
+	respContent := server.GetResponseContent(respr)
+	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
+	}
+	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).LatestLinkedSaaSResponse, req)
 	if err != nil {
 		return nil, err
 	}

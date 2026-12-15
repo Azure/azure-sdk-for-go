@@ -161,6 +161,15 @@ type FileSystemResourceUpdateProperties struct {
 	Encryption *EncryptionUpdateProperties
 }
 
+// LatestLinkedSaaSResponse - Response of get latest linked SaaS resource operation
+type LatestLinkedSaaSResponse struct {
+	// Flag indicating if the SaaS resource is hidden
+	IsHiddenSaaS *bool
+
+	// SaaS resource id
+	SaaSResourceID *string
+}
+
 // ManagedServiceIdentity - Managed service identity (system assigned and/or user assigned identities)
 type ManagedServiceIdentity struct {
 	// REQUIRED; The type of managed identity assigned to this resource.
@@ -188,26 +197,29 @@ type ManagedServiceIdentityUpdate struct {
 
 // MarketplaceDetails of Dell FileSystem resource
 type MarketplaceDetails struct {
-	// REQUIRED; Offer Id
-	OfferID *string
-
-	// REQUIRED; Plan Id
-	PlanID *string
-
-	// REQUIRED; Plan Name
-	PlanName *string
-
 	// End Date of the subscription
 	EndDate *string
 
 	// Marketplace Subscription Id
 	MarketplaceSubscriptionID *string
 
+	// Offer Id
+	OfferID *string
+
+	// Plan Id
+	PlanID *string
+
+	// Plan Name
+	PlanName *string
+
 	// Private Offer Id
 	PrivateOfferID *string
 
 	// Publisher Id
 	PublisherID *string
+
+	// SaaS Resource Id for the marketplace subscription
+	SaasResourceID *string
 
 	// Term Unit
 	TermUnit *string

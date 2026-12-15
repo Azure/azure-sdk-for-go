@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-03-21/FileSystems_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleFileSystemsClient_BeginCreateOrUpdate_fileSystemsCreateOrUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -33,8 +33,9 @@ func ExampleFileSystemsClient_BeginCreateOrUpdate_fileSystemsCreateOrUpdateMaxim
 				MarketplaceSubscriptionStatus: to.Ptr(armdellstorage.MarketplaceSubscriptionStatusPendingFulfillmentStart),
 				PrivateOfferID:                to.Ptr("privateOfferId"),
 				PlanName:                      to.Ptr("planeName"),
+				SaasResourceID:                to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/saas-rg/providers/Microsoft.SaaS/resources/contoso-saas-resource"),
 			},
-			DelegatedSubnetID:   to.Ptr("rqkpvczbtqcxiaivtbuixblb"),
+			DelegatedSubnetID:   to.Ptr("rqkpvczbtqcxiaivtbquixblb"),
 			DelegatedSubnetCidr: to.Ptr("10.0.0.1/24"),
 			User: &armdellstorage.UserDetails{
 				Email: to.Ptr("jwogfgznmjabdbcjcljjlkxdpc"),
@@ -91,6 +92,7 @@ func ExampleFileSystemsClient_BeginCreateOrUpdate_fileSystemsCreateOrUpdateMaxim
 	// 				PlanName: to.Ptr("planeName"),
 	// 				EndDate: to.Ptr("2023-05-27T17:00:00-07:00"),
 	// 				TermUnit: to.Ptr("P1Y"),
+	// 				SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/saas-rg/providers/Microsoft.SaaS/resources/contoso-saas-resource"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armdellstorage.ProvisioningStateAccepted),
 	// 			DelegatedSubnetID: to.Ptr("rqkpvczbtqcxiaivtbquixblb"),
@@ -140,7 +142,7 @@ func ExampleFileSystemsClient_BeginCreateOrUpdate_fileSystemsCreateOrUpdateMaxim
 	// }
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_CreateOrUpdate_MinimumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_CreateOrUpdate_MinimumSet_Gen.json
 func ExampleFileSystemsClient_BeginCreateOrUpdate_fileSystemsCreateOrUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -154,10 +156,7 @@ func ExampleFileSystemsClient_BeginCreateOrUpdate_fileSystemsCreateOrUpdateMinim
 	poller, err := clientFactory.NewFileSystemsClient().BeginCreateOrUpdate(ctx, "rgDell", "abcd", armdellstorage.FileSystemResource{
 		Properties: &armdellstorage.FileSystemResourceProperties{
 			Marketplace: &armdellstorage.MarketplaceDetails{
-				PlanID:         to.Ptr("lgozf"),
-				OfferID:        to.Ptr("pzhjvibxqgeqkndqnjlduwnxqbr"),
 				PrivateOfferID: to.Ptr("privateOfferId"),
-				PlanName:       to.Ptr("planeName"),
 			},
 			DelegatedSubnetID:   to.Ptr("yp"),
 			DelegatedSubnetCidr: to.Ptr("10.0.0.1/24"),
@@ -191,10 +190,7 @@ func ExampleFileSystemsClient_BeginCreateOrUpdate_fileSystemsCreateOrUpdateMinim
 	// 				Current: to.Ptr("5"),
 	// 			},
 	// 			Marketplace: &armdellstorage.MarketplaceDetails{
-	// 				PlanID: to.Ptr("lgozf"),
-	// 				OfferID: to.Ptr("pzhjvibxqgeqkndqnjlduwnxqbr"),
 	// 				PrivateOfferID: to.Ptr("privateOfferId"),
-	// 				PlanName: to.Ptr("planeName"),
 	// 				EndDate: to.Ptr("2023-05-27T17:00:00-07:00"),
 	// 				TermUnit: to.Ptr("P1Y"),
 	// 			},
@@ -214,7 +210,7 @@ func ExampleFileSystemsClient_BeginCreateOrUpdate_fileSystemsCreateOrUpdateMinim
 	// }
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_Delete_MaximumSet_Gen.json
 func ExampleFileSystemsClient_BeginDelete_fileSystemsDeleteMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -235,7 +231,7 @@ func ExampleFileSystemsClient_BeginDelete_fileSystemsDeleteMaximumSetGen() {
 	}
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_Delete_MinimumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_Delete_MinimumSet_Gen.json
 func ExampleFileSystemsClient_BeginDelete_fileSystemsDeleteMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -256,7 +252,7 @@ func ExampleFileSystemsClient_BeginDelete_fileSystemsDeleteMinimumSetGen() {
 	}
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_Get_MaximumSet_Gen.json
 func ExampleFileSystemsClient_Get_fileSystemsGetMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -292,6 +288,7 @@ func ExampleFileSystemsClient_Get_fileSystemsGetMaximumSetGen() {
 	// 				PrivateOfferID: to.Ptr("privateOfferId"),
 	// 				PlanName: to.Ptr("planeName"),
 	// 				EndDate: to.Ptr("2023-05-27T17:00:00-07:00"),
+	// 				SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/saas-rg/providers/Microsoft.SaaS/resources/contoso-saas-resource"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armdellstorage.ProvisioningStateAccepted),
 	// 			DelegatedSubnetID: to.Ptr("rqkpvczbtqcxiaivtbquixblb"),
@@ -340,7 +337,7 @@ func ExampleFileSystemsClient_Get_fileSystemsGetMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_Get_MinimumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_Get_MinimumSet_Gen.json
 func ExampleFileSystemsClient_Get_fileSystemsGetMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -390,7 +387,57 @@ func ExampleFileSystemsClient_Get_fileSystemsGetMinimumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_ListByResourceGroup_MaximumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_LatestLinkedSaaS_MaximumSet_Gen.json
+func ExampleFileSystemsClient_LatestLinkedSaaS_fileSystemsLatestLinkedSaaS() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armdellstorage.NewClientFactory("4B6E265D-57CF-4A9D-8B35-3CC68ED9D208", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewFileSystemsClient().LatestLinkedSaaS(ctx, "rgDell", "abcd", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armdellstorage.FileSystemsClientLatestLinkedSaaSResponse{
+	// 	LatestLinkedSaaSResponse: armdellstorage.LatestLinkedSaaSResponse{
+	// 		SaaSResourceID: to.Ptr("/subscriptions/4B6E265D-57CF-4A9D-8B35-3CC68ED9D208/resourceGroups/rgDell/providers/Microsoft.SaaS/resources/saas-resource-12345"),
+	// 		IsHiddenSaaS: to.Ptr(false),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-03-01-preview/FileSystems_LatestLinkedSaaS_MinimumSet_Gen.json
+func ExampleFileSystemsClient_LatestLinkedSaaS_fileSystemsLatestLinkedSaaSMinimumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armdellstorage.NewClientFactory("4B6E265D-57CF-4A9D-8B35-3CC68ED9D208", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewFileSystemsClient().LatestLinkedSaaS(ctx, "rgDell", "abcd", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armdellstorage.FileSystemsClientLatestLinkedSaaSResponse{
+	// 	LatestLinkedSaaSResponse: armdellstorage.LatestLinkedSaaSResponse{
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-03-01-preview/FileSystems_ListByResourceGroup_MaximumSet_Gen.json
 func ExampleFileSystemsClient_NewListByResourceGroupPager_fileSystemsListByResourceGroupMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -432,6 +479,7 @@ func ExampleFileSystemsClient_NewListByResourceGroupPager_fileSystemsListByResou
 		// 						PrivateOfferID: to.Ptr("privateOfferId"),
 		// 						PlanName: to.Ptr("planeName"),
 		// 						EndDate: to.Ptr("2023-05-27T17:00:00-07:00"),
+		// 						SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/saas-rg/providers/Microsoft.SaaS/resources/contoso-saas-resource"),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armdellstorage.ProvisioningStateAccepted),
 		// 					DelegatedSubnetID: to.Ptr("rqkpvczbtqcxiaivtbquixblb"),
@@ -484,7 +532,7 @@ func ExampleFileSystemsClient_NewListByResourceGroupPager_fileSystemsListByResou
 	}
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_ListByResourceGroup_MinimumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_ListByResourceGroup_MinimumSet_Gen.json
 func ExampleFileSystemsClient_NewListByResourceGroupPager_fileSystemsListByResourceGroupMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -543,7 +591,7 @@ func ExampleFileSystemsClient_NewListByResourceGroupPager_fileSystemsListByResou
 	}
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_ListBySubscription_MaximumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_ListBySubscription_MaximumSet_Gen.json
 func ExampleFileSystemsClient_NewListBySubscriptionPager_fileSystemsListBySubscriptionMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -585,6 +633,7 @@ func ExampleFileSystemsClient_NewListBySubscriptionPager_fileSystemsListBySubscr
 		// 						PrivateOfferID: to.Ptr("privateOfferId"),
 		// 						PlanName: to.Ptr("planeName"),
 		// 						EndDate: to.Ptr("2023-05-27T17:00:00-07:00"),
+		// 						SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/saas-rg/providers/Microsoft.SaaS/resources/contoso-saas-resource"),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armdellstorage.ProvisioningStateAccepted),
 		// 					DelegatedSubnetID: to.Ptr("rqkpvczbtqcxiaivtbquixblb"),
@@ -637,7 +686,7 @@ func ExampleFileSystemsClient_NewListBySubscriptionPager_fileSystemsListBySubscr
 	}
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_ListBySubscription_MinimumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_ListBySubscription_MinimumSet_Gen.json
 func ExampleFileSystemsClient_NewListBySubscriptionPager_fileSystemsListBySubscriptionMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -696,7 +745,7 @@ func ExampleFileSystemsClient_NewListBySubscriptionPager_fileSystemsListBySubscr
 	}
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_Update_MaximumSet_Gen.json
 func ExampleFileSystemsClient_Update_fileSystemsUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -756,6 +805,7 @@ func ExampleFileSystemsClient_Update_fileSystemsUpdateMaximumSetGen() {
 	// 				PrivateOfferID: to.Ptr("privateOfferId"),
 	// 				PlanName: to.Ptr("planeName"),
 	// 				EndDate: to.Ptr("2023-05-27T17:00:00-07:00"),
+	// 				SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/saas-rg/providers/Microsoft.SaaS/resources/contoso-saas-resource"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armdellstorage.ProvisioningStateAccepted),
 	// 			DelegatedSubnetID: to.Ptr("rqkpvczbtqcxiaivtbquixblb"),
@@ -804,7 +854,7 @@ func ExampleFileSystemsClient_Update_fileSystemsUpdateMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2025-03-21/FileSystems_Update_MinimumSet_Gen.json
+// Generated from example definition: 2026-03-01-preview/FileSystems_Update_MinimumSet_Gen.json
 func ExampleFileSystemsClient_Update_fileSystemsUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

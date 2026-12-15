@@ -407,6 +407,37 @@ func (f *FileSystemResourceUpdateProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type LatestLinkedSaaSResponse.
+func (l LatestLinkedSaaSResponse) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "isHiddenSaaS", l.IsHiddenSaaS)
+	populate(objectMap, "saaSResourceId", l.SaaSResourceID)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type LatestLinkedSaaSResponse.
+func (l *LatestLinkedSaaSResponse) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "isHiddenSaaS":
+			err = unpopulate(val, "IsHiddenSaaS", &l.IsHiddenSaaS)
+			delete(rawMsg, key)
+		case "saaSResourceId":
+			err = unpopulate(val, "SaaSResourceID", &l.SaaSResourceID)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type ManagedServiceIdentity.
 func (m ManagedServiceIdentity) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -488,6 +519,7 @@ func (m MarketplaceDetails) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "planName", m.PlanName)
 	populate(objectMap, "privateOfferId", m.PrivateOfferID)
 	populate(objectMap, "publisherId", m.PublisherID)
+	populate(objectMap, "saasResourceId", m.SaasResourceID)
 	populate(objectMap, "termUnit", m.TermUnit)
 	return json.Marshal(objectMap)
 }
@@ -524,6 +556,9 @@ func (m *MarketplaceDetails) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "publisherId":
 			err = unpopulate(val, "PublisherID", &m.PublisherID)
+			delete(rawMsg, key)
+		case "saasResourceId":
+			err = unpopulate(val, "SaasResourceID", &m.SaasResourceID)
 			delete(rawMsg, key)
 		case "termUnit":
 			err = unpopulate(val, "TermUnit", &m.TermUnit)

@@ -60,33 +60,45 @@ defers metrics.
 
 ## Decision
 
-Go emits logs and spans from the diagnostics it already copies, through one completion path shared
-by every operation. The work ships in two horizons.
+Go builds one internal **completion path** that runs after every operation, and attaches three
+independent outputs to it. Each output is off by default and enabled separately. None needs a
+driver or ABI change.
 
-**Short term, for the preview, without driver or ABI changes:**
+| Output | Enabled by | Phase |
+| --- | --- | --- |
+| P0a: `DiagnosticsHandler` on every operation | Application sets the handler | Preview |
+| P0b: sampled `CosmosOperation` log | Application subscribes to `azcore/log` | Preview |
+| P1: one span per operation or page | Application sets `ClientOptions.TracingProvider` | Preview or just after |
 
-1. **One completion path.** Every native operation, meaning each item call, transactional batch,
+1. **Completion path.** Every native operation, meaning each item call, transactional batch,
    query, read-many, change-feed, or management page, and each management call, reports its
-   outcome through one internal observer after the client lifetime guard is released.
-   `DiagnosticsHandler` is invoked from that observer, so it covers every operation, not only items.
-2. **Sampled operation log.** The observer writes the `azcore/log` event `CosmosOperation` for
-   operations that fail or cross a [`DiagnosticsThresholds`][spec-thresholds] bound. The defaults
-   match Rust: 1 s for point operations, 3 s for other operations, and 1000 RU. Each client allows
-      100 entries per 60 s, then up to 10 more failures, and reports dropped entries in one
-      suppression notice. Nothing is evaluated unless an `azcore/log` listener subscribes to the event.
-3. **Operation spans.** With `ClientOptions.TracingProvider` set, the observer opens one client
-   span per operation or page and closes it with Rust's attribute names. There are no per-attempt
-   child spans. This step is additive and may follow the preview without breaking the API.
+   outcome through one internal observer after the client lifetime guard is released. With
+   default options it publishes nothing.
+2. **P0a.** `DiagnosticsHandler` is invoked from the completion path, so it covers every
+   operation, not only items. Its signature does not change.
+3. **P0b.** The completion path writes the `azcore/log` event `CosmosOperation` for operations
+   that fail or cross a [`DiagnosticsThresholds`][spec-thresholds] bound. The defaults match Rust:
+   1 s for point operations, 3 s for other operations, and 1000 RU. Each client allows 100 entries
+   per 60 s, then up to 10 more failures, and reports dropped entries in one suppression notice.
+4. **P1.** With a tracing provider set, the completion path opens one client span per operation
+   or page with Rust's attribute names. There are no per-attempt child spans.
+5. **Load test before preview.** The v2 load-test harness measures each configuration against the
+   current branch. With default options, throughput, p99 latency, and allocations must stay within
+   run-to-run noise.
 
-**Long term, each needing driver, ABI, or ecosystem work:**
+**Long term,** as the driver and native API grow, the completion path picks up new data without
+changing the preview API:
 
-4. **Driver-internal logs** are written by the native library to stderr or a file when an
-   environment variable enables them. Go adds no API or callback for them.
-5. **Per-attempt spans and metrics** need attempt start offsets in the ABI. They ship from an
-   opt-in OpenTelemetry sub-module, because azcore tracing cannot backdate spans and has no metrics.
-6. **`log/slog` output and driver-computed thresholds** are revisited before general availability.
+- **Driver-internal logs** are written by the native library to stderr or a file when an
+  environment variable enables them. Go adds no API or callback for them.
+- **Per-attempt spans and metrics** need attempt start offsets in the ABI. They ship from an
+  opt-in OpenTelemetry sub-module, because azcore tracing cannot backdate spans and has no metrics.
+- **Decision reasons, per-attempt activity IDs, and driver-computed thresholds** are copied when
+  the native API exposes them, so every language SDK selects the same operations.
+- **`log/slog` output** is revisited before general availability.
 
-[Specification 0002][spec-0002] describes the observer, events, options, costs, and tests.
+[Specification 0002][spec-0002] describes the completion path, examples, costs, load tests, the
+limits of working outside the driver, and the path to general availability.
 
 ## Consequences and exceptions
 
@@ -97,7 +109,10 @@ by every operation. The work ships in two horizons.
   that need asynchronous processing hand off inside the handler.
 - With no listener, no handler, and no tracing provider, each operation pays a few nil and boolean
   checks. When logging is enabled, it adds a threshold comparison, and a summary JSON render only
-  for the operations that are written.
+  for the operations that are written. The load test confirms or corrects these estimates.
+- Go sees only what the driver copies, after the operation completes. Driver-internal events,
+  background work, decision reasons, attempt timelines, and hanging operations stay invisible until
+  the driver and native API expose them.
 - Logged entries are operation summaries. V1's per-request, per-response, and per-retry events do
   not return; retries are visible as diagnostics attempts.
 - `azcore/log` listeners are process-wide, but rate limits are per client. Many clients in one
@@ -117,7 +132,7 @@ by every operation. The work ships in two horizons.
 - [`azcore/log`][azcore-log] and [`azcore/tracing`][azcore-tracing]
 
 [spec-0002]: ../specs/0002-go-v2-logging-and-diagnostics.md
-[spec-thresholds]: ../specs/0002-go-v2-logging-and-diagnostics.md#4-sampled-operation-log
+[spec-thresholds]: ../specs/0002-go-v2-logging-and-diagnostics.md#5-p0b-sampled-operation-log
 [spec-diagnostics]: ../specs/0001-go-v2-ffi-design.md#diagnostics-cost-and-contract
 [rust-adr-0014]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0014-diagnostics-collection-and-emission.md
 [rust-spec-0018]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/specs/0018-diagnostics-contract.md

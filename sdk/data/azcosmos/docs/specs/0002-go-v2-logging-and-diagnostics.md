@@ -10,134 +10,177 @@ Licensed under the MIT License.
 **Status:** Proposed, see [ADR-0004][adr-0004]
 **Date:** 2026-12-15
 
-This specification describes how the v2 module turns driver diagnostics into Go logs, spans, and
-handler calls. Section 2 covers the preview; section 7 covers work that needs the driver or ABI.
+This specification describes how the v2 module turns the diagnostics it already copies from the
+Rust driver into handler calls, log entries, and spans.
 
-## 1. Terms and current state
+- [1. The design in one picture](#1-the-design-in-one-picture)
+- [2. Today and after, by example](#2-today-and-after-by-example)
+- [3. Completion path](#3-completion-path)
+- [4. P0a: diagnostics handler on every operation](#4-p0a-diagnostics-handler-on-every-operation)
+- [5. P0b: sampled operation log](#5-p0b-sampled-operation-log)
+- [6. P1: operation spans](#6-p1-operation-spans)
+- [7. Defaults, cost, and load testing](#7-defaults-cost-and-load-testing)
+- [8. What Go cannot see from outside the driver](#8-what-go-cannot-see-from-outside-the-driver)
+- [9. Path to general availability](#9-path-to-general-availability)
+- [10. Tests](#10-tests)
+- [11. Open questions](#11-open-questions)
 
-| Term | Meaning in this module |
+## 1. The design in one picture
+
+One internal **completion path** runs after every operation. It feeds three **independent
+outputs**. Each output is off by default and is turned on separately; none depends on another.
+
+```mermaid
+flowchart TD
+    OP["Any operation<br/>item, batch, query page, read-many page,<br/>change-feed page, management call or page"]
+    DRV["Rust driver<br/>retries, hedging, failover"]
+    COPY["Go copies typed Diagnostics<br/>(exists today)"]
+    CP{"Completion path<br/>any output enabled?"}
+    NOP["Return. Nothing published."]
+    SP["P1: span<br/>if TracingProvider is set"]
+    LG["P0b: CosmosOperation log<br/>if an azcore/log listener subscribes"]
+    HD["P0a: DiagnosticsHandler<br/>if the application sets one"]
+    OP --> DRV --> COPY --> CP
+    CP -- "no (default)" --> NOP
+    CP -- yes --> SP --> LG --> HD
+```
+
+| Step | What it adds | Who turns it on | Needs driver change | Phase |
+| --- | --- | --- | --- | --- |
+| Completion path | One internal hook after every operation | Always present; publishes nothing by default | No | Preview |
+| P0a | `DiagnosticsHandler` called for every operation, not only items | Application sets the handler | No | Preview |
+| P0b | Sampled, rate-limited `CosmosOperation` log entries | Application subscribes to `azcore/log` | No | Preview |
+| P1 | One span per operation or page | Application sets `TracingProvider` | No | Preview or just after |
+| Later | Driver logs, per-attempt spans, metrics | See [section 9](#9-path-to-general-availability) | Yes | Before or after GA |
+
+P0a and P0b can ship separately. P0a is the smallest change: it moves today's item-only `defer`
+into the shared completion path.
+
+## 2. Today and after, by example
+
+### Today
+
+| Signal | Available today |
 | --- | --- |
-| Diagnostics | The `*Diagnostics` value copied from the driver for one operation: status, sub-status, elapsed time, request charge, attempt count, contacted regions, and retained attempts. It is data on the response or error, and nothing writes it anywhere by default. |
-| Operation log | An `azcore/log` entry describing one operation. It does not exist today. |
-| Driver-internal log | A Rust `tracing` event from inside the driver, such as a connection or routing decision. The native library installs no subscriber, so these events are dropped today. |
-| Span | An `azcore/tracing` span, usually bridged to OpenTelemetry with `azotel`. V2 creates none today. |
-| Handler | `ClientOptions.DiagnosticsHandler`, an application callback that receives an `OperationDiagnostic`. |
+| `Response.Diagnostics` and `Error.Diagnostics` | Yes, on every operation |
+| `DiagnosticsHandler` | Item operations only |
+| Operation log | No. Only `CosmosDiagnostics` (diagnostics copy failed) and `CosmosRouting` (unknown region) |
+| Span | No |
+| Driver-internal log | No. Driver events are dropped |
 
-Today's flow for a point read:
+To see a slow query today, the application inspects every page itself:
 
-```mermaid
-sequenceDiagram
-    participant App
-    participant Go as azcosmos (Go)
-    participant Drv as Rust driver (native)
-    App->>Go: ReadItem(ctx, pk, id)
-    Go->>Go: validate, acquire()
-    Go->>Drv: cosmos_execute (cgo)
-    Drv-->>Drv: retries, hedging, tracing events (dropped)
-    Drv-->>Go: completion + diagnostics handle
-    Go->>Go: copy typed Diagnostics, release native handle
-    Go->>Go: release()
-    Go->>App: DiagnosticsHandler(ctx, op)  [item calls only]
-    Go-->>App: ItemResponse{Diagnostics} or *Error{Diagnostics}
+```go
+pager := container.NewQueryItemsPager("SELECT * FROM c WHERE c.status = 'open'", pk, nil)
+for pager.More() {
+	page, err := pager.NextPage(ctx)
+	var cosmosErr *azcosmos.Error
+	switch {
+	case errors.As(err, &cosmosErr):
+		logDiagnostics(cosmosErr.Diagnostics) // the application's own helper
+		return err
+	case err != nil:
+		return err
+	}
+	if page.Diagnostics != nil && page.Diagnostics.Elapsed > 3*time.Second {
+		logDiagnostics(page.Diagnostics)
+	}
+	// ...use page...
+}
 ```
 
-The handler is invoked from a `defer` in [`executeItem`][execute-item]. No other operation has an
-equivalent completion point:
+The same code is repeated for read-many, change feed, batch, and management calls, and the
+application writes its own sampling and rate limiting.
 
-| Operation | Entry point | Handler today |
-| --- | --- | --- |
-| Create, read, upsert, replace, delete, patch item | [`executeItem`][execute-item] | Yes |
-| Transactional batch | [`ExecuteTransactionalBatch`][batch], [`executeBatch`][batch-native] | No |
-| Query page | [`QueryItemsPager.NextPage`][query-page] | No |
-| Read-many page | [`ReadManyItemsPager.NextPage`][read-many-page] | No |
-| Change-feed page | [`ChangeFeedPager.NextPage`][change-feed-page] | No |
-| Database, container, throughput call | [`executeManagement`][management] | No |
-| Management feed page | [`ManagementPager.NextPage`][management-page] | No |
+### After P0a: one handler sees every operation
 
-## 2. Design summary
-
-The preview keeps a single rule: emit from the copied diagnostics; never add a driver callback.
-
-```mermaid
-flowchart LR
-    subgraph Native["Rust driver"]
-        DC[DiagnosticsContext]
-        TR[tracing events]
-    end
-    subgraph Go["azcosmos"]
-        CP[copy typed Diagnostics]
-        OB["observer.end()"]
-        LG["sampled CosmosOperation log"]
-        SP["operation span"]
-        HD["DiagnosticsHandler"]
-    end
-    DC -->|existing ABI| CP --> OB
-    OB --> SP
-    OB --> LG
-    OB --> HD
-    LG --> AZL["azcore/log listener or AZURE_SDK_GO_LOGGING"]
-    SP --> TP["tracing.Provider (azotel)"]
-    HD --> APP["application code"]
-    TR -. "long term: env var to stderr or file" .-> FILE[(stderr / file)]
+```go
+client, err := azcosmos.NewClient(endpoint, cred, &azcosmos.ClientOptions{
+	DiagnosticsHandler: func(ctx context.Context, op azcosmos.OperationDiagnostic) {
+		d := op.Diagnostics
+		if d == nil {
+			return
+		}
+		tenant := tenantFromContext(ctx) // the application's own context value
+		ruSpent.WithLabelValues(tenant, op.Operation).Add(d.TotalRequestCharge)
+		if d.StatusCode == 429 {
+			throttled.WithLabelValues(tenant, op.ContainerID).Inc()
+		}
+	},
+})
 ```
 
-| Item | Horizon | Needs ABI change | Public API |
-| --- | --- | --- | --- |
-| One observer for every operation; handler on every operation | Preview, P0 | No | Doc and behavior change to `DiagnosticsHandler` |
-| Sampled `CosmosOperation` log | Preview, P0 | No | `EventOperation`, `ClientOptions.DiagnosticsThresholds` |
-| One span per operation or page | Preview, P1 | No | `ClientOptions.TracingProvider` |
-| Driver-internal logs to stderr or a file | Long term | Native release only | None |
-| Per-attempt spans and metrics | Long term | Attempt start offsets | Opt-in OpenTelemetry sub-module |
-| `log/slog`, driver-computed thresholds | Before GA | Optional | To be decided |
+Query pages, change-feed pages, batches, and management calls now reach this handler without any
+per-call code. The application owns what happens to the data: metrics, its own logs, or alerts.
 
-P0 is small: one internal type, seven call sites, one log event, and one options struct. P1 adds one
-option and attribute mapping, and is additive if it slips past the preview.
+### After P0b: turn logging on, no code
 
-## 3. One completion path
+```bash
+AZURE_SDK_GO_LOGGING=all ./checkout-service
+```
 
-### Observer
+```text
+[CosmosOperation] reason=failure operation=QueryItems database=shop container=orders status=429 subStatus=3200 elapsed=1.84s requestCharge=0 attempts=4 regions=westus2,eastus2 activityId=7f3a0c2e-... diagnostics={...}
+[CosmosOperation] reason=request_charge operation=QueryItems database=shop container=orders status=200 elapsed=410ms requestCharge=2311.4 attempts=1 regions=westus2 activityId=1b9d44a0-... diagnostics={...}
+```
+
+Only failures and threshold breaches are written, capped per client.
+
+### After P1: one span per operation
+
+```go
+client, err := azcosmos.NewClient(endpoint, cred, &azcosmos.ClientOptions{
+	TracingProvider: azotel.NewTracingProvider(otel.GetTracerProvider(), nil),
+})
+```
+
+An `HTTP GET /orders` trace now shows a `QueryItems` child span with status, sub-status, request
+charge, and contacted regions as attributes.
+
+## 3. Completion path
 
 ```go
 // observer is created after acquire() and ended exactly once, after release().
 type observer struct {
 	client      *Client
-	operation   string // "ReadItem", "QueryItems", "ExecuteTransactionalBatch", "ReadContainer", ...
+	operation   string // "ReadItem", "QueryItems", "ExecuteTransactionalBatch", "CreateContainer", ...
 	databaseID  string
 	containerID string // empty for account and database operations
 	point       bool   // selects the latency threshold
 	span        tracing.Span
-	ctx         context.Context // carries the span for the handler
+	ctx         context.Context
 }
 
-func (c *Client) startObserve(ctx context.Context, op string, db, container string, point bool) *observer
-func (o *observer) end(response *Diagnostics, err error)
+func (c *Client) startObserve(ctx context.Context, op, db, container string, point bool) observer
+func (o *observer) end(diagnostics *Diagnostics, activityID string, err error)
 ```
 
-`end` resolves diagnostics the same way `executeItem` does today: diagnostics from `*Error` when
-the call failed, otherwise from the response. It then runs, in order:
+`end` takes diagnostics from `*Error` when the call failed, otherwise from the response, as
+`executeItem` does today. It then checks each output and returns early when none is enabled:
 
-1. End the span, with attributes from section 5. Nothing happens without a provider.
-2. Evaluate the sampled log. Nothing happens unless `log.Should(EventOperation)` is true.
-3. Call `DiagnosticsHandler` with the span-carrying context.
+1. **Span:** end it, if `TracingProvider` is set.
+2. **Log:** evaluate thresholds and the rate limit, if `log.Should(EventOperation)` is true.
+3. **Handler:** call it, if `DiagnosticsHandler` is set.
 
-The span ends before the handler runs so the handler's duration does not inflate operation latency.
+The span ends first so the handler's own duration is not counted as operation latency. The handler
+runs last so it can use the span from `ctx` to correlate its own output.
 
-### Call sites
+| Call site | Operation name | `point` |
+| --- | --- | --- |
+| [`executeItem`][execute-item] | Item kind name, unchanged | true |
+| [`ExecuteTransactionalBatch`][batch] | `ExecuteTransactionalBatch` | false |
+| [`QueryItemsPager.NextPage`][query-page] | `QueryItems`, per page; the first page includes setup diagnostics | false |
+| [`ReadManyItemsPager.NextPage`][read-many-page] | `ReadManyItems`, per page | false |
+| [`ChangeFeedPager.NextPage`][change-feed-page] | `ReadChangeFeed`, per page | false |
+| [`executeManagement`][management] | Management operation name, such as `CreateContainer` | true |
+| [`ManagementPager.NextPage`][management-page] | Feed name, such as `QueryContainers`, per page | false |
 
-| Site | Operation name | `point` | Notes |
-| --- | --- | --- | --- |
-| `executeItem` | Item kind name, unchanged | true | Replaces the current `defer` |
-| `ExecuteTransactionalBatch` | `ExecuteTransactionalBatch` | false | |
-| `QueryItemsPager.NextPage` | `QueryItems` | false | One call per page. The first page includes setup diagnostics already merged into it. |
-| `ReadManyItemsPager.NextPage` | `ReadManyItems` | false | One call per page |
-| `ChangeFeedPager.NextPage` | `ReadChangeFeed` | false | One call per page |
-| `executeManagement` | Management operation name, such as `CreateContainer` | true | One call per management request |
-| `ManagementPager.NextPage` | Feed name, such as `QueryContainers` | false | One call per page |
+A single-resource operation uses the point-operation threshold. Operations that can fan out or
+page use the non-point threshold, matching Rust.
 
-`point` follows Rust's split: a single-resource operation uses the point-operation threshold, and
-everything that can fan out or page uses the non-point threshold.
+## 4. P0a: diagnostics handler on every operation
 
-### Handler contract, revised
+The API is unchanged. The documentation and behavior widen:
 
 ```go
 // DiagnosticsHandler observes every completed operation after its client lifetime guard is
@@ -149,31 +192,13 @@ everything that can fan out or page uses the non-point threshold.
 DiagnosticsHandler func(context.Context, OperationDiagnostic)
 ```
 
-`OperationDiagnostic` is unchanged. `Operation` now includes non-item names, and `ContainerID` can
-be empty. This doubles as the extension point for application-defined emission, which the Rust
-SDK provides as a handler chain. A single function remains enough in Go because the application
-can compose its own fan-out. Whether to accept a slice is an open question.
+- `OperationDiagnostic.Operation` gains non-item names; `ContainerID` can be empty.
+- Handlers that assumed item-only calls must check `Operation`. The changelog records this.
+- The handler is the application's extension point, which Rust provides as a handler chain. One
+  function is enough for Go because the application can fan out inside it.
+- A panic in the handler propagates to the caller, as it does today and in Rust.
 
-What the application handler looks like after the change, for an application that wants its own
-`slog` output in addition to the built-in sampled log:
-
-```go
-client, err := azcosmos.NewClient(endpoint, cred, &azcosmos.ClientOptions{
-	DiagnosticsHandler: func(ctx context.Context, op azcosmos.OperationDiagnostic) {
-		if op.Error == nil || op.Diagnostics == nil {
-			return
-		}
-		slog.WarnContext(ctx, "cosmos operation failed",
-			"operation", op.Operation,
-			"status", op.Diagnostics.StatusCode,
-			"subStatus", op.Diagnostics.SubStatus)
-	},
-})
-```
-
-It now fires for query pages, batch, and management failures without any change to this code.
-
-## 4. Sampled operation log
+## 5. P0b: sampled operation log
 
 ### API
 
@@ -205,9 +230,8 @@ type ClientOptions struct {
 | Other operation with `Elapsed` over the non-point threshold | `non_point_latency` | INFO |
 | `TotalRequestCharge` over the charge threshold | `request_charge` | INFO |
 
-`azcore/log` has events, not levels. The `reason` field takes the place of Rust's WARN/INFO split,
-and listeners can filter on it. Operations with nil diagnostics are logged only on failure, with
-`elapsed` omitted.
+`azcore/log` has events, not levels; `reason` stands in for Rust's WARN/INFO split. Operations
+with nil diagnostics are logged only on failure.
 
 ### Rate limit
 
@@ -215,35 +239,17 @@ Each client uses a fixed 60-second window of 100 entries for any reason. After t
 more failures are written from a reserve, so an outage that starts late in a busy window is still
 visible. Later entries in the window are dropped, and the next window starts with one
 `reason=suppressed` entry carrying the dropped count. The limits match Rust's
-`DEFAULT_MAX_PER_WINDOW`, `DEFAULT_FAILURE_RESERVE`, and `DEFAULT_WINDOW`. They are fixed in the
+`DEFAULT_MAX_PER_WINDOW`, `DEFAULT_FAILURE_RESERVE`, and `DEFAULT_WINDOW`, and are fixed in the
 preview.
 
-### Format
+### Format and privacy
 
-One line of `key=value` fields followed by the summary diagnostics JSON:
+One line of `key=value` fields followed by summary diagnostics JSON, as in
+[section 2](#after-p0b-turn-logging-on-no-code). Summary verbosity is always used so lines stay
+bounded. Entries never contain item IDs, partition-key values, query text, or document bodies.
+Database and container names are included, as in Rust's span attributes.
 
-```text
-[CosmosOperation] reason=failure operation=ReadItem database=app container=orders status=429 subStatus=3200 elapsed=1.84s requestCharge=0 attempts=4 regions=westus2,eastus2 diagnostics={"elapsedMs":1840,...}
-```
-
-Entries never contain item IDs, partition-key values, query text, or document bodies. Database
-and container names are included, as in Rust's span attributes. Diagnostics JSON uses summary
-verbosity regardless of `DiagnosticsVerbosity`, so log lines stay bounded.
-
-### Enabling it
-
-```go
-// Option 1: environment variable, prints every azcore event to stderr.
-//   AZURE_SDK_GO_LOGGING=all
-
-// Option 2: programmatic, only this event.
-azlog.SetEvents(azcosmos.EventOperation)
-azlog.SetListener(func(ev azlog.Event, msg string) {
-	slog.Warn(msg, "event", ev)
-})
-```
-
-## 5. Operation spans
+## 6. P1: operation spans
 
 ```go
 type ClientOptions struct {
@@ -253,11 +259,8 @@ type ClientOptions struct {
 }
 ```
 
-V2 needs its own field because it does not embed `azcore.ClientOptions`. Applications bridge to
-OpenTelemetry with `azotel.NewTracingProvider(otel.GetTracerProvider(), nil)`.
-
-The span starts in `startObserve`, before the cgo call, and ends in `observer.end`. Its name is the
-operation name. Attributes follow the Rust SDK and the OpenTelemetry database conventions:
+V2 needs its own field because it does not embed `azcore.ClientOptions`. The span starts before
+the native call and ends in the completion path. Its name is the operation name.
 
 | Attribute | Source |
 | --- | --- |
@@ -272,87 +275,133 @@ operation name. Attributes follow the Rust SDK and the OpenTelemetry database co
 | `azure.cosmosdb.operation.contacted_regions` | `Diagnostics.RegionsContacted`, comma-joined |
 | `error.type` | Status code, or the Go error type when no status is available |
 
-Failed operations set `tracing.SpanStatusError`. There are no per-attempt child spans; see 7.2.
+Failed operations set `tracing.SpanStatusError`. There are no per-attempt child spans; see
+[section 8](#8-what-go-cannot-see-from-outside-the-driver).
 
-## 6. Cost, ordering, and tests
+## 7. Defaults, cost, and load testing
 
-### Cost
+### Default
+
+With default options, the completion path publishes nothing: no handler, no tracing provider, and
+no `azcore/log` listener. Each operation pays only the checks that decide this. Diagnostics are
+copied either way, as they are today ([specification 0001][spec-0001-diagnostics]).
 
 | Configuration | Added work per operation |
 | --- | --- |
-| No listener, handler, or provider | One observer allocation (removable with a value type), three nil or boolean checks |
-| Listener on `CosmosOperation` | Threshold comparisons, a rate-limiter atomic, and string formatting plus JSON render only for written entries |
-| Tracing provider | One span start and end, about ten attributes |
-| Handler | Whatever the handler does, on the caller's goroutine |
+| Default: nothing enabled | Three nil or boolean checks; the observer is a stack value |
+| `CosmosOperation` listener | Threshold comparisons and one atomic; formatting and JSON render only for written entries |
+| `TracingProvider` | One span start and end, about ten attributes |
+| `DiagnosticsHandler` | Whatever the handler does, on the caller's goroutine |
 
-Diagnostics copying is unchanged: it already happens for every completed operation
-([specification 0001][spec-0001-diagnostics]).
+### Load testing
 
-### Ordering and failure behavior
+The cost above is an estimate. Before the preview ships, the v2 load-test harness measures it
+against the current branch at the same request rate:
 
-- `end` runs after `release()`, so the handler can still call `Client.Close`.
-- A panic in the handler propagates to the caller, as it does today and in Rust.
-- Logging and span failures never change the operation result.
-- Pagers that fail before acquiring the client do not report, which matches item validation today.
+| Scenario | Purpose | Proposed gate |
+| --- | --- | --- |
+| Default options, point reads and queries | Cost when nothing is enabled | Throughput, p99 latency, and allocations per operation within run-to-run noise |
+| `CosmosOperation` listener, healthy traffic | Cost of threshold checks when little is written | Recorded; no gate |
+| `CosmosOperation` listener, injected 429 storm | Rate limit holds under failure | At most 110 entries per client per minute, plus one suppression entry |
+| Handler that increments a counter | Cost of the widened handler | Recorded; no gate |
+| `TracingProvider` with `azotel` and a no-op exporter | Cost of spans | Recorded; no gate |
 
-### Tests
+Results are added to this section and to the PR that implements each phase.
+
+## 8. What Go cannot see from outside the driver
+
+All of this design runs in Go **after** the driver returns, using only the fields the native API
+copies. Anything the driver decides or observes internally, and does not copy, is invisible to it.
+
+| Gap | Why Go cannot see it | Example of what a customer misses |
+| --- | --- | --- |
+| Driver-internal events | No log sink across the native boundary | Connection pool churn, DNS or TLS retries, partition map and account metadata refreshes |
+| Background work not tied to an operation | The completion path runs only for operations | Region health probes and cache refreshes between requests |
+| Why the driver decided something | Diagnostics record outcomes, not reasons | Why it retried, failed over, or started a hedge |
+| Attempt timeline | Attempts carry `Latency` but no start time | Whether two attempts overlapped as hedges; per-attempt spans |
+| Per-attempt activity IDs | Only the final response's activity ID is copied | Matching each retry to a service-side trace |
+| Transport phases | Not in the native API | Connect, time to first byte, and body transfer times |
+| Compacted attempts | The driver drops older records | Early attempts of a long retry storm |
+| Hanging or canceled operations | The completion path runs at completion | An operation stuck in retries until its context is canceled; canceled calls can have nil diagnostics |
+
+The first four are the most useful for support and are the focus of the GA path below.
+
+## 9. Path to general availability
+
+Go's completion path and public options are designed to stay stable as the driver grows. Each
+driver capability is picked up inside the completion path without changing the preview API.
+
+```mermaid
+flowchart LR
+    subgraph Preview["Preview: Go only"]
+        A["Completion path"] --> B["Handler, sampled log, spans"]
+    end
+    subgraph Driver["Driver and native API grow"]
+        C["Log to stderr or file<br/>via environment variable"]
+        D["Attempt start offsets<br/>and per-attempt activity IDs"]
+        E["Decision reasons<br/>retry, failover, hedge"]
+        F["Driver-computed emit reason"]
+    end
+    subgraph GA["GA"]
+        G["Support: driver log file"]
+        H["Per-attempt spans and metrics<br/>opt-in OpenTelemetry module"]
+        I["Richer log lines and handler data"]
+        J["Same selection in every language SDK"]
+    end
+    C --> G
+    D --> H
+    E --> I
+    F --> J
+    B --> H
+    B --> I
+```
+
+| Driver capability | Go change | Public API impact |
+| --- | --- | --- |
+| Native library writes its own logs when an environment variable is set | None; document the variables for support | None |
+| Attempt start offsets and per-attempt activity IDs | Copy them into `DiagnosticAttempt`; build per-attempt child spans | New `DiagnosticAttempt` fields; new opt-in OpenTelemetry module, because `azcore/tracing` cannot backdate spans |
+| Operation metrics | Implement `db.client.operation.duration` and related instruments as a handler in the opt-in module | New module; core API unchanged |
+| Decision reasons per attempt | Add them to log lines, handler data, and span events | New `DiagnosticAttempt` fields |
+| Driver-computed emit reason and thresholds | Completion path uses the driver's reason instead of evaluating thresholds in Go | `DiagnosticsThresholds` is passed to the driver; behavior matches other language SDKs |
+| Azure SDK guidance on `log/slog` | Add a slog adapter or option | To be decided |
+
+GA readiness for this area means:
+
+- P0a and P0b shipped, with load-test results recorded.
+- P1 shipped, or explicitly deferred with a dated plan.
+- Driver log file support documented once the native library ships it.
+- The open questions in section 11 resolved.
+
+## 10. Tests
 
 | Test | Kind |
 | --- | --- |
 | Handler fires once per query, read-many, change-feed, and management page, and for batch and management calls | Unit, with the driver stub |
 | Handler sees error diagnostics and an empty `ContainerID` for database operations | Unit |
-| Failure always logs; latency and charge thresholds log; values under every threshold do not | Unit, table-driven |
-| Rate limiter: 100 entries, 10 reserve failures, one suppression notice with the dropped count, reset per window | Unit, with a fake clock |
-| No listener: no formatting or JSON render | Unit or benchmark |
+| Nothing is formatted, rendered, or allocated when no output is enabled | Unit and benchmark |
+| Failures always log; latency and charge thresholds log; values under every threshold do not | Unit, table-driven |
+| Rate limiter: 100 entries, 10 reserve failures, one suppression entry with the dropped count, reset per window | Unit, with a fake clock |
 | Span attributes and error status | Unit, with a recording `tracing.Provider` |
 | Injected 429 on a query appears in `CosmosOperation` and the handler | Emulator, extending [the handler test][handler-test] |
+| Load-test scenarios in section 7 | Load test |
 
-## 7. Long term
+## 11. Open questions
 
-### 7.1 Driver-internal logs
-
-The native library installs a `tracing` subscriber only when an environment variable names a level
-and destination, such as `AZURE_COSMOS_DRIVER_LOG=debug` and `AZURE_COSMOS_DRIVER_LOG_FILE=path`.
-The Go module adds no API. Support engineers ask customers to set the variables and attach the
-file. This needs a native release, not a C ABI change. Today, native libraries write nothing even
-with `RUST_LOG=trace`.
-
-### 7.2 Per-attempt spans and metrics
-
-`DiagnosticAttempt` has `Latency` but no start time, so Go cannot place attempts on a timeline.
-This needs the ABI to expose attempt start offsets relative to the operation start. Even then:
-
-- `azcore/tracing` cannot backdate a span: `SpanOptions` has no start time and `Span.End` takes no
-  timestamp. Either azcore grows those options, or attempt spans come from an opt-in module that
-  uses the OpenTelemetry API directly, as Rust's span builder does.
-- `azcore` has no metrics abstraction. Operation metrics such as
-  `db.client.operation.duration` would come from the same opt-in module, implemented as a
-  `DiagnosticsHandler`, so the core module takes no OpenTelemetry dependency.
-
-### 7.3 Before general availability
-
-- Revisit `log/slog` output once azcore states a direction. A `slog` handler can already be built
-  from the handler or an `azcore/log` listener.
-- Consider driver-computed thresholds and selection exposed through the ABI, so every language SDK
-  logs the same operations.
-- Revisit configurable rate limits based on preview feedback.
-
-## 8. Open questions
-
-1. Should failures and threshold breaches be one event with `reason`, or two events so
+1. Should P0a and P0b ship together, or P0a first?
+2. One `CosmosOperation` event with `reason`, or separate failure and threshold events so
    `SetEvents` can select failures only?
-2. Should the rate limit be configurable in the preview, or fixed until there is feedback?
-3. Should `DiagnosticsHandler` stay one function or become a slice, as Rust's handler chain is?
-4. Should spans ship in the preview, or follow it as an additive change?
-5. Names: `DiagnosticsThresholds` versus `LogThresholds`, and `CosmosOperation` versus
+3. Should the rate limit be configurable in the preview?
+4. Should `DiagnosticsHandler` stay one function or become a slice, like Rust's handler chain?
+5. Should spans ship in the preview or just after?
+6. Names: `DiagnosticsThresholds` versus `LogThresholds`, and `CosmosOperation` versus
    `CosmosDiagnosticsSampled`.
-6. Should management pages count as non-point operations, or should only data-plane feeds?
+7. Which driver capabilities in section 9 should we request first: the log file, or attempt
+   start offsets?
 
 [adr-0004]: ../adrs/0004-emit-logs-and-spans-from-diagnostics.md
 [spec-0001-diagnostics]: 0001-go-v2-ffi-design.md#diagnostics-cost-and-contract
 [execute-item]: ../../container_client_item.go
 [batch]: ../../container_client_batch.go
-[batch-native]: ../../batch_native.go
 [query-page]: ../../container_client_query.go
 [read-many-page]: ../../read_many.go
 [change-feed-page]: ../../container_client_change_feed.go

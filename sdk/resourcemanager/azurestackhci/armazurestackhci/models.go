@@ -21,6 +21,25 @@ type AddServerJobServerDetails struct {
 	LocalAvailabilityZoneName *string
 }
 
+// AppliedCapacityPolicy - Cluster-wide placement policy used by capacity calculations. Day Zero values are
+// hydrated from Deployment Settings; missing values are filled in with service defaults.
+// Day N updates use PATCH on the Capacity Settings singleton.
+type AppliedCapacityPolicy struct {
+	// Cluster-wide CPU overcommit ratio used to calculate effective vCPU capacity. Default: 1.0.
+	CPUOvercommitRatio *float32
+
+	// Number of failure domains to reserve for n+1/n+2 style placement planning. Default: 0.
+	FailureDomainReservationCount *int32
+
+	// Explicit node names or machine references held back from placement for upgrade or
+	// maintenance. Empty by default.
+	ReservedNodes []*string
+
+	// Cluster-wide system reservation ratio that holds back a fraction of effective
+	// capacity for platform and system overhead. Default: 0.05.
+	SystemReservationRatio *float32
+}
+
 // ApplyConfigurationNetworkAdapterJobProperties - Properties for applying network adapter configuration.
 type ApplyConfigurationNetworkAdapterJobProperties struct {
 	// CONSTANT; Job type.
@@ -193,6 +212,330 @@ type AssemblyInfoPayload struct {
 	URL *string
 }
 
+// CapacityCPUSnapshot - Cluster-wide CPU capacity summary. Useful for fleet reporting and coarse filtering;
+// not a single-workload fit signal. Final placement must evaluate machines[] with
+// workload-specific constraints.
+type CapacityCPUSnapshot struct {
+	// READ-ONLY; Total remaining vCPU across nodes, derived from node-level availability after
+	// machine-level system reserve, workload allocation, and policy reservation. This
+	// is a summed value and must not be treated as the largest VM that can fit.
+	AggregateAvailableVirtualCPU *int32
+
+	// READ-ONLY; Effective cluster policy value mirrored from appliedPolicy.cpuOvercommitRatio.
+	CPUOvercommitRatio *float32
+
+	// READ-ONLY; Last CPU inventory or consumption update.
+	LastUpdated *time.Time
+
+	// READ-ONLY; Logical CPU core count (L-core count) aggregated across cluster machines.
+	LogicalCoreCount *int32
+
+	// READ-ONLY; Physical CPU core count (P-core count) aggregated across cluster machines.
+	PhysicalCoreCount *int32
+
+	// READ-ONLY; vCPU withheld by reserved nodes, failure-domain reservation policy, upgrade, or
+	// maintenance policy.
+	PolicyReservedVirtualCPU *int32
+
+	// READ-ONLY; Processor package count aggregated across cluster machines.
+	ProcessorCount *int32
+
+	// READ-ONLY; CPU socket count aggregated across cluster machines.
+	SocketCount *int32
+
+	// READ-ONLY; vCPU reserved at the machine level for the host OS and Azure Local platform
+	// services before workload allocation and policy reservation.
+	SystemReservedVirtualCPU *int64
+
+	// READ-ONLY; Total cluster vCPU supply after applying cpuOvercommitRatio, before allocation
+	// and reservation. For v1 this is calculated from logicalCoreCount * cpuOvercommitRatio.
+	TotalEffectiveVirtualCPUCapacity *int32
+
+	// READ-ONLY; vCPU already allocated to workloads. This is not runtime CPU utilization.
+	WorkloadAllocatedVirtualCPU *int32
+}
+
+// CapacityGpuGroup - GPU capacity for devices grouped by type, mode, and partition size.
+type CapacityGpuGroup struct {
+	// READ-ONLY; Number of assignable GPUs consumed by workloads, represented as a decimal string.
+	ConsumedAssignableGpuCount *string
+
+	// READ-ONLY; Number of partitionable GPUs consumed by workloads, represented as a decimal string.
+	ConsumedPartitionableGpuCount *string
+
+	// READ-ONLY; GPU assignment mode represented by the group.
+	Mode *string
+
+	// READ-ONLY; Partition size in megabytes, represented as a decimal string.
+	PartitionSizeInMB *string
+
+	// READ-ONLY; Number of assignable GPUs reserved by policy, represented as a decimal string.
+	ReservedAssignableGpuCount *string
+
+	// READ-ONLY; Number of partitionable GPUs reserved by policy, represented as a decimal string.
+	ReservedPartitionableGpuCount *string
+
+	// READ-ONLY; Total number of assignable GPUs, represented as a decimal string.
+	TotalAssignableGpuCount *string
+
+	// READ-ONLY; Total number of partitionable GPUs, represented as a decimal string.
+	TotalPartitionableGpuCount *string
+
+	// READ-ONLY; GPU type represented by the group.
+	Type *string
+}
+
+// CapacityGpuSnapshot - Cluster-wide GPU capacity summary. Per-GPU details remain available through the
+// EdgeMachineGpu resource tree.
+type CapacityGpuSnapshot struct {
+	// READ-ONLY; Count of GPUs where properties.assignable is true.
+	AssignableGpuCount *int32
+
+	// READ-ONLY; Count of GPUs assigned in DDA mode or otherwise consumed by workloads.
+	ConsumedGpuCount *int32
+
+	// READ-ONLY; Sum of GPU-P partitionDetails.assignedPartitions across GPUs in partitioned mode.
+	ConsumedPartitionCount *int32
+
+	// READ-ONLY; GPU-P partitions available for placement after assignments and reservation policy.
+	EffectiveAvailablePartitionCount *int32
+
+	// READ-ONLY; GPU capacity grouped by type, mode, and partition size.
+	Groups []*CapacityGpuGroup
+
+	// READ-ONLY; Last GPU inventory update time.
+	LastUpdated *time.Time
+
+	// READ-ONLY; Total GPU resources discovered across edge machines.
+	TotalGpuCount *int32
+
+	// READ-ONLY; Sum of GPU-P partitionDetails.totalPartitions across GPUs in partitioned mode.
+	TotalPartitionCount *int32
+}
+
+// CapacityMachineSnapshot - Per-machine capacity breakdown. Includes identifiers, node state, connectivity, and
+// the CPU, memory, and GPU facts upper-layer placement systems need for fit-aware
+// decisions.
+type CapacityMachineSnapshot struct {
+	// READ-ONLY; ARM resource ID of the corresponding Arc for Server machine resource when available.
+	ArcMachineResourceID *string
+
+	// READ-ONLY; Node-local CPU capacity breakdown.
+	CPU *MachineCPUCapacity
+
+	// READ-ONLY; Connectivity status reported by Arc for the underlying machine.
+	ConnectivityStatus *CapacityMachineConnectivityStatus
+
+	// READ-ONLY; ARM resource ID of the corresponding EdgeMachine resource when available.
+	EdgeMachineResourceID *string
+
+	// READ-ONLY; Node-local GPU capacity breakdown.
+	Gpu *MachineGpuCapacity
+
+	// READ-ONLY; Cluster node name as reported by Arc (properties.displayName).
+	MachineName *string
+
+	// READ-ONLY; Cluster-perspective state of the machine, such as whether it is active, reserved,
+	// draining, or excluded from placement.
+	MachineState *CapacityMachineState
+
+	// READ-ONLY; Node-local memory capacity breakdown.
+	Memory *MachineMemoryCapacity
+}
+
+// CapacityMemorySnapshot - Cluster-wide memory capacity summary. Useful for reporting and coarse filtering;
+// not a single-workload fit guarantee.
+type CapacityMemorySnapshot struct {
+	// READ-ONLY; Total remaining memory across nodes after workload allocation and
+	// policy/platform reservation. Summed value; not a per-node fit guarantee.
+	AggregateAvailableBytes *int64
+
+	// READ-ONLY; Last memory update time.
+	LastUpdated *time.Time
+
+	// READ-ONLY; Memory withheld for host OS, Azure Local platform services, reserved nodes,
+	// failure-domain reservation policy, upgrade, or maintenance policy.
+	PolicyReservedBytes *int64
+
+	// READ-ONLY; Memory reserved at the machine level for the host OS and Azure Local platform
+	// services before workload allocation as well as policy reservation, in bytes.
+	SystemReservedBytes *int64
+
+	// READ-ONLY; Total memory across cluster machines, in bytes.
+	TotalBytes *int64
+
+	// READ-ONLY; Memory allocated to workloads across the cluster. This is not runtime memory pressure.
+	WorkloadAllocatedBytes *int64
+}
+
+// CapacityNetworkingSnapshot - Cluster-wide workload networking capacity summary. Represents workload logical
+// networks and the static IP address pools VMs can attach to. Infrastructure logical
+// networks are excluded.
+type CapacityNetworkingSnapshot struct {
+	// READ-ONLY; Static IP addresses already assigned or reserved for VM network interfaces across
+	// workload logical networks.
+	AllocatedStaticIPAddressCount *int32
+
+	// READ-ONLY; Count of workload logical networks that can accept new VM network interfaces.
+	// For static IP networks, this requires at least one available static IP address.
+	AvailableLogicalNetworkCount *int32
+
+	// READ-ONLY; Count of workload logical networks using DHCP address assignment. DHCP IP pool
+	// capacity is not calculated in v1.
+	DhcpLogicalNetworkCount *int32
+
+	// READ-ONLY; Remaining allocatable static IP addresses across workload logical networks after
+	// assignments and reservations.
+	EffectiveAvailableStaticIPAddressCount *int32
+
+	// READ-ONLY; Last logical network or IP pool capacity update time.
+	LastUpdated *time.Time
+
+	// READ-ONLY; Count of workload logical networks using static IP address pools.
+	StaticLogicalNetworkCount *int32
+
+	// READ-ONLY; Count of workload logical networks known to the cluster. Infrastructure logical
+	// networks are excluded.
+	TotalLogicalNetworkCount *int32
+
+	// READ-ONLY; Total allocatable static IP addresses across workload logical network IP pools.
+	TotalStaticIPAddressCount *int32
+}
+
+// CapacitySetting - Capacity Settings singleton child resource of a cluster. Exposes placement-oriented
+// capacity information for Azure Local clusters, including the applied capacity policy
+// and the latest reported capacity snapshot collated by the service.
+// The resource is hydrated by the service during cluster deployment with the
+// conventional singleton name `default`. The v1 API supports GET (single), LIST,
+// PUT (createOrUpdate), PATCH (for Day N policy edits), and DELETE.
+type CapacitySetting struct {
+	// The resource-specific properties for this resource.
+	Properties *CapacitySettingProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// CapacitySettingListResult - The response of a CapacitySetting list operation.
+type CapacitySettingListResult struct {
+	// REQUIRED; The CapacitySetting items on this page
+	Value []*CapacitySetting
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// CapacitySettingPatch - Patch shape for Day N edits to Capacity Settings. Only appliedPolicy fields are
+// updatable; reportedCapacity, provisioningState, and lastUpdated remain service-owned.
+type CapacitySettingPatch struct {
+	// The patchable properties of the Capacity Settings resource.
+	Properties *CapacitySettingPatchProperties
+}
+
+// CapacitySettingPatchProperties - Patchable properties of the Capacity Settings resource for Day N edits.
+type CapacitySettingPatchProperties struct {
+	// Updated placement policy to apply to capacity calculations.
+	AppliedPolicy *AppliedCapacityPolicy
+}
+
+// CapacitySettingProperties - Properties of the Capacity Settings singleton child resource. Capacity Settings
+// is hydrated by the service during cluster deployment and surfaces the applied
+// capacity policy plus the latest reported capacity snapshot collated from cluster
+// services and edge machines.
+type CapacitySettingProperties struct {
+	// Placement settings currently applied to capacity calculations. Service-hydrated
+	// during cluster deployment and updatable through PATCH for Day N edits.
+	AppliedPolicy *AppliedCapacityPolicy
+
+	// READ-ONLY; Last time the top-level Capacity Settings projection was refreshed by the service.
+	LastUpdated *time.Time
+
+	// READ-ONLY; Provisioning state of the Capacity Settings resource.
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The latest aggregate capacity snapshot reported by the cluster, with effective
+	// availability already adjusted by the applied policy. Read-only.
+	ReportedCapacity *ReportedCapacitySnapshot
+}
+
+// CapacityStorageSnapshot - Cluster-wide storage capacity aggregate derived from eligible user volumes
+// projected by the Cluster Volume resource.
+type CapacityStorageSnapshot struct {
+	// READ-ONLY; Sum of sizeInBytes minus sizeRemainingInBytes across user volumes.
+	ConsumedBytes *int64
+
+	// READ-ONLY; Sum of reportedProperties.sizeRemainingInBytes across user volumes.
+	EffectiveAvailableBytes *int64
+
+	// READ-ONLY; Last storage update time.
+	LastUpdated *time.Time
+
+	// READ-ONLY; Sum of reportedProperties.sizeInBytes across user volumes.
+	TotalBytes *int64
+
+	// READ-ONLY; Capacity details for volumes reported by the cluster.
+	Volumes []*CapacityVolumeSnapshot
+}
+
+// CapacityVolumeSnapshot - Capacity details for a volume reported by the cluster.
+type CapacityVolumeSnapshot struct {
+	// READ-ONLY; Unique identifier of the volume.
+	ID *string
+
+	// READ-ONLY; Path of the volume.
+	Path *string
+
+	// READ-ONLY; Consumed size of the volume in bytes, represented as a decimal string.
+	SizeConsumedInBytes *string
+
+	// READ-ONLY; Total size of the volume in bytes, represented as a decimal string.
+	SizeInBytes *string
+
+	// READ-ONLY; Remaining size of the volume in bytes, represented as a decimal string.
+	SizeRemainingInBytes *string
+}
+
+// CapacityWorkloadConsumption - Placement-relevant workload allocation record, collated from EdgeMachine workload
+// inventory reported by the device management extension. For v1 this is intentionally
+// VM-shaped and does not distinguish between standalone Hyper-V VMs, Azure-created VMs,
+// or VMs that back AKS nodes.
+type CapacityWorkloadConsumption struct {
+	// READ-ONLY; Cluster node name that currently hosts the workload.
+	MachineName *string
+
+	// READ-ONLY; Maximum memory the VM can consume, in bytes, used for memory allocation accounting.
+	// For a dynamic memory VM this is the Hyper-V maximum memory value; for a fixed
+	// memory VM this is the configured startup memory.
+	MemoryBytes *int64
+
+	// READ-ONLY; Optional ARM resource ID when the service can map the local VM to an ARM resource.
+	ResourceID *string
+
+	// READ-ONLY; Configured virtual processor count from Hyper-V used for vCPU allocation accounting.
+	VirtualCPU *int32
+
+	// READ-ONLY; Stable device-reported workload identifier, such as the Hyper-V VM ID when available.
+	WorkloadID *string
+
+	// READ-ONLY; Hyper-V VM name reported by the node.
+	WorkloadName *string
+
+	// READ-ONLY; Hyper-V VM state reported by the node.
+	WorkloadState *string
+
+	// READ-ONLY; Workload type. For v1 this should be VirtualMachine.
+	WorkloadType *string
+}
+
 // CheckUpdatesRequest - Request body for the check updates action on update summaries.
 type CheckUpdatesRequest struct {
 	// Name of update
@@ -349,6 +692,11 @@ type ClusterNode struct {
 	// READ-ONLY; Name of the cluster node.
 	Name *string
 
+	// READ-ONLY; Failover cluster membership state of the node, as most recently reported by the cluster agent. This reflects
+	// the last reported state and is not a live health probe. The value is `Unknown` when the cluster agent does not report a
+	// state or reports an unrecognized state.
+	NodeState *ClusterNodeState
+
 	// READ-ONLY; Type of the cluster node hardware.
 	NodeType *ClusterNodeType
 
@@ -445,6 +793,9 @@ type ClusterProperties struct {
 	// READ-ONLY; Supported Storage Type for HCI Cluster
 	ClusterPattern *ClusterPattern
 
+	// READ-ONLY; Represents the Confidential Virtual Machine (CVM) support intent and current status for the cluster resource.
+	ConfidentialVMProperties *ConfidentialVMProperties
+
 	// READ-ONLY; Overall connectivity status for the cluster resource. Indicates whether the cluster is connected to Azure, partially
 	// connected, or has not recently communicated.
 	ConnectivityStatus *ConnectivityStatus
@@ -492,6 +843,10 @@ type ClusterProperties struct {
 
 	// READ-ONLY; Number of days remaining in the trial period.
 	TrialDaysRemaining *float32
+
+	// READ-ONLY; Indicates this cluster uses a managed identity (MSI / passwordless) cloud witness rather than a storage account
+	// access key.
+	UseManagedIdentityForWitness *bool
 }
 
 // ClusterReportedProperties - Properties reported by cluster agent.
@@ -520,6 +875,9 @@ type ClusterReportedProperties struct {
 
 	// READ-ONLY; Last time the cluster reported the data.
 	LastUpdated *time.Time
+
+	// READ-ONLY; Number of local availability zones configured in the cluster.
+	LocalAvailabilityZoneCount *int32
 
 	// READ-ONLY; The manufacturer of all the nodes of the cluster.
 	Manufacturer *string
@@ -554,6 +912,85 @@ type ClusterSdnProperties struct {
 	// READ-ONLY; Indicates the current Software Defined Networking (SDN) status of the resource, which may be an individual device
 	// or a cluster.
 	SdnStatus *SdnStatus
+}
+
+// ConfidentialVMProfile - Represents the Confidential Virtual Machine (CVM) configuration status for an edge device. It includes
+// the current IGVM support state and detailed component-level status information.
+type ConfidentialVMProfile struct {
+	// Provides detailed status entries for IGVM-related components, including deployment status, compatibility checks, and error
+	// diagnostics.
+	StatusDetails []*IGVMStatusDetail
+
+	// READ-ONLY; Indicates whether Independent Guest Virtual Machine (IGVM) support is available on the device. This will be
+	// 'Enabled' if the device supports CVMs, 'Disabled' if not, and 'Unknown' if the status cannot be determined.
+	IGVMStatus *IGVMStatus
+}
+
+// ConfidentialVMProperties - Represents the Confidential Virtual Machine (CVM) support intent and current status for the
+// cluster resource.
+type ConfidentialVMProperties struct {
+	// READ-ONLY; Captures the customer's intent to enable or disable CVM support on the cluster, either during initial deployment
+	// (Day-0) or at a later stage (Day-N).
+	ConfidentialVMIntent *ConfidentialVMIntent
+
+	// READ-ONLY; Captures the current status of CVM support on the cluster.
+	ConfidentialVMStatus *ConfidentialVMStatus
+
+	// READ-ONLY; Additional context about CVM support on the cluster, such as reasons for partial enablement or hardware constraints.
+	ConfidentialVMStatusSummary *string
+}
+
+// CreatePartitionGpuJobProperties - Properties for creating GPU partitions for virtualization and workload isolation.
+type CreatePartitionGpuJobProperties struct {
+	// CONSTANT; Type of GPU job to be performed.
+	// Field has constant value EdgeMachineGPUJobTypeCreatePartition, any specified value is ignored.
+	JobType *EdgeMachineGPUJobType
+
+	// REQUIRED; Number of partitions to be created on the GPU.
+	PartitionCount *int32
+
+	// Deployment mode for the GPU job.
+	DeploymentMode *DeploymentMode
+
+	// READ-ONLY; The UTC date and time at which the job completed.
+	EndTimeUTC *time.Time
+
+	// READ-ONLY; Error details.
+	Error *ErrorDetail
+
+	// READ-ONLY; The ID of the GPU on which the job is to be performed.
+	GpuID *string
+
+	// READ-ONLY; Unique, immutable job id.
+	JobID *string
+
+	// READ-ONLY; Job provisioning state
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Reported properties specific to the GPU job.
+	ReportedProperties *JobReportedProperties
+
+	// READ-ONLY; The UTC date and time at which the job started.
+	StartTimeUTC *time.Time
+
+	// READ-ONLY; Status of GPU job.
+	Status *JobStatus
+}
+
+// GetEdgeMachineGPUJobProperties implements the EdgeMachineGPUJobPropertiesClassification interface for type CreatePartitionGpuJobProperties.
+func (c *CreatePartitionGpuJobProperties) GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties {
+	return &EdgeMachineGPUJobProperties{
+		DeploymentMode:     c.DeploymentMode,
+		EndTimeUTC:         c.EndTimeUTC,
+		Error:              c.Error,
+		GpuID:              c.GpuID,
+		JobID:              c.JobID,
+		JobType:            c.JobType,
+		ProvisioningState:  c.ProvisioningState,
+		ReportedProperties: c.ReportedProperties,
+		StartTimeUTC:       c.StartTimeUTC,
+		Status:             c.Status,
+	}
 }
 
 // CreateVolumeJobProperties - Properties for creating a volume on a disk.
@@ -623,6 +1060,15 @@ type DNSZones struct {
 	DNSZoneName *string
 }
 
+// DdaDetails - Represents the details of the GPU specifically in DDA mode.
+type DdaDetails struct {
+	// READ-ONLY; It is a resource pool on each server containing the clustered GPU resources.
+	DdaPool *string
+
+	// READ-ONLY; The workload to which this GPU is assigned.
+	WorkloadDetail *WorkloadDetails
+}
+
 // DefaultExtensionDetails - Properties for a particular default extension category.
 type DefaultExtensionDetails struct {
 	// READ-ONLY; Default extension category
@@ -685,6 +1131,24 @@ func (d *DeleteVolumeJobProperties) GetEdgeMachineDiskPrivilegedJobProperties() 
 	}
 }
 
+// DeploymentCapacityPolicy - Day Zero capacity placement policy supplied via Deployment Settings. Mirrors the
+// patchable shape of AppliedCapacityPolicy so the values can be plumbed into the
+// Capacity Settings singleton at cluster creation time.
+type DeploymentCapacityPolicy struct {
+	// Cluster-wide CPU overcommit ratio used to calculate effective vCPU capacity.
+	CPUOvercommitRatio *float32
+
+	// Number of failure domains to reserve for n+1/n+2 style placement planning.
+	FailureDomainReservationCount *int32
+
+	// Explicit node names held back from placement for upgrade or maintenance.
+	ReservedNodes []*string
+
+	// Cluster-wide system reservation ratio that holds back a fraction of effective
+	// capacity for platform and system overhead. Default: 0.05.
+	SystemReservationRatio *float32
+}
+
 // DeploymentCluster - AzureStackHCI Cluster deployment properties.
 type DeploymentCluster struct {
 	// For Azure blob service endpoint type, select either Default or Custom domain. If you selected **Custom domain, enter the
@@ -699,6 +1163,15 @@ type DeploymentCluster struct {
 
 	// The cluster name provided when preparing Active Directory.
 	Name *string
+
+	// Indicates the cluster's cloud witness authenticates using each node's managed identity (MSI) instead of a storage account
+	// access key. Set by the resource provider from the Validated Solution Recipe; read by the device to configure the witness
+	// in identity (passwordless) mode.
+	UseManagedIdentityForWitness *bool
+
+	// Witness volume LUN ID (e.g. PURE1234567890ABCDEF). Required when witnessType is ClusterWitnessDisk. Minimum LUN size is
+	// 1 GB.
+	WitnessLunID *string
 
 	// Specify the fileshare path for the local witness for your Azure Stack HCI cluster.
 	WitnessPath *string
@@ -1680,6 +2153,142 @@ type EdgeMachineDiskProperties struct {
 	ReportedProperties *DiskReportedProperties
 }
 
+// EdgeMachineGPU - Details of a particular GPU in an EdgeMachine.
+type EdgeMachineGPU struct {
+	// The resource-specific properties for this resource.
+	Properties *EdgeMachineGpuProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// EdgeMachineGPUJob - Details of a GPU Job on an Edge Machine GPU.
+type EdgeMachineGPUJob struct {
+	// The resource-specific properties for this resource.
+	Properties EdgeMachineGPUJobPropertiesClassification
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// EdgeMachineGPUJobProperties - EdgeMachine GPU Job properties
+type EdgeMachineGPUJobProperties struct {
+	// REQUIRED; Type of GPU job to be performed.
+	JobType *EdgeMachineGPUJobType
+
+	// Deployment mode for the GPU job.
+	DeploymentMode *DeploymentMode
+
+	// READ-ONLY; The UTC date and time at which the job completed.
+	EndTimeUTC *time.Time
+
+	// READ-ONLY; Error details.
+	Error *ErrorDetail
+
+	// READ-ONLY; The ID of the GPU on which the job is to be performed.
+	GpuID *string
+
+	// READ-ONLY; Unique, immutable job id.
+	JobID *string
+
+	// READ-ONLY; Job provisioning state
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Reported properties specific to the GPU job.
+	ReportedProperties *JobReportedProperties
+
+	// READ-ONLY; The UTC date and time at which the job started.
+	StartTimeUTC *time.Time
+
+	// READ-ONLY; Status of GPU job.
+	Status *JobStatus
+}
+
+// GetEdgeMachineGPUJobProperties implements the EdgeMachineGPUJobPropertiesClassification interface for type EdgeMachineGPUJobProperties.
+func (e *EdgeMachineGPUJobProperties) GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties {
+	return e
+}
+
+// EdgeMachineGpuJobListResult - The response of a EdgeMachineGpuJob list operation.
+type EdgeMachineGpuJobListResult struct {
+	// REQUIRED; The EdgeMachineGpuJob items on this page
+	Value []*EdgeMachineGPUJob
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// EdgeMachineGpuProperties - GPU resource properties
+type EdgeMachineGpuProperties struct {
+	// READ-ONLY; The type of the accelerator.
+	AcceleratorType *string
+
+	// READ-ONLY; Indicates whether the GPU is assignable.
+	Assignable *bool
+
+	// READ-ONLY; This is the assignment status of the GPU.
+	AssignmentStatus *string
+
+	// READ-ONLY; Details of the workload using DDA mode.
+	DdaDetails *DdaDetails
+
+	// READ-ONLY; Represents the instance Id of the GPU.
+	GpuID *string
+
+	// READ-ONLY; Specified by admin whether this GPU can be used as DDA, GPU-P with LM. Can only be updated when the GPU is not
+	// attached to any VM.
+	GpuMode *GPUMode
+
+	// READ-ONLY; This is the host driver for the host on which GPU is assigned, only for DDA
+	HostDriverVersion *string
+
+	// READ-ONLY; The vendor of the GPU.
+	Manufacturer *string
+
+	// READ-ONLY; The memory model of the GPU. Possible values are 'Dedicated VRAM', 'Unified (Shared System Memory)', and 'Unified
+	// (SoC LPDDR)'.
+	MemoryModel *string
+
+	// READ-ONLY; The model of the GPU.
+	Model *string
+
+	// READ-ONLY; Details of the GPU specifically in GPU-P mode.
+	PartitionDetails *GpuPartitionDetails
+
+	// READ-ONLY; Indicates whether the GPU is partitionable.
+	Partitionable *bool
+
+	// READ-ONLY; The PCI location of the GPU.
+	PciLocation *string
+
+	// READ-ONLY; The provisioning state of the GPU.
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The status of the GPU.
+	Status *string
+
+	// READ-ONLY; The total memory of the GPU in bytes.
+	TotalMemoryInBytes *string
+}
+
 // EdgeMachineHostNetwork - HostNetwork configuration reported for the edge machine.
 type EdgeMachineHostNetwork struct {
 	// READ-ONLY; Optional parameter required only for 3 Nodes Switchless deployments. This allows users to specify IPs and Mask
@@ -2143,6 +2752,9 @@ type EdgeMachineRemoteSupportNodeSettings struct {
 
 // EdgeMachineReportedProperties - Reported properties for edge machine.
 type EdgeMachineReportedProperties struct {
+	// READ-ONLY; CVM (Confidential VM) support details for the edge machine.
+	ConfidentialVMProfile *ConfidentialVMProfile
+
 	// READ-ONLY; Extension details for edge machine.
 	ExtensionProfile *ExtensionProfile
 
@@ -2578,6 +3190,97 @@ func (f *ForcePushNetworkAdapterJobProperties) GetEdgeMachineNetworkAdapterJobPr
 	}
 }
 
+// GPUList - List of GPUs in Edge Machine.
+type GPUList struct {
+	// REQUIRED; The EdgeMachineGpu items on this page
+	Value []*EdgeMachineGPU
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// GpuCreatePartitionJobProperties - Properties for creating GPU partitions for virtualization and workload isolation.
+type GpuCreatePartitionJobProperties struct {
+	// CONSTANT; ClusterJob Type to support polymorphic resource.
+	// Field has constant value HciJobTypeGPUCreatePartition, any specified value is ignored.
+	JobType *HciJobType
+
+	// REQUIRED; Number of partitions to be created on the GPU.
+	PartitionCount *int32
+
+	// Deployment mode to trigger job.
+	DeploymentMode *DeploymentMode
+
+	// READ-ONLY; The UTC date and time at which the job completed.
+	EndTimeUTC *time.Time
+
+	// READ-ONLY; Unique, immutable job id.
+	JobID *string
+
+	// READ-ONLY; Job provisioning state
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Reported properties for job
+	ReportedProperties *JobReportedProperties
+
+	// READ-ONLY; The UTC date and time at which the job started.
+	StartTimeUTC *time.Time
+
+	// READ-ONLY; Status of Cluster job.
+	Status *JobStatus
+}
+
+// GetClusterJobProperties implements the ClusterJobPropertiesClassification interface for type GpuCreatePartitionJobProperties.
+func (g *GpuCreatePartitionJobProperties) GetClusterJobProperties() *ClusterJobProperties {
+	return &ClusterJobProperties{
+		DeploymentMode:     g.DeploymentMode,
+		EndTimeUTC:         g.EndTimeUTC,
+		JobID:              g.JobID,
+		JobType:            g.JobType,
+		ProvisioningState:  g.ProvisioningState,
+		ReportedProperties: g.ReportedProperties,
+		StartTimeUTC:       g.StartTimeUTC,
+		Status:             g.Status,
+	}
+}
+
+// GpuPartitionDetails - Represents the details of the GPU specifically in GPU-P mode.
+type GpuPartitionDetails struct {
+	// The name used by Hyper-V commandlets for GPU partitioning
+	PartitionableGpuName *string
+
+	// READ-ONLY; This is the count of assigned partitions.
+	AssignedPartitions *int32
+
+	// READ-ONLY; It is the available processing power to decode video.
+	AvailableDecode *string
+
+	// READ-ONLY; It is the available processing power to encode video.
+	AvailableEncode *string
+
+	// READ-ONLY; The number of available partitions.
+	AvailablePartitions *int32
+
+	// READ-ONLY; It is a high-speed memory which drivers allow the GPU to borrow from system memory.
+	AvailableVram *string
+
+	// READ-ONLY; Reported partition size in MB (default: 0 for DDA) For e.g. 2, 4, etc.
+	PartitionSizeMb *string
+
+	// READ-ONLY; partition details to which GPU is assigned.
+	Partitions []*PartitionDetails
+
+	// READ-ONLY; This is the count of total partitions.
+	TotalPartitions *int32
+
+	// READ-ONLY; VRAM (Video Random-Access Memory) is the total RAM that is plugged into your GPU and acts as temporary storage
+	// for data related to graphics rendering.
+	TotalVram *string
+
+	// READ-ONLY; IA set of valid partition counts that's predefined to configure.
+	ValidPartitionCount []*string
+}
+
 // HardwareProfile - Hardware profile for the machine
 type HardwareProfile struct {
 	// READ-ONLY; CPU architecture of the machine, for example amd64 or arm64.
@@ -2588,6 +3291,9 @@ type HardwareProfile struct {
 
 	// READ-ONLY; Number of cpu sockets in the machine
 	CPUSockets *int64
+
+	// READ-ONLY; Number of logical (SMT/hyper-threaded) cores in the machine, synchronized from Arc Machine DetectedProperties.
+	LogicalCoreCount *int64
 
 	// READ-ONLY; manufacturer info of the machine
 	Manufacturer *string
@@ -2700,6 +3406,96 @@ func (h *HciCollectLogJobProperties) GetHciEdgeDeviceJobProperties() *HciEdgeDev
 		ProvisioningState: h.ProvisioningState,
 		StartTimeUTC:      h.StartTimeUTC,
 		Status:            h.Status,
+	}
+}
+
+// HciConfigureCvmJobProperties - Defines the customer's intent for updating confidential VM properties
+type HciConfigureCvmJobProperties struct {
+	// REQUIRED; Defines the customer's intent for updating confidential VM properties
+	ConfidentialVMIntent *ConfidentialVMIntent
+
+	// CONSTANT; ClusterJob Type to support polymorphic resource.
+	// Field has constant value HciJobTypeConfigureCVM, any specified value is ignored.
+	JobType *HciJobType
+
+	// Deployment mode to trigger job.
+	DeploymentMode *DeploymentMode
+
+	// READ-ONLY; The UTC date and time at which the job completed.
+	EndTimeUTC *time.Time
+
+	// READ-ONLY; Unique, immutable job id.
+	JobID *string
+
+	// READ-ONLY; Job provisioning state
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Reported properties for job
+	ReportedProperties *JobReportedProperties
+
+	// READ-ONLY; The UTC date and time at which the job started.
+	StartTimeUTC *time.Time
+
+	// READ-ONLY; Status of Cluster job.
+	Status *JobStatus
+}
+
+// GetClusterJobProperties implements the ClusterJobPropertiesClassification interface for type HciConfigureCvmJobProperties.
+func (h *HciConfigureCvmJobProperties) GetClusterJobProperties() *ClusterJobProperties {
+	return &ClusterJobProperties{
+		DeploymentMode:     h.DeploymentMode,
+		EndTimeUTC:         h.EndTimeUTC,
+		JobID:              h.JobID,
+		JobType:            h.JobType,
+		ProvisioningState:  h.ProvisioningState,
+		ReportedProperties: h.ReportedProperties,
+		StartTimeUTC:       h.StartTimeUTC,
+		Status:             h.Status,
+	}
+}
+
+// HciConfigureLocalAvailabilityZoneJobProperties - Properties for configuring local availability zones in the cluster.
+type HciConfigureLocalAvailabilityZoneJobProperties struct {
+	// CONSTANT; ClusterJob Type to support polymorphic resource.
+	// Field has constant value HciJobTypeConfigureLocalAvailabilityZone, any specified value is ignored.
+	JobType *HciJobType
+
+	// REQUIRED; Configuration for local availability zones including naming prefix and zone-to-node mappings.
+	LocalAvailabilityZoneConfiguration *LocalAvailabilityZoneConfiguration
+
+	// Deployment mode to trigger job.
+	DeploymentMode *DeploymentMode
+
+	// READ-ONLY; The UTC date and time at which the job completed.
+	EndTimeUTC *time.Time
+
+	// READ-ONLY; Unique, immutable job id.
+	JobID *string
+
+	// READ-ONLY; Job provisioning state
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; Reported properties for job
+	ReportedProperties *JobReportedProperties
+
+	// READ-ONLY; The UTC date and time at which the job started.
+	StartTimeUTC *time.Time
+
+	// READ-ONLY; Status of Cluster job.
+	Status *JobStatus
+}
+
+// GetClusterJobProperties implements the ClusterJobPropertiesClassification interface for type HciConfigureLocalAvailabilityZoneJobProperties.
+func (h *HciConfigureLocalAvailabilityZoneJobProperties) GetClusterJobProperties() *ClusterJobProperties {
+	return &ClusterJobProperties{
+		DeploymentMode:     h.DeploymentMode,
+		EndTimeUTC:         h.EndTimeUTC,
+		JobID:              h.JobID,
+		JobType:            h.JobType,
+		ProvisioningState:  h.ProvisioningState,
+		ReportedProperties: h.ReportedProperties,
+		StartTimeUTC:       h.StartTimeUTC,
+		Status:             h.Status,
 	}
 }
 
@@ -3187,6 +3983,9 @@ func (h *HciRepairServerJobProperties) GetClusterJobProperties() *ClusterJobProp
 
 // HciReportedProperties - The device Configuration for HCI device.
 type HciReportedProperties struct {
+	// READ-ONLY; CVM support details for edge device.
+	ConfidentialVMProfile *ConfidentialVMProfile
+
 	// READ-ONLY; edge device state.
 	DeviceState *DeviceState
 
@@ -3225,6 +4024,15 @@ type HciStorageProfile struct {
 type HciValidationFailureDetail struct {
 	// READ-ONLY; Exception details while installing extension.
 	Exception *string
+}
+
+// IGVMStatusDetail - Provides component-level status information related to IGVM enablement on the device.
+type IGVMStatusDetail struct {
+	// READ-ONLY; A machine-readable status code indicating the result or condition of a specific IGVM-related check or operation.
+	Code *string
+
+	// READ-ONLY; A human-readable message providing context or explanation for the associated status code.
+	Message *string
 }
 
 // IPAddressRange - IP address range configuration.
@@ -3414,6 +4222,24 @@ type LifecycleStatus struct {
 	Stage *string
 }
 
+// LocalAvailabilityZoneConfiguration - Configuration for local availability zones, including the naming prefix and zone-to-node
+// mappings.
+type LocalAvailabilityZoneConfiguration struct {
+	// REQUIRED; Naming prefix used to generate local availability zone names (Prefix1..PrefixN).
+	Prefix *string
+
+	// REQUIRED; Array of zone-to-node mappings. Each entry specifies the nodes belonging to one local availability zone. Maximum
+	// 8 zones allowed. Each zone must contain at least one node. Every cluster node must be assigned to exactly one zone.
+	Zones []*LocalAvailabilityZoneEntry
+}
+
+// LocalAvailabilityZoneEntry - A single local availability zone entry containing the list of nodes belonging to it.
+type LocalAvailabilityZoneEntry struct {
+	// REQUIRED; List of node names assigned to this local availability zone. All cluster nodes must appear exactly once across
+	// all zone entries.
+	Nodes []*string
+}
+
 // LocalAvailabilityZones - Local Availability Zone information for HCI cluster
 type LocalAvailabilityZones struct {
 	// Local Availability Zone name for HCI cluster
@@ -3527,6 +4353,90 @@ type LogCollectionSession struct {
 
 	// READ-ONLY; Duration of logs collected
 	TimeCollected *time.Time
+}
+
+// MachineCPUCapacity - Node-local CPU capacity values used for fit-aware placement. CPU overcommit
+// remains a cluster-level policy and is not exposed per machine; effective vCPU
+// values here already reflect that policy.
+type MachineCPUCapacity struct {
+	// READ-ONLY; Node-local vCPU available for placement after system reserve, workload allocation,
+	// and policy reservation. Upper-layer systems should use this value with memory and
+	// other constraints to evaluate VM fit.
+	AvailableVirtualCPU *int32
+
+	// READ-ONLY; Node-local vCPU supply after applying the cluster-level CPU overcommit policy.
+	EffectiveVirtualCPUCapacity *int32
+
+	// READ-ONLY; Logical CPU core count on the machine.
+	LogicalCoreCount *int32
+
+	// READ-ONLY; Physical CPU core count on the machine.
+	PhysicalCoreCount *int32
+
+	// READ-ONLY; vCPU withheld from this machine because the node or its failure domain is reserved.
+	PolicyReservedVirtualCPU *int32
+
+	// READ-ONLY; Processor package count on the machine.
+	ProcessorCount *int32
+
+	// READ-ONLY; CPU socket count on the machine.
+	SocketCount *int32
+
+	// READ-ONLY; Service-computed vCPU-equivalent host and platform reserve on this machine. The
+	// initial implementation may compute this as a percentage of the machine's effective
+	// vCPU capacity; later implementations can replace the rule with CPU model-aware
+	// calculation while preserving this field.
+	SystemReservedVirtualCPU *int32
+
+	// READ-ONLY; vCPU already allocated to workloads on this machine.
+	WorkloadAllocatedVirtualCPU *int32
+}
+
+// MachineGpuCapacity - Node-local GPU capacity values used for placement. Per-GPU details remain available
+// through the EdgeMachineGpu resource tree under each machine.
+type MachineGpuCapacity struct {
+	// READ-ONLY; Count of GPUs on this machine where properties.assignable is true.
+	AssignableGpuCount *int32
+
+	// READ-ONLY; Count of GPUs on this machine assigned in DDA mode or otherwise consumed by workloads.
+	ConsumedGpuCount *int32
+
+	// READ-ONLY; Sum of GPU-P partitionDetails.assignedPartitions across GPUs on this machine in
+	// partitioned mode.
+	ConsumedPartitionCount *int32
+
+	// READ-ONLY; GPU-P partitions available for placement on this machine after assignments and
+	// reservation policy.
+	EffectiveAvailablePartitionCount *int32
+
+	// READ-ONLY; GPU capacity on this machine grouped by type, mode, and partition size.
+	Groups []*CapacityGpuGroup
+
+	// READ-ONLY; Total GPUs on this machine.
+	TotalGpuCount *int32
+
+	// READ-ONLY; Sum of GPU-P partitionDetails.totalPartitions across GPUs on this machine in
+	// partitioned mode.
+	TotalPartitionCount *int32
+}
+
+// MachineMemoryCapacity - Node-local memory capacity values used for fit-aware placement.
+type MachineMemoryCapacity struct {
+	// READ-ONLY; Node-local memory available for placement after system reserve, workload allocation,
+	// and policy reservation.
+	AvailableBytes *int64
+
+	// READ-ONLY; Memory withheld from this machine because the node or its failure domain is reserved.
+	PolicyReservedBytes *int64
+
+	// READ-ONLY; Memory withheld for host OS and Azure Local platform services on this machine.
+	SystemReservedBytes *int64
+
+	// READ-ONLY; Total memory on the machine, in bytes.
+	TotalBytes *int64
+
+	// READ-ONLY; Memory allocated to workloads on this machine.
+	WorkloadAllocatedBytes *int64
 }
 
 // ManagedServiceIdentity - Managed service identity (system assigned and/or user assigned identities)
@@ -3968,6 +4878,13 @@ type OperationListResult struct {
 
 // OptionalServices - The OptionalServices of AzureStackHCI Cluster.
 type OptionalServices struct {
+	// Optional Day Zero capacity policy used to seed the cluster's Capacity Settings
+	// singleton during deployment. When omitted, the service uses its own defaults.
+	CapacityPolicy *DeploymentCapacityPolicy
+
+	// Captures the customer's intent to enable or disable Confidential VM (CVM) support on the AzureStackHCI Cluster.
+	ConfidentialVMIntent *ConfidentialVMIntent
+
 	// The name of custom location.
 	CustomLocation *string
 }
@@ -4126,6 +5043,27 @@ type PackageVersionInfo struct {
 
 	// Package version
 	Version *string
+}
+
+// PartitionDetails - Represents the GPU partition details
+type PartitionDetails struct {
+	// READ-ONLY; The current decode that is used by the partition
+	CurrentDecode *string
+
+	// READ-ONLY; The current encode that is used by the partition
+	CurrentEncode *string
+
+	// READ-ONLY; The current vRAM that is used by the partition
+	CurrentVram *string
+
+	// READ-ONLY; The partition number that is being used by the workload
+	PartitionID *int32
+
+	// READ-ONLY; Unique identifier for the partition
+	UniqueID *string
+
+	// READ-ONLY; The workload to which this partition is assigned.
+	WorkloadDetail *WorkloadDetails
 }
 
 type PasswordCredential struct {
@@ -4499,6 +5437,38 @@ type RepairServerJobServerDetails struct {
 
 	// REQUIRED; Azure resource id of Arc machine part of cluster for which job will be triggered.
 	ServerResourceID *string
+}
+
+// ReportedCapacitySnapshot - Aggregate, placement-oriented capacity snapshot reported by the cluster. All
+// properties are read-only and reflect the latest service-collated view.
+type ReportedCapacitySnapshot struct {
+	// READ-ONLY; CPU capacity summary including P-core, L-core, policy-adjusted vCPU, and consumption.
+	CPU *CapacityCPUSnapshot
+
+	// READ-ONLY; GPU capacity summary including device, mode, partition, and assignment data.
+	Gpu *CapacityGpuSnapshot
+
+	// READ-ONLY; Last time the aggregate snapshot was updated.
+	LastUpdated *time.Time
+
+	// READ-ONLY; Per-machine capacity breakdown for cluster nodes. Upper-layer placement systems
+	// should use this list, with workload-specific constraints, to evaluate VM fit.
+	Machines []*CapacityMachineSnapshot
+
+	// READ-ONLY; Memory capacity summary including supply, allocation, and policy reservation.
+	Memory *CapacityMemorySnapshot
+
+	// READ-ONLY; Workload networking capacity summary covering workload logical networks and
+	// static IP address pools. Infrastructure logical networks are excluded.
+	Networking *CapacityNetworkingSnapshot
+
+	// READ-ONLY; Storage capacity aggregated from eligible user Cluster Volume resources.
+	// Infrastructure volumes are excluded.
+	Storage *CapacityStorageSnapshot
+
+	// READ-ONLY; Placement-relevant workload allocation records collated from EdgeMachine
+	// workload inventory across the cluster.
+	Workloads []*CapacityWorkloadConsumption
 }
 
 // SKU - Sku details.
@@ -4898,6 +5868,9 @@ type StorageInitiator struct {
 
 // StorageProfile of edge machine.
 type StorageProfile struct {
+	// READ-ONLY; Local availability zone name assigned to this edge machine after a ConfigureLocalAvailabilityZone job succeeds.
+	LocalAvailabilityZoneName *string
+
 	// READ-ONLY; Number of storage disks in the device with $CanPool as true.
 	PoolableDisksCount *int64
 }
@@ -5653,4 +6626,22 @@ type WifiSecret struct {
 
 	// Type of the WiFi secret.
 	SecretType *WifiSecretType
+}
+
+// WorkloadDetails - Represents the details of a workload.
+type WorkloadDetails struct {
+	// READ-ONLY; This is the unique instance path for a workload using GPU-P.
+	SlotLocation *string
+
+	// READ-ONLY; workload Id to which GPU is assigned.
+	WorkloadID *string
+
+	// READ-ONLY; This gives information about workload name (VM/AKS) specifically the VM Name or AKS Name.
+	WorkloadName *string
+
+	// READ-ONLY; This gives information about workload status, running or down.
+	WorkloadStatus *string
+
+	// READ-ONLY; This tells if workload is VM, AKS, etc.
+	WorkloadType *string
 }

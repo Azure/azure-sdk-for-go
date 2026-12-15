@@ -5,7 +5,7 @@
 package armazurestackhci
 
 const (
-	version20261001 string = "2026-10-01"
+	version20270101 string = "2027-01-01"
 )
 
 // AccessLevel - Remote Support Access Level
@@ -216,6 +216,88 @@ func PossibleAvailabilityTypeValues() []AvailabilityType {
 	}
 }
 
+// CapacityMachineConnectivityStatus - Connectivity status reported by Arc for a cluster machine.
+type CapacityMachineConnectivityStatus string
+
+const (
+	// CapacityMachineConnectivityStatusConnected - The machine is connected to Arc.
+	CapacityMachineConnectivityStatusConnected CapacityMachineConnectivityStatus = "Connected"
+	// CapacityMachineConnectivityStatusDisconnected - The machine is disconnected from Arc.
+	CapacityMachineConnectivityStatusDisconnected CapacityMachineConnectivityStatus = "Disconnected"
+	// CapacityMachineConnectivityStatusExpired - The machine has expired Arc credentials.
+	CapacityMachineConnectivityStatusExpired CapacityMachineConnectivityStatus = "Expired"
+	// CapacityMachineConnectivityStatusUnknown - The connectivity status is unknown.
+	CapacityMachineConnectivityStatusUnknown CapacityMachineConnectivityStatus = "Unknown"
+)
+
+// PossibleCapacityMachineConnectivityStatusValues returns the possible values for the CapacityMachineConnectivityStatus const type.
+func PossibleCapacityMachineConnectivityStatusValues() []CapacityMachineConnectivityStatus {
+	return []CapacityMachineConnectivityStatus{
+		CapacityMachineConnectivityStatusConnected,
+		CapacityMachineConnectivityStatusDisconnected,
+		CapacityMachineConnectivityStatusExpired,
+		CapacityMachineConnectivityStatusUnknown,
+	}
+}
+
+// CapacityMachineState - Cluster-perspective state of a machine for capacity and placement.
+type CapacityMachineState string
+
+const (
+	// CapacityMachineStateActive - The machine is an active placement target.
+	CapacityMachineStateActive CapacityMachineState = "Active"
+	// CapacityMachineStateDraining - The machine is being drained for maintenance or upgrade.
+	CapacityMachineStateDraining CapacityMachineState = "Draining"
+	// CapacityMachineStateExcluded - The machine is excluded from placement for another reason.
+	CapacityMachineStateExcluded CapacityMachineState = "Excluded"
+	// CapacityMachineStateMaintenance - The machine is in maintenance and not a placement target.
+	CapacityMachineStateMaintenance CapacityMachineState = "Maintenance"
+	// CapacityMachineStateReserved - The machine is explicitly reserved (for example, listed in appliedPolicy.reservedNodes).
+	CapacityMachineStateReserved CapacityMachineState = "Reserved"
+	// CapacityMachineStateUnknown - The machine is in an unknown state.
+	CapacityMachineStateUnknown CapacityMachineState = "Unknown"
+)
+
+// PossibleCapacityMachineStateValues returns the possible values for the CapacityMachineState const type.
+func PossibleCapacityMachineStateValues() []CapacityMachineState {
+	return []CapacityMachineState{
+		CapacityMachineStateActive,
+		CapacityMachineStateDraining,
+		CapacityMachineStateExcluded,
+		CapacityMachineStateMaintenance,
+		CapacityMachineStateReserved,
+		CapacityMachineStateUnknown,
+	}
+}
+
+// ClusterNodeState - Failover cluster membership state of a node, as reported by the cluster agent. Mirrors the Windows failover
+// cluster node state.
+type ClusterNodeState string
+
+const (
+	// ClusterNodeStateNodeDown - The node is down and not participating in the cluster.
+	ClusterNodeStateNodeDown ClusterNodeState = "NodeDown"
+	// ClusterNodeStateNodeJoining - The node is in the process of joining the cluster.
+	ClusterNodeStateNodeJoining ClusterNodeState = "NodeJoining"
+	// ClusterNodeStateNodePaused - The node is paused and is not hosting workloads.
+	ClusterNodeStateNodePaused ClusterNodeState = "NodePaused"
+	// ClusterNodeStateNodeUp - The node is up and participating in the cluster.
+	ClusterNodeStateNodeUp ClusterNodeState = "NodeUp"
+	// ClusterNodeStateUnknown - The cluster agent did not report a state, or reported a state that is not recognized by the service.
+	ClusterNodeStateUnknown ClusterNodeState = "Unknown"
+)
+
+// PossibleClusterNodeStateValues returns the possible values for the ClusterNodeState const type.
+func PossibleClusterNodeStateValues() []ClusterNodeState {
+	return []ClusterNodeState{
+		ClusterNodeStateNodeDown,
+		ClusterNodeStateNodeJoining,
+		ClusterNodeStateNodePaused,
+		ClusterNodeStateNodeUp,
+		ClusterNodeStateUnknown,
+	}
+}
+
 // ClusterNodeType - Specifies the type of hardware vendor for all nodes in the cluster. Indicates whether the nodes are provided
 // by Microsoft or a third-party vendor.
 type ClusterNodeType string
@@ -290,6 +372,46 @@ func PossibleComplianceStatusValues() []ComplianceStatus {
 		ComplianceStatusCompliant,
 		ComplianceStatusNonCompliant,
 		ComplianceStatusPending,
+	}
+}
+
+// ConfidentialVMIntent - Captures the customer's intent to enable or disable Confidential Virtual Machine (CVM) support on
+// the cluster, either during initial deployment (Day-0) or at a later stage (Day-N).
+type ConfidentialVMIntent string
+
+const (
+	// ConfidentialVMIntentDisable - Indicates that the customer intends to disable CVM support on the cluster.
+	ConfidentialVMIntentDisable ConfidentialVMIntent = "Disable"
+	// ConfidentialVMIntentEnable - Indicates that the customer intends to enable CVM support on the cluster.
+	ConfidentialVMIntentEnable ConfidentialVMIntent = "Enable"
+)
+
+// PossibleConfidentialVMIntentValues returns the possible values for the ConfidentialVMIntent const type.
+func PossibleConfidentialVMIntentValues() []ConfidentialVMIntent {
+	return []ConfidentialVMIntent{
+		ConfidentialVMIntentDisable,
+		ConfidentialVMIntentEnable,
+	}
+}
+
+// ConfidentialVMStatus - Captures the current status of Confidential Virtual Machine (CVM) support on the cluster.
+type ConfidentialVMStatus string
+
+const (
+	// ConfidentialVMStatusDisabled - CVM support is disabled. None of the nodes in the cluster are CVM capable.
+	ConfidentialVMStatusDisabled ConfidentialVMStatus = "Disabled"
+	// ConfidentialVMStatusEnabled - CVM support is fully enabled on the cluster. All nodes are CVM capable.
+	ConfidentialVMStatusEnabled ConfidentialVMStatus = "Enabled"
+	// ConfidentialVMStatusPartiallyEnabled - CVM support is partially enabled. At least one node in the cluster is CVM capable.
+	ConfidentialVMStatusPartiallyEnabled ConfidentialVMStatus = "PartiallyEnabled"
+)
+
+// PossibleConfidentialVMStatusValues returns the possible values for the ConfidentialVMStatus const type.
+func PossibleConfidentialVMStatusValues() []ConfidentialVMStatus {
+	return []ConfidentialVMStatus{
+		ConfidentialVMStatusDisabled,
+		ConfidentialVMStatusEnabled,
+		ConfidentialVMStatusPartiallyEnabled,
 	}
 }
 
@@ -738,6 +860,21 @@ func PossibleEdgeMachineConnectivityStatusValues() []EdgeMachineConnectivityStat
 	}
 }
 
+// EdgeMachineGPUJobType - GPU Job Type supported for Edge Machine GPU operations.
+type EdgeMachineGPUJobType string
+
+const (
+	// EdgeMachineGPUJobTypeCreatePartition - Create GPU partitions for virtualization and workload isolation.
+	EdgeMachineGPUJobTypeCreatePartition EdgeMachineGPUJobType = "CreatePartition"
+)
+
+// PossibleEdgeMachineGPUJobTypeValues returns the possible values for the EdgeMachineGPUJobType const type.
+func PossibleEdgeMachineGPUJobTypeValues() []EdgeMachineGPUJobType {
+	return []EdgeMachineGPUJobType{
+		EdgeMachineGPUJobTypeCreatePartition,
+	}
+}
+
 // EdgeMachineJobType - Job Type supported.
 type EdgeMachineJobType string
 
@@ -947,6 +1084,27 @@ func PossibleExtensionManagedByValues() []ExtensionManagedBy {
 	}
 }
 
+// GPUMode - GPU modes supported.
+type GPUMode string
+
+const (
+	// GPUModeDDA - DDA mode.
+	GPUModeDDA GPUMode = "DDA"
+	// GPUModeGPUP - GPU-P mode.
+	GPUModeGPUP GPUMode = "GPUP"
+	// GPUModeUnknown - Unknown mode.
+	GPUModeUnknown GPUMode = "Unknown"
+)
+
+// PossibleGPUModeValues returns the possible values for the GPUMode const type.
+func PossibleGPUModeValues() []GPUMode {
+	return []GPUMode{
+		GPUModeDDA,
+		GPUModeGPUP,
+		GPUModeUnknown,
+	}
+}
+
 // HardwareClass - Hardware class of the cluster.
 type HardwareClass string
 
@@ -992,8 +1150,14 @@ type HciJobType string
 const (
 	// HciJobTypeAddServer - Job to add a server to the cluster.
 	HciJobTypeAddServer HciJobType = "AddServer"
+	// HciJobTypeConfigureCVM - Job to CVM intent for the cluster.
+	HciJobTypeConfigureCVM HciJobType = "ConfigureCVM"
+	// HciJobTypeConfigureLocalAvailabilityZone - Job to configure local availability zones for the cluster.
+	HciJobTypeConfigureLocalAvailabilityZone HciJobType = "ConfigureLocalAvailabilityZone"
 	// HciJobTypeConfigureSdnIntegration - Job to configure SDN (Software Defined Networking) integration for the cluster.
 	HciJobTypeConfigureSdnIntegration HciJobType = "ConfigureSdnIntegration"
+	// HciJobTypeGPUCreatePartition - Job to create GPU partitions for the cluster.
+	HciJobTypeGPUCreatePartition HciJobType = "GpuCreatePartition"
 	// HciJobTypeRepairServer - Job to repair a server in the cluster.
 	HciJobTypeRepairServer HciJobType = "RepairServer"
 )
@@ -1002,7 +1166,10 @@ const (
 func PossibleHciJobTypeValues() []HciJobType {
 	return []HciJobType{
 		HciJobTypeAddServer,
+		HciJobTypeConfigureCVM,
+		HciJobTypeConfigureLocalAvailabilityZone,
 		HciJobTypeConfigureSdnIntegration,
+		HciJobTypeGPUCreatePartition,
 		HciJobTypeRepairServer,
 	}
 }
@@ -1035,6 +1202,27 @@ func PossibleHealthStateValues() []HealthState {
 		HealthStateSuccess,
 		HealthStateUnknown,
 		HealthStateWarning,
+	}
+}
+
+// IGVMStatus - Represents the IGVM support status for the device.
+type IGVMStatus string
+
+const (
+	// IGVMStatusDisabled - IGVM status is disabled, indicating that confidential VM features are not supported on this device.
+	IGVMStatusDisabled IGVMStatus = "Disabled"
+	// IGVMStatusEnabled - IGVM support is enabled, indicating that confidential VM features are available on this device.
+	IGVMStatusEnabled IGVMStatus = "Enabled"
+	// IGVMStatusUnknown - The IGVM status could not be determined due to a query failure or inconsistent system state.
+	IGVMStatusUnknown IGVMStatus = "Unknown"
+)
+
+// PossibleIGVMStatusValues returns the possible values for the IGVMStatus const type.
+func PossibleIGVMStatusValues() []IGVMStatus {
+	return []IGVMStatus{
+		IGVMStatusDisabled,
+		IGVMStatusEnabled,
+		IGVMStatusUnknown,
 	}
 }
 
@@ -1211,6 +1399,8 @@ const (
 	LifecycleOperationStatusInProgress LifecycleOperationStatus = "InProgress"
 	// LifecycleOperationStatusNotStarted - Operation has not started.
 	LifecycleOperationStatusNotStarted LifecycleOperationStatus = "NotStarted"
+	// LifecycleOperationStatusSkipped - Operation was skipped.
+	LifecycleOperationStatusSkipped LifecycleOperationStatus = "Skipped"
 )
 
 // PossibleLifecycleOperationStatusValues returns the possible values for the LifecycleOperationStatus const type.
@@ -1220,6 +1410,7 @@ func PossibleLifecycleOperationStatusValues() []LifecycleOperationStatus {
 		LifecycleOperationStatusFailed,
 		LifecycleOperationStatusInProgress,
 		LifecycleOperationStatusNotStarted,
+		LifecycleOperationStatusSkipped,
 	}
 }
 
@@ -1823,6 +2014,8 @@ const (
 	RemoteSupportProvisioningStateGrantInProgress RemoteSupportProvisioningState = "GrantInProgress"
 	// RemoteSupportProvisioningStateNone - No operation is in progress.
 	RemoteSupportProvisioningStateNone RemoteSupportProvisioningState = "None"
+	// RemoteSupportProvisioningStatePartiallySucceeded - The last operation succeeded on some nodes but failed on others.
+	RemoteSupportProvisioningStatePartiallySucceeded RemoteSupportProvisioningState = "PartiallySucceeded"
 	// RemoteSupportProvisioningStateRevokeInProgress - A Revoke operation is in progress.
 	RemoteSupportProvisioningStateRevokeInProgress RemoteSupportProvisioningState = "RevokeInProgress"
 	// RemoteSupportProvisioningStateSucceeded - The last operation completed successfully.
@@ -1835,6 +2028,7 @@ func PossibleRemoteSupportProvisioningStateValues() []RemoteSupportProvisioningS
 		RemoteSupportProvisioningStateFailed,
 		RemoteSupportProvisioningStateGrantInProgress,
 		RemoteSupportProvisioningStateNone,
+		RemoteSupportProvisioningStatePartiallySucceeded,
 		RemoteSupportProvisioningStateRevokeInProgress,
 		RemoteSupportProvisioningStateSucceeded,
 	}

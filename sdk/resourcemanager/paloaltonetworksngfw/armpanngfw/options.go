@@ -4,6 +4,30 @@
 
 package armpanngfw
 
+// AiGatewayLogSettingsResourcesClientCreateOrUpdateOptions contains the optional parameters for the AiGatewayLogSettingsResourcesClient.CreateOrUpdate
+// method.
+type AiGatewayLogSettingsResourcesClientCreateOrUpdateOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AiGatewayLogSettingsResourcesClientDeleteOptions contains the optional parameters for the AiGatewayLogSettingsResourcesClient.Delete
+// method.
+type AiGatewayLogSettingsResourcesClientDeleteOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AiGatewayLogSettingsResourcesClientGetOptions contains the optional parameters for the AiGatewayLogSettingsResourcesClient.Get
+// method.
+type AiGatewayLogSettingsResourcesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AiGatewayLogSettingsResourcesClientListByFirewallOptions contains the optional parameters for the AiGatewayLogSettingsResourcesClient.NewListByFirewallPager
+// method.
+type AiGatewayLogSettingsResourcesClientListByFirewallOptions struct {
+	// placeholder for future optional parameters
+}
+
 // CertificateObjectGlobalRulestackClientBeginCreateOrUpdateOptions contains the optional parameters for the CertificateObjectGlobalRulestackClient.BeginCreateOrUpdate
 // method.
 type CertificateObjectGlobalRulestackClientBeginCreateOrUpdateOptions struct {
@@ -447,6 +471,17 @@ type LogIngestionSettingsResourcesClientListByFirewallOptions struct {
 	// placeholder for future optional parameters
 }
 
+// MarketplaceOffersClientGetOptions contains the optional parameters for the MarketplaceOffersClient.Get method.
+type MarketplaceOffersClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// MarketplaceOffersClientListBySubscriptionOptions contains the optional parameters for the MarketplaceOffersClient.NewListBySubscriptionPager
+// method.
+type MarketplaceOffersClientListBySubscriptionOptions struct {
+	// placeholder for future optional parameters
+}
+
 // MetricsObjectFirewallClientBeginCreateOrUpdateOptions contains the optional parameters for the MetricsObjectFirewallClient.BeginCreateOrUpdate
 // method.
 type MetricsObjectFirewallClientBeginCreateOrUpdateOptions struct {
@@ -498,6 +533,12 @@ type PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusOptio
 // PaloAltoNetworksCloudngfwOperationsClientListSupportInfoOptions contains the optional parameters for the PaloAltoNetworksCloudngfwOperationsClient.ListSupportInfo
 // method.
 type PaloAltoNetworksCloudngfwOperationsClientListSupportInfoOptions struct {
+	// placeholder for future optional parameters
+}
+
+// PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions contains the optional parameters
+// for the PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager method.
+type PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions struct {
 	// placeholder for future optional parameters
 }
 

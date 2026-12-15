@@ -75,6 +75,220 @@ func (a *AdvSecurityObjectModel) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type AiGatewayConfig.
+func (a AiGatewayConfig) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "fqdnPrefix", a.FqdnPrefix)
+	populate(objectMap, "name", a.Name)
+	populate(objectMap, "port", a.Port)
+	populate(objectMap, "publicIp", a.PublicIP)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type AiGatewayConfig.
+func (a *AiGatewayConfig) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "fqdnPrefix":
+			err = unpopulate(val, "FqdnPrefix", &a.FqdnPrefix)
+			delete(rawMsg, key)
+		case "name":
+			err = unpopulate(val, "Name", &a.Name)
+			delete(rawMsg, key)
+		case "port":
+			err = unpopulate(val, "Port", &a.Port)
+			delete(rawMsg, key)
+		case "publicIp":
+			err = unpopulate(val, "PublicIP", &a.PublicIP)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type AiGatewayConfigUpdate.
+func (a AiGatewayConfigUpdate) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "fqdnPrefix", a.FqdnPrefix)
+	populate(objectMap, "name", a.Name)
+	populate(objectMap, "port", a.Port)
+	populate(objectMap, "publicIp", a.PublicIP)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type AiGatewayConfigUpdate.
+func (a *AiGatewayConfigUpdate) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "fqdnPrefix":
+			err = unpopulate(val, "FqdnPrefix", &a.FqdnPrefix)
+			delete(rawMsg, key)
+		case "name":
+			err = unpopulate(val, "Name", &a.Name)
+			delete(rawMsg, key)
+		case "port":
+			err = unpopulate(val, "Port", &a.Port)
+			delete(rawMsg, key)
+		case "publicIp":
+			err = unpopulate(val, "PublicIP", &a.PublicIP)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type AiGatewayLogSettingsProperties.
+func (a AiGatewayLogSettingsProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "storageAccount", a.StorageAccount)
+	populate(objectMap, "targetType", a.TargetType)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type AiGatewayLogSettingsProperties.
+func (a *AiGatewayLogSettingsProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "storageAccount":
+			err = unpopulate(val, "StorageAccount", &a.StorageAccount)
+			delete(rawMsg, key)
+		case "targetType":
+			err = unpopulate(val, "TargetType", &a.TargetType)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type AiGatewayLogSettingsResource.
+func (a AiGatewayLogSettingsResource) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "id", a.ID)
+	populate(objectMap, "name", a.Name)
+	populate(objectMap, "properties", a.Properties)
+	populate(objectMap, "systemData", a.SystemData)
+	populate(objectMap, "type", a.Type)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type AiGatewayLogSettingsResource.
+func (a *AiGatewayLogSettingsResource) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "id":
+			err = unpopulate(val, "ID", &a.ID)
+			delete(rawMsg, key)
+		case "name":
+			err = unpopulate(val, "Name", &a.Name)
+			delete(rawMsg, key)
+		case "properties":
+			err = unpopulate(val, "Properties", &a.Properties)
+			delete(rawMsg, key)
+		case "systemData":
+			err = unpopulate(val, "SystemData", &a.SystemData)
+			delete(rawMsg, key)
+		case "type":
+			err = unpopulate(val, "Type", &a.Type)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type AiGatewayLogSettingsResourceListResult.
+func (a AiGatewayLogSettingsResourceListResult) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nextLink", a.NextLink)
+	populate(objectMap, "value", a.Value)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type AiGatewayLogSettingsResourceListResult.
+func (a *AiGatewayLogSettingsResourceListResult) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nextLink":
+			err = unpopulate(val, "NextLink", &a.NextLink)
+			delete(rawMsg, key)
+		case "value":
+			err = unpopulate(val, "Value", &a.Value)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type AiGatewayLogStorageAccount.
+func (a AiGatewayLogStorageAccount) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "armId", a.ArmID)
+	populate(objectMap, "containerName", a.ContainerName)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type AiGatewayLogStorageAccount.
+func (a *AiGatewayLogStorageAccount) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "armId":
+			err = unpopulate(val, "ArmID", &a.ArmID)
+			delete(rawMsg, key)
+		case "containerName":
+			err = unpopulate(val, "ContainerName", &a.ContainerName)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type AppSeenData.
 func (a AppSeenData) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -935,8 +1149,10 @@ func (e *EventHub) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type FirewallDeploymentProperties.
 func (f FirewallDeploymentProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "aigwConfig", f.AigwConfig)
 	populate(objectMap, "associatedRulestack", f.AssociatedRulestack)
 	populate(objectMap, "dnsSettings", f.DNSSettings)
+	populate(objectMap, "firewallMode", f.FirewallMode)
 	populate(objectMap, "firewallSku", f.FirewallSKU)
 	populate(objectMap, "frontEndSettings", f.FrontEndSettings)
 	populate(objectMap, "isPanoramaManaged", f.IsPanoramaManaged)
@@ -947,6 +1163,7 @@ func (f FirewallDeploymentProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "panoramaConfig", f.PanoramaConfig)
 	populate(objectMap, "planData", f.PlanData)
 	populate(objectMap, "provisioningState", f.ProvisioningState)
+	populate(objectMap, "sessionDrainTimeoutInMinutes", f.SessionDrainTimeoutInMinutes)
 	populate(objectMap, "strataCloudManagerConfig", f.StrataCloudManagerConfig)
 	return json.Marshal(objectMap)
 }
@@ -960,11 +1177,17 @@ func (f *FirewallDeploymentProperties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "aigwConfig":
+			err = unpopulate(val, "AigwConfig", &f.AigwConfig)
+			delete(rawMsg, key)
 		case "associatedRulestack":
 			err = unpopulate(val, "AssociatedRulestack", &f.AssociatedRulestack)
 			delete(rawMsg, key)
 		case "dnsSettings":
 			err = unpopulate(val, "DNSSettings", &f.DNSSettings)
+			delete(rawMsg, key)
+		case "firewallMode":
+			err = unpopulate(val, "FirewallMode", &f.FirewallMode)
 			delete(rawMsg, key)
 		case "firewallSku":
 			err = unpopulate(val, "FirewallSKU", &f.FirewallSKU)
@@ -995,6 +1218,9 @@ func (f *FirewallDeploymentProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "provisioningState":
 			err = unpopulate(val, "ProvisioningState", &f.ProvisioningState)
+			delete(rawMsg, key)
+		case "sessionDrainTimeoutInMinutes":
+			err = unpopulate(val, "SessionDrainTimeoutInMinutes", &f.SessionDrainTimeoutInMinutes)
 			delete(rawMsg, key)
 		case "strataCloudManagerConfig":
 			err = unpopulate(val, "StrataCloudManagerConfig", &f.StrataCloudManagerConfig)
@@ -1131,6 +1357,7 @@ func (f *FirewallResourceUpdate) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type FirewallResourceUpdateProperties.
 func (f FirewallResourceUpdateProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "aigwConfig", f.AigwConfig)
 	populate(objectMap, "associatedRulestack", f.AssociatedRulestack)
 	populate(objectMap, "dnsSettings", f.DNSSettings)
 	populate(objectMap, "frontEndSettings", f.FrontEndSettings)
@@ -1154,6 +1381,9 @@ func (f *FirewallResourceUpdateProperties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "aigwConfig":
+			err = unpopulate(val, "AigwConfig", &f.AigwConfig)
+			delete(rawMsg, key)
 		case "associatedRulestack":
 			err = unpopulate(val, "AssociatedRulestack", &f.AssociatedRulestack)
 			delete(rawMsg, key)
@@ -1516,8 +1746,11 @@ func (f FrontendSetting) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "backendConfiguration", f.BackendConfiguration)
 	populate(objectMap, "frontendConfiguration", f.FrontendConfiguration)
+	populate(objectMap, "idleTimeoutInMinutes", f.IdleTimeoutInMinutes)
+	populate(objectMap, "loadDistribution", f.LoadDistribution)
 	populate(objectMap, "name", f.Name)
 	populate(objectMap, "protocol", f.Protocol)
+	populate(objectMap, "tcpReset", f.TCPReset)
 	return json.Marshal(objectMap)
 }
 
@@ -1536,11 +1769,20 @@ func (f *FrontendSetting) UnmarshalJSON(data []byte) error {
 		case "frontendConfiguration":
 			err = unpopulate(val, "FrontendConfiguration", &f.FrontendConfiguration)
 			delete(rawMsg, key)
+		case "idleTimeoutInMinutes":
+			err = unpopulate(val, "IdleTimeoutInMinutes", &f.IdleTimeoutInMinutes)
+			delete(rawMsg, key)
+		case "loadDistribution":
+			err = unpopulate(val, "LoadDistribution", &f.LoadDistribution)
+			delete(rawMsg, key)
 		case "name":
 			err = unpopulate(val, "Name", &f.Name)
 			delete(rawMsg, key)
 		case "protocol":
 			err = unpopulate(val, "Protocol", &f.Protocol)
+			delete(rawMsg, key)
+		case "tcpReset":
+			err = unpopulate(val, "TCPReset", &f.TCPReset)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -2408,6 +2650,76 @@ func (m *MarketplaceDetails) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type MarketplaceOffersResult.
+func (m MarketplaceOffersResult) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nextLink", m.NextLink)
+	populate(objectMap, "value", m.Value)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type MarketplaceOffersResult.
+func (m *MarketplaceOffersResult) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nextLink":
+			err = unpopulate(val, "NextLink", &m.NextLink)
+			delete(rawMsg, key)
+		case "value":
+			err = unpopulate(val, "Value", &m.Value)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type MarketplacePlanInfo.
+func (m MarketplacePlanInfo) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "description", m.Description)
+	populate(objectMap, "displayName", m.DisplayName)
+	populate(objectMap, "firewallMode", m.FirewallMode)
+	populate(objectMap, "planId", m.PlanID)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type MarketplacePlanInfo.
+func (m *MarketplacePlanInfo) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "description":
+			err = unpopulate(val, "Description", &m.Description)
+			delete(rawMsg, key)
+		case "displayName":
+			err = unpopulate(val, "DisplayName", &m.DisplayName)
+			delete(rawMsg, key)
+		case "firewallMode":
+			err = unpopulate(val, "FirewallMode", &m.FirewallMode)
+			delete(rawMsg, key)
+		case "planId":
+			err = unpopulate(val, "PlanID", &m.PlanID)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type MetricsObject.
 func (m MetricsObject) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -2640,6 +2952,8 @@ func (n NetworkProfile) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "egressNatIp", n.EgressNatIP)
 	populate(objectMap, "enableEgressNat", n.EnableEgressNat)
 	populate(objectMap, "networkType", n.NetworkType)
+	populate(objectMap, "outboundIdleTimeoutInMinutes", n.OutboundIdleTimeoutInMinutes)
+	populate(objectMap, "outboundTcpReset", n.OutboundTCPReset)
 	populate(objectMap, "privateSourceNatRulesDestination", n.PrivateSourceNatRulesDestination)
 	populate(objectMap, "publicIps", n.PublicIPs)
 	populate(objectMap, "trustedRanges", n.TrustedRanges)
@@ -2666,6 +2980,12 @@ func (n *NetworkProfile) UnmarshalJSON(data []byte) error {
 		case "networkType":
 			err = unpopulate(val, "NetworkType", &n.NetworkType)
 			delete(rawMsg, key)
+		case "outboundIdleTimeoutInMinutes":
+			err = unpopulate(val, "OutboundIdleTimeoutInMinutes", &n.OutboundIdleTimeoutInMinutes)
+			delete(rawMsg, key)
+		case "outboundTcpReset":
+			err = unpopulate(val, "OutboundTCPReset", &n.OutboundTCPReset)
+			delete(rawMsg, key)
 		case "privateSourceNatRulesDestination":
 			err = unpopulate(val, "PrivateSourceNatRulesDestination", &n.PrivateSourceNatRulesDestination)
 			delete(rawMsg, key)
@@ -2684,6 +3004,84 @@ func (n *NetworkProfile) UnmarshalJSON(data []byte) error {
 		}
 		if err != nil {
 			return fmt.Errorf("unmarshalling type %T: %s", n, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type OfferPlanGroup.
+func (o OfferPlanGroup) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "id", o.ID)
+	populate(objectMap, "name", o.Name)
+	populate(objectMap, "properties", o.Properties)
+	populate(objectMap, "systemData", o.SystemData)
+	populate(objectMap, "type", o.Type)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type OfferPlanGroup.
+func (o *OfferPlanGroup) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", o, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "id":
+			err = unpopulate(val, "ID", &o.ID)
+			delete(rawMsg, key)
+		case "name":
+			err = unpopulate(val, "Name", &o.Name)
+			delete(rawMsg, key)
+		case "properties":
+			err = unpopulate(val, "Properties", &o.Properties)
+			delete(rawMsg, key)
+		case "systemData":
+			err = unpopulate(val, "SystemData", &o.SystemData)
+			delete(rawMsg, key)
+		case "type":
+			err = unpopulate(val, "Type", &o.Type)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", o, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type OfferPlanGroupProperties.
+func (o OfferPlanGroupProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "offerId", o.OfferID)
+	populate(objectMap, "plans", o.Plans)
+	populate(objectMap, "publisherId", o.PublisherID)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type OfferPlanGroupProperties.
+func (o *OfferPlanGroupProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", o, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "offerId":
+			err = unpopulate(val, "OfferID", &o.OfferID)
+			delete(rawMsg, key)
+		case "plans":
+			err = unpopulate(val, "Plans", &o.Plans)
+			delete(rawMsg, key)
+		case "publisherId":
+			err = unpopulate(val, "PublisherID", &o.PublisherID)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", o, err.Error())
 		}
 	}
 	return nil
@@ -3689,6 +4087,33 @@ func (r *RulestackProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type ScmLinkCodeRequest.
+func (s ScmLinkCodeRequest) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "scmLinkCode", s.ScmLinkCode)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type ScmLinkCodeRequest.
+func (s *ScmLinkCodeRequest) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "scmLinkCode":
+			err = unpopulate(val, "ScmLinkCode", &s.ScmLinkCode)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type SecurityServices.
 func (s SecurityServices) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -3884,6 +4309,7 @@ func (s *StorageAccount) UnmarshalJSON(data []byte) error {
 func (s StrataCloudManagerConfig) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "cloudManagerName", s.CloudManagerName)
+	populate(objectMap, "scmLinkCode", s.ScmLinkCode)
 	return json.Marshal(objectMap)
 }
 
@@ -3898,6 +4324,9 @@ func (s *StrataCloudManagerConfig) UnmarshalJSON(data []byte) error {
 		switch key {
 		case "cloudManagerName":
 			err = unpopulate(val, "CloudManagerName", &s.CloudManagerName)
+			delete(rawMsg, key)
+		case "scmLinkCode":
+			err = unpopulate(val, "ScmLinkCode", &s.ScmLinkCode)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -3929,6 +4358,33 @@ func (s *StrataCloudManagerInfo) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "hubUrl":
 			err = unpopulate(val, "HubURL", &s.HubURL)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type StrataCloudManagerInstance.
+func (s StrataCloudManagerInstance) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "cloudManagerTenantName", s.CloudManagerTenantName)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type StrataCloudManagerInstance.
+func (s *StrataCloudManagerInstance) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "cloudManagerTenantName":
+			err = unpopulate(val, "CloudManagerTenantName", &s.CloudManagerTenantName)
 			delete(rawMsg, key)
 		}
 		if err != nil {

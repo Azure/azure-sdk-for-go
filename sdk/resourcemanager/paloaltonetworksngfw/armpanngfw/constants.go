@@ -5,7 +5,7 @@
 package armpanngfw
 
 const (
-	version20260729Preview string = "2026-07-29-preview"
+	version20261127Preview string = "2026-11-27-preview"
 )
 
 type ActionEnum string
@@ -54,6 +54,21 @@ func PossibleAdvSecurityObjectTypeEnumValues() []AdvSecurityObjectTypeEnum {
 	return []AdvSecurityObjectTypeEnum{
 		AdvSecurityObjectTypeEnumFeeds,
 		AdvSecurityObjectTypeEnumURLCustom,
+	}
+}
+
+// AiGatewayLogTargetType - Destination type for AI Gateway logs.
+type AiGatewayLogTargetType string
+
+const (
+	// AiGatewayLogTargetTypeStorageAccount - Logs are written to an Azure Storage account blob container.
+	AiGatewayLogTargetTypeStorageAccount AiGatewayLogTargetType = "STORAGE_ACCOUNT"
+)
+
+// PossibleAiGatewayLogTargetTypeValues returns the possible values for the AiGatewayLogTargetType const type.
+func PossibleAiGatewayLogTargetTypeValues() []AiGatewayLogTargetType {
+	return []AiGatewayLogTargetType{
+		AiGatewayLogTargetTypeStorageAccount,
 	}
 }
 
@@ -277,6 +292,25 @@ func PossibleEnabledDNSTypeValues() []EnabledDNSType {
 	}
 }
 
+// FirewallMode - The firewall mode a Marketplace plan provisions. The value is derived by the service from the
+// Marketplace plan the firewall is purchased under and is never supplied by the caller.
+type FirewallMode string
+
+const (
+	// FirewallModeAIRSM - Managed AI Runtime Security.
+	FirewallModeAIRSM FirewallMode = "AIRSM"
+	// FirewallModeCNGFW - Cloud Next-Generation Firewall.
+	FirewallModeCNGFW FirewallMode = "CNGFW"
+)
+
+// PossibleFirewallModeValues returns the possible values for the FirewallMode const type.
+func PossibleFirewallModeValues() []FirewallMode {
+	return []FirewallMode{
+		FirewallModeAIRSM,
+		FirewallModeCNGFW,
+	}
+}
+
 // HealthStatus - Status Codes for the Firewall
 type HealthStatus string
 
@@ -294,6 +328,24 @@ func PossibleHealthStatusValues() []HealthStatus {
 		HealthStatusINITIALIZING,
 		HealthStatusRED,
 		HealthStatusYELLOW,
+	}
+}
+
+// LoadDistribution - Hash algorithm used to distribute inbound traffic
+type LoadDistribution string
+
+const (
+	// LoadDistributionDefault - Five-tuple hash: source IP, source port, destination IP, destination port and protocol
+	LoadDistributionDefault LoadDistribution = "Default"
+	// LoadDistributionSourceIP - Two-tuple hash: source IP and destination IP
+	LoadDistributionSourceIP LoadDistribution = "SourceIP"
+)
+
+// PossibleLoadDistributionValues returns the possible values for the LoadDistribution const type.
+func PossibleLoadDistributionValues() []LoadDistribution {
+	return []LoadDistribution{
+		LoadDistributionDefault,
+		LoadDistributionSourceIP,
 	}
 }
 
@@ -583,6 +635,24 @@ func PossibleStateEnumValues() []StateEnum {
 	return []StateEnum{
 		StateEnumDISABLED,
 		StateEnumENABLED,
+	}
+}
+
+// TCPReset - Whether a TCP reset is sent when a session is terminated
+type TCPReset string
+
+const (
+	// TCPResetDisabled - No TCP reset is sent
+	TCPResetDisabled TCPReset = "Disabled"
+	// TCPResetEnabled - A TCP reset is sent to the client and server
+	TCPResetEnabled TCPReset = "Enabled"
+)
+
+// PossibleTCPResetValues returns the possible values for the TCPReset const type.
+func PossibleTCPResetValues() []TCPReset {
+	return []TCPReset{
+		TCPResetDisabled,
+		TCPResetEnabled,
 	}
 }
 

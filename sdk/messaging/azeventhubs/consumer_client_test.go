@@ -242,6 +242,42 @@ func TestConsumerClient_GetHubAndPartitionProperties(t *testing.T) {
 	}
 }
 
+func TestPartitionClient_GetPartitionProperties(t *testing.T) {
+	testParams := test.GetConnectionParamsForTest(t)
+
+	consumer, err := azeventhubs.NewConsumerClient(testParams.EventHubNamespace, testParams.EventHubName, azeventhubs.DefaultConsumerGroup, testParams.Cred, nil)
+	require.NoError(t, err)
+
+	defer func() {
+		err := consumer.Close(context.Background())
+		require.NoError(t, err)
+	}()
+
+	hubProps, err := consumer.GetEventHubProperties(context.Background(), nil)
+	require.NoError(t, err)
+	require.NotEmpty(t, hubProps.PartitionIDs)
+
+	partitionID := hubProps.PartitionIDs[0]
+
+	partitionClient, err := consumer.NewPartitionClient(partitionID, nil)
+	require.NoError(t, err)
+
+	defer func() {
+		err := partitionClient.Close(context.Background())
+		require.NoError(t, err)
+	}()
+
+	propsFromPartitionClient, err := partitionClient.GetPartitionProperties(context.Background(), nil)
+	require.NoError(t, err)
+	require.Equal(t, partitionID, propsFromPartitionClient.PartitionID)
+
+	propsFromConsumerClient, err := consumer.GetPartitionProperties(context.Background(), partitionID, nil)
+	require.NoError(t, err)
+
+	require.Equal(t, partitionID, propsFromConsumerClient.PartitionID)
+	require.Equal(t, propsFromConsumerClient.LastEnqueuedSequenceNumber, propsFromPartitionClient.LastEnqueuedSequenceNumber)
+}
+
 func TestConsumerClient_Concurrent_NoEpoch(t *testing.T) {
 	testParams := test.GetConnectionParamsForTest(t)
 

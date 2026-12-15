@@ -69,6 +69,11 @@ type PartitionClient struct {
 	partitionID      string
 	prefetch         int32
 	retryOptions     RetryOptions
+
+	// parent is the ConsumerClient this PartitionClient was created from.
+	// It's used for management operations, such as GetPartitionProperties,
+	// which are performed over the ConsumerClient's management link.
+	parent *ConsumerClient
 }
 
 // ReceiveEventsOptions contains optional parameters for the ReceiveEvents function
@@ -197,6 +202,17 @@ func (pc *PartitionClient) Close(ctx context.Context) error {
 	return nil
 }
 
+// GetPartitionProperties gets properties for the partition this client is attached to.
+// This includes data like the last enqueued sequence number, the first sequence number
+// and when an event was last enqueued to the partition.
+//
+// This is a convenience wrapper around [ConsumerClient.GetPartitionProperties], which uses
+// the parent ConsumerClient's management connection to retrieve the properties of
+// this client's partition.
+func (pc *PartitionClient) GetPartitionProperties(ctx context.Context, options *GetPartitionPropertiesOptions) (PartitionProperties, error) {
+	return pc.parent.GetPartitionProperties(ctx, pc.partitionID, options)
+}
+
 func (pc *PartitionClient) getEntityPath(partitionID string) string {
 	return fmt.Sprintf("%s/ConsumerGroups/%s/Partitions/%s", pc.eventHub, pc.consumerGroup, partitionID)
 }
@@ -269,6 +285,7 @@ type partitionClientArgs struct {
 	instanceID    string
 	partitionID   string
 	retryOptions  RetryOptions
+	parent        *ConsumerClient
 }
 
 func newPartitionClient(args partitionClientArgs, options *PartitionClientOptions) (*PartitionClient, error) {
@@ -296,6 +313,7 @@ func newPartitionClient(args partitionClientArgs, options *PartitionClientOption
 		prefetch:         options.Prefetch,
 		retryOptions:     args.retryOptions,
 		instanceID:       args.instanceID,
+		parent:           args.parent,
 	}
 
 	client.links = internal.NewLinks(args.namespace, fmt.Sprintf("%s/$management", client.eventHub), client.getEntityPath, client.newEventHubConsumerLink)

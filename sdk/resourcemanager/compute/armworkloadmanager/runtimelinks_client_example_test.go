@@ -24,7 +24,6 @@ func ExampleRuntimeLinksClient_BeginCreateOrUpdate_createARuntimeLinkBetweenKube
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewRuntimeLinksClient().BeginCreateOrUpdate(ctx, "rg-workload", "managed-agents-prod", "default", armworkloadmanager.RuntimeLink{
-		Location: to.Ptr("eastus2"),
 		Properties: &armworkloadmanager.RuntimeLinkProperties{
 			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
 			ExecutionBindingResourceID:    to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
@@ -49,7 +48,6 @@ func ExampleRuntimeLinksClient_BeginCreateOrUpdate_createARuntimeLinkBetweenKube
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeLinks/default"),
 	// 		Name: to.Ptr("default"),
 	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/runtimeLinks"),
-	// 		Location: to.Ptr("eastus2"),
 	// 		Properties: &armworkloadmanager.RuntimeLinkProperties{
 	// 			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
 	// 			ExecutionBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
@@ -58,13 +56,14 @@ func ExampleRuntimeLinksClient_BeginCreateOrUpdate_createARuntimeLinkBetweenKube
 	// 				MaximumNodes: to.Ptr[int32](100),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.RuntimeStatePending),
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-11-01-preview/RuntimeLinks_CreateOrUpdate_AksOnly.json
-func ExampleRuntimeLinksClient_BeginCreateOrUpdate_createAKubernetesOnlyRuntimeLink() {
+// Generated from example definition: 2026-11-01-preview/RuntimeLinks_CreateOrUpdate_WithoutCapacity.json
+func ExampleRuntimeLinksClient_BeginCreateOrUpdate_createARuntimeLinkWithoutCapacityIntent() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -74,10 +73,10 @@ func ExampleRuntimeLinksClient_BeginCreateOrUpdate_createAKubernetesOnlyRuntimeL
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewRuntimeLinksClient().BeginCreateOrUpdate(ctx, "rg-workload", "managed-agents-prod", "kubernetes-only", armworkloadmanager.RuntimeLink{
-		Location: to.Ptr("eastus2"),
+	poller, err := clientFactory.NewRuntimeLinksClient().BeginCreateOrUpdate(ctx, "rg-workload", "managed-agents-prod", "without-capacity", armworkloadmanager.RuntimeLink{
 		Properties: &armworkloadmanager.RuntimeLinkProperties{
-			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/customer-aks"),
+			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
+			ExecutionBindingResourceID:    to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
 		},
 	}, nil)
 	if err != nil {
@@ -92,13 +91,14 @@ func ExampleRuntimeLinksClient_BeginCreateOrUpdate_createAKubernetesOnlyRuntimeL
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armworkloadmanager.RuntimeLinksClientCreateOrUpdateResponse{
 	// 	RuntimeLink: armworkloadmanager.RuntimeLink{
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeLinks/kubernetes-only"),
-	// 		Name: to.Ptr("kubernetes-only"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeLinks/without-capacity"),
+	// 		Name: to.Ptr("without-capacity"),
 	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/runtimeLinks"),
-	// 		Location: to.Ptr("eastus2"),
 	// 		Properties: &armworkloadmanager.RuntimeLinkProperties{
-	// 			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/customer-aks"),
+	// 			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
+	// 			ExecutionBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.RuntimeStatePending),
 	// 		},
 	// 	},
 	// }
@@ -122,89 +122,6 @@ func ExampleRuntimeLinksClient_BeginDelete() {
 	_, err = poller.PollUntilDone(ctx, nil)
 	if err != nil {
 		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-11-01-preview/RuntimeLinks_Get.json
-func ExampleRuntimeLinksClient_Get() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewRuntimeLinksClient().Get(ctx, "rg-workload", "managed-agents-prod", "default", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadmanager.RuntimeLinksClientGetResponse{
-	// 	RuntimeLink: armworkloadmanager.RuntimeLink{
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeLinks/default"),
-	// 		Name: to.Ptr("default"),
-	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/runtimeLinks"),
-	// 		Location: to.Ptr("eastus2"),
-	// 		Properties: &armworkloadmanager.RuntimeLinkProperties{
-	// 			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
-	// 			ExecutionBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
-	// 			CapacityProfile: &armworkloadmanager.CapacityProfile{
-	// 				MinimumNodes: to.Ptr[int32](1),
-	// 				MaximumNodes: to.Ptr[int32](100),
-	// 			},
-	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-11-01-preview/RuntimeLinks_ListByWorkloadSpace.json
-func ExampleRuntimeLinksClient_NewListByWorkloadSpacePager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewRuntimeLinksClient().NewListByWorkloadSpacePager("rg-workload", "managed-agents-prod", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armworkloadmanager.RuntimeLinksClientListByWorkloadSpaceResponse{
-		// 	RuntimeLinkListResult: armworkloadmanager.RuntimeLinkListResult{
-		// 		Value: []*armworkloadmanager.RuntimeLink{
-		// 			{
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeLinks/default"),
-		// 				Name: to.Ptr("default"),
-		// 				Type: to.Ptr("Microsoft.Compute/workloadSpaces/runtimeLinks"),
-		// 				Location: to.Ptr("eastus2"),
-		// 				Properties: &armworkloadmanager.RuntimeLinkProperties{
-		// 					OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
-		// 					ExecutionBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
-		// 					CapacityProfile: &armworkloadmanager.CapacityProfile{
-		// 						MinimumNodes: to.Ptr[int32](1),
-		// 						MaximumNodes: to.Ptr[int32](100),
-		// 					},
-		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
 	}
 }
 
@@ -242,7 +159,6 @@ func ExampleRuntimeLinksClient_BeginUpdate() {
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeLinks/default"),
 	// 		Name: to.Ptr("default"),
 	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/runtimeLinks"),
-	// 		Location: to.Ptr("eastus2"),
 	// 		Properties: &armworkloadmanager.RuntimeLinkProperties{
 	// 			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
 	// 			ExecutionBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
@@ -251,7 +167,91 @@ func ExampleRuntimeLinksClient_BeginUpdate() {
 	// 				MaximumNodes: to.Ptr[int32](150),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.RuntimeStatePending),
 	// 		},
 	// 	},
 	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/RuntimeLinks_Get.json
+func ExampleRuntimeLinksClient_Get() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewRuntimeLinksClient().Get(ctx, "rg-workload", "managed-agents-prod", "default", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadmanager.RuntimeLinksClientGetResponse{
+	// 	RuntimeLink: armworkloadmanager.RuntimeLink{
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeLinks/default"),
+	// 		Name: to.Ptr("default"),
+	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/runtimeLinks"),
+	// 		Properties: &armworkloadmanager.RuntimeLinkProperties{
+	// 			OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
+	// 			ExecutionBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
+	// 			CapacityProfile: &armworkloadmanager.CapacityProfile{
+	// 				MinimumNodes: to.Ptr[int32](1),
+	// 				MaximumNodes: to.Ptr[int32](100),
+	// 			},
+	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.RuntimeStatePending),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/RuntimeLinks_ListByWorkloadSpace.json
+func ExampleRuntimeLinksClient_NewListByWorkloadSpacePager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewRuntimeLinksClient().NewListByWorkloadSpacePager("rg-workload", "managed-agents-prod", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armworkloadmanager.RuntimeLinksClientListByWorkloadSpaceResponse{
+		// 	RuntimeLinkListResult: armworkloadmanager.RuntimeLinkListResult{
+		// 		Value: []*armworkloadmanager.RuntimeLink{
+		// 			{
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeLinks/default"),
+		// 				Name: to.Ptr("default"),
+		// 				Type: to.Ptr("Microsoft.Compute/workloadSpaces/runtimeLinks"),
+		// 				Properties: &armworkloadmanager.RuntimeLinkProperties{
+		// 					OrchestratorBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/kubernetes-default"),
+		// 					ExecutionBindingResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/runtimeBindings/serverless-default"),
+		// 					CapacityProfile: &armworkloadmanager.CapacityProfile{
+		// 						MinimumNodes: to.Ptr[int32](1),
+		// 						MaximumNodes: to.Ptr[int32](100),
+		// 					},
+		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+		// 					State: to.Ptr(armworkloadmanager.RuntimeStatePending),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }

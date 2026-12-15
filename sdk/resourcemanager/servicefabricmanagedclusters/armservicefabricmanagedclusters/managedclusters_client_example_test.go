@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-05-01-preview/ManagedClusterPutOperation_example_max.json
+// Generated from example definition: 2026-09-01-preview/ManagedClusterPutOperation_example_max.json
 func ExampleManagedClustersClient_BeginCreateOrUpdate_putAClusterWithMaximumParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -353,7 +353,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_putAClusterWithMaximumPara
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/ManagedClusterPutOperation_example_min.json
+// Generated from example definition: 2026-09-01-preview/ManagedClusterPutOperation_example_min.json
 func ExampleManagedClustersClient_BeginCreateOrUpdate_putAClusterWithMinimumParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -442,7 +442,7 @@ func ExampleManagedClustersClient_BeginCreateOrUpdate_putAClusterWithMinimumPara
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/ManagedClusterDeleteOperation_example.json
+// Generated from example definition: 2026-09-01-preview/ManagedClusterDeleteOperation_example.json
 func ExampleManagedClustersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -463,470 +463,7 @@ func ExampleManagedClustersClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-05-01-preview/ManagedClusterGetOperation_example.json
-func ExampleManagedClustersClient_Get() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewManagedClustersClient().Get(ctx, "resRg", "myCluster", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armservicefabricmanagedclusters.ManagedClustersClientGetResponse{
-	// 	ManagedCluster: armservicefabricmanagedclusters.ManagedCluster{
-	// 		Name: to.Ptr("myCluster"),
-	// 		Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
-	// 		Etag: to.Ptr("W/\"636462502169240745\""),
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster"),
-	// 		Location: to.Ptr("eastus"),
-	// 		Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
-	// 			AdminUserName: to.Ptr("vmadmin"),
-	// 			ClientConnectionPort: to.Ptr[int32](19000),
-	// 			ClusterCertificateThumbprints: []*string{
-	// 				to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
-	// 			},
-	// 			ClusterCodeVersion: to.Ptr("7.1.168.9494"),
-	// 			ClusterID: to.Ptr("92584666-9889-4ae8-8d02-91902923d37f"),
-	// 			ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
-	// 			ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
-	// 			ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
-	// 			DNSName: to.Ptr("myCluster"),
-	// 			FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
-	// 				{
-	// 					Name: to.Ptr("ManagedIdentityTokenService"),
-	// 					Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
-	// 						{
-	// 							Name: to.Ptr("IsEnabled"),
-	// 							Value: to.Ptr("true"),
-	// 						},
-	// 					},
-	// 				},
-	// 			},
-	// 			Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
-	// 			HTTPGatewayConnectionPort: to.Ptr[int32](19080),
-	// 			LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
-	// 				{
-	// 					BackendPort: to.Ptr[int32](80),
-	// 					FrontendPort: to.Ptr[int32](80),
-	// 					ProbePort: to.Ptr[int32](80),
-	// 					ProbeProtocol: to.Ptr(armservicefabricmanagedclusters.ProbeProtocolHTTP),
-	// 					Protocol: to.Ptr(armservicefabricmanagedclusters.Protocol("http")),
-	// 				},
-	// 				{
-	// 					BackendPort: to.Ptr[int32](443),
-	// 					FrontendPort: to.Ptr[int32](443),
-	// 					ProbePort: to.Ptr[int32](443),
-	// 					ProbeProtocol: to.Ptr(armservicefabricmanagedclusters.ProbeProtocolHTTP),
-	// 					Protocol: to.Ptr(armservicefabricmanagedclusters.Protocol("http")),
-	// 				},
-	// 				{
-	// 					BackendPort: to.Ptr[int32](10000),
-	// 					FrontendPort: to.Ptr[int32](10000),
-	// 					ProbePort: to.Ptr[int32](10000),
-	// 					ProbeProtocol: to.Ptr(armservicefabricmanagedclusters.ProbeProtocolTCP),
-	// 					Protocol: to.Ptr(armservicefabricmanagedclusters.ProtocolTCP),
-	// 				},
-	// 			},
-	// 			ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
-	// 		},
-	// 		SKU: &armservicefabricmanagedclusters.SKU{
-	// 			Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-05-01-preview/faultSimulation/ManagedClusterGetFaultSimulation_example.json
-func ExampleManagedClustersClient_GetFaultSimulation() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewManagedClustersClient().GetFaultSimulation(ctx, "resRg", "myCluster", armservicefabricmanagedclusters.FaultSimulationIDContent{
-		SimulationID: to.Ptr("aec13cc2-1d39-4ba6-a1a8-2fc35b00643c"),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armservicefabricmanagedclusters.ManagedClustersClientGetFaultSimulationResponse{
-	// 	FaultSimulation: armservicefabricmanagedclusters.FaultSimulation{
-	// 		EndTime: to.Ptr(time.Time{}),
-	// 		SimulationID: to.Ptr("aec13cc2-1d39-4ba6-a1a8-2fc35b00643c"),
-	// 		StartTime: to.Ptr(time.Date(2024, time.November, 21, 18, 11, 11, 347174200, time.UTC)),
-	// 		Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
-	// 		Details: &armservicefabricmanagedclusters.FaultSimulationDetails{
-	// 			OperationID: to.Ptr("00000000-0000-0000-0000-000000000000"),
-	// 			ClusterID: to.Ptr("dd65fb6d-753b-4664-8798-4f077d4a2e18"),
-	// 			NodeTypeFaultSimulation: []*armservicefabricmanagedclusters.NodeTypeFaultSimulation{
-	// 				{
-	// 					OperationID: to.Ptr("714f0003-80d8-464a-a019-69e6bf89ed4c"),
-	// 					NodeTypeName: to.Ptr("BE"),
-	// 					OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
-	// 					Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
-	// 				},
-	// 			},
-	// 			Parameters: &armservicefabricmanagedclusters.ZoneFaultSimulationContent{
-	// 				Constraints: &armservicefabricmanagedclusters.FaultSimulationConstraints{
-	// 					ExpirationTime: to.Ptr(time.Time{}),
-	// 				},
-	// 				FaultKind: to.Ptr(armservicefabricmanagedclusters.FaultKindZone),
-	// 				Force: to.Ptr(false),
-	// 				Zones: []*string{
-	// 					to.Ptr("2"),
-	// 				},
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-05-01-preview/ManagedClusterListByResourceGroupOperation_example.json
-func ExampleManagedClustersClient_NewListByResourceGroupPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewManagedClustersClient().NewListByResourceGroupPager("resRg", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armservicefabricmanagedclusters.ManagedClustersClientListByResourceGroupResponse{
-		// 	ManagedClusterListResult: armservicefabricmanagedclusters.ManagedClusterListResult{
-		// 		NextLink: to.Ptr("http://examplelink.com"),
-		// 		Value: []*armservicefabricmanagedclusters.ManagedCluster{
-		// 			{
-		// 				Name: to.Ptr("myCluster"),
-		// 				Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
-		// 				Etag: to.Ptr("W/\"636462502169240745\""),
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster"),
-		// 				Location: to.Ptr("eastus"),
-		// 				Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
-		// 					AdminUserName: to.Ptr("vmadmin"),
-		// 					ClientConnectionPort: to.Ptr[int32](19000),
-		// 					ClusterCertificateThumbprints: []*string{
-		// 						to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
-		// 					},
-		// 					ClusterCodeVersion: to.Ptr("7.1.168.9494"),
-		// 					ClusterID: to.Ptr("92584666-9889-4ae8-8d02-91902923d37f"),
-		// 					ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
-		// 					ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
-		// 					ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
-		// 					DNSName: to.Ptr("myCluster"),
-		// 					FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
-		// 						{
-		// 							Name: to.Ptr("ManagedIdentityTokenService"),
-		// 							Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
-		// 								{
-		// 									Name: to.Ptr("IsEnabled"),
-		// 									Value: to.Ptr("true"),
-		// 								},
-		// 							},
-		// 						},
-		// 					},
-		// 					Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
-		// 					HTTPGatewayConnectionPort: to.Ptr[int32](19080),
-		// 					LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
-		// 					},
-		// 					ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
-		// 				},
-		// 				SKU: &armservicefabricmanagedclusters.SKU{
-		// 					Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 				},
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("myCluster2"),
-		// 				Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
-		// 				Etag: to.Ptr("W/\"636462502164040075\""),
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster2"),
-		// 				Location: to.Ptr("eastus"),
-		// 				Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
-		// 					AdminUserName: to.Ptr("vmadmin"),
-		// 					ClientConnectionPort: to.Ptr[int32](19000),
-		// 					ClusterCertificateThumbprints: []*string{
-		// 						to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
-		// 					},
-		// 					ClusterCodeVersion: to.Ptr("7.1.168.9494"),
-		// 					ClusterID: to.Ptr("2747e469-b24e-4039-8a0a-46151419523f"),
-		// 					ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
-		// 					ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
-		// 					ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
-		// 					DNSName: to.Ptr("myCluster2"),
-		// 					FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
-		// 						{
-		// 							Name: to.Ptr("ManagedIdentityTokenService"),
-		// 							Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
-		// 								{
-		// 									Name: to.Ptr("IsEnabled"),
-		// 									Value: to.Ptr("true"),
-		// 								},
-		// 							},
-		// 						},
-		// 					},
-		// 					Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
-		// 					HTTPGatewayConnectionPort: to.Ptr[int32](19080),
-		// 					LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
-		// 					},
-		// 					ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
-		// 				},
-		// 				SKU: &armservicefabricmanagedclusters.SKU{
-		// 					Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/ManagedClusterListBySubscriptionOperation_example.json
-func ExampleManagedClustersClient_NewListBySubscriptionPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewManagedClustersClient().NewListBySubscriptionPager(nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armservicefabricmanagedclusters.ManagedClustersClientListBySubscriptionResponse{
-		// 	ManagedClusterListResult: armservicefabricmanagedclusters.ManagedClusterListResult{
-		// 		NextLink: to.Ptr("http://examplelink.com"),
-		// 		Value: []*armservicefabricmanagedclusters.ManagedCluster{
-		// 			{
-		// 				Name: to.Ptr("myCluster"),
-		// 				Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
-		// 				Etag: to.Ptr("W/\"636462502169240745\""),
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster"),
-		// 				Location: to.Ptr("eastus"),
-		// 				Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
-		// 					AdminUserName: to.Ptr("vmadmin"),
-		// 					ClientConnectionPort: to.Ptr[int32](19000),
-		// 					ClusterCertificateThumbprints: []*string{
-		// 						to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
-		// 					},
-		// 					ClusterCodeVersion: to.Ptr("7.1.168.9494"),
-		// 					ClusterID: to.Ptr("92584666-9889-4ae8-8d02-91902923d37f"),
-		// 					ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
-		// 					ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
-		// 					ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
-		// 					DNSName: to.Ptr("myCluster"),
-		// 					FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
-		// 						{
-		// 							Name: to.Ptr("ManagedIdentityTokenService"),
-		// 							Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
-		// 								{
-		// 									Name: to.Ptr("IsEnabled"),
-		// 									Value: to.Ptr("true"),
-		// 								},
-		// 							},
-		// 						},
-		// 					},
-		// 					Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
-		// 					HTTPGatewayConnectionPort: to.Ptr[int32](19080),
-		// 					LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
-		// 					},
-		// 					ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
-		// 				},
-		// 				SKU: &armservicefabricmanagedclusters.SKU{
-		// 					Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 				},
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("myCluster2"),
-		// 				Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
-		// 				Etag: to.Ptr("W/\"636462502164040075\""),
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster2"),
-		// 				Location: to.Ptr("eastus"),
-		// 				Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
-		// 					AdminUserName: to.Ptr("vmadmin"),
-		// 					ClientConnectionPort: to.Ptr[int32](19000),
-		// 					ClusterCertificateThumbprints: []*string{
-		// 						to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
-		// 					},
-		// 					ClusterCodeVersion: to.Ptr("7.1.168.9494"),
-		// 					ClusterID: to.Ptr("2747e469-b24e-4039-8a0a-46151419523f"),
-		// 					ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
-		// 					ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
-		// 					ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
-		// 					DNSName: to.Ptr("myCluster2"),
-		// 					FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
-		// 						{
-		// 							Name: to.Ptr("ManagedIdentityTokenService"),
-		// 							Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
-		// 								{
-		// 									Name: to.Ptr("IsEnabled"),
-		// 									Value: to.Ptr("true"),
-		// 								},
-		// 							},
-		// 						},
-		// 					},
-		// 					Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
-		// 					HTTPGatewayConnectionPort: to.Ptr[int32](19080),
-		// 					LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
-		// 					},
-		// 					ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
-		// 				},
-		// 				SKU: &armservicefabricmanagedclusters.SKU{
-		// 					Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/faultSimulation/ManagedClusterListFaultSimulation_example.json
-func ExampleManagedClustersClient_NewListFaultSimulationPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewManagedClustersClient().NewListFaultSimulationPager("resRg", "myCluster", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armservicefabricmanagedclusters.ManagedClustersClientListFaultSimulationResponse{
-		// 	FaultSimulationListResult: armservicefabricmanagedclusters.FaultSimulationListResult{
-		// 		Value: []*armservicefabricmanagedclusters.FaultSimulation{
-		// 			{
-		// 				EndTime: to.Ptr(time.Time{}),
-		// 				SimulationID: to.Ptr("1bb61ba9-8a41-4d73-b5f0-7fc93b1edfe3"),
-		// 				StartTime: to.Ptr(time.Date(2024, time.November, 21, 21, 27, 55, 445267500, time.UTC)),
-		// 				Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
-		// 				Details: &armservicefabricmanagedclusters.FaultSimulationDetails{
-		// 					OperationID: to.Ptr("b7997d2f-1f07-4245-b197-137b196ecaf3"),
-		// 					ClusterID: to.Ptr("dd65fb6d-753b-4664-8798-4f077d4a2e18"),
-		// 					NodeTypeFaultSimulation: []*armservicefabricmanagedclusters.NodeTypeFaultSimulation{
-		// 						{
-		// 							OperationID: to.Ptr("bff10003-af96-465c-b849-99c18e1f4af6"),
-		// 							NodeTypeName: to.Ptr("BE"),
-		// 							OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
-		// 							Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
-		// 						},
-		// 						{
-		// 							OperationID: to.Ptr("6021d3c9-6def-4e9e-b133-d58ac1c3a4cc"),
-		// 							NodeTypeName: to.Ptr("FE"),
-		// 							OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
-		// 							Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
-		// 						},
-		// 					},
-		// 					Parameters: &armservicefabricmanagedclusters.ZoneFaultSimulationContent{
-		// 						Constraints: &armservicefabricmanagedclusters.FaultSimulationConstraints{
-		// 							ExpirationTime: to.Ptr(time.Time{}),
-		// 						},
-		// 						FaultKind: to.Ptr(armservicefabricmanagedclusters.FaultKindZone),
-		// 						Force: to.Ptr(false),
-		// 						Zones: []*string{
-		// 							to.Ptr("3"),
-		// 						},
-		// 					},
-		// 				},
-		// 			},
-		// 			{
-		// 				EndTime: to.Ptr(time.Date(2024, time.November, 21, 21, 24, 13, 82339000, time.UTC)),
-		// 				SimulationID: to.Ptr("aec13cc2-1d39-4ba6-a1a8-2fc35b00643c"),
-		// 				StartTime: to.Ptr(time.Date(2024, time.November, 21, 18, 11, 11, 347174200, time.UTC)),
-		// 				Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusDone),
-		// 				Details: &armservicefabricmanagedclusters.FaultSimulationDetails{
-		// 					OperationID: to.Ptr("3e22a9a7-13c1-450b-af5e-2c739b963bdf"),
-		// 					ClusterID: to.Ptr("dd65fb6d-753b-4664-8798-4f077d4a2e18"),
-		// 					NodeTypeFaultSimulation: []*armservicefabricmanagedclusters.NodeTypeFaultSimulation{
-		// 						{
-		// 							OperationID: to.Ptr("391d0003-0d46-474c-9839-cbc345938704"),
-		// 							NodeTypeName: to.Ptr("BE"),
-		// 							OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
-		// 							Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusDone),
-		// 						},
-		// 						{
-		// 							OperationID: to.Ptr("cf4ac1d7-e588-491e-9e6f-ce15a17bf389"),
-		// 							NodeTypeName: to.Ptr("FE"),
-		// 							OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
-		// 							Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusDone),
-		// 						},
-		// 					},
-		// 					Parameters: &armservicefabricmanagedclusters.ZoneFaultSimulationContent{
-		// 						Constraints: &armservicefabricmanagedclusters.FaultSimulationConstraints{
-		// 							ExpirationTime: to.Ptr(time.Time{}),
-		// 						},
-		// 						FaultKind: to.Ptr(armservicefabricmanagedclusters.FaultKindZone),
-		// 						Force: to.Ptr(false),
-		// 						Zones: []*string{
-		// 							to.Ptr("2"),
-		// 						},
-		// 					},
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/faultSimulation/ManagedClusterStartFaultSimulation_example.json
+// Generated from example definition: 2026-09-01-preview/faultSimulation/ManagedClusterStartFaultSimulation_example.json
 func ExampleManagedClustersClient_BeginStartFaultSimulation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -954,7 +491,7 @@ func ExampleManagedClustersClient_BeginStartFaultSimulation() {
 	}
 }
 
-// Generated from example definition: 2026-05-01-preview/faultSimulation/ManagedClusterStopFaultSimulation_example.json
+// Generated from example definition: 2026-09-01-preview/faultSimulation/ManagedClusterStopFaultSimulation_example.json
 func ExampleManagedClustersClient_BeginStopFaultSimulation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -977,7 +514,7 @@ func ExampleManagedClustersClient_BeginStopFaultSimulation() {
 	}
 }
 
-// Generated from example definition: 2026-05-01-preview/ManagedClusterPatchOperation_example.json
+// Generated from example definition: 2026-09-01-preview/ManagedClusterPatchOperation_example.json
 func ExampleManagedClustersClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1097,4 +634,467 @@ func ExampleManagedClustersClient_BeginUpdate() {
 	// 		},
 	// 	},
 	// }
+}
+
+// Generated from example definition: 2026-09-01-preview/ManagedClusterGetOperation_example.json
+func ExampleManagedClustersClient_Get() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewManagedClustersClient().Get(ctx, "resRg", "myCluster", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armservicefabricmanagedclusters.ManagedClustersClientGetResponse{
+	// 	ManagedCluster: armservicefabricmanagedclusters.ManagedCluster{
+	// 		Name: to.Ptr("myCluster"),
+	// 		Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
+	// 		Etag: to.Ptr("W/\"636462502169240745\""),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster"),
+	// 		Location: to.Ptr("eastus"),
+	// 		Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
+	// 			AdminUserName: to.Ptr("vmadmin"),
+	// 			ClientConnectionPort: to.Ptr[int32](19000),
+	// 			ClusterCertificateThumbprints: []*string{
+	// 				to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
+	// 			},
+	// 			ClusterCodeVersion: to.Ptr("7.1.168.9494"),
+	// 			ClusterID: to.Ptr("92584666-9889-4ae8-8d02-91902923d37f"),
+	// 			ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
+	// 			ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
+	// 			ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
+	// 			DNSName: to.Ptr("myCluster"),
+	// 			FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
+	// 				{
+	// 					Name: to.Ptr("ManagedIdentityTokenService"),
+	// 					Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
+	// 						{
+	// 							Name: to.Ptr("IsEnabled"),
+	// 							Value: to.Ptr("true"),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
+	// 			HTTPGatewayConnectionPort: to.Ptr[int32](19080),
+	// 			LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
+	// 				{
+	// 					BackendPort: to.Ptr[int32](80),
+	// 					FrontendPort: to.Ptr[int32](80),
+	// 					ProbePort: to.Ptr[int32](80),
+	// 					ProbeProtocol: to.Ptr(armservicefabricmanagedclusters.ProbeProtocolHTTP),
+	// 					Protocol: to.Ptr(armservicefabricmanagedclusters.Protocol("http")),
+	// 				},
+	// 				{
+	// 					BackendPort: to.Ptr[int32](443),
+	// 					FrontendPort: to.Ptr[int32](443),
+	// 					ProbePort: to.Ptr[int32](443),
+	// 					ProbeProtocol: to.Ptr(armservicefabricmanagedclusters.ProbeProtocolHTTP),
+	// 					Protocol: to.Ptr(armservicefabricmanagedclusters.Protocol("http")),
+	// 				},
+	// 				{
+	// 					BackendPort: to.Ptr[int32](10000),
+	// 					FrontendPort: to.Ptr[int32](10000),
+	// 					ProbePort: to.Ptr[int32](10000),
+	// 					ProbeProtocol: to.Ptr(armservicefabricmanagedclusters.ProbeProtocolTCP),
+	// 					Protocol: to.Ptr(armservicefabricmanagedclusters.ProtocolTCP),
+	// 				},
+	// 			},
+	// 			ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
+	// 		},
+	// 		SKU: &armservicefabricmanagedclusters.SKU{
+	// 			Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-09-01-preview/faultSimulation/ManagedClusterGetFaultSimulation_example.json
+func ExampleManagedClustersClient_GetFaultSimulation() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewManagedClustersClient().GetFaultSimulation(ctx, "resRg", "myCluster", armservicefabricmanagedclusters.FaultSimulationIDContent{
+		SimulationID: to.Ptr("aec13cc2-1d39-4ba6-a1a8-2fc35b00643c"),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armservicefabricmanagedclusters.ManagedClustersClientGetFaultSimulationResponse{
+	// 	FaultSimulation: armservicefabricmanagedclusters.FaultSimulation{
+	// 		EndTime: to.Ptr(time.Time{}),
+	// 		SimulationID: to.Ptr("aec13cc2-1d39-4ba6-a1a8-2fc35b00643c"),
+	// 		StartTime: to.Ptr(time.Date(2024, time.November, 21, 18, 11, 11, 347174200, time.UTC)),
+	// 		Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
+	// 		Details: &armservicefabricmanagedclusters.FaultSimulationDetails{
+	// 			OperationID: to.Ptr("00000000-0000-0000-0000-000000000000"),
+	// 			ClusterID: to.Ptr("dd65fb6d-753b-4664-8798-4f077d4a2e18"),
+	// 			NodeTypeFaultSimulation: []*armservicefabricmanagedclusters.NodeTypeFaultSimulation{
+	// 				{
+	// 					OperationID: to.Ptr("714f0003-80d8-464a-a019-69e6bf89ed4c"),
+	// 					NodeTypeName: to.Ptr("BE"),
+	// 					OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
+	// 					Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
+	// 				},
+	// 			},
+	// 			Parameters: &armservicefabricmanagedclusters.ZoneFaultSimulationContent{
+	// 				Constraints: &armservicefabricmanagedclusters.FaultSimulationConstraints{
+	// 					ExpirationTime: to.Ptr(time.Time{}),
+	// 				},
+	// 				FaultKind: to.Ptr(armservicefabricmanagedclusters.FaultKindZone),
+	// 				Force: to.Ptr(false),
+	// 				Zones: []*string{
+	// 					to.Ptr("2"),
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-09-01-preview/ManagedClusterListByResourceGroupOperation_example.json
+func ExampleManagedClustersClient_NewListByResourceGroupPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewManagedClustersClient().NewListByResourceGroupPager("resRg", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armservicefabricmanagedclusters.ManagedClustersClientListByResourceGroupResponse{
+		// 	ManagedClusterListResult: armservicefabricmanagedclusters.ManagedClusterListResult{
+		// 		NextLink: to.Ptr("http://examplelink.com"),
+		// 		Value: []*armservicefabricmanagedclusters.ManagedCluster{
+		// 			{
+		// 				Name: to.Ptr("myCluster"),
+		// 				Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
+		// 				Etag: to.Ptr("W/\"636462502169240745\""),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster"),
+		// 				Location: to.Ptr("eastus"),
+		// 				Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
+		// 					AdminUserName: to.Ptr("vmadmin"),
+		// 					ClientConnectionPort: to.Ptr[int32](19000),
+		// 					ClusterCertificateThumbprints: []*string{
+		// 						to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
+		// 					},
+		// 					ClusterCodeVersion: to.Ptr("7.1.168.9494"),
+		// 					ClusterID: to.Ptr("92584666-9889-4ae8-8d02-91902923d37f"),
+		// 					ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
+		// 					ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
+		// 					ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
+		// 					DNSName: to.Ptr("myCluster"),
+		// 					FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
+		// 						{
+		// 							Name: to.Ptr("ManagedIdentityTokenService"),
+		// 							Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
+		// 								{
+		// 									Name: to.Ptr("IsEnabled"),
+		// 									Value: to.Ptr("true"),
+		// 								},
+		// 							},
+		// 						},
+		// 					},
+		// 					Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
+		// 					HTTPGatewayConnectionPort: to.Ptr[int32](19080),
+		// 					LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
+		// 					},
+		// 					ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
+		// 				},
+		// 				SKU: &armservicefabricmanagedclusters.SKU{
+		// 					Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 				},
+		// 			},
+		// 			{
+		// 				Name: to.Ptr("myCluster2"),
+		// 				Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
+		// 				Etag: to.Ptr("W/\"636462502164040075\""),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster2"),
+		// 				Location: to.Ptr("eastus"),
+		// 				Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
+		// 					AdminUserName: to.Ptr("vmadmin"),
+		// 					ClientConnectionPort: to.Ptr[int32](19000),
+		// 					ClusterCertificateThumbprints: []*string{
+		// 						to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
+		// 					},
+		// 					ClusterCodeVersion: to.Ptr("7.1.168.9494"),
+		// 					ClusterID: to.Ptr("2747e469-b24e-4039-8a0a-46151419523f"),
+		// 					ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
+		// 					ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
+		// 					ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
+		// 					DNSName: to.Ptr("myCluster2"),
+		// 					FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
+		// 						{
+		// 							Name: to.Ptr("ManagedIdentityTokenService"),
+		// 							Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
+		// 								{
+		// 									Name: to.Ptr("IsEnabled"),
+		// 									Value: to.Ptr("true"),
+		// 								},
+		// 							},
+		// 						},
+		// 					},
+		// 					Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
+		// 					HTTPGatewayConnectionPort: to.Ptr[int32](19080),
+		// 					LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
+		// 					},
+		// 					ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
+		// 				},
+		// 				SKU: &armservicefabricmanagedclusters.SKU{
+		// 					Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/ManagedClusterListBySubscriptionOperation_example.json
+func ExampleManagedClustersClient_NewListBySubscriptionPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewManagedClustersClient().NewListBySubscriptionPager(nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armservicefabricmanagedclusters.ManagedClustersClientListBySubscriptionResponse{
+		// 	ManagedClusterListResult: armservicefabricmanagedclusters.ManagedClusterListResult{
+		// 		NextLink: to.Ptr("http://examplelink.com"),
+		// 		Value: []*armservicefabricmanagedclusters.ManagedCluster{
+		// 			{
+		// 				Name: to.Ptr("myCluster"),
+		// 				Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
+		// 				Etag: to.Ptr("W/\"636462502169240745\""),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster"),
+		// 				Location: to.Ptr("eastus"),
+		// 				Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
+		// 					AdminUserName: to.Ptr("vmadmin"),
+		// 					ClientConnectionPort: to.Ptr[int32](19000),
+		// 					ClusterCertificateThumbprints: []*string{
+		// 						to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
+		// 					},
+		// 					ClusterCodeVersion: to.Ptr("7.1.168.9494"),
+		// 					ClusterID: to.Ptr("92584666-9889-4ae8-8d02-91902923d37f"),
+		// 					ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
+		// 					ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
+		// 					ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
+		// 					DNSName: to.Ptr("myCluster"),
+		// 					FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
+		// 						{
+		// 							Name: to.Ptr("ManagedIdentityTokenService"),
+		// 							Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
+		// 								{
+		// 									Name: to.Ptr("IsEnabled"),
+		// 									Value: to.Ptr("true"),
+		// 								},
+		// 							},
+		// 						},
+		// 					},
+		// 					Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
+		// 					HTTPGatewayConnectionPort: to.Ptr[int32](19080),
+		// 					LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
+		// 					},
+		// 					ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
+		// 				},
+		// 				SKU: &armservicefabricmanagedclusters.SKU{
+		// 					Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 				},
+		// 			},
+		// 			{
+		// 				Name: to.Ptr("myCluster2"),
+		// 				Type: to.Ptr("Microsoft.ServiceFabric/managedClusters"),
+		// 				Etag: to.Ptr("W/\"636462502164040075\""),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster2"),
+		// 				Location: to.Ptr("eastus"),
+		// 				Properties: &armservicefabricmanagedclusters.ManagedClusterProperties{
+		// 					AdminUserName: to.Ptr("vmadmin"),
+		// 					ClientConnectionPort: to.Ptr[int32](19000),
+		// 					ClusterCertificateThumbprints: []*string{
+		// 						to.Ptr("12599211F8F14C90AFA9532AD79A6F2CA1C00622"),
+		// 					},
+		// 					ClusterCodeVersion: to.Ptr("7.1.168.9494"),
+		// 					ClusterID: to.Ptr("2747e469-b24e-4039-8a0a-46151419523f"),
+		// 					ClusterState: to.Ptr(armservicefabricmanagedclusters.ClusterStateWaitingForNodes),
+		// 					ClusterUpgradeCadence: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeCadenceWave0),
+		// 					ClusterUpgradeMode: to.Ptr(armservicefabricmanagedclusters.ClusterUpgradeModeAutomatic),
+		// 					DNSName: to.Ptr("myCluster2"),
+		// 					FabricSettings: []*armservicefabricmanagedclusters.SettingsSectionDescription{
+		// 						{
+		// 							Name: to.Ptr("ManagedIdentityTokenService"),
+		// 							Parameters: []*armservicefabricmanagedclusters.SettingsParameterDescription{
+		// 								{
+		// 									Name: to.Ptr("IsEnabled"),
+		// 									Value: to.Ptr("true"),
+		// 								},
+		// 							},
+		// 						},
+		// 					},
+		// 					Fqdn: to.Ptr("MyCluster.eastus.cloudapp.azure.com"),
+		// 					HTTPGatewayConnectionPort: to.Ptr[int32](19080),
+		// 					LoadBalancingRules: []*armservicefabricmanagedclusters.LoadBalancingRule{
+		// 					},
+		// 					ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
+		// 				},
+		// 				SKU: &armservicefabricmanagedclusters.SKU{
+		// 					Name: to.Ptr(armservicefabricmanagedclusters.SKUNameStandard),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/faultSimulation/ManagedClusterListFaultSimulation_example.json
+func ExampleManagedClustersClient_NewListFaultSimulationPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewManagedClustersClient().NewListFaultSimulationPager("resRg", "myCluster", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armservicefabricmanagedclusters.ManagedClustersClientListFaultSimulationResponse{
+		// 	FaultSimulationListResult: armservicefabricmanagedclusters.FaultSimulationListResult{
+		// 		Value: []*armservicefabricmanagedclusters.FaultSimulation{
+		// 			{
+		// 				EndTime: to.Ptr(time.Time{}),
+		// 				SimulationID: to.Ptr("1bb61ba9-8a41-4d73-b5f0-7fc93b1edfe3"),
+		// 				StartTime: to.Ptr(time.Date(2024, time.November, 21, 21, 27, 55, 445267500, time.UTC)),
+		// 				Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
+		// 				Details: &armservicefabricmanagedclusters.FaultSimulationDetails{
+		// 					OperationID: to.Ptr("b7997d2f-1f07-4245-b197-137b196ecaf3"),
+		// 					ClusterID: to.Ptr("dd65fb6d-753b-4664-8798-4f077d4a2e18"),
+		// 					NodeTypeFaultSimulation: []*armservicefabricmanagedclusters.NodeTypeFaultSimulation{
+		// 						{
+		// 							OperationID: to.Ptr("bff10003-af96-465c-b849-99c18e1f4af6"),
+		// 							NodeTypeName: to.Ptr("BE"),
+		// 							OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
+		// 							Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
+		// 						},
+		// 						{
+		// 							OperationID: to.Ptr("6021d3c9-6def-4e9e-b133-d58ac1c3a4cc"),
+		// 							NodeTypeName: to.Ptr("FE"),
+		// 							OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
+		// 							Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusActive),
+		// 						},
+		// 					},
+		// 					Parameters: &armservicefabricmanagedclusters.ZoneFaultSimulationContent{
+		// 						Constraints: &armservicefabricmanagedclusters.FaultSimulationConstraints{
+		// 							ExpirationTime: to.Ptr(time.Time{}),
+		// 						},
+		// 						FaultKind: to.Ptr(armservicefabricmanagedclusters.FaultKindZone),
+		// 						Force: to.Ptr(false),
+		// 						Zones: []*string{
+		// 							to.Ptr("3"),
+		// 						},
+		// 					},
+		// 				},
+		// 			},
+		// 			{
+		// 				EndTime: to.Ptr(time.Date(2024, time.November, 21, 21, 24, 13, 82339000, time.UTC)),
+		// 				SimulationID: to.Ptr("aec13cc2-1d39-4ba6-a1a8-2fc35b00643c"),
+		// 				StartTime: to.Ptr(time.Date(2024, time.November, 21, 18, 11, 11, 347174200, time.UTC)),
+		// 				Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusDone),
+		// 				Details: &armservicefabricmanagedclusters.FaultSimulationDetails{
+		// 					OperationID: to.Ptr("3e22a9a7-13c1-450b-af5e-2c739b963bdf"),
+		// 					ClusterID: to.Ptr("dd65fb6d-753b-4664-8798-4f077d4a2e18"),
+		// 					NodeTypeFaultSimulation: []*armservicefabricmanagedclusters.NodeTypeFaultSimulation{
+		// 						{
+		// 							OperationID: to.Ptr("391d0003-0d46-474c-9839-cbc345938704"),
+		// 							NodeTypeName: to.Ptr("BE"),
+		// 							OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
+		// 							Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusDone),
+		// 						},
+		// 						{
+		// 							OperationID: to.Ptr("cf4ac1d7-e588-491e-9e6f-ce15a17bf389"),
+		// 							NodeTypeName: to.Ptr("FE"),
+		// 							OperationStatus: to.Ptr(armservicefabricmanagedclusters.SfmcOperationStatusSucceeded),
+		// 							Status: to.Ptr(armservicefabricmanagedclusters.FaultSimulationStatusDone),
+		// 						},
+		// 					},
+		// 					Parameters: &armservicefabricmanagedclusters.ZoneFaultSimulationContent{
+		// 						Constraints: &armservicefabricmanagedclusters.FaultSimulationConstraints{
+		// 							ExpirationTime: to.Ptr(time.Time{}),
+		// 						},
+		// 						FaultKind: to.Ptr(armservicefabricmanagedclusters.FaultKindZone),
+		// 						Force: to.Ptr(false),
+		// 						Zones: []*string{
+		// 							to.Ptr("2"),
+		// 						},
+		// 					},
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }

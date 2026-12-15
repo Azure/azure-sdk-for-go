@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-05-01-preview/NodeTypePutOperationAutoScale_example.json
+// Generated from example definition: 2026-09-01-preview/NodeTypePutOperationAutoScale_example.json
 func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithAutoScaleParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -158,7 +158,7 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithAutoScaleParamet
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypePutOperationCustomImage_example.json
+// Generated from example definition: 2026-09-01-preview/NodeTypePutOperationCustomImage_example.json
 func ExampleNodeTypesClient_BeginCreateOrUpdate_putNodeTypeWithCustomVMImage() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -213,7 +213,7 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putNodeTypeWithCustomVMImage() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypePutOperationCustomSharedGalleriesImage_example.json
+// Generated from example definition: 2026-09-01-preview/NodeTypePutOperationCustomSharedGalleriesImage_example.json
 func ExampleNodeTypesClient_BeginCreateOrUpdate_putNodeTypeWithSharedGalleriesCustomVMImage() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -268,7 +268,7 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putNodeTypeWithSharedGalleriesCu
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypePutOperationDedicatedHost_example.json
+// Generated from example definition: 2026-09-01-preview/NodeTypePutOperationDedicatedHost_example.json
 func ExampleNodeTypesClient_BeginCreateOrUpdate_putNodeTypeWithDedicatedHosts() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -340,7 +340,7 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putNodeTypeWithDedicatedHosts() 
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypePutOperationStateless_example.json
+// Generated from example definition: 2026-09-01-preview/NodeTypePutOperationStateless_example.json
 func ExampleNodeTypesClient_BeginCreateOrUpdate_putAnStatelessNodeTypeWithTemporaryDiskForServiceFabric() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -426,7 +426,7 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putAnStatelessNodeTypeWithTempor
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypePutOperationVmImagePlan_example.json
+// Generated from example definition: 2026-09-01-preview/NodeTypePutOperationVmImagePlan_example.json
 func ExampleNodeTypesClient_BeginCreateOrUpdate_putNodeTypeWithVMImagePlan() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -497,7 +497,7 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putNodeTypeWithVMImagePlan() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypePutOperation_example_max.json
+// Generated from example definition: 2026-09-01-preview/NodeTypePutOperation_example_max.json
 func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithMaximumParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -512,16 +512,24 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithMaximumParameter
 		Properties: &armservicefabricmanagedclusters.NodeTypeProperties{
 			AdditionalDataDisks: []*armservicefabricmanagedclusters.VmssDataDisk{
 				{
-					DiskLetter: to.Ptr("F"),
-					DiskSizeGB: to.Ptr[int32](256),
-					DiskType:   to.Ptr(armservicefabricmanagedclusters.DiskTypeStandardSSDLRS),
-					Lun:        to.Ptr[int32](1),
+					DiskLetter:              to.Ptr("F"),
+					DiskSizeGB:              to.Ptr[int32](256),
+					DiskType:                to.Ptr(armservicefabricmanagedclusters.DiskTypeStandardSSDLRS),
+					Lun:                     to.Ptr[int32](1),
+					Caching:                 to.Ptr(armservicefabricmanagedclusters.DiskCachingTypeReadOnly),
+					WriteAcceleratorEnabled: to.Ptr(false),
+					DiskIOPSReadWrite:       to.Ptr[int32](3000),
+					DiskMBpsReadWrite:       to.Ptr[int32](125),
 				},
 				{
-					DiskLetter: to.Ptr("G"),
-					DiskSizeGB: to.Ptr[int32](150),
-					DiskType:   to.Ptr(armservicefabricmanagedclusters.DiskTypePremiumLRS),
-					Lun:        to.Ptr[int32](2),
+					DiskLetter:              to.Ptr("G"),
+					DiskSizeGB:              to.Ptr[int32](150),
+					DiskType:                to.Ptr(armservicefabricmanagedclusters.DiskTypePremiumLRS),
+					Lun:                     to.Ptr[int32](2),
+					Caching:                 to.Ptr(armservicefabricmanagedclusters.DiskCachingTypeReadOnly),
+					WriteAcceleratorEnabled: to.Ptr(false),
+					DiskIOPSReadWrite:       to.Ptr[int32](3000),
+					DiskMBpsReadWrite:       to.Ptr[int32](125),
 				},
 			},
 			AdditionalNetworkInterfaceConfigurations: []*armservicefabricmanagedclusters.AdditionalNetworkInterfaceConfiguration{
@@ -679,7 +687,24 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithMaximumParameter
 				to.Ptr(armservicefabricmanagedclusters.VMSetupActionEnableContainers),
 				to.Ptr(armservicefabricmanagedclusters.VMSetupActionEnableHyperV),
 			},
-			VMSize: to.Ptr("Standard_DS3"),
+			VMSize: to.Ptr("Mix"),
+			SKUProfile: &armservicefabricmanagedclusters.SKUProfile{
+				VMSizes: []*armservicefabricmanagedclusters.SKUProfileVMSize{
+					{
+						Name: to.Ptr("Standard_D2s_v3"),
+						Rank: to.Ptr[int32](1),
+					},
+					{
+						Name: to.Ptr("Standard_D4s_v3"),
+						Rank: to.Ptr[int32](2),
+					},
+				},
+				AllocationStrategy: to.Ptr(armservicefabricmanagedclusters.AllocationStrategyPrioritized),
+			},
+			DataDiskCaching:                 to.Ptr(armservicefabricmanagedclusters.DiskCachingTypeReadOnly),
+			DataDiskWriteAcceleratorEnabled: to.Ptr(false),
+			DataDiskIOPSReadWrite:           to.Ptr[int32](5000),
+			DataDiskMBpsReadWrite:           to.Ptr[int32](200),
 		},
 	}, nil)
 	if err != nil {
@@ -704,12 +729,20 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithMaximumParameter
 	// 					DiskSizeGB: to.Ptr[int32](256),
 	// 					DiskType: to.Ptr(armservicefabricmanagedclusters.DiskTypeStandardSSDLRS),
 	// 					Lun: to.Ptr[int32](1),
+	// 					Caching: to.Ptr(armservicefabricmanagedclusters.DiskCachingTypeReadOnly),
+	// 					WriteAcceleratorEnabled: to.Ptr(false),
+	// 					DiskIOPSReadWrite: to.Ptr[int32](3000),
+	// 					DiskMBpsReadWrite: to.Ptr[int32](125),
 	// 				},
 	// 				{
 	// 					DiskLetter: to.Ptr("G"),
 	// 					DiskSizeGB: to.Ptr[int32](150),
 	// 					DiskType: to.Ptr(armservicefabricmanagedclusters.DiskTypePremiumLRS),
 	// 					Lun: to.Ptr[int32](2),
+	// 					Caching: to.Ptr(armservicefabricmanagedclusters.DiskCachingTypeReadOnly),
+	// 					WriteAcceleratorEnabled: to.Ptr(false),
+	// 					DiskIOPSReadWrite: to.Ptr[int32](3000),
+	// 					DiskMBpsReadWrite: to.Ptr[int32](125),
 	// 				},
 	// 			},
 	// 			AdditionalNetworkInterfaceConfigurations: []*armservicefabricmanagedclusters.AdditionalNetworkInterfaceConfiguration{
@@ -865,12 +898,29 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithMaximumParameter
 	// 				to.Ptr(armservicefabricmanagedclusters.VMSetupActionEnableContainers),
 	// 				to.Ptr(armservicefabricmanagedclusters.VMSetupActionEnableHyperV),
 	// 			},
-	// 			VMSize: to.Ptr("Standard_DS3"),
+	// 			VMSize: to.Ptr("Mix"),
 	// 			Zones: []*string{
 	// 				to.Ptr("1"),
 	// 				to.Ptr("2"),
 	// 				to.Ptr("3"),
 	// 			},
+	// 			SKUProfile: &armservicefabricmanagedclusters.SKUProfile{
+	// 				VMSizes: []*armservicefabricmanagedclusters.SKUProfileVMSize{
+	// 					{
+	// 						Name: to.Ptr("Standard_D2s_v3"),
+	// 						Rank: to.Ptr[int32](1),
+	// 					},
+	// 					{
+	// 						Name: to.Ptr("Standard_D4s_v3"),
+	// 						Rank: to.Ptr[int32](2),
+	// 					},
+	// 				},
+	// 				AllocationStrategy: to.Ptr(armservicefabricmanagedclusters.AllocationStrategyPrioritized),
+	// 			},
+	// 			DataDiskCaching: to.Ptr(armservicefabricmanagedclusters.DiskCachingTypeReadOnly),
+	// 			DataDiskWriteAcceleratorEnabled: to.Ptr(false),
+	// 			DataDiskIOPSReadWrite: to.Ptr[int32](5000),
+	// 			DataDiskMBpsReadWrite: to.Ptr[int32](200),
 	// 		},
 	// 		Tags: map[string]*string{
 	// 		},
@@ -878,7 +928,7 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithMaximumParameter
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypePutOperation_example_min.json
+// Generated from example definition: 2026-09-01-preview/NodeTypePutOperation_example_min.json
 func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithMinimumParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -939,7 +989,7 @@ func ExampleNodeTypesClient_BeginCreateOrUpdate_putANodeTypeWithMinimumParameter
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/DeallocateNodes_example.json
+// Generated from example definition: 2026-09-01-preview/DeallocateNodes_example.json
 func ExampleNodeTypesClient_BeginDeallocate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -965,7 +1015,7 @@ func ExampleNodeTypesClient_BeginDeallocate() {
 	}
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypeDeleteOperation_example.json
+// Generated from example definition: 2026-09-01-preview/NodeTypeDeleteOperation_example.json
 func ExampleNodeTypesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -986,7 +1036,7 @@ func ExampleNodeTypesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-05-01-preview/DeleteNodes_example.json
+// Generated from example definition: 2026-09-01-preview/DeleteNodes_example.json
 func ExampleNodeTypesClient_BeginDeleteNode() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1012,7 +1062,424 @@ func ExampleNodeTypesClient_BeginDeleteNode() {
 	}
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypeGetOperation_example.json
+// Generated from example definition: 2026-09-01-preview/RedeployNodes_UD_example.json
+func ExampleNodeTypesClient_BeginRedeploy_redeployAllNodesByUpgradeDomain() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginRedeploy(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
+		UpdateType: to.Ptr(armservicefabricmanagedclusters.UpdateTypeByUpgradeDomain),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/RedeployNodes_example.json
+func ExampleNodeTypesClient_BeginRedeploy_redeployNodes() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginRedeploy(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
+		Nodes: []*string{
+			to.Ptr("BE_0"),
+			to.Ptr("BE_1"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/ReimageNodes_UD_example.json
+func ExampleNodeTypesClient_BeginReimage_reimageAllNodesByUpgradeDomain() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginReimage(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
+		UpdateType: to.Ptr(armservicefabricmanagedclusters.UpdateTypeByUpgradeDomain),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/ReimageNodes_example.json
+func ExampleNodeTypesClient_BeginReimage_reimageNodes() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginReimage(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
+		Nodes: []*string{
+			to.Ptr("BE_0"),
+			to.Ptr("BE_3"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/ReimageAllDisks_example.json
+func ExampleNodeTypesClient_BeginReimageAllDisks() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginReimageAllDisks(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.ReimageAllDisksParameters{
+		Nodes: []*string{
+			to.Ptr("BE_0"),
+		},
+		Force: to.Ptr(false),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/RestartNodes_example.json
+func ExampleNodeTypesClient_BeginRestart() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginRestart(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
+		Nodes: []*string{
+			to.Ptr("BE_0"),
+			to.Ptr("BE_3"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/StartNodes_example.json
+func ExampleNodeTypesClient_BeginStart() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginStart(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
+		Nodes: []*string{
+			to.Ptr("BE_0"),
+			to.Ptr("BE_1"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/faultSimulation/NodeTypeStartFaultSimulation_example.json
+func ExampleNodeTypesClient_BeginStartFaultSimulation() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginStartFaultSimulation(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.FaultSimulationContentWrapper{
+		Parameters: &armservicefabricmanagedclusters.ZoneFaultSimulationContent{
+			FaultKind: to.Ptr(armservicefabricmanagedclusters.FaultKindZone),
+			Zones: []*string{
+				to.Ptr("2"),
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/faultSimulation/NodeTypeStopFaultSimulation_example.json
+func ExampleNodeTypesClient_BeginStopFaultSimulation() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginStopFaultSimulation(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.FaultSimulationIDContent{
+		SimulationID: to.Ptr("1bb61ba9-8a41-4d73-b5f0-7fc93b1edfe3"),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/NodeTypePatchOperationAutoScale_example.json
+func ExampleNodeTypesClient_BeginUpdate_patchANodeTypeWhileAutoScaling() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginUpdate(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeUpdateParameters{
+		SKU: &armservicefabricmanagedclusters.NodeTypeSKU{
+			Name:     to.Ptr("Standard_S0"),
+			Capacity: to.Ptr[int32](10),
+			Tier:     to.Ptr("Standard"),
+		},
+		Tags: map[string]*string{
+			"a": to.Ptr("b"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armservicefabricmanagedclusters.NodeTypesClientUpdateResponse{
+	// 	NodeType: armservicefabricmanagedclusters.NodeType{
+	// 		Name: to.Ptr("BE"),
+	// 		Type: to.Ptr("Microsoft.ServiceFabric/managedClusters/nodeTypes"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster/nodeTypes/BE"),
+	// 		Properties: &armservicefabricmanagedclusters.NodeTypeProperties{
+	// 			Capacities: map[string]*string{
+	// 				"ClientConnections": to.Ptr("65536"),
+	// 			},
+	// 			DataDiskSizeGB: to.Ptr[int32](200),
+	// 			DataDiskType: to.Ptr(armservicefabricmanagedclusters.DiskTypeStandardSSDLRS),
+	// 			IsPrimary: to.Ptr(false),
+	// 			IsStateless: to.Ptr(false),
+	// 			PlacementProperties: map[string]*string{
+	// 				"HasSSD": to.Ptr("true"),
+	// 				"NodeColor": to.Ptr("green"),
+	// 				"SomeProperty": to.Ptr("5"),
+	// 			},
+	// 			ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
+	// 			VMExtensions: []*armservicefabricmanagedclusters.VMSSExtension{
+	// 				{
+	// 					Name: to.Ptr("Microsoft.Azure.Geneva.GenevaMonitoring"),
+	// 					Properties: &armservicefabricmanagedclusters.VMSSExtensionProperties{
+	// 						Type: to.Ptr("GenevaMonitoring"),
+	// 						AutoUpgradeMinorVersion: to.Ptr(true),
+	// 						Publisher: to.Ptr("Microsoft.Azure.Geneva"),
+	// 						Settings: map[string]any{
+	// 						},
+	// 						TypeHandlerVersion: to.Ptr("2.0"),
+	// 					},
+	// 				},
+	// 			},
+	// 			VMImageOffer: to.Ptr("WindowsServer"),
+	// 			VMImagePublisher: to.Ptr("MicrosoftWindowsServer"),
+	// 			VMImageSKU: to.Ptr("2016-Datacenter-Server-Core"),
+	// 			VMImageVersion: to.Ptr("latest"),
+	// 			VMInstanceCount: to.Ptr[int32](10),
+	// 			VMManagedIdentity: &armservicefabricmanagedclusters.VMManagedIdentity{
+	// 				UserAssignedIdentities: []*string{
+	// 					to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resRg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity"),
+	// 				},
+	// 			},
+	// 			VMSecrets: []*armservicefabricmanagedclusters.VaultSecretGroup{
+	// 				{
+	// 					SourceVault: &armservicefabricmanagedclusters.SubResource{
+	// 						ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resRg/providers/Microsoft.KeyVault/vaults/myVault"),
+	// 					},
+	// 					VaultCertificates: []*armservicefabricmanagedclusters.VaultCertificate{
+	// 						{
+	// 							CertificateStore: to.Ptr("My"),
+	// 							CertificateURL: to.Ptr("https://myVault.vault.azure.net:443/secrets/myCert/ef1a31d39e1f46bca33def54b6cda54c"),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			VMSize: to.Ptr("Standard_D3"),
+	// 		},
+	// 		SKU: &armservicefabricmanagedclusters.NodeTypeSKU{
+	// 			Name: to.Ptr("Standard_S0"),
+	// 			Capacity: to.Ptr[int32](10),
+	// 			Tier: to.Ptr("Standard"),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"a": to.Ptr("b"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-09-01-preview/NodeTypePatchOperation_example.json
+func ExampleNodeTypesClient_BeginUpdate_patchANodeType() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewNodeTypesClient().BeginUpdate(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeUpdateParameters{
+		Tags: map[string]*string{
+			"a": to.Ptr("b"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armservicefabricmanagedclusters.NodeTypesClientUpdateResponse{
+	// 	NodeType: armservicefabricmanagedclusters.NodeType{
+	// 		Name: to.Ptr("BE"),
+	// 		Type: to.Ptr("Microsoft.ServiceFabric/managedClusters/nodeTypes"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster/nodeTypes/BE"),
+	// 		Properties: &armservicefabricmanagedclusters.NodeTypeProperties{
+	// 			Capacities: map[string]*string{
+	// 				"ClientConnections": to.Ptr("65536"),
+	// 			},
+	// 			DataDiskSizeGB: to.Ptr[int32](200),
+	// 			DataDiskType: to.Ptr(armservicefabricmanagedclusters.DiskTypeStandardSSDLRS),
+	// 			IsPrimary: to.Ptr(false),
+	// 			IsStateless: to.Ptr(false),
+	// 			PlacementProperties: map[string]*string{
+	// 				"HasSSD": to.Ptr("true"),
+	// 				"NodeColor": to.Ptr("green"),
+	// 				"SomeProperty": to.Ptr("5"),
+	// 			},
+	// 			ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
+	// 			VMExtensions: []*armservicefabricmanagedclusters.VMSSExtension{
+	// 				{
+	// 					Name: to.Ptr("Microsoft.Azure.Geneva.GenevaMonitoring"),
+	// 					Properties: &armservicefabricmanagedclusters.VMSSExtensionProperties{
+	// 						Type: to.Ptr("GenevaMonitoring"),
+	// 						AutoUpgradeMinorVersion: to.Ptr(true),
+	// 						Publisher: to.Ptr("Microsoft.Azure.Geneva"),
+	// 						Settings: map[string]any{
+	// 						},
+	// 						TypeHandlerVersion: to.Ptr("2.0"),
+	// 					},
+	// 				},
+	// 			},
+	// 			VMImageOffer: to.Ptr("WindowsServer"),
+	// 			VMImagePublisher: to.Ptr("MicrosoftWindowsServer"),
+	// 			VMImageSKU: to.Ptr("2016-Datacenter-Server-Core"),
+	// 			VMImageVersion: to.Ptr("latest"),
+	// 			VMInstanceCount: to.Ptr[int32](10),
+	// 			VMManagedIdentity: &armservicefabricmanagedclusters.VMManagedIdentity{
+	// 				UserAssignedIdentities: []*string{
+	// 					to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resRg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity"),
+	// 				},
+	// 			},
+	// 			VMSecrets: []*armservicefabricmanagedclusters.VaultSecretGroup{
+	// 				{
+	// 					SourceVault: &armservicefabricmanagedclusters.SubResource{
+	// 						ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resRg/providers/Microsoft.KeyVault/vaults/myVault"),
+	// 					},
+	// 					VaultCertificates: []*armservicefabricmanagedclusters.VaultCertificate{
+	// 						{
+	// 							CertificateStore: to.Ptr("My"),
+	// 							CertificateURL: to.Ptr("https://myVault.vault.azure.net:443/secrets/myCert/ef1a31d39e1f46bca33def54b6cda54c"),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			VMSize: to.Ptr("Standard_D3"),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"a": to.Ptr("b"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-09-01-preview/NodeTypeGetOperation_example.json
 func ExampleNodeTypesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1070,7 +1537,7 @@ func ExampleNodeTypesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/faultSimulation/NodeTypeGetFaultSimulation_example.json
+// Generated from example definition: 2026-09-01-preview/faultSimulation/NodeTypeGetFaultSimulation_example.json
 func ExampleNodeTypesClient_GetFaultSimulation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1122,7 +1589,7 @@ func ExampleNodeTypesClient_GetFaultSimulation() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01-preview/NodeTypeListOperation_example.json
+// Generated from example definition: 2026-09-01-preview/NodeTypeListOperation_example.json
 func ExampleNodeTypesClient_NewListByManagedClustersPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1236,7 +1703,7 @@ func ExampleNodeTypesClient_NewListByManagedClustersPager() {
 	}
 }
 
-// Generated from example definition: 2026-05-01-preview/faultSimulation/NodeTypeListFaultSimulation_example.json
+// Generated from example definition: 2026-09-01-preview/faultSimulation/NodeTypeListFaultSimulation_example.json
 func ExampleNodeTypesClient_NewListFaultSimulationPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1321,395 +1788,4 @@ func ExampleNodeTypesClient_NewListFaultSimulationPager() {
 		// 	},
 		// }
 	}
-}
-
-// Generated from example definition: 2026-05-01-preview/RedeployNodes_UD_example.json
-func ExampleNodeTypesClient_BeginRedeploy_redeployAllNodesByUpgradeDomain() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginRedeploy(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
-		UpdateType: to.Ptr(armservicefabricmanagedclusters.UpdateTypeByUpgradeDomain),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/RedeployNodes_example.json
-func ExampleNodeTypesClient_BeginRedeploy_redeployNodes() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginRedeploy(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
-		Nodes: []*string{
-			to.Ptr("BE_0"),
-			to.Ptr("BE_1"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/ReimageNodes_UD_example.json
-func ExampleNodeTypesClient_BeginReimage_reimageAllNodesByUpgradeDomain() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginReimage(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
-		UpdateType: to.Ptr(armservicefabricmanagedclusters.UpdateTypeByUpgradeDomain),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/ReimageNodes_example.json
-func ExampleNodeTypesClient_BeginReimage_reimageNodes() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginReimage(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
-		Nodes: []*string{
-			to.Ptr("BE_0"),
-			to.Ptr("BE_3"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/RestartNodes_example.json
-func ExampleNodeTypesClient_BeginRestart() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginRestart(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
-		Nodes: []*string{
-			to.Ptr("BE_0"),
-			to.Ptr("BE_3"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/StartNodes_example.json
-func ExampleNodeTypesClient_BeginStart() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginStart(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeActionParameters{
-		Nodes: []*string{
-			to.Ptr("BE_0"),
-			to.Ptr("BE_1"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/faultSimulation/NodeTypeStartFaultSimulation_example.json
-func ExampleNodeTypesClient_BeginStartFaultSimulation() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginStartFaultSimulation(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.FaultSimulationContentWrapper{
-		Parameters: &armservicefabricmanagedclusters.ZoneFaultSimulationContent{
-			FaultKind: to.Ptr(armservicefabricmanagedclusters.FaultKindZone),
-			Zones: []*string{
-				to.Ptr("2"),
-			},
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/faultSimulation/NodeTypeStopFaultSimulation_example.json
-func ExampleNodeTypesClient_BeginStopFaultSimulation() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginStopFaultSimulation(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.FaultSimulationIDContent{
-		SimulationID: to.Ptr("1bb61ba9-8a41-4d73-b5f0-7fc93b1edfe3"),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-05-01-preview/NodeTypePatchOperationAutoScale_example.json
-func ExampleNodeTypesClient_BeginUpdate_patchANodeTypeWhileAutoScaling() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginUpdate(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeUpdateParameters{
-		SKU: &armservicefabricmanagedclusters.NodeTypeSKU{
-			Name:     to.Ptr("Standard_S0"),
-			Capacity: to.Ptr[int32](10),
-			Tier:     to.Ptr("Standard"),
-		},
-		Tags: map[string]*string{
-			"a": to.Ptr("b"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armservicefabricmanagedclusters.NodeTypesClientUpdateResponse{
-	// 	NodeType: armservicefabricmanagedclusters.NodeType{
-	// 		Name: to.Ptr("BE"),
-	// 		Type: to.Ptr("Microsoft.ServiceFabric/managedClusters/nodeTypes"),
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster/nodeTypes/BE"),
-	// 		Properties: &armservicefabricmanagedclusters.NodeTypeProperties{
-	// 			Capacities: map[string]*string{
-	// 				"ClientConnections": to.Ptr("65536"),
-	// 			},
-	// 			DataDiskSizeGB: to.Ptr[int32](200),
-	// 			DataDiskType: to.Ptr(armservicefabricmanagedclusters.DiskTypeStandardSSDLRS),
-	// 			IsPrimary: to.Ptr(false),
-	// 			IsStateless: to.Ptr(false),
-	// 			PlacementProperties: map[string]*string{
-	// 				"HasSSD": to.Ptr("true"),
-	// 				"NodeColor": to.Ptr("green"),
-	// 				"SomeProperty": to.Ptr("5"),
-	// 			},
-	// 			ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
-	// 			VMExtensions: []*armservicefabricmanagedclusters.VMSSExtension{
-	// 				{
-	// 					Name: to.Ptr("Microsoft.Azure.Geneva.GenevaMonitoring"),
-	// 					Properties: &armservicefabricmanagedclusters.VMSSExtensionProperties{
-	// 						Type: to.Ptr("GenevaMonitoring"),
-	// 						AutoUpgradeMinorVersion: to.Ptr(true),
-	// 						Publisher: to.Ptr("Microsoft.Azure.Geneva"),
-	// 						Settings: map[string]any{
-	// 						},
-	// 						TypeHandlerVersion: to.Ptr("2.0"),
-	// 					},
-	// 				},
-	// 			},
-	// 			VMImageOffer: to.Ptr("WindowsServer"),
-	// 			VMImagePublisher: to.Ptr("MicrosoftWindowsServer"),
-	// 			VMImageSKU: to.Ptr("2016-Datacenter-Server-Core"),
-	// 			VMImageVersion: to.Ptr("latest"),
-	// 			VMInstanceCount: to.Ptr[int32](10),
-	// 			VMManagedIdentity: &armservicefabricmanagedclusters.VMManagedIdentity{
-	// 				UserAssignedIdentities: []*string{
-	// 					to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resRg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity"),
-	// 				},
-	// 			},
-	// 			VMSecrets: []*armservicefabricmanagedclusters.VaultSecretGroup{
-	// 				{
-	// 					SourceVault: &armservicefabricmanagedclusters.SubResource{
-	// 						ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resRg/providers/Microsoft.KeyVault/vaults/myVault"),
-	// 					},
-	// 					VaultCertificates: []*armservicefabricmanagedclusters.VaultCertificate{
-	// 						{
-	// 							CertificateStore: to.Ptr("My"),
-	// 							CertificateURL: to.Ptr("https://myVault.vault.azure.net:443/secrets/myCert/ef1a31d39e1f46bca33def54b6cda54c"),
-	// 						},
-	// 					},
-	// 				},
-	// 			},
-	// 			VMSize: to.Ptr("Standard_D3"),
-	// 		},
-	// 		SKU: &armservicefabricmanagedclusters.NodeTypeSKU{
-	// 			Name: to.Ptr("Standard_S0"),
-	// 			Capacity: to.Ptr[int32](10),
-	// 			Tier: to.Ptr("Standard"),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 			"a": to.Ptr("b"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-05-01-preview/NodeTypePatchOperation_example.json
-func ExampleNodeTypesClient_BeginUpdate_patchANodeType() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armservicefabricmanagedclusters.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewNodeTypesClient().BeginUpdate(ctx, "resRg", "myCluster", "BE", armservicefabricmanagedclusters.NodeTypeUpdateParameters{
-		Tags: map[string]*string{
-			"a": to.Ptr("b"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armservicefabricmanagedclusters.NodeTypesClientUpdateResponse{
-	// 	NodeType: armservicefabricmanagedclusters.NodeType{
-	// 		Name: to.Ptr("BE"),
-	// 		Type: to.Ptr("Microsoft.ServiceFabric/managedClusters/nodeTypes"),
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/resRg/providers/Microsoft.ServiceFabric/managedClusters/myCluster/nodeTypes/BE"),
-	// 		Properties: &armservicefabricmanagedclusters.NodeTypeProperties{
-	// 			Capacities: map[string]*string{
-	// 				"ClientConnections": to.Ptr("65536"),
-	// 			},
-	// 			DataDiskSizeGB: to.Ptr[int32](200),
-	// 			DataDiskType: to.Ptr(armservicefabricmanagedclusters.DiskTypeStandardSSDLRS),
-	// 			IsPrimary: to.Ptr(false),
-	// 			IsStateless: to.Ptr(false),
-	// 			PlacementProperties: map[string]*string{
-	// 				"HasSSD": to.Ptr("true"),
-	// 				"NodeColor": to.Ptr("green"),
-	// 				"SomeProperty": to.Ptr("5"),
-	// 			},
-	// 			ProvisioningState: to.Ptr(armservicefabricmanagedclusters.ManagedResourceProvisioningStateSucceeded),
-	// 			VMExtensions: []*armservicefabricmanagedclusters.VMSSExtension{
-	// 				{
-	// 					Name: to.Ptr("Microsoft.Azure.Geneva.GenevaMonitoring"),
-	// 					Properties: &armservicefabricmanagedclusters.VMSSExtensionProperties{
-	// 						Type: to.Ptr("GenevaMonitoring"),
-	// 						AutoUpgradeMinorVersion: to.Ptr(true),
-	// 						Publisher: to.Ptr("Microsoft.Azure.Geneva"),
-	// 						Settings: map[string]any{
-	// 						},
-	// 						TypeHandlerVersion: to.Ptr("2.0"),
-	// 					},
-	// 				},
-	// 			},
-	// 			VMImageOffer: to.Ptr("WindowsServer"),
-	// 			VMImagePublisher: to.Ptr("MicrosoftWindowsServer"),
-	// 			VMImageSKU: to.Ptr("2016-Datacenter-Server-Core"),
-	// 			VMImageVersion: to.Ptr("latest"),
-	// 			VMInstanceCount: to.Ptr[int32](10),
-	// 			VMManagedIdentity: &armservicefabricmanagedclusters.VMManagedIdentity{
-	// 				UserAssignedIdentities: []*string{
-	// 					to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resRg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity"),
-	// 				},
-	// 			},
-	// 			VMSecrets: []*armservicefabricmanagedclusters.VaultSecretGroup{
-	// 				{
-	// 					SourceVault: &armservicefabricmanagedclusters.SubResource{
-	// 						ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/resRg/providers/Microsoft.KeyVault/vaults/myVault"),
-	// 					},
-	// 					VaultCertificates: []*armservicefabricmanagedclusters.VaultCertificate{
-	// 						{
-	// 							CertificateStore: to.Ptr("My"),
-	// 							CertificateURL: to.Ptr("https://myVault.vault.azure.net:443/secrets/myCert/ef1a31d39e1f46bca33def54b6cda54c"),
-	// 						},
-	// 					},
-	// 				},
-	// 			},
-	// 			VMSize: to.Ptr("Standard_D3"),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 			"a": to.Ptr("b"),
-	// 		},
-	// 	},
-	// }
 }

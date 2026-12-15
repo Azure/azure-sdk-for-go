@@ -14,6 +14,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/eng/tools/internal/exports"
 	internalutils "github.com/Azure/azure-sdk-for-go/eng/tools/internal/utils"
 	"github.com/Masterminds/semver"
+	"github.com/go-git/go-git/v6"
 	"github.com/stretchr/testify/require"
 )
 
@@ -346,4 +347,52 @@ No versions yet.
 			}
 		})
 	}
+}
+
+func TestCreateNewChangelog(t *testing.T) {
+	t.Run("with testdata/_metadata.json", func(t *testing.T) {
+		rootDir := t.TempDir()
+		_, err := git.PlainInit(rootDir, false)
+		require.NoError(t, err)
+
+		sdkRepo, err := repo.OpenSDKRepository(rootDir)
+		require.NoError(t, err)
+
+		modulePath := filepath.Join(rootDir, "sdk", "resourcemanager", "compute", "armcompute")
+		testdataDir := filepath.Join(modulePath, "testdata")
+		require.NoError(t, os.MkdirAll(testdataDir, 0755))
+		require.NoError(t, os.WriteFile(
+			filepath.Join(testdataDir, "_metadata.json"),
+			[]byte(`{"apiVersions":{"Compute":"2026-03-01","Disk":"2026-03-02","Gallery":"2025-12-03"}}`),
+			0644,
+		))
+
+		require.NoError(t, CreateNewChangelog(modulePath, sdkRepo, "0.1.0", "2026-12-08"))
+
+		actual, err := os.ReadFile(filepath.Join(modulePath, "CHANGELOG.md"))
+		require.NoError(t, err)
+
+		expected := "# Release History\n\n## 0.1.0 (2026-12-08)\n### Features Added\n\n- Package API versions: Compute to `2026-03-01`, Disk to `2026-03-02`, and Gallery to `2025-12-03`.\n\n### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt)."
+		require.Equal(t, expected, string(actual))
+	})
+
+	t.Run("without testdata/_metadata.json", func(t *testing.T) {
+		rootDir := t.TempDir()
+		_, err := git.PlainInit(rootDir, false)
+		require.NoError(t, err)
+
+		sdkRepo, err := repo.OpenSDKRepository(rootDir)
+		require.NoError(t, err)
+
+		modulePath := filepath.Join(rootDir, "sdk", "resourcemanager", "foo", "armfoo")
+		require.NoError(t, os.MkdirAll(modulePath, 0755))
+
+		require.NoError(t, CreateNewChangelog(modulePath, sdkRepo, "0.1.0", "2026-12-08"))
+
+		actual, err := os.ReadFile(filepath.Join(modulePath, "CHANGELOG.md"))
+		require.NoError(t, err)
+
+		expected := "# Release History\n\n## 0.1.0 (2026-12-08)\n### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/foo/armfoo` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt)."
+		require.Equal(t, expected, string(actual))
+	})
 }

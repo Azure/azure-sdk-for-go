@@ -11,7 +11,6 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/tracing"
 )
 
@@ -31,7 +30,10 @@ func (a *AzureAppConfigurationClient) Tracer() tracing.Tracer {
 }
 
 func (client *AzureAppConfigurationClient) NewGetKeyValuesPagerWithNextLinks(options *AzureAppConfigurationClientGetKeyValuesOptions) *runtime.Pager[AzureAppConfigurationClientGetKeyValuesResponse] {
-	return newPagerWithNextLinks(client,
+	if options == nil {
+		options = &AzureAppConfigurationClientGetKeyValuesOptions{}
+	}
+	return newPagerWithNextLinks(client, options.AcceptDatetime,
 		func(ctx context.Context) (*policy.Request, error) {
 			return client.getKeyValuesCreateRequest(ctx, options)
 		},
@@ -41,7 +43,10 @@ func (client *AzureAppConfigurationClient) NewGetKeyValuesPagerWithNextLinks(opt
 }
 
 func (client *AzureAppConfigurationClient) NewGetRevisionsPagerWithNextLinks(options *AzureAppConfigurationClientGetRevisionsOptions) *runtime.Pager[AzureAppConfigurationClientGetRevisionsResponse] {
-	return newPagerWithNextLinks(client,
+	if options == nil {
+		options = &AzureAppConfigurationClientGetRevisionsOptions{}
+	}
+	return newPagerWithNextLinks(client, options.AcceptDatetime,
 		func(ctx context.Context) (*policy.Request, error) {
 			return client.getRevisionsCreateRequest(ctx, options)
 		},
@@ -51,7 +56,7 @@ func (client *AzureAppConfigurationClient) NewGetRevisionsPagerWithNextLinks(opt
 }
 
 func (client *AzureAppConfigurationClient) NewGetSnapshotsPagerWithNextLinks(options *AzureAppConfigurationClientGetSnapshotsOptions) *runtime.Pager[AzureAppConfigurationClientGetSnapshotsResponse] {
-	return newPagerWithNextLinks(client,
+	return newPagerWithNextLinks(client, nil,
 		func(ctx context.Context) (*policy.Request, error) {
 			return client.getSnapshotsCreateRequest(ctx, options)
 		},
@@ -61,7 +66,7 @@ func (client *AzureAppConfigurationClient) NewGetSnapshotsPagerWithNextLinks(opt
 }
 
 // The service can return endpoint-relative next links, which the generated pagers don't resolve.
-func newPagerWithNextLinks[T any](client *AzureAppConfigurationClient, createRequest func(context.Context) (*policy.Request, error), handleResponse func(*http.Response) (T, error), getNextLink func(T) *string) *runtime.Pager[T] {
+func newPagerWithNextLinks[T any](client *AzureAppConfigurationClient, acceptDatetime *string, createRequest func(context.Context) (*policy.Request, error), handleResponse func(*http.Response) (T, error), getNextLink func(T) *string) *runtime.Pager[T] {
 	return runtime.NewPager(runtime.PagingHandler[T]{
 		More: func(page T) bool {
 			nextLink := getNextLink(page)
@@ -73,7 +78,7 @@ func newPagerWithNextLinks[T any](client *AzureAppConfigurationClient, createReq
 				nextLink = *getNextLink(*page)
 			}
 			resp, err := runtime.FetcherForNextLink(ctx, client.internal.Pipeline(), nextLink, createRequest, &runtime.FetcherForNextLinkOptions{
-				NextReq: client.getNextPageCreateRequest,
+				NextReq: client.nextPageRequest(http.MethodGet, acceptDatetime, azcore.MatchConditions{}),
 			})
 			if err != nil {
 				var zero T
@@ -105,9 +110,7 @@ func (client *AzureAppConfigurationClient) NewGetKeyValuesPagerWithMatchConditio
 			resp, err := runtime.FetcherForNextLink(ctx, client.internal.Pipeline(), nextLink, func(ctx context.Context) (*policy.Request, error) {
 				return client.getKeyValuesCreateRequest(ctx, options)
 			}, &runtime.FetcherForNextLinkOptions{
-				NextReq: func(ctx context.Context, encodedNextLink string) (*policy.Request, error) {
-					return client.getNextPageCreateRequestWithMatchConditions(ctx, encodedNextLink, curCondition)
-				},
+				NextReq:     client.nextPageRequest(http.MethodGet, options.AcceptDatetime, curCondition),
 				StatusCodes: []int{http.StatusNotModified},
 			})
 			if err != nil {
@@ -118,40 +121,10 @@ func (client *AzureAppConfigurationClient) NewGetKeyValuesPagerWithMatchConditio
 	})
 }
 
-// adds match conditions to the request created in getNextPageCreateRequest
-func (a *AzureAppConfigurationClient) getNextPageCreateRequestWithMatchConditions(ctx context.Context, nextLink string, matchConditions azcore.MatchConditions) (*policy.Request, error) {
-	req, err := a.getNextPageCreateRequest(ctx, nextLink)
-	if err != nil {
-		return nil, err
-	}
-	if matchConditions.IfMatch != nil {
-		req.Raw().Header["If-Match"] = []string{*(*string)(matchConditions.IfMatch)}
-	}
-	if matchConditions.IfNoneMatch != nil {
-		req.Raw().Header["If-None-Match"] = []string{*(*string)(matchConditions.IfNoneMatch)}
-	}
-	return req, nil
-}
-
-// parses the nextLink URL from the Link response header
 func (a *AzureAppConfigurationClient) getKeyValuesHandleResponseWithLinkHeader(resp *http.Response) (AzureAppConfigurationClientGetKeyValuesResponse, error) {
 	result, err := a.getKeyValuesHandleResponse(resp)
-	if err != nil {
-		return AzureAppConfigurationClientGetKeyValuesResponse{}, err
-	}
-	if result.NextLink != nil {
-		return result, err
-	}
-
-	link := resp.Header.Get("Link")
-	if link == "" {
-		return result, err
-	}
-
-	// the link header format is <nextLinkURL>; rel="next"
-	// extract the values between < and >
-	if endIndex := strings.Index(link, ">"); endIndex > 0 {
-		result.NextLink = to.Ptr(link[1:endIndex])
+	if err == nil && result.NextLink == nil {
+		result.NextLink = nextLinkFromHeader(resp.Header)
 	}
 	return result, err
 }
@@ -187,9 +160,7 @@ func (client *AzureAppConfigurationClient) NewCheckKeyValuesPagerWithMatchCondit
 			resp, err := runtime.FetcherForNextLink(ctx, client.internal.Pipeline(), nextLink, func(ctx context.Context) (*policy.Request, error) {
 				return client.checkKeyValuesCreateRequest(ctx, options)
 			}, &runtime.FetcherForNextLinkOptions{
-				NextReq: func(ctx context.Context, encodedNextLink string) (*policy.Request, error) {
-					return client.checkNextPageCreateRequestWithMatchConditions(ctx, encodedNextLink, curCondition)
-				},
+				NextReq:     client.nextPageRequest(http.MethodHead, options.AcceptDatetime, curCondition),
 				StatusCodes: []int{http.StatusNotModified},
 			})
 			if err != nil {
@@ -200,43 +171,16 @@ func (client *AzureAppConfigurationClient) NewCheckKeyValuesPagerWithMatchCondit
 	})
 }
 
-// adds match conditions to the HEAD request for the next page
-func (a *AzureAppConfigurationClient) checkNextPageCreateRequestWithMatchConditions(ctx context.Context, nextLink string, matchConditions azcore.MatchConditions) (*policy.Request, error) {
-	req, err := runtime.NewRequestForNextLink(ctx, http.MethodHead, a.endpoint, nextLink)
-	if err != nil {
-		return nil, err
-	}
-	if matchConditions.IfMatch != nil {
-		req.Raw().Header["If-Match"] = []string{*(*string)(matchConditions.IfMatch)}
-	}
-	if matchConditions.IfNoneMatch != nil {
-		req.Raw().Header["If-None-Match"] = []string{*(*string)(matchConditions.IfNoneMatch)}
-	}
-	return req, nil
-}
-
-// parses the nextLink URL from the Link response header for HEAD requests
 func (a *AzureAppConfigurationClient) checkKeyValuesHandleResponseWithLinkHeader(resp *http.Response) (CheckKeyValuesPagerResponse, error) {
 	genResult, err := a.checkKeyValuesHandleResponse(resp)
 	if err != nil {
 		return CheckKeyValuesPagerResponse{}, err
 	}
 
-	result := CheckKeyValuesPagerResponse{
+	return CheckKeyValuesPagerResponse{
 		AzureAppConfigurationClientCheckKeyValuesResponse: genResult,
-	}
-
-	link := resp.Header.Get("Link")
-	if link == "" {
-		return result, nil
-	}
-
-	// the link header format is <nextLinkURL>; rel="next"
-	// extract the values between < and >
-	if endIndex := strings.Index(link, ">"); endIndex > 0 {
-		result.NextLink = to.Ptr(link[1:endIndex])
-	}
-	return result, nil
+		NextLink: nextLinkFromHeader(resp.Header),
+	}, nil
 }
 
 // CreateSnapshot exports internal createSnapshot
@@ -244,12 +188,40 @@ func (a *AzureAppConfigurationClient) CreateSnapshot(ctx context.Context, conten
 	return a.createSnapshot(ctx, contentType, name, entity, options)
 }
 
-// getNextPageCreateRequest creates the getNextPageCreateRequest request.
-func (client *AzureAppConfigurationClient) getNextPageCreateRequest(ctx context.Context, nextLink string) (*policy.Request, error) {
-	req, err := runtime.NewRequestForNextLink(ctx, http.MethodGet, client.endpoint, nextLink)
-	if err != nil {
-		return nil, err
+func (client *AzureAppConfigurationClient) nextPageRequest(method string, acceptDatetime *string, conditions azcore.MatchConditions) func(context.Context, string) (*policy.Request, error) {
+	return func(ctx context.Context, nextLink string) (*policy.Request, error) {
+		req, err := runtime.NewRequestForNextLink(ctx, method, client.endpoint, nextLink)
+		if err != nil {
+			return nil, err
+		}
+		h := req.Raw().Header
+		if method == http.MethodGet {
+			h.Set("Accept", "application/json")
+		}
+		if acceptDatetime != nil {
+			h.Set("Accept-Datetime", *acceptDatetime)
+		}
+		if conditions.IfMatch != nil {
+			h.Set("If-Match", string(*conditions.IfMatch))
+		}
+		if conditions.IfNoneMatch != nil {
+			h.Set("If-None-Match", string(*conditions.IfNoneMatch))
+		}
+		return req, nil
 	}
-	req.Raw().Header["Accept"] = []string{"application/json"}
-	return req, nil
+}
+
+// nextLinkFromHeader returns the rel="next" target from the Link response headers, or nil if there isn't one.
+// Historical (Accept-Datetime) responses also include a rel="original" link, either in the same header or a separate one:
+//
+//	Link: </kv?key=a,b>; rel="original", </kv?after=1>; rel="next"
+func nextLinkFromHeader(h http.Header) *string {
+	for _, v := range h.Values("Link") {
+		for _, link := range strings.Split(v, "<")[1:] {
+			if target, params, ok := strings.Cut(link, ">"); ok && strings.Contains(params, `rel="next"`) {
+				return &target
+			}
+		}
+	}
+	return nil
 }

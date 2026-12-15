@@ -46,8 +46,23 @@ func ExampleWorkloadSpacesClient_BeginCreateOrUpdate() {
 	// 		Name: to.Ptr("managed-agents-prod"),
 	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces"),
 	// 		Location: to.Ptr("eastus2"),
+	// 		Tags: map[string]*string{
+	// 			"environment": to.Ptr("Production"),
+	// 		},
 	// 		Properties: &armworkloadmanager.WorkloadSpaceProperties{
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.WorkloadSpaceStatePendingConfiguration),
+	// 			OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+	// 				KubernetesBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 				ServerlessBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 				RuntimeLink: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 			},
 	// 		},
 	// 	},
 	// }
@@ -71,120 +86,6 @@ func ExampleWorkloadSpacesClient_BeginDelete() {
 	_, err = poller.PollUntilDone(ctx, nil)
 	if err != nil {
 		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-11-01-preview/WorkloadSpaces_Get.json
-func ExampleWorkloadSpacesClient_Get() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewWorkloadSpacesClient().Get(ctx, "rg-workload", "managed-agents-prod", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadmanager.WorkloadSpacesClientGetResponse{
-	// 	WorkloadSpace: armworkloadmanager.WorkloadSpace{
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod"),
-	// 		Name: to.Ptr("managed-agents-prod"),
-	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces"),
-	// 		Location: to.Ptr("eastus2"),
-	// 		Tags: map[string]*string{
-	// 			"environment": to.Ptr("Production"),
-	// 		},
-	// 		Properties: &armworkloadmanager.WorkloadSpaceProperties{
-	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-11-01-preview/WorkloadSpaces_ListByResourceGroup.json
-func ExampleWorkloadSpacesClient_NewListByResourceGroupPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewWorkloadSpacesClient().NewListByResourceGroupPager("rg-workload", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armworkloadmanager.WorkloadSpacesClientListByResourceGroupResponse{
-		// 	WorkloadSpaceListResult: armworkloadmanager.WorkloadSpaceListResult{
-		// 		Value: []*armworkloadmanager.WorkloadSpace{
-		// 			{
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod"),
-		// 				Name: to.Ptr("managed-agents-prod"),
-		// 				Type: to.Ptr("Microsoft.Compute/workloadSpaces"),
-		// 				Location: to.Ptr("eastus2"),
-		// 				Properties: &armworkloadmanager.WorkloadSpaceProperties{
-		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-11-01-preview/WorkloadSpaces_ListBySubscription.json
-func ExampleWorkloadSpacesClient_NewListBySubscriptionPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewWorkloadSpacesClient().NewListBySubscriptionPager(nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armworkloadmanager.WorkloadSpacesClientListBySubscriptionResponse{
-		// 	WorkloadSpaceListResult: armworkloadmanager.WorkloadSpaceListResult{
-		// 		Value: []*armworkloadmanager.WorkloadSpace{
-		// 			{
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod"),
-		// 				Name: to.Ptr("managed-agents-prod"),
-		// 				Type: to.Ptr("Microsoft.Compute/workloadSpaces"),
-		// 				Location: to.Ptr("eastus2"),
-		// 				Properties: &armworkloadmanager.WorkloadSpaceProperties{
-		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
 	}
 }
 
@@ -227,7 +128,175 @@ func ExampleWorkloadSpacesClient_BeginUpdate() {
 	// 		},
 	// 		Properties: &armworkloadmanager.WorkloadSpaceProperties{
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.WorkloadSpaceStatePendingConfiguration),
+	// 			OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+	// 				KubernetesBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 				ServerlessBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 				RuntimeLink: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+	// 				},
+	// 			},
 	// 		},
 	// 	},
 	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/WorkloadSpaces_Get.json
+func ExampleWorkloadSpacesClient_Get() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewWorkloadSpacesClient().Get(ctx, "rg-workload", "managed-agents-prod", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadmanager.WorkloadSpacesClientGetResponse{
+	// 	WorkloadSpace: armworkloadmanager.WorkloadSpace{
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod"),
+	// 		Name: to.Ptr("managed-agents-prod"),
+	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces"),
+	// 		Location: to.Ptr("eastus2"),
+	// 		Tags: map[string]*string{
+	// 			"environment": to.Ptr("Production"),
+	// 		},
+	// 		Properties: &armworkloadmanager.WorkloadSpaceProperties{
+	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.WorkloadSpaceStateReady),
+	// 			OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+	// 				KubernetesBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateSucceeded),
+	// 				},
+	// 				ServerlessBinding: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateSucceeded),
+	// 				},
+	// 				RuntimeLink: &armworkloadmanager.DependencyStatus{
+	// 					State: to.Ptr(armworkloadmanager.DependencyStateSucceeded),
+	// 				},
+	// 				Capabilities: []*armworkloadmanager.CapabilityDependencyStatus{
+	// 					{
+	// 						Name: to.Ptr("agentSandbox"),
+	// 						State: to.Ptr(armworkloadmanager.DependencyStateSucceeded),
+	// 					},
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/WorkloadSpaces_ListByResourceGroup.json
+func ExampleWorkloadSpacesClient_NewListByResourceGroupPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewWorkloadSpacesClient().NewListByResourceGroupPager("rg-workload", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armworkloadmanager.WorkloadSpacesClientListByResourceGroupResponse{
+		// 	WorkloadSpaceListResult: armworkloadmanager.WorkloadSpaceListResult{
+		// 		Value: []*armworkloadmanager.WorkloadSpace{
+		// 			{
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod"),
+		// 				Name: to.Ptr("managed-agents-prod"),
+		// 				Type: to.Ptr("Microsoft.Compute/workloadSpaces"),
+		// 				Location: to.Ptr("eastus2"),
+		// 				Properties: &armworkloadmanager.WorkloadSpaceProperties{
+		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+		// 					State: to.Ptr(armworkloadmanager.WorkloadSpaceStatePendingConfiguration),
+		// 					OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+		// 						KubernetesBinding: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 						ServerlessBinding: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 						RuntimeLink: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 					},
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-11-01-preview/WorkloadSpaces_ListBySubscription.json
+func ExampleWorkloadSpacesClient_NewListBySubscriptionPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewWorkloadSpacesClient().NewListBySubscriptionPager(nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armworkloadmanager.WorkloadSpacesClientListBySubscriptionResponse{
+		// 	WorkloadSpaceListResult: armworkloadmanager.WorkloadSpaceListResult{
+		// 		Value: []*armworkloadmanager.WorkloadSpace{
+		// 			{
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod"),
+		// 				Name: to.Ptr("managed-agents-prod"),
+		// 				Type: to.Ptr("Microsoft.Compute/workloadSpaces"),
+		// 				Location: to.Ptr("eastus2"),
+		// 				Properties: &armworkloadmanager.WorkloadSpaceProperties{
+		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+		// 					State: to.Ptr(armworkloadmanager.WorkloadSpaceStatePendingConfiguration),
+		// 					OperationStatus: &armworkloadmanager.AggregateOperationStatus{
+		// 						KubernetesBinding: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 						ServerlessBinding: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 						RuntimeLink: &armworkloadmanager.DependencyStatus{
+		// 							State: to.Ptr(armworkloadmanager.DependencyStateNotRequested),
+		// 						},
+		// 					},
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }

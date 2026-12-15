@@ -20,7 +20,7 @@ import (
 // ApplicationPackageClient contains the methods for the ApplicationPackage group.
 // Don't use this type directly, use NewApplicationPackageClient() instead.
 //
-// Generated from API version 2025-06-01
+// Generated from API version 2026-10-01
 type ApplicationPackageClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -71,7 +71,8 @@ func (client *ApplicationPackageClient) Activate(ctx context.Context, resourceGr
 	if err != nil {
 		return ApplicationPackageClientActivateResponse{}, err
 	}
-	return client.activateHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.activateHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // activateCreateRequest creates the Activate request.
@@ -102,7 +103,7 @@ func (client *ApplicationPackageClient) activateCreateRequest(ctx context.Contex
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -151,7 +152,8 @@ func (client *ApplicationPackageClient) Create(ctx context.Context, resourceGrou
 	if err != nil {
 		return ApplicationPackageClientCreateResponse{}, err
 	}
-	return client.createHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.createHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // createCreateRequest creates the Create request.
@@ -182,7 +184,7 @@ func (client *ApplicationPackageClient) createCreateRequest(ctx context.Context,
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -229,7 +231,8 @@ func (client *ApplicationPackageClient) Delete(ctx context.Context, resourceGrou
 		return ApplicationPackageClientDeleteResponse{}, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusNoContent) {
-		return ApplicationPackageClientDeleteResponse{}, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return ApplicationPackageClientDeleteResponse{}, err
 	}
 	return ApplicationPackageClientDeleteResponse{}, nil
 }
@@ -262,7 +265,7 @@ func (client *ApplicationPackageClient) deleteCreateRequest(ctx context.Context,
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -290,7 +293,8 @@ func (client *ApplicationPackageClient) Get(ctx context.Context, resourceGroupNa
 	if err != nil {
 		return ApplicationPackageClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -321,7 +325,7 @@ func (client *ApplicationPackageClient) getCreateRequest(ctx context.Context, re
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -404,7 +408,7 @@ func (client *ApplicationPackageClient) listCreateRequest(ctx context.Context, r
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20250601)
+		reqQP.Set("api-version", version20261001)
 		if options != nil && options.Maxresults != nil {
 			reqQP.Set("maxresults", strconv.FormatInt(int64(*options.Maxresults), 10))
 		}

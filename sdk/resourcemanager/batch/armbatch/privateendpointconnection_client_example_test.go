@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/batch/armbatch/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/batch/armbatch/v5"
 	"log"
 )
 
-// Generated from example definition: 2025-06-01/PrivateEndpointConnectionDelete.json
+// Generated from example definition: 2026-10-01/PrivateEndpointConnectionDelete.json
 func ExamplePrivateEndpointConnectionClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -33,96 +33,7 @@ func ExamplePrivateEndpointConnectionClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2025-06-01/PrivateEndpointConnectionGet.json
-func ExamplePrivateEndpointConnectionClient_Get() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armbatch.NewClientFactory("12345678-1234-1234-1234-123456789012", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewPrivateEndpointConnectionClient().Get(ctx, "default-azurebatch-japaneast", "sampleacct", "testprivateEndpointConnection5testprivateEndpointConnection5.24d6b4b5-e65c-4330-bbe9-3a290d62f8e0", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armbatch.PrivateEndpointConnectionClientGetResponse{
-	// 	PrivateEndpointConnection: armbatch.PrivateEndpointConnection{
-	// 		Name: to.Ptr("testprivateEndpointConnection5testprivateEndpointConnection5.24d6b4b5-e65c-4330-bbe9-3a290d62f8e0"),
-	// 		Type: to.Ptr("Microsoft.Batch/batchAccounts/privateEndpointConnections"),
-	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Batch/batchAccounts/sampleacct/privateEndpointConnections/testprivateEndpointConnection5testprivateEndpointConnection5.24d6b4b5-e65c-4330-bbe9-3a290d62f8e0"),
-	// 		Properties: &armbatch.PrivateEndpointConnectionProperties{
-	// 			GroupIDs: []*string{
-	// 				to.Ptr("batchAccount"),
-	// 			},
-	// 			PrivateEndpoint: &armbatch.PrivateEndpoint{
-	// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Network/privateEndpoints/testprivateEndpoint"),
-	// 			},
-	// 			PrivateLinkServiceConnectionState: &armbatch.PrivateLinkServiceConnectionState{
-	// 				Description: to.Ptr("Approved by xyz.abc@company.com"),
-	// 				Status: to.Ptr(armbatch.PrivateLinkServiceConnectionStatusApproved),
-	// 			},
-	// 			ProvisioningState: to.Ptr(armbatch.PrivateEndpointConnectionProvisioningStateSucceeded),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-06-01/PrivateEndpointConnectionsList.json
-func ExamplePrivateEndpointConnectionClient_NewListByBatchAccountPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armbatch.NewClientFactory("12345678-1234-1234-1234-123456789012", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewPrivateEndpointConnectionClient().NewListByBatchAccountPager("default-azurebatch-japaneast", "sampleacct", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armbatch.PrivateEndpointConnectionClientListByBatchAccountResponse{
-		// 	ListPrivateEndpointConnectionsResult: armbatch.ListPrivateEndpointConnectionsResult{
-		// 		Value: []*armbatch.PrivateEndpointConnection{
-		// 			{
-		// 				Name: to.Ptr("testprivateEndpointConnection"),
-		// 				Type: to.Ptr("Microsoft.Batch/batchAccounts/privateEndpointConnections"),
-		// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Batch/batchAccounts/sampleacct/privateEndpointConnections/testprivateEndpointConnection"),
-		// 				Properties: &armbatch.PrivateEndpointConnectionProperties{
-		// 					GroupIDs: []*string{
-		// 						to.Ptr("batchAccount"),
-		// 					},
-		// 					PrivateEndpoint: &armbatch.PrivateEndpoint{
-		// 						ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Network/privateEndpoints/testprivateEndpoint"),
-		// 					},
-		// 					PrivateLinkServiceConnectionState: &armbatch.PrivateLinkServiceConnectionState{
-		// 						Description: to.Ptr("Approved by xyz.abc@company.com"),
-		// 						Status: to.Ptr(armbatch.PrivateLinkServiceConnectionStatusApproved),
-		// 					},
-		// 					ProvisioningState: to.Ptr(armbatch.PrivateEndpointConnectionProvisioningStateSucceeded),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2025-06-01/PrivateEndpointConnectionUpdate.json
+// Generated from example definition: 2026-10-01/PrivateEndpointConnectionUpdate.json
 func ExamplePrivateEndpointConnectionClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -171,4 +82,93 @@ func ExamplePrivateEndpointConnectionClient_BeginUpdate() {
 	// 		},
 	// 	},
 	// }
+}
+
+// Generated from example definition: 2026-10-01/PrivateEndpointConnectionGet.json
+func ExamplePrivateEndpointConnectionClient_Get() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armbatch.NewClientFactory("12345678-1234-1234-1234-123456789012", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewPrivateEndpointConnectionClient().Get(ctx, "default-azurebatch-japaneast", "sampleacct", "testprivateEndpointConnection5testprivateEndpointConnection5.24d6b4b5-e65c-4330-bbe9-3a290d62f8e0", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armbatch.PrivateEndpointConnectionClientGetResponse{
+	// 	PrivateEndpointConnection: armbatch.PrivateEndpointConnection{
+	// 		Name: to.Ptr("testprivateEndpointConnection5testprivateEndpointConnection5.24d6b4b5-e65c-4330-bbe9-3a290d62f8e0"),
+	// 		Type: to.Ptr("Microsoft.Batch/batchAccounts/privateEndpointConnections"),
+	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Batch/batchAccounts/sampleacct/privateEndpointConnections/testprivateEndpointConnection5testprivateEndpointConnection5.24d6b4b5-e65c-4330-bbe9-3a290d62f8e0"),
+	// 		Properties: &armbatch.PrivateEndpointConnectionProperties{
+	// 			GroupIDs: []*string{
+	// 				to.Ptr("batchAccount"),
+	// 			},
+	// 			PrivateEndpoint: &armbatch.PrivateEndpoint{
+	// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Network/privateEndpoints/testprivateEndpoint"),
+	// 			},
+	// 			PrivateLinkServiceConnectionState: &armbatch.PrivateLinkServiceConnectionState{
+	// 				Description: to.Ptr("Approved by xyz.abc@company.com"),
+	// 				Status: to.Ptr(armbatch.PrivateLinkServiceConnectionStatusApproved),
+	// 			},
+	// 			ProvisioningState: to.Ptr(armbatch.PrivateEndpointConnectionProvisioningStateSucceeded),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-10-01/PrivateEndpointConnectionsList.json
+func ExamplePrivateEndpointConnectionClient_NewListByBatchAccountPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armbatch.NewClientFactory("12345678-1234-1234-1234-123456789012", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewPrivateEndpointConnectionClient().NewListByBatchAccountPager("default-azurebatch-japaneast", "sampleacct", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armbatch.PrivateEndpointConnectionClientListByBatchAccountResponse{
+		// 	ListPrivateEndpointConnectionsResult: armbatch.ListPrivateEndpointConnectionsResult{
+		// 		Value: []*armbatch.PrivateEndpointConnection{
+		// 			{
+		// 				Name: to.Ptr("testprivateEndpointConnection"),
+		// 				Type: to.Ptr("Microsoft.Batch/batchAccounts/privateEndpointConnections"),
+		// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Batch/batchAccounts/sampleacct/privateEndpointConnections/testprivateEndpointConnection"),
+		// 				Properties: &armbatch.PrivateEndpointConnectionProperties{
+		// 					GroupIDs: []*string{
+		// 						to.Ptr("batchAccount"),
+		// 					},
+		// 					PrivateEndpoint: &armbatch.PrivateEndpoint{
+		// 						ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Network/privateEndpoints/testprivateEndpoint"),
+		// 					},
+		// 					PrivateLinkServiceConnectionState: &armbatch.PrivateLinkServiceConnectionState{
+		// 						Description: to.Ptr("Approved by xyz.abc@company.com"),
+		// 						Status: to.Ptr(armbatch.PrivateLinkServiceConnectionStatusApproved),
+		// 					},
+		// 					ProvisioningState: to.Ptr(armbatch.PrivateEndpointConnectionProvisioningStateSucceeded),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }

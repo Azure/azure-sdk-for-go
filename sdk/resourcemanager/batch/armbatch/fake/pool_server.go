@@ -12,7 +12,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/batch/armbatch/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/batch/armbatch/v5"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -22,13 +22,13 @@ import (
 
 // PoolServer is a fake server for instances of the armbatch.PoolClient type.
 type PoolServer struct {
-	// Create is the fake for method PoolClient.Create
-	// HTTP status codes to indicate success: http.StatusOK
-	Create func(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters armbatch.Pool, options *armbatch.PoolClientCreateOptions) (resp azfake.Responder[armbatch.PoolClientCreateResponse], errResp azfake.ErrorResponder)
-
 	// BeginDelete is the fake for method PoolClient.BeginDelete
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
 	BeginDelete func(ctx context.Context, resourceGroupName string, accountName string, poolName string, options *armbatch.PoolClientBeginDeleteOptions) (resp azfake.PollerResponder[armbatch.PoolClientDeleteResponse], errResp azfake.ErrorResponder)
+
+	// Create is the fake for method PoolClient.Create
+	// HTTP status codes to indicate success: http.StatusOK
+	Create func(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters armbatch.Pool, options *armbatch.PoolClientCreateOptions) (resp azfake.Responder[armbatch.PoolClientCreateResponse], errResp azfake.ErrorResponder)
 
 	// DisableAutoScale is the fake for method PoolClient.DisableAutoScale
 	// HTTP status codes to indicate success: http.StatusOK
@@ -48,7 +48,7 @@ type PoolServer struct {
 
 	// Update is the fake for method PoolClient.Update
 	// HTTP status codes to indicate success: http.StatusOK
-	Update func(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters armbatch.Pool, options *armbatch.PoolClientUpdateOptions) (resp azfake.Responder[armbatch.PoolClientUpdateResponse], errResp azfake.ErrorResponder)
+	Update func(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters armbatch.PoolPatch, options *armbatch.PoolClientUpdateOptions) (resp azfake.Responder[armbatch.PoolClientUpdateResponse], errResp azfake.ErrorResponder)
 }
 
 // NewPoolServerTransport creates a new instance of PoolServerTransport with the provided implementation.
@@ -75,7 +75,7 @@ func (p *PoolServerTransport) Do(req *http.Request) (*http.Response, error) {
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return p.dispatchToMethodFake(req, method)
@@ -91,10 +91,10 @@ func (p *PoolServerTransport) dispatchToMethodFake(req *http.Request, method str
 		}
 		if !intercepted {
 			switch method {
-			case "PoolClient.Create":
-				res.resp, res.err = p.dispatchCreate(req)
 			case "PoolClient.BeginDelete":
 				res.resp, res.err = p.dispatchBeginDelete(req)
+			case "PoolClient.Create":
+				res.resp, res.err = p.dispatchCreate(req)
 			case "PoolClient.DisableAutoScale":
 				res.resp, res.err = p.dispatchDisableAutoScale(req)
 			case "PoolClient.Get":
@@ -119,59 +119,6 @@ func (p *PoolServerTransport) dispatchToMethodFake(req *http.Request, method str
 	case res := <-resultChan:
 		return res.resp, res.err
 	}
-}
-
-func (p *PoolServerTransport) dispatchCreate(req *http.Request) (*http.Response, error) {
-	if p.srv.Create == nil {
-		return nil, &nonRetriableError{errors.New("fake for method Create not implemented")}
-	}
-	const regexStr = `/subscriptions/(?P<subscriptionId>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/resourceGroups/(?P<resourceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.Batch/batchAccounts/(?P<accountName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/pools/(?P<poolName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)`
-	regex := regexp.MustCompile(regexStr)
-	matches := regex.FindStringSubmatch(req.URL.EscapedPath())
-	if len(matches) < 5 {
-		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
-	}
-	body, err := server.UnmarshalRequestAsJSON[armbatch.Pool](req)
-	if err != nil {
-		return nil, err
-	}
-	resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
-	if err != nil {
-		return nil, err
-	}
-	accountNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("accountName")])
-	if err != nil {
-		return nil, err
-	}
-	poolNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("poolName")])
-	if err != nil {
-		return nil, err
-	}
-	ifMatchParam := getOptional(getHeaderValue(req.Header, "If-Match"))
-	ifNoneMatchParam := getOptional(getHeaderValue(req.Header, "If-None-Match"))
-	var options *armbatch.PoolClientCreateOptions
-	if ifMatchParam != nil || ifNoneMatchParam != nil {
-		options = &armbatch.PoolClientCreateOptions{
-			IfMatch:     ifMatchParam,
-			IfNoneMatch: ifNoneMatchParam,
-		}
-	}
-	respr, errRespr := p.srv.Create(req.Context(), resourceGroupNameParam, accountNameParam, poolNameParam, body, options)
-	if respErr := server.GetError(errRespr, req); respErr != nil {
-		return nil, respErr
-	}
-	respContent := server.GetResponseContent(respr)
-	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
-		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
-	}
-	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).Pool, req)
-	if err != nil {
-		return nil, err
-	}
-	if val := server.GetResponse(respr).Etag; val != nil {
-		resp.Header.Set("Etag", *val)
-	}
-	return resp, nil
 }
 
 func (p *PoolServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
@@ -222,6 +169,59 @@ func (p *PoolServerTransport) dispatchBeginDelete(req *http.Request) (*http.Resp
 	return resp, nil
 }
 
+func (p *PoolServerTransport) dispatchCreate(req *http.Request) (*http.Response, error) {
+	if p.srv.Create == nil {
+		return nil, &nonRetriableError{errors.New("fake for method Create not implemented")}
+	}
+	const regexStr = `/subscriptions/(?P<subscriptionId>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/resourceGroups/(?P<resourceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.Batch/batchAccounts/(?P<accountName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/pools/(?P<poolName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)`
+	regex := regexp.MustCompile(regexStr)
+	matches := regex.FindStringSubmatch(req.URL.EscapedPath())
+	if len(matches) < 5 {
+		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
+	}
+	body, err := server.UnmarshalRequestAsJSON[armbatch.Pool](req)
+	if err != nil {
+		return nil, err
+	}
+	resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
+	if err != nil {
+		return nil, err
+	}
+	accountNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("accountName")])
+	if err != nil {
+		return nil, err
+	}
+	poolNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("poolName")])
+	if err != nil {
+		return nil, err
+	}
+	ifMatchParam := getOptional(getHeaderValue(req.Header, "If-Match"))
+	ifNoneMatchParam := getOptional(getHeaderValue(req.Header, "If-None-Match"))
+	var options *armbatch.PoolClientCreateOptions
+	if ifMatchParam != nil || ifNoneMatchParam != nil {
+		options = &armbatch.PoolClientCreateOptions{
+			IfMatch:     ifMatchParam,
+			IfNoneMatch: ifNoneMatchParam,
+		}
+	}
+	respr, errRespr := p.srv.Create(req.Context(), resourceGroupNameParam, accountNameParam, poolNameParam, body, options)
+	if respErr := server.GetError(errRespr, req); respErr != nil {
+		return nil, respErr
+	}
+	respContent := server.GetResponseContent(respr)
+	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
+	}
+	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).Pool, req)
+	if err != nil {
+		return nil, err
+	}
+	if val := server.GetResponse(respr).ETag; val != nil {
+		resp.Header.Set("Etag", *val)
+	}
+	return resp, nil
+}
+
 func (p *PoolServerTransport) dispatchDisableAutoScale(req *http.Request) (*http.Response, error) {
 	if p.srv.DisableAutoScale == nil {
 		return nil, &nonRetriableError{errors.New("fake for method DisableAutoScale not implemented")}
@@ -256,7 +256,7 @@ func (p *PoolServerTransport) dispatchDisableAutoScale(req *http.Request) (*http
 	if err != nil {
 		return nil, err
 	}
-	if val := server.GetResponse(respr).Etag; val != nil {
+	if val := server.GetResponse(respr).ETag; val != nil {
 		resp.Header.Set("Etag", *val)
 	}
 	return resp, nil
@@ -296,7 +296,7 @@ func (p *PoolServerTransport) dispatchGet(req *http.Request) (*http.Response, er
 	if err != nil {
 		return nil, err
 	}
-	if val := server.GetResponse(respr).Etag; val != nil {
+	if val := server.GetResponse(respr).ETag; val != nil {
 		resp.Header.Set("Etag", *val)
 	}
 	return resp, nil
@@ -324,11 +324,8 @@ func (p *PoolServerTransport) dispatchNewListByBatchAccountPager(req *http.Reque
 			return nil, err
 		}
 		maxresultsParam, err := parseOptional(qp.Get("maxresults"), func(v string) (int32, error) {
-			p, parseErr := strconv.ParseInt(v, 10, 32)
-			if parseErr != nil {
-				return 0, parseErr
-			}
-			return int32(p), nil
+			parsed, parseErr := strconv.ParseInt(v, 10, 32)
+			return int32(parsed), parseErr
 		})
 		if err != nil {
 			return nil, err
@@ -398,7 +395,7 @@ func (p *PoolServerTransport) dispatchStopResize(req *http.Request) (*http.Respo
 	if err != nil {
 		return nil, err
 	}
-	if val := server.GetResponse(respr).Etag; val != nil {
+	if val := server.GetResponse(respr).ETag; val != nil {
 		resp.Header.Set("Etag", *val)
 	}
 	return resp, nil
@@ -414,7 +411,7 @@ func (p *PoolServerTransport) dispatchUpdate(req *http.Request) (*http.Response,
 	if len(matches) < 5 {
 		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 	}
-	body, err := server.UnmarshalRequestAsJSON[armbatch.Pool](req)
+	body, err := server.UnmarshalRequestAsJSON[armbatch.PoolPatch](req)
 	if err != nil {
 		return nil, err
 	}
@@ -449,7 +446,7 @@ func (p *PoolServerTransport) dispatchUpdate(req *http.Request) (*http.Response,
 	if err != nil {
 		return nil, err
 	}
-	if val := server.GetResponse(respr).Etag; val != nil {
+	if val := server.GetResponse(respr).ETag; val != nil {
 		resp.Header.Set("Etag", *val)
 	}
 	return resp, nil

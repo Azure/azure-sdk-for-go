@@ -120,6 +120,44 @@ func TestChallengePolicy(t *testing.T) {
 	}
 }
 
+func TestChallengePolicy_Origin(t *testing.T) {
+	for _, verify := range []bool{true, false} {
+		t.Run(fmt.Sprintf("verify=%t", verify), func(t *testing.T) {
+			k := keyVaultAuthorizer{verifyChallengeResource: verify}
+			request := func(endpoint string) *policy.Request {
+				req, err := runtime.NewRequest(context.Background(), http.MethodGet, endpoint)
+				require.NoError(t, err)
+				return req
+			}
+			res := &http.Response{Header: http.Header{}}
+			res.Header.Set("WWW-Authenticate", kvChallenge1)
+			calls := 0
+			authorize := func(tro policy.TokenRequestOptions) error {
+				calls++
+				require.Equal(t, "tenant", tro.TenantID)
+				return nil
+			}
+			first := request("https://one.vault.azure.net")
+			other := request("https://two.vault.azure.net")
+			require.NoError(t, k.authorize(first, authorize))
+			require.NoError(t, k.authorize(other, authorize))
+			require.Zero(t, calls)
+			require.NoError(t, k.authorizeOnChallenge(first, res, authorize))
+
+			// A second in-flight challenge must not replace the first origin.
+			res.Header.Set("WWW-Authenticate", kvChallenge2)
+			require.ErrorIs(t, k.authorizeOnChallenge(other, res, authorize), errChallengeOrigin)
+			require.ErrorIs(t, k.authorize(other, authorize), errChallengeOrigin)
+			require.ErrorIs(t, k.authorize(request("https://one.vault.azure.net:8443"), authorize), errChallengeOrigin)
+			require.Error(t, k.authorize(request("http://one.vault.azure.net"), authorize))
+			require.Equal(t, 1, calls)
+
+			require.NoError(t, k.authorize(request("https://ONE.vault.azure.net:443/keys?page=2"), authorize))
+			require.Equal(t, 2, calls)
+		})
+	}
+}
+
 func TestChallengePolicy_Tenant(t *testing.T) {
 	srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
 	defer close()

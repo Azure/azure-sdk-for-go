@@ -1,6 +1,6 @@
 # Release History
 
-## 1.0.0 (2026-11-09)
+## 1.0.0 (2026-12-15)
 ### Other Changes
 - Stable release of the `armnapsteromniagentapi` module.
 

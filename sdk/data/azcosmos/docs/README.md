@@ -22,8 +22,9 @@ Files are named `NNNN-kebab-case-title.md`, numbered in order of creation.
 
 | Number | Decision | Status |
 | --- | --- | --- |
-| [0001](adrs/0001-go-v2-on-rust-driver.md) | Build Go Cosmos V2 on the shared Rust driver | Accepted |
+| [0001](adrs/0001-go-v2-on-rust-driver.md) | Build Go Cosmos V2 on the shared Rust driver | Accepted; Linux arm64 and musl consequences superseded by [0003](adrs/0003-linux-arm64-and-musl-support.md) |
 | [0002](adrs/0002-share-runtime-caches-and-credentials.md) | Share metadata caches and credentials across clients on a runtime | Accepted |
+| [0003](adrs/0003-linux-arm64-and-musl-support.md) | Support Linux arm64 and musl, selecting musl with a build tag | Accepted |
 
 ## Specifications
 

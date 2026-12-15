@@ -6,6 +6,11 @@
 
 ### Features Added
 
+* Added glibc `linux/arm64` support, which links the published `linux/arm64` native driver archive.
+* Added Linux musl (Alpine) support on `linux/amd64` and `linux/arm64` through the opt-in `musl`
+  build tag, which links the published `linux/amd64-musl` and `linux/arm64-musl` native driver
+  archives. Untagged musl builds and tagged glibc builds fail at compile time with guidance
+  instead of linking an archive built for the other libc.
 * Added change-feed pull reads through `ContainerClient.NewChangeFeedPager`, with explicit
   beginning, now, and point-in-time starts, LatestVersion and AllVersionsAndDeletes modes,
   raw change envelopes with optional typed decoding, pollable idle pages, opaque

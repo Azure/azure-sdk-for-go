@@ -8,8 +8,9 @@ Licensed under the MIT License.
 <!-- cSpell:ignore adrs azcosmos cgo glibc musl libc Tokio oneshot repr intptr toolchains SBOM SBOMs MinGW amd64 arm64 GOMAXPROCS -->
 
 **Date:** 2026-12-01
-**Decisions:** [ADR-0001 — Build Go Cosmos V2 on the shared Rust driver](../adrs/0001-go-v2-on-rust-driver.md)
-and [ADR-0002 — Share metadata caches and credentials across clients on a runtime](../adrs/0002-share-runtime-caches-and-credentials.md)
+**Decisions:** [ADR-0001 — Build Go Cosmos V2 on the shared Rust driver](../adrs/0001-go-v2-on-rust-driver.md),
+[ADR-0002 — Share metadata caches and credentials across clients on a runtime](../adrs/0002-share-runtime-caches-and-credentials.md),
+and [ADR-0003 — Support Linux arm64 and musl, selecting musl with a build tag](../adrs/0003-linux-arm64-and-musl-support.md)
 
 This specification describes how the Go Cosmos V2 SDK exposes an idiomatic Go API over the
 shared Rust Cosmos driver: the responsibilities on each side of the C ABI, the path of a
@@ -392,12 +393,16 @@ See the [cgo rules](https://pkg.go.dev/cmd/cgo) and
 
 ### Actual Go support versus published artifacts
 
+[ADR-0003](../adrs/0003-linux-arm64-and-musl-support.md) records the Linux arm64 and musl
+decision, including the opt-in `musl` build tag.
+
 | Target/configuration | Current state |
 | --- | --- |
 | cgo, Linux amd64, glibc | Native binding and `x86_64-unknown-linux-gnu` archive selected; native execution lane exists. |
+| cgo, Linux arm64, glibc | The [arm64 link file][linux-arm64-import] selects the `aarch64-unknown-linux-gnu` archive; the `LinuxNative` CI lane executes the tests under QEMU emulation through [`test-linux.sh`][linux-script]. |
 | cgo, macOS arm64 | Native binding and `aarch64-apple-darwin` archive selected; dedicated Go CI lane compiles/links tests without executing them. |
-| cgo, Linux amd64, musl/Alpine | Go selects the Linux binding, whose [glibc guard][glibc-guard] rejects this build. The separate published musl archive is not wired in. |
-| Linux arm64, including musl | Native artifacts exist in the distribution, but this Go binding selects the diagnostic stub. |
+| cgo, Linux amd64 and arm64, musl/Alpine, `-tags musl` | The [musl link files][musl-import] select the published `linux/amd64-musl` and `linux/arm64-musl` archives, and the [musl guards][musl-guard] reject a glibc C toolchain. The `LinuxNative` CI lane executes the tests in Alpine containers through [`test-linux.sh`][linux-script]; arm64 runs under QEMU emulation. |
+| cgo, Linux amd64 and arm64, musl/Alpine, no tag | Go selects the glibc binding, whose [glibc guard][glibc-guard] rejects this build and names `-tags musl`. |
 | Windows, macOS amd64, Android, iOS, WebAssembly, other unsupported targets | No functional native Go binding. |
 | `CGO_ENABLED=0` | API can compile using the [diagnostic stub][stub]; public native constructors fail. No functional pure-Go or degraded fallback. |
 
@@ -545,6 +550,10 @@ default branches.
 [abi]: ../../azurecosmosdriver.h
 [linux-import]: ../../link_linux_amd64.go
 [glibc-guard]: ../../internal/native/linuxamd64/link.go
+[musl-import]: ../../link_musl_linux_amd64.go
+[musl-guard]: ../../internal/native/linuxamd64musl/link.go
+[linux-arm64-import]: ../../link_linux_arm64.go
+[linux-script]: ../../eng/scripts/test-linux.sh
 [stub]: ../../driver_stub.go
 [ci]: ../../ci.yml
 [handoff-tests]: ../../completion_handoff_native_test.go

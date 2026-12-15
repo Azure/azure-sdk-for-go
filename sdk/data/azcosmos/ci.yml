@@ -68,6 +68,57 @@ extends:
               GOARCH: arm64
               CC: clang
 
+      # The shared matrix and DriverEmulator execute glibc Linux/amd64 only. Execute the other
+      # published Linux driver targets in containers: glibc arm64 and musl (Alpine) amd64/arm64.
+      # Hosted Linux agents are amd64, so arm64 runs under QEMU user-mode emulation.
+      - stage: LinuxNative
+        displayName: 'Cosmos Linux native targets'
+        dependsOn: []
+        variables:
+        - template: /eng/pipelines/templates/variables/globals.yml@self
+        - template: /eng/pipelines/templates/variables/image.yml@self
+        jobs:
+        - job: Test
+          strategy:
+            matrix:
+              glibc_arm64:
+                DockerPlatform: linux/arm64
+                ContainerImage: golang:1.27.2-bookworm
+                ContainerSetup: 'true'
+              musl_amd64:
+                DockerPlatform: linux/amd64
+                ContainerImage: golang:1.27.2-alpine3.23
+                ContainerSetup: apk add --no-cache gcc musl-dev
+              musl_arm64:
+                DockerPlatform: linux/arm64
+                ContainerImage: golang:1.27.2-alpine3.23
+                ContainerSetup: apk add --no-cache gcc musl-dev
+          timeoutInMinutes: 120
+          pool:
+            name: $(LINUXPOOL)
+            image: $(LINUXVMIMAGE)
+            os: linux
+          steps:
+          - template: /eng/common/pipelines/templates/steps/verify-agent-os.yml@self
+            parameters:
+              AgentImage: ubuntu
+
+          - script: |
+              set -euo pipefail
+              sudo apt-get update
+              sudo apt-get install -y qemu-user-static binfmt-support
+              sudo update-binfmts --enable qemu-aarch64
+            displayName: 'Enable arm64 emulation'
+            condition: and(succeeded(), eq(variables['DockerPlatform'], 'linux/arm64'))
+
+          - script: |
+              set -euo pipefail
+              docker run --rm --platform '$(DockerPlatform)' \
+                --volume '$(Build.SourcesDirectory):/src:ro' \
+                --workdir /src/sdk/data/azcosmos \
+                '$(ContainerImage)' \
+                sh -c '$(ContainerSetup) && sh eng/scripts/test-linux.sh -timeout 30m'
+            displayName: 'Run native tests in $(ContainerImage) ($(DockerPlatform))'
       - stage: Emulator
         displayName: 'Cosmos Emulator'
         variables:

@@ -26,3 +26,6 @@ azopenai can directly reference additional 3rd party modules:
 azcosmos can directly reference the native driver distribution modules:
 - github.com/Azure/azure-cosmos-driver/darwin/arm64
 - github.com/Azure/azure-cosmos-driver/linux/amd64
+- github.com/Azure/azure-cosmos-driver/linux/amd64-musl
+- github.com/Azure/azure-cosmos-driver/linux/arm64
+- github.com/Azure/azure-cosmos-driver/linux/arm64-musl

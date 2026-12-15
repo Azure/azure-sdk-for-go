@@ -4,7 +4,9 @@
 package azcosmos
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"sync"
 	"sync/atomic"
@@ -262,17 +264,38 @@ type DiagnosticAttempt struct {
 	ServerDurationMS float64
 }
 
-// OperationDiagnostic describes an item call that passed validation and acquired its client.
-// Diagnostics can be nil when context cancellation returns before native completion.
+// OperationDiagnostic describes a call, or one pager page, that passed validation and acquired
+// its client. Diagnostics can be nil when context cancellation returns before native completion
+// or when no service request was needed.
 type OperationDiagnostic struct {
-	// Operation is the item operation name.
+	// Operation is the operation name, such as "ReadItem", "QueryItems",
+	// "ExecuteTransactionalBatch" or "CreateContainer". Pagers report one call per page.
 	Operation string
-	// DatabaseID is the database addressed by the call.
+	// DatabaseID is the database addressed by the call. It is empty for account-level calls.
 	DatabaseID string
-	// ContainerID is the container addressed by the call.
+	// ContainerID is the container addressed by the call. It is empty for account- and
+	// database-level calls.
 	ContainerID string
 	// Diagnostics is a Go-owned native snapshot, when available.
 	Diagnostics *Diagnostics
 	// Error is the error returned by the Go call.
 	Error error
+}
+
+// reportDiagnostics passes a completed operation to the configured DiagnosticsHandler. Callers
+// invoke it after releasing the client lifetime guard and any pager lock, so the handler may close
+// the client. Diagnostics carried by a returned [*Error] take precedence.
+func (c *Client) reportDiagnostics(ctx context.Context, operation, databaseID, containerID string, diagnostics *Diagnostics, err error) {
+	handler := c.options.DiagnosticsHandler
+	if handler == nil {
+		return
+	}
+	var operationErr *Error
+	if errors.As(err, &operationErr) {
+		diagnostics = operationErr.Diagnostics
+	}
+	handler(ctx, OperationDiagnostic{
+		Operation: operation, DatabaseID: databaseID, ContainerID: containerID,
+		Diagnostics: diagnostics, Error: err,
+	})
 }

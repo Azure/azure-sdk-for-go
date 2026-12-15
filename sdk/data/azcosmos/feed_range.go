@@ -229,7 +229,7 @@ type FeedRangeResponse struct {
 // GetFeedRanges discovers the container's current effective-partition-key intervals.
 // Ranges are logical scopes, not stable worker IDs; native cursors handle topology changes.
 // Context cancellation bounds the Go wait; Client.Close drains admitted native work.
-func (c *ContainerClient) GetFeedRanges(ctx context.Context, options *GetFeedRangesOptions) (GetFeedRangesResponse, error) {
+func (c *ContainerClient) GetFeedRanges(ctx context.Context, options *GetFeedRangesOptions) (out GetFeedRangesResponse, resultErr error) {
 	if ctx == nil {
 		return GetFeedRangesResponse{}, errors.New("azcosmos: context must not be nil")
 	}
@@ -237,7 +237,10 @@ func (c *ContainerClient) GetFeedRanges(ctx context.Context, options *GetFeedRan
 	if err != nil {
 		return GetFeedRangesResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		c.database.client.reportDiagnostics(ctx, "GetFeedRanges", c.database.id, c.id, out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return GetFeedRangesResponse{}, err
 	}
@@ -249,7 +252,7 @@ func (c *ContainerClient) GetFeedRanges(ctx context.Context, options *GetFeedRan
 // Complete keys and hierarchical prefixes are normalized to persistable EPK bounds.
 // Container resolution may contact the service on a cache miss. options may be nil.
 // Use the original partition key when logical-key identity is required for reads.
-func (c *ContainerClient) GetFeedRangeForPartitionKey(ctx context.Context, partitionKey PartitionKey, options *GetFeedRangeForPartitionKeyOptions) (FeedRangeResponse, error) {
+func (c *ContainerClient) GetFeedRangeForPartitionKey(ctx context.Context, partitionKey PartitionKey, options *GetFeedRangeForPartitionKeyOptions) (out FeedRangeResponse, resultErr error) {
 	if err := validateItemArguments(partitionKey); err != nil {
 		return FeedRangeResponse{}, err
 	}
@@ -260,7 +263,10 @@ func (c *ContainerClient) GetFeedRangeForPartitionKey(ctx context.Context, parti
 	if err != nil {
 		return FeedRangeResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		c.database.client.reportDiagnostics(ctx, "GetFeedRangeForPartitionKey", c.database.id, c.id, out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return FeedRangeResponse{}, err
 	}

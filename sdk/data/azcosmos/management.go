@@ -91,7 +91,7 @@ func errKeyCredentialRequired() error {
 
 // createDatabase implements [Client.CreateDatabase]; kept free of the public method's doc comment
 // so both it and tests can call the same validated path.
-func (c *Client) createDatabase(ctx context.Context, properties DatabaseProperties, options *CreateDatabaseOptions) (DatabaseResponse, error) {
+func (c *Client) createDatabase(ctx context.Context, properties DatabaseProperties, options *CreateDatabaseOptions) (out DatabaseResponse, resultErr error) {
 	if properties.ID == "" {
 		return DatabaseResponse{}, errors.New("azcosmos: DatabaseProperties.ID must not be empty")
 	}
@@ -115,7 +115,10 @@ func (c *Client) createDatabase(ctx context.Context, properties DatabaseProperti
 	if err != nil {
 		return DatabaseResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		c.reportDiagnostics(ctx, operationKindCreateDatabase.name(), properties.ID, "", out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return DatabaseResponse{}, err
 	}
@@ -196,7 +199,7 @@ func newManagementSerializationError(response ItemResponse, body []byte, resourc
 }
 
 // read implements [DatabaseClient.Read].
-func (d *DatabaseClient) read(ctx context.Context, options *ReadDatabaseOptions) (DatabaseResponse, error) {
+func (d *DatabaseClient) read(ctx context.Context, options *ReadDatabaseOptions) (out DatabaseResponse, resultErr error) {
 	operation := OperationOptions{}
 	if options != nil {
 		operation = options.Operation
@@ -208,7 +211,10 @@ func (d *DatabaseClient) read(ctx context.Context, options *ReadDatabaseOptions)
 	if err != nil {
 		return DatabaseResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		d.client.reportDiagnostics(ctx, operationKindReadDatabase.name(), d.id, "", out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return DatabaseResponse{}, err
 	}
@@ -221,7 +227,7 @@ func (d *DatabaseClient) read(ctx context.Context, options *ReadDatabaseOptions)
 }
 
 // delete implements [DatabaseClient.Delete].
-func (d *DatabaseClient) delete(ctx context.Context, options *DeleteDatabaseOptions) (DatabaseResponse, error) {
+func (d *DatabaseClient) delete(ctx context.Context, options *DeleteDatabaseOptions) (out DatabaseResponse, resultErr error) {
 	operation := OperationOptions{}
 	if options != nil {
 		operation = options.Operation
@@ -236,7 +242,10 @@ func (d *DatabaseClient) delete(ctx context.Context, options *DeleteDatabaseOpti
 	if err != nil {
 		return DatabaseResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		d.client.reportDiagnostics(ctx, operationKindDeleteDatabase.name(), d.id, "", out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return DatabaseResponse{}, err
 	}
@@ -249,7 +258,7 @@ func (d *DatabaseClient) delete(ctx context.Context, options *DeleteDatabaseOpti
 }
 
 // createContainer implements [DatabaseClient.CreateContainer].
-func (d *DatabaseClient) createContainer(ctx context.Context, properties ContainerProperties, options *CreateContainerOptions) (ContainerResponse, error) {
+func (d *DatabaseClient) createContainer(ctx context.Context, properties ContainerProperties, options *CreateContainerOptions) (out ContainerResponse, resultErr error) {
 	if properties.ID == "" {
 		return ContainerResponse{}, errors.New("azcosmos: ContainerProperties.ID must not be empty")
 	}
@@ -276,7 +285,10 @@ func (d *DatabaseClient) createContainer(ctx context.Context, properties Contain
 	if err != nil {
 		return ContainerResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		d.client.reportDiagnostics(ctx, operationKindCreateContainer.name(), d.id, properties.ID, out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return ContainerResponse{}, err
 	}
@@ -301,7 +313,7 @@ func (d *DatabaseClient) createContainer(ctx context.Context, properties Contain
 }
 
 // readContainer implements [ContainerClient.Read].
-func (c *ContainerClient) readContainer(ctx context.Context, options *ReadContainerOptions) (ContainerResponse, error) {
+func (c *ContainerClient) readContainer(ctx context.Context, options *ReadContainerOptions) (out ContainerResponse, resultErr error) {
 	operation := OperationOptions{}
 	if options != nil {
 		operation = options.Operation
@@ -313,7 +325,10 @@ func (c *ContainerClient) readContainer(ctx context.Context, options *ReadContai
 	if err != nil {
 		return ContainerResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		c.database.client.reportDiagnostics(ctx, operationKindReadContainer.name(), c.database.id, c.id, out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return ContainerResponse{}, err
 	}
@@ -326,7 +341,7 @@ func (c *ContainerClient) readContainer(ctx context.Context, options *ReadContai
 }
 
 // deleteContainer implements [ContainerClient.Delete].
-func (c *ContainerClient) deleteContainer(ctx context.Context, options *DeleteContainerOptions) (ContainerResponse, error) {
+func (c *ContainerClient) deleteContainer(ctx context.Context, options *DeleteContainerOptions) (out ContainerResponse, resultErr error) {
 	operation := OperationOptions{}
 	if options != nil {
 		operation = options.Operation
@@ -341,7 +356,10 @@ func (c *ContainerClient) deleteContainer(ctx context.Context, options *DeleteCo
 	if err != nil {
 		return ContainerResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		c.database.client.reportDiagnostics(ctx, operationKindDeleteContainer.name(), c.database.id, c.id, out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return ContainerResponse{}, err
 	}
@@ -364,7 +382,7 @@ type ReplaceContainerOptions struct {
 // Replace replaces a container's mutable properties. ID must match this client.
 // Read the current properties first to preserve immutable and unmodeled properties.
 // Management mutations require account-key authentication.
-func (c *ContainerClient) Replace(ctx context.Context, properties ContainerProperties, options *ReplaceContainerOptions) (ContainerResponse, error) {
+func (c *ContainerClient) Replace(ctx context.Context, properties ContainerProperties, options *ReplaceContainerOptions) (out ContainerResponse, resultErr error) {
 	if properties.ID == "" || properties.ID != c.id {
 		return ContainerResponse{}, errors.New("azcosmos: ContainerProperties.ID must match the container client")
 	}
@@ -393,7 +411,10 @@ func (c *ContainerClient) Replace(ctx context.Context, properties ContainerPrope
 	if err != nil {
 		return ContainerResponse{}, err
 	}
-	defer release()
+	defer func() {
+		release()
+		c.database.client.reportDiagnostics(ctx, operationKindReplaceContainer.name(), c.database.id, c.id, out.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return ContainerResponse{}, err
 	}

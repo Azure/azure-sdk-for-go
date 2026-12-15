@@ -6,6 +6,10 @@
 
 ### Features Added
 
+* `ClientOptions.DiagnosticsHandler` now reports every operation, not only item calls: transactional
+  batches, database, container and throughput management, feed-range lookups, and each page of
+  query, read-many, change-feed and management pagers. Handlers that assumed item calls should
+  check `OperationDiagnostic.Operation`.
 * Added change-feed pull reads through `ContainerClient.NewChangeFeedPager`, with explicit
   beginning, now, and point-in-time starts, LatestVersion and AllVersionsAndDeletes modes,
   raw change envelopes with optional typed decoding, pollable idle pages, opaque

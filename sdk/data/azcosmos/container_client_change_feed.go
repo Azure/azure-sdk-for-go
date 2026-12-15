@@ -50,6 +50,15 @@ func (p *ChangeFeedPager) More() bool {
 // Failures after execution starts terminate the pager; retries belong to the Rust driver.
 // The context bounds the Go wait. Client.Close can wait for native work after cancellation.
 func (p *ChangeFeedPager) NextPage(ctx context.Context) (ChangeFeedResponse, error) {
+	var observed bool
+	page, err := p.nextPage(ctx, &observed)
+	if observed {
+		p.client.reportDiagnostics(ctx, "ReadChangeFeed", p.req.databaseID, p.req.containerID, page.Diagnostics, err)
+	}
+	return page, err
+}
+
+func (p *ChangeFeedPager) nextPage(ctx context.Context, observed *bool) (ChangeFeedResponse, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.validationErr != nil {
@@ -66,6 +75,7 @@ func (p *ChangeFeedPager) NextPage(ctx context.Context) (ChangeFeedResponse, err
 	if p.done {
 		return ChangeFeedResponse{}, &Error{Code: CodeClientError, Message: "azcosmos: change feed pager is closed"}
 	}
+	*observed = true
 	if err := ctx.Err(); err != nil {
 		return ChangeFeedResponse{}, err
 	}

@@ -392,17 +392,7 @@ func (c *ContainerClient) executeItem(ctx context.Context, req itemRequest, incl
 	}
 	defer func() {
 		release()
-		if handler := c.database.client.options.DiagnosticsHandler; handler != nil {
-			diagnostics := response.Diagnostics
-			var operationErr *Error
-			if errors.As(resultErr, &operationErr) {
-				diagnostics = operationErr.Diagnostics
-			}
-			handler(ctx, OperationDiagnostic{
-				Operation: req.kind.name(), DatabaseID: req.databaseID, ContainerID: req.containerID,
-				Diagnostics: diagnostics, Error: resultErr,
-			})
-		}
+		c.database.client.reportDiagnostics(ctx, req.kind.name(), req.databaseID, req.containerID, response.Diagnostics, resultErr)
 	}()
 
 	if err := ctx.Err(); err != nil {

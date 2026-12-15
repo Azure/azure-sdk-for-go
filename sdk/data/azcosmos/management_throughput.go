@@ -167,7 +167,7 @@ func (c *ContainerClient) ReadThroughput(ctx context.Context, options *ReadThrou
 	return c.database.client.readThroughput(ctx, c.database.id, c.id, options)
 }
 
-func (c *Client) readThroughput(ctx context.Context, databaseID, containerID string, options *ReadThroughputOptions) (ThroughputResponse, error) {
+func (c *Client) readThroughput(ctx context.Context, databaseID, containerID string, options *ReadThroughputOptions) (out ThroughputResponse, resultErr error) {
 	operation := OperationOptions{}
 	if options != nil {
 		operation = options.Operation
@@ -182,7 +182,11 @@ func (c *Client) readThroughput(ctx context.Context, databaseID, containerID str
 	if err != nil {
 		return ThroughputResponse{}, err
 	}
-	defer release()
+	// ctx is passed explicitly because it is replaced by a derived query context below.
+	defer func(ctx context.Context) {
+		release()
+		c.reportDiagnostics(ctx, "ReadThroughput", databaseID, containerID, out.Diagnostics, resultErr)
+	}(ctx)
 	if err := ctx.Err(); err != nil {
 		return ThroughputResponse{}, err
 	}
@@ -268,7 +272,7 @@ func (c *ContainerClient) BeginReplaceThroughput(ctx context.Context, properties
 	return c.database.client.beginReplaceThroughput(ctx, c.database.id, c.id, properties, options)
 }
 
-func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, containerID string, properties ThroughputProperties, options *BeginReplaceThroughputOptions) (*ThroughputPoller, error) {
+func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, containerID string, properties ThroughputProperties, options *BeginReplaceThroughputOptions) (poller *ThroughputPoller, resultErr error) {
 	if err := properties.validate(); err != nil {
 		return nil, err
 	}
@@ -295,7 +299,14 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 	if err != nil {
 		return nil, err
 	}
-	defer release()
+	defer func(ctx context.Context) {
+		release()
+		var diagnostics *Diagnostics
+		if poller != nil {
+			diagnostics = poller.result.Diagnostics
+		}
+		c.reportDiagnostics(ctx, "BeginReplaceThroughput", databaseID, containerID, diagnostics, resultErr)
+	}(ctx)
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
@@ -336,7 +347,7 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 	}
 	return &ThroughputPoller{
 		result: result, done: !initial.pending,
-		poll: func(ctx context.Context) (managementResult, error) {
+		poll: func(ctx context.Context) (native managementResult, pollErr error) {
 			if err := validateManagementContext(ctx, readOptions); err != nil {
 				return managementResult{}, err
 			}
@@ -344,7 +355,10 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 			if err != nil {
 				return managementResult{}, err
 			}
-			defer release()
+			defer func() {
+				release()
+				c.reportDiagnostics(ctx, "PollThroughput", databaseID, containerID, native.response.Diagnostics, pollErr)
+			}()
 			if err := ctx.Err(); err != nil {
 				return managementResult{}, err
 			}

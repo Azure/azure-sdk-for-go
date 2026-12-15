@@ -36,6 +36,26 @@ func (kind operationKind) name() string {
 		return "DeleteItem"
 	case operationKindPatchItem:
 		return "PatchItem"
+	case operationKindBatch:
+		return "ExecuteTransactionalBatch"
+	case operationKindCreateDatabase:
+		return "CreateDatabase"
+	case operationKindReadDatabase:
+		return "ReadDatabase"
+	case operationKindDeleteDatabase:
+		return "DeleteDatabase"
+	case operationKindQueryDatabases:
+		return "QueryDatabases"
+	case operationKindCreateContainer:
+		return "CreateContainer"
+	case operationKindReadContainer:
+		return "ReadContainer"
+	case operationKindReplaceContainer:
+		return "ReplaceContainer"
+	case operationKindDeleteContainer:
+		return "DeleteContainer"
+	case operationKindQueryContainers:
+		return "QueryContainers"
 	default:
 		return "Unknown"
 	}

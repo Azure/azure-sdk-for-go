@@ -50,10 +50,11 @@ summaries the driver returns, and defers metrics.
   direction.
 - **Keep emission in application code through `DiagnosticsHandler`.** Rejected: every application
   would reimplement sampling and rate limiting, and the handler misses every non-item operation.
-- **Log every operation when logging is enabled, as Python does.** Not the default: Python
-  controls volume with log levels, but `azcore/log` has none, so `AZURE_SDK_GO_LOGGING=all` would
-  print every operation. Applications that want every operation use the handler. A second,
-  explicitly selected every-call event remains an [open question][spec-open-questions].
+- **Log every operation when logging is enabled, as Python does.** Accepted as one of two events,
+  not the only behavior. `azcore/log` has no levels, so `AZURE_SDK_GO_LOGGING=all` writes every
+  operation; that is less than v1 wrote under `all`, one entry per HTTP attempt.
+- **A `ClientOptions` switch between every-call and sampled logging.** Rejected: `azcore/log`
+  already selects output by event, and a second switch could disagree with the listener's filter.
 - **Make `log/slog` the primary logger now.** Deferred: Azure SDK for Go modules log through
   `azcore/log`, and a slog surface should follow azcore guidance rather than lead it.
 - **Depend on OpenTelemetry from the core module.** Deferred: azcore's `tracing.Provider` and the
@@ -70,7 +71,7 @@ driver or ABI change.
 | Output | Enabled by | Phase |
 | --- | --- | --- |
 | P0a: `DiagnosticsHandler` on every operation | Application sets the handler | Preview |
-| P0b: sampled `CosmosOperation` log | Application subscribes to `azcore/log` | Preview |
+| P0b: `CosmosOperation` and `CosmosOperationSampled` logs | Application subscribes to `azcore/log` and picks the event | Preview |
 | P1: one span per operation or page | Application sets `ClientOptions.TracingProvider` | Preview or just after |
 
 1. **Completion path.** Every native operation, meaning each item call, transactional batch,
@@ -79,12 +80,20 @@ driver or ABI change.
    default options it publishes nothing.
 2. **P0a.** `DiagnosticsHandler` is invoked from the completion path, so it covers every
    operation, not only items. Its signature does not change.
-3. **P0b.** The completion path writes the `azcore/log` event `CosmosOperation` for operations
-   that fail or cross a [`DiagnosticsThresholds`][spec-thresholds] bound. The defaults match Rust:
-   1 s for point operations, 3 s for other operations, and 1000 RU. Applications override them
-   per client through `ClientOptions.DiagnosticsThresholds`; failures are always logged. Each
-   client allows 100 entries per 60 s, then up to 10 more failures, and reports dropped entries in
-   one suppression notice. P0b only selects what the SDK writes; full diagnostics stay on every
+3. **P0b.** The completion path writes one of two `azcore/log` events, selected with
+   `log.SetEvents`:
+   - `CosmosOperation`: one entry for every operation or page, not rate limited, with a `reason`
+     that flags failures and threshold breaches. This is what `AZURE_SDK_GO_LOGGING=all` writes,
+     and it matches Python and Rust's `TracingLogHandler`.
+   - `CosmosOperationSampled`: only operations that fail or cross a
+     [`DiagnosticsThresholds`][spec-thresholds] bound. This follows the cross-SDK guidance and
+     Rust's `SamplingLogHandler`. Each client allows 100 entries per 60 s, then up to 10 more
+     failures, and reports dropped entries in one suppression notice.
+
+   When both are enabled, only `CosmosOperation` is written, so no call is logged twice. The
+   threshold defaults match Rust: 1 s for point operations, 3 s for other operations, and
+   1000 RU. Applications override them per client through `ClientOptions.DiagnosticsThresholds`;
+   failures always count. P0b only selects what the SDK writes; full diagnostics stay on every
    response, error, handler call, and span.
 4. **P1.** With a tracing provider set, the completion path opens one client span per operation
    or page with Rust's attribute names. There are no per-attempt child spans. Unlike Rust's
@@ -116,19 +125,23 @@ limits of working outside the driver, and the path to general availability.
 - The handler stays synchronous on the caller's goroutine. Slow handlers add latency; applications
   that need asynchronous processing hand off inside the handler.
 - With no listener, no handler, and no tracing provider, each operation pays a few nil and boolean
-  checks. When logging is enabled, it adds a threshold comparison, and a summary JSON render only
-  for the operations that are written. The load test confirms or corrects these estimates.
+  checks. With `CosmosOperationSampled`, it adds a threshold comparison, and a summary JSON render
+  only for the operations that are written. With `CosmosOperation`, including
+  `AZURE_SDK_GO_LOGGING=all`, every operation is formatted and written. The load test confirms or
+  corrects these estimates.
 - Go sees only what the driver copies, after the operation completes. Driver-internal events,
   background work, decision reasons, attempt timelines, and hanging operations stay invisible until
   the driver and native API expose them.
 - Logged entries are operation summaries. V1's per-request, per-response, and per-retry events do
-  not return; retries are visible as diagnostics attempts.
+  not return; retries are visible as diagnostics attempts. V1 applications keep their listener and
+  `AZURE_SDK_GO_LOGGING` setup, replace azcore HTTP event filters with a Cosmos event, and drop
+  `Logging` body and header options, which have no v2 equivalent.
 - `azcore/log` listeners are process-wide, but rate limits are per client. Many clients in one
-  process can together exceed 100 entries a minute.
+  process can together exceed 100 `CosmosOperationSampled` entries a minute.
 - Entries never contain item IDs, partition-key values, query text, or document bodies.
 - This replaces the "parked pending driver log callback" position for logging: no callback is
   planned, and emission no longer waits on one.
-- Changing the event name, thresholds, rate limit, or span attributes after general availability
+- Changing the event names, thresholds, rate limit, or span attributes after general availability
   requires a new ADR.
 
 ## Authoritative references
@@ -140,8 +153,7 @@ limits of working outside the driver, and the path to general availability.
 - [`azcore/log`][azcore-log] and [`azcore/tracing`][azcore-tracing]
 
 [spec-0002]: ../specs/0002-go-v2-logging-and-diagnostics.md
-[spec-thresholds]: ../specs/0002-go-v2-logging-and-diagnostics.md#5-p0b-sampled-operation-log
-[spec-open-questions]: ../specs/0002-go-v2-logging-and-diagnostics.md#11-open-questions
+[spec-thresholds]: ../specs/0002-go-v2-logging-and-diagnostics.md#5-p0b-operation-log
 [python-logging]: https://github.com/Azure/azure-sdk-for-python/blob/f7650d820740a6af5333e5708953a62d3a8efbcd/sdk/cosmos/azure-cosmos/docs/api-review.md#logging
 [spec-diagnostics]: ../specs/0001-go-v2-ffi-design.md#diagnostics-cost-and-contract
 [rust-adr-0014]: https://github.com/Azure/azure-sdk-for-rust/blob/main/sdk/cosmos/docs/adrs/0014-diagnostics-collection-and-emission.md

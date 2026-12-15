@@ -5,7 +5,7 @@ Licensed under the MIT License.
 
 # Go Cosmos V2 logging and diagnostics emission
 
-<!-- cSpell:ignore azcosmos azlog azotel cgo slog stderr westus -->
+<!-- cSpell:ignore azcosmos azidentity azlog azotel cgo slog stderr westus -->
 
 **Status:** Proposed, see [ADR-0004][adr-0004]
 **Date:** 2026-12-15
@@ -17,7 +17,7 @@ Rust driver into handler calls, log entries, and spans.
 - [2. Today and after, by example](#2-today-and-after-by-example)
 - [3. Completion path](#3-completion-path)
 - [4. P0a: diagnostics handler on every operation](#4-p0a-diagnostics-handler-on-every-operation)
-- [5. P0b: sampled operation log](#5-p0b-sampled-operation-log)
+- [5. P0b: operation log](#5-p0b-operation-log)
 - [6. P1: operation spans](#6-p1-operation-spans)
 - [7. Defaults, cost, and load testing](#7-defaults-cost-and-load-testing)
 - [8. What Go cannot see from outside the driver](#8-what-go-cannot-see-from-outside-the-driver)
@@ -38,7 +38,7 @@ flowchart TD
     CP{"Completion path<br/>any output enabled?"}
     NOP["Return. Nothing published."]
     SP["P1: span<br/>if TracingProvider is set"]
-    LG["P0b: CosmosOperation log<br/>if an azcore/log listener subscribes"]
+    LG["P0b: CosmosOperation (every call)<br/>or CosmosOperationSampled (problem calls)<br/>if an azcore/log listener subscribes"]
     HD["P0a: DiagnosticsHandler<br/>if the application sets one"]
     OP --> DRV --> COPY --> CP
     CP -- "no (default)" --> NOP
@@ -49,7 +49,7 @@ flowchart TD
 | --- | --- | --- | --- | --- |
 | Completion path | One internal hook after every operation | Always present; publishes nothing by default | No | Preview |
 | P0a | `DiagnosticsHandler` called for every operation, not only items | Application sets the handler | No | Preview |
-| P0b | Sampled, rate-limited `CosmosOperation` log entries | Application subscribes to `azcore/log` | No | Preview |
+| P0b | `CosmosOperation` log entry for every call, or rate-limited `CosmosOperationSampled` entries for problem calls | Application subscribes to `azcore/log` and picks the event | No | Preview |
 | P1 | One span per operation or page | Application sets `TracingProvider` | No | Preview or just after |
 | Later | Driver logs, per-attempt spans, metrics | See [section 9](#9-path-to-general-availability) | Yes | Before or after GA |
 
@@ -62,20 +62,21 @@ and error still carries full `Diagnostics`.
 | Need | Use |
 | --- | --- |
 | Inspect diagnostics for one call | `resp.Diagnostics` or `Error.Diagnostics`, as today |
-| See every call, with application code: per-tenant metrics, custom logs, alerts | P0a handler |
-| Get problem calls in the logs with no code: failures, slow, or expensive calls | P0b log |
+| Act on every call in application code: per-tenant metrics, custom logs, alerts | P0a handler |
+| See every call in the logs with no code | P0b `CosmosOperation` |
+| See only problem calls in the logs with no code: failures, slow, or expensive calls | P0b `CosmosOperationSampled` |
 | See Cosmos calls inside the application's distributed traces | P1 spans |
 
 ### How azcore is used
 
-- **P0b** writes through `azcore/log`, so applications keep their existing `log.SetListener` and
-  `AZURE_SDK_GO_LOGGING` setup and add no Cosmos-specific code.
+- **P0b** writes two `azcore/log` events, so applications keep their existing `log.SetListener`,
+  `log.SetEvents`, and `AZURE_SDK_GO_LOGGING` setup and add no Cosmos-specific code.
 - **P1** creates spans through `azcore/tracing.Provider`. Applications pass
   `azotel.NewTracingProvider`, so the module takes no OpenTelemetry dependency.
 - **P0a** does not use azcore. It is a plain Go callback.
 - V2 does not use the azcore HTTP pipeline, so v1's per-request and per-retry log events and
-  pipeline spans do not carry over. `azcore/log` has events but no levels, and azcore has no
-  metrics API.
+  pipeline spans do not carry over. See [coming from Go v1](#coming-from-go-v1). `azcore/log` has
+  events but no levels, and azcore has no metrics API.
 
 ## 2. Today and after, by example
 
@@ -141,11 +142,24 @@ AZURE_SDK_GO_LOGGING=all ./checkout-service
 ```
 
 ```text
+[CosmosOperation] reason=ok operation=ReadItem database=shop container=orders status=200 elapsed=12ms requestCharge=1 attempts=1 regions=westus2 activityId=0c51e7d9-... diagnostics={...}
 [CosmosOperation] reason=failure operation=QueryItems database=shop container=orders status=429 subStatus=3200 elapsed=1.84s requestCharge=0 attempts=4 regions=westus2,eastus2 activityId=7f3a0c2e-... diagnostics={...}
 [CosmosOperation] reason=request_charge operation=QueryItems database=shop container=orders status=200 elapsed=410ms requestCharge=2311.4 attempts=1 regions=westus2 activityId=1b9d44a0-... diagnostics={...}
 ```
 
-Only failures and threshold breaches are written, capped per client.
+`all` writes one line for every operation or page, with `reason` flagging the problem calls. To
+write only failures and threshold breaches, capped per client, the application selects the
+sampled event:
+
+```go
+log.SetListener(func(e log.Event, msg string) { slog.Info(msg, "event", e) })
+log.SetEvents(azcosmos.EventOperationSampled)
+```
+
+```text
+[CosmosOperationSampled] reason=failure operation=QueryItems database=shop container=orders status=429 subStatus=3200 elapsed=1.84s requestCharge=0 attempts=4 regions=westus2,eastus2 activityId=7f3a0c2e-... diagnostics={...}
+[CosmosOperationSampled] reason=request_charge operation=QueryItems database=shop container=orders status=200 elapsed=410ms requestCharge=2311.4 attempts=1 regions=westus2 activityId=1b9d44a0-... diagnostics={...}
+```
 
 ### After P1: one span per operation
 
@@ -157,6 +171,41 @@ client, err := azcosmos.NewClient(endpoint, cred, &azcosmos.ClientOptions{
 
 An `HTTP GET /orders` trace now shows a `QueryItems` child span with status, sub-status, request
 charge, and contacted regions as attributes.
+
+### Coming from Go v1
+
+V1 and v2 log through the same `azcore/log` package, so the listener code an application already
+has keeps working. What changes is what one entry describes: v1 logs each HTTP attempt from the
+azcore pipeline, and v2 logs each operation or page from its diagnostics.
+
+| | Go v1 (`azcosmos`) | Go v2 (`azcosmos/v2`), this design |
+| --- | --- | --- |
+| Turn logging on | `log.SetListener`, or `AZURE_SDK_GO_LOGGING=all` | Same |
+| Choose what is logged | `log.SetEvents(log.EventRequest, log.EventResponse, log.EventRetryPolicy, ...)` | `log.SetEvents(azcosmos.EventOperation)` or `azcosmos.EventOperationSampled` |
+| One entry describes | One HTTP attempt: request, response, response error, or retry | One operation or page; its attempts are in the diagnostics summary |
+| `all` for a read retried twice | Request, response, and retry lines for each of three attempts | One `CosmosOperation` line with `attempts=3` |
+| Log options | `ClientOptions.Logging`: `IncludeBody`, `AllowedHeaders`, `AllowedQueryParams` | None; entries never carry bodies, item IDs, partition-key values, or query text |
+| Problem calls only, capped | Not available | `CosmosOperationSampled`, with `DiagnosticsThresholds` |
+| Spans | `ClientOptions.ClientOptions.TracingProvider`: one span per SDK call, plus one HTTP span per attempt | `ClientOptions.TracingProvider`: one span per operation or page; no per-attempt spans yet |
+| Per-call data in code | None; custom `PerRetryPolicies` see raw HTTP | `resp.Diagnostics`, `Error.Diagnostics`, and `DiagnosticsHandler` |
+| Module dependencies for this | `azcore`, plus `azotel` for spans; pure Go | Same `azcore` and `azotel`; nothing new. V2 already needs cgo and the native driver module for every call |
+
+When moving an application from v1 to v2:
+
+- Keep the listener and `AZURE_SDK_GO_LOGGING`. Replace `log.EventRequest`, `log.EventResponse`,
+  and `log.EventRetryPolicy` filters with one of the two Cosmos events. Those azcore events still
+  appear for other Azure modules in the process, such as `azidentity` token requests.
+- Remove `Logging.IncludeBody` and the header and query allow lists; v2 has no HTTP pipeline to
+  apply them to.
+- Move code in custom pipeline policies that measured or logged Cosmos calls into
+  `DiagnosticsHandler`.
+- Move `TracingProvider` from the embedded `azcore.ClientOptions` to v2's `ClientOptions`.
+  Dashboards built on v1's per-attempt HTTP spans need the per-attempt spans in
+  [section 9](#9-path-to-general-availability).
+
+An application that uses v1 and v2 side by side, for example during migration, sends both to the
+same process-wide listener: v1's HTTP events and v2's operation events. Event names keep them
+apart.
 
 ## 3. Completion path
 
@@ -180,7 +229,10 @@ func (o *observer) end(diagnostics *Diagnostics, activityID string, err error)
 `executeItem` does today. It then checks each output and returns early when none is enabled:
 
 1. **Span:** end it, if `TracingProvider` is set.
-2. **Log:** evaluate thresholds and the rate limit, if `log.Should(EventOperation)` is true.
+2. **Log:** if `log.Should(EventOperation)` is true, write a `CosmosOperation` entry. Otherwise,
+   if `log.Should(EventOperationSampled)` is true, evaluate thresholds and the rate limit and write
+   a `CosmosOperationSampled` entry when selected. At most one entry is written per call, so a
+   listener that receives both events, as `AZURE_SDK_GO_LOGGING=all` does, gets no duplicates.
 3. **Handler:** call it, if `DiagnosticsHandler` is set.
 
 The span ends first so the handler's own duration is not counted as operation latency. The handler
@@ -219,17 +271,22 @@ DiagnosticsHandler func(context.Context, OperationDiagnostic)
   function is enough for Go because the application can fan out inside it.
 - A panic in the handler propagates to the caller, as it does today and in Rust.
 
-## 5. P0b: sampled operation log
+## 5. P0b: operation log
 
 ### API
 
 ```go
-// EventOperation entries describe operations that failed or crossed a [DiagnosticsThresholds]
-// bound. Entries are rate limited per client.
+// EventOperation entries describe every completed operation or page, one entry each. The reason
+// field flags failures and threshold breaches. Entries are not rate limited.
 const EventOperation log.Event = "CosmosOperation"
 
-// DiagnosticsThresholds selects which successful operations the SDK logs. Zero fields use the
-// default.
+// EventOperationSampled entries describe only operations that failed or crossed a
+// [DiagnosticsThresholds] bound. Entries are rate limited per client. They are not written when
+// EventOperation is also enabled, because those entries already cover every call.
+const EventOperationSampled log.Event = "CosmosOperationSampled"
+
+// DiagnosticsThresholds selects which successful operations are problem calls: they are written
+// to EventOperationSampled and flagged by reason in EventOperation. Zero fields use the default.
 type DiagnosticsThresholds struct {
 	PointOperationLatency    time.Duration // default 1s
 	NonPointOperationLatency time.Duration // default 3s
@@ -250,12 +307,34 @@ type ClientOptions struct {
 | Point operation with `Elapsed` over the point threshold | `point_latency` | INFO |
 | Other operation with `Elapsed` over the non-point threshold | `non_point_latency` | INFO |
 | `TotalRequestCharge` over the charge threshold | `request_charge` | INFO |
+| None of the above; written only to `CosmosOperation` | `ok` | INFO, from `TracingLogHandler` on its own |
 
 `azcore/log` has events, not levels; `reason` stands in for Rust's WARN/INFO split. Operations
-with nil diagnostics are logged only on failure.
+with nil diagnostics are flagged only on failure.
 
 P0b decides only which calls the SDK writes to the log on its own. It does not reduce the
 diagnostics on responses, errors, the handler, or spans.
+
+### Choosing an event
+
+Applications choose with `log.SetEvents`, as for any `azcore/log` event:
+
+| Application wants | Setup | Written |
+| --- | --- | --- |
+| Every call | `AZURE_SDK_GO_LOGGING=all`, a listener with no `SetEvents` filter, or `SetEvents(azcosmos.EventOperation)` | `CosmosOperation`, one per call or page |
+| Only problem calls, capped | Listener plus `SetEvents(azcosmos.EventOperationSampled)` | `CosmosOperationSampled`, failures and threshold breaches |
+| Both events selected | `all`, or both in `SetEvents` | `CosmosOperation` only; no duplicate lines |
+
+- **Every call is what `all` writes.** `azcore/log` has no levels, so an event cannot be hidden
+  from `all`. That is acceptable: v1 under `all` wrote several lines for every HTTP attempt, so
+  one line per operation is less than v1 users already see. It also matches Python, which logs
+  every call when logging is on.
+- **Problem calls follow the cross-SDK guidance** and Rust's `SamplingLogHandler`: thresholds, a
+  rate limit, and a suppression notice.
+- **Unlike Rust, enabling both does not duplicate lines.** Rust runs every registered handler, so
+  registering `SamplingLogHandler` and `TracingLogHandler` together logs failures twice.
+- A `ClientOptions` switch between the two modes was rejected: `azcore/log` already selects
+  output by event, and a second switch could disagree with the listener's filter.
 
 ### Setting the thresholds
 
@@ -272,51 +351,50 @@ client, err := azcosmos.NewClient(endpoint, cred, &azcosmos.ClientOptions{
 
 // Nothing is written until a listener subscribes.
 log.SetListener(func(e log.Event, msg string) { slog.Info(msg, "event", e) })
-log.SetEvents(azcosmos.EventOperation)
+log.SetEvents(azcosmos.EventOperationSampled)
 ```
 
 - A nil `DiagnosticsThresholds` uses the defaults. A zero field keeps its own default.
 - The point or non-point latency threshold is chosen by the call site's `point` flag in
   [section 3](#3-completion-path). The charge threshold applies to every operation.
-- Failures are always logged, whatever the thresholds.
+- Failures are always problem calls, whatever the thresholds.
+- Thresholds also set `reason` on `CosmosOperation` entries, so an application that logs every
+  call can still filter for problem calls.
 - Limitations in the preview, tracked as open questions:
-  - Zero means "default", so thresholds cannot express "log every call". Rust treats zero as a
-    real threshold. See [comparison with Python and Rust](#comparison-with-python-and-rust).
+  - Zero means "default". Rust treats zero as a real threshold; Go applications that want every
+    call select `CosmosOperation` instead.
   - Thresholds are client-wide, so a slow analytics query and a latency-sensitive point read
     share them. A per-request override can be added later without breaking the API.
   - There is no environment variable for thresholds, unlike `AZURE_SDK_GO_LOGGING`.
 
-### Comparison with Python and Rust
+### Comparison with Go v1, Python, and Rust
 
 "Sampled" here means tail-based sampling: the decision is made after the operation completes,
-from its outcome. It is not random sampling, and successful operations under every threshold
-are never logged.
+from its outcome. It is not random sampling.
 
-| | Python vNext | Rust | Go P0b, as proposed |
-| --- | --- | --- | --- |
-| How logging is turned on | Client options | Register a handler on the client builder; none by default | Subscribe an `azcore/log` listener |
-| Which calls are logged | Every call: one summary per call or page; retries are not separate entries | Application chooses: `SamplingLogHandler` logs failures and threshold breaches; `TracingLogHandler` on its own logs every call | Failures and threshold breaches |
-| Volume control | Log level: INFO with `enable_diagnostics_logging`, DEBUG with `logging_enable` | Choice of handler; thresholds and rate limit configurable; WARN for failures, INFO otherwise | Thresholds; fixed rate limit |
-| Destination | Logger passed to the client, or `azure.cosmos.diagnostics` | `tracing` crate | `azcore/log` |
+| | Go v1 | Go v2, as proposed | Rust | Python vNext |
+| --- | --- | --- | --- | --- |
+| How logging is turned on | `azcore/log` listener, or `AZURE_SDK_GO_LOGGING=all` | Same as v1 | Register a log handler on the client builder; none by default. Output also passes the app's `tracing` subscriber filter, such as `RUST_LOG` | `enable_diagnostics_logging=True` or `logging_enable=True` |
+| One entry describes | One HTTP attempt: request, response, error, or retry | One operation or page | One operation or page | One operation or page |
+| Every call | Yes, several entries per attempt | `CosmosOperation` | `TracingLogHandler` on its own | Yes, always when logging is on |
+| Only problem calls | No | `CosmosOperationSampled` | `SamplingLogHandler` | No |
+| Volume control | Event filter; body and header allow lists | Event choice; thresholds; fixed rate limit on the sampled event | Handler choice; thresholds and rate limit configurable; WARN for failures, INFO otherwise | Log level: INFO with `enable_diagnostics_logging`, DEBUG with `logging_enable` |
+| Both modes enabled | Not applicable | One entry per call | Both handlers write, so failures appear twice | Not applicable |
+| Destination | `azcore/log` | `azcore/log` | `tracing` crate | Logger passed to the client, or `azure.cosmos.diagnostics` |
+| Spans | One per SDK call, plus one HTTP span per attempt | One per operation or page; the app's sampler controls volume ([section 6](#6-p1-operation-spans)) | Tail-sampled and rate limited, with one child span per attempt | One per call, plus a `cosmosdb.request` span per attempt |
+| New dependency for logging or spans | None beyond `azcore`; `azotel` for spans | Same as v1 | None beyond `tracing` | None |
 
-Sources: the [Python vNext API review][python-logging] and Rust's
-[sampled logging handler][rust-logging].
+Sources: v1 at `sdk/data/azcosmos/v1.5.0`, the [Python vNext API review][python-logging], and
+Rust's [sampled logging handler][rust-logging].
 
-Go P0b matches Rust's `SamplingLogHandler`. Go has no equivalent of logging every call, because
-`azcore/log` has no levels: an every-call event would print every operation whenever an
-application sets `AZURE_SDK_GO_LOGGING=all`. Applications that want every call today use the P0a
-handler.
-
-An option for parity with both SDKs is two events, selected with `log.SetEvents`:
-
-| Event | Writes | Parity |
-| --- | --- | --- |
-| `CosmosOperationSampled` | Failures and threshold breaches, rate limited | Rust `SamplingLogHandler` |
-| `CosmosOperation` | One summary for every call or page; not written unless explicitly selected | Python; Rust `TracingLogHandler` on its own |
-
-This is [open question 2](#11-open-questions).
+Go v2 and Python made the same move away from their previous major version: one summary per
+operation instead of one entry per HTTP request and response. Go v2 offers both of Rust's logging
+modes, and adds Python's every-call behavior as the `all` default.
 
 ### Rate limit
+
+The rate limit applies only to `CosmosOperationSampled`. `CosmosOperation` is not limited,
+because an application that selects it has asked for every call.
 
 Each client uses a fixed 60-second window of 100 entries for any reason. After those, up to 10
 more failures are written from a reserve, so an outage that starts late in a busy window is still
@@ -324,7 +402,7 @@ visible. Later entries in the window are dropped, and the next window starts wit
 `reason=suppressed` entry carrying the dropped count. The limits match Rust's
 `DEFAULT_MAX_PER_WINDOW`, `DEFAULT_FAILURE_RESERVE`, and `DEFAULT_WINDOW`. Rust lets
 applications change them through `RateLimiterConfig`; Go fixes them in the preview
-([open question 3](#11-open-questions)).
+([open question 2](#11-open-questions)).
 
 ### Format and privacy
 
@@ -380,7 +458,8 @@ copied either way, as they are today ([specification 0001][spec-0001-diagnostics
 | Configuration | Added work per operation |
 | --- | --- |
 | Default: nothing enabled | Three nil or boolean checks; the observer is a stack value |
-| `CosmosOperation` listener | Threshold comparisons and one atomic; formatting and JSON render only for written entries |
+| `CosmosOperationSampled` listener | Threshold comparisons and one atomic; formatting and JSON render only for written entries |
+| `CosmosOperation` listener, including `AZURE_SDK_GO_LOGGING=all` | One line formatted and one summary JSON rendered for every operation or page |
 | `TracingProvider` | One span start and end, about ten attributes |
 | `DiagnosticsHandler` | Whatever the handler does, on the caller's goroutine |
 
@@ -392,8 +471,9 @@ against the current branch at the same request rate:
 | Scenario | Purpose | Proposed gate |
 | --- | --- | --- |
 | Default options, point reads and queries | Cost when nothing is enabled | Throughput, p99 latency, and allocations per operation within run-to-run noise |
-| `CosmosOperation` listener, healthy traffic | Cost of threshold checks when little is written | Recorded; no gate |
-| `CosmosOperation` listener, injected 429 storm | Rate limit holds under failure | At most 110 entries per client per minute, plus one suppression entry |
+| `CosmosOperationSampled` listener, healthy traffic | Cost of threshold checks when little is written | Recorded; no gate |
+| `CosmosOperationSampled` listener, injected 429 storm | Rate limit holds under failure | At most 110 entries per client per minute, plus one suppression entry |
+| `CosmosOperation` listener writing to a discarding sink | Cost of logging every call, as under `AZURE_SDK_GO_LOGGING=all` | Recorded and documented, so applications can choose between the two events |
 | Handler that increments a counter | Cost of the widened handler | Recorded; no gate |
 | `TracingProvider` with `azotel` and a no-op exporter | Cost of spans | Recorded; no gate |
 
@@ -425,7 +505,7 @@ driver capability is picked up inside the completion path without changing the p
 ```mermaid
 flowchart LR
     subgraph Preview["Preview: Go only"]
-        A["Completion path"] --> B["Handler, sampled log, spans"]
+        A["Completion path"] --> B["Handler, operation logs, spans"]
     end
     subgraph Driver["Driver and native API grow"]
         C["Log to stderr or file<br/>via environment variable"]
@@ -471,25 +551,24 @@ GA readiness for this area means:
 | Handler sees error diagnostics and an empty `ContainerID` for database operations | Unit |
 | Nothing is formatted, rendered, or allocated when no output is enabled | Unit and benchmark |
 | Failures always log; latency and charge thresholds log; values under every threshold do not | Unit, table-driven |
+| `CosmosOperation` writes every call with the right `reason`, including `ok`; with both events enabled, no `CosmosOperationSampled` entry is written | Unit |
 | Rate limiter: 100 entries, 10 reserve failures, one suppression entry with the dropped count, reset per window | Unit, with a fake clock |
 | Span attributes and error status | Unit, with a recording `tracing.Provider` |
-| Injected 429 on a query appears in `CosmosOperation` and the handler | Emulator, extending [the handler test][handler-test] |
+| Injected 429 on a query appears in both log events and the handler | Emulator, extending [the handler test][handler-test] |
 | Load-test scenarios in section 7 | Load test |
 
 ## 11. Open questions
 
 1. Should P0a and P0b ship together, or P0a first?
-2. Sampled logging only, or also a second event that logs every call, as Python does and as Rust
-   allows? See [comparison with Python and Rust](#comparison-with-python-and-rust).
-3. Should the rate limit be configurable in the preview?
-4. Should `DiagnosticsHandler` stay one function or become a slice, like Rust's handler chain?
-5. Should spans ship in the preview or just after?
-6. Names: `DiagnosticsThresholds` versus `LogThresholds`, and `CosmosOperation` versus
-   `CosmosDiagnosticsSampled`.
-7. Which driver capabilities in section 9 should we request first: the log file, or attempt
+2. Should the rate limit be configurable in the preview?
+3. Should `DiagnosticsHandler` stay one function or become a slice, like Rust's handler chain?
+4. Should spans ship in the preview or just after?
+5. Names: `DiagnosticsThresholds` versus `LogThresholds`, and `CosmosOperation` and
+   `CosmosOperationSampled` versus other event names.
+6. Which driver capabilities in section 9 should we request first: the log file, or attempt
    start offsets?
-8. Should thresholds have a per-request override, an environment variable, or both?
-9. Python builds per-attempt `cosmosdb.request` spans from a per-attempt summary the driver
+7. Should thresholds have a per-request override, an environment variable, or both?
+8. Python builds per-attempt `cosmosdb.request` spans from a per-attempt summary the driver
    returns. What does that summary contain, such as start time and activity ID, and can the Go
    native API expose the same data for per-attempt spans?
 

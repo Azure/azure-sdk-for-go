@@ -780,3 +780,50 @@ func TestNativeChangeFeedCancelledCheckpointWaitsForCleanup(t *testing.T) {
 	}
 	require.Nil(t, cursor.handle)
 }
+
+func TestDiagnosticsHandlerFirstFeedPageIncludesScopeSetup(t *testing.T) {
+	service := newChangeFeedContractService(t, 1, false)
+	recorder := &diagnosticsRecorder{}
+	credential, err := NewKeyCredential(emulatorKey)
+	require.NoError(t, err)
+	client, err := NewClientWithKey(t.Context(), service.url, credential, &ClientOptions{DiagnosticsHandler: recorder.handle})
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, client.Close()) })
+	container, err := client.NewContainer(t.Context(), "db", "items")
+	require.NoError(t, err)
+	scope := NewFeedScopeForPartitionKey(NewPartitionKeyString("pk"))
+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+	defer cancel()
+	recorder.take()
+
+	assertFirstPage := func(operation string, charge float64) {
+		t.Helper()
+		require.Greater(t, charge, 3.5, "the first page must include the scope-metadata read")
+		events := recorder.take()
+		require.Len(t, events, 1)
+		require.Equal(t, operation, events[0].Operation)
+		require.NoError(t, events[0].Error)
+		require.NotNil(t, events[0].Diagnostics)
+		require.Equal(t, charge, events[0].Diagnostics.TotalRequestCharge,
+			"handler diagnostics must account for the same work as the page charge")
+		require.GreaterOrEqual(t, events[0].Diagnostics.AttemptCount, uint32(2))
+	}
+
+	query := container.NewQueryItemsPager[json.RawMessage](NewQuery("SELECT * FROM c"), scope, nil)
+	defer func() { require.NoError(t, query.Close()) }()
+	page, err := query.NextPage(ctx)
+	require.NoError(t, err)
+	assertFirstPage("QueryItems", page.RequestCharge)
+
+	feed := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
+	defer func() { require.NoError(t, feed.Close()) }()
+	changes, err := feed.NextPage(ctx)
+	require.NoError(t, err)
+	assertFirstPage("ReadChangeFeed", changes.RequestCharge)
+
+	changes, err = feed.NextPage(ctx)
+	require.NoError(t, err)
+	events := recorder.take()
+	require.Len(t, events, 1)
+	require.Equal(t, changes.RequestCharge, events[0].Diagnostics.TotalRequestCharge, "later pages report only their own work")
+}

@@ -63,14 +63,15 @@ func (c *ContainerClient) ExecuteTransactionalBatch(ctx context.Context, batch T
 	if err != nil {
 		return TransactionalBatchResponse{}, err
 	}
+	var completed []*Diagnostics
 	defer func() {
 		release()
-		c.database.client.reportDiagnostics(ctx, req.kind.name(), req.databaseID, req.containerID, response.Diagnostics, resultErr)
+		c.database.client.reportDiagnosticsAfter(ctx, req.kind.name(), req.databaseID, req.containerID, completed, response.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return TransactionalBatchResponse{}, err
 	}
-	return c.database.client.executeBatch(ctx, req, len(batch.operations))
+	return c.database.client.executeBatch(ctx, req, len(batch.operations), &completed)
 }
 
 func newTransactionalBatchRequest(batch TransactionalBatch, options *TransactionalBatchOptions) (itemRequest, error) {

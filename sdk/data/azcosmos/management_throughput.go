@@ -182,10 +182,11 @@ func (c *Client) readThroughput(ctx context.Context, databaseID, containerID str
 	if err != nil {
 		return ThroughputResponse{}, err
 	}
+	var completed []*Diagnostics
 	// ctx is passed explicitly because it is replaced by a derived query context below.
 	defer func(ctx context.Context) {
 		release()
-		c.reportDiagnostics(ctx, "ReadThroughput", databaseID, containerID, out.Diagnostics, resultErr)
+		c.reportDiagnosticsAfter(ctx, "ReadThroughput", databaseID, containerID, completed, out.Diagnostics, resultErr)
 	}(ctx)
 	if err := ctx.Err(); err != nil {
 		return ThroughputResponse{}, err
@@ -195,12 +196,13 @@ func (c *Client) readThroughput(ctx context.Context, databaseID, containerID str
 		return ThroughputResponse{}, err
 	}
 	defer cancel()
-	response, _, err := c.findThroughputOffer(ctx, databaseID, containerID, operation)
+	response, _, err := c.findThroughputOffer(ctx, databaseID, containerID, operation, &completed)
 	return response, err
 }
 
 // findThroughputOffer runs under the caller's lifetime guard. Every page contributes to RU totals.
-func (c *Client) findThroughputOffer(ctx context.Context, databaseID, containerID string, operation OperationOptions) (ThroughputResponse, throughputOffer, error) {
+// The diagnostics of each successful completion are appended to completed for reporting.
+func (c *Client) findThroughputOffer(ctx context.Context, databaseID, containerID string, operation OperationOptions, completed *[]*Diagnostics) (ThroughputResponse, throughputOffer, error) {
 	kind := operationKindReadDatabase
 	if containerID != "" {
 		kind = operationKindReadContainer
@@ -209,6 +211,7 @@ func (c *Client) findThroughputOffer(ctx context.Context, databaseID, containerI
 	if err != nil {
 		return ThroughputResponse{}, throughputOffer{}, err
 	}
+	*completed = append(*completed, metadata.response.Diagnostics)
 	var resource struct {
 		ResourceID string `json:"_rid"`
 	}
@@ -238,6 +241,7 @@ func (c *Client) findThroughputOffer(ctx context.Context, databaseID, containerI
 		if err != nil {
 			return ThroughputResponse{}, throughputOffer{}, addQuerySetupCharge(err, total)
 		}
+		*completed = append(*completed, page.Diagnostics)
 		charge := total.RequestCharge + page.RequestCharge
 		if !end {
 			total = page.Response
@@ -299,13 +303,14 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 	if err != nil {
 		return nil, err
 	}
+	var completed []*Diagnostics
 	defer func(ctx context.Context) {
 		release()
 		var diagnostics *Diagnostics
 		if poller != nil {
 			diagnostics = poller.result.Diagnostics
 		}
-		c.reportDiagnostics(ctx, "BeginReplaceThroughput", databaseID, containerID, diagnostics, resultErr)
+		c.reportDiagnosticsAfter(ctx, "BeginReplaceThroughput", databaseID, containerID, completed, diagnostics, resultErr)
 	}(ctx)
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -315,7 +320,7 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 		return nil, err
 	}
 	defer cancel()
-	current, offer, err := c.findThroughputOffer(ctx, databaseID, containerID, operation)
+	current, offer, err := c.findThroughputOffer(ctx, databaseID, containerID, operation, &completed)
 	if err != nil {
 		return nil, err
 	}
@@ -345,26 +350,27 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 	if options != nil {
 		readOptions = options.Operation.clone()
 	}
-	return &ThroughputPoller{
-		result: result, done: !initial.pending,
-		poll: func(ctx context.Context) (native managementResult, pollErr error) {
-			if err := validateManagementContext(ctx, readOptions); err != nil {
-				return managementResult{}, err
-			}
-			release, err := c.acquire()
-			if err != nil {
-				return managementResult{}, err
-			}
-			defer func() {
-				release()
-				c.reportDiagnostics(ctx, "PollThroughput", databaseID, containerID, native.response.Diagnostics, pollErr)
-			}()
-			if err := ctx.Err(); err != nil {
-				return managementResult{}, err
-			}
-			return c.executeManagementRequest(ctx, managementRequest{kind: operationKindReadOffer, resourceLink: offer.ID, operation: readOptions})
-		},
-	}, nil
+	poller = &ThroughputPoller{result: result, done: !initial.pending}
+	poller.report = func(ctx context.Context, diagnostics *Diagnostics, err error) {
+		c.emitDiagnostics(ctx, "PollThroughput", databaseID, containerID, diagnostics, err)
+	}
+	poller.poll = func(ctx context.Context) (managementResult, error) {
+		if err := validateManagementContext(ctx, readOptions); err != nil {
+			return managementResult{}, err
+		}
+		release, err := c.acquire()
+		if err != nil {
+			return managementResult{}, err
+		}
+		defer release()
+		// Poll holds the poller lock while this runs and reports the read after releasing it.
+		poller.started = true
+		if err := ctx.Err(); err != nil {
+			return managementResult{}, err
+		}
+		return c.executeManagementRequest(ctx, managementRequest{kind: operationKindReadOffer, resourceLink: offer.ID, operation: readOptions})
+	}
+	return poller, nil
 }
 
 func throughputResult(result managementResult) (ThroughputResponse, error) {
@@ -388,6 +394,10 @@ type ThroughputPoller struct {
 	done   bool
 	err    error
 	poll   func(context.Context) (managementResult, error)
+	// started is set by poll, under mu, once the read has acquired the client.
+	started bool
+	// report passes a completed read to the DiagnosticsHandler. It is nil when not reporting.
+	report func(context.Context, *Diagnostics, error)
 }
 
 // Done reports whether terminal success or failure has been observed.
@@ -400,19 +410,36 @@ func (p *ThroughputPoller) Done() bool {
 // Poll reads the same offer by ID. Response charge includes submission and all polls.
 // Context cancellation and transient service or transport failures leave the poller resumable.
 func (p *ThroughputPoller) Poll(ctx context.Context) (ThroughputResponse, error) {
+	response, diagnostics, started, err := p.advance(ctx)
+	// Reported after the lock is released, so a handler may call Done or Result.
+	if started && p.report != nil {
+		p.report(ctx, diagnostics, err)
+	}
+	return response, err
+}
+
+// advance performs one poll under the poller lock. started reports whether the read acquired the
+// client, and diagnostics are that read's own, excluding submission and earlier polls.
+func (p *ThroughputPoller) advance(ctx context.Context) (_ ThroughputResponse, diagnostics *Diagnostics, started bool, _ error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if ctx == nil {
-		return ThroughputResponse{}, errors.New("azcosmos: context must not be nil")
+		return ThroughputResponse{}, nil, false, errors.New("azcosmos: context must not be nil")
 	}
 	if p.done {
 		if p.err != nil {
-			return ThroughputResponse{}, p.err
+			return ThroughputResponse{}, nil, false, p.err
 		}
-		return p.result, nil
+		return p.result, nil, false, nil
 	}
+	p.started = false
 	native, err := p.poll(ctx)
+	started, diagnostics = p.started, native.response.Diagnostics
 	if err != nil {
+		var readErr *Error
+		if errors.As(err, &readErr) {
+			diagnostics = readErr.Diagnostics
+		}
 		err = addQuerySetupCharge(err, p.result.Response)
 		if !errors.Is(err, context.Canceled) && !errors.Is(err, context.DeadlineExceeded) && !transientThroughputPollError(err) {
 			p.done, p.err = true, err
@@ -422,16 +449,16 @@ func (p *ThroughputPoller) Poll(ctx context.Context) (ThroughputResponse, error)
 				p.result.RequestCharge = cosmosErr.RequestCharge
 			}
 		}
-		return ThroughputResponse{}, err
+		return ThroughputResponse{}, diagnostics, started, err
 	}
 	response, err := throughputResult(native)
 	if err != nil {
 		p.done, p.err = true, addQuerySetupCharge(err, p.result.Response)
-		return ThroughputResponse{}, p.err
+		return ThroughputResponse{}, diagnostics, started, p.err
 	}
 	response.RequestCharge += p.result.RequestCharge
 	p.result, p.done = response, !native.pending
-	return response, nil
+	return response, diagnostics, started, nil
 }
 
 func transientThroughputPollError(err error) bool {

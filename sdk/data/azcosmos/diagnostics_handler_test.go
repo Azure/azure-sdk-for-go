@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/require"
 )
@@ -179,4 +180,131 @@ func TestDiagnosticsHandlerCanCloseClientFromPager(t *testing.T) {
 	var closed *Error
 	require.ErrorAs(t, err, &closed)
 	require.Equal(t, CodeClientClosed, closed.Code)
+}
+
+func TestCombineDiagnosticsSpansSetupAndFinalCompletion(t *testing.T) {
+	setup := &Diagnostics{
+		StatusCode: 200, AttemptCount: 1, TotalRequestCharge: 1.25, Elapsed: time.Millisecond,
+		Completed: true, RegionsContacted: []string{"West US"},
+		Attempts: []DiagnosticAttempt{{Region: "West US", RequestCharge: 1.25}},
+	}
+	setup.initializeJSON(DiagnosticsVerbosityDetailed)
+	final := &Diagnostics{
+		StatusCode: 429, SubStatus: 3200, AttemptCount: 2, TotalRequestCharge: 2.5, Elapsed: 2 * time.Millisecond,
+		Completed: true, Failed: true, Compacted: true, RegionsContacted: []string{"West US", "East US"},
+		Attempts: []DiagnosticAttempt{{Region: "West US", RequestCharge: 1}, {Region: "East US", RequestCharge: 1.5}},
+	}
+
+	require.Nil(t, combineDiagnostics())
+	require.Nil(t, combineDiagnostics(nil, nil))
+	require.Same(t, final, combineDiagnostics(nil, final, final), "one distinct snapshot is passed through")
+
+	combined := combineDiagnostics(setup, nil, final, setup)
+	require.NotSame(t, setup, combined)
+	require.NotSame(t, final, combined)
+	require.Equal(t, 429, combined.StatusCode)
+	require.Equal(t, 3200, combined.SubStatus)
+	require.True(t, combined.Completed)
+	require.True(t, combined.Failed)
+	require.True(t, combined.Compacted)
+	require.EqualValues(t, 3, combined.AttemptCount)
+	require.Equal(t, 3.75, combined.TotalRequestCharge, "a repeated setup snapshot must not be counted twice")
+	require.Equal(t, 3*time.Millisecond, combined.Elapsed)
+	require.Equal(t, []string{"West US", "East US"}, combined.RegionsContacted)
+	require.Equal(t, []DiagnosticAttempt{setup.Attempts[0], final.Attempts[0], final.Attempts[1]}, combined.Attempts)
+	require.Equal(t, 1.25, setup.TotalRequestCharge, "inputs are not modified")
+	require.Equal(t, 2.5, final.TotalRequestCharge)
+	rendered, err := combined.JSON()
+	require.NoError(t, err)
+	require.Contains(t, rendered, `"totalRequestCharge":3.75`)
+}
+
+func TestDiagnosticsHandlerIncludesSetupCompletions(t *testing.T) {
+	recorder := &diagnosticsRecorder{}
+	client := newDiagnosticsTestClient(t, recorder.handle)
+	setup := &Diagnostics{AttemptCount: 1, TotalRequestCharge: 1.25}
+	page := &Diagnostics{AttemptCount: 1, TotalRequestCharge: 2.5}
+
+	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, page, nil)
+	events := recorder.take()
+	require.Len(t, events, 1)
+	require.Equal(t, 3.75, events[0].Diagnostics.TotalRequestCharge)
+	require.EqualValues(t, 2, events[0].Diagnostics.AttemptCount)
+
+	// A failed page reports its own diagnostics after setup. setupChargeError may also copy the
+	// setup snapshot onto an error that has none, which must not double count.
+	failed := &Error{Code: CodeThrottled, StatusCode: 429, Diagnostics: page}
+	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, nil, failed)
+	events = recorder.take()
+	require.Len(t, events, 1)
+	require.Equal(t, 3.75, events[0].Diagnostics.TotalRequestCharge)
+	require.ErrorIs(t, events[0].Error, failed)
+	backfilled := &Error{Code: CodeClientError, Diagnostics: setup}
+	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{setup}, nil, backfilled)
+	require.Same(t, setup, recorder.take()[0].Diagnostics)
+
+	// Later pages have no setup and keep their own snapshot.
+	client.reportDiagnosticsAfter(t.Context(), "QueryItems", "db", "items", []*Diagnostics{nil}, page, nil)
+	require.Same(t, page, recorder.take()[0].Diagnostics)
+}
+
+func TestThroughputPollerReportsAfterReleasingLock(t *testing.T) {
+	type report struct {
+		diagnostics *Diagnostics
+		err         error
+		done        bool
+	}
+	var reports []report
+	pending := &Diagnostics{TotalRequestCharge: 2}
+	invalid := &Diagnostics{TotalRequestCharge: 3}
+	calls := 0
+	var poller *ThroughputPoller
+	poller = &ThroughputPoller{
+		result: ThroughputResponse{Response: Response{RequestCharge: 4}},
+		poll: func(context.Context) (managementResult, error) {
+			calls++
+			poller.started = true
+			if calls == 1 {
+				return managementResult{response: ItemResponse{Response: Response{RequestCharge: 2, Diagnostics: pending}}, body: []byte(`{"content":{"offerThroughput":400}}`), pending: true}, nil
+			}
+			return managementResult{response: ItemResponse{Response: Response{RequestCharge: 3, Diagnostics: invalid}}, body: []byte(`{}`)}, nil
+		},
+		report: func(_ context.Context, diagnostics *Diagnostics, err error) {
+			// Done and Result take the poller lock, so they deadlock if Poll still holds it.
+			done := poller.Done()
+			_, _ = poller.Result()
+			reports = append(reports, report{diagnostics, err, done})
+		},
+	}
+	poll := func() error {
+		result := make(chan error, 1)
+		go func() {
+			_, err := poller.Poll(t.Context())
+			result <- err
+		}()
+		select {
+		case err := <-result:
+			return err
+		case <-time.After(5 * time.Second):
+			t.Fatal("Poll did not return; the handler likely ran under the poller lock")
+			return nil
+		}
+	}
+
+	require.NoError(t, poll())
+	require.Equal(t, []report{{diagnostics: pending}}, reports, "each poll reports only its own read")
+
+	err := poll()
+	var cosmosErr *Error
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeSerializationFailed, cosmosErr.Code)
+	require.Len(t, reports, 2)
+	require.Same(t, invalid, reports[1].diagnostics)
+	require.ErrorIs(t, reports[1].err, err, "a decode failure is reported as a failure, not a success")
+	require.True(t, reports[1].done)
+
+	_, err = poller.Poll(t.Context())
+	require.Error(t, err)
+	require.Len(t, reports, 2, "a finished poller performs no read and reports nothing")
+	require.Equal(t, 2, calls)
 }

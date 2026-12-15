@@ -293,8 +293,11 @@ with `log.SetListener` and select events with `log.SetEvents` from
 `github.com/Azure/azure-sdk-for-go/sdk/azcore/log` before using SDK clients.
 
 For operation details, inspect `Response.Diagnostics` and `Error.Diagnostics` when present.
-`ClientOptions.DiagnosticsHandler` observes completed item calls, not every query, batch, or
-management operation; handlers must be safe for concurrent calls and handle nil diagnostics.
+`ClientOptions.DiagnosticsHandler` observes every completed operation that reaches the client:
+item, batch, management, throughput, and feed range calls, and each page of a query, read-many,
+change feed, or management pager. A throughput poller reports each poll. When a call's charge
+includes setup work, such as a metadata read before a query's first page, the handler's diagnostics
+include that work too. Handlers must be safe for concurrent calls and handle nil diagnostics.
 These diagnostics do not automatically emit logs, metrics, or spans. See the
 [logging and telemetry design](docs/specs/0001-go-v2-ffi-design.md#logging-and-telemetry-emission)
 for the collection and emission responsibilities.

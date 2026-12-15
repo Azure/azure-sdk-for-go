@@ -15,7 +15,9 @@ import "C"
 
 import "context"
 
-func (c *Client) executeBatch(ctx context.Context, req itemRequest, operationCount int) (TransactionalBatchResponse, error) {
+// executeBatch appends the partition key metadata read's diagnostics to completed, because the
+// returned charge includes it.
+func (c *Client) executeBatch(ctx context.Context, req itemRequest, operationCount int, completed *[]*Diagnostics) (TransactionalBatchResponse, error) {
 	d := c.driver
 	ctx, snapshot, releaseSnapshot, err := d.snapshot(ctx, req.options)
 	if err != nil {
@@ -41,6 +43,7 @@ func (c *Client) executeBatch(ctx context.Context, req itemRequest, operationCou
 	if setup.err != nil {
 		return TransactionalBatchResponse{}, setup.err
 	}
+	*completed = append(*completed, setup.response.Diagnostics)
 	if err := validateCompleteBatchPartitionKey(setup.body, req.partitionKey); err != nil {
 		return TransactionalBatchResponse{}, batchPartitionKeyError(err, setup)
 	}

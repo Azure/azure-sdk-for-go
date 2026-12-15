@@ -18,6 +18,9 @@ type ServerFactory struct {
 	// ArcSettingsServer contains the fakes for client ArcSettingsClient
 	ArcSettingsServer ArcSettingsServer
 
+	// CapacitySettingsServer contains the fakes for client CapacitySettingsClient
+	CapacitySettingsServer CapacitySettingsServer
+
 	// ClusterJobsServer contains the fakes for client ClusterJobsClient
 	ClusterJobsServer ClusterJobsServer
 
@@ -44,6 +47,12 @@ type ServerFactory struct {
 
 	// EdgeMachineDisksServer contains the fakes for client EdgeMachineDisksClient
 	EdgeMachineDisksServer EdgeMachineDisksServer
+
+	// EdgeMachineGPUJobsServer contains the fakes for client EdgeMachineGPUJobsClient
+	EdgeMachineGPUJobsServer EdgeMachineGPUJobsServer
+
+	// EdgeMachineGPUsServer contains the fakes for client EdgeMachineGPUsClient
+	EdgeMachineGPUsServer EdgeMachineGPUsServer
 
 	// EdgeMachineJobsServer contains the fakes for client EdgeMachineJobsClient
 	EdgeMachineJobsServer EdgeMachineJobsServer
@@ -115,6 +124,7 @@ type ServerFactoryTransport struct {
 	srv                                           *ServerFactory
 	trMu                                          sync.Mutex
 	trArcSettingsServer                           *ArcSettingsServerTransport
+	trCapacitySettingsServer                      *CapacitySettingsServerTransport
 	trClusterJobsServer                           *ClusterJobsServerTransport
 	trClustersServer                              *ClustersServerTransport
 	trDeploymentSettingsServer                    *DeploymentSettingsServerTransport
@@ -124,6 +134,8 @@ type ServerFactoryTransport struct {
 	trEdgeMachineDiskJobsServer                   *EdgeMachineDiskJobsServerTransport
 	trEdgeMachineDiskPrivilegedJobsServer         *EdgeMachineDiskPrivilegedJobsServerTransport
 	trEdgeMachineDisksServer                      *EdgeMachineDisksServerTransport
+	trEdgeMachineGPUJobsServer                    *EdgeMachineGPUJobsServerTransport
+	trEdgeMachineGPUsServer                       *EdgeMachineGPUsServerTransport
 	trEdgeMachineJobsServer                       *EdgeMachineJobsServerTransport
 	trEdgeMachineNetworkAdapterJobsServer         *EdgeMachineNetworkAdapterJobsServerTransport
 	trEdgeMachineNetworkAdaptersServer            *EdgeMachineNetworkAdaptersServerTransport
@@ -160,6 +172,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "ArcSettingsClient":
 		initServer(&s.trMu, &s.trArcSettingsServer, func() *ArcSettingsServerTransport { return NewArcSettingsServerTransport(&s.srv.ArcSettingsServer) })
 		resp, err = s.trArcSettingsServer.Do(req)
+	case "CapacitySettingsClient":
+		initServer(&s.trMu, &s.trCapacitySettingsServer, func() *CapacitySettingsServerTransport {
+			return NewCapacitySettingsServerTransport(&s.srv.CapacitySettingsServer)
+		})
+		resp, err = s.trCapacitySettingsServer.Do(req)
 	case "ClusterJobsClient":
 		initServer(&s.trMu, &s.trClusterJobsServer, func() *ClusterJobsServerTransport { return NewClusterJobsServerTransport(&s.srv.ClusterJobsServer) })
 		resp, err = s.trClusterJobsServer.Do(req)
@@ -199,6 +216,16 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewEdgeMachineDisksServerTransport(&s.srv.EdgeMachineDisksServer)
 		})
 		resp, err = s.trEdgeMachineDisksServer.Do(req)
+	case "EdgeMachineGPUJobsClient":
+		initServer(&s.trMu, &s.trEdgeMachineGPUJobsServer, func() *EdgeMachineGPUJobsServerTransport {
+			return NewEdgeMachineGPUJobsServerTransport(&s.srv.EdgeMachineGPUJobsServer)
+		})
+		resp, err = s.trEdgeMachineGPUJobsServer.Do(req)
+	case "EdgeMachineGPUsClient":
+		initServer(&s.trMu, &s.trEdgeMachineGPUsServer, func() *EdgeMachineGPUsServerTransport {
+			return NewEdgeMachineGPUsServerTransport(&s.srv.EdgeMachineGPUsServer)
+		})
+		resp, err = s.trEdgeMachineGPUsServer.Do(req)
 	case "EdgeMachineJobsClient":
 		initServer(&s.trMu, &s.trEdgeMachineJobsServer, func() *EdgeMachineJobsServerTransport {
 			return NewEdgeMachineJobsServerTransport(&s.srv.EdgeMachineJobsServer)

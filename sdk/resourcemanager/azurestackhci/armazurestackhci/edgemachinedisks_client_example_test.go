@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/EdgeMachineDisks_CreateOrUpdate.json
+// Generated from example definition: 2027-01-01/EdgeMachineDisks_CreateOrUpdate.json
 func ExampleEdgeMachineDisksClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -88,7 +88,7 @@ func ExampleEdgeMachineDisksClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDisks_Delete.json
+// Generated from example definition: 2027-01-01/EdgeMachineDisks_Delete.json
 func ExampleEdgeMachineDisksClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -109,7 +109,7 @@ func ExampleEdgeMachineDisksClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDisks_Get.json
+// Generated from example definition: 2027-01-01/EdgeMachineDisks_Get.json
 func ExampleEdgeMachineDisksClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -170,7 +170,7 @@ func ExampleEdgeMachineDisksClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDisks_List.json
+// Generated from example definition: 2027-01-01/EdgeMachineDisks_List.json
 func ExampleEdgeMachineDisksClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

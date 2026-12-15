@@ -52,6 +52,45 @@ func (a *AddServerJobServerDetails) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type AppliedCapacityPolicy.
+func (a AppliedCapacityPolicy) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "cpuOvercommitRatio", a.CPUOvercommitRatio)
+	populate(objectMap, "failureDomainReservationCount", a.FailureDomainReservationCount)
+	populate(objectMap, "reservedNodes", a.ReservedNodes)
+	populate(objectMap, "systemReservationRatio", a.SystemReservationRatio)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type AppliedCapacityPolicy.
+func (a *AppliedCapacityPolicy) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "cpuOvercommitRatio":
+			err = unpopulate(val, "CPUOvercommitRatio", &a.CPUOvercommitRatio)
+			delete(rawMsg, key)
+		case "failureDomainReservationCount":
+			err = unpopulate(val, "FailureDomainReservationCount", &a.FailureDomainReservationCount)
+			delete(rawMsg, key)
+		case "reservedNodes":
+			err = unpopulate(val, "ReservedNodes", &a.ReservedNodes)
+			delete(rawMsg, key)
+		case "systemReservationRatio":
+			err = unpopulate(val, "SystemReservationRatio", &a.SystemReservationRatio)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type ApplyConfigurationNetworkAdapterJobProperties.
 func (a ApplyConfigurationNetworkAdapterJobProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -477,6 +516,652 @@ func (a *AssemblyInfoPayload) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type CapacityCPUSnapshot.
+func (c CapacityCPUSnapshot) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "aggregateAvailableVirtualCpu", c.AggregateAvailableVirtualCPU)
+	populate(objectMap, "cpuOvercommitRatio", c.CPUOvercommitRatio)
+	populateTime[datetime.RFC3339](objectMap, "lastUpdated", c.LastUpdated, true)
+	populate(objectMap, "logicalCoreCount", c.LogicalCoreCount)
+	populate(objectMap, "physicalCoreCount", c.PhysicalCoreCount)
+	populate(objectMap, "policyReservedVirtualCpu", c.PolicyReservedVirtualCPU)
+	populate(objectMap, "processorCount", c.ProcessorCount)
+	populate(objectMap, "socketCount", c.SocketCount)
+	populate(objectMap, "systemReservedVirtualCpu", c.SystemReservedVirtualCPU)
+	populate(objectMap, "totalEffectiveVirtualCpuCapacity", c.TotalEffectiveVirtualCPUCapacity)
+	populate(objectMap, "workloadAllocatedVirtualCpu", c.WorkloadAllocatedVirtualCPU)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityCPUSnapshot.
+func (c *CapacityCPUSnapshot) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "aggregateAvailableVirtualCpu":
+			err = unpopulate(val, "AggregateAvailableVirtualCPU", &c.AggregateAvailableVirtualCPU)
+			delete(rawMsg, key)
+		case "cpuOvercommitRatio":
+			err = unpopulate(val, "CPUOvercommitRatio", &c.CPUOvercommitRatio)
+			delete(rawMsg, key)
+		case "lastUpdated":
+			err = unpopulateTime[datetime.RFC3339](val, "LastUpdated", &c.LastUpdated)
+			delete(rawMsg, key)
+		case "logicalCoreCount":
+			err = unpopulate(val, "LogicalCoreCount", &c.LogicalCoreCount)
+			delete(rawMsg, key)
+		case "physicalCoreCount":
+			err = unpopulate(val, "PhysicalCoreCount", &c.PhysicalCoreCount)
+			delete(rawMsg, key)
+		case "policyReservedVirtualCpu":
+			err = unpopulate(val, "PolicyReservedVirtualCPU", &c.PolicyReservedVirtualCPU)
+			delete(rawMsg, key)
+		case "processorCount":
+			err = unpopulate(val, "ProcessorCount", &c.ProcessorCount)
+			delete(rawMsg, key)
+		case "socketCount":
+			err = unpopulate(val, "SocketCount", &c.SocketCount)
+			delete(rawMsg, key)
+		case "systemReservedVirtualCpu":
+			err = unpopulate(val, "SystemReservedVirtualCPU", &c.SystemReservedVirtualCPU)
+			delete(rawMsg, key)
+		case "totalEffectiveVirtualCpuCapacity":
+			err = unpopulate(val, "TotalEffectiveVirtualCPUCapacity", &c.TotalEffectiveVirtualCPUCapacity)
+			delete(rawMsg, key)
+		case "workloadAllocatedVirtualCpu":
+			err = unpopulate(val, "WorkloadAllocatedVirtualCPU", &c.WorkloadAllocatedVirtualCPU)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacityGpuGroup.
+func (c CapacityGpuGroup) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "consumedAssignableGpuCount", c.ConsumedAssignableGpuCount)
+	populate(objectMap, "consumedPartitionableGpuCount", c.ConsumedPartitionableGpuCount)
+	populate(objectMap, "mode", c.Mode)
+	populate(objectMap, "partitionSizeInMB", c.PartitionSizeInMB)
+	populate(objectMap, "reservedAssignableGpuCount", c.ReservedAssignableGpuCount)
+	populate(objectMap, "reservedPartitionableGpuCount", c.ReservedPartitionableGpuCount)
+	populate(objectMap, "totalAssignableGpuCount", c.TotalAssignableGpuCount)
+	populate(objectMap, "totalPartitionableGpuCount", c.TotalPartitionableGpuCount)
+	populate(objectMap, "type", c.Type)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityGpuGroup.
+func (c *CapacityGpuGroup) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "consumedAssignableGpuCount":
+			err = unpopulate(val, "ConsumedAssignableGpuCount", &c.ConsumedAssignableGpuCount)
+			delete(rawMsg, key)
+		case "consumedPartitionableGpuCount":
+			err = unpopulate(val, "ConsumedPartitionableGpuCount", &c.ConsumedPartitionableGpuCount)
+			delete(rawMsg, key)
+		case "mode":
+			err = unpopulate(val, "Mode", &c.Mode)
+			delete(rawMsg, key)
+		case "partitionSizeInMB":
+			err = unpopulate(val, "PartitionSizeInMB", &c.PartitionSizeInMB)
+			delete(rawMsg, key)
+		case "reservedAssignableGpuCount":
+			err = unpopulate(val, "ReservedAssignableGpuCount", &c.ReservedAssignableGpuCount)
+			delete(rawMsg, key)
+		case "reservedPartitionableGpuCount":
+			err = unpopulate(val, "ReservedPartitionableGpuCount", &c.ReservedPartitionableGpuCount)
+			delete(rawMsg, key)
+		case "totalAssignableGpuCount":
+			err = unpopulate(val, "TotalAssignableGpuCount", &c.TotalAssignableGpuCount)
+			delete(rawMsg, key)
+		case "totalPartitionableGpuCount":
+			err = unpopulate(val, "TotalPartitionableGpuCount", &c.TotalPartitionableGpuCount)
+			delete(rawMsg, key)
+		case "type":
+			err = unpopulate(val, "Type", &c.Type)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacityGpuSnapshot.
+func (c CapacityGpuSnapshot) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "assignableGpuCount", c.AssignableGpuCount)
+	populate(objectMap, "consumedGpuCount", c.ConsumedGpuCount)
+	populate(objectMap, "consumedPartitionCount", c.ConsumedPartitionCount)
+	populate(objectMap, "effectiveAvailablePartitionCount", c.EffectiveAvailablePartitionCount)
+	populate(objectMap, "groups", c.Groups)
+	populateTime[datetime.RFC3339](objectMap, "lastUpdated", c.LastUpdated, true)
+	populate(objectMap, "totalGpuCount", c.TotalGpuCount)
+	populate(objectMap, "totalPartitionCount", c.TotalPartitionCount)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityGpuSnapshot.
+func (c *CapacityGpuSnapshot) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "assignableGpuCount":
+			err = unpopulate(val, "AssignableGpuCount", &c.AssignableGpuCount)
+			delete(rawMsg, key)
+		case "consumedGpuCount":
+			err = unpopulate(val, "ConsumedGpuCount", &c.ConsumedGpuCount)
+			delete(rawMsg, key)
+		case "consumedPartitionCount":
+			err = unpopulate(val, "ConsumedPartitionCount", &c.ConsumedPartitionCount)
+			delete(rawMsg, key)
+		case "effectiveAvailablePartitionCount":
+			err = unpopulate(val, "EffectiveAvailablePartitionCount", &c.EffectiveAvailablePartitionCount)
+			delete(rawMsg, key)
+		case "groups":
+			err = unpopulate(val, "Groups", &c.Groups)
+			delete(rawMsg, key)
+		case "lastUpdated":
+			err = unpopulateTime[datetime.RFC3339](val, "LastUpdated", &c.LastUpdated)
+			delete(rawMsg, key)
+		case "totalGpuCount":
+			err = unpopulate(val, "TotalGpuCount", &c.TotalGpuCount)
+			delete(rawMsg, key)
+		case "totalPartitionCount":
+			err = unpopulate(val, "TotalPartitionCount", &c.TotalPartitionCount)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacityMachineSnapshot.
+func (c CapacityMachineSnapshot) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "arcMachineResourceId", c.ArcMachineResourceID)
+	populate(objectMap, "cpu", c.CPU)
+	populate(objectMap, "connectivityStatus", c.ConnectivityStatus)
+	populate(objectMap, "edgeMachineResourceId", c.EdgeMachineResourceID)
+	populate(objectMap, "gpu", c.Gpu)
+	populate(objectMap, "machineName", c.MachineName)
+	populate(objectMap, "machineState", c.MachineState)
+	populate(objectMap, "memory", c.Memory)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityMachineSnapshot.
+func (c *CapacityMachineSnapshot) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "arcMachineResourceId":
+			err = unpopulate(val, "ArcMachineResourceID", &c.ArcMachineResourceID)
+			delete(rawMsg, key)
+		case "cpu":
+			err = unpopulate(val, "CPU", &c.CPU)
+			delete(rawMsg, key)
+		case "connectivityStatus":
+			err = unpopulate(val, "ConnectivityStatus", &c.ConnectivityStatus)
+			delete(rawMsg, key)
+		case "edgeMachineResourceId":
+			err = unpopulate(val, "EdgeMachineResourceID", &c.EdgeMachineResourceID)
+			delete(rawMsg, key)
+		case "gpu":
+			err = unpopulate(val, "Gpu", &c.Gpu)
+			delete(rawMsg, key)
+		case "machineName":
+			err = unpopulate(val, "MachineName", &c.MachineName)
+			delete(rawMsg, key)
+		case "machineState":
+			err = unpopulate(val, "MachineState", &c.MachineState)
+			delete(rawMsg, key)
+		case "memory":
+			err = unpopulate(val, "Memory", &c.Memory)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacityMemorySnapshot.
+func (c CapacityMemorySnapshot) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "aggregateAvailableBytes", c.AggregateAvailableBytes)
+	populateTime[datetime.RFC3339](objectMap, "lastUpdated", c.LastUpdated, true)
+	populate(objectMap, "policyReservedBytes", c.PolicyReservedBytes)
+	populate(objectMap, "systemReservedBytes", c.SystemReservedBytes)
+	populate(objectMap, "totalBytes", c.TotalBytes)
+	populate(objectMap, "workloadAllocatedBytes", c.WorkloadAllocatedBytes)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityMemorySnapshot.
+func (c *CapacityMemorySnapshot) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "aggregateAvailableBytes":
+			err = unpopulate(val, "AggregateAvailableBytes", &c.AggregateAvailableBytes)
+			delete(rawMsg, key)
+		case "lastUpdated":
+			err = unpopulateTime[datetime.RFC3339](val, "LastUpdated", &c.LastUpdated)
+			delete(rawMsg, key)
+		case "policyReservedBytes":
+			err = unpopulate(val, "PolicyReservedBytes", &c.PolicyReservedBytes)
+			delete(rawMsg, key)
+		case "systemReservedBytes":
+			err = unpopulate(val, "SystemReservedBytes", &c.SystemReservedBytes)
+			delete(rawMsg, key)
+		case "totalBytes":
+			err = unpopulate(val, "TotalBytes", &c.TotalBytes)
+			delete(rawMsg, key)
+		case "workloadAllocatedBytes":
+			err = unpopulate(val, "WorkloadAllocatedBytes", &c.WorkloadAllocatedBytes)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacityNetworkingSnapshot.
+func (c CapacityNetworkingSnapshot) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "allocatedStaticIpAddressCount", c.AllocatedStaticIPAddressCount)
+	populate(objectMap, "availableLogicalNetworkCount", c.AvailableLogicalNetworkCount)
+	populate(objectMap, "dhcpLogicalNetworkCount", c.DhcpLogicalNetworkCount)
+	populate(objectMap, "effectiveAvailableStaticIpAddressCount", c.EffectiveAvailableStaticIPAddressCount)
+	populateTime[datetime.RFC3339](objectMap, "lastUpdated", c.LastUpdated, true)
+	populate(objectMap, "staticLogicalNetworkCount", c.StaticLogicalNetworkCount)
+	populate(objectMap, "totalLogicalNetworkCount", c.TotalLogicalNetworkCount)
+	populate(objectMap, "totalStaticIpAddressCount", c.TotalStaticIPAddressCount)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityNetworkingSnapshot.
+func (c *CapacityNetworkingSnapshot) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "allocatedStaticIpAddressCount":
+			err = unpopulate(val, "AllocatedStaticIPAddressCount", &c.AllocatedStaticIPAddressCount)
+			delete(rawMsg, key)
+		case "availableLogicalNetworkCount":
+			err = unpopulate(val, "AvailableLogicalNetworkCount", &c.AvailableLogicalNetworkCount)
+			delete(rawMsg, key)
+		case "dhcpLogicalNetworkCount":
+			err = unpopulate(val, "DhcpLogicalNetworkCount", &c.DhcpLogicalNetworkCount)
+			delete(rawMsg, key)
+		case "effectiveAvailableStaticIpAddressCount":
+			err = unpopulate(val, "EffectiveAvailableStaticIPAddressCount", &c.EffectiveAvailableStaticIPAddressCount)
+			delete(rawMsg, key)
+		case "lastUpdated":
+			err = unpopulateTime[datetime.RFC3339](val, "LastUpdated", &c.LastUpdated)
+			delete(rawMsg, key)
+		case "staticLogicalNetworkCount":
+			err = unpopulate(val, "StaticLogicalNetworkCount", &c.StaticLogicalNetworkCount)
+			delete(rawMsg, key)
+		case "totalLogicalNetworkCount":
+			err = unpopulate(val, "TotalLogicalNetworkCount", &c.TotalLogicalNetworkCount)
+			delete(rawMsg, key)
+		case "totalStaticIpAddressCount":
+			err = unpopulate(val, "TotalStaticIPAddressCount", &c.TotalStaticIPAddressCount)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacitySetting.
+func (c CapacitySetting) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "id", c.ID)
+	populate(objectMap, "name", c.Name)
+	populate(objectMap, "properties", c.Properties)
+	populate(objectMap, "systemData", c.SystemData)
+	populate(objectMap, "type", c.Type)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacitySetting.
+func (c *CapacitySetting) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "id":
+			err = unpopulate(val, "ID", &c.ID)
+			delete(rawMsg, key)
+		case "name":
+			err = unpopulate(val, "Name", &c.Name)
+			delete(rawMsg, key)
+		case "properties":
+			err = unpopulate(val, "Properties", &c.Properties)
+			delete(rawMsg, key)
+		case "systemData":
+			err = unpopulate(val, "SystemData", &c.SystemData)
+			delete(rawMsg, key)
+		case "type":
+			err = unpopulate(val, "Type", &c.Type)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacitySettingListResult.
+func (c CapacitySettingListResult) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nextLink", c.NextLink)
+	populate(objectMap, "value", c.Value)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacitySettingListResult.
+func (c *CapacitySettingListResult) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nextLink":
+			err = unpopulate(val, "NextLink", &c.NextLink)
+			delete(rawMsg, key)
+		case "value":
+			err = unpopulate(val, "Value", &c.Value)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacitySettingPatch.
+func (c CapacitySettingPatch) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "properties", c.Properties)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacitySettingPatch.
+func (c *CapacitySettingPatch) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "properties":
+			err = unpopulate(val, "Properties", &c.Properties)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacitySettingPatchProperties.
+func (c CapacitySettingPatchProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "appliedPolicy", c.AppliedPolicy)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacitySettingPatchProperties.
+func (c *CapacitySettingPatchProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "appliedPolicy":
+			err = unpopulate(val, "AppliedPolicy", &c.AppliedPolicy)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacitySettingProperties.
+func (c CapacitySettingProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "appliedPolicy", c.AppliedPolicy)
+	populateTime[datetime.RFC3339](objectMap, "lastUpdated", c.LastUpdated, true)
+	populate(objectMap, "provisioningState", c.ProvisioningState)
+	populate(objectMap, "reportedCapacity", c.ReportedCapacity)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacitySettingProperties.
+func (c *CapacitySettingProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "appliedPolicy":
+			err = unpopulate(val, "AppliedPolicy", &c.AppliedPolicy)
+			delete(rawMsg, key)
+		case "lastUpdated":
+			err = unpopulateTime[datetime.RFC3339](val, "LastUpdated", &c.LastUpdated)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &c.ProvisioningState)
+			delete(rawMsg, key)
+		case "reportedCapacity":
+			err = unpopulate(val, "ReportedCapacity", &c.ReportedCapacity)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacityStorageSnapshot.
+func (c CapacityStorageSnapshot) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "consumedBytes", c.ConsumedBytes)
+	populate(objectMap, "effectiveAvailableBytes", c.EffectiveAvailableBytes)
+	populateTime[datetime.RFC3339](objectMap, "lastUpdated", c.LastUpdated, true)
+	populate(objectMap, "totalBytes", c.TotalBytes)
+	populate(objectMap, "volumes", c.Volumes)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityStorageSnapshot.
+func (c *CapacityStorageSnapshot) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "consumedBytes":
+			err = unpopulate(val, "ConsumedBytes", &c.ConsumedBytes)
+			delete(rawMsg, key)
+		case "effectiveAvailableBytes":
+			err = unpopulate(val, "EffectiveAvailableBytes", &c.EffectiveAvailableBytes)
+			delete(rawMsg, key)
+		case "lastUpdated":
+			err = unpopulateTime[datetime.RFC3339](val, "LastUpdated", &c.LastUpdated)
+			delete(rawMsg, key)
+		case "totalBytes":
+			err = unpopulate(val, "TotalBytes", &c.TotalBytes)
+			delete(rawMsg, key)
+		case "volumes":
+			err = unpopulate(val, "Volumes", &c.Volumes)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacityVolumeSnapshot.
+func (c CapacityVolumeSnapshot) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "id", c.ID)
+	populate(objectMap, "path", c.Path)
+	populate(objectMap, "sizeConsumedInBytes", c.SizeConsumedInBytes)
+	populate(objectMap, "sizeInBytes", c.SizeInBytes)
+	populate(objectMap, "sizeRemainingInBytes", c.SizeRemainingInBytes)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityVolumeSnapshot.
+func (c *CapacityVolumeSnapshot) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "id":
+			err = unpopulate(val, "ID", &c.ID)
+			delete(rawMsg, key)
+		case "path":
+			err = unpopulate(val, "Path", &c.Path)
+			delete(rawMsg, key)
+		case "sizeConsumedInBytes":
+			err = unpopulate(val, "SizeConsumedInBytes", &c.SizeConsumedInBytes)
+			delete(rawMsg, key)
+		case "sizeInBytes":
+			err = unpopulate(val, "SizeInBytes", &c.SizeInBytes)
+			delete(rawMsg, key)
+		case "sizeRemainingInBytes":
+			err = unpopulate(val, "SizeRemainingInBytes", &c.SizeRemainingInBytes)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CapacityWorkloadConsumption.
+func (c CapacityWorkloadConsumption) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "machineName", c.MachineName)
+	populate(objectMap, "memoryBytes", c.MemoryBytes)
+	populate(objectMap, "resourceId", c.ResourceID)
+	populate(objectMap, "virtualCpu", c.VirtualCPU)
+	populate(objectMap, "workloadId", c.WorkloadID)
+	populate(objectMap, "workloadName", c.WorkloadName)
+	populate(objectMap, "workloadState", c.WorkloadState)
+	populate(objectMap, "workloadType", c.WorkloadType)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CapacityWorkloadConsumption.
+func (c *CapacityWorkloadConsumption) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "machineName":
+			err = unpopulate(val, "MachineName", &c.MachineName)
+			delete(rawMsg, key)
+		case "memoryBytes":
+			err = unpopulate(val, "MemoryBytes", &c.MemoryBytes)
+			delete(rawMsg, key)
+		case "resourceId":
+			err = unpopulate(val, "ResourceID", &c.ResourceID)
+			delete(rawMsg, key)
+		case "virtualCpu":
+			err = unpopulate(val, "VirtualCPU", &c.VirtualCPU)
+			delete(rawMsg, key)
+		case "workloadId":
+			err = unpopulate(val, "WorkloadID", &c.WorkloadID)
+			delete(rawMsg, key)
+		case "workloadName":
+			err = unpopulate(val, "WorkloadName", &c.WorkloadName)
+			delete(rawMsg, key)
+		case "workloadState":
+			err = unpopulate(val, "WorkloadState", &c.WorkloadState)
+			delete(rawMsg, key)
+		case "workloadType":
+			err = unpopulate(val, "WorkloadType", &c.WorkloadType)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type CheckUpdatesRequest.
 func (c CheckUpdatesRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -858,6 +1543,7 @@ func (c ClusterNode) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "memoryInGiB", c.MemoryInGiB)
 	populate(objectMap, "model", c.Model)
 	populate(objectMap, "name", c.Name)
+	populate(objectMap, "nodeState", c.NodeState)
 	populate(objectMap, "nodeType", c.NodeType)
 	populate(objectMap, "osDisplayVersion", c.OSDisplayVersion)
 	populate(objectMap, "osName", c.OSName)
@@ -900,6 +1586,9 @@ func (c *ClusterNode) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "name":
 			err = unpopulate(val, "Name", &c.Name)
+			delete(rawMsg, key)
+		case "nodeState":
+			err = unpopulate(val, "NodeState", &c.NodeState)
 			delete(rawMsg, key)
 		case "nodeType":
 			err = unpopulate(val, "NodeType", &c.NodeType)
@@ -1016,6 +1705,7 @@ func (c ClusterProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "cloudId", c.CloudID)
 	populate(objectMap, "cloudManagementEndpoint", c.CloudManagementEndpoint)
 	populate(objectMap, "clusterPattern", c.ClusterPattern)
+	populate(objectMap, "confidentialVmProperties", c.ConfidentialVMProperties)
 	populate(objectMap, "connectivityStatus", c.ConnectivityStatus)
 	populate(objectMap, "desiredProperties", c.DesiredProperties)
 	populate(objectMap, "identityProvider", c.IdentityProvider)
@@ -1037,6 +1727,7 @@ func (c ClusterProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "status", c.Status)
 	populate(objectMap, "storageType", c.StorageType)
 	populate(objectMap, "trialDaysRemaining", c.TrialDaysRemaining)
+	populate(objectMap, "useManagedIdentityForWitness", c.UseManagedIdentityForWitness)
 	return json.Marshal(objectMap)
 }
 
@@ -1075,6 +1766,9 @@ func (c *ClusterProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "clusterPattern":
 			err = unpopulate(val, "ClusterPattern", &c.ClusterPattern)
+			delete(rawMsg, key)
+		case "confidentialVmProperties":
+			err = unpopulate(val, "ConfidentialVMProperties", &c.ConfidentialVMProperties)
 			delete(rawMsg, key)
 		case "connectivityStatus":
 			err = unpopulate(val, "ConnectivityStatus", &c.ConnectivityStatus)
@@ -1139,6 +1833,9 @@ func (c *ClusterProperties) UnmarshalJSON(data []byte) error {
 		case "trialDaysRemaining":
 			err = unpopulate(val, "TrialDaysRemaining", &c.TrialDaysRemaining)
 			delete(rawMsg, key)
+		case "useManagedIdentityForWitness":
+			err = unpopulate(val, "UseManagedIdentityForWitness", &c.UseManagedIdentityForWitness)
+			delete(rawMsg, key)
 		}
 		if err != nil {
 			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
@@ -1158,6 +1855,7 @@ func (c ClusterReportedProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "hardwareClass", c.HardwareClass)
 	populate(objectMap, "imdsAttestation", c.ImdsAttestation)
 	populateTime[datetime.RFC3339](objectMap, "lastUpdated", c.LastUpdated, true)
+	populate(objectMap, "localAvailabilityZoneCount", c.LocalAvailabilityZoneCount)
 	populate(objectMap, "manufacturer", c.Manufacturer)
 	populateTime[datetime.RFC3339](objectMap, "msiExpirationTimeStamp", c.MsiExpirationTimeStamp, true)
 	populate(objectMap, "nodes", c.Nodes)
@@ -1198,6 +1896,9 @@ func (c *ClusterReportedProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "lastUpdated":
 			err = unpopulateTime[datetime.RFC3339](val, "LastUpdated", &c.LastUpdated)
+			delete(rawMsg, key)
+		case "localAvailabilityZoneCount":
+			err = unpopulate(val, "LocalAvailabilityZoneCount", &c.LocalAvailabilityZoneCount)
 			delete(rawMsg, key)
 		case "manufacturer":
 			err = unpopulate(val, "Manufacturer", &c.Manufacturer)
@@ -1252,6 +1953,139 @@ func (c *ClusterSdnProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "sdnStatus":
 			err = unpopulate(val, "SdnStatus", &c.SdnStatus)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type ConfidentialVMProfile.
+func (c ConfidentialVMProfile) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "igvmStatus", c.IGVMStatus)
+	populate(objectMap, "statusDetails", c.StatusDetails)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type ConfidentialVMProfile.
+func (c *ConfidentialVMProfile) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "igvmStatus":
+			err = unpopulate(val, "IGVMStatus", &c.IGVMStatus)
+			delete(rawMsg, key)
+		case "statusDetails":
+			err = unpopulate(val, "StatusDetails", &c.StatusDetails)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type ConfidentialVMProperties.
+func (c ConfidentialVMProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "confidentialVmIntent", c.ConfidentialVMIntent)
+	populate(objectMap, "confidentialVmStatus", c.ConfidentialVMStatus)
+	populate(objectMap, "confidentialVmStatusSummary", c.ConfidentialVMStatusSummary)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type ConfidentialVMProperties.
+func (c *ConfidentialVMProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "confidentialVmIntent":
+			err = unpopulate(val, "ConfidentialVMIntent", &c.ConfidentialVMIntent)
+			delete(rawMsg, key)
+		case "confidentialVmStatus":
+			err = unpopulate(val, "ConfidentialVMStatus", &c.ConfidentialVMStatus)
+			delete(rawMsg, key)
+		case "confidentialVmStatusSummary":
+			err = unpopulate(val, "ConfidentialVMStatusSummary", &c.ConfidentialVMStatusSummary)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type CreatePartitionGpuJobProperties.
+func (c CreatePartitionGpuJobProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "deploymentMode", c.DeploymentMode)
+	populateTime[datetime.RFC3339](objectMap, "endTimeUtc", c.EndTimeUTC, true)
+	populate(objectMap, "error", c.Error)
+	populate(objectMap, "gpuId", c.GpuID)
+	populate(objectMap, "jobId", c.JobID)
+	objectMap["jobType"] = EdgeMachineGPUJobTypeCreatePartition
+	populate(objectMap, "partitionCount", c.PartitionCount)
+	populate(objectMap, "provisioningState", c.ProvisioningState)
+	populate(objectMap, "reportedProperties", c.ReportedProperties)
+	populateTime[datetime.RFC3339](objectMap, "startTimeUtc", c.StartTimeUTC, true)
+	populate(objectMap, "status", c.Status)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CreatePartitionGpuJobProperties.
+func (c *CreatePartitionGpuJobProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "deploymentMode":
+			err = unpopulate(val, "DeploymentMode", &c.DeploymentMode)
+			delete(rawMsg, key)
+		case "endTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "EndTimeUTC", &c.EndTimeUTC)
+			delete(rawMsg, key)
+		case "error":
+			err = unpopulate(val, "Error", &c.Error)
+			delete(rawMsg, key)
+		case "gpuId":
+			err = unpopulate(val, "GpuID", &c.GpuID)
+			delete(rawMsg, key)
+		case "jobId":
+			err = unpopulate(val, "JobID", &c.JobID)
+			delete(rawMsg, key)
+		case "jobType":
+			err = unpopulate(val, "JobType", &c.JobType)
+			delete(rawMsg, key)
+		case "partitionCount":
+			err = unpopulate(val, "PartitionCount", &c.PartitionCount)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &c.ProvisioningState)
+			delete(rawMsg, key)
+		case "reportedProperties":
+			err = unpopulate(val, "ReportedProperties", &c.ReportedProperties)
+			delete(rawMsg, key)
+		case "startTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "StartTimeUTC", &c.StartTimeUTC)
+			delete(rawMsg, key)
+		case "status":
+			err = unpopulate(val, "Status", &c.Status)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -1367,6 +2201,37 @@ func (d *DNSZones) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type DdaDetails.
+func (d DdaDetails) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "ddaPool", d.DdaPool)
+	populate(objectMap, "workloadDetail", d.WorkloadDetail)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type DdaDetails.
+func (d *DdaDetails) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", d, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "ddaPool":
+			err = unpopulate(val, "DdaPool", &d.DdaPool)
+			delete(rawMsg, key)
+		case "workloadDetail":
+			err = unpopulate(val, "WorkloadDetail", &d.WorkloadDetail)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", d, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type DefaultExtensionDetails.
 func (d DefaultExtensionDetails) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -1465,6 +2330,45 @@ func (d *DeleteVolumeJobProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type DeploymentCapacityPolicy.
+func (d DeploymentCapacityPolicy) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "cpuOvercommitRatio", d.CPUOvercommitRatio)
+	populate(objectMap, "failureDomainReservationCount", d.FailureDomainReservationCount)
+	populate(objectMap, "reservedNodes", d.ReservedNodes)
+	populate(objectMap, "systemReservationRatio", d.SystemReservationRatio)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type DeploymentCapacityPolicy.
+func (d *DeploymentCapacityPolicy) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", d, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "cpuOvercommitRatio":
+			err = unpopulate(val, "CPUOvercommitRatio", &d.CPUOvercommitRatio)
+			delete(rawMsg, key)
+		case "failureDomainReservationCount":
+			err = unpopulate(val, "FailureDomainReservationCount", &d.FailureDomainReservationCount)
+			delete(rawMsg, key)
+		case "reservedNodes":
+			err = unpopulate(val, "ReservedNodes", &d.ReservedNodes)
+			delete(rawMsg, key)
+		case "systemReservationRatio":
+			err = unpopulate(val, "SystemReservationRatio", &d.SystemReservationRatio)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", d, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type DeploymentCluster.
 func (d DeploymentCluster) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -1473,6 +2377,8 @@ func (d DeploymentCluster) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "clusterPattern", d.ClusterPattern)
 	populate(objectMap, "hardwareClass", d.HardwareClass)
 	populate(objectMap, "name", d.Name)
+	populate(objectMap, "useManagedIdentityForWitness", d.UseManagedIdentityForWitness)
+	populate(objectMap, "witnessLunId", d.WitnessLunID)
 	populate(objectMap, "witnessPath", d.WitnessPath)
 	populate(objectMap, "witnessType", d.WitnessType)
 	return json.Marshal(objectMap)
@@ -1501,6 +2407,12 @@ func (d *DeploymentCluster) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "name":
 			err = unpopulate(val, "Name", &d.Name)
+			delete(rawMsg, key)
+		case "useManagedIdentityForWitness":
+			err = unpopulate(val, "UseManagedIdentityForWitness", &d.UseManagedIdentityForWitness)
+			delete(rawMsg, key)
+		case "witnessLunId":
+			err = unpopulate(val, "WitnessLunID", &d.WitnessLunID)
 			delete(rawMsg, key)
 		case "witnessPath":
 			err = unpopulate(val, "WitnessPath", &d.WitnessPath)
@@ -3678,6 +4590,273 @@ func (e *EdgeMachineDiskProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGPU.
+func (e EdgeMachineGPU) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "id", e.ID)
+	populate(objectMap, "name", e.Name)
+	populate(objectMap, "properties", e.Properties)
+	populate(objectMap, "systemData", e.SystemData)
+	populate(objectMap, "type", e.Type)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGPU.
+func (e *EdgeMachineGPU) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "id":
+			err = unpopulate(val, "ID", &e.ID)
+			delete(rawMsg, key)
+		case "name":
+			err = unpopulate(val, "Name", &e.Name)
+			delete(rawMsg, key)
+		case "properties":
+			err = unpopulate(val, "Properties", &e.Properties)
+			delete(rawMsg, key)
+		case "systemData":
+			err = unpopulate(val, "SystemData", &e.SystemData)
+			delete(rawMsg, key)
+		case "type":
+			err = unpopulate(val, "Type", &e.Type)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGPUJob.
+func (e EdgeMachineGPUJob) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "id", e.ID)
+	populate(objectMap, "name", e.Name)
+	populate(objectMap, "properties", e.Properties)
+	populate(objectMap, "systemData", e.SystemData)
+	populate(objectMap, "type", e.Type)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGPUJob.
+func (e *EdgeMachineGPUJob) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "id":
+			err = unpopulate(val, "ID", &e.ID)
+			delete(rawMsg, key)
+		case "name":
+			err = unpopulate(val, "Name", &e.Name)
+			delete(rawMsg, key)
+		case "properties":
+			e.Properties, err = unmarshalEdgeMachineGPUJobPropertiesClassification(val)
+			delete(rawMsg, key)
+		case "systemData":
+			err = unpopulate(val, "SystemData", &e.SystemData)
+			delete(rawMsg, key)
+		case "type":
+			err = unpopulate(val, "Type", &e.Type)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGPUJobProperties.
+func (e EdgeMachineGPUJobProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "deploymentMode", e.DeploymentMode)
+	populateTime[datetime.RFC3339](objectMap, "endTimeUtc", e.EndTimeUTC, true)
+	populate(objectMap, "error", e.Error)
+	populate(objectMap, "gpuId", e.GpuID)
+	populate(objectMap, "jobId", e.JobID)
+	populate(objectMap, "jobType", e.JobType)
+	populate(objectMap, "provisioningState", e.ProvisioningState)
+	populate(objectMap, "reportedProperties", e.ReportedProperties)
+	populateTime[datetime.RFC3339](objectMap, "startTimeUtc", e.StartTimeUTC, true)
+	populate(objectMap, "status", e.Status)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGPUJobProperties.
+func (e *EdgeMachineGPUJobProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "deploymentMode":
+			err = unpopulate(val, "DeploymentMode", &e.DeploymentMode)
+			delete(rawMsg, key)
+		case "endTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "EndTimeUTC", &e.EndTimeUTC)
+			delete(rawMsg, key)
+		case "error":
+			err = unpopulate(val, "Error", &e.Error)
+			delete(rawMsg, key)
+		case "gpuId":
+			err = unpopulate(val, "GpuID", &e.GpuID)
+			delete(rawMsg, key)
+		case "jobId":
+			err = unpopulate(val, "JobID", &e.JobID)
+			delete(rawMsg, key)
+		case "jobType":
+			err = unpopulate(val, "JobType", &e.JobType)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &e.ProvisioningState)
+			delete(rawMsg, key)
+		case "reportedProperties":
+			err = unpopulate(val, "ReportedProperties", &e.ReportedProperties)
+			delete(rawMsg, key)
+		case "startTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "StartTimeUTC", &e.StartTimeUTC)
+			delete(rawMsg, key)
+		case "status":
+			err = unpopulate(val, "Status", &e.Status)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGpuJobListResult.
+func (e EdgeMachineGpuJobListResult) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nextLink", e.NextLink)
+	populate(objectMap, "value", e.Value)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGpuJobListResult.
+func (e *EdgeMachineGpuJobListResult) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nextLink":
+			err = unpopulate(val, "NextLink", &e.NextLink)
+			delete(rawMsg, key)
+		case "value":
+			err = unpopulate(val, "Value", &e.Value)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type EdgeMachineGpuProperties.
+func (e EdgeMachineGpuProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "acceleratorType", e.AcceleratorType)
+	populate(objectMap, "assignable", e.Assignable)
+	populate(objectMap, "assignmentStatus", e.AssignmentStatus)
+	populate(objectMap, "ddaDetails", e.DdaDetails)
+	populate(objectMap, "gpuId", e.GpuID)
+	populate(objectMap, "gpuMode", e.GpuMode)
+	populate(objectMap, "hostDriverVersion", e.HostDriverVersion)
+	populate(objectMap, "manufacturer", e.Manufacturer)
+	populate(objectMap, "memoryModel", e.MemoryModel)
+	populate(objectMap, "model", e.Model)
+	populate(objectMap, "partitionDetails", e.PartitionDetails)
+	populate(objectMap, "partitionable", e.Partitionable)
+	populate(objectMap, "pciLocation", e.PciLocation)
+	populate(objectMap, "provisioningState", e.ProvisioningState)
+	populate(objectMap, "status", e.Status)
+	populate(objectMap, "totalMemoryInBytes", e.TotalMemoryInBytes)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type EdgeMachineGpuProperties.
+func (e *EdgeMachineGpuProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "acceleratorType":
+			err = unpopulate(val, "AcceleratorType", &e.AcceleratorType)
+			delete(rawMsg, key)
+		case "assignable":
+			err = unpopulate(val, "Assignable", &e.Assignable)
+			delete(rawMsg, key)
+		case "assignmentStatus":
+			err = unpopulate(val, "AssignmentStatus", &e.AssignmentStatus)
+			delete(rawMsg, key)
+		case "ddaDetails":
+			err = unpopulate(val, "DdaDetails", &e.DdaDetails)
+			delete(rawMsg, key)
+		case "gpuId":
+			err = unpopulate(val, "GpuID", &e.GpuID)
+			delete(rawMsg, key)
+		case "gpuMode":
+			err = unpopulate(val, "GpuMode", &e.GpuMode)
+			delete(rawMsg, key)
+		case "hostDriverVersion":
+			err = unpopulate(val, "HostDriverVersion", &e.HostDriverVersion)
+			delete(rawMsg, key)
+		case "manufacturer":
+			err = unpopulate(val, "Manufacturer", &e.Manufacturer)
+			delete(rawMsg, key)
+		case "memoryModel":
+			err = unpopulate(val, "MemoryModel", &e.MemoryModel)
+			delete(rawMsg, key)
+		case "model":
+			err = unpopulate(val, "Model", &e.Model)
+			delete(rawMsg, key)
+		case "partitionDetails":
+			err = unpopulate(val, "PartitionDetails", &e.PartitionDetails)
+			delete(rawMsg, key)
+		case "partitionable":
+			err = unpopulate(val, "Partitionable", &e.Partitionable)
+			delete(rawMsg, key)
+		case "pciLocation":
+			err = unpopulate(val, "PciLocation", &e.PciLocation)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &e.ProvisioningState)
+			delete(rawMsg, key)
+		case "status":
+			err = unpopulate(val, "Status", &e.Status)
+			delete(rawMsg, key)
+		case "totalMemoryInBytes":
+			err = unpopulate(val, "TotalMemoryInBytes", &e.TotalMemoryInBytes)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type EdgeMachineHostNetwork.
 func (e EdgeMachineHostNetwork) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -4618,6 +5797,7 @@ func (e *EdgeMachineRemoteSupportNodeSettings) UnmarshalJSON(data []byte) error 
 // MarshalJSON implements the json.Marshaller interface for type EdgeMachineReportedProperties.
 func (e EdgeMachineReportedProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "confidentialVmProfile", e.ConfidentialVMProfile)
 	populate(objectMap, "extensionProfile", e.ExtensionProfile)
 	populate(objectMap, "hardwareProfile", e.HardwareProfile)
 	populateTime[datetime.RFC3339](objectMap, "lastUpdated", e.LastUpdated, true)
@@ -4640,6 +5820,9 @@ func (e *EdgeMachineReportedProperties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "confidentialVmProfile":
+			err = unpopulate(val, "ConfidentialVMProfile", &e.ConfidentialVMProfile)
+			delete(rawMsg, key)
 		case "extensionProfile":
 			err = unpopulate(val, "ExtensionProfile", &e.ExtensionProfile)
 			delete(rawMsg, key)
@@ -5718,12 +6901,170 @@ func (f *ForcePushNetworkAdapterJobProperties) UnmarshalJSON(data []byte) error 
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type GPUList.
+func (g GPUList) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nextLink", g.NextLink)
+	populate(objectMap, "value", g.Value)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type GPUList.
+func (g *GPUList) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nextLink":
+			err = unpopulate(val, "NextLink", &g.NextLink)
+			delete(rawMsg, key)
+		case "value":
+			err = unpopulate(val, "Value", &g.Value)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type GpuCreatePartitionJobProperties.
+func (g GpuCreatePartitionJobProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "deploymentMode", g.DeploymentMode)
+	populateTime[datetime.RFC3339](objectMap, "endTimeUtc", g.EndTimeUTC, true)
+	populate(objectMap, "jobId", g.JobID)
+	objectMap["jobType"] = HciJobTypeGPUCreatePartition
+	populate(objectMap, "partitionCount", g.PartitionCount)
+	populate(objectMap, "provisioningState", g.ProvisioningState)
+	populate(objectMap, "reportedProperties", g.ReportedProperties)
+	populateTime[datetime.RFC3339](objectMap, "startTimeUtc", g.StartTimeUTC, true)
+	populate(objectMap, "status", g.Status)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type GpuCreatePartitionJobProperties.
+func (g *GpuCreatePartitionJobProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "deploymentMode":
+			err = unpopulate(val, "DeploymentMode", &g.DeploymentMode)
+			delete(rawMsg, key)
+		case "endTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "EndTimeUTC", &g.EndTimeUTC)
+			delete(rawMsg, key)
+		case "jobId":
+			err = unpopulate(val, "JobID", &g.JobID)
+			delete(rawMsg, key)
+		case "jobType":
+			err = unpopulate(val, "JobType", &g.JobType)
+			delete(rawMsg, key)
+		case "partitionCount":
+			err = unpopulate(val, "PartitionCount", &g.PartitionCount)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &g.ProvisioningState)
+			delete(rawMsg, key)
+		case "reportedProperties":
+			err = unpopulate(val, "ReportedProperties", &g.ReportedProperties)
+			delete(rawMsg, key)
+		case "startTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "StartTimeUTC", &g.StartTimeUTC)
+			delete(rawMsg, key)
+		case "status":
+			err = unpopulate(val, "Status", &g.Status)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type GpuPartitionDetails.
+func (g GpuPartitionDetails) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "assignedPartitions", g.AssignedPartitions)
+	populate(objectMap, "availableDecode", g.AvailableDecode)
+	populate(objectMap, "availableEncode", g.AvailableEncode)
+	populate(objectMap, "availablePartitions", g.AvailablePartitions)
+	populate(objectMap, "availableVram", g.AvailableVram)
+	populate(objectMap, "partitionSizeMb", g.PartitionSizeMb)
+	populate(objectMap, "partitionableGpuName", g.PartitionableGpuName)
+	populate(objectMap, "partitions", g.Partitions)
+	populate(objectMap, "totalPartitions", g.TotalPartitions)
+	populate(objectMap, "totalVram", g.TotalVram)
+	populate(objectMap, "validPartitionCount", g.ValidPartitionCount)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type GpuPartitionDetails.
+func (g *GpuPartitionDetails) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "assignedPartitions":
+			err = unpopulate(val, "AssignedPartitions", &g.AssignedPartitions)
+			delete(rawMsg, key)
+		case "availableDecode":
+			err = unpopulate(val, "AvailableDecode", &g.AvailableDecode)
+			delete(rawMsg, key)
+		case "availableEncode":
+			err = unpopulate(val, "AvailableEncode", &g.AvailableEncode)
+			delete(rawMsg, key)
+		case "availablePartitions":
+			err = unpopulate(val, "AvailablePartitions", &g.AvailablePartitions)
+			delete(rawMsg, key)
+		case "availableVram":
+			err = unpopulate(val, "AvailableVram", &g.AvailableVram)
+			delete(rawMsg, key)
+		case "partitionSizeMb":
+			err = unpopulate(val, "PartitionSizeMb", &g.PartitionSizeMb)
+			delete(rawMsg, key)
+		case "partitionableGpuName":
+			err = unpopulate(val, "PartitionableGpuName", &g.PartitionableGpuName)
+			delete(rawMsg, key)
+		case "partitions":
+			err = unpopulate(val, "Partitions", &g.Partitions)
+			delete(rawMsg, key)
+		case "totalPartitions":
+			err = unpopulate(val, "TotalPartitions", &g.TotalPartitions)
+			delete(rawMsg, key)
+		case "totalVram":
+			err = unpopulate(val, "TotalVram", &g.TotalVram)
+			delete(rawMsg, key)
+		case "validPartitionCount":
+			err = unpopulate(val, "ValidPartitionCount", &g.ValidPartitionCount)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", g, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type HardwareProfile.
 func (h HardwareProfile) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "architecture", h.Architecture)
 	populate(objectMap, "cpuCores", h.CPUCores)
 	populate(objectMap, "cpuSockets", h.CPUSockets)
+	populate(objectMap, "logicalCoreCount", h.LogicalCoreCount)
 	populate(objectMap, "manufacturer", h.Manufacturer)
 	populate(objectMap, "memoryCapacityInGb", h.MemoryCapacityInGb)
 	populate(objectMap, "model", h.Model)
@@ -5749,6 +7090,9 @@ func (h *HardwareProfile) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "cpuSockets":
 			err = unpopulate(val, "CPUSockets", &h.CPUSockets)
+			delete(rawMsg, key)
+		case "logicalCoreCount":
+			err = unpopulate(val, "LogicalCoreCount", &h.LogicalCoreCount)
 			delete(rawMsg, key)
 		case "manufacturer":
 			err = unpopulate(val, "Manufacturer", &h.Manufacturer)
@@ -5894,6 +7238,124 @@ func (h *HciCollectLogJobProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "toDate":
 			err = unpopulateTime[datetime.RFC3339](val, "ToDate", &h.ToDate)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", h, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type HciConfigureCvmJobProperties.
+func (h HciConfigureCvmJobProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "confidentialVmIntent", h.ConfidentialVMIntent)
+	populate(objectMap, "deploymentMode", h.DeploymentMode)
+	populateTime[datetime.RFC3339](objectMap, "endTimeUtc", h.EndTimeUTC, true)
+	populate(objectMap, "jobId", h.JobID)
+	objectMap["jobType"] = HciJobTypeConfigureCVM
+	populate(objectMap, "provisioningState", h.ProvisioningState)
+	populate(objectMap, "reportedProperties", h.ReportedProperties)
+	populateTime[datetime.RFC3339](objectMap, "startTimeUtc", h.StartTimeUTC, true)
+	populate(objectMap, "status", h.Status)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type HciConfigureCvmJobProperties.
+func (h *HciConfigureCvmJobProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", h, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "confidentialVmIntent":
+			err = unpopulate(val, "ConfidentialVMIntent", &h.ConfidentialVMIntent)
+			delete(rawMsg, key)
+		case "deploymentMode":
+			err = unpopulate(val, "DeploymentMode", &h.DeploymentMode)
+			delete(rawMsg, key)
+		case "endTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "EndTimeUTC", &h.EndTimeUTC)
+			delete(rawMsg, key)
+		case "jobId":
+			err = unpopulate(val, "JobID", &h.JobID)
+			delete(rawMsg, key)
+		case "jobType":
+			err = unpopulate(val, "JobType", &h.JobType)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &h.ProvisioningState)
+			delete(rawMsg, key)
+		case "reportedProperties":
+			err = unpopulate(val, "ReportedProperties", &h.ReportedProperties)
+			delete(rawMsg, key)
+		case "startTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "StartTimeUTC", &h.StartTimeUTC)
+			delete(rawMsg, key)
+		case "status":
+			err = unpopulate(val, "Status", &h.Status)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", h, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type HciConfigureLocalAvailabilityZoneJobProperties.
+func (h HciConfigureLocalAvailabilityZoneJobProperties) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "deploymentMode", h.DeploymentMode)
+	populateTime[datetime.RFC3339](objectMap, "endTimeUtc", h.EndTimeUTC, true)
+	populate(objectMap, "jobId", h.JobID)
+	objectMap["jobType"] = HciJobTypeConfigureLocalAvailabilityZone
+	populate(objectMap, "localAvailabilityZoneConfiguration", h.LocalAvailabilityZoneConfiguration)
+	populate(objectMap, "provisioningState", h.ProvisioningState)
+	populate(objectMap, "reportedProperties", h.ReportedProperties)
+	populateTime[datetime.RFC3339](objectMap, "startTimeUtc", h.StartTimeUTC, true)
+	populate(objectMap, "status", h.Status)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type HciConfigureLocalAvailabilityZoneJobProperties.
+func (h *HciConfigureLocalAvailabilityZoneJobProperties) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", h, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "deploymentMode":
+			err = unpopulate(val, "DeploymentMode", &h.DeploymentMode)
+			delete(rawMsg, key)
+		case "endTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "EndTimeUTC", &h.EndTimeUTC)
+			delete(rawMsg, key)
+		case "jobId":
+			err = unpopulate(val, "JobID", &h.JobID)
+			delete(rawMsg, key)
+		case "jobType":
+			err = unpopulate(val, "JobType", &h.JobType)
+			delete(rawMsg, key)
+		case "localAvailabilityZoneConfiguration":
+			err = unpopulate(val, "LocalAvailabilityZoneConfiguration", &h.LocalAvailabilityZoneConfiguration)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &h.ProvisioningState)
+			delete(rawMsg, key)
+		case "reportedProperties":
+			err = unpopulate(val, "ReportedProperties", &h.ReportedProperties)
+			delete(rawMsg, key)
+		case "startTimeUtc":
+			err = unpopulateTime[datetime.RFC3339](val, "StartTimeUTC", &h.StartTimeUTC)
+			delete(rawMsg, key)
+		case "status":
+			err = unpopulate(val, "Status", &h.Status)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -6780,6 +8242,7 @@ func (h *HciRepairServerJobProperties) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type HciReportedProperties.
 func (h HciReportedProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "confidentialVmProfile", h.ConfidentialVMProfile)
 	populate(objectMap, "deviceState", h.DeviceState)
 	populate(objectMap, "extensionProfile", h.ExtensionProfile)
 	populate(objectMap, "hardwareProfile", h.HardwareProfile)
@@ -6800,6 +8263,9 @@ func (h *HciReportedProperties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "confidentialVmProfile":
+			err = unpopulate(val, "ConfidentialVMProfile", &h.ConfidentialVMProfile)
+			delete(rawMsg, key)
 		case "deviceState":
 			err = unpopulate(val, "DeviceState", &h.DeviceState)
 			delete(rawMsg, key)
@@ -6885,6 +8351,37 @@ func (h *HciValidationFailureDetail) UnmarshalJSON(data []byte) error {
 		}
 		if err != nil {
 			return fmt.Errorf("unmarshalling type %T: %s", h, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type IGVMStatusDetail.
+func (i IGVMStatusDetail) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "code", i.Code)
+	populate(objectMap, "message", i.Message)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type IGVMStatusDetail.
+func (i *IGVMStatusDetail) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", i, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "code":
+			err = unpopulate(val, "Code", &i.Code)
+			delete(rawMsg, key)
+		case "message":
+			err = unpopulate(val, "Message", &i.Message)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", i, err.Error())
 		}
 	}
 	return nil
@@ -7400,6 +8897,64 @@ func (l *LifecycleStatus) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type LocalAvailabilityZoneConfiguration.
+func (l LocalAvailabilityZoneConfiguration) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "prefix", l.Prefix)
+	populate(objectMap, "zones", l.Zones)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type LocalAvailabilityZoneConfiguration.
+func (l *LocalAvailabilityZoneConfiguration) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "prefix":
+			err = unpopulate(val, "Prefix", &l.Prefix)
+			delete(rawMsg, key)
+		case "zones":
+			err = unpopulate(val, "Zones", &l.Zones)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type LocalAvailabilityZoneEntry.
+func (l LocalAvailabilityZoneEntry) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nodes", l.Nodes)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type LocalAvailabilityZoneEntry.
+func (l *LocalAvailabilityZoneEntry) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nodes":
+			err = unpopulate(val, "Nodes", &l.Nodes)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type LocalAvailabilityZones.
 func (l LocalAvailabilityZones) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -7699,6 +9254,159 @@ func (l *LogCollectionSession) UnmarshalJSON(data []byte) error {
 		}
 		if err != nil {
 			return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type MachineCPUCapacity.
+func (m MachineCPUCapacity) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "availableVirtualCpu", m.AvailableVirtualCPU)
+	populate(objectMap, "effectiveVirtualCpuCapacity", m.EffectiveVirtualCPUCapacity)
+	populate(objectMap, "logicalCoreCount", m.LogicalCoreCount)
+	populate(objectMap, "physicalCoreCount", m.PhysicalCoreCount)
+	populate(objectMap, "policyReservedVirtualCpu", m.PolicyReservedVirtualCPU)
+	populate(objectMap, "processorCount", m.ProcessorCount)
+	populate(objectMap, "socketCount", m.SocketCount)
+	populate(objectMap, "systemReservedVirtualCpu", m.SystemReservedVirtualCPU)
+	populate(objectMap, "workloadAllocatedVirtualCpu", m.WorkloadAllocatedVirtualCPU)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type MachineCPUCapacity.
+func (m *MachineCPUCapacity) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "availableVirtualCpu":
+			err = unpopulate(val, "AvailableVirtualCPU", &m.AvailableVirtualCPU)
+			delete(rawMsg, key)
+		case "effectiveVirtualCpuCapacity":
+			err = unpopulate(val, "EffectiveVirtualCPUCapacity", &m.EffectiveVirtualCPUCapacity)
+			delete(rawMsg, key)
+		case "logicalCoreCount":
+			err = unpopulate(val, "LogicalCoreCount", &m.LogicalCoreCount)
+			delete(rawMsg, key)
+		case "physicalCoreCount":
+			err = unpopulate(val, "PhysicalCoreCount", &m.PhysicalCoreCount)
+			delete(rawMsg, key)
+		case "policyReservedVirtualCpu":
+			err = unpopulate(val, "PolicyReservedVirtualCPU", &m.PolicyReservedVirtualCPU)
+			delete(rawMsg, key)
+		case "processorCount":
+			err = unpopulate(val, "ProcessorCount", &m.ProcessorCount)
+			delete(rawMsg, key)
+		case "socketCount":
+			err = unpopulate(val, "SocketCount", &m.SocketCount)
+			delete(rawMsg, key)
+		case "systemReservedVirtualCpu":
+			err = unpopulate(val, "SystemReservedVirtualCPU", &m.SystemReservedVirtualCPU)
+			delete(rawMsg, key)
+		case "workloadAllocatedVirtualCpu":
+			err = unpopulate(val, "WorkloadAllocatedVirtualCPU", &m.WorkloadAllocatedVirtualCPU)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type MachineGpuCapacity.
+func (m MachineGpuCapacity) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "assignableGpuCount", m.AssignableGpuCount)
+	populate(objectMap, "consumedGpuCount", m.ConsumedGpuCount)
+	populate(objectMap, "consumedPartitionCount", m.ConsumedPartitionCount)
+	populate(objectMap, "effectiveAvailablePartitionCount", m.EffectiveAvailablePartitionCount)
+	populate(objectMap, "groups", m.Groups)
+	populate(objectMap, "totalGpuCount", m.TotalGpuCount)
+	populate(objectMap, "totalPartitionCount", m.TotalPartitionCount)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type MachineGpuCapacity.
+func (m *MachineGpuCapacity) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "assignableGpuCount":
+			err = unpopulate(val, "AssignableGpuCount", &m.AssignableGpuCount)
+			delete(rawMsg, key)
+		case "consumedGpuCount":
+			err = unpopulate(val, "ConsumedGpuCount", &m.ConsumedGpuCount)
+			delete(rawMsg, key)
+		case "consumedPartitionCount":
+			err = unpopulate(val, "ConsumedPartitionCount", &m.ConsumedPartitionCount)
+			delete(rawMsg, key)
+		case "effectiveAvailablePartitionCount":
+			err = unpopulate(val, "EffectiveAvailablePartitionCount", &m.EffectiveAvailablePartitionCount)
+			delete(rawMsg, key)
+		case "groups":
+			err = unpopulate(val, "Groups", &m.Groups)
+			delete(rawMsg, key)
+		case "totalGpuCount":
+			err = unpopulate(val, "TotalGpuCount", &m.TotalGpuCount)
+			delete(rawMsg, key)
+		case "totalPartitionCount":
+			err = unpopulate(val, "TotalPartitionCount", &m.TotalPartitionCount)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type MachineMemoryCapacity.
+func (m MachineMemoryCapacity) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "availableBytes", m.AvailableBytes)
+	populate(objectMap, "policyReservedBytes", m.PolicyReservedBytes)
+	populate(objectMap, "systemReservedBytes", m.SystemReservedBytes)
+	populate(objectMap, "totalBytes", m.TotalBytes)
+	populate(objectMap, "workloadAllocatedBytes", m.WorkloadAllocatedBytes)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type MachineMemoryCapacity.
+func (m *MachineMemoryCapacity) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "availableBytes":
+			err = unpopulate(val, "AvailableBytes", &m.AvailableBytes)
+			delete(rawMsg, key)
+		case "policyReservedBytes":
+			err = unpopulate(val, "PolicyReservedBytes", &m.PolicyReservedBytes)
+			delete(rawMsg, key)
+		case "systemReservedBytes":
+			err = unpopulate(val, "SystemReservedBytes", &m.SystemReservedBytes)
+			delete(rawMsg, key)
+		case "totalBytes":
+			err = unpopulate(val, "TotalBytes", &m.TotalBytes)
+			delete(rawMsg, key)
+		case "workloadAllocatedBytes":
+			err = unpopulate(val, "WorkloadAllocatedBytes", &m.WorkloadAllocatedBytes)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
 		}
 	}
 	return nil
@@ -8712,6 +10420,8 @@ func (o *OperationListResult) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type OptionalServices.
 func (o OptionalServices) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "capacityPolicy", o.CapacityPolicy)
+	populate(objectMap, "confidentialVmIntent", o.ConfidentialVMIntent)
 	populate(objectMap, "customLocation", o.CustomLocation)
 	return json.Marshal(objectMap)
 }
@@ -8725,6 +10435,12 @@ func (o *OptionalServices) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "capacityPolicy":
+			err = unpopulate(val, "CapacityPolicy", &o.CapacityPolicy)
+			delete(rawMsg, key)
+		case "confidentialVmIntent":
+			err = unpopulate(val, "ConfidentialVMIntent", &o.ConfidentialVMIntent)
+			delete(rawMsg, key)
 		case "customLocation":
 			err = unpopulate(val, "CustomLocation", &o.CustomLocation)
 			delete(rawMsg, key)
@@ -9087,6 +10803,53 @@ func (p *PackageVersionInfo) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "version":
 			err = unpopulate(val, "Version", &p.Version)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", p, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type PartitionDetails.
+func (p PartitionDetails) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "currentDecode", p.CurrentDecode)
+	populate(objectMap, "currentEncode", p.CurrentEncode)
+	populate(objectMap, "currentVram", p.CurrentVram)
+	populate(objectMap, "partitionId", p.PartitionID)
+	populate(objectMap, "uniqueId", p.UniqueID)
+	populate(objectMap, "workloadDetail", p.WorkloadDetail)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type PartitionDetails.
+func (p *PartitionDetails) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", p, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "currentDecode":
+			err = unpopulate(val, "CurrentDecode", &p.CurrentDecode)
+			delete(rawMsg, key)
+		case "currentEncode":
+			err = unpopulate(val, "CurrentEncode", &p.CurrentEncode)
+			delete(rawMsg, key)
+		case "currentVram":
+			err = unpopulate(val, "CurrentVram", &p.CurrentVram)
+			delete(rawMsg, key)
+		case "partitionId":
+			err = unpopulate(val, "PartitionID", &p.PartitionID)
+			delete(rawMsg, key)
+		case "uniqueId":
+			err = unpopulate(val, "UniqueID", &p.UniqueID)
+			delete(rawMsg, key)
+		case "workloadDetail":
+			err = unpopulate(val, "WorkloadDetail", &p.WorkloadDetail)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -10012,6 +11775,61 @@ func (r *RepairServerJobServerDetails) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "serverResourceId":
 			err = unpopulate(val, "ServerResourceID", &r.ServerResourceID)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type ReportedCapacitySnapshot.
+func (r ReportedCapacitySnapshot) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "cpu", r.CPU)
+	populate(objectMap, "gpu", r.Gpu)
+	populateTime[datetime.RFC3339](objectMap, "lastUpdated", r.LastUpdated, true)
+	populate(objectMap, "machines", r.Machines)
+	populate(objectMap, "memory", r.Memory)
+	populate(objectMap, "networking", r.Networking)
+	populate(objectMap, "storage", r.Storage)
+	populate(objectMap, "workloads", r.Workloads)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type ReportedCapacitySnapshot.
+func (r *ReportedCapacitySnapshot) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "cpu":
+			err = unpopulate(val, "CPU", &r.CPU)
+			delete(rawMsg, key)
+		case "gpu":
+			err = unpopulate(val, "Gpu", &r.Gpu)
+			delete(rawMsg, key)
+		case "lastUpdated":
+			err = unpopulateTime[datetime.RFC3339](val, "LastUpdated", &r.LastUpdated)
+			delete(rawMsg, key)
+		case "machines":
+			err = unpopulate(val, "Machines", &r.Machines)
+			delete(rawMsg, key)
+		case "memory":
+			err = unpopulate(val, "Memory", &r.Memory)
+			delete(rawMsg, key)
+		case "networking":
+			err = unpopulate(val, "Networking", &r.Networking)
+			delete(rawMsg, key)
+		case "storage":
+			err = unpopulate(val, "Storage", &r.Storage)
+			delete(rawMsg, key)
+		case "workloads":
+			err = unpopulate(val, "Workloads", &r.Workloads)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -11129,6 +12947,7 @@ func (s *StorageInitiator) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type StorageProfile.
 func (s StorageProfile) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "localAvailabilityZoneName", s.LocalAvailabilityZoneName)
 	populate(objectMap, "poolableDisksCount", s.PoolableDisksCount)
 	return json.Marshal(objectMap)
 }
@@ -11142,6 +12961,9 @@ func (s *StorageProfile) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "localAvailabilityZoneName":
+			err = unpopulate(val, "LocalAvailabilityZoneName", &s.LocalAvailabilityZoneName)
+			delete(rawMsg, key)
 		case "poolableDisksCount":
 			err = unpopulate(val, "PoolableDisksCount", &s.PoolableDisksCount)
 			delete(rawMsg, key)
@@ -12901,6 +14723,49 @@ func (w *WifiSecret) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "secretType":
 			err = unpopulate(val, "SecretType", &w.SecretType)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", w, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type WorkloadDetails.
+func (w WorkloadDetails) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "slotLocation", w.SlotLocation)
+	populate(objectMap, "workloadId", w.WorkloadID)
+	populate(objectMap, "workloadName", w.WorkloadName)
+	populate(objectMap, "workloadStatus", w.WorkloadStatus)
+	populate(objectMap, "workloadType", w.WorkloadType)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type WorkloadDetails.
+func (w *WorkloadDetails) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", w, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "slotLocation":
+			err = unpopulate(val, "SlotLocation", &w.SlotLocation)
+			delete(rawMsg, key)
+		case "workloadId":
+			err = unpopulate(val, "WorkloadID", &w.WorkloadID)
+			delete(rawMsg, key)
+		case "workloadName":
+			err = unpopulate(val, "WorkloadName", &w.WorkloadName)
+			delete(rawMsg, key)
+		case "workloadStatus":
+			err = unpopulate(val, "WorkloadStatus", &w.WorkloadStatus)
+			delete(rawMsg, key)
+		case "workloadType":
+			err = unpopulate(val, "WorkloadType", &w.WorkloadType)
 			delete(rawMsg, key)
 		}
 		if err != nil {

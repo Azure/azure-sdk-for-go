@@ -766,7 +766,7 @@ buffered-window and explicit server-decides gaps still require a native contract
 
 ### Reading the change feed
 
-Use `ContainerClient.NewChangeFeedPager(scope, startFrom, options)` with a complete partition
+Use `ContainerClient.NewChangeFeedPager[T](scope, startFrom, options)` with a complete partition
 key or a full-container scope. Hierarchical partition key prefixes have not been verified
 against the live service for change-feed reads.
 
@@ -778,10 +778,14 @@ Poll with `NextPage` and call `Close` when you're done. Empty pages and HTTP 304
 can poll again, not that the feed is finished. In a full-container feed, an idle page for
 one range does not mean other ranges are caught up. `More()` only tells you the pager is open.
 
-`ChangeFeedResponse.Items` holds raw JSON. For change envelopes, use
-`azcosmos.DecodeChangeFeedItem[YourModel](raw)` to read the current image, previous image,
-and metadata when present. Keep the raw JSON if you need additional fields. If your backend
-returns a plain document rather than an envelope, decode it directly into your model.
+`ChangeFeedResponse[T].Items` holds typed `ChangeFeedItem[T]` values. Each change exposes the
+current image, the previous image, and metadata when the service provides them. Use
+`json.RawMessage` as `T` to keep the raw JSON of each image. Don't unmarshal a whole change
+into your model: live change-feed entries are envelopes, not plain documents. Older emulator
+builds that return plain documents decode into `Current` with nil `Previous` and `Metadata`.
+LatestVersion entries can omit `Metadata`. An AllVersionsAndDeletes delete has a nil `Current`
+(the service sends an empty image); use `Metadata.ID` and `Metadata.PartitionKey` to identify the
+deleted item.
 
 After processing a successful page (including an idle page), call `pager.ContinuationToken(ctx)`
 before closing the pager. Save that opaque token, not the page ETag. To resume, pass it in
@@ -789,6 +793,43 @@ before closing the pager. Save that opaque token, not the page ETag. To resume, 
 position used originally. Keep the last saved checkpoint if a page fetch fails and you need
 to open a new pager. A checkpoint does not acknowledge application processing or guarantee
 exactly-once delivery.
+
+### Feed ranges
+
+Feed-range discovery and partition-key conversion use the published native v0.4.0 driver on
+supported cgo targets. No preview build tag or local library override is required.
+
+`ContainerClient.GetFeedRanges(ctx, options)` returns copied `FeedRange` values in native order.
+Discovery returns a complete routing snapshot and is not paginated.
+`ForceRefresh` is forwarded to the driver's routing-map cache; Go owns no topology cache.
+A failed forced refresh can return cached success.
+`GetFeedRangeForPartitionKey(ctx, partitionKey, options)` uses the resolved native container's cached
+partition-key definition without an additional metadata read. Options may be nil.
+Obtain opaque ranges through discovery, partition-key conversion, or `ParseFeedRange`.
+Subset and overlap comparisons operate on the copied bounds in Go, ignoring hexadecimal case and
+trailing zero bytes; adjacent half-open intervals do not overlap.
+
+`FeedRange.String()` and `ParseFeedRange` use the driver's opaque representation, which preserves
+EPK bounds, not logical partition-key identity. Equal bounds denote one EPK, not an empty interval.
+The copied values own no native handles and remain valid after the discovery client is closed.
+
+`NewFeedScopeForFeedRange` reads one EPK interval of a query or change feed. A feed-range scope and
+a logical partition-key scope are mutually exclusive: a request carries one or the other, even
+when the two are equivalent. Use the partition-key scope (including hierarchical prefixes) to read a
+logical key. A feed range returned for a complete partition key is a single EPK point, which the
+native driver does not read, so scope a point read by the original key instead.
+
+Range-scoped reads use the published native v0.4.0 driver on the same supported cgo targets. Builds
+without the native driver return the driver-unavailable error from the first `NextPage` instead of
+reading the whole container. Bounds are copied into C-owned counted strings that stay alive only
+through the synchronous native submit.
+
+Continuation tokens do not record their feed range. Store one opaque token per range and resume it
+with the same container, query, scope, mode, and start position; Go cannot detect a mismatch, and
+the token of one range must not be used for another. The native cursor continues across physical
+range splits. Range scopes have not been validated against merges or a live service. The scripted
+tests cover bound binding, clipping to the requested interval, resume, split, and cancellation;
+the emulator test needs an emulator with several physical ranges.
 
 ### Running the end-to-end tests
 

@@ -8,7 +8,7 @@
 
 * Added change-feed pull reads through `ContainerClient.NewChangeFeedPager`, with explicit
   beginning, now, and point-in-time starts, LatestVersion and AllVersionsAndDeletes modes,
-  raw change envelopes with optional typed decoding, pollable idle pages, opaque
+  typed change items, pollable idle pages, opaque
   checkpoint/resume tokens, and pager lifecycle through `Close` and
   `ContinuationToken(ctx)`. See [PR 27709](https://github.com/Azure/azure-sdk-for-go/pull/27709).
 * Added management paging, conditional container replacement, and manual/autoscale throughput
@@ -20,6 +20,12 @@
 * Upgraded the native Cosmos driver to published v0.4.0 artifacts, enabling typed creation
   throughput with inherited headers and cursor request ABI version 2 without preview build
   flags ([PR 28167](https://github.com/Azure/azure-sdk-for-go/pull/28167)).
+* Added `ContainerClient.GetFeedRanges` and
+  `ContainerClient.GetFeedRangeForPartitionKey` APIs ([PR 28170](https://github.com/Azure/azure-sdk-for-go/pull/28170)).
+* Added `NewFeedScopeForFeedRange` so `ContainerClient.NewQueryItemsPager` and
+  `ContainerClient.NewChangeFeedPager` can read one feed range returned by `GetFeedRanges`.
+  Builds without the native driver return an error on the first read instead of reading the
+  whole container ([PR 28171](https://github.com/Azure/azure-sdk-for-go/pull/28171)).
 * Added `ContainerClient.NewReadManyItemsPager[T]` for reading many items by `ItemIdentity`
   (ID and partition key, including hierarchical prefixes), with an optional filter predicate.
   Duplicate identities are deduplicated, missing items are omitted, and result order is unspecified.
@@ -140,6 +146,12 @@
   Item serialization and copying occur when appended.
 * `NewQueryItemsPager[T]`, `QueryItemsPager[T]`, and `QueryItemsResponse[T]` require an
   explicit query result type. There are no separate raw operation variants.
+* `NewChangeFeedPager[T]`, `ChangeFeedPager[T]`, and `ChangeFeedResponse[T]` require an explicit
+  item type, and `Items` is now `[]ChangeFeedItem[T]` instead of raw `[][]byte`. Removed
+  `DecodeChangeFeedItem`; use `json.RawMessage` as `T` for raw images. Live entries are envelopes,
+  so v1 code that unmarshalled each raw item directly into a model must read `Current` instead.
+  Empty delete images (`"current":{}`) decode as nil; `ChangeFeedMetadata` adds `ID` and
+  `PartitionKey` to identify deleted items.
 * Replaced the eager `Diagnostics.JSON` string field with the lazy `Diagnostics.JSON() (string,
   error)` method. The method renders only fields exposed by the current native ABI and copied into
   the Go-owned snapshot; it does not reproduce the native driver's full diagnostics JSON schema.

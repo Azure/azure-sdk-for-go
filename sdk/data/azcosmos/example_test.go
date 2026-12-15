@@ -13,6 +13,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"sync"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
@@ -57,10 +58,89 @@ func ExampleContainerClient_NewQueryItemsPager() {
 	closeClient()
 }
 
+// A discovered feed range scopes a query to one slice of the container's effective partition keys.
+func ExampleFeedRange_scopedQuery() {
+	container, closeClient := exampleContainer()
+	discovered, err := container.GetFeedRanges(context.TODO(), nil)
+	if err != nil || len(discovered.FeedRanges) == 0 {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %v (%d feed ranges)", err, len(discovered.FeedRanges))
+	}
+	feedRange := discovered.FeedRanges[0]
+	pager := container.NewQueryItemsPager[json.RawMessage](azcosmos.NewQuery("SELECT * FROM c"),
+		azcosmos.NewFeedScopeForFeedRange(feedRange), nil)
+	for pager.More() {
+		page, err := pager.NextPage(context.TODO())
+		if err != nil {
+			closeErr := pager.Close()
+			closeClient()
+			// TODO: Update the following line with your application specific error handling logic
+			log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
+		}
+		log.Printf("received %d items for one EPK range", len(page.Items))
+	}
+	if err := pager.Close(); err != nil {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
+	closeClient()
+}
+
+// Each discovered range gets its own pager and its own checkpoint. A token is valid only for the
+// container, scope, mode and start it came from, so key the stored token by the range.
+func ExampleContainerClient_NewChangeFeedPager_feedRanges() {
+	container, closeClient := exampleContainer()
+	ctx := context.TODO()
+	discovered, err := container.GetFeedRanges(ctx, nil)
+	if err != nil {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
+	type checkpoint struct {
+		feedRange azcosmos.FeedRange
+		token     string
+		err       error
+	}
+	completed := make(chan checkpoint, len(discovered.FeedRanges))
+	var workers sync.WaitGroup
+	for _, feedRange := range discovered.FeedRanges {
+		workers.Go(func() {
+			token, err := func() (token string, err error) {
+				scope := azcosmos.NewFeedScopeForFeedRange(feedRange)
+				pager := container.NewChangeFeedPager[catalogItem](scope, azcosmos.NewChangeFeedStartFromBeginning(), nil)
+				defer func() { err = errors.Join(err, pager.Close()) }()
+				page, err := pager.NextPage(ctx)
+				if err != nil {
+					return "", err
+				}
+				log.Printf("process %d changes for one range", len(page.Items))
+				return pager.ContinuationToken(ctx)
+			}()
+			completed <- checkpoint{feedRange: feedRange, token: token, err: err}
+		})
+	}
+	workers.Wait()
+	close(completed)
+	checkpoints := make(map[string]string)
+	for result := range completed {
+		if result.err != nil {
+			closeClient()
+			// TODO: Update the following line with your application specific error handling logic
+			log.Fatalf("ERROR: %s", result.err)
+		}
+		// Replace this in-memory store with durable application storage.
+		checkpoints[result.feedRange.String()] = result.token
+	}
+	closeClient()
+}
+
 func ExampleContainerClient_NewChangeFeedPager() {
 	container, closeClient := exampleContainer()
 	scope := azcosmos.NewFeedScopeForPartitionKey(azcosmos.NewPartitionKeyString("catalog"))
-	pager := container.NewChangeFeedPager(scope, azcosmos.NewChangeFeedStartFromNow(), nil)
+	pager := container.NewChangeFeedPager[catalogItem](scope, azcosmos.NewChangeFeedStartFromNow(), nil)
 	for poll := 0; poll < 3 && pager.More(); poll++ {
 		page, err := pager.NextPage(context.TODO())
 		if err != nil {
@@ -69,7 +149,15 @@ func ExampleContainerClient_NewChangeFeedPager() {
 			// TODO: Update the following line with your application specific error handling logic
 			log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
 		}
-		log.Printf("received %d change feed items, charge %.2f RU", len(page.Items), page.RequestCharge)
+		for _, change := range page.Items {
+			if change.Current != nil {
+				log.Printf("changed item %s (quantity %d)", change.Current.ID, change.Current.Quantity)
+			}
+			if change.Metadata != nil {
+				log.Printf("operation %q", change.Metadata.OperationType)
+			}
+		}
+		log.Printf("received %d changes, charge %.2f RU", len(page.Items), page.RequestCharge)
 		if page.StatusCode == http.StatusNotModified {
 			// An idle page is not EOF; the application chooses its polling cadence.
 			time.Sleep(time.Second)
@@ -112,24 +200,12 @@ func ExampleContainerClient_NewReadManyItemsPager() {
 	closeClient()
 }
 
-func ExampleDecodeChangeFeedItem() {
-	raw := []byte(`{"current":{"id":"item1","quantity":2},"metadata":{"operationType":"create"}}`)
-	change, err := azcosmos.DecodeChangeFeedItem[catalogItem](raw)
-	if err != nil {
-		// TODO: Update the following line with your application specific error handling logic
-		log.Fatalf("ERROR: %s", err)
-	}
-	if change.Current != nil {
-		log.Printf("changed item %s", change.Current.ID)
-	}
-}
-
 func ExampleChangeFeedPager_ContinuationToken() {
 	container, closeClient := exampleContainer()
 	scope := azcosmos.NewFeedScopeForFullContainer()
 	mode := azcosmos.ChangeFeedModeLatestVersion
 	start := azcosmos.NewChangeFeedStartFromBeginning()
-	pager := container.NewChangeFeedPager(scope, start,
+	pager := container.NewChangeFeedPager[catalogItem](scope, start,
 		&azcosmos.ChangeFeedOptions{Mode: mode})
 	page, err := pager.NextPage(context.TODO())
 	if err != nil {
@@ -138,7 +214,7 @@ func ExampleChangeFeedPager_ContinuationToken() {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
 	}
-	log.Printf("process %d raw change envelopes before saving progress", len(page.Items))
+	log.Printf("process %d changes before saving progress", len(page.Items))
 	token, err := pager.ContinuationToken(context.TODO())
 	if err != nil {
 		closeErr := pager.Close()
@@ -153,7 +229,7 @@ func ExampleChangeFeedPager_ContinuationToken() {
 	}
 
 	// Persist the token and original start after processing. A token is not an acknowledgement.
-	resumed := container.NewChangeFeedPager(scope, start,
+	resumed := container.NewChangeFeedPager[catalogItem](scope, start,
 		&azcosmos.ChangeFeedOptions{Mode: mode, Feed: azcosmos.FeedOptions{ContinuationToken: token}})
 	page, err = resumed.NextPage(context.TODO())
 	if err != nil {
@@ -162,7 +238,7 @@ func ExampleChangeFeedPager_ContinuationToken() {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", errors.Join(err, closeErr))
 	}
-	log.Printf("resumed with %d raw change envelopes", len(page.Items))
+	log.Printf("resumed with %d changes", len(page.Items))
 	if err := resumed.Close(); err != nil {
 		closeClient()
 		// TODO: Update the following line with your application specific error handling logic
@@ -659,4 +735,37 @@ func ExamplePartitionKey_hierarchical() {
 		AppendNumber(98052)
 
 	log.Printf("built a partition key with %d components", pk.Len())
+}
+
+// Feed-range discovery requires a supported cgo build that can reach the native driver.
+func ExampleContainerClient_GetFeedRanges() {
+	container, closeClient := exampleContainer()
+	discovered, err := container.GetFeedRanges(context.TODO(), nil)
+	if err != nil {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
+	catalog, err := container.GetFeedRangeForPartitionKey(context.TODO(), azcosmos.NewPartitionKeyString("catalog"), nil)
+	if err != nil {
+		closeClient()
+		// TODO: Update the following line with your application specific error handling logic
+		log.Fatalf("ERROR: %s", err)
+	}
+	// Feed ranges own no native resources, so they remain usable after the client closes.
+	closeClient()
+	for _, feedRange := range discovered.FeedRanges {
+		// Persist the string form with the container identity; ParseFeedRange restores it later.
+		restored, err := azcosmos.ParseFeedRange(feedRange.String())
+		if err != nil {
+			// TODO: Update the following line with your application specific error handling logic
+			log.Fatalf("ERROR: %s", err)
+		}
+		contains, err := catalog.FeedRange.IsSubsetOf(restored)
+		if err != nil {
+			// TODO: Update the following line with your application specific error handling logic
+			log.Fatalf("ERROR: %s", err)
+		}
+		log.Printf("range %q contains the catalog key: %t", restored.String(), contains)
+	}
 }

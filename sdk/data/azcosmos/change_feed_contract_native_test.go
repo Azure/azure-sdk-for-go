@@ -15,23 +15,50 @@ import (
 	"net/http/httptest"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/stretchr/testify/require"
 )
 
+func changeFeedContractRaw(value string) *json.RawMessage {
+	raw := json.RawMessage(value)
+	return &raw
+}
+
+// changeFeedContractReplace keeps the large integer as raw JSON to prove decoding loses no precision.
+var changeFeedContractReplace = []ChangeFeedItem[json.RawMessage]{{
+	Current:  changeFeedContractRaw(`{"id":"second","n":9007199254740993}`),
+	Previous: changeFeedContractRaw(`{"id":"second","n":1}`),
+	Metadata: &ChangeFeedMetadata{OperationType: "replace"},
+}}
+
+func changeFeedContractID(t *testing.T, item ChangeFeedItem[json.RawMessage]) string {
+	t.Helper()
+	require.NotNil(t, item.Current)
+	var document struct {
+		ID string `json:"id"`
+	}
+	require.NoError(t, json.Unmarshal(*item.Current, &document))
+	return document.ID
+}
+
 // This scripted service exercises the shipped driver's ABI, not service change-log fidelity.
 type changeFeedContractService struct {
-	mu            sync.Mutex
-	url           string
-	ranges        int
-	rangeBoundary string
-	rangeItems    bool
-	idleFirst     bool
-	headers       []http.Header
-	unexpected    []string
-	failureStatus int
+	mu             sync.Mutex
+	url            string
+	ranges         int
+	rangeBoundary  string
+	rangeItems     bool
+	idleFirst      bool
+	headers        []http.Header
+	unexpected     []string
+	failureStatus  int
+	containerReads atomic.Int64
+	routingReads   atomic.Int64
+	routingHook    func(http.ResponseWriter, *http.Request) bool
+	splitChildren  bool
 }
 
 func newChangeFeedContractService(t *testing.T, ranges int, idleFirst bool) *changeFeedContractService {
@@ -79,6 +106,19 @@ func (s *changeFeedContractService) observed() []http.Header {
 	return headers
 }
 
+func (s *changeFeedContractService) setRoutingHook(hook func(http.ResponseWriter, *http.Request) bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.routingHook = hook
+}
+
+// setPhysicalRanges changes the scripted topology between reads.
+func (s *changeFeedContractService) setPhysicalRanges(count int) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.ranges = count
+}
+
 func changeFeedContractRangeID(header http.Header) string {
 	rangeID := header.Get("x-ms-documentdb-partitionkeyrangeid")
 	if separator := strings.LastIndexByte(rangeID, ','); separator >= 0 {
@@ -112,25 +152,43 @@ func (s *changeFeedContractService) serveHTTP(w http.ResponseWriter, r *http.Req
 			"continuousBackupEnabled":true,"writableLocations":[{"name":"East US","databaseAccountEndpoint":%q}],
 			"readableLocations":[{"name":"East US","databaseAccountEndpoint":%q}]}`, endpoint+"/", endpoint+"/")
 	case strings.HasSuffix(r.URL.Path, "/pkranges"):
-		w.Header().Set("ETag", "ranges-position")
-		if r.Header.Get("If-None-Match") == "ranges-position" {
+		s.routingReads.Add(1)
+		s.mu.Lock()
+		hook := s.routingHook
+		s.mu.Unlock()
+		if hook != nil && hook(w, r) {
+			return
+		}
+		s.mu.Lock()
+		count, splitChildren, boundary := s.ranges, s.splitChildren, s.rangeBoundary
+		s.mu.Unlock()
+		position := fmt.Sprintf("ranges-position-%d", count)
+		w.Header().Set("ETag", position)
+		if r.Header.Get("If-None-Match") == position {
 			w.WriteHeader(http.StatusNotModified)
 			return
 		}
-		ranges := []map[string]string{{"id": "0", "minInclusive": "", "maxExclusive": "FF"}}
-		if s.ranges == 2 {
-			boundary := "80"
-			if s.rangeBoundary != "" {
-				boundary = s.rangeBoundary
+		ranges := []map[string]any{{"id": "0", "minInclusive": "", "maxExclusive": "FF"}}
+		if splitChildren {
+			ranges[0]["id"] = "parent"
+		}
+		if count == 2 {
+			if boundary == "" {
+				boundary = "80"
 			}
 			ranges[0]["maxExclusive"] = boundary
-			ranges = append(ranges, map[string]string{"id": "1", "minInclusive": boundary, "maxExclusive": "FF"})
+			ranges = append(ranges, map[string]any{"id": "1", "minInclusive": boundary, "maxExclusive": "FF"})
+			if splitChildren {
+				ranges[0]["id"], ranges[0]["parents"] = "left", []string{"parent"}
+				ranges[1]["id"], ranges[1]["parents"] = "right", []string{"parent"}
+			}
 		}
 		_ = json.NewEncoder(w).Encode(map[string]any{"PartitionKeyRanges": ranges})
 	case strings.HasSuffix(r.URL.Path, "/docs"):
 		s.mu.Lock()
 		s.headers = append(s.headers, r.Header.Clone())
 		failureStatus := s.failureStatus
+		splitChildren, count := s.splitChildren, s.ranges
 		s.mu.Unlock()
 		if failureStatus != 0 {
 			w.Header().Set("ETag", "failed-position")
@@ -144,6 +202,12 @@ func (s *changeFeedContractService) serveHTTP(w http.ResponseWriter, r *http.Req
 			return
 		}
 		rangeID := r.Header.Get("x-ms-documentdb-partitionkeyrangeid")
+		if splitChildren && count == 2 && changeFeedContractRangeID(r.Header) == "parent" {
+			w.Header().Set("x-ms-substatus", "1002")
+			w.WriteHeader(http.StatusGone)
+			_, _ = fmt.Fprint(w, `{"code":"Gone","message":"synthetic physical range split"}`)
+			return
+		}
 		if s.rangeItems {
 			rangeID = changeFeedContractRangeID(r.Header)
 			position := "position-" + rangeID
@@ -168,12 +232,13 @@ func (s *changeFeedContractService) serveHTTP(w http.ResponseWriter, r *http.Req
 			return
 		}
 		if position == "position-1" {
-			_, _ = fmt.Fprint(w, `{"Documents":[{"current":{"id":"second","n":9007199254740993},"previous":{"id":"second","n":1},"metadata":{"operationType":"replace"},"future":true}],"_count":1}`)
+			_, _ = fmt.Fprint(w, `{"Documents":[{"current":{"id":"second","n":9007199254740993},"previous":{"id":"second","n":1},"metadata":{"operationType":"replace","future":true}}],"_count":1}`)
 			return
 		}
 		w.Header().Set("ETag", "position-1")
 		_, _ = fmt.Fprint(w, `{"Documents":[{"current":{"id":"first"},"metadata":{"operationType":"create"}}],"_count":1}`)
 	case strings.Contains(r.URL.Path, "/colls/"):
+		s.containerReads.Add(1)
 		rid := "AQIDBAUGBwg="
 		id := "items"
 		if strings.HasSuffix(r.URL.Path, "/other") {
@@ -203,14 +268,14 @@ func TestNativeChangeFeedCheckpointResumeOnFreshClient(t *testing.T) {
 			if full {
 				scope = NewFeedScopeForFullContainer()
 			}
-			pager := container.NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{
+			pager := container.NewChangeFeedPager[json.RawMessage](scope, NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{
 				Feed: FeedOptions{PageSizeHint: 7}, SessionToken: "0:1",
 			})
 			defer func() { require.NoError(t, pager.Close()) }()
 			require.Empty(t, service.observed(), "construction must not fetch a page")
 			page, err := pager.NextPage(t.Context())
 			require.NoError(t, err)
-			require.Equal(t, [][]byte{[]byte(`{"current":{"id":"first"},"metadata":{"operationType":"create"}}`)}, page.Items)
+			require.Equal(t, []ChangeFeedItem[json.RawMessage]{{Current: changeFeedContractRaw(`{"id":"first"}`), Metadata: &ChangeFeedMetadata{OperationType: "create"}}}, page.Items)
 			charge := 3.5
 			if !full {
 				charge += 3.5
@@ -228,13 +293,13 @@ func TestNativeChangeFeedCheckpointResumeOnFreshClient(t *testing.T) {
 			require.NoError(t, container.database.client.Close())
 
 			fresh := service.container(t, "items")
-			resumed := fresh.NewChangeFeedPager(scope, NewChangeFeedStartFromNow(), &ChangeFeedOptions{
+			resumed := fresh.NewChangeFeedPager[json.RawMessage](scope, NewChangeFeedStartFromNow(), &ChangeFeedOptions{
 				Feed: FeedOptions{PageSizeHint: 7, ContinuationToken: token}, SessionToken: "0:1",
 			})
 			defer func() { require.NoError(t, resumed.Close()) }()
 			page, err = resumed.NextPage(t.Context())
 			require.NoError(t, err)
-			require.Equal(t, [][]byte{[]byte(`{"current":{"id":"second","n":9007199254740993},"previous":{"id":"second","n":1},"metadata":{"operationType":"replace"},"future":true}`)}, page.Items)
+			require.Equal(t, changeFeedContractReplace, page.Items)
 			require.EqualValues(t, "position-2", page.ETag)
 			require.Equal(t, SessionToken("0:2"), page.SessionToken)
 			page, err = resumed.NextPage(t.Context())
@@ -251,13 +316,13 @@ func TestNativeChangeFeedCheckpointResumeOnFreshClient(t *testing.T) {
 			}
 
 			legacyToken := "c1." + strings.TrimPrefix(token, "c2.")
-			legacy := service.container(t, "items").NewChangeFeedPager(scope, NewChangeFeedStartFromNow(), &ChangeFeedOptions{
+			legacy := service.container(t, "items").NewChangeFeedPager[json.RawMessage](scope, NewChangeFeedStartFromNow(), &ChangeFeedOptions{
 				Feed: FeedOptions{PageSizeHint: 7, ContinuationToken: legacyToken}, SessionToken: "0:1",
 			})
 			defer func() { require.NoError(t, legacy.Close()) }()
 			page, err = legacy.NextPage(t.Context())
 			require.NoError(t, err, "the native driver must continue to decode supported c1 checkpoints")
-			require.Equal(t, [][]byte{[]byte(`{"current":{"id":"second","n":9007199254740993},"previous":{"id":"second","n":1},"metadata":{"operationType":"replace"},"future":true}`)}, page.Items)
+			require.Equal(t, changeFeedContractReplace, page.Items)
 		})
 	}
 }
@@ -266,18 +331,13 @@ func TestNativeChangeFeedCheckpointPreservesUntouchedRangeStart(t *testing.T) {
 	service := newChangeFeedContractService(t, 2, false)
 	service.rangeItems = true
 	container := service.container(t, "items")
-	pager := container.NewChangeFeedPager(NewFeedScopeForFullContainer(),
+	pager := container.NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(),
 		NewChangeFeedStartFromBeginning(), nil)
 	page, err := pager.NextPage(t.Context())
 	require.NoError(t, err)
 	require.Len(t, page.Items, 1)
-	var first struct {
-		Current struct {
-			ID string `json:"id"`
-		} `json:"current"`
-	}
-	require.NoError(t, json.Unmarshal(page.Items[0], &first))
-	require.Contains(t, []string{"range-0", "range-1"}, first.Current.ID)
+	first := changeFeedContractID(t, page.Items[0])
+	require.Contains(t, []string{"range-0", "range-1"}, first)
 	initialHeaders := service.observed()
 	require.Len(t, initialHeaders, 1, "the other physical range must remain untouched before checkpointing")
 	firstRange := changeFeedContractRangeID(initialHeaders[0])
@@ -288,7 +348,7 @@ func TestNativeChangeFeedCheckpointPreservesUntouchedRangeStart(t *testing.T) {
 	require.NoError(t, pager.Close())
 	require.NoError(t, container.database.client.Close())
 
-	resumed := service.container(t, "items").NewChangeFeedPager(NewFeedScopeForFullContainer(),
+	resumed := service.container(t, "items").NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(),
 		NewChangeFeedStartFromNow(), &ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
 	defer func() { require.NoError(t, resumed.Close()) }()
 	beforeResume := len(service.observed())
@@ -297,20 +357,14 @@ func TestNativeChangeFeedCheckpointPreservesUntouchedRangeStart(t *testing.T) {
 		page, err = resumed.NextPage(t.Context())
 		require.NoError(t, err)
 		for _, item := range page.Items {
-			var envelope struct {
-				Current struct {
-					ID string `json:"id"`
-				} `json:"current"`
-			}
-			require.NoError(t, json.Unmarshal(item, &envelope))
-			resumedIDs = append(resumedIDs, envelope.Current.ID)
+			resumedIDs = append(resumedIDs, changeFeedContractID(t, item))
 		}
 		if len(resumedIDs) != 0 {
 			break
 		}
 	}
 	expected := "range-0"
-	if first.Current.ID == expected {
+	if first == expected {
 		expected = "range-1"
 	}
 	require.Contains(t, resumedIDs, expected,
@@ -333,7 +387,7 @@ func TestNativeChangeFeedCheckpointSurvivesThrottledPage(t *testing.T) {
 	container := service.container(t, "items")
 	scope := NewFeedScopeForFullContainer()
 	start := NewChangeFeedStartFromBeginning()
-	pager := container.NewChangeFeedPager(scope, start, &ChangeFeedOptions{
+	pager := container.NewChangeFeedPager[json.RawMessage](scope, start, &ChangeFeedOptions{
 		Operation: OperationOptions{ThrottlingRetry: ThrottlingRetryOptions{MaxRetryCount: to(uint32(0))}},
 	})
 	t.Cleanup(func() { require.NoError(t, pager.Close()) })
@@ -362,18 +416,13 @@ func TestNativeChangeFeedCheckpointSurvivesThrottledPage(t *testing.T) {
 	service.mu.Lock()
 	service.failureStatus = 0
 	service.mu.Unlock()
-	resumed := service.container(t, "items").NewChangeFeedPager(scope, start,
+	resumed := service.container(t, "items").NewChangeFeedPager[json.RawMessage](scope, start,
 		&ChangeFeedOptions{Feed: FeedOptions{ContinuationToken: token}})
 	t.Cleanup(func() { require.NoError(t, resumed.Close()) })
 	page, err := resumed.NextPage(t.Context())
 	require.NoError(t, err)
 	require.Len(t, page.Items, 1)
-	change, err := DecodeChangeFeedItem[struct {
-		ID string `json:"id"`
-	}](page.Items[0])
-	require.NoError(t, err)
-	require.NotNil(t, change.Current)
-	require.Equal(t, "second", change.Current.ID)
+	require.Equal(t, "second", changeFeedContractID(t, page.Items[0]))
 	idle, err := resumed.NextPage(t.Context())
 	require.NoError(t, err)
 	require.Equal(t, http.StatusNotModified, idle.StatusCode)
@@ -382,7 +431,7 @@ func TestNativeChangeFeedCheckpointSurvivesThrottledPage(t *testing.T) {
 
 func TestNativeChangeFeedIdleRangeDoesNotEndContainer(t *testing.T) {
 	service := newChangeFeedContractService(t, 2, true)
-	pager := service.container(t, "items").NewChangeFeedPager(NewFeedScopeForFullContainer(),
+	pager := service.container(t, "items").NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(),
 		NewChangeFeedStartFromBeginning(), nil)
 	defer func() { require.NoError(t, pager.Close()) }()
 	idle, err := pager.NextPage(t.Context())
@@ -396,7 +445,7 @@ func TestNativeChangeFeedIdleRangeDoesNotEndContainer(t *testing.T) {
 
 func TestNativeChangeFeedCheckpointCompatibility(t *testing.T) {
 	service := newChangeFeedContractService(t, 1, false)
-	pager := service.container(t, "items").NewChangeFeedPager(NewFeedScopeForFullContainer(),
+	pager := service.container(t, "items").NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(),
 		NewChangeFeedStartFromBeginning(), nil)
 	_, err := pager.NextPage(t.Context())
 	require.NoError(t, err)
@@ -413,7 +462,7 @@ func TestNativeChangeFeedCheckpointCompatibility(t *testing.T) {
 		{"malformed", "items", ChangeFeedModeLatestVersion, "not a native token"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			incompatible := service.container(t, tt.id).NewChangeFeedPager(NewFeedScopeForFullContainer(),
+			incompatible := service.container(t, tt.id).NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(),
 				NewChangeFeedStartFromNow(), &ChangeFeedOptions{Mode: tt.mode, Feed: FeedOptions{ContinuationToken: tt.token}})
 			defer func() { require.NoError(t, incompatible.Close()) }()
 			before := len(service.observed())
@@ -443,7 +492,7 @@ func TestNativeChangeFeedModeAndStartOnWire(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			service := newChangeFeedContractService(t, 1, false)
 			scope := NewFeedScopeForFullContainer()
-			pager := service.container(t, "items").NewChangeFeedPager(scope, tt.start, &ChangeFeedOptions{Mode: tt.mode})
+			pager := service.container(t, "items").NewChangeFeedPager[json.RawMessage](scope, tt.start, &ChangeFeedOptions{Mode: tt.mode})
 			defer func() { require.NoError(t, pager.Close()) }()
 			_, err := pager.NextPage(t.Context())
 			require.NoError(t, err)
@@ -456,7 +505,7 @@ func TestNativeChangeFeedModeAndStartOnWire(t *testing.T) {
 			require.NoError(t, err)
 			require.NotEmpty(t, token)
 			require.NoError(t, pager.Close())
-			resumed := service.container(t, "items").NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(),
+			resumed := service.container(t, "items").NewChangeFeedPager[json.RawMessage](scope, NewChangeFeedStartFromBeginning(),
 				&ChangeFeedOptions{Mode: tt.mode, Feed: FeedOptions{ContinuationToken: token}})
 			defer func() { require.NoError(t, resumed.Close()) }()
 			_, err = resumed.NextPage(t.Context())
@@ -467,7 +516,7 @@ func TestNativeChangeFeedModeAndStartOnWire(t *testing.T) {
 
 func TestNativeChangeFeedAllVersionsPrimesEveryRange(t *testing.T) {
 	service := newChangeFeedContractService(t, 2, false)
-	pager := service.container(t, "items").NewChangeFeedPager(NewFeedScopeForFullContainer(),
+	pager := service.container(t, "items").NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(),
 		NewChangeFeedStartFromNow(), &ChangeFeedOptions{Mode: ChangeFeedModeAllVersionsAndDeletes})
 	defer func() { require.NoError(t, pager.Close()) }()
 	_, err := pager.NextPage(t.Context())
@@ -493,7 +542,7 @@ func TestNativeChangeFeedAllVersionsStartRejectionComesFromService(t *testing.T)
 		service.mu.Lock()
 		service.failureStatus = http.StatusBadRequest
 		service.mu.Unlock()
-		pager := service.container(t, "items").NewChangeFeedPager(NewFeedScopeForFullContainer(), start,
+		pager := service.container(t, "items").NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(), start,
 			&ChangeFeedOptions{Mode: ChangeFeedModeAllVersionsAndDeletes})
 		page, err := pager.NextPage(t.Context())
 		require.Zero(t, page)
@@ -517,7 +566,7 @@ func TestNativeChangeFeedForwardsHierarchicalKeys(t *testing.T) {
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			service := newChangeFeedContractService(t, 2, false)
-			pager := service.container(t, "hierarchical").NewChangeFeedPager(NewFeedScopeForPartitionKey(tt.key),
+			pager := service.container(t, "hierarchical").NewChangeFeedPager[json.RawMessage](NewFeedScopeForPartitionKey(tt.key),
 				NewChangeFeedStartFromBeginning(), nil)
 			defer func() { require.NoError(t, pager.Close()) }()
 			_, err := pager.NextPage(t.Context())
@@ -539,8 +588,7 @@ func TestNativeChangeFeedForwardsHierarchicalKeys(t *testing.T) {
 func TestNativeChangeFeedHierarchicalPrefixSpansPhysicalRanges(t *testing.T) {
 	key := NewPartitionKeyString("tenant")
 	probe := newChangeFeedContractService(t, 1, false)
-	probePager := probe.container(t, "hierarchical").NewChangeFeedPager(
-		NewFeedScopeForPartitionKey(key), NewChangeFeedStartFromBeginning(), nil)
+	probePager := probe.container(t, "hierarchical").NewChangeFeedPager[json.RawMessage](NewFeedScopeForPartitionKey(key), NewChangeFeedStartFromBeginning(), nil)
 	_, err := probePager.NextPage(t.Context())
 	require.NoError(t, err)
 	probeHeaders := probe.observed()
@@ -553,8 +601,7 @@ func TestNativeChangeFeedHierarchicalPrefixSpansPhysicalRanges(t *testing.T) {
 	service := newChangeFeedContractService(t, 2, false)
 	service.rangeBoundary = split
 	service.rangeItems = true
-	pager := service.container(t, "hierarchical").NewChangeFeedPager(
-		NewFeedScopeForPartitionKey(key), NewChangeFeedStartFromBeginning(), nil)
+	pager := service.container(t, "hierarchical").NewChangeFeedPager[json.RawMessage](NewFeedScopeForPartitionKey(key), NewChangeFeedStartFromBeginning(), nil)
 	defer func() { require.NoError(t, pager.Close()) }()
 
 	bounds := make(map[string][2]string)
@@ -582,7 +629,7 @@ func TestNativeChangeFeedHierarchicalPrefixSpansPhysicalRanges(t *testing.T) {
 
 func TestNativeChangeFeedInitialFanOutLimit(t *testing.T) {
 	service := newChangeFeedContractService(t, 2, false)
-	pager := service.container(t, "items").NewChangeFeedPager(NewFeedScopeForFullContainer(),
+	pager := service.container(t, "items").NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(),
 		NewChangeFeedStartFromBeginning(), &ChangeFeedOptions{Feed: FeedOptions{MaxFanOut: 1}})
 	defer func() { require.NoError(t, pager.Close()) }()
 	page, err := pager.NextPage(t.Context())
@@ -604,7 +651,7 @@ func TestNativeChangeFeedWireErrorAndSetupCharge(t *testing.T) {
 		if !full {
 			scope = NewFeedScopeForPartitionKey(NewPartitionKeyString("partition"))
 		}
-		pager := service.container(t, "items").NewChangeFeedPager(scope, NewChangeFeedStartFromBeginning(), nil)
+		pager := service.container(t, "items").NewChangeFeedPager[json.RawMessage](scope, NewChangeFeedStartFromBeginning(), nil)
 		page, err := pager.NextPage(t.Context())
 		require.Zero(t, page)
 		var cosmosErr *Error
@@ -633,7 +680,7 @@ func TestNativeChangeFeedCompletionCancellationRace(t *testing.T) {
 	for _, status := range []int{http.StatusOK, http.StatusNotModified} {
 		t.Run(fmt.Sprintf("status-%d", status), func(t *testing.T) {
 			service := newChangeFeedContractService(t, 1, false)
-			pager := service.container(t, "items").NewChangeFeedPager(NewFeedScopeForFullContainer(),
+			pager := service.container(t, "items").NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(),
 				NewChangeFeedStartFromBeginning(), nil)
 			defer func() { require.NoError(t, pager.Close()) }()
 			_, err := pager.NextPage(t.Context())
@@ -680,7 +727,7 @@ func TestNativeChangeFeedCancelledCheckpointWaitsForCleanup(t *testing.T) {
 	service := newChangeFeedContractService(t, 1, false)
 	clientContainer := service.container(t, "items")
 	client := clientContainer.database.client
-	pager := clientContainer.NewChangeFeedPager(NewFeedScopeForFullContainer(), NewChangeFeedStartFromBeginning(), nil)
+	pager := clientContainer.NewChangeFeedPager[json.RawMessage](NewFeedScopeForFullContainer(), NewChangeFeedStartFromBeginning(), nil)
 	defer func() { require.NoError(t, pager.Close()) }()
 	_, err := pager.NextPage(t.Context())
 	require.NoError(t, err)

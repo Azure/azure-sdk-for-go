@@ -20,13 +20,16 @@ import (
 
 func (c *Client) openChangeFeed(ctx context.Context, req *changeFeedRequest) (changeFeedCursor, Response, error) {
 	driver, container, setup, err := c.resolveFeedScope(ctx, req.databaseID, req.containerID,
-		req.partitionKey, req.fullContainer, req.options.Operation)
+		req.partitionKey, req.fullContainer || req.rangeScope, req.options.Operation)
 	if err != nil {
 		return nil, setup, err
 	}
 	defer C.cosmos_container_ref_free(container)
-	request, release, status := buildNativeChangeFeedRequest(req, container)
+	request, release, status, err := buildNativeChangeFeedRequest(req, container)
 	defer release()
+	if err != nil {
+		return nil, setup, err
+	}
 	if status != 0 {
 		return nil, setup, statusError(status, nil, "building change feed")
 	}
@@ -37,11 +40,23 @@ func (c *Client) openChangeFeed(ctx context.Context, req *changeFeedRequest) (ch
 	return &nativeChangeFeedCursor{cursor}, setup, nil
 }
 
-func buildNativeChangeFeedRequest(req *changeFeedRequest, container *C.cosmos_container_ref_t) (C.cosmos_cursor_request_t, func(), C.cosmos_status_code_t) {
+func buildNativeChangeFeedRequest(req *changeFeedRequest, container *C.cosmos_container_ref_t) (C.cosmos_cursor_request_t, func(), C.cosmos_status_code_t, error) {
 	var request C.cosmos_cursor_request_t
 	C.cosmos_cursor_request_init(&request) //nolint:gocritic // dupSubExpr targets cgo-generated code.
-	common, freeCommon, status := buildNativeFeedRequest(req.partitionKey, req.fullContainer,
+	common, freeCommon, status := buildNativeFeedRequest(req.partitionKey, req.fullContainer || req.rangeScope,
 		req.options.Feed, req.options.SessionToken, req.options.Operation, container)
+	if status == 0 && req.rangeScope {
+		freeRange, rangeStatus, err := setNativeFeedRange(&common, req.feedRange)
+		releaseCommon := freeCommon
+		freeCommon = func() {
+			freeRange()
+			releaseCommon()
+		}
+		if err != nil {
+			return request, freeCommon, 0, err
+		}
+		status = rangeStatus
+	}
 	request.operation = common
 	request.change_feed_mode = 1
 	if req.options.Mode == ChangeFeedModeAllVersionsAndDeletes {
@@ -49,22 +64,22 @@ func buildNativeChangeFeedRequest(req *changeFeedRequest, container *C.cosmos_co
 	}
 	request.start_from = C.uint32_t(req.startFrom.kind)
 	if status != 0 || req.startFrom.kind != 3 {
-		return request, freeCommon, status
+		return request, freeCommon, status, nil
 	}
 	timestamp, allocation := toNativeString(req.startFrom.time.Format(time.RFC3339Nano))
 	request.start_time = timestamp
 	return request, func() {
 		C.free(allocation)
 		freeCommon()
-	}, 0
+	}, 0, nil
 }
 
 type nativeChangeFeedCursor struct {
 	*nativeQueryCursor
 }
 
-func (q *nativeChangeFeedCursor) next(ctx context.Context) (ChangeFeedResponse, error) {
-	var page ChangeFeedResponse
+func (q *nativeChangeFeedCursor) next(ctx context.Context) (changeFeedPage, error) {
+	var page changeFeedPage
 	err := q.advance(ctx, func(completion *C.cosmos_cursor_completion_t, verbosity DiagnosticsVerbosity) error {
 		var err error
 		page, err = decodeChangeFeedCursorPage(completion, verbosity)
@@ -73,13 +88,13 @@ func (q *nativeChangeFeedCursor) next(ctx context.Context) (ChangeFeedResponse, 
 	return page, err
 }
 
-func decodeChangeFeedCursorPage(completion *C.cosmos_cursor_completion_t, verbosity DiagnosticsVerbosity) (ChangeFeedResponse, error) {
+func decodeChangeFeedCursorPage(completion *C.cosmos_cursor_completion_t, verbosity DiagnosticsVerbosity) (changeFeedPage, error) {
 	common := translateCompletionOutcome(&completion.common, verbosity)
-	page := ChangeFeedResponse{
+	page := changeFeedPage{
 		Response: common.response.Response, ETag: common.response.ETag, SessionToken: common.response.SessionToken,
 	}
 	if completion.result_kind != 2 {
-		return ChangeFeedResponse{}, &Error{
+		return changeFeedPage{}, &Error{
 			Code: CodeClientError, Message: "azcosmos: expected a change feed page, not native end-of-feed",
 			Diagnostics: page.Diagnostics, StatusCode: page.StatusCode, SubStatus: page.SubStatus,
 			AttemptCount: page.AttemptCount, RequestCharge: page.RequestCharge, ActivityID: page.ActivityID,
@@ -89,7 +104,7 @@ func decodeChangeFeedCursorPage(completion *C.cosmos_cursor_completion_t, verbos
 	switch completion.body_kind {
 	case 0:
 		if len(common.body) != 0 || completion.items_len != 0 {
-			return ChangeFeedResponse{}, changeFeedResponseError(page, errors.New("no-payload page carried items"))
+			return changeFeedPage{}, changeFeedResponseError(page, errors.New("no-payload page carried items"))
 		}
 		return page, nil
 	case 1:
@@ -97,12 +112,12 @@ func decodeChangeFeedCursorPage(completion *C.cosmos_cursor_completion_t, verbos
 	case 2:
 		items, err := copyCursorItems(completion)
 		if err != nil {
-			return ChangeFeedResponse{}, changeFeedResponseError(page, err)
+			return changeFeedPage{}, changeFeedResponseError(page, err)
 		}
 		page.Items = items
 		return page, nil
 	default:
-		return ChangeFeedResponse{}, changeFeedResponseError(page, errors.New("unexpected change feed body kind"))
+		return changeFeedPage{}, changeFeedResponseError(page, errors.New("unexpected change feed body kind"))
 	}
 }
 
@@ -124,6 +139,9 @@ func changeFeedCancellationError(completion *C.cosmos_completion_t, verbosity Di
 
 type nativeChangeFeedOptions struct {
 	full                       bool
+	hasRange                   bool
+	minInclusive, maxExclusive string
+	partitionKeys              int
 	kind, mode, start, fanOut  uint32
 	pageSize                   int32
 	timeoutMillis              int64
@@ -132,14 +150,25 @@ type nativeChangeFeedOptions struct {
 }
 
 func inspectNativeFullChangeFeed(req *changeFeedRequest) (nativeChangeFeedOptions, error) {
-	request, release, status := buildNativeChangeFeedRequest(req, nil)
+	request, release, status, err := buildNativeChangeFeedRequest(req, nil)
 	defer release()
+	if err != nil {
+		return nativeChangeFeedOptions{}, err
+	}
 	if status != 0 {
 		return nativeChangeFeedOptions{}, statusError(status, nil, "inspecting change feed")
 	}
+	hasRange, minInclusive, maxExclusive, err := inspectNativeFeedRange(&request.operation)
+	if err != nil {
+		return nativeChangeFeedOptions{}, err
+	}
 	return nativeChangeFeedOptions{
-		full: request.operation.feed_range == nil,
-		kind: uint32(request.operation.kind), mode: uint32(request.change_feed_mode),
+		full:          !hasRange && request.operation.partition_key_len == 0,
+		hasRange:      hasRange,
+		minInclusive:  minInclusive,
+		maxExclusive:  maxExclusive,
+		partitionKeys: int(request.operation.partition_key_len),
+		kind:          uint32(request.operation.kind), mode: uint32(request.change_feed_mode),
 		start: uint32(request.start_from), fanOut: uint32(request.operation.max_fan_out),
 		pageSize:      int32(request.operation.max_item_count),
 		timeoutMillis: int64(request.operation.options.end_to_end_timeout_ms),
@@ -151,8 +180,8 @@ func inspectNativeFullChangeFeed(req *changeFeedRequest) (nativeChangeFeedOption
 	}, nil
 }
 
-func syntheticChangeFeedCursorPage(body []byte, items [][]byte, kind, result uint32, status int) (ChangeFeedResponse, error) {
-	var page ChangeFeedResponse
+func syntheticChangeFeedCursorPage(body []byte, items [][]byte, kind, result uint32, status int) (changeFeedPage, error) {
+	var page changeFeedPage
 	var err error
 	withSyntheticCursorPage(body, items, kind, result, status, func(completion *C.cosmos_cursor_completion_t) {
 		page, err = decodeChangeFeedCursorPage(completion, DiagnosticsVerbosityDefault)
@@ -168,7 +197,7 @@ func syntheticChangeFeedCancellation(cause error) *Error {
 	return err
 }
 
-func syntheticInvalidChangeFeedItems(kind uint32) (ChangeFeedResponse, error) {
+func syntheticInvalidChangeFeedItems(kind uint32) (changeFeedPage, error) {
 	completion := C.cosmos_cursor_completion_t{result_kind: 2, body_kind: 2, items_len: 1}
 	item := (*C.cosmos_cursor_bytes_t)(C.calloc(1, C.size_t(unsafe.Sizeof(C.cosmos_cursor_bytes_t{}))))
 	defer C.free(unsafe.Pointer(item))

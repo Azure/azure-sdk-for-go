@@ -7,6 +7,7 @@ package azcosmos
 
 import (
 	"context"
+	"encoding/json"
 	"sync"
 	"testing"
 	"time"
@@ -147,7 +148,7 @@ func TestNativeChangeFeedClientCloseAndConcurrentCleanup(t *testing.T) {
 	driver := client.driver
 	cursor, err := driver.testIdleCursor()
 	require.NoError(t, err)
-	pager := &ChangeFeedPager{client: client, cursor: &nativeChangeFeedCursor{cursor}}
+	pager := &ChangeFeedPager[json.RawMessage]{client: client, cursor: &nativeChangeFeedCursor{cursor}}
 	var wg sync.WaitGroup
 	for range 5 {
 		wg.Add(2)

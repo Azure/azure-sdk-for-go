@@ -12,7 +12,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cognitiveservices/armcognitiveservices/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cognitiveservices/armcognitiveservices/v5"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -72,8 +72,8 @@ func (a *AttachedAKSClustersServerTransport) dispatchToMethodFake(req *http.Requ
 	go func() {
 		var intercepted bool
 		var res result
-		if attachedAksClustersServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = attachedAksClustersServerTransportInterceptor.Do(req)
+		if attachedAKSClustersServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = attachedAKSClustersServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -292,7 +292,7 @@ func (a *AttachedAKSClustersServerTransport) dispatchNewListPager(req *http.Requ
 }
 
 // set this to conditionally intercept incoming requests to AttachedAKSClustersServerTransport
-var attachedAksClustersServerTransportInterceptor interface {
+var attachedAKSClustersServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

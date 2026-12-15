@@ -6,9 +6,10 @@ package armcognitiveservices_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cognitiveservices/armcognitiveservices/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cognitiveservices/armcognitiveservices/v5"
 	"log"
 	"time"
 )
@@ -325,7 +326,7 @@ func ExampleProjectCostControlsClient_Update_clearFiltersAndRemoveNamedNotificat
 	}
 	res, err := clientFactory.NewProjectCostControlsClient().Update(ctx, "foundry-resource-group", "foundry-account", "production", "project-token-budget", armcognitiveservices.CostControlPatch{
 		Properties: &armcognitiveservices.CostControlPatchProperties{
-			Filter: nil,
+			Filter: azcore.NullValue[*armcognitiveservices.CostControlFilter](),
 			Notifications: map[string]*armcognitiveservices.CostControlNotificationPatch{
 				"usageAlert": nil,
 			},

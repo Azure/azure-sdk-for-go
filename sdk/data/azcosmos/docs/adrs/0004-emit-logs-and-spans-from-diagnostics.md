@@ -59,6 +59,11 @@ summaries the driver returns, and defers metrics.
   `azcore/log`, and a slog surface should follow azcore guidance rather than lead it.
 - **Depend on OpenTelemetry from the core module.** Deferred: azcore's `tracing.Provider` and the
   `azotel` bridge already connect to OpenTelemetry without adding the dependency.
+- **Turn on the driver's own OpenTelemetry export for per-attempt spans.** Rejected: the native
+  library would need its own exporter, sampler, and configuration, separate from the Go
+  application's tracer provider, and its spans would not nest under the Go operation span without
+  passing trace context across the native boundary. Returning attempt timing with each completion
+  keeps one tracer, one sampler, and one trace in the application.
 - **Have the driver compute thresholds and sampling.** Deferred: it would keep decisions identical
   across SDKs but needs new ABI. Go can apply the same rules to the copied diagnostics now.
 
@@ -70,9 +75,9 @@ driver or ABI change.
 
 | Output | Enabled by | Phase |
 | --- | --- | --- |
-| P0a: `DiagnosticsHandler` on every operation | Application sets the handler | Preview |
-| P0b: `CosmosOperation` and `CosmosOperationSampled` logs | Application subscribes to `azcore/log` and picks the event | Preview |
-| P1: one span per operation or page | Application sets `ClientOptions.TracingProvider` | Preview or just after |
+| P0a: `DiagnosticsHandler` on every operation | Application sets the handler | First preview |
+| P0b: `CosmosOperation` and `CosmosOperationSampled` logs | Application subscribes to `azcore/log` and picks the event | First preview |
+| P1: one span per operation or page | Application sets `ClientOptions.TracingProvider` | A later preview; required for GA |
 
 1. **Completion path.** Every native operation, meaning each item call, transactional batch,
    query, read-many, change-feed, or management page, and each management call, reports its
@@ -87,18 +92,22 @@ driver or ABI change.
      and it matches Python and Rust's `TracingLogHandler`.
    - `CosmosOperationSampled`: only operations that fail or cross a
      [`DiagnosticsThresholds`][spec-thresholds] bound. This follows the cross-SDK guidance and
-     Rust's `SamplingLogHandler`. Each client allows 100 entries per 60 s, then up to 10 more
-     failures, and reports dropped entries in one suppression notice.
+     Rust's `SamplingLogHandler`. Each client allows 100 entries per 60 s by default,
+     configurable per client, then up to 10 more failures, and reports dropped entries in one
+     suppression notice, so sustained impact produces predictable volume with samples from every
+     window.
 
    When both are enabled, only `CosmosOperation` is written, so no call is logged twice. The
    threshold defaults match Rust: 1 s for point operations, 3 s for other operations, and
    1000 RU. Applications override them per client through `ClientOptions.DiagnosticsThresholds`;
-   failures always count. P0b only selects what the SDK writes; full diagnostics stay on every
-   response, error, handler call, and span.
+   failures always count. Pagers are judged one page at a time: thresholds are never summed
+   across a logical query, whose total cost has no bound. P0b only selects what the SDK writes;
+   full diagnostics stay on every response, error, handler call, and span.
 4. **P1.** With a tracing provider set, the completion path opens one client span per operation
    or page with Rust's attribute names. There are no per-attempt child spans. Unlike Rust's
    tail-sampled `CosmosTracingHandler`, every operation gets a span; the application's
-   OpenTelemetry sampler controls volume.
+   OpenTelemetry sampler controls volume. Spans are not required for the first preview, but must
+   ship in a preview before general availability so they are validated by real applications.
 5. **Load test before preview.** The v2 load-test harness measures each configuration against the
    current branch. With default options, throughput, p99 latency, and allocations must stay within
    run-to-run noise.
@@ -108,8 +117,10 @@ changing the preview API:
 
 - **Driver-internal logs** are written by the native library to stderr or a file when an
   environment variable enables them. Go adds no API or callback for them.
-- **Per-attempt spans and metrics** need attempt start offsets in the ABI. They ship from an
-  opt-in OpenTelemetry sub-module, because azcore tracing cannot backdate spans and has no metrics.
+- **Per-attempt spans and metrics** need the driver to record attempt timing and return it with
+  each completion through the native API. Go then emits the attempt spans under its own operation
+  span, from an opt-in OpenTelemetry sub-module, because azcore tracing cannot backdate spans and
+  has no metrics.
 - **Decision reasons, per-attempt activity IDs, and driver-computed thresholds** are copied when
   the native API exposes them, so every language SDK selects the same operations.
 - **`log/slog` output** is revisited before general availability.

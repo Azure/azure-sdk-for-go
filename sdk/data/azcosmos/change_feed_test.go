@@ -168,6 +168,7 @@ type testChangeFeedCursor struct {
 	nextErr       error
 	checkpointErr error
 	items         [][]byte
+	response      Response
 	entered       chan struct{}
 	proceed       chan struct{}
 }
@@ -185,7 +186,7 @@ func (c *testChangeFeedCursor) next(context.Context) (changeFeedPage, error) {
 		return changeFeedPage{Response: Response{StatusCode: 304}, ETag: "idle-position"}, nil
 	}
 	if c.items != nil {
-		return changeFeedPage{Items: c.items}, nil
+		return changeFeedPage{Response: c.response, Items: c.items}, nil
 	}
 	return changeFeedPage{Items: [][]byte{[]byte(`{"current":{"id":"change"}}`)}}, nil
 }
@@ -435,5 +436,93 @@ func TestChangeFeedPreservesRawEnvelopesAndMetadata(t *testing.T) {
 		require.Equal(t, response.SessionToken, cosmosErr.SessionToken)
 		require.Same(t, response.Diagnostics, cosmosErr.Diagnostics)
 		require.NotNil(t, errors.Unwrap(err))
+	}
+}
+
+func TestChangeFeedCancellationDuringConversion(t *testing.T) {
+	for _, items := range []int{1, 2} {
+		t.Run(fmt.Sprint(items), func(t *testing.T) {
+			ctx, cancel := context.WithCancel(t.Context())
+			defer cancel()
+			hooks := 0
+			modelDecodeHook = func() error { hooks++; cancel(); return nil }
+			t.Cleanup(func() { modelDecodeHook = nil })
+			raw := make([][]byte, items)
+			for i := range raw {
+				raw[i] = []byte(`{"current":1}`)
+			}
+			cursor := &testChangeFeedCursor{calls: 2, items: raw, response: Response{RequestCharge: 3}}
+			pager := &ChangeFeedPager[callbackModel]{client: newTestContainer(t).database.client, cursor: cursor}
+			page, err := pager.NextPage(ctx)
+			require.Zero(t, page)
+			require.ErrorIs(t, err, context.Canceled)
+			var failure *Error
+			require.ErrorAs(t, err, &failure)
+			require.Equal(t, CodeOperationCancelled, failure.Code)
+			require.Equal(t, float64(3), failure.RequestCharge)
+			require.Equal(t, 1, hooks, "decoding must stop after cancellation")
+			require.False(t, pager.More())
+			require.Equal(t, 1, cursor.closed)
+		})
+	}
+}
+
+func TestChangeFeedModelHookReentry(t *testing.T) {
+	for _, action := range []string{"more", "next", "checkpoint", "pager close", "client close", "close then fail"} {
+		t.Run(action, func(t *testing.T) {
+			client := newTestContainer(t).database.client
+			cursor := &testChangeFeedCursor{calls: 2, items: [][]byte{[]byte(`{"current":1}`)}}
+			pager := &ChangeFeedPager[callbackModel]{client: client, cursor: cursor}
+			defer func() { require.NoError(t, pager.Close()) }()
+			sentinel := errors.New("conversion failed")
+			modelDecodeHook = func() error {
+				switch action {
+				case "more":
+					require.True(t, pager.More())
+				case "next":
+					page, err := pager.NextPage(t.Context())
+					require.Zero(t, page)
+					require.ErrorContains(t, err, "conversion is in progress")
+				case "checkpoint":
+					token, err := pager.ContinuationToken(t.Context())
+					require.Empty(t, token)
+					require.ErrorContains(t, err, "conversion is in progress")
+				case "pager close", "close then fail":
+					require.NoError(t, pager.Close())
+				case "client close":
+					require.NoError(t, client.Close())
+				}
+				if action == "close then fail" {
+					return sentinel
+				}
+				return nil
+			}
+			t.Cleanup(func() { modelDecodeHook = nil })
+			done := make(chan struct{})
+			go func() {
+				defer close(done)
+				page, err := pager.NextPage(t.Context())
+				if action == "close then fail" {
+					require.ErrorIs(t, err, sentinel)
+					require.Zero(t, page)
+				} else {
+					require.NoError(t, err)
+					require.Len(t, page.Items, 1)
+					require.Equal(t, callbackModel(1), *page.Items[0].Current)
+				}
+			}()
+			select {
+			case <-done:
+			case <-time.After(5 * time.Second):
+				t.Fatal("model hook deadlocked")
+			}
+			require.Equal(t, 3, cursor.calls)
+			if action == "pager close" || action == "close then fail" {
+				require.False(t, pager.More())
+				require.Equal(t, 1, cursor.closed)
+				_, err := pager.ContinuationToken(t.Context())
+				require.Error(t, err)
+			}
+		})
 	}
 }

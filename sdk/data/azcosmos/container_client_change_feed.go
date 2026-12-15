@@ -23,7 +23,8 @@ func (c *ContainerClient) NewChangeFeedPager[T any](scope FeedScope, startFrom C
 }
 
 // ChangeFeedPager owns a retained native change-feed plan.
-// Iteration and checkpoint calls must not be concurrent. Close waits for an active Go call.
+// Iteration and checkpoint calls must not be concurrent. Close waits for native fetching,
+// but not model conversion; an already-fetched page can still be returned after Close.
 // Context abandonment terminates the pager without cancelling admitted native execution.
 type ChangeFeedPager[T any] struct {
 	mu            sync.Mutex
@@ -32,6 +33,7 @@ type ChangeFeedPager[T any] struct {
 	validationErr error
 	cursor        changeFeedCursor
 	done          bool
+	converting    bool
 }
 
 type changeFeedCursor interface {
@@ -65,7 +67,14 @@ func (p *ChangeFeedPager[T]) NextPage(ctx context.Context) (ChangeFeedResponse[T
 	if err != nil {
 		return ChangeFeedResponse[T]{}, err
 	}
-	defer release()
+	defer func() {
+		if release != nil {
+			release()
+		}
+	}()
+	if p.converting {
+		return ChangeFeedResponse[T]{}, &Error{Code: CodeClientError, Message: "azcosmos: change feed page conversion is in progress"}
+	}
 	if p.done {
 		return ChangeFeedResponse[T]{}, &Error{Code: CodeClientError, Message: "azcosmos: change feed pager is closed"}
 	}
@@ -94,9 +103,20 @@ func (p *ChangeFeedPager[T]) NextPage(ctx context.Context) (ChangeFeedResponse[T
 	if page.ActivityID == "" && setup.RequestCharge != 0 {
 		page.ActivityID = setup.ActivityID
 	}
-	decoded, err := decodeChangeFeedItems[T](page)
+	p.converting = true
+	defer func() { p.converting = false }()
+	release()
+	release = nil
+	decoded, err := func() (ChangeFeedResponse[T], error) {
+		p.mu.Unlock()
+		defer p.mu.Lock()
+		return decodeChangeFeedItems[T](ctx, page)
+	}()
 	if err != nil {
 		p.done = true
+		if ctx.Err() != nil || errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+			p.finish()
+		}
 		return ChangeFeedResponse[T]{}, err
 	}
 	return decoded, nil
@@ -121,6 +141,9 @@ func (p *ChangeFeedPager[T]) ContinuationToken(ctx context.Context) (string, err
 		return "", err
 	}
 	defer release()
+	if p.converting {
+		return "", &Error{Code: CodeClientError, Message: "azcosmos: change feed page conversion is in progress"}
+	}
 	if p.cursor == nil {
 		return "", &Error{Code: CodeClientError, Message: "azcosmos: checkpoint requires an open change feed pager"}
 	}

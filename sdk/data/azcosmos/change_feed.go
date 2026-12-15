@@ -5,6 +5,7 @@ package azcosmos
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -142,12 +143,15 @@ func isChangeFeedEnvelope(fields map[string]json.RawMessage) bool {
 	return true
 }
 
-func decodeChangeFeedItems[T any](page changeFeedPage) (ChangeFeedResponse[T], error) {
+func decodeChangeFeedItems[T any](ctx context.Context, page changeFeedPage) (ChangeFeedResponse[T], error) {
 	result := ChangeFeedResponse[T]{Response: page.Response, ETag: page.ETag, SessionToken: page.SessionToken}
 	if page.Items != nil {
 		result.Items = make([]ChangeFeedItem[T], len(page.Items))
 	}
 	for i, raw := range page.Items {
+		if err := ctx.Err(); err != nil {
+			return ChangeFeedResponse[T]{}, changeFeedCancelled(page, err)
+		}
 		item, err := decodeChangeFeedItem[T](raw)
 		if err != nil {
 			failure := changeFeedResponseError(page, err)
@@ -156,7 +160,17 @@ func decodeChangeFeedItems[T any](page changeFeedPage) (ChangeFeedResponse[T], e
 		}
 		result.Items[i] = item
 	}
+	if err := ctx.Err(); err != nil {
+		return ChangeFeedResponse[T]{}, changeFeedCancelled(page, err)
+	}
 	return result, nil
+}
+
+func changeFeedCancelled(page changeFeedPage, cause error) *Error {
+	failure := changeFeedResponseError(page, cause)
+	failure.Code = CodeOperationCancelled
+	failure.Message = "decoding change feed page"
+	return failure
 }
 
 type changeFeedRequest struct {

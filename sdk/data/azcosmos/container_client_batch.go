@@ -36,9 +36,10 @@ type TransactionalBatchOptions struct {
 // Errors can contain setup metadata even when the batch itself was never submitted.
 // Item bodies must match the batch's partition key; the driver/service validates their fields.
 //
-// A received response can contain non-2xx operation statuses without an execution error. Inspect
-// [TransactionalBatchResponse.OperationResults]; HTTP 207 or a conditional read's HTTP 304 is not
-// interpreted as a commitment or rollback verdict. Native admission, execution, and decoding failures
+// A received response can contain non-2xx operation statuses without an execution error. Use
+// [TransactionalBatchResponse.Success] to tell commit from rollback; the outer HTTP 207 is not a
+// rollback verdict because a committed batch with a conditional read's HTTP 304 also reports it.
+// Native admission, execution, and decoding failures
 // return the zero response and an error; a decoding or transport error is not proof that writes did
 // not commit. Error metadata includes the native body and status when available.
 //

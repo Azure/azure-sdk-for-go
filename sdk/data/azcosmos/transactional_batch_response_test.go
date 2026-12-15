@@ -70,6 +70,7 @@ func TestTransactionalBatchResponsePreservesFailureResults(t *testing.T) {
 		require.Equal(t, http.StatusMultiStatus, response.StatusCode)
 		require.Len(t, response.OperationResults, 3)
 		require.Equal(t, failure.status, response.OperationResults[1].StatusCode)
+		require.False(t, response.Success, "a non-424 failure means the batch rolled back")
 	}
 }
 
@@ -79,22 +80,25 @@ func TestTransactionalBatchResponsePreservesRawOutcomes(t *testing.T) {
 		status   int
 		body     string
 		statuses []int
+		success  bool
 	}{
-		{"conditional read", 207, `[{"statusCode":304}]`, []int{304}},
-		{"conditional read with write", 207, `[{"statusCode":201},{"statusCode":304}]`, []int{201, 304}},
-		{"OK with conditional read", 200, `[{"statusCode":304}]`, []int{304}},
-		{"OK with failed operation", 200, `[{"statusCode":404}]`, []int{404}},
-		{"multi-status with created item", 207, `[{"statusCode":201}]`, []int{201}},
-		{"only dependency failures", 207, `[{"statusCode":424}]`, []int{424}},
-		{"multiple failures", 207, `[{"statusCode":404},{"statusCode":412}]`, []int{404, 412}},
-		{"other native completion status", 201, `[{"statusCode":201}]`, []int{201}},
-		{"unknown operation status", 207, `[{"statusCode":65535}]`, []int{65535}},
+		{"conditional read", 207, `[{"statusCode":304}]`, []int{304}, true},
+		{"conditional read with write", 207, `[{"statusCode":201},{"statusCode":304}]`, []int{201, 304}, true},
+		{"OK with conditional read", 200, `[{"statusCode":304}]`, []int{304}, true},
+		{"OK with failed operation", 200, `[{"statusCode":404}]`, []int{404}, false},
+		{"multi-status with created item", 207, `[{"statusCode":201}]`, []int{201}, true},
+		{"only dependency failures", 207, `[{"statusCode":424}]`, []int{424}, false},
+		{"multiple failures", 207, `[{"statusCode":404},{"statusCode":412}]`, []int{404, 412}, false},
+		{"other native completion status", 201, `[{"statusCode":201}]`, []int{201}, true},
+		{"unknown operation status", 207, `[{"statusCode":65535}]`, []int{65535}, false},
+		{"redirect status", 207, `[{"statusCode":201},{"statusCode":301}]`, []int{201, 301}, false},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			response, err := decodeTransactionalBatchResponse(ItemResponse{Response: Response{StatusCode: test.status}},
 				[]byte(test.body), 0, true, len(test.statuses))
-			require.NoError(t, err, "native statuses are preserved without deriving a transaction verdict")
+			require.NoError(t, err, "native statuses are preserved")
 			require.Equal(t, test.status, response.StatusCode)
+			require.Equal(t, test.success, response.Success, "Success derives from operation statuses, not the outer status")
 			require.Equal(t, test.body, string(response.Body))
 			require.Len(t, response.OperationResults, len(test.statuses))
 			for i, status := range test.statuses {

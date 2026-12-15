@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"net/http"
 	"time"
 	"unicode/utf8"
 
@@ -15,9 +16,15 @@ import (
 )
 
 // TransactionalBatchResponse contains native completion metadata and ordered operation results.
-// It preserves reported statuses without inferring whether the transaction committed or rolled back.
 type TransactionalBatchResponse struct {
 	Response
+
+	// Success reports whether the batch committed. It is true when every operation result has a
+	// 2xx status or HTTP 304 (a not-modified conditional read, which does not abort the batch).
+	// Do not use StatusCode as the verdict: the service reports HTTP 207 for a committed batch
+	// that contains a 304 read. When Success is false, the batch was rolled back; the first
+	// result whose status is not HTTP 424 (failed dependency) is the operation that caused it.
+	Success bool
 
 	// SessionToken is the session token reported for the batch.
 	SessionToken SessionToken
@@ -33,7 +40,7 @@ type TransactionalBatchResponse struct {
 
 	// OperationResults has exactly one result per submitted operation, in the same order.
 	// A received response can contain non-2xx operation statuses, including HTTP 304.
-	// Neither the outer status nor individual statuses alone are a commitment verdict.
+	// Use Success for the commitment verdict.
 	OperationResults []TransactionalBatchResult
 }
 
@@ -95,7 +102,7 @@ func decodeTransactionalBatchResponse(response ItemResponse, body []byte, retryA
 	result := TransactionalBatchResponse{
 		Response: response.Response, SessionToken: response.SessionToken, ETag: response.ETag,
 		RetryAfter: retryAfter, Body: append([]byte(nil), body...),
-		OperationResults: make([]TransactionalBatchResult, len(encoded)),
+		OperationResults: make([]TransactionalBatchResult, len(encoded)), Success: true,
 	}
 	for i, operation := range encoded {
 		if operation.StatusCode == nil || *operation.StatusCode <= 0 || *operation.StatusCode > math.MaxUint16 {
@@ -115,6 +122,9 @@ func decodeTransactionalBatchResponse(response ItemResponse, body []byte, retryA
 			StatusCode: *operation.StatusCode, SubStatus: subStatus, RequestCharge: operation.RequestCharge,
 			ResourceBody: append([]byte(nil), operation.ResourceBody...), ETag: operation.ETag,
 			RetryAfter: time.Duration(operation.RetryAfterMilliseconds) * time.Millisecond,
+		}
+		if status := *operation.StatusCode; (status < 200 || status >= 300) && status != http.StatusNotModified {
+			result.Success = false
 		}
 	}
 	return result, nil

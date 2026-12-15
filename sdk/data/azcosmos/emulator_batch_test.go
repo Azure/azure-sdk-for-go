@@ -38,6 +38,7 @@ func TestEmulatorTransactionalBatchCommitsAllFiveOperations(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, response.StatusCode)
+	require.True(t, response.Success)
 	require.Len(t, response.OperationResults, 5)
 	require.Equal(t, []int{201, 200, 201, 200, 204}, []int{
 		response.OperationResults[0].StatusCode, response.OperationResults[1].StatusCode,
@@ -92,6 +93,7 @@ func TestEmulatorTransactionalBatchReadIfNoneMatch(t *testing.T) {
 			})
 			require.NoError(t, err)
 			require.Len(t, response.OperationResults, 1)
+			require.True(t, response.Success, "a not-modified read does not abort the batch")
 			result := response.OperationResults[0]
 			require.Equal(t, test.status, result.StatusCode)
 			require.Equal(t, original.ETag, result.ETag)
@@ -107,6 +109,34 @@ func TestEmulatorTransactionalBatchReadIfNoneMatch(t *testing.T) {
 			require.Equal(t, original.ETag, persisted.ETag, "the conditional batch read must not modify the item")
 		})
 	}
+}
+
+func TestEmulatorTransactionalBatchNotModifiedReadCommitsWrite(t *testing.T) {
+	container := emulatorContainer(t)
+	id := uniqueItemID(t)
+	created := id + "-created"
+	key := NewPartitionKeyString(id)
+	trackEmulatorItem(t, container, key, id)
+	trackEmulatorItem(t, container, key, created)
+	item := func(itemID string) json.RawMessage {
+		body, err := json.Marshal(map[string]any{"id": itemID, "pk": id})
+		require.NoError(t, err)
+		return body
+	}
+	original, err := container.CreateItem(t.Context(), key, id, item(id), nil)
+	require.NoError(t, err)
+	etag := original.ETag
+	batch := NewTransactionalBatch(key)
+	require.NoError(t, batch.CreateItem(item(created), nil))
+	require.NoError(t, batch.ReadItem(id, &TransactionalBatchReadItemOptions{IfNoneMatchETag: &etag}))
+	response, err := container.ExecuteTransactionalBatch(t.Context(), batch, &TransactionalBatchOptions{SessionToken: original.SessionToken})
+	require.NoError(t, err)
+	require.Equal(t, http.StatusMultiStatus, response.StatusCode, "the service reports 207 for a committed batch with a 304 read")
+	require.Equal(t, []int{http.StatusCreated, http.StatusNotModified},
+		[]int{response.OperationResults[0].StatusCode, response.OperationResults[1].StatusCode})
+	require.True(t, response.Success)
+	_, err = container.ReadItem(t.Context(), key, created, &ReadItemOptions{SessionToken: response.SessionToken})
+	require.NoError(t, err, "the write must be committed")
 }
 
 func TestEmulatorTransactionalBatchRollbackPreservesPersistedState(t *testing.T) {
@@ -143,6 +173,7 @@ func TestEmulatorTransactionalBatchRollbackPreservesPersistedState(t *testing.T)
 			response, err := container.ExecuteTransactionalBatch(t.Context(), batch, nil)
 			require.NoError(t, err, "a received rollback is a transaction result, not an execution error")
 			require.Equal(t, http.StatusMultiStatus, response.StatusCode)
+			require.False(t, response.Success)
 			require.Len(t, response.OperationResults, 3)
 			require.Equal(t, 424, response.OperationResults[0].StatusCode)
 			require.Equal(t, status, response.OperationResults[1].StatusCode)

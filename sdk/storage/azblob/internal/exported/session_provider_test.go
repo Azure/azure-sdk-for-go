@@ -202,7 +202,8 @@ func TestProviderIsRequestEligibleOnlyForGetBlob(t *testing.T) {
 		{"CopyBlob", http.MethodPut, blob, map[string]string{"x-ms-copy-source": "https://src/c/b"}, false},
 
 		// structured message, under its canonical or wire-cased key
-		{"StructuredMessage", http.MethodGet, blob, map[string]string{"X-Ms-Structured-Body": "XSM/1.0; properties=crc64"}, false},
+		{"StructuredMessage", http.MethodGet, blob, map[string]string{"X-Ms-Structured-Body": "XSM/1.0; properties=crc64"}, true},
+		{"StructuredMessageSubResource", http.MethodGet, blob + "?comp=tags", map[string]string{"X-Ms-Structured-Body": "XSM/1.0; properties=crc64"}, false},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -220,7 +221,7 @@ func TestProviderIsRequestEligibleOnlyForGetBlob(t *testing.T) {
 		req, err := http.NewRequest(http.MethodGet, blob, nil)
 		require.NoError(t, err)
 		req.Header["x-ms-structured-body"] = []string{"XSM/1.0; properties=crc64"}
-		require.False(t, p.isRequestEligible(req))
+		require.True(t, p.isRequestEligible(req))
 	})
 	t.Run("NilRequest", func(t *testing.T) {
 		require.False(t, p.isRequestEligible(nil))

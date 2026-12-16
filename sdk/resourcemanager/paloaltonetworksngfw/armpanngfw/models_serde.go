@@ -3865,15 +3865,15 @@ func (r *RulestackProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type ScmLinkCodeRequest.
-func (s ScmLinkCodeRequest) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type SCMLinkCodeRequest.
+func (s SCMLinkCodeRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "scmLinkCode", s.ScmLinkCode)
+	populate(objectMap, "scmLinkCode", s.SCMLinkCode)
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type ScmLinkCodeRequest.
-func (s *ScmLinkCodeRequest) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type SCMLinkCodeRequest.
+func (s *SCMLinkCodeRequest) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", s, err.Error())
@@ -3882,7 +3882,7 @@ func (s *ScmLinkCodeRequest) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "scmLinkCode":
-			err = unpopulate(val, "ScmLinkCode", &s.ScmLinkCode)
+			err = unpopulate(val, "SCMLinkCode", &s.SCMLinkCode)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -4087,7 +4087,7 @@ func (s *StorageAccount) UnmarshalJSON(data []byte) error {
 func (s StrataCloudManagerConfig) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "cloudManagerName", s.CloudManagerName)
-	populate(objectMap, "scmLinkCode", s.ScmLinkCode)
+	populate(objectMap, "scmLinkCode", s.SCMLinkCode)
 	return json.Marshal(objectMap)
 }
 
@@ -4104,7 +4104,7 @@ func (s *StrataCloudManagerConfig) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "CloudManagerName", &s.CloudManagerName)
 			delete(rawMsg, key)
 		case "scmLinkCode":
-			err = unpopulate(val, "ScmLinkCode", &s.ScmLinkCode)
+			err = unpopulate(val, "SCMLinkCode", &s.SCMLinkCode)
 			delete(rawMsg, key)
 		}
 		if err != nil {

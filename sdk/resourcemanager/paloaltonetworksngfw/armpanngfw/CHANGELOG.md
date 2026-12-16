@@ -17,18 +17,18 @@
 - New function `*MarketplaceOffersClient.Get(ctx context.Context, offerName string, options *MarketplaceOffersClientGetOptions) (MarketplaceOffersClientGetResponse, error)`
 - New function `*MarketplaceOffersClient.NewListBySubscriptionPager(options *MarketplaceOffersClientListBySubscriptionOptions) *runtime.Pager[MarketplaceOffersClientListBySubscriptionResponse]`
 - New function `NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*PaloAltoNetworksCloudngfwOperationsOperationGroupClient, error)`
-- New function `*PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager(ctx context.Context, body ScmLinkCodeRequest, options *PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse, error)`
+- New function `*PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager(ctx context.Context, body SCMLinkCodeRequest, options *PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse, error)`
 - New struct `MarketplaceOffersResult`
 - New struct `MarketplacePlanInfo`
 - New struct `OfferPlanGroup`
 - New struct `OfferPlanGroupProperties`
-- New struct `ScmLinkCodeRequest`
+- New struct `SCMLinkCodeRequest`
 - New struct `StrataCloudManagerInstance`
 - New field `FirewallMode`, `SessionDrainTimeoutInMinutes` in struct `FirewallDeploymentProperties`
 - New field `IdleTimeoutInMinutes`, `LoadDistribution`, `TCPReset` in struct `FrontendSetting`
 - New field `OutboundIdleTimeoutInMinutes`, `OutboundTCPReset` in struct `NetworkProfile`
 - New field `ProductSerialNumberStatus` in struct `PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse`
-- New field `ScmLinkCode` in struct `StrataCloudManagerConfig`
+- New field `SCMLinkCode` in struct `StrataCloudManagerConfig`
 
 
 ## 2.1.0-beta.1 (2026-12-15)

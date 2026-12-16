@@ -1563,10 +1563,10 @@ type RulestackProperties struct {
 	ProvisioningState *ProvisioningState
 }
 
-// ScmLinkCodeRequest - The Strata Cloud Manager link code to resolve.
-type ScmLinkCodeRequest struct {
+// SCMLinkCodeRequest - The Strata Cloud Manager link code to resolve.
+type SCMLinkCodeRequest struct {
 	// REQUIRED; The Strata Cloud Manager link code supplied by the customer.
-	ScmLinkCode *string
+	SCMLinkCode *string
 }
 
 // SecurityServices - security services
@@ -1648,7 +1648,7 @@ type StrataCloudManagerConfig struct {
 
 	// The Strata Cloud Manager link code supplied by the customer and validated through the
 	// resolveStrataCloudManager provider action.
-	ScmLinkCode *string
+	SCMLinkCode *string
 }
 
 // StrataCloudManagerInfo - Strata Cloud Manager Info

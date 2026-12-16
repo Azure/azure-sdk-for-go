@@ -21,7 +21,7 @@ import (
 type PaloAltoNetworksCloudngfwOperationsOperationGroupServer struct {
 	// ResolveStrataCloudManager is the fake for method PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager
 	// HTTP status codes to indicate success: http.StatusOK
-	ResolveStrataCloudManager func(ctx context.Context, body armpanngfw.ScmLinkCodeRequest, options *armpanngfw.PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (resp azfake.Responder[armpanngfw.PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse], errResp azfake.ErrorResponder)
+	ResolveStrataCloudManager func(ctx context.Context, body armpanngfw.SCMLinkCodeRequest, options *armpanngfw.PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (resp azfake.Responder[armpanngfw.PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse], errResp azfake.ErrorResponder)
 }
 
 // NewPaloAltoNetworksCloudngfwOperationsOperationGroupServerTransport creates a new instance of PaloAltoNetworksCloudngfwOperationsOperationGroupServerTransport with the provided implementation.
@@ -86,7 +86,7 @@ func (p *PaloAltoNetworksCloudngfwOperationsOperationGroupServerTransport) dispa
 	if len(matches) < 2 {
 		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 	}
-	body, err := server.UnmarshalRequestAsJSON[armpanngfw.ScmLinkCodeRequest](req)
+	body, err := server.UnmarshalRequestAsJSON[armpanngfw.SCMLinkCodeRequest](req)
 	if err != nil {
 		return nil, err
 	}

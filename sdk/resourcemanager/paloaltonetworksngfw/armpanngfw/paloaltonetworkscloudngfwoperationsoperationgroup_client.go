@@ -52,7 +52,7 @@ func NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient(subscriptionID s
 //   - body - The request body
 //   - options - PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions contains the optional
 //     parameters for the PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager method.
-func (client *PaloAltoNetworksCloudngfwOperationsOperationGroupClient) ResolveStrataCloudManager(ctx context.Context, body ScmLinkCodeRequest, options *PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse, error) {
+func (client *PaloAltoNetworksCloudngfwOperationsOperationGroupClient) ResolveStrataCloudManager(ctx context.Context, body SCMLinkCodeRequest, options *PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse, error) {
 	var err error
 	const operationName = "PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
@@ -71,7 +71,7 @@ func (client *PaloAltoNetworksCloudngfwOperationsOperationGroupClient) ResolveSt
 }
 
 // resolveStrataCloudManagerCreateRequest creates the ResolveStrataCloudManager request.
-func (client *PaloAltoNetworksCloudngfwOperationsOperationGroupClient) resolveStrataCloudManagerCreateRequest(ctx context.Context, body ScmLinkCodeRequest, _ *PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (*policy.Request, error) {
+func (client *PaloAltoNetworksCloudngfwOperationsOperationGroupClient) resolveStrataCloudManagerCreateRequest(ctx context.Context, body SCMLinkCodeRequest, _ *PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/providers/PaloAltoNetworks.Cloudngfw/resolveStrataCloudManager"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")

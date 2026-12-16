@@ -23,8 +23,8 @@ func ExamplePaloAltoNetworksCloudngfwOperationsOperationGroupClient_ResolveStrat
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient().ResolveStrataCloudManager(ctx, armpanngfw.ScmLinkCodeRequest{
-		ScmLinkCode: to.Ptr("A1B2C3D4E5F6"),
+	res, err := clientFactory.NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient().ResolveStrataCloudManager(ctx, armpanngfw.SCMLinkCodeRequest{
+		SCMLinkCode: to.Ptr("A1B2C3D4E5F6"),
 	}, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
@@ -50,8 +50,8 @@ func ExamplePaloAltoNetworksCloudngfwOperationsOperationGroupClient_ResolveStrat
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient().ResolveStrataCloudManager(ctx, armpanngfw.ScmLinkCodeRequest{
-		ScmLinkCode: to.Ptr("A1B2C3D4E5F6"),
+	res, err := clientFactory.NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient().ResolveStrataCloudManager(ctx, armpanngfw.SCMLinkCodeRequest{
+		SCMLinkCode: to.Ptr("A1B2C3D4E5F6"),
 	}, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)

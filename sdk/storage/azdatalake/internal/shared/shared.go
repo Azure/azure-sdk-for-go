@@ -62,9 +62,18 @@ type ParsedConnectionString struct {
 	AccountKey  string
 }
 
+// GetURLs returns the blob and dfs endpoint forms of url. Only the host is changed,
+// so a path that contains ".blob." or ".dfs." is left as is.
 func GetURLs(url string) (string, string) {
-	blobURL := strings.Replace(url, ".dfs.", ".blob.", 1)
-	dfsURL := strings.Replace(url, ".blob.", ".dfs.", 1)
+	hostEnd := len(url)
+	if i := strings.Index(url, "://"); i >= 0 {
+		if j := strings.IndexAny(url[i+3:], "/?#"); j >= 0 {
+			hostEnd = i + 3 + j
+		}
+	}
+	host, rest := url[:hostEnd], url[hostEnd:]
+	blobURL := strings.Replace(host, ".dfs.", ".blob.", 1) + rest
+	dfsURL := strings.Replace(host, ".blob.", ".dfs.", 1) + rest
 	return blobURL, dfsURL
 }
 

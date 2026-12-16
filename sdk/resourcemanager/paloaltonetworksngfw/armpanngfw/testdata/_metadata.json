@@ -1,14 +1,13 @@
 {
   "apiVersions": {
-    "PaloAltoNetworks.Cloudngfw": "2026-11-27-preview"
+    "PaloAltoNetworks.Cloudngfw": "2026-09-25-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "PaloAltoNetworks.Cloudngfw",
-      "apiVersion": "2026-11-27-preview",
+      "apiVersion": "2026-09-25-preview",
       "resourceTypes": [
         "firewalls",
-        "firewalls/aiGatewayLogSettings",
         "firewalls/customCaptureConfigurations",
         "firewalls/logIngestionSettings",
         "firewalls/metrics",

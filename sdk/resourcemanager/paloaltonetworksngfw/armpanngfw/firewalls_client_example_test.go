@@ -12,216 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_CreateOrUpdate_AiGateway.json
-func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateAiGateway() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("00000000-0000-0000-0000-000000000001", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewFirewallsClient().BeginCreateOrUpdate(ctx, "example-rg", "firewall1", armpanngfw.FirewallResource{
-		Location: to.Ptr("eastus"),
-		Identity: &armpanngfw.AzureResourceManagerManagedIdentityProperties{
-			Type: to.Ptr(armpanngfw.ManagedIdentityTypeUserAssigned),
-			UserAssignedIdentities: map[string]*armpanngfw.AzureResourceManagerUserAssignedIdentity{
-				"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/firewall-identity": {},
-			},
-		},
-		Properties: &armpanngfw.FirewallDeploymentProperties{
-			DNSSettings: &armpanngfw.DNSSettings{},
-			NetworkProfile: &armpanngfw.NetworkProfile{
-				NetworkType:     to.Ptr(armpanngfw.NetworkTypeVNET),
-				EnableEgressNat: to.Ptr(armpanngfw.EgressNatENABLED),
-				PublicIPs: []*armpanngfw.IPAddress{
-					{
-						ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/firewall-ip"),
-					},
-				},
-			},
-			MarketplaceDetails: &armpanngfw.MarketplaceDetails{
-				OfferID:     to.Ptr("example-offer"),
-				PublisherID: to.Ptr("example-publisher"),
-			},
-			PlanData: &armpanngfw.PlanData{
-				BillingCycle: to.Ptr(armpanngfw.BillingCycleMONTHLY),
-				PlanID:       to.Ptr("example-airsm-plan"),
-			},
-			AigwConfig: &armpanngfw.AiGatewayConfig{
-				Name:       to.Ptr("gateway1"),
-				FqdnPrefix: to.Ptr("gateway1"),
-				PublicIP: &armpanngfw.IPAddress{
-					ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/gateway-ip"),
-				},
-			},
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.FirewallsClientCreateOrUpdateResponse{
-	// 	FirewallResource: armpanngfw.FirewallResource{
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/PaloAltoNetworks.Cloudngfw/firewalls/firewall1"),
-	// 		Name: to.Ptr("firewall1"),
-	// 		Type: to.Ptr("PaloAltoNetworks.Cloudngfw/firewalls"),
-	// 		Location: to.Ptr("eastus"),
-	// 		Properties: &armpanngfw.FirewallDeploymentProperties{
-	// 			FirewallMode: to.Ptr(armpanngfw.FirewallModeAIRSM),
-	// 			DNSSettings: &armpanngfw.DNSSettings{
-	// 			},
-	// 			NetworkProfile: &armpanngfw.NetworkProfile{
-	// 				NetworkType: to.Ptr(armpanngfw.NetworkTypeVNET),
-	// 				EnableEgressNat: to.Ptr(armpanngfw.EgressNatENABLED),
-	// 				PublicIPs: []*armpanngfw.IPAddress{
-	// 					{
-	// 						ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/firewall-ip"),
-	// 					},
-	// 				},
-	// 			},
-	// 			MarketplaceDetails: &armpanngfw.MarketplaceDetails{
-	// 				OfferID: to.Ptr("example-offer"),
-	// 				PublisherID: to.Ptr("example-publisher"),
-	// 			},
-	// 			PlanData: &armpanngfw.PlanData{
-	// 				BillingCycle: to.Ptr(armpanngfw.BillingCycleMONTHLY),
-	// 				PlanID: to.Ptr("example-airsm-plan"),
-	// 			},
-	// 			AigwConfig: &armpanngfw.AiGatewayConfig{
-	// 				Name: to.Ptr("gateway1"),
-	// 				FqdnPrefix: to.Ptr("gateway1"),
-	// 				PublicIP: &armpanngfw.IPAddress{
-	// 					ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/gateway-ip"),
-	// 				},
-	// 				Port: to.Ptr[int32](8787),
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-11-27-preview/Firewalls_CreateOrUpdate_AiGateway_Update.json
-func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateAiGatewayUpdate() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("00000000-0000-0000-0000-000000000001", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewFirewallsClient().BeginCreateOrUpdate(ctx, "example-rg", "firewall1", armpanngfw.FirewallResource{
-		Location: to.Ptr("eastus"),
-		Tags: map[string]*string{
-			"environment": to.Ptr("production"),
-		},
-		Identity: &armpanngfw.AzureResourceManagerManagedIdentityProperties{
-			Type: to.Ptr(armpanngfw.ManagedIdentityTypeUserAssigned),
-			UserAssignedIdentities: map[string]*armpanngfw.AzureResourceManagerUserAssignedIdentity{
-				"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/firewall-identity": {},
-			},
-		},
-		Properties: &armpanngfw.FirewallDeploymentProperties{
-			DNSSettings: &armpanngfw.DNSSettings{},
-			NetworkProfile: &armpanngfw.NetworkProfile{
-				NetworkType:     to.Ptr(armpanngfw.NetworkTypeVNET),
-				EnableEgressNat: to.Ptr(armpanngfw.EgressNatENABLED),
-				PublicIPs: []*armpanngfw.IPAddress{
-					{
-						ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/firewall-ip"),
-					},
-				},
-			},
-			MarketplaceDetails: &armpanngfw.MarketplaceDetails{
-				OfferID:     to.Ptr("example-offer"),
-				PublisherID: to.Ptr("example-publisher"),
-			},
-			PlanData: &armpanngfw.PlanData{
-				BillingCycle: to.Ptr(armpanngfw.BillingCycleMONTHLY),
-				PlanID:       to.Ptr("example-airsm-plan"),
-			},
-			AigwConfig: &armpanngfw.AiGatewayConfig{
-				Name:       to.Ptr("gateway1"),
-				FqdnPrefix: to.Ptr("gateway1"),
-				PublicIP: &armpanngfw.IPAddress{
-					ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/gateway-ip"),
-				},
-				Port: to.Ptr[int32](8788),
-			},
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.FirewallsClientCreateOrUpdateResponse{
-	// 	FirewallResource: armpanngfw.FirewallResource{
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/PaloAltoNetworks.Cloudngfw/firewalls/firewall1"),
-	// 		Name: to.Ptr("firewall1"),
-	// 		Type: to.Ptr("PaloAltoNetworks.Cloudngfw/firewalls"),
-	// 		Location: to.Ptr("eastus"),
-	// 		Tags: map[string]*string{
-	// 			"environment": to.Ptr("production"),
-	// 		},
-	// 		Identity: &armpanngfw.AzureResourceManagerManagedIdentityProperties{
-	// 			Type: to.Ptr(armpanngfw.ManagedIdentityTypeUserAssigned),
-	// 			UserAssignedIdentities: map[string]*armpanngfw.AzureResourceManagerUserAssignedIdentity{
-	// 				"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/firewall-identity": &armpanngfw.AzureResourceManagerUserAssignedIdentity{
-	// 				},
-	// 			},
-	// 		},
-	// 		Properties: &armpanngfw.FirewallDeploymentProperties{
-	// 			FirewallMode: to.Ptr(armpanngfw.FirewallModeAIRSM),
-	// 			ProvisioningState: to.Ptr(armpanngfw.ProvisioningStateSucceeded),
-	// 			DNSSettings: &armpanngfw.DNSSettings{
-	// 			},
-	// 			NetworkProfile: &armpanngfw.NetworkProfile{
-	// 				NetworkType: to.Ptr(armpanngfw.NetworkTypeVNET),
-	// 				EnableEgressNat: to.Ptr(armpanngfw.EgressNatENABLED),
-	// 				PublicIPs: []*armpanngfw.IPAddress{
-	// 					{
-	// 						ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/firewall-ip"),
-	// 					},
-	// 				},
-	// 			},
-	// 			MarketplaceDetails: &armpanngfw.MarketplaceDetails{
-	// 				OfferID: to.Ptr("example-offer"),
-	// 				PublisherID: to.Ptr("example-publisher"),
-	// 			},
-	// 			PlanData: &armpanngfw.PlanData{
-	// 				BillingCycle: to.Ptr(armpanngfw.BillingCycleMONTHLY),
-	// 				PlanID: to.Ptr("example-airsm-plan"),
-	// 			},
-	// 			AigwConfig: &armpanngfw.AiGatewayConfig{
-	// 				Name: to.Ptr("gateway1"),
-	// 				FqdnPrefix: to.Ptr("gateway1"),
-	// 				PublicIP: &armpanngfw.IPAddress{
-	// 					ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/gateway-ip"),
-	// 				},
-	// 				Port: to.Ptr[int32](8788),
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-11-27-preview/Firewalls_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -537,7 +328,7 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSe
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_CreateOrUpdate_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_CreateOrUpdate_MinimumSet_Gen.json
 func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -612,7 +403,7 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMinimumSe
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Delete_MaximumSet_Gen.json
 func ExampleFirewallsClient_BeginDelete_firewallsDeleteMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -638,7 +429,7 @@ func ExampleFirewallsClient_BeginDelete_firewallsDeleteMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_Delete_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Delete_MinimumSet_Gen.json
 func ExampleFirewallsClient_BeginDelete_firewallsDeleteMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -664,65 +455,7 @@ func ExampleFirewallsClient_BeginDelete_firewallsDeleteMinimumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_Get_AiGateway.json
-func ExampleFirewallsClient_Get_firewallsGetAiGateway() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("00000000-0000-0000-0000-000000000001", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewFirewallsClient().Get(ctx, "example-rg", "firewall1", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.FirewallsClientGetResponse{
-	// 	FirewallResource: armpanngfw.FirewallResource{
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/PaloAltoNetworks.Cloudngfw/firewalls/firewall1"),
-	// 		Name: to.Ptr("firewall1"),
-	// 		Type: to.Ptr("PaloAltoNetworks.Cloudngfw/firewalls"),
-	// 		Location: to.Ptr("eastus"),
-	// 		Properties: &armpanngfw.FirewallDeploymentProperties{
-	// 			FirewallMode: to.Ptr(armpanngfw.FirewallModeAIRSM),
-	// 			DNSSettings: &armpanngfw.DNSSettings{
-	// 			},
-	// 			NetworkProfile: &armpanngfw.NetworkProfile{
-	// 				NetworkType: to.Ptr(armpanngfw.NetworkTypeVNET),
-	// 				EnableEgressNat: to.Ptr(armpanngfw.EgressNatENABLED),
-	// 				PublicIPs: []*armpanngfw.IPAddress{
-	// 					{
-	// 						ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/firewall-ip"),
-	// 					},
-	// 				},
-	// 			},
-	// 			MarketplaceDetails: &armpanngfw.MarketplaceDetails{
-	// 				OfferID: to.Ptr("example-offer"),
-	// 				PublisherID: to.Ptr("example-publisher"),
-	// 			},
-	// 			PlanData: &armpanngfw.PlanData{
-	// 				BillingCycle: to.Ptr(armpanngfw.BillingCycleMONTHLY),
-	// 				PlanID: to.Ptr("example-airsm-plan"),
-	// 			},
-	// 			AigwConfig: &armpanngfw.AiGatewayConfig{
-	// 				Name: to.Ptr("gateway1"),
-	// 				FqdnPrefix: to.Ptr("gateway1"),
-	// 				PublicIP: &armpanngfw.IPAddress{
-	// 					ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/example-rg/providers/Microsoft.Network/publicIPAddresses/gateway-ip"),
-	// 				},
-	// 				Port: to.Ptr[int32](8787),
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-11-27-preview/Firewalls_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Get_MaximumSet_Gen.json
 func ExampleFirewallsClient_Get_firewallsGetMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -901,7 +634,7 @@ func ExampleFirewallsClient_Get_firewallsGetMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_Get_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Get_MinimumSet_Gen.json
 func ExampleFirewallsClient_Get_firewallsGetMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -950,7 +683,7 @@ func ExampleFirewallsClient_Get_firewallsGetMinimumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_getGlobalRulestack_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getGlobalRulestack_MaximumSet_Gen.json
 func ExampleFirewallsClient_GetGlobalRulestack_firewallsGetGlobalRulestackMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -975,7 +708,7 @@ func ExampleFirewallsClient_GetGlobalRulestack_firewallsGetGlobalRulestackMaximu
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_getGlobalRulestack_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getGlobalRulestack_MinimumSet_Gen.json
 func ExampleFirewallsClient_GetGlobalRulestack_firewallsGetGlobalRulestackMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1000,7 +733,7 @@ func ExampleFirewallsClient_GetGlobalRulestack_firewallsGetGlobalRulestackMinimu
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_getLogProfile_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getLogProfile_MaximumSet_Gen.json
 func ExampleFirewallsClient_GetLogProfile_firewallsGetLogProfileMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1114,7 +847,7 @@ func ExampleFirewallsClient_GetLogProfile_firewallsGetLogProfileMaximumSetGen() 
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_getLogProfile_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getLogProfile_MinimumSet_Gen.json
 func ExampleFirewallsClient_GetLogProfile_firewallsGetLogProfileMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1138,7 +871,7 @@ func ExampleFirewallsClient_GetLogProfile_firewallsGetLogProfileMinimumSetGen() 
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_getSupportInfo_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getSupportInfo_MaximumSet_Gen.json
 func ExampleFirewallsClient_GetSupportInfo_firewallsGetSupportInfoMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1175,7 +908,7 @@ func ExampleFirewallsClient_GetSupportInfo_firewallsGetSupportInfoMaximumSetGen(
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_getSupportInfo_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getSupportInfo_MinimumSet_Gen.json
 func ExampleFirewallsClient_GetSupportInfo_firewallsGetSupportInfoMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1199,7 +932,7 @@ func ExampleFirewallsClient_GetSupportInfo_firewallsGetSupportInfoMinimumSetGen(
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_ListByResourceGroup_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_ListByResourceGroup_MaximumSet_Gen.json
 func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceGroupMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1223,7 +956,7 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armpanngfw.FirewallsClientListByResourceGroupResponse{
 		// 	FirewallResourceListResult: armpanngfw.FirewallResourceListResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/firewall-rg/providers/PaloAltoNetworks.Cloudngfw/firewalls?api-version=2026-11-27-preview&$skiptoken=xyz"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/firewall-rg/providers/PaloAltoNetworks.Cloudngfw/firewalls?api-version=2026-09-25-preview&$skiptoken=xyz"),
 		// 		Value: []*armpanngfw.FirewallResource{
 		// 			{
 		// 				Name: to.Ptr("aaaaaaaaaaaaa"),
@@ -1388,7 +1121,7 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_ListByResourceGroup_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_ListByResourceGroup_MinimumSet_Gen.json
 func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceGroupMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1446,7 +1179,7 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_ListBySubscription_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_ListBySubscription_MaximumSet_Gen.json
 func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscriptionMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1470,7 +1203,7 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armpanngfw.FirewallsClientListBySubscriptionResponse{
 		// 	FirewallResourceListResult: armpanngfw.FirewallResourceListResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/providers/PaloAltoNetworks.Cloudngfw/firewalls?api-version=2026-11-27-preview&$skiptoken=xyz"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/providers/PaloAltoNetworks.Cloudngfw/firewalls?api-version=2026-09-25-preview&$skiptoken=xyz"),
 		// 		Value: []*armpanngfw.FirewallResource{
 		// 			{
 		// 				Name: to.Ptr("aaaaaaaaaaaaa"),
@@ -1635,7 +1368,7 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_ListBySubscription_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_ListBySubscription_MinimumSet_Gen.json
 func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscriptionMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1693,7 +1426,7 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_saveLogProfile_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_saveLogProfile_MaximumSet_Gen.json
 func ExampleFirewallsClient_SaveLogProfile_firewallsSaveLogProfileMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1802,7 +1535,7 @@ func ExampleFirewallsClient_SaveLogProfile_firewallsSaveLogProfileMaximumSetGen(
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_saveLogProfile_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_saveLogProfile_MinimumSet_Gen.json
 func ExampleFirewallsClient_SaveLogProfile_firewallsSaveLogProfileMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1819,7 +1552,7 @@ func ExampleFirewallsClient_SaveLogProfile_firewallsSaveLogProfileMinimumSetGen(
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Update_MaximumSet_Gen.json
 func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2127,7 +1860,7 @@ func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/Firewalls_Update_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Update_MinimumSet_Gen.json
 func ExampleFirewallsClient_Update_firewallsUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

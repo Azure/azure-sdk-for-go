@@ -55,7 +55,7 @@ clientFactory, err := armpanngfw.NewClientFactory(<subscription ID>, cred, &opti
 A client groups a set of related APIs, providing access to its functionality. Create one or more clients to access the APIs you require using client factory.
 
 ```go
-client := clientFactory.NewAiGatewayLogSettingsResourcesClient()
+client := clientFactory.NewCertificateObjectLocalRulestackClient()
 ```
 
 ## Provide Feedback

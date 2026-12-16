@@ -4,30 +4,6 @@
 
 package armpanngfw
 
-// AiGatewayLogSettingsResourcesClientCreateOrUpdateOptions contains the optional parameters for the AiGatewayLogSettingsResourcesClient.CreateOrUpdate
-// method.
-type AiGatewayLogSettingsResourcesClientCreateOrUpdateOptions struct {
-	// placeholder for future optional parameters
-}
-
-// AiGatewayLogSettingsResourcesClientDeleteOptions contains the optional parameters for the AiGatewayLogSettingsResourcesClient.Delete
-// method.
-type AiGatewayLogSettingsResourcesClientDeleteOptions struct {
-	// placeholder for future optional parameters
-}
-
-// AiGatewayLogSettingsResourcesClientGetOptions contains the optional parameters for the AiGatewayLogSettingsResourcesClient.Get
-// method.
-type AiGatewayLogSettingsResourcesClientGetOptions struct {
-	// placeholder for future optional parameters
-}
-
-// AiGatewayLogSettingsResourcesClientListByFirewallOptions contains the optional parameters for the AiGatewayLogSettingsResourcesClient.NewListByFirewallPager
-// method.
-type AiGatewayLogSettingsResourcesClientListByFirewallOptions struct {
-	// placeholder for future optional parameters
-}
-
 // CertificateObjectGlobalRulestackClientBeginCreateOrUpdateOptions contains the optional parameters for the CertificateObjectGlobalRulestackClient.BeginCreateOrUpdate
 // method.
 type CertificateObjectGlobalRulestackClientBeginCreateOrUpdateOptions struct {

@@ -24,84 +24,6 @@ type AdvSecurityObjectModel struct {
 	Type *string
 }
 
-// AiGatewayConfig - AI Gateway configuration for an AIRSM firewall. If the port is omitted
-// from a create or replace request, the service uses its default.
-type AiGatewayConfig struct {
-	// REQUIRED; Prefix of the AI Gateway fully qualified domain name.
-	FqdnPrefix *string
-
-	// REQUIRED; AI Gateway name.
-	Name *string
-
-	// REQUIRED; Public IP address the AI Gateway is exposed on.
-	PublicIP *IPAddress
-
-	// Port the AI Gateway listens on.
-	Port *int32
-}
-
-// AiGatewayConfigUpdate - AI Gateway configuration properties to update.
-type AiGatewayConfigUpdate struct {
-	// Prefix of the AI Gateway fully qualified domain name.
-	FqdnPrefix *string
-
-	// AI Gateway name.
-	Name *string
-
-	// Port the AI Gateway listens on.
-	Port *int32
-
-	// Public IP address the AI Gateway is exposed on.
-	PublicIP *IPAddress
-}
-
-// AiGatewayLogSettingsProperties - AI Gateway log settings for an AIRSM firewall.
-type AiGatewayLogSettingsProperties struct {
-	// REQUIRED; Storage account destination for the logs.
-	StorageAccount *AiGatewayLogStorageAccount
-
-	// REQUIRED; Log destination type.
-	TargetType *AiGatewayLogTargetType
-}
-
-// AiGatewayLogSettingsResource - AI Gateway log settings on an AIRSM firewall (singleton — the name is always 'default').
-// The firewall must be in AIRSM mode and have a user-assigned managed identity. Synchronous child resource — create or update
-// waits for the partner to apply the settings; failures are returned as an error response.
-type AiGatewayLogSettingsResource struct {
-	// REQUIRED; The resource-specific properties for this resource.
-	Properties *AiGatewayLogSettingsProperties
-
-	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-	ID *string
-
-	// READ-ONLY; The name of the resource
-	Name *string
-
-	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
-	SystemData *SystemData
-
-	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-	Type *string
-}
-
-// AiGatewayLogSettingsResourceListResult - The response of a AiGatewayLogSettingsResource list operation.
-type AiGatewayLogSettingsResourceListResult struct {
-	// REQUIRED; The AiGatewayLogSettingsResource items on this page
-	Value []*AiGatewayLogSettingsResource
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// AiGatewayLogStorageAccount - Storage account destination for AI Gateway logs.
-type AiGatewayLogStorageAccount struct {
-	// REQUIRED; Resource ID of the storage account.
-	ArmID *string
-
-	// REQUIRED; Name of the blob container the logs are written to.
-	ContainerName *string
-}
-
 // AppSeenData - Data Type for App Seen
 type AppSeenData struct {
 	// REQUIRED; array of appSeen
@@ -442,9 +364,6 @@ type FirewallDeploymentProperties struct {
 	// REQUIRED; Billing plan information.
 	PlanData *PlanData
 
-	// AI Gateway configuration. Required when firewallMode is AIRSM; must be absent for CNGFW firewalls.
-	AigwConfig *AiGatewayConfig
-
 	// Associated Rulestack
 	AssociatedRulestack *RulestackDetails
 
@@ -533,9 +452,6 @@ type FirewallResourceUpdate struct {
 
 // FirewallResourceUpdateProperties - The updatable properties of the FirewallResource.
 type FirewallResourceUpdateProperties struct {
-	// AI Gateway configuration updates for an AIRSM firewall.
-	AigwConfig *AiGatewayConfigUpdate
-
 	// Associated Rulestack
 	AssociatedRulestack *RulestackDetails
 

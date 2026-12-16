@@ -19,7 +19,7 @@ import (
 // MarketplaceOffersClient contains the methods for the MarketplaceOffers group.
 // Don't use this type directly, use NewMarketplaceOffersClient() instead.
 //
-// Generated from API version 2026-11-27-preview
+// Generated from API version 2026-09-25-preview
 type MarketplaceOffersClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -82,7 +82,7 @@ func (client *MarketplaceOffersClient) getCreateRequest(ctx context.Context, off
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261127Preview)
+	reqQP.Set("api-version", version20260925Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -149,7 +149,7 @@ func (client *MarketplaceOffersClient) listBySubscriptionCreateRequest(ctx conte
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20261127Preview)
+		reqQP.Set("api-version", version20260925Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

@@ -15,9 +15,6 @@ import (
 
 // ServerFactory is a fake server for instances of the armpanngfw.ClientFactory type.
 type ServerFactory struct {
-	// AiGatewayLogSettingsResourcesServer contains the fakes for client AiGatewayLogSettingsResourcesClient
-	AiGatewayLogSettingsResourcesServer AiGatewayLogSettingsResourcesServer
-
 	// CertificateObjectGlobalRulestackServer contains the fakes for client CertificateObjectGlobalRulestackClient
 	CertificateObjectGlobalRulestackServer CertificateObjectGlobalRulestackServer
 
@@ -93,7 +90,6 @@ func NewServerFactoryTransport(srv *ServerFactory) *ServerFactoryTransport {
 type ServerFactoryTransport struct {
 	srv                                                       *ServerFactory
 	trMu                                                      sync.Mutex
-	trAiGatewayLogSettingsResourcesServer                     *AiGatewayLogSettingsResourcesServerTransport
 	trCertificateObjectGlobalRulestackServer                  *CertificateObjectGlobalRulestackServerTransport
 	trCertificateObjectLocalRulestackServer                   *CertificateObjectLocalRulestackServerTransport
 	trCustomCaptureConfigurationsFirewallResourcesServer      *CustomCaptureConfigurationsFirewallResourcesServerTransport
@@ -129,11 +125,6 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	var err error
 
 	switch client {
-	case "AiGatewayLogSettingsResourcesClient":
-		initServer(&s.trMu, &s.trAiGatewayLogSettingsResourcesServer, func() *AiGatewayLogSettingsResourcesServerTransport {
-			return NewAiGatewayLogSettingsResourcesServerTransport(&s.srv.AiGatewayLogSettingsResourcesServer)
-		})
-		resp, err = s.trAiGatewayLogSettingsResourcesServer.Do(req)
 	case "CertificateObjectGlobalRulestackClient":
 		initServer(&s.trMu, &s.trCertificateObjectGlobalRulestackServer, func() *CertificateObjectGlobalRulestackServerTransport {
 			return NewCertificateObjectGlobalRulestackServerTransport(&s.srv.CertificateObjectGlobalRulestackServer)

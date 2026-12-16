@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-27-preview/MarketplaceOffers_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/MarketplaceOffers_Get_MaximumSet_Gen.json
 func ExampleMarketplaceOffersClient_Get_marketplaceOffersGetMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -56,7 +56,7 @@ func ExampleMarketplaceOffersClient_Get_marketplaceOffersGetMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/MarketplaceOffers_Get_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/MarketplaceOffers_Get_MinimumSet_Gen.json
 func ExampleMarketplaceOffersClient_Get_marketplaceOffersGetMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -93,7 +93,7 @@ func ExampleMarketplaceOffersClient_Get_marketplaceOffersGetMinimumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/MarketplaceOffers_ListBySubscription_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/MarketplaceOffers_ListBySubscription_MaximumSet_Gen.json
 func ExampleMarketplaceOffersClient_NewListBySubscriptionPager_marketplaceOffersListBySubscriptionMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -147,7 +147,7 @@ func ExampleMarketplaceOffersClient_NewListBySubscriptionPager_marketplaceOffers
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/MarketplaceOffers_ListBySubscription_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/MarketplaceOffers_ListBySubscription_MinimumSet_Gen.json
 func ExampleMarketplaceOffersClient_NewListBySubscriptionPager_marketplaceOffersListBySubscriptionMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

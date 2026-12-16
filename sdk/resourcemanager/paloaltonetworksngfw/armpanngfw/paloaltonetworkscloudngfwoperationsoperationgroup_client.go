@@ -20,7 +20,7 @@ import (
 // group.
 // Don't use this type directly, use NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient() instead.
 //
-// Generated from API version 2026-11-27-preview
+// Generated from API version 2026-09-25-preview
 type PaloAltoNetworksCloudngfwOperationsOperationGroupClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -82,7 +82,7 @@ func (client *PaloAltoNetworksCloudngfwOperationsOperationGroupClient) resolveSt
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261127Preview)
+	reqQP.Set("api-version", version20260925Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

@@ -4,33 +4,6 @@
 
 package armpanngfw
 
-// AiGatewayLogSettingsResourcesClientCreateOrUpdateResponse contains the response from method AiGatewayLogSettingsResourcesClient.CreateOrUpdate.
-type AiGatewayLogSettingsResourcesClientCreateOrUpdateResponse struct {
-	// AI Gateway log settings on an AIRSM firewall (singleton — the name is always 'default'). The firewall must be in AIRSM
-	// mode and have a user-assigned managed identity. Synchronous child resource — create or update waits for the partner to
-	// apply the settings; failures are returned as an error response.
-	AiGatewayLogSettingsResource
-}
-
-// AiGatewayLogSettingsResourcesClientDeleteResponse contains the response from method AiGatewayLogSettingsResourcesClient.Delete.
-type AiGatewayLogSettingsResourcesClientDeleteResponse struct {
-	// placeholder for future response values
-}
-
-// AiGatewayLogSettingsResourcesClientGetResponse contains the response from method AiGatewayLogSettingsResourcesClient.Get.
-type AiGatewayLogSettingsResourcesClientGetResponse struct {
-	// AI Gateway log settings on an AIRSM firewall (singleton — the name is always 'default'). The firewall must be in AIRSM
-	// mode and have a user-assigned managed identity. Synchronous child resource — create or update waits for the partner to
-	// apply the settings; failures are returned as an error response.
-	AiGatewayLogSettingsResource
-}
-
-// AiGatewayLogSettingsResourcesClientListByFirewallResponse contains the response from method AiGatewayLogSettingsResourcesClient.NewListByFirewallPager.
-type AiGatewayLogSettingsResourcesClientListByFirewallResponse struct {
-	// The response of a AiGatewayLogSettingsResource list operation.
-	AiGatewayLogSettingsResourceListResult
-}
-
 // CertificateObjectGlobalRulestackClientCreateOrUpdateResponse contains the response from method CertificateObjectGlobalRulestackClient.BeginCreateOrUpdate.
 type CertificateObjectGlobalRulestackClientCreateOrUpdateResponse struct {
 	// GlobalRulestack Certificate Object

@@ -1,23 +1,16 @@
 # Release History
 
-## 3.0.0-beta.1 (2026-12-15)
+## 3.0.0-beta.1 (2026-12-16)
 ### Breaking Changes
 
 - Field `ProductSerialNumberStatus` of struct `PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse` has been removed
 
 ### Features Added
 
-- Package API version: PaloAltoNetworks.Cloudngfw to `2026-11-27-preview`.
-- New enum type `AiGatewayLogTargetType` with values `AiGatewayLogTargetTypeStorageAccount`
+- Package API version: PaloAltoNetworks.Cloudngfw to `2026-09-25-preview`.
 - New enum type `FirewallMode` with values `FirewallModeAIRSM`, `FirewallModeCNGFW`
 - New enum type `LoadDistribution` with values `LoadDistributionDefault`, `LoadDistributionSourceIP`
 - New enum type `TCPReset` with values `TCPResetDisabled`, `TCPResetEnabled`
-- New function `NewAiGatewayLogSettingsResourcesClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*AiGatewayLogSettingsResourcesClient, error)`
-- New function `*AiGatewayLogSettingsResourcesClient.CreateOrUpdate(ctx context.Context, resourceGroupName string, firewallName string, resource AiGatewayLogSettingsResource, options *AiGatewayLogSettingsResourcesClientCreateOrUpdateOptions) (AiGatewayLogSettingsResourcesClientCreateOrUpdateResponse, error)`
-- New function `*AiGatewayLogSettingsResourcesClient.Delete(ctx context.Context, resourceGroupName string, firewallName string, options *AiGatewayLogSettingsResourcesClientDeleteOptions) (AiGatewayLogSettingsResourcesClientDeleteResponse, error)`
-- New function `*AiGatewayLogSettingsResourcesClient.Get(ctx context.Context, resourceGroupName string, firewallName string, options *AiGatewayLogSettingsResourcesClientGetOptions) (AiGatewayLogSettingsResourcesClientGetResponse, error)`
-- New function `*AiGatewayLogSettingsResourcesClient.NewListByFirewallPager(resourceGroupName string, firewallName string, options *AiGatewayLogSettingsResourcesClientListByFirewallOptions) *runtime.Pager[AiGatewayLogSettingsResourcesClientListByFirewallResponse]`
-- New function `*ClientFactory.NewAiGatewayLogSettingsResourcesClient() *AiGatewayLogSettingsResourcesClient`
 - New function `*ClientFactory.NewMarketplaceOffersClient() *MarketplaceOffersClient`
 - New function `*ClientFactory.NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient() *PaloAltoNetworksCloudngfwOperationsOperationGroupClient`
 - New function `NewMarketplaceOffersClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*MarketplaceOffersClient, error)`
@@ -25,20 +18,13 @@
 - New function `*MarketplaceOffersClient.NewListBySubscriptionPager(options *MarketplaceOffersClientListBySubscriptionOptions) *runtime.Pager[MarketplaceOffersClientListBySubscriptionResponse]`
 - New function `NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*PaloAltoNetworksCloudngfwOperationsOperationGroupClient, error)`
 - New function `*PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager(ctx context.Context, body ScmLinkCodeRequest, options *PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse, error)`
-- New struct `AiGatewayConfig`
-- New struct `AiGatewayConfigUpdate`
-- New struct `AiGatewayLogSettingsProperties`
-- New struct `AiGatewayLogSettingsResource`
-- New struct `AiGatewayLogSettingsResourceListResult`
-- New struct `AiGatewayLogStorageAccount`
 - New struct `MarketplaceOffersResult`
 - New struct `MarketplacePlanInfo`
 - New struct `OfferPlanGroup`
 - New struct `OfferPlanGroupProperties`
 - New struct `ScmLinkCodeRequest`
 - New struct `StrataCloudManagerInstance`
-- New field `AigwConfig`, `FirewallMode`, `SessionDrainTimeoutInMinutes` in struct `FirewallDeploymentProperties`
-- New field `AigwConfig` in struct `FirewallResourceUpdateProperties`
+- New field `FirewallMode`, `SessionDrainTimeoutInMinutes` in struct `FirewallDeploymentProperties`
 - New field `IdleTimeoutInMinutes`, `LoadDistribution`, `TCPReset` in struct `FrontendSetting`
 - New field `OutboundIdleTimeoutInMinutes`, `OutboundTCPReset` in struct `NetworkProfile`
 - New field `ProductSerialNumberStatus` in struct `PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse`

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-27-preview/LogIngestionSettingsResources_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/LogIngestionSettingsResources_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleLogIngestionSettingsResourcesClient_CreateOrUpdate_logIngestionSettingsResourcesCreateOrUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -108,7 +108,7 @@ func ExampleLogIngestionSettingsResourcesClient_CreateOrUpdate_logIngestionSetti
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/LogIngestionSettingsResources_CreateOrUpdate_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/LogIngestionSettingsResources_CreateOrUpdate_MinimumSet_Gen.json
 func ExampleLogIngestionSettingsResourcesClient_CreateOrUpdate_logIngestionSettingsResourcesCreateOrUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -156,7 +156,7 @@ func ExampleLogIngestionSettingsResourcesClient_CreateOrUpdate_logIngestionSetti
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/LogIngestionSettingsResources_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/LogIngestionSettingsResources_Delete_MaximumSet_Gen.json
 func ExampleLogIngestionSettingsResourcesClient_Delete_logIngestionSettingsResourcesDeleteMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -178,7 +178,7 @@ func ExampleLogIngestionSettingsResourcesClient_Delete_logIngestionSettingsResou
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/LogIngestionSettingsResources_Delete_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/LogIngestionSettingsResources_Delete_MinimumSet_Gen.json
 func ExampleLogIngestionSettingsResourcesClient_Delete_logIngestionSettingsResourcesDeleteMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -200,7 +200,7 @@ func ExampleLogIngestionSettingsResourcesClient_Delete_logIngestionSettingsResou
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/LogIngestionSettingsResources_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/LogIngestionSettingsResources_Get_MaximumSet_Gen.json
 func ExampleLogIngestionSettingsResourcesClient_Get_logIngestionSettingsResourcesGetMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -261,7 +261,7 @@ func ExampleLogIngestionSettingsResourcesClient_Get_logIngestionSettingsResource
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/LogIngestionSettingsResources_Get_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/LogIngestionSettingsResources_Get_MinimumSet_Gen.json
 func ExampleLogIngestionSettingsResourcesClient_Get_logIngestionSettingsResourcesGetMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -298,7 +298,7 @@ func ExampleLogIngestionSettingsResourcesClient_Get_logIngestionSettingsResource
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/LogIngestionSettingsResources_ListByFirewall_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/LogIngestionSettingsResources_ListByFirewall_MaximumSet_Gen.json
 func ExampleLogIngestionSettingsResourcesClient_NewListByFirewallPager_logIngestionSettingsResourcesListByFirewallMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -368,7 +368,7 @@ func ExampleLogIngestionSettingsResourcesClient_NewListByFirewallPager_logIngest
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/LogIngestionSettingsResources_ListByFirewall_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/LogIngestionSettingsResources_ListByFirewall_MinimumSet_Gen.json
 func ExampleLogIngestionSettingsResourcesClient_NewListByFirewallPager_logIngestionSettingsResourcesListByFirewallMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

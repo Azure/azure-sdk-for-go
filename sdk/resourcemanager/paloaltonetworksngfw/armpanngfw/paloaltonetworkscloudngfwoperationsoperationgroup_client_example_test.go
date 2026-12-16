@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-27-preview/PaloAltoNetworksCloudngfwOperationsOperationGroup_ResolveStrataCloudManager_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/PaloAltoNetworksCloudngfwOperationsOperationGroup_ResolveStrataCloudManager_MaximumSet_Gen.json
 func ExamplePaloAltoNetworksCloudngfwOperationsOperationGroupClient_ResolveStrataCloudManager_paloAltoNetworksCloudngfwOperationsOperationGroupResolveStrataCloudManagerMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -39,7 +39,7 @@ func ExamplePaloAltoNetworksCloudngfwOperationsOperationGroupClient_ResolveStrat
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/PaloAltoNetworksCloudngfwOperationsOperationGroup_ResolveStrataCloudManager_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/PaloAltoNetworksCloudngfwOperationsOperationGroup_ResolveStrataCloudManager_MinimumSet_Gen.json
 func ExamplePaloAltoNetworksCloudngfwOperationsOperationGroupClient_ResolveStrataCloudManager_paloAltoNetworksCloudngfwOperationsOperationGroupResolveStrataCloudManagerMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

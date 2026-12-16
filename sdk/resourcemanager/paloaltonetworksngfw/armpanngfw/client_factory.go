@@ -32,14 +32,6 @@ func NewClientFactory(subscriptionID string, credential azcore.TokenCredential, 
 	}, nil
 }
 
-// NewAiGatewayLogSettingsResourcesClient creates a new instance of AiGatewayLogSettingsResourcesClient.
-func (c *ClientFactory) NewAiGatewayLogSettingsResourcesClient() *AiGatewayLogSettingsResourcesClient {
-	return &AiGatewayLogSettingsResourcesClient{
-		subscriptionID: c.subscriptionID,
-		internal:       c.internal,
-	}
-}
-
 // NewCertificateObjectGlobalRulestackClient creates a new instance of CertificateObjectGlobalRulestackClient.
 func (c *ClientFactory) NewCertificateObjectGlobalRulestackClient() *CertificateObjectGlobalRulestackClient {
 	return &CertificateObjectGlobalRulestackClient{

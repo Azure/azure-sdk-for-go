@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-27-preview/CustomCaptureConfigurationsFirewallResources_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/CustomCaptureConfigurationsFirewallResources_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleCustomCaptureConfigurationsFirewallResourcesClient_CreateOrUpdate_customCaptureConfigurationsFirewallResourcesCreateOrUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -79,7 +79,7 @@ func ExampleCustomCaptureConfigurationsFirewallResourcesClient_CreateOrUpdate_cu
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/CustomCaptureConfigurationsFirewallResources_CreateOrUpdate_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/CustomCaptureConfigurationsFirewallResources_CreateOrUpdate_MinimumSet_Gen.json
 func ExampleCustomCaptureConfigurationsFirewallResourcesClient_CreateOrUpdate_customCaptureConfigurationsFirewallResourcesCreateOrUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -138,7 +138,7 @@ func ExampleCustomCaptureConfigurationsFirewallResourcesClient_CreateOrUpdate_cu
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/CustomCaptureConfigurationsFirewallResources_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/CustomCaptureConfigurationsFirewallResources_Delete_MaximumSet_Gen.json
 func ExampleCustomCaptureConfigurationsFirewallResourcesClient_Delete_customCaptureConfigurationsFirewallResourcesDeleteMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -160,7 +160,7 @@ func ExampleCustomCaptureConfigurationsFirewallResourcesClient_Delete_customCapt
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/CustomCaptureConfigurationsFirewallResources_Delete_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/CustomCaptureConfigurationsFirewallResources_Delete_MinimumSet_Gen.json
 func ExampleCustomCaptureConfigurationsFirewallResourcesClient_Delete_customCaptureConfigurationsFirewallResourcesDeleteMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -182,7 +182,7 @@ func ExampleCustomCaptureConfigurationsFirewallResourcesClient_Delete_customCapt
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/CustomCaptureConfigurationsFirewallResources_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/CustomCaptureConfigurationsFirewallResources_Get_MaximumSet_Gen.json
 func ExampleCustomCaptureConfigurationsFirewallResourcesClient_Get_customCaptureConfigurationsFirewallResourcesGetMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -225,7 +225,7 @@ func ExampleCustomCaptureConfigurationsFirewallResourcesClient_Get_customCapture
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/CustomCaptureConfigurationsFirewallResources_Get_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/CustomCaptureConfigurationsFirewallResources_Get_MinimumSet_Gen.json
 func ExampleCustomCaptureConfigurationsFirewallResourcesClient_Get_customCaptureConfigurationsFirewallResourcesGetMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -257,7 +257,7 @@ func ExampleCustomCaptureConfigurationsFirewallResourcesClient_Get_customCapture
 	// }
 }
 
-// Generated from example definition: 2026-11-27-preview/CustomCaptureConfigurationsFirewallResources_ListByFirewall_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/CustomCaptureConfigurationsFirewallResources_ListByFirewall_MaximumSet_Gen.json
 func ExampleCustomCaptureConfigurationsFirewallResourcesClient_NewListByFirewallPager_customCaptureConfigurationsFirewallResourcesListByFirewallMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -309,7 +309,7 @@ func ExampleCustomCaptureConfigurationsFirewallResourcesClient_NewListByFirewall
 	}
 }
 
-// Generated from example definition: 2026-11-27-preview/CustomCaptureConfigurationsFirewallResources_ListByFirewall_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/CustomCaptureConfigurationsFirewallResources_ListByFirewall_MinimumSet_Gen.json
 func ExampleCustomCaptureConfigurationsFirewallResourcesClient_NewListByFirewallPager_customCaptureConfigurationsFirewallResourcesListByFirewallMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

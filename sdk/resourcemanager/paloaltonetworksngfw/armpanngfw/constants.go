@@ -5,7 +5,7 @@
 package armpanngfw
 
 const (
-	version20261127Preview string = "2026-11-27-preview"
+	version20260925Preview string = "2026-09-25-preview"
 )
 
 type ActionEnum string
@@ -54,21 +54,6 @@ func PossibleAdvSecurityObjectTypeEnumValues() []AdvSecurityObjectTypeEnum {
 	return []AdvSecurityObjectTypeEnum{
 		AdvSecurityObjectTypeEnumFeeds,
 		AdvSecurityObjectTypeEnumURLCustom,
-	}
-}
-
-// AiGatewayLogTargetType - Destination type for AI Gateway logs.
-type AiGatewayLogTargetType string
-
-const (
-	// AiGatewayLogTargetTypeStorageAccount - Logs are written to an Azure Storage account blob container.
-	AiGatewayLogTargetTypeStorageAccount AiGatewayLogTargetType = "STORAGE_ACCOUNT"
-)
-
-// PossibleAiGatewayLogTargetTypeValues returns the possible values for the AiGatewayLogTargetType const type.
-func PossibleAiGatewayLogTargetTypeValues() []AiGatewayLogTargetType {
-	return []AiGatewayLogTargetType{
-		AiGatewayLogTargetTypeStorageAccount,
 	}
 }
 

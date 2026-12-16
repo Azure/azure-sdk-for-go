@@ -519,7 +519,7 @@ func (m MarketplaceDetails) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "planName", m.PlanName)
 	populate(objectMap, "privateOfferId", m.PrivateOfferID)
 	populate(objectMap, "publisherId", m.PublisherID)
-	populate(objectMap, "saasResourceId", m.SaasResourceID)
+	populate(objectMap, "saasResourceId", m.SaaSResourceID)
 	populate(objectMap, "termUnit", m.TermUnit)
 	return json.Marshal(objectMap)
 }
@@ -558,7 +558,7 @@ func (m *MarketplaceDetails) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "PublisherID", &m.PublisherID)
 			delete(rawMsg, key)
 		case "saasResourceId":
-			err = unpopulate(val, "SaasResourceID", &m.SaasResourceID)
+			err = unpopulate(val, "SaaSResourceID", &m.SaaSResourceID)
 			delete(rawMsg, key)
 		case "termUnit":
 			err = unpopulate(val, "TermUnit", &m.TermUnit)

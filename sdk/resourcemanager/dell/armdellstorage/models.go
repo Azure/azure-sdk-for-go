@@ -219,7 +219,7 @@ type MarketplaceDetails struct {
 	PublisherID *string
 
 	// SaaS Resource Id for the marketplace subscription
-	SaasResourceID *string
+	SaaSResourceID *string
 
 	// Term Unit
 	TermUnit *string

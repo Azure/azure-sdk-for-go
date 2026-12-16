@@ -1,12 +1,12 @@
 # Release History
 
-## 1.1.0-beta.1 (2026-12-15)
+## 1.1.0-beta.1 (2026-12-16)
 ### Features Added
 
 - Package API version: Dell.Storage to `2026-03-01-preview`.
 - New function `*FileSystemsClient.LatestLinkedSaaS(ctx context.Context, resourceGroupName string, filesystemName string, options *FileSystemsClientLatestLinkedSaaSOptions) (FileSystemsClientLatestLinkedSaaSResponse, error)`
 - New struct `LatestLinkedSaaSResponse`
-- New field `SaasResourceID` in struct `MarketplaceDetails`
+- New field `SaaSResourceID` in struct `MarketplaceDetails`
 
 
 ## 1.0.0 (2025-12-30)

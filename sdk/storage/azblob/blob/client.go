@@ -474,14 +474,19 @@ func (b *Client) parallelDownload(ctx context.Context, writer io.WriterAt, o dow
 					prog.byteCountLock.Unlock()
 				})
 			}
-			if _, err = io.Copy(shared.NewSectionWriter(writer, chunkStart, count), body); err != nil {
+			written, err := io.Copy(shared.NewSectionWriter(writer, chunkStart, count), body)
+			if err != nil {
 				_ = body.Close()
 				return err
 			}
 			if dr.StructuredBodyType != nil && *dr.StructuredBodyType != "" && dr.ContentRange != nil {
 				atomic.AddInt64(&dataDownloaded, parseContentRangeLength(*dr.ContentRange))
-			} else {
+			} else if dr.ContentLength != nil {
 				atomic.AddInt64(&dataDownloaded, *dr.ContentLength)
+			} else {
+				// A response with no Content-Length (e.g. the body was transparently decoded
+				// by a transport) reports the bytes actually written to the destination.
+				atomic.AddInt64(&dataDownloaded, written)
 			}
 			return body.Close()
 		},
@@ -531,14 +536,19 @@ func (b *Client) parallelDownloadFrom(ctx context.Context, writer io.WriterAt, o
 					prog.byteCountLock.Unlock()
 				})
 			}
-			if _, err = io.Copy(shared.NewSectionWriter(writer, chunkStart+writerOffset, count), body); err != nil {
+			written, err := io.Copy(shared.NewSectionWriter(writer, chunkStart+writerOffset, count), body)
+			if err != nil {
 				_ = body.Close()
 				return err
 			}
 			if dr.StructuredBodyType != nil && *dr.StructuredBodyType != "" && dr.ContentRange != nil {
 				atomic.AddInt64(&dataDownloaded, parseContentRangeLength(*dr.ContentRange))
-			} else {
+			} else if dr.ContentLength != nil {
 				atomic.AddInt64(&dataDownloaded, *dr.ContentLength)
+			} else {
+				// A response with no Content-Length (e.g. the body was transparently decoded
+				// by a transport) reports the bytes actually written to the destination.
+				atomic.AddInt64(&dataDownloaded, written)
 			}
 			return body.Close()
 		},

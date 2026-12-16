@@ -23,11 +23,11 @@ import (
 type ActivityServer struct {
 	// Get is the fake for method ActivityClient.Get
 	// HTTP status codes to indicate success: http.StatusOK
-	Get func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, activityName string, options *armautomation.ActivityClientGetOptions) (resp azfake.Responder[armautomation.ActivityClientGetResponse], errResp azfake.ErrorResponder)
+	Get func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, activityName string, options *armautomation.ActivityClientGetOptions) (resp azfake.Responder[armautomation.ActivityClientGetResponse], errResp azfake.ErrorResponder)
 
 	// NewListByModulePager is the fake for method ActivityClient.NewListByModulePager
 	// HTTP status codes to indicate success: http.StatusOK
-	NewListByModulePager func(resourceGroupName string, automationAccountName string, moduleName string, options *armautomation.ActivityClientListByModuleOptions) (resp azfake.PagerResponder[armautomation.ActivityClientListByModuleResponse])
+	NewListByModulePager func(resourceGroupName string, automationAccountName string, moduleNameParam string, options *armautomation.ActivityClientListByModuleOptions) (resp azfake.PagerResponder[armautomation.ActivityClientListByModuleResponse])
 }
 
 // NewActivityServerTransport creates a new instance of ActivityServerTransport with the provided implementation.
@@ -106,7 +106,7 @@ func (a *ActivityServerTransport) dispatchGet(req *http.Request) (*http.Response
 	if err != nil {
 		return nil, err
 	}
-	moduleNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
+	moduleNameParamParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
 	if err != nil {
 		return nil, err
 	}
@@ -114,7 +114,7 @@ func (a *ActivityServerTransport) dispatchGet(req *http.Request) (*http.Response
 	if err != nil {
 		return nil, err
 	}
-	respr, errRespr := a.srv.Get(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParam, activityNameParam, nil)
+	respr, errRespr := a.srv.Get(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParamParam, activityNameParam, nil)
 	if respErr := server.GetError(errRespr, req); respErr != nil {
 		return nil, respErr
 	}
@@ -149,11 +149,11 @@ func (a *ActivityServerTransport) dispatchNewListByModulePager(req *http.Request
 		if err != nil {
 			return nil, err
 		}
-		moduleNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
+		moduleNameParamParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
 		if err != nil {
 			return nil, err
 		}
-		resp := a.srv.NewListByModulePager(resourceGroupNameParam, automationAccountNameParam, moduleNameParam, nil)
+		resp := a.srv.NewListByModulePager(resourceGroupNameParam, automationAccountNameParam, moduleNameParamParam, nil)
 		newListByModulePager = &resp
 		a.newListByModulePager.add(req, newListByModulePager)
 		server.PagerResponderInjectNextLinks(newListByModulePager, req, func(page *armautomation.ActivityClientListByModuleResponse, createLink func() string) {

@@ -42,7 +42,7 @@ func ExampleScheduleClient_CreateOrUpdate() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armautomation.ScheduleClientCreateOrUpdateResponse{
-	// 	Schedule: armautomation.Schedule{
+	// 	Schedule: &armautomation.Schedule{
 	// 		Name: to.Ptr("mySchedule"),
 	// 		ID: to.Ptr("/subscriptions/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee/resourceGroups/rg/providers/Microsoft.Automation/automationAccounts/myAutomationAccount33/schedules/mySchedule"),
 	// 		Properties: &armautomation.ScheduleProperties{

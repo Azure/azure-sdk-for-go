@@ -358,7 +358,7 @@ func ExampleElasticPoolsClient_BeginCreateOrUpdate_createOrUpdateElasticPoolWith
 }
 
 // Generated from example definition: 2026-08-01-preview/ElasticPoolCreateWithVBSPreferredEnclaveType.json
-func ExampleElasticPoolsClient_BeginCreateOrUpdate_createOrUpdateElasticPoolWithPreferredEnclaveTypeParameterAsVbs() {
+func ExampleElasticPoolsClient_BeginCreateOrUpdate_createOrUpdateElasticPoolWithPreferredEnclaveTypeParameterAsVBS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -862,7 +862,7 @@ func ExampleElasticPoolsClient_BeginUpdate_updateAnElasticPoolWithPreferredEncla
 }
 
 // Generated from example definition: 2026-08-01-preview/ElasticPoolUpdateWithVBSPreferredEnclaveType.json
-func ExampleElasticPoolsClient_BeginUpdate_updateAnElasticPoolWithPreferredEnclaveTypeParameterAsVbs() {
+func ExampleElasticPoolsClient_BeginUpdate_updateAnElasticPoolWithPreferredEnclaveTypeParameterAsVBS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

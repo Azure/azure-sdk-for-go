@@ -2,5 +2,51 @@
   "apiVersions": {
     "Microsoft.App": "2026-07-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.App",
+      "apiVersion": "2026-07-01",
+      "resourceTypes": [
+        "connectedEnvironments",
+        "connectedEnvironments/certificates",
+        "connectedEnvironments/daprComponents",
+        "connectedEnvironments/storages",
+        "containerApps",
+        "containerApps/authConfigs",
+        "containerApps/detectorProperties",
+        "containerApps/detectorProperties/revisions",
+        "containerApps/detectors",
+        "containerApps/functions",
+        "containerApps/labelHistories",
+        "containerApps/privateEndpointConnections",
+        "containerApps/revisions",
+        "containerApps/revisions/functions",
+        "containerApps/revisions/replicas",
+        "containerApps/sourcecontrols",
+        "jobs",
+        "jobs/detectorProperties",
+        "jobs/detectors",
+        "jobs/executions",
+        "logicApps",
+        "logicApps/workflows",
+        "managedEnvironments",
+        "managedEnvironments/certificates",
+        "managedEnvironments/daprComponents",
+        "managedEnvironments/daprComponents/resiliencyPolicies",
+        "managedEnvironments/detectorProperties",
+        "managedEnvironments/detectors",
+        "managedEnvironments/dotNetComponents",
+        "managedEnvironments/httpRouteConfigs",
+        "managedEnvironments/javaComponents",
+        "managedEnvironments/maintenanceConfigurations",
+        "managedEnvironments/managedCertificates",
+        "managedEnvironments/privateEndpointConnections",
+        "managedEnvironments/storages",
+        "sandboxGroups",
+        "sandboxGroups/vnetConnections",
+        "sessionPools"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

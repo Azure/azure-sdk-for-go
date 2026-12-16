@@ -304,7 +304,7 @@ func ExampleOrganizationClient_BeginLinkSaaS() {
 }
 
 // Generated from example definition: 2026-06-02-preview/Organization_CreateAPIKey_MaximumSet_Gen.json
-func ExampleOrganizationClient_CreateAPIKey_organizationCreateApiKeyMaximumSet() {
+func ExampleOrganizationClient_CreateAPIKey_organizationCreateAPIKeyMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -359,7 +359,7 @@ func ExampleOrganizationClient_CreateAPIKey_organizationCreateApiKeyMaximumSet()
 }
 
 // Generated from example definition: 2026-06-02-preview/Organization_CreateAPIKey_MinimumSet_Gen.json
-func ExampleOrganizationClient_CreateAPIKey_organizationCreateApiKeyMinimumSet() {
+func ExampleOrganizationClient_CreateAPIKey_organizationCreateAPIKeyMinimumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -383,7 +383,7 @@ func ExampleOrganizationClient_CreateAPIKey_organizationCreateApiKeyMinimumSet()
 }
 
 // Generated from example definition: 2026-06-02-preview/Organization_DeleteClusterAPIKey_MaximumSet_Gen.json
-func ExampleOrganizationClient_DeleteClusterAPIKey_organizationDeleteClusterApiKeyMaximumSet() {
+func ExampleOrganizationClient_DeleteClusterAPIKey_organizationDeleteClusterAPIKeyMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -405,7 +405,7 @@ func ExampleOrganizationClient_DeleteClusterAPIKey_organizationDeleteClusterApiK
 }
 
 // Generated from example definition: 2026-06-02-preview/Organization_DeleteClusterAPIKey_MinimumSet_Gen.json
-func ExampleOrganizationClient_DeleteClusterAPIKey_organizationDeleteClusterApiKeyMinimumSet() {
+func ExampleOrganizationClient_DeleteClusterAPIKey_organizationDeleteClusterAPIKeyMinimumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -494,7 +494,7 @@ func ExampleOrganizationClient_Get() {
 }
 
 // Generated from example definition: 2026-06-02-preview/Organization_GetClusterAPIKey_MaximumSet_Gen.json
-func ExampleOrganizationClient_GetClusterAPIKey_organizationGetClusterApiKeyMaximumSet() {
+func ExampleOrganizationClient_GetClusterAPIKey_organizationGetClusterAPIKeyMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -546,7 +546,7 @@ func ExampleOrganizationClient_GetClusterAPIKey_organizationGetClusterApiKeyMaxi
 }
 
 // Generated from example definition: 2026-06-02-preview/Organization_GetClusterAPIKey_MinimumSet_Gen.json
-func ExampleOrganizationClient_GetClusterAPIKey_organizationGetClusterApiKeyMinimumSet() {
+func ExampleOrganizationClient_GetClusterAPIKey_organizationGetClusterAPIKeyMinimumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

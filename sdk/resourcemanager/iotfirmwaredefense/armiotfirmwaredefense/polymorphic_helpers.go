@@ -14,6 +14,9 @@ func unmarshalSummaryResourcePropertiesClassification(rawMsg json.RawMessage) (S
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SummaryResourcePropertiesClassification
 	switch m["summaryType"] {
 	case string(SummaryTypeBinaryHardening):

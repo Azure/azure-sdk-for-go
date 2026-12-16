@@ -6,6 +6,7 @@ package armmachinelearning_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
@@ -65,7 +66,7 @@ func ExampleJobsClient_BeginDelete() {
 }
 
 // Generated from example definition: 2026-03-15-preview/Job/AutoMLJob/createOrUpdate.json
-func ExampleJobsClient_CreateOrUpdate_createOrUpdateAutoMlJob() {
+func ExampleJobsClient_CreateOrUpdate_createOrUpdateAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -530,7 +531,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateDistillationJob() {
 					EndpointName: to.Ptr("newfinetuneinttesting-jbuob"),
 				},
 				TrainingData: &armmachinelearning.URIFileJobInput{
-					Description:  nil,
+					Description:  azcore.NullValue[*string](),
 					JobInputType: to.Ptr(armmachinelearning.JobInputTypeURIFile),
 					Mode:         to.Ptr(armmachinelearning.InputDeliveryModeReadOnlyMount),
 					URI:          to.Ptr("azureml://registries/azureml-meta/models/Llama-2-7b/versions/11"),
@@ -539,7 +540,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateDistillationJob() {
 			ExperimentName: to.Ptr("llm-finetuning"),
 			FinetuningDetails: &armmachinelearning.FinetuningDetails{
 				StudentModel: &armmachinelearning.MLFlowModelJobInput{
-					Description:  nil,
+					Description:  azcore.NullValue[*string](),
 					JobInputType: to.Ptr(armmachinelearning.JobInputTypeMlflowModel),
 					Mode:         to.Ptr(armmachinelearning.InputDeliveryModeReadOnlyMount),
 					URI:          to.Ptr("azureml://registries/azureml-meta/models/Meta-Llama-3.1-8B-Instruct/versions/1"),
@@ -668,7 +669,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateFineTuningJob() {
 			ExperimentName: to.Ptr("llm-finetuning"),
 			FineTuningDetails: &armmachinelearning.CustomModelFineTuning{
 				Model: &armmachinelearning.MLFlowModelJobInput{
-					Description:  nil,
+					Description:  azcore.NullValue[*string](),
 					JobInputType: to.Ptr(armmachinelearning.JobInputTypeMlflowModel),
 					Mode:         to.Ptr(armmachinelearning.InputDeliveryModeReadOnlyMount),
 					URI:          to.Ptr("azureml://registries/azureml-meta/models/Llama-2-7b/versions/11"),
@@ -676,7 +677,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateFineTuningJob() {
 				ModelProvider: to.Ptr(armmachinelearning.ModelProviderCustom),
 				TaskType:      to.Ptr(armmachinelearning.FineTuningTaskTypeTextCompletion),
 				TrainingData: &armmachinelearning.URIFileJobInput{
-					Description:  nil,
+					Description:  azcore.NullValue[*string](),
 					JobInputType: to.Ptr(armmachinelearning.JobInputTypeURIFile),
 					Mode:         to.Ptr(armmachinelearning.InputDeliveryModeReadOnlyMount),
 					URI:          to.Ptr("azureml://registries/azureml-meta/models/Llama-2-7b/versions/11"),
@@ -1072,7 +1073,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateSweepJob() {
 }
 
 // Generated from example definition: 2026-03-15-preview/Job/AutoMLJob/get.json
-func ExampleJobsClient_Get_getAutoMlJob() {
+func ExampleJobsClient_Get_getAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1659,7 +1660,7 @@ func ExampleJobsClient_Get_getSweepJob() {
 }
 
 // Generated from example definition: 2026-03-15-preview/Job/AutoMLJob/list.json
-func ExampleJobsClient_NewListPager_listAutoMlJob() {
+func ExampleJobsClient_NewListPager_listAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -13,7 +13,7 @@ type EndpointsClientCreateOrUpdateResponse struct {
 // EndpointsClientDeleteResponse contains the response from method EndpointsClient.Delete.
 type EndpointsClientDeleteResponse struct {
 	// The result of the request or operation.
-	DeleteOperationResult
+	DeleteOperationResult *DeleteOperationResult
 }
 
 // EndpointsClientGetResponse contains the response from method EndpointsClient.Get.
@@ -61,7 +61,7 @@ type ProfilesClientCreateOrUpdateResponse struct {
 // ProfilesClientDeleteResponse contains the response from method ProfilesClient.Delete.
 type ProfilesClientDeleteResponse struct {
 	// The result of the request or operation.
-	DeleteOperationResult
+	DeleteOperationResult *DeleteOperationResult
 }
 
 // ProfilesClientGetResponse contains the response from method ProfilesClient.Get.

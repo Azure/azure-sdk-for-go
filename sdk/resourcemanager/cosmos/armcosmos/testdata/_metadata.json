@@ -2,5 +2,59 @@
   "apiVersions": {
     "Microsoft.DocumentDB": "2026-07-15"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DocumentDB",
+      "apiVersion": "2026-07-15",
+      "resourceTypes": [
+        "cassandraClusters",
+        "cassandraClusters/dataCenters",
+        "databaseAccounts",
+        "databaseAccounts/cassandraKeyspaces",
+        "databaseAccounts/cassandraKeyspaces/tables",
+        "databaseAccounts/cassandraKeyspaces/tables/throughputSettings",
+        "databaseAccounts/cassandraKeyspaces/throughputSettings",
+        "databaseAccounts/cassandraRoleAssignments",
+        "databaseAccounts/cassandraRoleDefinitions",
+        "databaseAccounts/gremlinDatabases",
+        "databaseAccounts/gremlinDatabases/graphs",
+        "databaseAccounts/gremlinDatabases/graphs/throughputSettings",
+        "databaseAccounts/gremlinDatabases/throughputSettings",
+        "databaseAccounts/gremlinRoleAssignments",
+        "databaseAccounts/gremlinRoleDefinitions",
+        "databaseAccounts/mongoMIRoleAssignments",
+        "databaseAccounts/mongoMIRoleDefinitions",
+        "databaseAccounts/mongodbDatabases",
+        "databaseAccounts/mongodbDatabases/collections",
+        "databaseAccounts/mongodbDatabases/collections/throughputSettings",
+        "databaseAccounts/mongodbDatabases/throughputSettings",
+        "databaseAccounts/mongodbRoleDefinitions",
+        "databaseAccounts/mongodbUserDefinitions",
+        "databaseAccounts/notebookWorkspaces",
+        "databaseAccounts/privateEndpointConnections",
+        "databaseAccounts/privateLinkResources",
+        "databaseAccounts/services",
+        "databaseAccounts/sqlDatabases",
+        "databaseAccounts/sqlDatabases/clientEncryptionKeys",
+        "databaseAccounts/sqlDatabases/containers",
+        "databaseAccounts/sqlDatabases/containers/storedProcedures",
+        "databaseAccounts/sqlDatabases/containers/throughputSettings",
+        "databaseAccounts/sqlDatabases/containers/triggers",
+        "databaseAccounts/sqlDatabases/containers/userDefinedFunctions",
+        "databaseAccounts/sqlDatabases/throughputSettings",
+        "databaseAccounts/sqlRoleAssignments",
+        "databaseAccounts/sqlRoleDefinitions",
+        "databaseAccounts/tableRoleAssignments",
+        "databaseAccounts/tableRoleDefinitions",
+        "databaseAccounts/tables",
+        "databaseAccounts/tables/throughputSettings",
+        "fleets",
+        "fleets/fleetspaces",
+        "fleets/fleetspaces/fleetspaceAccounts",
+        "locations",
+        "locations/restorableDatabaseAccounts"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

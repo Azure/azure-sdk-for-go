@@ -241,7 +241,7 @@ func ExampleRulesClient_Update_updateAnEduQualificationRuleWithSupplementalDocum
 }
 
 // Generated from example definition: 2026-03-17-preview/Rules_Update_BV.json
-func ExampleRulesClient_Update_patchABusinessVerificationRuleWithExternalIdWhenActionRequiredResolvesAmbiguousMatchByDisambiguatingWithDuns() {
+func ExampleRulesClient_Update_patchABusinessVerificationRuleWithExternalIdWhenActionRequiredResolvesAmbiguousMatchByDisambiguatingWithDUNS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

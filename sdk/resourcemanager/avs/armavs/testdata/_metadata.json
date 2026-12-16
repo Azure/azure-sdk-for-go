@@ -2,5 +2,42 @@
   "apiVersions": {
     "Microsoft.AVS": "2026-03-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.AVS",
+      "apiVersion": "2026-03-01",
+      "resourceTypes": [
+        "privateClouds",
+        "privateClouds/addons",
+        "privateClouds/authorizations",
+        "privateClouds/cloudLinks",
+        "privateClouds/clusters",
+        "privateClouds/clusters/datastores",
+        "privateClouds/clusters/hosts",
+        "privateClouds/clusters/placementPolicies",
+        "privateClouds/clusters/virtualMachines",
+        "privateClouds/globalReachConnections",
+        "privateClouds/hcxEnterpriseSites",
+        "privateClouds/iscsiPaths",
+        "privateClouds/licenses",
+        "privateClouds/maintenances",
+        "privateClouds/provisionedNetworks",
+        "privateClouds/pureStoragePolicies",
+        "privateClouds/scriptExecutions",
+        "privateClouds/scriptPackages",
+        "privateClouds/scriptPackages/scriptCmdlets",
+        "privateClouds/workloadNetworks",
+        "privateClouds/workloadNetworks/dhcpConfigurations",
+        "privateClouds/workloadNetworks/dnsServices",
+        "privateClouds/workloadNetworks/dnsZones",
+        "privateClouds/workloadNetworks/gateways",
+        "privateClouds/workloadNetworks/portMirroringProfiles",
+        "privateClouds/workloadNetworks/publicIPs",
+        "privateClouds/workloadNetworks/segments",
+        "privateClouds/workloadNetworks/virtualMachines",
+        "privateClouds/workloadNetworks/vmGroups"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -14,6 +14,9 @@ func unmarshalBenefitValidateModelClassification(rawMsg json.RawMessage) (Benefi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BenefitValidateModelClassification
 	switch m["benefitType"] {
 	case string(BenefitTypeConditionalCredits):
@@ -60,6 +63,9 @@ func unmarshalConditionalCreditPropertiesClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ConditionalCreditPropertiesClassification
 	switch m["entityType"] {
 	case string(ConditionalCreditEntityTypeContributor):
@@ -83,6 +89,9 @@ func unmarshalDiscountPropertiesClassification(rawMsg json.RawMessage) (Discount
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DiscountPropertiesClassification
 	switch m["entityType"] {
 	case string(DiscountEntityTypeAffiliate):
@@ -105,6 +114,9 @@ func unmarshalDiscountTypePropertiesClassification(rawMsg json.RawMessage) (Disc
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DiscountTypePropertiesClassification
 	switch m["discountType"] {

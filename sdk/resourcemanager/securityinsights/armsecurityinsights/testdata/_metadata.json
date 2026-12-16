@@ -2,5 +2,55 @@
   "apiVersions": {
     "Microsoft.SecurityInsights": "2025-10-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.SecurityInsights",
+      "apiVersion": "2025-10-01-preview",
+      "resourceTypes": [
+        "alertRuleTemplates",
+        "alertRules",
+        "alertRules/actions",
+        "automationRules",
+        "billingStatistics",
+        "bookmarks",
+        "bookmarks/relations",
+        "contentPackages",
+        "contentProductPackages",
+        "contentTemplates",
+        "contentproducttemplates",
+        "dataConnectorDefinitions",
+        "dataConnectors",
+        "entities",
+        "entities/relations",
+        "entityQueries",
+        "entityQueryTemplates",
+        "fileImports",
+        "hunts",
+        "hunts/comments",
+        "hunts/relations",
+        "incidents",
+        "incidents/comments",
+        "incidents/relations",
+        "incidents/tasks",
+        "metadata",
+        "officeConsents",
+        "onboardingStates",
+        "recommendations",
+        "securityMLAnalyticsSettings",
+        "settings",
+        "sourcecontrols",
+        "threatIntelligence",
+        "threatIntelligence/indicators",
+        "triggeredAnalyticsRuleRuns",
+        "watchlists",
+        "watchlists/watchlistItems",
+        "workspaceManagerAssignments",
+        "workspaceManagerAssignments/jobs",
+        "workspaceManagerConfigurations",
+        "workspaceManagerGroups",
+        "workspaceManagerMembers"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

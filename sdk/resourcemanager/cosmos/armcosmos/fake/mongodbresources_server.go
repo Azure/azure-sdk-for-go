@@ -191,8 +191,8 @@ func (m *MongoDBResourcesServerTransport) dispatchToMethodFake(req *http.Request
 	go func() {
 		var intercepted bool
 		var res result
-		if mongoDbResourcesServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = mongoDbResourcesServerTransportInterceptor.Do(req)
+		if mongoDBResourcesServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = mongoDBResourcesServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -1433,7 +1433,7 @@ func (m *MongoDBResourcesServerTransport) dispatchNewListMongoUserDefinitionsPag
 }
 
 // set this to conditionally intercept incoming requests to MongoDBResourcesServerTransport
-var mongoDbResourcesServerTransportInterceptor interface {
+var mongoDBResourcesServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

@@ -1472,7 +1472,7 @@ func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSetting
 }
 
 // Generated from example definition: 2027-01-01/PutDeploymentSettings_StorageSAN.json
-func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSettingsWithSanStorage() {
+func ExampleDeploymentSettingsClient_BeginCreateOrUpdate_createDeploymentSettingsWithSANStorage() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

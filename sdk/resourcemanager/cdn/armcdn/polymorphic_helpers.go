@@ -14,6 +14,9 @@ func unmarshalAFDDomainMTLSParametersClassification(rawMsg json.RawMessage) (AFD
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AFDDomainMTLSParametersClassification
 	switch m["scenario"] {
 	case string(MtlsScenarioTypeClientCertificateRequiredAndOriginValidates):
@@ -41,6 +44,9 @@ func unmarshalCustomDomainHTTPSParametersClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CustomDomainHTTPSParametersClassification
 	switch m["certificateSource"] {
 	case string(CertificateSourceAzureKeyVault):
@@ -63,6 +69,9 @@ func unmarshalDeliveryRuleActionClassification(rawMsg json.RawMessage) (Delivery
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DeliveryRuleActionClassification
 	switch m["name"] {
@@ -121,6 +130,9 @@ func unmarshalDeliveryRuleConditionClassification(rawMsg json.RawMessage) (Deliv
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DeliveryRuleConditionClassification
 	switch m["name"] {
@@ -198,6 +210,9 @@ func unmarshalSecretParametersClassification(rawMsg json.RawMessage) (SecretPara
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SecretParametersClassification
 	switch m["type"] {
 	case string(SecretTypeAzureFirstPartyManagedCertificate):
@@ -226,6 +241,9 @@ func unmarshalSecurityPolicyPropertiesParametersClassification(rawMsg json.RawMe
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SecurityPolicyPropertiesParametersClassification
 	switch m["type"] {

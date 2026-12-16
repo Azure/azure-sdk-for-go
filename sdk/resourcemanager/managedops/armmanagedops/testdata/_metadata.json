@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.ManagedOps": "2025-07-28-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ManagedOps",
+      "apiVersion": "2025-07-28-preview",
+      "resourceTypes": [
+        "managedOps"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -2,5 +2,15 @@
   "apiVersions": {
     "Microsoft.ComputeSchedule": "2026-04-15-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ComputeSchedule",
+      "apiVersion": "2026-04-15-preview",
+      "resourceTypes": [
+        "scheduledActions",
+        "scheduledActions/occurrences"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

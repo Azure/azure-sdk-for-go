@@ -6,6 +6,7 @@ package armmachinelearning_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
@@ -13,7 +14,7 @@ import (
 )
 
 // Generated from example definition: 2026-03-15-preview/Compute/createOrUpdate/AKSCompute.json
-func ExampleComputeClient_BeginCreateOrUpdate_updateAnAksCompute() {
+func ExampleComputeClient_BeginCreateOrUpdate_updateAnAKSCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -64,7 +65,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_updateAnAksCompute() {
 }
 
 // Generated from example definition: 2026-03-15-preview/Compute/createOrUpdate/AmlCompute.json
-func ExampleComputeClient_BeginCreateOrUpdate_updateAAmlCompute() {
+func ExampleComputeClient_BeginCreateOrUpdate_updateAAMLCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -146,7 +147,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_updateAAmlCompute() {
 }
 
 // Generated from example definition: 2026-03-15-preview/Compute/createOrUpdate/BasicAKSCompute.json
-func ExampleComputeClient_BeginCreateOrUpdate_createAnAksCompute() {
+func ExampleComputeClient_BeginCreateOrUpdate_createAnAKSCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -187,7 +188,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_createAnAksCompute() {
 }
 
 // Generated from example definition: 2026-03-15-preview/Compute/createOrUpdate/BasicAmlCompute.json
-func ExampleComputeClient_BeginCreateOrUpdate_createAAmlCompute() {
+func ExampleComputeClient_BeginCreateOrUpdate_createAAMLCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -314,7 +315,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_createAnComputeInstanceCompute() {
 						Endpoints: []*armmachinelearning.Endpoint{
 							{
 								Name:      to.Ptr("connect"),
-								HostIP:    nil,
+								HostIP:    azcore.NullValue[*string](),
 								Published: to.Ptr[int32](4444),
 								Target:    to.Ptr[int32](8787),
 								Protocol:  to.Ptr(armmachinelearning.ProtocolHTTP),
@@ -526,7 +527,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_attachAKubernetesCompute() {
 				DefaultInstanceType: to.Ptr("defaultInstanceType"),
 				InstanceTypes: map[string]*armmachinelearning.InstanceTypeSchema{
 					"defaultInstanceType": {
-						NodeSelector: nil,
+						NodeSelector: azcore.NullValue[map[string]*string](),
 						Resources: &armmachinelearning.InstanceTypeSchemaResources{
 							Limits: map[string]*string{
 								"cpu":    to.Ptr("1"),
@@ -753,7 +754,7 @@ func ExampleComputeClient_BeginUpdate() {
 }
 
 // Generated from example definition: 2026-03-15-preview/Compute/get/AKSCompute.json
-func ExampleComputeClient_Get_getAAksCompute() {
+func ExampleComputeClient_Get_getAAKSCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -789,7 +790,7 @@ func ExampleComputeClient_Get_getAAksCompute() {
 }
 
 // Generated from example definition: 2026-03-15-preview/Compute/get/AmlCompute.json
-func ExampleComputeClient_Get_getAAmlCompute() {
+func ExampleComputeClient_Get_getAAMLCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1458,7 +1459,7 @@ func ExampleComputeClient_UpdateCustomServices() {
 			Endpoints: []*armmachinelearning.Endpoint{
 				{
 					Name:      to.Ptr("connect"),
-					HostIP:    nil,
+					HostIP:    azcore.NullValue[*string](),
 					Published: to.Ptr[int32](4444),
 					Target:    to.Ptr[int32](8787),
 					Protocol:  to.Ptr(armmachinelearning.ProtocolHTTP),

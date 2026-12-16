@@ -2,5 +2,46 @@
   "apiVersions": {
     "Microsoft.Automation": "2024-10-23"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Automation",
+      "apiVersion": "2024-10-23",
+      "resourceTypes": [
+        "automationAccounts",
+        "automationAccounts/certificates",
+        "automationAccounts/configurations",
+        "automationAccounts/connectionTypes",
+        "automationAccounts/connections",
+        "automationAccounts/credentials",
+        "automationAccounts/hybridRunbookWorkerGroups",
+        "automationAccounts/hybridRunbookWorkerGroups/hybridRunbookWorkers",
+        "automationAccounts/jobSchedules",
+        "automationAccounts/jobs",
+        "automationAccounts/jobs/streams",
+        "automationAccounts/modules",
+        "automationAccounts/modules/activities",
+        "automationAccounts/nodeConfigurations",
+        "automationAccounts/nodecounts",
+        "automationAccounts/nodes",
+        "automationAccounts/nodes/reports",
+        "automationAccounts/privateEndpointConnections",
+        "automationAccounts/python2Packages",
+        "automationAccounts/python3Packages",
+        "automationAccounts/runbooks",
+        "automationAccounts/runtimeEnvironments",
+        "automationAccounts/runtimeEnvironments/packages",
+        "automationAccounts/schedules",
+        "automationAccounts/softwareUpdateConfigurationMachineRuns",
+        "automationAccounts/softwareUpdateConfigurationRuns",
+        "automationAccounts/softwareUpdateConfigurations",
+        "automationAccounts/sourceControls",
+        "automationAccounts/sourceControls/sourceControlSyncJobs",
+        "automationAccounts/sourceControls/sourceControlSyncJobs/streams",
+        "automationAccounts/variables",
+        "automationAccounts/watchers",
+        "automationAccounts/webhooks"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

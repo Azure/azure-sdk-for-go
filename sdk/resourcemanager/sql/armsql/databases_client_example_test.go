@@ -946,7 +946,7 @@ func ExampleDatabasesClient_BeginCreateOrUpdate_createsADatabaseAsAStandbySecond
 }
 
 // Generated from example definition: 2026-08-01-preview/CreateDatabaseVBSEnclave.json
-func ExampleDatabasesClient_BeginCreateOrUpdate_createsADatabaseWithVbsEnclaveType() {
+func ExampleDatabasesClient_BeginCreateOrUpdate_createsADatabaseWithVBSEnclaveType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1570,7 +1570,7 @@ func ExampleDatabasesClient_BeginCreateOrUpdate_updatesADatabaseToHyperscaleTier
 }
 
 // Generated from example definition: 2026-08-01-preview/UpdateDatabaseHyperscaleMigrationWithManualCutover.json
-func ExampleDatabasesClient_BeginCreateOrUpdate_updatesADatabaseToHyperscaleSloWithManualCutover() {
+func ExampleDatabasesClient_BeginCreateOrUpdate_updatesADatabaseToHyperscaleSLOWithManualCutover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1725,7 +1725,7 @@ func ExampleDatabasesClient_BeginExport_exportsADatabase() {
 }
 
 // Generated from example definition: 2026-08-01-preview/ExportDatabaseWithManagedIdentity.json
-func ExampleDatabasesClient_BeginExport_exportsADatabaseUsingManagedIdentityToCommunicateWithSqlServerAndStorageAccount() {
+func ExampleDatabasesClient_BeginExport_exportsADatabaseUsingManagedIdentityToCommunicateWithSQLServerAndStorageAccount() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1772,7 +1772,7 @@ func ExampleDatabasesClient_BeginExport_exportsADatabaseUsingManagedIdentityToCo
 }
 
 // Generated from example definition: 2026-08-01-preview/ExportDatabaseWithNetworkIsolation.json
-func ExampleDatabasesClient_BeginExport_exportsADatabaseUsingPrivateLinkToCommunicateWithSqlServerAndStorageAccount() {
+func ExampleDatabasesClient_BeginExport_exportsADatabaseUsingPrivateLinkToCommunicateWithSQLServerAndStorageAccount() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1899,7 +1899,7 @@ func ExampleDatabasesClient_BeginImport_importsToAnExistingEmptyDatabase() {
 }
 
 // Generated from example definition: 2026-08-01-preview/ImportDatabaseWithManagedIdentity.json
-func ExampleDatabasesClient_BeginImport_importsToAnExistingEmptyDatabaseUsingManagedIdentityToCommunicateWithSqlServerAndStorageAccount() {
+func ExampleDatabasesClient_BeginImport_importsToAnExistingEmptyDatabaseUsingManagedIdentityToCommunicateWithSQLServerAndStorageAccount() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1946,7 +1946,7 @@ func ExampleDatabasesClient_BeginImport_importsToAnExistingEmptyDatabaseUsingMan
 }
 
 // Generated from example definition: 2026-08-01-preview/ImportDatabaseWithNetworkIsolation.json
-func ExampleDatabasesClient_BeginImport_importsToAnExistingEmptyDatabaseUsingPrivateLinkToCommunicateWithSqlServerAndStorageAccount() {
+func ExampleDatabasesClient_BeginImport_importsToAnExistingEmptyDatabaseUsingPrivateLinkToCommunicateWithSQLServerAndStorageAccount() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2154,7 +2154,7 @@ func ExampleDatabasesClient_BeginUpdate_updatesADatabaseWithDefaultEnclaveType()
 }
 
 // Generated from example definition: 2026-08-01-preview/PatchDatabaseVBSEnclave.json
-func ExampleDatabasesClient_BeginUpdate_updatesADatabaseWithVbsEnclaveType() {
+func ExampleDatabasesClient_BeginUpdate_updatesADatabaseWithVBSEnclaveType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2715,7 +2715,7 @@ func ExampleDatabasesClient_Get_getsADatabaseConfiguredWithDefaultEnclaveType() 
 }
 
 // Generated from example definition: 2026-08-01-preview/GetVCoreDatabaseVBSEnclave.json
-func ExampleDatabasesClient_Get_getsADatabaseConfiguredWithVbsEnclaveType() {
+func ExampleDatabasesClient_Get_getsADatabaseConfiguredWithVBSEnclaveType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

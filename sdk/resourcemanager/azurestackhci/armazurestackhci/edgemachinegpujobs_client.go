@@ -359,7 +359,7 @@ func (client *EdgeMachineGPUJobsClient) listHandleResponse(resp *http.Response, 
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.EdgeMachineGpuJobListResult); err != nil {
+	if err := runtime.UnmarshalAsJSON(resp, &result.EdgeMachineGPUJobListResult); err != nil {
 		return EdgeMachineGPUJobsClientListResponse{}, err
 	}
 	return result, nil

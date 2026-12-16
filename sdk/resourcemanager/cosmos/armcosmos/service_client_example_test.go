@@ -64,7 +64,7 @@ func ExampleServiceClient_BeginCreate_dataTransferServiceCreate() {
 }
 
 // Generated from example definition: 2026-07-15/CosmosDBGraphAPIComputeServiceCreate.json
-func ExampleServiceClient_BeginCreate_graphApiComputeServiceCreate() {
+func ExampleServiceClient_BeginCreate_graphAPIComputeServiceCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -249,7 +249,7 @@ func ExampleServiceClient_BeginDelete_dataTransferServiceDelete() {
 }
 
 // Generated from example definition: 2026-07-15/CosmosDBGraphAPIComputeServiceDelete.json
-func ExampleServiceClient_BeginDelete_graphApiComputeServiceDelete() {
+func ExampleServiceClient_BeginDelete_graphAPIComputeServiceDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -368,7 +368,7 @@ func ExampleServiceClient_Get_dataTransferServiceGet() {
 }
 
 // Generated from example definition: 2026-07-15/CosmosDBGraphAPIComputeServiceGet.json
-func ExampleServiceClient_Get_graphApiComputeServiceGet() {
+func ExampleServiceClient_Get_graphAPIComputeServiceGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

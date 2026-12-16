@@ -58,8 +58,8 @@ func (n *NodeTypeSKUsServerTransport) dispatchToMethodFake(req *http.Request, me
 	go func() {
 		var intercepted bool
 		var res result
-		if nodeTypeSkUsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = nodeTypeSkUsServerTransportInterceptor.Do(req)
+		if nodeTypeSKUsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = nodeTypeSKUsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -127,7 +127,7 @@ func (n *NodeTypeSKUsServerTransport) dispatchNewListPager(req *http.Request) (*
 }
 
 // set this to conditionally intercept incoming requests to NodeTypeSKUsServerTransport
-var nodeTypeSkUsServerTransportInterceptor interface {
+var nodeTypeSKUsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

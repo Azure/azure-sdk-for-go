@@ -14,6 +14,9 @@ func unmarshalDrillPropertiesClassification(rawMsg json.RawMessage) (DrillProper
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DrillPropertiesClassification
 	switch m["drillType"] {
 	case string(DrillTypeRegional):
@@ -37,6 +40,9 @@ func unmarshalDrillResourcePropertiesClassification(rawMsg json.RawMessage) (Dri
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DrillResourcePropertiesClassification
 	switch m["drillType"] {
 	case string(DrillTypeRegional):
@@ -59,6 +65,9 @@ func unmarshalRecoveryGroupBaseActionClassification(rawMsg json.RawMessage) (Rec
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecoveryGroupBaseActionClassification
 	switch m["type"] {
@@ -101,6 +110,9 @@ func unmarshalResourceBaseProtectionSolutionSettingClassification(rawMsg json.Ra
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ResourceBaseProtectionSolutionSettingClassification
 	switch m["protectionSolutionType"] {

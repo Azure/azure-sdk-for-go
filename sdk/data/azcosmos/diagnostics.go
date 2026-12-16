@@ -283,29 +283,41 @@ type OperationDiagnostic struct {
 	Error error
 }
 
-// reportDiagnostics passes a completed operation to the configured DiagnosticsHandler. Callers
-// invoke it after releasing the client lifetime guard and any pager lock, so the handler may close
-// the client. Diagnostics carried by a returned [*Error] take precedence.
-func (c *Client) reportDiagnostics(ctx context.Context, operation, databaseID, containerID string, diagnostics *Diagnostics, err error) {
-	c.reportDiagnosticsAfter(ctx, operation, databaseID, containerID, nil, diagnostics, err)
+// reportDiagnostics passes a completed operation to the sampled operation log and the configured
+// DiagnosticsHandler. Callers invoke it after releasing the client lifetime guard and any pager
+// lock, so the handler may close the client. Diagnostics and the activity ID carried by a returned
+// [*Error] take precedence.
+func (c *Client) reportDiagnostics(ctx context.Context, operation, databaseID, containerID, activityID string, diagnostics *Diagnostics, err error) {
+	c.reportDiagnosticsAfter(ctx, operation, databaseID, containerID, nil, activityID, diagnostics, err)
 }
 
 // reportDiagnosticsAfter reports an operation whose returned charge also covers earlier native
 // completions, such as a metadata read before a query's first page. The handler receives one
 // snapshot spanning those completions and the final one, so its totals match the returned charge.
-func (c *Client) reportDiagnosticsAfter(ctx context.Context, operation, databaseID, containerID string, earlier []*Diagnostics, diagnostics *Diagnostics, err error) {
-	if c.options.DiagnosticsHandler == nil {
+func (c *Client) reportDiagnosticsAfter(ctx context.Context, operation, databaseID, containerID string, earlier []*Diagnostics, activityID string, diagnostics *Diagnostics, err error) {
+	if c.options.DiagnosticsHandler == nil && !c.operationLog.enabled() {
 		return
 	}
 	var operationErr *Error
 	if errors.As(err, &operationErr) {
 		diagnostics = operationErr.Diagnostics
 	}
-	c.emitDiagnostics(ctx, operation, databaseID, containerID, combineDiagnostics(append(slices.Clip(earlier), diagnostics)...), err)
+	c.emitDiagnostics(ctx, operation, databaseID, containerID, activityID, combineDiagnostics(append(slices.Clip(earlier), diagnostics)...), err)
 }
 
-// emitDiagnostics passes diagnostics to the handler as given, without preferring those of err.
-func (c *Client) emitDiagnostics(ctx context.Context, operation, databaseID, containerID string, diagnostics *Diagnostics, err error) {
+// emitDiagnostics writes the operation's sampled log entry, if any, then passes diagnostics to the
+// handler as given, without preferring those of err.
+func (c *Client) emitDiagnostics(ctx context.Context, operation, databaseID, containerID, activityID string, diagnostics *Diagnostics, err error) {
+	if c.operationLog.enabled() {
+		var operationErr *Error
+		if errors.As(err, &operationErr) && operationErr.ActivityID != "" {
+			activityID = operationErr.ActivityID
+		}
+		c.operationLog.record(operationRecord{
+			operation: operation, databaseID: databaseID, containerID: containerID,
+			activityID: activityID, diagnostics: diagnostics, err: err,
+		})
+	}
 	handler := c.options.DiagnosticsHandler
 	if handler == nil {
 		return

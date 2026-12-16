@@ -66,7 +66,7 @@ func (c *ContainerClient) ExecuteTransactionalBatch(ctx context.Context, batch T
 	var completed []*Diagnostics
 	defer func() {
 		release()
-		c.database.client.reportDiagnosticsAfter(ctx, req.kind.name(), req.databaseID, req.containerID, completed, response.Diagnostics, resultErr)
+		c.database.client.reportDiagnosticsAfter(ctx, req.kind.name(), req.databaseID, req.containerID, completed, response.ActivityID, response.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return TransactionalBatchResponse{}, err

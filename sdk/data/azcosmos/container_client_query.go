@@ -61,7 +61,7 @@ func (p *QueryItemsPager[T]) NextPage(ctx context.Context) (QueryItemsResponse[T
 	var observation pageObservation
 	page, err := p.nextPage(ctx, &observation)
 	if observation.observed {
-		p.client.reportDiagnosticsAfter(ctx, "QueryItems", p.req.databaseID, p.req.containerID, []*Diagnostics{observation.setup}, page.Diagnostics, err)
+		p.client.reportDiagnosticsAfter(ctx, "QueryItems", p.req.databaseID, p.req.containerID, []*Diagnostics{observation.setup}, page.ActivityID, page.Diagnostics, err)
 	}
 	return page, err
 }

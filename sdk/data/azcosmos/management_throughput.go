@@ -186,7 +186,7 @@ func (c *Client) readThroughput(ctx context.Context, databaseID, containerID str
 	// ctx is passed explicitly because it is replaced by a derived query context below.
 	defer func(ctx context.Context) {
 		release()
-		c.reportDiagnosticsAfter(ctx, "ReadThroughput", databaseID, containerID, completed, out.Diagnostics, resultErr)
+		c.reportDiagnosticsAfter(ctx, "ReadThroughput", databaseID, containerID, completed, out.ActivityID, out.Diagnostics, resultErr)
 	}(ctx)
 	if err := ctx.Err(); err != nil {
 		return ThroughputResponse{}, err
@@ -307,10 +307,11 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 	defer func(ctx context.Context) {
 		release()
 		var diagnostics *Diagnostics
+		var activityID string
 		if poller != nil {
-			diagnostics = poller.result.Diagnostics
+			diagnostics, activityID = poller.result.Diagnostics, poller.result.ActivityID
 		}
-		c.reportDiagnosticsAfter(ctx, "BeginReplaceThroughput", databaseID, containerID, completed, diagnostics, resultErr)
+		c.reportDiagnosticsAfter(ctx, "BeginReplaceThroughput", databaseID, containerID, completed, activityID, diagnostics, resultErr)
 	}(ctx)
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -351,8 +352,8 @@ func (c *Client) beginReplaceThroughput(ctx context.Context, databaseID, contain
 		readOptions = options.Operation.clone()
 	}
 	poller = &ThroughputPoller{result: result, done: !initial.pending}
-	poller.report = func(ctx context.Context, diagnostics *Diagnostics, err error) {
-		c.emitDiagnostics(ctx, "PollThroughput", databaseID, containerID, diagnostics, err)
+	poller.report = func(ctx context.Context, activityID string, diagnostics *Diagnostics, err error) {
+		c.emitDiagnostics(ctx, "PollThroughput", databaseID, containerID, activityID, diagnostics, err)
 	}
 	poller.poll = func(ctx context.Context) (managementResult, error) {
 		if err := validateManagementContext(ctx, readOptions); err != nil {
@@ -397,7 +398,7 @@ type ThroughputPoller struct {
 	// started is set by poll, under mu, once the read has acquired the client.
 	started bool
 	// report passes a completed read to the DiagnosticsHandler. It is nil when not reporting.
-	report func(context.Context, *Diagnostics, error)
+	report func(ctx context.Context, activityID string, diagnostics *Diagnostics, err error)
 }
 
 // Done reports whether terminal success or failure has been observed.
@@ -413,7 +414,7 @@ func (p *ThroughputPoller) Poll(ctx context.Context) (ThroughputResponse, error)
 	response, diagnostics, started, err := p.advance(ctx)
 	// Reported after the lock is released, so a handler may call Done or Result.
 	if started && p.report != nil {
-		p.report(ctx, diagnostics, err)
+		p.report(ctx, response.ActivityID, diagnostics, err)
 	}
 	return response, err
 }

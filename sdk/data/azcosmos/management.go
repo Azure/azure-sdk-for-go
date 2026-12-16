@@ -117,7 +117,7 @@ func (c *Client) createDatabase(ctx context.Context, properties DatabaseProperti
 	}
 	defer func() {
 		release()
-		c.reportDiagnostics(ctx, operationKindCreateDatabase.name(), properties.ID, "", out.Diagnostics, resultErr)
+		c.reportDiagnostics(ctx, operationKindCreateDatabase.name(), properties.ID, "", out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return DatabaseResponse{}, err
@@ -213,7 +213,7 @@ func (d *DatabaseClient) read(ctx context.Context, options *ReadDatabaseOptions)
 	}
 	defer func() {
 		release()
-		d.client.reportDiagnostics(ctx, operationKindReadDatabase.name(), d.id, "", out.Diagnostics, resultErr)
+		d.client.reportDiagnostics(ctx, operationKindReadDatabase.name(), d.id, "", out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return DatabaseResponse{}, err
@@ -244,7 +244,7 @@ func (d *DatabaseClient) delete(ctx context.Context, options *DeleteDatabaseOpti
 	}
 	defer func() {
 		release()
-		d.client.reportDiagnostics(ctx, operationKindDeleteDatabase.name(), d.id, "", out.Diagnostics, resultErr)
+		d.client.reportDiagnostics(ctx, operationKindDeleteDatabase.name(), d.id, "", out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return DatabaseResponse{}, err
@@ -287,7 +287,7 @@ func (d *DatabaseClient) createContainer(ctx context.Context, properties Contain
 	}
 	defer func() {
 		release()
-		d.client.reportDiagnostics(ctx, operationKindCreateContainer.name(), d.id, properties.ID, out.Diagnostics, resultErr)
+		d.client.reportDiagnostics(ctx, operationKindCreateContainer.name(), d.id, properties.ID, out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return ContainerResponse{}, err
@@ -327,7 +327,7 @@ func (c *ContainerClient) readContainer(ctx context.Context, options *ReadContai
 	}
 	defer func() {
 		release()
-		c.database.client.reportDiagnostics(ctx, operationKindReadContainer.name(), c.database.id, c.id, out.Diagnostics, resultErr)
+		c.database.client.reportDiagnostics(ctx, operationKindReadContainer.name(), c.database.id, c.id, out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return ContainerResponse{}, err
@@ -358,7 +358,7 @@ func (c *ContainerClient) deleteContainer(ctx context.Context, options *DeleteCo
 	}
 	defer func() {
 		release()
-		c.database.client.reportDiagnostics(ctx, operationKindDeleteContainer.name(), c.database.id, c.id, out.Diagnostics, resultErr)
+		c.database.client.reportDiagnostics(ctx, operationKindDeleteContainer.name(), c.database.id, c.id, out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return ContainerResponse{}, err
@@ -413,7 +413,7 @@ func (c *ContainerClient) Replace(ctx context.Context, properties ContainerPrope
 	}
 	defer func() {
 		release()
-		c.database.client.reportDiagnostics(ctx, operationKindReplaceContainer.name(), c.database.id, c.id, out.Diagnostics, resultErr)
+		c.database.client.reportDiagnostics(ctx, operationKindReplaceContainer.name(), c.database.id, c.id, out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return ContainerResponse{}, err

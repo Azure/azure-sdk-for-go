@@ -288,9 +288,20 @@ V2 also does not emit azcore OpenTelemetry spans.
 
 The Go binding emits `azcosmos.EventDiagnostics` (`CosmosDiagnostics`) when copying native
 diagnostics fails, and `azcosmos.EventRouting` (`CosmosRouting`) for an unrecognized application
-region. These are not per-request transport or retry logs. To receive them, register a listener
-with `log.SetListener` and select events with `log.SetEvents` from
+region. To receive these and the sampled operation log below, register a listener with
+`log.SetListener`, and optionally select events with `log.SetEvents`, from
 `github.com/Azure/azure-sdk-for-go/sdk/azcore/log` before using SDK clients.
+
+`azcosmos.EventOperationSampled` (`CosmosOperationSampled`) logs problem operations, and nothing
+is written unless a listener is set. An operation or pager page is logged when it returns an error
+or its diagnostics report a failure, or when it is slower or costlier than
+`ClientOptions.DiagnosticsThresholds`. The defaults are 1 second for point operations, 3 seconds
+for batches and pager pages, and 1000 request units. Each client writes at most 100 entries a
+minute by default, plus a reserve of 10 failures; a `reason=suppressed` entry reports what was
+dropped. Each entry is one key=value line, including the activity ID when known, followed by
+`Diagnostics.JSON()` at the client's `DiagnosticsVerbosity`. Entries include database and container
+names, but no item IDs, partition-key values, query text, document bodies, or error messages. The
+line is diagnostic text, not a stable format.
 
 For operation details, inspect `Response.Diagnostics` and `Error.Diagnostics` when present.
 `ClientOptions.DiagnosticsHandler` observes every completed operation that reaches the client:
@@ -298,8 +309,8 @@ item, batch, management, throughput, and feed range calls, and each page of a qu
 change feed, or management pager. A throughput poller reports each poll. When a call's charge
 includes setup work, such as a metadata read before a query's first page, the handler's diagnostics
 include that work too. Handlers must be safe for concurrent calls and handle nil diagnostics.
-These diagnostics do not automatically emit logs, metrics, or spans. See the
-[logging and telemetry design](docs/specs/0001-go-v2-ffi-design.md#logging-and-telemetry-emission)
+The handler runs whether or not sampled logging is enabled, and does not emit metrics or spans. See
+the [logging and telemetry design](docs/specs/0001-go-v2-ffi-design.md#logging-and-telemetry-emission)
 for the collection and emission responsibilities.
 
 ## Advanced availability

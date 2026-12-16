@@ -239,7 +239,7 @@ func (c *ContainerClient) GetFeedRanges(ctx context.Context, options *GetFeedRan
 	}
 	defer func() {
 		release()
-		c.database.client.reportDiagnostics(ctx, "GetFeedRanges", c.database.id, c.id, out.Diagnostics, resultErr)
+		c.database.client.reportDiagnostics(ctx, "GetFeedRanges", c.database.id, c.id, out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return GetFeedRangesResponse{}, err
@@ -265,7 +265,7 @@ func (c *ContainerClient) GetFeedRangeForPartitionKey(ctx context.Context, parti
 	}
 	defer func() {
 		release()
-		c.database.client.reportDiagnostics(ctx, "GetFeedRangeForPartitionKey", c.database.id, c.id, out.Diagnostics, resultErr)
+		c.database.client.reportDiagnostics(ctx, "GetFeedRangeForPartitionKey", c.database.id, c.id, out.ActivityID, out.Diagnostics, resultErr)
 	}()
 	if err := ctx.Err(); err != nil {
 		return FeedRangeResponse{}, err

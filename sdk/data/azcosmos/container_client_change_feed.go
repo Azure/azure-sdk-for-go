@@ -58,7 +58,7 @@ func (p *ChangeFeedPager[T]) NextPage(ctx context.Context) (ChangeFeedResponse[T
 	var observation pageObservation
 	page, err := p.nextPage(ctx, &observation)
 	if observation.observed {
-		p.client.reportDiagnosticsAfter(ctx, "ReadChangeFeed", p.req.databaseID, p.req.containerID, []*Diagnostics{observation.setup}, page.Diagnostics, err)
+		p.client.reportDiagnosticsAfter(ctx, "ReadChangeFeed", p.req.databaseID, p.req.containerID, []*Diagnostics{observation.setup}, page.ActivityID, page.Diagnostics, err)
 	}
 	return page, err
 }

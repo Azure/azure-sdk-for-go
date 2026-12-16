@@ -50,7 +50,7 @@ type TransactionalBatchOptions struct {
 // in the background. [Client.Close] waits for that work before releasing its resources.
 // ctx must not be nil; options may be nil.
 // Do not mutate batch while it is executing.
-func (c *ContainerClient) ExecuteTransactionalBatch(ctx context.Context, batch TransactionalBatch, options *TransactionalBatchOptions) (TransactionalBatchResponse, error) {
+func (c *ContainerClient) ExecuteTransactionalBatch(ctx context.Context, batch TransactionalBatch, options *TransactionalBatchOptions) (response TransactionalBatchResponse, resultErr error) {
 	req, err := newTransactionalBatchRequest(batch, options)
 	if err != nil {
 		return TransactionalBatchResponse{}, err
@@ -63,11 +63,15 @@ func (c *ContainerClient) ExecuteTransactionalBatch(ctx context.Context, batch T
 	if err != nil {
 		return TransactionalBatchResponse{}, err
 	}
-	defer release()
+	var completed []*Diagnostics
+	defer func() {
+		release()
+		c.database.client.reportDiagnosticsAfter(ctx, req.kind.name(), req.databaseID, req.containerID, completed, response.Diagnostics, resultErr)
+	}()
 	if err := ctx.Err(); err != nil {
 		return TransactionalBatchResponse{}, err
 	}
-	return c.database.client.executeBatch(ctx, req, len(batch.operations))
+	return c.database.client.executeBatch(ctx, req, len(batch.operations), &completed)
 }
 
 func newTransactionalBatchRequest(batch TransactionalBatch, options *TransactionalBatchOptions) (itemRequest, error) {

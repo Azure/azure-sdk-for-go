@@ -66,7 +66,7 @@ func (c *Client) openReadMany(context.Context, *readManyRequest) (queryCursor, e
 	return nil, newDriverUnavailableError()
 }
 
-func (c *Client) executeBatch(context.Context, itemRequest, int) (TransactionalBatchResponse, error) {
+func (c *Client) executeBatch(context.Context, itemRequest, int, *[]*Diagnostics) (TransactionalBatchResponse, error) {
 	return TransactionalBatchResponse{}, newDriverUnavailableError()
 }
 

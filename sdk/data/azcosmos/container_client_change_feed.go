@@ -55,6 +55,15 @@ func (p *ChangeFeedPager[T]) More() bool {
 // Decoding failures return a zero page and stop iteration, retaining the cursor for checkpointing.
 // A subsequent checkpoint skips the entire failed page. Call Close to release the cursor.
 func (p *ChangeFeedPager[T]) NextPage(ctx context.Context) (ChangeFeedResponse[T], error) {
+	var observation pageObservation
+	page, err := p.nextPage(ctx, &observation)
+	if observation.observed {
+		p.client.reportDiagnosticsAfter(ctx, "ReadChangeFeed", p.req.databaseID, p.req.containerID, []*Diagnostics{observation.setup}, page.Diagnostics, err)
+	}
+	return page, err
+}
+
+func (p *ChangeFeedPager[T]) nextPage(ctx context.Context, observation *pageObservation) (ChangeFeedResponse[T], error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.validationErr != nil {
@@ -78,6 +87,7 @@ func (p *ChangeFeedPager[T]) NextPage(ctx context.Context) (ChangeFeedResponse[T
 	if p.done {
 		return ChangeFeedResponse[T]{}, &Error{Code: CodeClientError, Message: "azcosmos: change feed pager is closed"}
 	}
+	observation.observed = true
 	if err := ctx.Err(); err != nil {
 		return ChangeFeedResponse[T]{}, err
 	}
@@ -89,6 +99,7 @@ func (p *ChangeFeedPager[T]) NextPage(ctx context.Context) (ChangeFeedResponse[T
 	var setup Response
 	if p.cursor == nil {
 		p.cursor, setup, err = p.client.openChangeFeed(ctx, &p.req)
+		observation.setup = setup.Diagnostics
 		if err != nil {
 			p.finish()
 			return ChangeFeedResponse[T]{}, addSetupCharge(err, setup, "fetching change feed page")

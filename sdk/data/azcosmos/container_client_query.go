@@ -58,6 +58,15 @@ func (p *QueryItemsPager[T]) More() bool {
 // Decoding failures return a zero page and stop iteration, retaining the cursor for checkpointing.
 // A subsequent checkpoint skips the entire failed page. Call Close to release the cursor.
 func (p *QueryItemsPager[T]) NextPage(ctx context.Context) (QueryItemsResponse[T], error) {
+	var observation pageObservation
+	page, err := p.nextPage(ctx, &observation)
+	if observation.observed {
+		p.client.reportDiagnosticsAfter(ctx, "QueryItems", p.req.databaseID, p.req.containerID, []*Diagnostics{observation.setup}, page.Diagnostics, err)
+	}
+	return page, err
+}
+
+func (p *QueryItemsPager[T]) nextPage(ctx context.Context, observation *pageObservation) (QueryItemsResponse[T], error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.validationErr != nil {
@@ -81,6 +90,7 @@ func (p *QueryItemsPager[T]) NextPage(ctx context.Context) (QueryItemsResponse[T
 	if p.done {
 		return QueryItemsResponse[T]{}, &Error{Code: CodeClientError, Message: "azcosmos: query pager is closed or exhausted"}
 	}
+	observation.observed = true
 	if err := ctx.Err(); err != nil {
 		return QueryItemsResponse[T]{}, err
 	}
@@ -92,6 +102,7 @@ func (p *QueryItemsPager[T]) NextPage(ctx context.Context) (QueryItemsResponse[T
 	var setup Response
 	if p.cursor == nil {
 		p.cursor, setup, err = p.client.openQuery(ctx, &p.req)
+		observation.setup = setup.Diagnostics
 		if err != nil {
 			p.finish()
 			return QueryItemsResponse[T]{}, addQuerySetupCharge(err, setup)

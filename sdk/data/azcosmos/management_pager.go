@@ -81,6 +81,15 @@ func (p *ManagementPager[T]) More() bool {
 // NextPage fetches one page. Execution or decoding errors close the cursor.
 // Argument and pre-submission cancellation errors leave the pager usable.
 func (p *ManagementPager[T]) NextPage(ctx context.Context) (ManagementQueryResponse[T], error) {
+	var observed bool
+	page, err := p.nextPage(ctx, &observed)
+	if observed {
+		p.client.reportDiagnostics(ctx, p.request.kind.name(), p.request.databaseID, "", page.Diagnostics, err)
+	}
+	return page, err
+}
+
+func (p *ManagementPager[T]) nextPage(ctx context.Context, observed *bool) (ManagementQueryResponse[T], error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.validationErr != nil {
@@ -97,6 +106,7 @@ func (p *ManagementPager[T]) NextPage(ctx context.Context) (ManagementQueryRespo
 	if p.done {
 		return ManagementQueryResponse[T]{}, &Error{Code: CodeClientError, Message: "azcosmos: management pager is closed or exhausted"}
 	}
+	*observed = true
 	if err := ctx.Err(); err != nil {
 		return ManagementQueryResponse[T]{}, err
 	}

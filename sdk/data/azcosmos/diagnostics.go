@@ -4,8 +4,11 @@
 package azcosmos
 
 import (
+	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -262,17 +265,95 @@ type DiagnosticAttempt struct {
 	ServerDurationMS float64
 }
 
-// OperationDiagnostic describes an item call that passed validation and acquired its client.
-// Diagnostics can be nil when context cancellation returns before native completion.
+// OperationDiagnostic describes a call, or one pager page, that passed validation and acquired
+// its client. Diagnostics can be nil when context cancellation returns before native completion
+// or when no service request was needed.
 type OperationDiagnostic struct {
-	// Operation is the item operation name.
+	// Operation is the operation name, such as "ReadItem", "QueryItems",
+	// "ExecuteTransactionalBatch" or "CreateContainer". Pagers report one call per page.
 	Operation string
-	// DatabaseID is the database addressed by the call.
+	// DatabaseID is the database addressed by the call. It is empty for account-level calls.
 	DatabaseID string
-	// ContainerID is the container addressed by the call.
+	// ContainerID is the container addressed by the call. It is empty for account- and
+	// database-level calls.
 	ContainerID string
 	// Diagnostics is a Go-owned native snapshot, when available.
 	Diagnostics *Diagnostics
 	// Error is the error returned by the Go call.
 	Error error
+}
+
+// reportDiagnostics passes a completed operation to the configured DiagnosticsHandler. Callers
+// invoke it after releasing the client lifetime guard and any pager lock, so the handler may close
+// the client. Diagnostics carried by a returned [*Error] take precedence.
+func (c *Client) reportDiagnostics(ctx context.Context, operation, databaseID, containerID string, diagnostics *Diagnostics, err error) {
+	c.reportDiagnosticsAfter(ctx, operation, databaseID, containerID, nil, diagnostics, err)
+}
+
+// reportDiagnosticsAfter reports an operation whose returned charge also covers earlier native
+// completions, such as a metadata read before a query's first page. The handler receives one
+// snapshot spanning those completions and the final one, so its totals match the returned charge.
+func (c *Client) reportDiagnosticsAfter(ctx context.Context, operation, databaseID, containerID string, earlier []*Diagnostics, diagnostics *Diagnostics, err error) {
+	if c.options.DiagnosticsHandler == nil {
+		return
+	}
+	var operationErr *Error
+	if errors.As(err, &operationErr) {
+		diagnostics = operationErr.Diagnostics
+	}
+	c.emitDiagnostics(ctx, operation, databaseID, containerID, combineDiagnostics(append(slices.Clip(earlier), diagnostics)...), err)
+}
+
+// emitDiagnostics passes diagnostics to the handler as given, without preferring those of err.
+func (c *Client) emitDiagnostics(ctx context.Context, operation, databaseID, containerID string, diagnostics *Diagnostics, err error) {
+	handler := c.options.DiagnosticsHandler
+	if handler == nil {
+		return
+	}
+	handler(ctx, OperationDiagnostic{
+		Operation: operation, DatabaseID: databaseID, ContainerID: containerID,
+		Diagnostics: diagnostics, Error: err,
+	})
+}
+
+// combineDiagnostics merges sequential native completions into one snapshot. Nil and repeated
+// snapshots are skipped, because setup diagnostics are often copied onto a later error. A single
+// distinct snapshot is returned unchanged. Final status comes from the last snapshot; counts,
+// charges and elapsed time are summed, and attempts and regions keep execution order.
+func combineDiagnostics(parts ...*Diagnostics) *Diagnostics {
+	distinct := make([]*Diagnostics, 0, len(parts))
+	for _, part := range parts {
+		if part != nil && !slices.Contains(distinct, part) {
+			distinct = append(distinct, part)
+		}
+	}
+	switch len(distinct) {
+	case 0:
+		return nil
+	case 1:
+		return distinct[0]
+	}
+	last := distinct[len(distinct)-1]
+	combined := &Diagnostics{StatusCode: last.StatusCode, SubStatus: last.SubStatus, Completed: last.Completed, Failed: last.Failed}
+	for _, part := range distinct {
+		combined.AttemptCount += part.AttemptCount
+		combined.TotalRequestCharge += part.TotalRequestCharge
+		combined.Elapsed += part.Elapsed
+		combined.Compacted = combined.Compacted || part.Compacted
+		for _, region := range part.RegionsContacted {
+			if !slices.Contains(combined.RegionsContacted, region) {
+				combined.RegionsContacted = append(combined.RegionsContacted, region)
+			}
+		}
+		combined.Attempts = append(combined.Attempts, part.Attempts...)
+	}
+	combined.initializeJSON(last.jsonVerbosity())
+	return combined
+}
+
+// pageObservation records whether a pager call reached the driver and, for a first page, the
+// diagnostics of the setup completion whose charge the page includes.
+type pageObservation struct {
+	observed bool
+	setup    *Diagnostics
 }

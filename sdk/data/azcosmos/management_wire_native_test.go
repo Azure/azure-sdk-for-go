@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -453,4 +454,88 @@ func TestManagementNativeThroughputHeaderInheritance(t *testing.T) {
 			require.Equal(t, int32(2), creates.Load())
 		})
 	}
+}
+
+func TestDiagnosticsHandlerThroughputIncludesSetupReads(t *testing.T) {
+	charges := map[string]string{"/dbs/db": "1", "/offers": "2", "PUT /offers/offer-id": "4", "GET /offers/offer-id": "8"}
+	var mu sync.Mutex
+	var charged []float64
+	server := newMetadataServer(t, func(w http.ResponseWriter, r *http.Request) bool {
+		key := r.URL.Path
+		if key == "/offers/offer-id" {
+			key = r.Method + " " + key
+		}
+		charge, ok := charges[key]
+		if !ok {
+			return false
+		}
+		mu.Lock()
+		value, err := strconv.ParseFloat(charge, 64)
+		require.NoError(t, err)
+		charged = append(charged, value)
+		mu.Unlock()
+		w.Header().Set("x-ms-request-charge", charge)
+		switch key {
+		case "/dbs/db":
+			_, _ = io.WriteString(w, `{"id":"db","_rid":"db-rid"}`)
+		case "/offers":
+			_, _ = io.WriteString(w, `{"Offers":[{"id":"offer-id","offerResourceId":"db-rid","offerVersion":"V2","content":{"offerThroughput":400}}],"_count":1}`)
+		case "PUT /offers/offer-id":
+			w.Header().Set("x-ms-offer-replace-pending", "true")
+			_, _ = io.WriteString(w, `{"id":"offer-id","content":{"offerThroughput":400}}`)
+		default:
+			_, _ = io.WriteString(w, `{"id":"offer-id","content":{"offerThroughput":600}}`)
+		}
+		return true
+	})
+	// spent returns the charge of the requests served since the previous call.
+	seen := 0
+	spent := func() float64 {
+		mu.Lock()
+		defer mu.Unlock()
+		total := 0.0
+		for _, value := range charged[seen:] {
+			total += value
+		}
+		seen = len(charged)
+		return total
+	}
+	recorder := &diagnosticsRecorder{}
+	client, err := NewClientWithKey(t.Context(), server.URL, mustKeyCredential(t), &ClientOptions{DiagnosticsHandler: recorder.handle})
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, client.Close()) })
+	database, err := client.NewDatabase("db")
+	require.NoError(t, err)
+	recorder.take()
+	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
+	defer cancel()
+
+	single := func(operation string) OperationDiagnostic {
+		t.Helper()
+		events := recorder.take()
+		require.Len(t, events, 1)
+		require.Equal(t, operation, events[0].Operation)
+		require.NoError(t, events[0].Error)
+		require.NotNil(t, events[0].Diagnostics)
+		return events[0]
+	}
+
+	read, err := database.ReadThroughput(ctx, nil)
+	require.NoError(t, err)
+	served := spent()
+	require.Greater(t, served, 2.0, "the read must include setup work")
+	require.Equal(t, served, read.RequestCharge)
+	require.Equal(t, served, single("ReadThroughput").Diagnostics.TotalRequestCharge)
+
+	poller, err := database.BeginReplaceThroughput(ctx, ThroughputProperties{ManualThroughput: to(uint64(600))}, nil)
+	require.NoError(t, err)
+	served = spent()
+	require.Greater(t, served, 4.0, "the submission must include setup work")
+	require.Equal(t, served, single("BeginReplaceThroughput").Diagnostics.TotalRequestCharge)
+
+	_, err = poller.Poll(ctx)
+	require.NoError(t, err)
+	require.True(t, poller.Done())
+	require.Equal(t, 8.0, spent())
+	require.Equal(t, 8.0, single("PollThroughput").Diagnostics.TotalRequestCharge, "each poll reports only its own read")
 }

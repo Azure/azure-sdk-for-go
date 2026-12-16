@@ -33,8 +33,14 @@ type ClientOptions struct {
 	// [ProximityTo] expands a known application region to the SDK's estimated proximity order.
 	Routing RoutingStrategy
 
-	// DiagnosticsHandler observes completed item calls after their lifetime guard is released.
-	// It must be safe for concurrent calls. Query-specific diagnostics are not configured here.
+	// DiagnosticsHandler observes every completed operation after its client lifetime guard is
+	// released: item calls, transactional batches, management and throughput calls, feed-range
+	// discovery, and each page fetched by a query, read-many, change-feed or management pager.
+	// When a call's charge includes setup completions, such as the metadata read before a query's
+	// first page, its Diagnostics combine them. Each throughput poll is reported separately.
+	// It is not called when validation fails before the client is acquired. It runs synchronously
+	// on the caller's goroutine, must be safe for concurrent calls, and must handle nil
+	// Diagnostics. Check [OperationDiagnostic.Operation] to tell operations apart.
 	DiagnosticsHandler func(context.Context, OperationDiagnostic)
 	// DiagnosticsVerbosity controls how much detail [Diagnostics.JSON] renders on first use. The
 	// zero value, DiagnosticsVerbosityDefault, resolves to DiagnosticsVerbositySummary. It applies

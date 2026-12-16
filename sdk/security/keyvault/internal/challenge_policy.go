@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"strings"
 	"sync"
@@ -15,6 +16,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
 )
 
 const challengeMatchError = `challenge resource "%s" doesn't match the requested domain. Set DisableChallengeResourceVerification to true in your client options to disable. See https://aka.ms/azsdk/blog/vault-uri for more information`
@@ -43,14 +45,23 @@ type challengeOrigin struct {
 }
 
 func requestOrigin(u *url.URL) (challengeOrigin, error) {
-	if u.Scheme != "https" || u.Hostname() == "" {
-		return challengeOrigin{}, errors.New("Key Vault authentication requires an HTTPS origin")
+	if u == nil || !strings.EqualFold(u.Scheme, "https") || u.Hostname() == "" {
+		return challengeOrigin{}, errors.New("authentication requires an HTTPS origin for Key Vault")
+	}
+	host := strings.ToLower(u.Hostname())
+	if addr, err := netip.ParseAddr(host); err == nil {
+		host = addr.String()
 	}
 	port := u.Port()
 	if port == "" {
 		port = "443"
+	} else {
+		port = strings.TrimLeft(port, "0")
+		if port == "" {
+			port = "0"
+		}
 	}
-	return challengeOrigin{host: strings.ToLower(u.Hostname()), port: port}, nil
+	return challengeOrigin{host: host, port: port}, nil
 }
 
 var errChallengeOrigin = errors.New("request origin doesn't match the Key Vault authentication challenge origin")
@@ -60,6 +71,26 @@ type reqBody struct {
 	contentType string
 }
 
+type keyVaultChallengePolicy struct {
+	policy.Policy
+	authenticate bool
+}
+
+func (p keyVaultChallengePolicy) Do(req *policy.Request) (*http.Response, error) {
+	res, err := p.Policy.Do(req)
+	if p.authenticate && err == nil && res != nil && res.Request != nil && res.Request.URL != nil {
+		origin, originErr := requestOrigin(req.Raw().URL)
+		responseOrigin, responseErr := requestOrigin(res.Request.URL)
+		if originErr == nil && (responseErr != nil || responseOrigin != origin) {
+			if res.Body != nil {
+				_ = res.Body.Close()
+			}
+			return nil, errorinfo.NonRetriableError(errChallengeOrigin)
+		}
+	}
+	return res, err
+}
+
 func NewKeyVaultChallengePolicy(cred azcore.TokenCredential, opts *KeyVaultChallengePolicyOptions) policy.Policy {
 	if opts == nil {
 		opts = &KeyVaultChallengePolicyOptions{}
@@ -67,12 +98,13 @@ func NewKeyVaultChallengePolicy(cred azcore.TokenCredential, opts *KeyVaultChall
 	kv := keyVaultAuthorizer{
 		verifyChallengeResource: !opts.DisableChallengeResourceVerification,
 	}
-	return runtime.NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
+	bearer := runtime.NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
 		AuthorizationHandler: policy.AuthorizationHandler{
 			OnRequest:   kv.authorize,
 			OnChallenge: kv.authorizeOnChallenge,
 		},
 	})
+	return keyVaultChallengePolicy{Policy: bearer, authenticate: cred != nil}
 }
 
 func (k *keyVaultAuthorizer) authorize(req *policy.Request, authNZ func(policy.TokenRequestOptions) error) error {
@@ -108,6 +140,12 @@ func (k *keyVaultAuthorizer) authorizeOnChallenge(req *policy.Request, res *http
 	origin, err := requestOrigin(req.Raw().URL)
 	if err != nil {
 		return err
+	}
+	if res.Request != nil && res.Request.URL != nil {
+		responseOrigin, err := requestOrigin(res.Request.URL)
+		if err != nil || responseOrigin != origin {
+			return errChallengeOrigin
+		}
 	}
 	tro, err := k.parseChallenge(res, req.Raw())
 	if err != nil {
@@ -178,7 +216,9 @@ func (k *keyVaultAuthorizer) parseChallenge(resp *http.Response, req *http.Reque
 		if err != nil {
 			return policy.TokenRequestOptions{}, fmt.Errorf("invalid challenge resource %q: %v", scope, err)
 		}
-		if !strings.HasSuffix(req.URL.Host, "."+parsed.Host) {
+		host := strings.ToLower(req.URL.Hostname())
+		resourceHost := strings.ToLower(parsed.Hostname())
+		if resourceHost == "" || !strings.HasSuffix(host, "."+resourceHost) {
 			return policy.TokenRequestOptions{}, fmt.Errorf(challengeMatchError, scope)
 		}
 	}

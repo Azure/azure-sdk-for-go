@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"sync"
 	"testing"
@@ -47,6 +48,12 @@ func (cf credentialFunc) GetToken(ctx context.Context, options policy.TokenReque
 	return cf(ctx, options)
 }
 
+type roundTripperFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripperFunc) RoundTrip(req *http.Request) (*http.Response, error) {
+	return f(req)
+}
+
 func TestChallengePolicy(t *testing.T) {
 	accessToken := "***"
 	resource := "https://vault.azure.net"
@@ -63,6 +70,7 @@ func TestChallengePolicy(t *testing.T) {
 		{format: challengeResource, resource: resource, disableVerify: true, expectedScope: scope},
 		{format: challengeScope, resource: scope, expectedScope: scope},
 		{format: challengeScope, resource: scope, disableVerify: true, expectedScope: scope},
+		{format: challengeResource, resource: "https://VAULT.AZURE.NET", expectedScope: "https://VAULT.AZURE.NET/.default"},
 		// the policy should prefer scope to resource when a challenge specifies both
 		{format: fmt.Sprintf(`%s scope="%s"`, challengeResource, scope), resource: resource, expectedScope: scope},
 		{format: challengeScope + ` resource="ignore me"`, resource: scope, expectedScope: scope},
@@ -154,8 +162,181 @@ func TestChallengePolicy_Origin(t *testing.T) {
 
 			require.NoError(t, k.authorize(request("https://ONE.vault.azure.net:443/keys?page=2"), authorize))
 			require.Equal(t, 2, calls)
+			require.NoError(t, k.authorize(request("https://one.vault.azure.net:0443/keys"), authorize))
+			require.Equal(t, 3, calls)
 		})
 	}
+}
+
+func TestChallengePolicy_RedirectedChallenge(t *testing.T) {
+	const origin = "https://vault.a.b"
+	const challenge = `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://a.b"`
+	for _, verify := range []bool{true, false} {
+		for _, test := range []struct {
+			name, target string
+			allowed      bool
+		}{
+			{"same origin", "/end", true},
+			{"same origin with default port", "https://vault.a.b:443/end", true},
+			{"different host", "https://other.a.b/end", false},
+			{"different port", "https://vault.a.b:8443/end", false},
+			{"different scheme", "http://vault.a.b/end", false},
+		} {
+			t.Run(fmt.Sprintf("verify=%t/%s", verify, test.name), func(t *testing.T) {
+				var requests, tokenRequests int
+				client := &http.Client{Transport: roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+					requests++
+					if req.URL.Path == "/start" {
+						return &http.Response{
+							StatusCode: http.StatusFound,
+							Header:     http.Header{"Location": []string{test.target}},
+							Body:       http.NoBody,
+							Request:    req,
+						}, nil
+					}
+					if tokenRequests == 0 {
+						require.Empty(t, req.Header.Get("Authorization"))
+						return &http.Response{
+							StatusCode: http.StatusUnauthorized,
+							Header:     http.Header{"Www-Authenticate": []string{challenge}},
+							Body:       http.NoBody,
+							Request:    req,
+						}, nil
+					}
+					require.Equal(t, "Bearer token", req.Header.Get("Authorization"))
+					return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: http.NoBody, Request: req}, nil
+				})}
+				cred := credentialFunc(func(_ context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
+					tokenRequests++
+					require.Equal(t, []string{"https://a.b/.default"}, tro.Scopes)
+					return azcore.AccessToken{Token: "token", ExpiresOn: time.Now().Add(time.Hour)}, nil
+				})
+				p := NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: !verify})
+				pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{p}},
+					&policy.ClientOptions{Transport: client})
+				req, err := runtime.NewRequest(context.Background(), http.MethodGet, origin+"/start")
+				require.NoError(t, err)
+				res, err := pl.Do(req)
+				if !test.allowed {
+					require.ErrorIs(t, err, errChallengeOrigin)
+					var nre errorinfo.NonRetriable
+					require.ErrorAs(t, err, &nre)
+					require.Zero(t, tokenRequests)
+					require.Equal(t, 2, requests)
+					return
+				}
+				require.NoError(t, err)
+				require.Equal(t, http.StatusOK, res.StatusCode)
+				require.Equal(t, 1, tokenRequests)
+				require.Equal(t, 4, requests)
+				runtime.Drain(res)
+			})
+		}
+	}
+}
+
+func TestChallengePolicy_RedirectedResponse(t *testing.T) {
+	const origin = "https://vault.a.b"
+	const challenge = `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://a.b"`
+	var tokenRequests int
+	client := &http.Client{
+		CheckRedirect: func(req *http.Request, _ []*http.Request) error {
+			req.Header.Del("Authorization")
+			return nil
+		},
+		Transport: roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+			switch req.URL.Path {
+			case "/prime":
+				if req.Header.Get("Authorization") == "" {
+					return &http.Response{
+						StatusCode: http.StatusUnauthorized,
+						Header:     http.Header{"Www-Authenticate": []string{challenge}},
+						Body:       http.NoBody,
+						Request:    req,
+					}, nil
+				}
+			case "/start":
+				require.Equal(t, "Bearer token", req.Header.Get("Authorization"))
+				return &http.Response{
+					StatusCode: http.StatusFound,
+					Header:     http.Header{"Location": []string{"https://other.a.b/end"}},
+					Body:       http.NoBody,
+					Request:    req,
+				}, nil
+			case "/end":
+				require.Empty(t, req.Header.Get("Authorization"))
+			}
+			return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: http.NoBody, Request: req}, nil
+		}),
+	}
+	cred := credentialFunc(func(_ context.Context, _ policy.TokenRequestOptions) (azcore.AccessToken, error) {
+		tokenRequests++
+		return azcore.AccessToken{Token: "token", ExpiresOn: time.Now().Add(time.Hour)}, nil
+	})
+	p := NewKeyVaultChallengePolicy(cred, nil)
+	pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{p}},
+		&policy.ClientOptions{Transport: client})
+	req, err := runtime.NewRequest(context.Background(), http.MethodGet, origin+"/prime")
+	require.NoError(t, err)
+	res, err := pl.Do(req)
+	require.NoError(t, err)
+	runtime.Drain(res)
+	req, err = runtime.NewRequest(context.Background(), http.MethodGet, origin+"/start")
+	require.NoError(t, err)
+	_, err = pl.Do(req)
+	require.ErrorIs(t, err, errChallengeOrigin)
+	var nre errorinfo.NonRetriable
+	require.ErrorAs(t, err, &nre)
+	require.Equal(t, 1, tokenRequests)
+}
+
+func TestChallengePolicy_ResourceHostname(t *testing.T) {
+	for _, endpoint := range []string{
+		"https://vault.a.b:443",
+		"https://vault.a.b:8443",
+		"https://VAULT.a.b:8443",
+	} {
+		t.Run(endpoint, func(t *testing.T) {
+			req, err := http.NewRequest(http.MethodGet, endpoint, nil)
+			require.NoError(t, err)
+			res := &http.Response{Header: http.Header{}}
+			res.Header.Set("WWW-Authenticate", `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://a.b"`)
+			k := keyVaultAuthorizer{verifyChallengeResource: true}
+			tro, err := k.parseChallenge(res, req)
+			require.NoError(t, err)
+			require.Equal(t, []string{"https://a.b/.default"}, tro.Scopes)
+		})
+	}
+}
+
+func TestRequestOrigin(t *testing.T) {
+	for _, test := range []struct {
+		a, b string
+		same bool
+	}{
+		{"https://vault.a.b", "https://VAULT.a.b:443/path?query=1", true},
+		{"https://vault.a.b", "https://vault.a.b:0443", true},
+		{"https://[2001:db8::1]", "https://[2001:0db8:0:0:0:0:0:1]:443", true},
+		{"https://vault.a.b", "https://vault.a.b:8443", false},
+		{"https://vault.a.b", "https://other.a.b", false},
+		{"https://vault.a.b", "https://vault.a.b.evil", false},
+	} {
+		t.Run(test.a+" "+test.b, func(t *testing.T) {
+			a, err := url.Parse(test.a)
+			require.NoError(t, err)
+			b, err := url.Parse(test.b)
+			require.NoError(t, err)
+			originA, err := requestOrigin(a)
+			require.NoError(t, err)
+			originB, err := requestOrigin(b)
+			require.NoError(t, err)
+			require.Equal(t, test.same, originA == originB)
+		})
+	}
+	_, err := requestOrigin(&url.URL{Scheme: "http", Host: "vault.a.b"})
+	require.Error(t, err)
+	_, err = requestOrigin(nil)
+	require.Error(t, err)
 }
 
 func TestChallengePolicy_Tenant(t *testing.T) {
@@ -432,6 +613,7 @@ func TestChallengePolicy_ConcurrentRequests(t *testing.T) {
 	)
 
 	wg := sync.WaitGroup{}
+	wg.Add(concurrentRequestCount)
 	for i := 0; i < concurrentRequestCount; i += 1 {
 		go (func() {
 			defer wg.Done()
@@ -439,9 +621,8 @@ func TestChallengePolicy_ConcurrentRequests(t *testing.T) {
 			require.NoError(t, err)
 			res, err := pl.Do(req)
 			require.NoError(t, err)
-			defer res.Body.Close()
+			defer runtime.Drain(res)
 		})()
-		wg.Add(1)
 	}
 	wg.Wait()
 }

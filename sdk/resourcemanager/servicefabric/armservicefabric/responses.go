@@ -82,25 +82,25 @@ type ApplicationsClientUpdateResponse struct {
 // ClusterVersionsClientGetByEnvironmentResponse contains the response from method ClusterVersionsClient.GetByEnvironment.
 type ClusterVersionsClientGetByEnvironmentResponse struct {
 	// The response of a ClusterCodeVersions list operation.
-	ClusterCodeVersionsResultListResult
+	ClusterCodeVersionsListResult
 }
 
 // ClusterVersionsClientGetResponse contains the response from method ClusterVersionsClient.Get.
 type ClusterVersionsClientGetResponse struct {
 	// The response of a ClusterCodeVersions list operation.
-	ClusterCodeVersionsResultListResult
+	ClusterCodeVersionsListResult
 }
 
 // ClusterVersionsClientListByEnvironmentResponse contains the response from method ClusterVersionsClient.ListByEnvironment.
 type ClusterVersionsClientListByEnvironmentResponse struct {
 	// The response of a ClusterCodeVersions list operation.
-	ClusterCodeVersionsResultListResult
+	ClusterCodeVersionsListResult
 }
 
 // ClusterVersionsClientListResponse contains the response from method ClusterVersionsClient.List.
 type ClusterVersionsClientListResponse struct {
 	// The response of a ClusterCodeVersions list operation.
-	ClusterCodeVersionsResultListResult
+	ClusterCodeVersionsListResult
 }
 
 // ClustersClientCreateOrUpdateResponse contains the response from method ClustersClient.BeginCreateOrUpdate.

@@ -1,5 +1,11 @@
 # Release History
 
+## 3.0.0-beta.2 (2026-12-16)
+### Features Added
+
+- Package API version: Microsoft.ServiceFabric to `2026-03-01-preview`.
+
+
 ## 3.0.0-beta.1 (2026-05-12)
 ### Breaking Changes
 

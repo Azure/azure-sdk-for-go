@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "Microsoft.DataProtection": "2026-07-01"
+    "Microsoft.DataProtection": "2026-08-31-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.DataProtection",
-      "apiVersion": "2026-07-01",
+      "apiVersion": "2026-08-31-preview",
       "resourceTypes": [
         "backupVaults",
         "backupVaults/backupInstances",
@@ -14,6 +14,10 @@
         "backupVaults/backupJobs",
         "backupVaults/backupPolicies",
         "backupVaults/backupResourceGuardProxies",
+        "backupVaults/crossTenantVaultMappings",
+        "backupVaults/crossTenantVaultMappings/backupInstances",
+        "backupVaults/crossTenantVaultMappings/backupInstances/recoveryPoints",
+        "backupVaults/crossTenantVaultMappings/backupJobs",
         "backupVaults/deletedBackupInstances",
         "backupVaults/operationResults",
         "backupVaults/operationStatus",

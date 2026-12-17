@@ -212,7 +212,7 @@ func ExampleBackupVaultsClient_BeginCreateOrUpdate_createBackupVault() {
 }
 
 // Generated from example definition: 2026-07-01/VaultCRUD/PutBackupVaultCMKSettings_ResourceGuardEnabled.json
-func ExampleBackupVaultsClient_BeginCreateOrUpdate_createOrUpdateBackupVaultWithCmkAndResourceGuardEnabled() {
+func ExampleBackupVaultsClient_BeginCreateOrUpdate_createOrUpdateBackupVaultWithCMKAndResourceGuardEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -305,7 +305,7 @@ func ExampleBackupVaultsClient_BeginCreateOrUpdate_createOrUpdateBackupVaultWith
 }
 
 // Generated from example definition: 2026-07-01/VaultCRUD/PutBackupVaultWithCMK.json
-func ExampleBackupVaultsClient_BeginCreateOrUpdate_createBackupVaultWithCmk() {
+func ExampleBackupVaultsClient_BeginCreateOrUpdate_createBackupVaultWithCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -488,7 +488,7 @@ func ExampleBackupVaultsClient_BeginCreateOrUpdate_createBackupVaultWithCostMana
 }
 
 // Generated from example definition: 2026-07-01/VaultCRUD/PutBackupVaultWithMSI.json
-func ExampleBackupVaultsClient_BeginCreateOrUpdate_createBackupVaultWithMsi() {
+func ExampleBackupVaultsClient_BeginCreateOrUpdate_createBackupVaultWithMSI() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -753,7 +753,7 @@ func ExampleBackupVaultsClient_BeginUpdate_patchBackupVault() {
 }
 
 // Generated from example definition: 2026-07-01/VaultCRUD/PatchBackupVaultWithCMK.json
-func ExampleBackupVaultsClient_BeginUpdate_patchBackupVaultWithCmk() {
+func ExampleBackupVaultsClient_BeginUpdate_patchBackupVaultWithCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -992,7 +992,7 @@ func ExampleBackupVaultsClient_Get_getBackupVault() {
 }
 
 // Generated from example definition: 2026-07-01/VaultCRUD/GetBackupVaultWithCMK.json
-func ExampleBackupVaultsClient_Get_getBackupVaultWithCmk() {
+func ExampleBackupVaultsClient_Get_getBackupVaultWithCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1108,7 +1108,7 @@ func ExampleBackupVaultsClient_Get_getBackupVaultWithCostManagementSettings() {
 }
 
 // Generated from example definition: 2026-07-01/VaultCRUD/GetBackupVaultWithMSI.json
-func ExampleBackupVaultsClient_Get_getBackupVaultWithMsi() {
+func ExampleBackupVaultsClient_Get_getBackupVaultWithMSI() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

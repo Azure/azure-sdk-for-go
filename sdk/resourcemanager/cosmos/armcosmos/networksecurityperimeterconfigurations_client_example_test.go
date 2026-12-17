@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/NetworkSecurityPerimeterConfigurationReconcile.json
+// Generated from example definition: 2026-09-01-preview/NetworkSecurityPerimeterConfigurationReconcile.json
 func ExampleNetworkSecurityPerimeterConfigurationsClient_BeginReconcile() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -32,7 +32,7 @@ func ExampleNetworkSecurityPerimeterConfigurationsClient_BeginReconcile() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/NetworkSecurityPerimeterConfigurationGet.json
+// Generated from example definition: 2026-09-01-preview/NetworkSecurityPerimeterConfigurationGet.json
 func ExampleNetworkSecurityPerimeterConfigurationsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -93,7 +93,7 @@ func ExampleNetworkSecurityPerimeterConfigurationsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/NetworkSecurityPerimeterConfigurationList.json
+// Generated from example definition: 2026-09-01-preview/NetworkSecurityPerimeterConfigurationList.json
 func ExampleNetworkSecurityPerimeterConfigurationsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

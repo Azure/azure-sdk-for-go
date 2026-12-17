@@ -380,6 +380,12 @@ func GenerateChangelog(modulePath string, sdkRepo repo.SDKRepository, isCurrentP
 		return ChangelogResult{}, err
 	}
 
+	apiVersions, err := readAPIVersions(modulePath)
+	if err != nil {
+		return ChangelogResult{}, err
+	}
+	changelogData.APIVersions = apiVersions
+
 	log.Printf("Filter changelog...")
 	FilterChangelog(changelogData,
 		NonExportedFilter,
@@ -559,7 +565,17 @@ func CreateNewChangelog(modulePath string, sdkRepo repo.SDKRepository, packageVe
 		releaseDate = time.Now().Format("2006-01-02")
 	}
 
-	content := fmt.Sprintf("# Release History\n\n## %s (%s)\n### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/%s` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt).", packageVersion, releaseDate, moduleRelativePath)
+	apiVersions, err := readAPIVersions(modulePath)
+	if err != nil {
+		return err
+	}
+
+	featuresSection := ""
+	if apiVersionItem := formatAPIVersions(apiVersions); apiVersionItem != "" {
+		featuresSection = fmt.Sprintf("### Features Added\n\n- %s\n\n", apiVersionItem)
+	}
+
+	content := fmt.Sprintf("# Release History\n\n## %s (%s)\n%s### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/%s` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt).", packageVersion, releaseDate, featuresSection, moduleRelativePath)
 
 	// Write the changelog file
 	changelogPath := filepath.Join(modulePath, utils.ChangelogFileName)

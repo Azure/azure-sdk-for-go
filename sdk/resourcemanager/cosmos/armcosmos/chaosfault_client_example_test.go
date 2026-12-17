@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/ChaosFaultEnableDisable.json
+// Generated from example definition: 2026-09-01-preview/ChaosFaultEnableDisable.json
 func ExampleChaosFaultClient_BeginEnableDisable() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -55,7 +55,7 @@ func ExampleChaosFaultClient_BeginEnableDisable() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/ChaosFaultGet.json
+// Generated from example definition: 2026-09-01-preview/ChaosFaultGet.json
 func ExampleChaosFaultClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -87,7 +87,7 @@ func ExampleChaosFaultClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/ChaosFaultList.json
+// Generated from example definition: 2026-09-01-preview/ChaosFaultList.json
 func ExampleChaosFaultClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

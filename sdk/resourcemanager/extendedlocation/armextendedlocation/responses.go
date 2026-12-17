@@ -18,7 +18,7 @@ type CustomLocationsClientDeleteResponse struct {
 // CustomLocationsClientFindTargetResourceGroupResponse contains the response from method CustomLocationsClient.FindTargetResourceGroup.
 type CustomLocationsClientFindTargetResourceGroupResponse struct {
 	// The Find Target Resource Group operation response.
-	CustomLocationFindTargetResourceGroupResult
+	CustomLocationFindTargetResourceGroupResult *CustomLocationFindTargetResourceGroupResult
 }
 
 // CustomLocationsClientGetResponse contains the response from method CustomLocationsClient.Get.

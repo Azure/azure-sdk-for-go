@@ -14,6 +14,9 @@ func unmarshalBackupPolicyClassification(rawMsg json.RawMessage) (BackupPolicyCl
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BackupPolicyClassification
 	switch m["type"] {
 	case string(BackupPolicyTypeContinuous):
@@ -36,6 +39,9 @@ func unmarshalBaseCopyJobPropertiesClassification(rawMsg json.RawMessage) (BaseC
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b BaseCopyJobPropertiesClassification
 	switch m["jobType"] {
@@ -68,6 +74,9 @@ func unmarshalDataTransferDataSourceSinkClassification(rawMsg json.RawMessage) (
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DataTransferDataSourceSinkClassification
 	switch m["component"] {
 	case string(DataTransferComponentAzureBlobStorage):
@@ -99,6 +108,9 @@ func unmarshalServiceResourceCreateUpdatePropertiesClassification(rawMsg json.Ra
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ServiceResourceCreateUpdatePropertiesClassification
 	switch m["serviceType"] {
 	case string(ServiceTypeDataTransfer):
@@ -125,6 +137,9 @@ func unmarshalServiceResourcePropertiesClassification(rawMsg json.RawMessage) (S
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ServiceResourcePropertiesClassification
 	switch m["serviceType"] {

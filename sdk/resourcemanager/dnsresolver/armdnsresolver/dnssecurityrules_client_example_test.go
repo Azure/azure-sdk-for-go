@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2025-10-01-preview/DnsSecurityRule_ManagedDomainList_Put.json
-func ExampleDNSSecurityRulesClient_BeginCreateOrUpdate_upsertDnsSecurityRuleWithManagedDomainList() {
+func ExampleDNSSecurityRulesClient_BeginCreateOrUpdate_upsertDNSSecurityRuleWithManagedDomainList() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -81,7 +81,7 @@ func ExampleDNSSecurityRulesClient_BeginCreateOrUpdate_upsertDnsSecurityRuleWith
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsSecurityRule_Put.json
-func ExampleDNSSecurityRulesClient_BeginCreateOrUpdate_upsertDnsSecurityRule() {
+func ExampleDNSSecurityRulesClient_BeginCreateOrUpdate_upsertDNSSecurityRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

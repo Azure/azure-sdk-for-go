@@ -471,6 +471,7 @@ func (b *BackupInformation) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type BackupPolicy.
 func (b BackupPolicy) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populateTime[datetime.RFC3339](objectMap, "backupRetentionLockExpirationTimestamp", b.BackupRetentionLockExpirationTimestamp, true)
 	populate(objectMap, "migrationState", b.MigrationState)
 	populate(objectMap, "type", b.Type)
 	return json.Marshal(objectMap)
@@ -485,6 +486,9 @@ func (b *BackupPolicy) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "backupRetentionLockExpirationTimestamp":
+			err = unpopulateTime[datetime.RFC3339](val, "BackupRetentionLockExpirationTimestamp", &b.BackupRetentionLockExpirationTimestamp)
+			delete(rawMsg, key)
 		case "migrationState":
 			err = unpopulate(val, "MigrationState", &b.MigrationState)
 			delete(rawMsg, key)
@@ -3626,6 +3630,7 @@ func (c *ContinuousBackupRestoreLocation) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type ContinuousModeBackupPolicy.
 func (c ContinuousModeBackupPolicy) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populateTime[datetime.RFC3339](objectMap, "backupRetentionLockExpirationTimestamp", c.BackupRetentionLockExpirationTimestamp, true)
 	populate(objectMap, "continuousModeProperties", c.ContinuousModeProperties)
 	populate(objectMap, "migrationState", c.MigrationState)
 	objectMap["type"] = BackupPolicyTypeContinuous
@@ -3641,6 +3646,9 @@ func (c *ContinuousModeBackupPolicy) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "backupRetentionLockExpirationTimestamp":
+			err = unpopulateTime[datetime.RFC3339](val, "BackupRetentionLockExpirationTimestamp", &c.BackupRetentionLockExpirationTimestamp)
+			delete(rawMsg, key)
 		case "continuousModeProperties":
 			err = unpopulate(val, "ContinuousModeProperties", &c.ContinuousModeProperties)
 			delete(rawMsg, key)
@@ -4593,6 +4601,9 @@ func (d DataTransferServiceResourceProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "status", d.Status)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "serviceType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4763,6 +4774,7 @@ func (d DatabaseAccountCreateUpdateProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "enableAutomaticFailover", d.EnableAutomaticFailover)
 	populate(objectMap, "enableBurstCapacity", d.EnableBurstCapacity)
 	populate(objectMap, "enableCassandraConnector", d.EnableCassandraConnector)
+	populate(objectMap, "enableEmbeddingGenerator", d.EnableEmbeddingGenerator)
 	populate(objectMap, "enableFreeTier", d.EnableFreeTier)
 	populate(objectMap, "enableMaterializedViews", d.EnableMaterializedViews)
 	populate(objectMap, "enableMultipleWriteLocations", d.EnableMultipleWriteLocations)
@@ -4778,6 +4790,7 @@ func (d DatabaseAccountCreateUpdateProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "minimalTlsVersion", d.MinimalTLSVersion)
 	populate(objectMap, "networkAclBypass", d.NetworkACLBypass)
 	populate(objectMap, "networkAclBypassResourceIds", d.NetworkACLBypassResourceIDs)
+	populate(objectMap, "perPartitionAutomaticFailoverEnabled", d.PerPartitionAutomaticFailoverEnabled)
 	populate(objectMap, "publicNetworkAccess", d.PublicNetworkAccess)
 	populate(objectMap, "restoreParameters", d.RestoreParameters)
 	populate(objectMap, "softDeleteConfiguration", d.SoftDeleteConfiguration)
@@ -4860,6 +4873,9 @@ func (d *DatabaseAccountCreateUpdateProperties) UnmarshalJSON(data []byte) error
 		case "enableCassandraConnector":
 			err = unpopulate(val, "EnableCassandraConnector", &d.EnableCassandraConnector)
 			delete(rawMsg, key)
+		case "enableEmbeddingGenerator":
+			err = unpopulate(val, "EnableEmbeddingGenerator", &d.EnableEmbeddingGenerator)
+			delete(rawMsg, key)
 		case "enableFreeTier":
 			err = unpopulate(val, "EnableFreeTier", &d.EnableFreeTier)
 			delete(rawMsg, key)
@@ -4904,6 +4920,9 @@ func (d *DatabaseAccountCreateUpdateProperties) UnmarshalJSON(data []byte) error
 			delete(rawMsg, key)
 		case "networkAclBypassResourceIds":
 			err = unpopulate(val, "NetworkACLBypassResourceIDs", &d.NetworkACLBypassResourceIDs)
+			delete(rawMsg, key)
+		case "perPartitionAutomaticFailoverEnabled":
+			err = unpopulate(val, "PerPartitionAutomaticFailoverEnabled", &d.PerPartitionAutomaticFailoverEnabled)
 			delete(rawMsg, key)
 		case "publicNetworkAccess":
 			err = unpopulate(val, "PublicNetworkAccess", &d.PublicNetworkAccess)
@@ -4954,6 +4973,7 @@ func (d DatabaseAccountGetProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "enableAutomaticFailover", d.EnableAutomaticFailover)
 	populate(objectMap, "enableBurstCapacity", d.EnableBurstCapacity)
 	populate(objectMap, "enableCassandraConnector", d.EnableCassandraConnector)
+	populate(objectMap, "enableEmbeddingGenerator", d.EnableEmbeddingGenerator)
 	populate(objectMap, "enableFreeTier", d.EnableFreeTier)
 	populate(objectMap, "enableMaterializedViews", d.EnableMaterializedViews)
 	populate(objectMap, "enableMultipleWriteLocations", d.EnableMultipleWriteLocations)
@@ -4972,6 +4992,7 @@ func (d DatabaseAccountGetProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "minimalTlsVersion", d.MinimalTLSVersion)
 	populate(objectMap, "networkAclBypass", d.NetworkACLBypass)
 	populate(objectMap, "networkAclBypassResourceIds", d.NetworkACLBypassResourceIDs)
+	populate(objectMap, "perPartitionAutomaticFailoverEnabled", d.PerPartitionAutomaticFailoverEnabled)
 	populate(objectMap, "privateEndpointConnections", d.PrivateEndpointConnections)
 	populate(objectMap, "provisioningState", d.ProvisioningState)
 	populate(objectMap, "publicNetworkAccess", d.PublicNetworkAccess)
@@ -5066,6 +5087,9 @@ func (d *DatabaseAccountGetProperties) UnmarshalJSON(data []byte) error {
 		case "enableCassandraConnector":
 			err = unpopulate(val, "EnableCassandraConnector", &d.EnableCassandraConnector)
 			delete(rawMsg, key)
+		case "enableEmbeddingGenerator":
+			err = unpopulate(val, "EnableEmbeddingGenerator", &d.EnableEmbeddingGenerator)
+			delete(rawMsg, key)
 		case "enableFreeTier":
 			err = unpopulate(val, "EnableFreeTier", &d.EnableFreeTier)
 			delete(rawMsg, key)
@@ -5119,6 +5143,9 @@ func (d *DatabaseAccountGetProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "networkAclBypassResourceIds":
 			err = unpopulate(val, "NetworkACLBypassResourceIDs", &d.NetworkACLBypassResourceIDs)
+			delete(rawMsg, key)
+		case "perPartitionAutomaticFailoverEnabled":
+			err = unpopulate(val, "PerPartitionAutomaticFailoverEnabled", &d.PerPartitionAutomaticFailoverEnabled)
 			delete(rawMsg, key)
 		case "privateEndpointConnections":
 			err = unpopulate(val, "PrivateEndpointConnections", &d.PrivateEndpointConnections)
@@ -5446,6 +5473,7 @@ func (d DatabaseAccountUpdateProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "enableAutomaticFailover", d.EnableAutomaticFailover)
 	populate(objectMap, "enableBurstCapacity", d.EnableBurstCapacity)
 	populate(objectMap, "enableCassandraConnector", d.EnableCassandraConnector)
+	populate(objectMap, "enableEmbeddingGenerator", d.EnableEmbeddingGenerator)
 	populate(objectMap, "enableFreeTier", d.EnableFreeTier)
 	populate(objectMap, "enableMaterializedViews", d.EnableMaterializedViews)
 	populate(objectMap, "enableMultipleWriteLocations", d.EnableMultipleWriteLocations)
@@ -5461,6 +5489,7 @@ func (d DatabaseAccountUpdateProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "minimalTlsVersion", d.MinimalTLSVersion)
 	populate(objectMap, "networkAclBypass", d.NetworkACLBypass)
 	populate(objectMap, "networkAclBypassResourceIds", d.NetworkACLBypassResourceIDs)
+	populate(objectMap, "perPartitionAutomaticFailoverEnabled", d.PerPartitionAutomaticFailoverEnabled)
 	populate(objectMap, "publicNetworkAccess", d.PublicNetworkAccess)
 	populate(objectMap, "softDeleteConfiguration", d.SoftDeleteConfiguration)
 	populate(objectMap, "virtualNetworkRules", d.VirtualNetworkRules)
@@ -5536,6 +5565,9 @@ func (d *DatabaseAccountUpdateProperties) UnmarshalJSON(data []byte) error {
 		case "enableCassandraConnector":
 			err = unpopulate(val, "EnableCassandraConnector", &d.EnableCassandraConnector)
 			delete(rawMsg, key)
+		case "enableEmbeddingGenerator":
+			err = unpopulate(val, "EnableEmbeddingGenerator", &d.EnableEmbeddingGenerator)
+			delete(rawMsg, key)
 		case "enableFreeTier":
 			err = unpopulate(val, "EnableFreeTier", &d.EnableFreeTier)
 			delete(rawMsg, key)
@@ -5580,6 +5612,9 @@ func (d *DatabaseAccountUpdateProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "networkAclBypassResourceIds":
 			err = unpopulate(val, "NetworkACLBypassResourceIDs", &d.NetworkACLBypassResourceIDs)
+			delete(rawMsg, key)
+		case "perPartitionAutomaticFailoverEnabled":
+			err = unpopulate(val, "PerPartitionAutomaticFailoverEnabled", &d.PerPartitionAutomaticFailoverEnabled)
 			delete(rawMsg, key)
 		case "publicNetworkAccess":
 			err = unpopulate(val, "PublicNetworkAccess", &d.PublicNetworkAccess)
@@ -5682,6 +5717,49 @@ func (d *DiagnosticLogSettings) UnmarshalJSON(data []byte) error {
 		}
 		if err != nil {
 			return fmt.Errorf("unmarshalling type %T: %s", d, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type EmbeddingSource.
+func (e EmbeddingSource) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "authType", e.AuthType)
+	populate(objectMap, "deploymentName", e.DeploymentName)
+	populate(objectMap, "endpoint", e.Endpoint)
+	populate(objectMap, "modelName", e.ModelName)
+	populate(objectMap, "sourcePaths", e.SourcePaths)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type EmbeddingSource.
+func (e *EmbeddingSource) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "authType":
+			err = unpopulate(val, "AuthType", &e.AuthType)
+			delete(rawMsg, key)
+		case "deploymentName":
+			err = unpopulate(val, "DeploymentName", &e.DeploymentName)
+			delete(rawMsg, key)
+		case "endpoint":
+			err = unpopulate(val, "Endpoint", &e.Endpoint)
+			delete(rawMsg, key)
+		case "modelName":
+			err = unpopulate(val, "ModelName", &e.ModelName)
+			delete(rawMsg, key)
+		case "sourcePaths":
+			err = unpopulate(val, "SourcePaths", &e.SourcePaths)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", e, err.Error())
 		}
 	}
 	return nil
@@ -6475,8 +6553,13 @@ func (f *FullTextIndexPath) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type FullTextPath.
 func (f FullTextPath) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "addStopWords", f.AddStopWords)
+	populate(objectMap, "filters", f.Filters)
 	populate(objectMap, "language", f.Language)
 	populate(objectMap, "path", f.Path)
+	populate(objectMap, "removeStopWords", f.RemoveStopWords)
+	populate(objectMap, "stopWordListKind", f.StopWordListKind)
+	populate(objectMap, "tokenizer", f.Tokenizer)
 	return json.Marshal(objectMap)
 }
 
@@ -6489,11 +6572,26 @@ func (f *FullTextPath) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "addStopWords":
+			err = unpopulate(val, "AddStopWords", &f.AddStopWords)
+			delete(rawMsg, key)
+		case "filters":
+			err = unpopulate(val, "Filters", &f.Filters)
+			delete(rawMsg, key)
 		case "language":
 			err = unpopulate(val, "Language", &f.Language)
 			delete(rawMsg, key)
 		case "path":
 			err = unpopulate(val, "Path", &f.Path)
+			delete(rawMsg, key)
+		case "removeStopWords":
+			err = unpopulate(val, "RemoveStopWords", &f.RemoveStopWords)
+			delete(rawMsg, key)
+		case "stopWordListKind":
+			err = unpopulate(val, "StopWordListKind", &f.StopWordListKind)
+			delete(rawMsg, key)
+		case "tokenizer":
+			err = unpopulate(val, "Tokenizer", &f.Tokenizer)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -6507,7 +6605,9 @@ func (f *FullTextPath) UnmarshalJSON(data []byte) error {
 func (f FullTextPolicy) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "defaultLanguage", f.DefaultLanguage)
+	populate(objectMap, "defaultSpec", f.DefaultSpec)
 	populate(objectMap, "fullTextPaths", f.FullTextPaths)
+	populate(objectMap, "package", f.Package)
 	return json.Marshal(objectMap)
 }
 
@@ -6523,8 +6623,61 @@ func (f *FullTextPolicy) UnmarshalJSON(data []byte) error {
 		case "defaultLanguage":
 			err = unpopulate(val, "DefaultLanguage", &f.DefaultLanguage)
 			delete(rawMsg, key)
+		case "defaultSpec":
+			err = unpopulate(val, "DefaultSpec", &f.DefaultSpec)
+			delete(rawMsg, key)
 		case "fullTextPaths":
 			err = unpopulate(val, "FullTextPaths", &f.FullTextPaths)
+			delete(rawMsg, key)
+		case "package":
+			err = unpopulate(val, "Package", &f.Package)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", f, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type FullTextSpec.
+func (f FullTextSpec) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "addStopWords", f.AddStopWords)
+	populate(objectMap, "filters", f.Filters)
+	populate(objectMap, "language", f.Language)
+	populate(objectMap, "removeStopWords", f.RemoveStopWords)
+	populate(objectMap, "stopWordListKind", f.StopWordListKind)
+	populate(objectMap, "tokenizer", f.Tokenizer)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type FullTextSpec.
+func (f *FullTextSpec) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", f, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "addStopWords":
+			err = unpopulate(val, "AddStopWords", &f.AddStopWords)
+			delete(rawMsg, key)
+		case "filters":
+			err = unpopulate(val, "Filters", &f.Filters)
+			delete(rawMsg, key)
+		case "language":
+			err = unpopulate(val, "Language", &f.Language)
+			delete(rawMsg, key)
+		case "removeStopWords":
+			err = unpopulate(val, "RemoveStopWords", &f.RemoveStopWords)
+			delete(rawMsg, key)
+		case "stopWordListKind":
+			err = unpopulate(val, "StopWordListKind", &f.StopWordListKind)
+			delete(rawMsg, key)
+		case "tokenizer":
+			err = unpopulate(val, "Tokenizer", &f.Tokenizer)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -6847,6 +7000,9 @@ func (g GraphAPIComputeServiceResourceProperties) MarshalJSON() ([]byte, error) 
 	populate(objectMap, "status", g.Status)
 	if g.AdditionalProperties != nil {
 		for key, val := range g.AdditionalProperties {
+			if key == "serviceType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -8919,6 +9075,9 @@ func (m MaterializedViewsBuilderServiceResourceProperties) MarshalJSON() ([]byte
 	populate(objectMap, "status", m.Status)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "serviceType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -11682,6 +11841,7 @@ func (p *PercentileMetricValue) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type PeriodicModeBackupPolicy.
 func (p PeriodicModeBackupPolicy) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populateTime[datetime.RFC3339](objectMap, "backupRetentionLockExpirationTimestamp", p.BackupRetentionLockExpirationTimestamp, true)
 	populate(objectMap, "migrationState", p.MigrationState)
 	populate(objectMap, "periodicModeProperties", p.PeriodicModeProperties)
 	objectMap["type"] = BackupPolicyTypePeriodic
@@ -11697,6 +11857,9 @@ func (p *PeriodicModeBackupPolicy) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "backupRetentionLockExpirationTimestamp":
+			err = unpopulateTime[datetime.RFC3339](val, "BackupRetentionLockExpirationTimestamp", &p.BackupRetentionLockExpirationTimestamp)
+			delete(rawMsg, key)
 		case "migrationState":
 			err = unpopulate(val, "MigrationState", &p.MigrationState)
 			delete(rawMsg, key)
@@ -15362,6 +15525,9 @@ func (s SQLDedicatedGatewayServiceResourceProperties) MarshalJSON() ([]byte, err
 	populate(objectMap, "status", s.Status)
 	if s.AdditionalProperties != nil {
 		for key, val := range s.AdditionalProperties {
+			if key == "serviceType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -18584,6 +18750,7 @@ func (v VectorEmbedding) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "dataType", v.DataType)
 	populate(objectMap, "dimensions", v.Dimensions)
 	populate(objectMap, "distanceFunction", v.DistanceFunction)
+	populate(objectMap, "embeddingSource", v.EmbeddingSource)
 	populate(objectMap, "path", v.Path)
 	return json.Marshal(objectMap)
 }
@@ -18605,6 +18772,9 @@ func (v *VectorEmbedding) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "distanceFunction":
 			err = unpopulate(val, "DistanceFunction", &v.DistanceFunction)
+			delete(rawMsg, key)
+		case "embeddingSource":
+			err = unpopulate(val, "EmbeddingSource", &v.EmbeddingSource)
 			delete(rawMsg, key)
 		case "path":
 			err = unpopulate(val, "Path", &v.Path)

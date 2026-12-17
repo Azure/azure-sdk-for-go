@@ -13,8 +13,8 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionCreateUpdate.json
-func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDbMongoDbcollectionCreateUpdate() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionCreateUpdate.json
+func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDBMongoDBCollectionCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -109,8 +109,8 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDbMo
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionRestore.json
-func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDbMongoDbcollectionRestore() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionRestore.json
+func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDBMongoDBCollectionRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -187,8 +187,8 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDbMo
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseCreateUpdate.json
-func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDbMongoDbdatabaseCreateUpdate() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseCreateUpdate.json
+func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDBMongoDBDatabaseCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -235,8 +235,8 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDbMong
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseRestore.json
-func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDbMongoDbdatabaseRestore() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseRestore.json
+func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDBMongoDBDatabaseRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -289,7 +289,7 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDbMong
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBRoleDefinitionCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBRoleDefinitionCreateUpdate.json
 func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -366,7 +366,7 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBUserDefinitionCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBUserDefinitionCreateUpdate.json
 func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoUserDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -423,7 +423,7 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoUserDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionDelete.json
 func ExampleMongoDBResourcesClient_BeginDeleteMongoDBCollection() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -444,7 +444,7 @@ func ExampleMongoDBResourcesClient_BeginDeleteMongoDBCollection() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseDelete.json
 func ExampleMongoDBResourcesClient_BeginDeleteMongoDBDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -465,7 +465,7 @@ func ExampleMongoDBResourcesClient_BeginDeleteMongoDBDatabase() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBRoleDefinitionDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBRoleDefinitionDelete.json
 func ExampleMongoDBResourcesClient_BeginDeleteMongoRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -491,7 +491,7 @@ func ExampleMongoDBResourcesClient_BeginDeleteMongoRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBUserDefinitionDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBUserDefinitionDelete.json
 func ExampleMongoDBResourcesClient_BeginDeleteMongoUserDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -517,7 +517,7 @@ func ExampleMongoDBResourcesClient_BeginDeleteMongoUserDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionPartitionMerge.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionPartitionMerge.json
 func ExampleMongoDBResourcesClient_BeginListMongoDBCollectionPartitionMerge() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -581,7 +581,7 @@ func ExampleMongoDBResourcesClient_BeginListMongoDBCollectionPartitionMerge() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionMigrateToAutoscale.json
 func ExampleMongoDBResourcesClient_BeginMigrateMongoDBCollectionToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -622,7 +622,7 @@ func ExampleMongoDBResourcesClient_BeginMigrateMongoDBCollectionToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionMigrateToManualThroughput.json
 func ExampleMongoDBResourcesClient_BeginMigrateMongoDBCollectionToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -660,7 +660,7 @@ func ExampleMongoDBResourcesClient_BeginMigrateMongoDBCollectionToManualThroughp
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseMigrateToAutoscale.json
 func ExampleMongoDBResourcesClient_BeginMigrateMongoDBDatabaseToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -701,7 +701,7 @@ func ExampleMongoDBResourcesClient_BeginMigrateMongoDBDatabaseToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseMigrateToManualThroughput.json
 func ExampleMongoDBResourcesClient_BeginMigrateMongoDBDatabaseToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -739,7 +739,7 @@ func ExampleMongoDBResourcesClient_BeginMigrateMongoDBDatabaseToManualThroughput
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionRedistributeThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionRedistributeThroughput.json
 func ExampleMongoDBResourcesClient_BeginMongoDBContainerRedistributeThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -818,7 +818,7 @@ func ExampleMongoDBResourcesClient_BeginMongoDBContainerRedistributeThroughput()
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionRetrieveThroughputDistribution.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionRetrieveThroughputDistribution.json
 func ExampleMongoDBResourcesClient_BeginMongoDBContainerRetrieveThroughputDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -875,7 +875,7 @@ func ExampleMongoDBResourcesClient_BeginMongoDBContainerRetrieveThroughputDistri
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabasePartitionMerge.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabasePartitionMerge.json
 func ExampleMongoDBResourcesClient_BeginMongoDBDatabasePartitionMerge() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -939,7 +939,7 @@ func ExampleMongoDBResourcesClient_BeginMongoDBDatabasePartitionMerge() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseRedistributeThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseRedistributeThroughput.json
 func ExampleMongoDBResourcesClient_BeginMongoDBDatabaseRedistributeThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1018,7 +1018,7 @@ func ExampleMongoDBResourcesClient_BeginMongoDBDatabaseRedistributeThroughput() 
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseRetrieveThroughputDistribution.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseRetrieveThroughputDistribution.json
 func ExampleMongoDBResourcesClient_BeginMongoDBDatabaseRetrieveThroughputDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1075,7 +1075,7 @@ func ExampleMongoDBResourcesClient_BeginMongoDBDatabaseRetrieveThroughputDistrib
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionBackupInformation.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionBackupInformation.json
 func ExampleMongoDBResourcesClient_BeginRetrieveContinuousBackupInformation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1108,7 +1108,7 @@ func ExampleMongoDBResourcesClient_BeginRetrieveContinuousBackupInformation() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionThroughputUpdate.json
 func ExampleMongoDBResourcesClient_BeginUpdateMongoDBCollectionThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1160,7 +1160,7 @@ func ExampleMongoDBResourcesClient_BeginUpdateMongoDBCollectionThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseThroughputUpdate.json
 func ExampleMongoDBResourcesClient_BeginUpdateMongoDBDatabaseThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1212,7 +1212,7 @@ func ExampleMongoDBResourcesClient_BeginUpdateMongoDBDatabaseThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionGet.json
 func ExampleMongoDBResourcesClient_GetMongoDBCollection() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1267,7 +1267,7 @@ func ExampleMongoDBResourcesClient_GetMongoDBCollection() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionThroughputGet.json
 func ExampleMongoDBResourcesClient_GetMongoDBCollectionThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1309,7 +1309,7 @@ func ExampleMongoDBResourcesClient_GetMongoDBCollectionThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseGet.json
 func ExampleMongoDBResourcesClient_GetMongoDBDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1347,7 +1347,7 @@ func ExampleMongoDBResourcesClient_GetMongoDBDatabase() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseThroughputGet.json
 func ExampleMongoDBResourcesClient_GetMongoDBDatabaseThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1389,7 +1389,7 @@ func ExampleMongoDBResourcesClient_GetMongoDBDatabaseThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBRoleDefinitionGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBRoleDefinitionGet.json
 func ExampleMongoDBResourcesClient_GetMongoRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1439,7 +1439,7 @@ func ExampleMongoDBResourcesClient_GetMongoRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBUserDefinitionGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBUserDefinitionGet.json
 func ExampleMongoDBResourcesClient_GetMongoUserDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1478,7 +1478,7 @@ func ExampleMongoDBResourcesClient_GetMongoUserDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBCollectionList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionList.json
 func ExampleMongoDBResourcesClient_NewListMongoDBCollectionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1539,7 +1539,7 @@ func ExampleMongoDBResourcesClient_NewListMongoDBCollectionsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBDatabaseList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseList.json
 func ExampleMongoDBResourcesClient_NewListMongoDBDatabasesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1583,7 +1583,7 @@ func ExampleMongoDBResourcesClient_NewListMongoDBDatabasesPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBRoleDefinitionList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBRoleDefinitionList.json
 func ExampleMongoDBResourcesClient_NewListMongoRoleDefinitionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1642,7 +1642,7 @@ func ExampleMongoDBResourcesClient_NewListMongoRoleDefinitionsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMongoDBUserDefinitionList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBUserDefinitionList.json
 func ExampleMongoDBResourcesClient_NewListMongoUserDefinitionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

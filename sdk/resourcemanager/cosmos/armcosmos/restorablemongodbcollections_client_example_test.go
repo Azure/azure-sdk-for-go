@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBRestorableMongodbCollectionList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBRestorableMongodbCollectionList.json
 func ExampleRestorableMongodbCollectionsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

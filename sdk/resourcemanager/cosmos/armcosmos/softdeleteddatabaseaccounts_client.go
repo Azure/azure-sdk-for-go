@@ -19,7 +19,7 @@ import (
 // SoftDeletedDatabaseAccountsClient contains the methods for the SoftDeletedDatabaseAccounts group.
 // Don't use this type directly, use NewSoftDeletedDatabaseAccountsClient() instead.
 //
-// Generated from API version 2026-04-01-preview
+// Generated from API version 2026-09-01-preview
 type SoftDeletedDatabaseAccountsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -115,7 +115,7 @@ func (client *SoftDeletedDatabaseAccountsClient) purgeCreateRequest(ctx context.
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	if options != nil && options.SoftDeleteActionKind != nil {
 		reqQP.Set("softDeleteActionKind", string(*options.SoftDeleteActionKind))
 	}
@@ -194,7 +194,7 @@ func (client *SoftDeletedDatabaseAccountsClient) restoreCreateRequest(ctx contex
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	if options != nil && options.SoftDeleteActionKind != nil {
 		reqQP.Set("softDeleteActionKind", string(*options.SoftDeleteActionKind))
 	}
@@ -252,7 +252,7 @@ func (client *SoftDeletedDatabaseAccountsClient) getCreateRequest(ctx context.Co
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -310,7 +310,7 @@ func (client *SoftDeletedDatabaseAccountsClient) listByLocationCreateRequest(ctx
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -373,7 +373,7 @@ func (client *SoftDeletedDatabaseAccountsClient) listByResourceGroupAndLocationC
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil

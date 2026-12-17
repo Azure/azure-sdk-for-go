@@ -19,7 +19,7 @@ import (
 // SoftDeletedSQLDatabasesClient contains the methods for the SoftDeletedSQLDatabases group.
 // Don't use this type directly, use NewSoftDeletedSQLDatabasesClient() instead.
 //
-// Generated from API version 2026-04-01-preview
+// Generated from API version 2026-09-01-preview
 type SoftDeletedSQLDatabasesClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -120,7 +120,7 @@ func (client *SoftDeletedSQLDatabasesClient) purgeCreateRequest(ctx context.Cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	if options != nil && options.SoftDeleteActionKind != nil {
 		reqQP.Set("softDeleteActionKind", string(*options.SoftDeleteActionKind))
 	}
@@ -204,7 +204,7 @@ func (client *SoftDeletedSQLDatabasesClient) restoreCreateRequest(ctx context.Co
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	if options != nil && options.SoftDeleteActionKind != nil {
 		reqQP.Set("softDeleteActionKind", string(*options.SoftDeleteActionKind))
 	}
@@ -267,7 +267,7 @@ func (client *SoftDeletedSQLDatabasesClient) getCreateRequest(ctx context.Contex
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -335,7 +335,7 @@ func (client *SoftDeletedSQLDatabasesClient) listCreateRequest(ctx context.Conte
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil

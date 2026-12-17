@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountPurge.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountPurge.json
 func ExampleSoftDeletedDatabaseAccountsClient_BeginPurge() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -32,7 +32,7 @@ func ExampleSoftDeletedDatabaseAccountsClient_BeginPurge() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountRestore.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountRestore.json
 func ExampleSoftDeletedDatabaseAccountsClient_BeginRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -53,7 +53,7 @@ func ExampleSoftDeletedDatabaseAccountsClient_BeginRestore() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountGet.json
 func ExampleSoftDeletedDatabaseAccountsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -88,7 +88,7 @@ func ExampleSoftDeletedDatabaseAccountsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountListByLocation.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountListByLocation.json
 func ExampleSoftDeletedDatabaseAccountsClient_ListByLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -140,7 +140,7 @@ func ExampleSoftDeletedDatabaseAccountsClient_ListByLocation() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountListByResourceGroupAndLocation.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountListByResourceGroupAndLocation.json
 func ExampleSoftDeletedDatabaseAccountsClient_ListByResourceGroupAndLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBRestorableGremlinResourceList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBRestorableGremlinResourceList.json
 func ExampleRestorableGremlinResourcesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

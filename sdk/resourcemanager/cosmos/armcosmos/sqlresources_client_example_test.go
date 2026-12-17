@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlClientEncryptionKeyCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlClientEncryptionKeyCreateUpdate.json
 func ExampleSQLResourcesClient_BeginCreateUpdateClientEncryptionKey() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -74,8 +74,8 @@ func ExampleSQLResourcesClient_BeginCreateUpdateClientEncryptionKey() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerCreateUpdate.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContainerCreateUpdate() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerCreateUpdate.json
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDBSqlContainerCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -145,6 +145,15 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContaine
 							DataType:         to.Ptr(armcosmos.VectorDataTypeFloat32),
 							Dimensions:       to.Ptr[int32](400),
 							DistanceFunction: to.Ptr(armcosmos.DistanceFunctionEuclidean),
+							EmbeddingSource: &armcosmos.EmbeddingSource{
+								SourcePaths: []*string{
+									to.Ptr("/description"),
+								},
+								Endpoint:       to.Ptr("https://myaccount.services.ai.azure.com"),
+								DeploymentName: to.Ptr("text-embedding-3-small"),
+								ModelName:      to.Ptr("text-embedding-3-small"),
+								AuthType:       to.Ptr(armcosmos.EmbeddingSourceAuthenticationTypeEntra),
+							},
 						},
 						{
 							Path:             to.Ptr("/vectorPath2"),
@@ -162,10 +171,38 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContaine
 				},
 				FullTextPolicy: &armcosmos.FullTextPolicy{
 					DefaultLanguage: to.Ptr("1033"),
+					Package:         to.Ptr(armcosmos.FullTextPackageTypeStandard),
+					DefaultSpec: &armcosmos.FullTextSpec{
+						Language:  to.Ptr("en-US"),
+						Tokenizer: to.Ptr(armcosmos.FullTextTokenizerTypeWord),
+						Filters: []*armcosmos.FullTextFilterType{
+							to.Ptr(armcosmos.FullTextFilterTypeLowercase),
+							to.Ptr(armcosmos.FullTextFilterTypeStop),
+						},
+						StopWordListKind: to.Ptr(armcosmos.StopWordListKindTypeBasic),
+						AddStopWords: []*string{
+							to.Ptr("cosmos"),
+						},
+						RemoveStopWords: []*string{
+							to.Ptr("is"),
+							to.Ptr("the"),
+						},
+					},
 					FullTextPaths: []*armcosmos.FullTextPath{
 						{
-							Path:     to.Ptr("/ftPath1"),
-							Language: to.Ptr("en-US"),
+							Path:      to.Ptr("/ftPath1"),
+							Language:  to.Ptr("en-US"),
+							Tokenizer: to.Ptr(armcosmos.FullTextTokenizerTypeWord),
+							Filters: []*armcosmos.FullTextFilterType{
+								to.Ptr(armcosmos.FullTextFilterTypeLowercase),
+							},
+							StopWordListKind: to.Ptr(armcosmos.StopWordListKindTypeBasic),
+							AddStopWords: []*string{
+								to.Ptr("cosmos"),
+							},
+							RemoveStopWords: []*string{
+								to.Ptr("is"),
+							},
 						},
 						{
 							Path:     to.Ptr("/ftPath2"),
@@ -323,6 +360,15 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContaine
 	// 							DataType: to.Ptr(armcosmos.VectorDataTypeFloat32),
 	// 							Dimensions: to.Ptr[int32](400),
 	// 							DistanceFunction: to.Ptr(armcosmos.DistanceFunctionEuclidean),
+	// 							EmbeddingSource: &armcosmos.EmbeddingSource{
+	// 								SourcePaths: []*string{
+	// 									to.Ptr("/description"),
+	// 								},
+	// 								Endpoint: to.Ptr("https://myaccount.services.ai.azure.com"),
+	// 								DeploymentName: to.Ptr("text-embedding-3-small"),
+	// 								ModelName: to.Ptr("text-embedding-3-small"),
+	// 								AuthType: to.Ptr(armcosmos.EmbeddingSourceAuthenticationTypeEntra),
+	// 							},
 	// 						},
 	// 						{
 	// 							Path: to.Ptr("/vectorPath2"),
@@ -340,10 +386,38 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContaine
 	// 				},
 	// 				FullTextPolicy: &armcosmos.FullTextPolicy{
 	// 					DefaultLanguage: to.Ptr("1033"),
+	// 					Package: to.Ptr(armcosmos.FullTextPackageTypeStandard),
+	// 					DefaultSpec: &armcosmos.FullTextSpec{
+	// 						Language: to.Ptr("en-US"),
+	// 						Tokenizer: to.Ptr(armcosmos.FullTextTokenizerTypeWord),
+	// 						Filters: []*armcosmos.FullTextFilterType{
+	// 							to.Ptr(armcosmos.FullTextFilterTypeLowercase),
+	// 							to.Ptr(armcosmos.FullTextFilterTypeStop),
+	// 						},
+	// 						StopWordListKind: to.Ptr(armcosmos.StopWordListKindTypeBasic),
+	// 						AddStopWords: []*string{
+	// 							to.Ptr("cosmos"),
+	// 						},
+	// 						RemoveStopWords: []*string{
+	// 							to.Ptr("is"),
+	// 							to.Ptr("the"),
+	// 						},
+	// 					},
 	// 					FullTextPaths: []*armcosmos.FullTextPath{
 	// 						{
 	// 							Path: to.Ptr("/ftPath1"),
 	// 							Language: to.Ptr("en-US"),
+	// 							Tokenizer: to.Ptr(armcosmos.FullTextTokenizerTypeWord),
+	// 							Filters: []*armcosmos.FullTextFilterType{
+	// 								to.Ptr(armcosmos.FullTextFilterTypeLowercase),
+	// 							},
+	// 							StopWordListKind: to.Ptr(armcosmos.StopWordListKindTypeBasic),
+	// 							AddStopWords: []*string{
+	// 								to.Ptr("cosmos"),
+	// 							},
+	// 							RemoveStopWords: []*string{
+	// 								to.Ptr("is"),
+	// 							},
 	// 						},
 	// 						{
 	// 							Path: to.Ptr("/ftPath2"),
@@ -421,8 +495,8 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContaine
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerRestore.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContainerRestore() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerRestore.json
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDBSqlContainerRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -532,8 +606,8 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContaine
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlMaterializedViewCreateUpdate.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlMaterializedViewCreateUpdate() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlMaterializedViewCreateUpdate.json
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDBSqlMaterializedViewCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -652,8 +726,8 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlMaterial
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseCreateUpdate.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDbSqlDatabaseCreateUpdate() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseCreateUpdate.json
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDBSqlDatabaseCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -703,8 +777,8 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDbSqlDatabaseC
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseRestore.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDbSqlDatabaseRestore() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseRestore.json
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDBSqlDatabaseRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -760,7 +834,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDbSqlDatabaseR
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlRoleAssignmentCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlRoleAssignmentCreateUpdate.json
 func ExampleSQLResourcesClient_BeginCreateUpdateSQLRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -802,7 +876,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlRoleDefinitionCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlRoleDefinitionCreateUpdate.json
 func ExampleSQLResourcesClient_BeginCreateUpdateSQLRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -867,7 +941,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlStoredProcedureCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlStoredProcedureCreateUpdate.json
 func ExampleSQLResourcesClient_BeginCreateUpdateSQLStoredProcedure() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -915,7 +989,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLStoredProcedure() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlTriggerCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlTriggerCreateUpdate.json
 func ExampleSQLResourcesClient_BeginCreateUpdateSQLTrigger() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -967,7 +1041,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLTrigger() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlUserDefinedFunctionCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlUserDefinedFunctionCreateUpdate.json
 func ExampleSQLResourcesClient_BeginCreateUpdateSQLUserDefinedFunction() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1015,7 +1089,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLUserDefinedFunction() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerDelete.json
 func ExampleSQLResourcesClient_BeginDeleteSQLContainer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1036,7 +1110,7 @@ func ExampleSQLResourcesClient_BeginDeleteSQLContainer() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseDelete.json
 func ExampleSQLResourcesClient_BeginDeleteSQLDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1057,7 +1131,7 @@ func ExampleSQLResourcesClient_BeginDeleteSQLDatabase() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlRoleAssignmentDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlRoleAssignmentDelete.json
 func ExampleSQLResourcesClient_BeginDeleteSQLRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1083,7 +1157,7 @@ func ExampleSQLResourcesClient_BeginDeleteSQLRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlRoleDefinitionDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlRoleDefinitionDelete.json
 func ExampleSQLResourcesClient_BeginDeleteSQLRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1109,7 +1183,7 @@ func ExampleSQLResourcesClient_BeginDeleteSQLRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlStoredProcedureDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlStoredProcedureDelete.json
 func ExampleSQLResourcesClient_BeginDeleteSQLStoredProcedure() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1130,7 +1204,7 @@ func ExampleSQLResourcesClient_BeginDeleteSQLStoredProcedure() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlTriggerDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlTriggerDelete.json
 func ExampleSQLResourcesClient_BeginDeleteSQLTrigger() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1151,7 +1225,7 @@ func ExampleSQLResourcesClient_BeginDeleteSQLTrigger() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlUserDefinedFunctionDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlUserDefinedFunctionDelete.json
 func ExampleSQLResourcesClient_BeginDeleteSQLUserDefinedFunction() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1172,7 +1246,7 @@ func ExampleSQLResourcesClient_BeginDeleteSQLUserDefinedFunction() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerPartitionMerge.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerPartitionMerge.json
 func ExampleSQLResourcesClient_BeginListSQLContainerPartitionMerge() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1228,7 +1302,7 @@ func ExampleSQLResourcesClient_BeginListSQLContainerPartitionMerge() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerMigrateToAutoscale.json
 func ExampleSQLResourcesClient_BeginMigrateSQLContainerToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1269,7 +1343,7 @@ func ExampleSQLResourcesClient_BeginMigrateSQLContainerToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerMigrateToManualThroughput.json
 func ExampleSQLResourcesClient_BeginMigrateSQLContainerToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1307,7 +1381,7 @@ func ExampleSQLResourcesClient_BeginMigrateSQLContainerToManualThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseMigrateToAutoscale.json
 func ExampleSQLResourcesClient_BeginMigrateSQLDatabaseToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1348,7 +1422,7 @@ func ExampleSQLResourcesClient_BeginMigrateSQLDatabaseToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseMigrateToManualThroughput.json
 func ExampleSQLResourcesClient_BeginMigrateSQLDatabaseToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1386,7 +1460,7 @@ func ExampleSQLResourcesClient_BeginMigrateSQLDatabaseToManualThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerBackupInformation.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerBackupInformation.json
 func ExampleSQLResourcesClient_BeginRetrieveContinuousBackupInformation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1419,7 +1493,7 @@ func ExampleSQLResourcesClient_BeginRetrieveContinuousBackupInformation() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerRedistributeThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerRedistributeThroughput.json
 func ExampleSQLResourcesClient_BeginSQLContainerRedistributeThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1498,7 +1572,7 @@ func ExampleSQLResourcesClient_BeginSQLContainerRedistributeThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerRetrieveThroughputDistribution.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerRetrieveThroughputDistribution.json
 func ExampleSQLResourcesClient_BeginSQLContainerRetrieveThroughputDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1555,7 +1629,7 @@ func ExampleSQLResourcesClient_BeginSQLContainerRetrieveThroughputDistribution()
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabasePartitionMerge.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabasePartitionMerge.json
 func ExampleSQLResourcesClient_BeginSQLDatabasePartitionMerge() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1611,7 +1685,7 @@ func ExampleSQLResourcesClient_BeginSQLDatabasePartitionMerge() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseRedistributeThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseRedistributeThroughput.json
 func ExampleSQLResourcesClient_BeginSQLDatabaseRedistributeThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1668,7 +1742,7 @@ func ExampleSQLResourcesClient_BeginSQLDatabaseRedistributeThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseRetrieveThroughputDistribution.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseRetrieveThroughputDistribution.json
 func ExampleSQLResourcesClient_BeginSQLDatabaseRetrieveThroughputDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1713,7 +1787,7 @@ func ExampleSQLResourcesClient_BeginSQLDatabaseRetrieveThroughputDistribution() 
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerThroughputUpdate.json
 func ExampleSQLResourcesClient_BeginUpdateSQLContainerThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1788,7 +1862,7 @@ func ExampleSQLResourcesClient_BeginUpdateSQLContainerThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseThroughputUpdate.json
 func ExampleSQLResourcesClient_BeginUpdateSQLDatabaseThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1840,7 +1914,7 @@ func ExampleSQLResourcesClient_BeginUpdateSQLDatabaseThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlClientEncryptionKeyGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlClientEncryptionKeyGet.json
 func ExampleSQLResourcesClient_GetClientEncryptionKey() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1883,7 +1957,7 @@ func ExampleSQLResourcesClient_GetClientEncryptionKey() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerGet.json
 func ExampleSQLResourcesClient_GetSQLContainer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1977,6 +2051,15 @@ func ExampleSQLResourcesClient_GetSQLContainer() {
 	// 							DataType: to.Ptr(armcosmos.VectorDataTypeFloat32),
 	// 							Dimensions: to.Ptr[int32](400),
 	// 							DistanceFunction: to.Ptr(armcosmos.DistanceFunctionEuclidean),
+	// 							EmbeddingSource: &armcosmos.EmbeddingSource{
+	// 								SourcePaths: []*string{
+	// 									to.Ptr("/description"),
+	// 								},
+	// 								Endpoint: to.Ptr("https://myaccount.services.ai.azure.com"),
+	// 								DeploymentName: to.Ptr("text-embedding-3-small"),
+	// 								ModelName: to.Ptr("text-embedding-3-small"),
+	// 								AuthType: to.Ptr(armcosmos.EmbeddingSourceAuthenticationTypeEntra),
+	// 							},
 	// 						},
 	// 						{
 	// 							Path: to.Ptr("/vectorPath2"),
@@ -1994,10 +2077,38 @@ func ExampleSQLResourcesClient_GetSQLContainer() {
 	// 				},
 	// 				FullTextPolicy: &armcosmos.FullTextPolicy{
 	// 					DefaultLanguage: to.Ptr("1033"),
+	// 					Package: to.Ptr(armcosmos.FullTextPackageTypeStandard),
+	// 					DefaultSpec: &armcosmos.FullTextSpec{
+	// 						Language: to.Ptr("en-US"),
+	// 						Tokenizer: to.Ptr(armcosmos.FullTextTokenizerTypeWord),
+	// 						Filters: []*armcosmos.FullTextFilterType{
+	// 							to.Ptr(armcosmos.FullTextFilterTypeLowercase),
+	// 							to.Ptr(armcosmos.FullTextFilterTypeStop),
+	// 						},
+	// 						StopWordListKind: to.Ptr(armcosmos.StopWordListKindTypeBasic),
+	// 						AddStopWords: []*string{
+	// 							to.Ptr("cosmos"),
+	// 						},
+	// 						RemoveStopWords: []*string{
+	// 							to.Ptr("is"),
+	// 							to.Ptr("the"),
+	// 						},
+	// 					},
 	// 					FullTextPaths: []*armcosmos.FullTextPath{
 	// 						{
 	// 							Path: to.Ptr("/ftPath1"),
 	// 							Language: to.Ptr("en-US"),
+	// 							Tokenizer: to.Ptr(armcosmos.FullTextTokenizerTypeWord),
+	// 							Filters: []*armcosmos.FullTextFilterType{
+	// 								to.Ptr(armcosmos.FullTextFilterTypeLowercase),
+	// 							},
+	// 							StopWordListKind: to.Ptr(armcosmos.StopWordListKindTypeBasic),
+	// 							AddStopWords: []*string{
+	// 								to.Ptr("cosmos"),
+	// 							},
+	// 							RemoveStopWords: []*string{
+	// 								to.Ptr("is"),
+	// 							},
 	// 						},
 	// 						{
 	// 							Path: to.Ptr("/ftPath2"),
@@ -2091,7 +2202,7 @@ func ExampleSQLResourcesClient_GetSQLContainer() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerThroughputGet.json
 func ExampleSQLResourcesClient_GetSQLContainerThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2156,7 +2267,7 @@ func ExampleSQLResourcesClient_GetSQLContainerThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseGet.json
 func ExampleSQLResourcesClient_GetSQLDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2196,7 +2307,7 @@ func ExampleSQLResourcesClient_GetSQLDatabase() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseThroughputGet.json
 func ExampleSQLResourcesClient_GetSQLDatabaseThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2238,7 +2349,7 @@ func ExampleSQLResourcesClient_GetSQLDatabaseThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlRoleAssignmentGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlRoleAssignmentGet.json
 func ExampleSQLResourcesClient_GetSQLRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2270,7 +2381,7 @@ func ExampleSQLResourcesClient_GetSQLRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlRoleDefinitionGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlRoleDefinitionGet.json
 func ExampleSQLResourcesClient_GetSQLRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2315,7 +2426,7 @@ func ExampleSQLResourcesClient_GetSQLRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlStoredProcedureGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlStoredProcedureGet.json
 func ExampleSQLResourcesClient_GetSQLStoredProcedure() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2351,7 +2462,7 @@ func ExampleSQLResourcesClient_GetSQLStoredProcedure() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlTriggerGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlTriggerGet.json
 func ExampleSQLResourcesClient_GetSQLTrigger() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2389,7 +2500,7 @@ func ExampleSQLResourcesClient_GetSQLTrigger() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlUserDefinedFunctionGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlUserDefinedFunctionGet.json
 func ExampleSQLResourcesClient_GetSQLUserDefinedFunction() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2425,7 +2536,7 @@ func ExampleSQLResourcesClient_GetSQLUserDefinedFunction() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlClientEncryptionKeysList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlClientEncryptionKeysList.json
 func ExampleSQLResourcesClient_NewListClientEncryptionKeysPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2498,7 +2609,7 @@ func ExampleSQLResourcesClient_NewListClientEncryptionKeysPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlContainerList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerList.json
 func ExampleSQLResourcesClient_NewListSQLContainersPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2837,7 +2948,7 @@ func ExampleSQLResourcesClient_NewListSQLContainersPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlDatabaseList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseList.json
 func ExampleSQLResourcesClient_NewListSQLDatabasesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2886,7 +2997,7 @@ func ExampleSQLResourcesClient_NewListSQLDatabasesPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlRoleAssignmentList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlRoleAssignmentList.json
 func ExampleSQLResourcesClient_NewListSQLRoleAssignmentsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2927,7 +3038,7 @@ func ExampleSQLResourcesClient_NewListSQLRoleAssignmentsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlRoleDefinitionList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlRoleDefinitionList.json
 func ExampleSQLResourcesClient_NewListSQLRoleDefinitionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2981,7 +3092,7 @@ func ExampleSQLResourcesClient_NewListSQLRoleDefinitionsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlStoredProcedureList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlStoredProcedureList.json
 func ExampleSQLResourcesClient_NewListSQLStoredProceduresPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -3026,7 +3137,7 @@ func ExampleSQLResourcesClient_NewListSQLStoredProceduresPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlTriggerList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlTriggerList.json
 func ExampleSQLResourcesClient_NewListSQLTriggersPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -3073,7 +3184,7 @@ func ExampleSQLResourcesClient_NewListSQLTriggersPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSqlUserDefinedFunctionList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSqlUserDefinedFunctionList.json
 func ExampleSQLResourcesClient_NewListSQLUserDefinedFunctionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

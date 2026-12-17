@@ -1,6 +1,24 @@
 {
   "apiVersions": {
-    "Microsoft.ContainerRegistry": "2026-09-01-preview"
+    "Microsoft.ContainerRegistry": "2026-11-01"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ContainerRegistry",
+      "apiVersion": "2026-11-01",
+      "resourceTypes": [
+        "registries",
+        "registries/cacheRules",
+        "registries/connectedRegistries",
+        "registries/credentialSets",
+        "registries/privateEndpointConnections",
+        "registries/privateLinkResources",
+        "registries/replications",
+        "registries/scopeMaps",
+        "registries/tokens",
+        "registries/webhooks"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

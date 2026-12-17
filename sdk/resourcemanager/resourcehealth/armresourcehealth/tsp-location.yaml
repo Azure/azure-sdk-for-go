@@ -1,4 +1,4 @@
 directory: specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth
-commit: b26c3c253cff26dd05361e882dbcf1b324f27dfd
+commit: 42a1ab367284dd2733670531cf9b58f8c5416287
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 

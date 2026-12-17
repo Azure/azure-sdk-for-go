@@ -72,7 +72,7 @@ type AssignmentsVMSSClientCreateOrUpdateResponse struct {
 // AssignmentsVMSSClientDeleteResponse contains the response from method AssignmentsVMSSClient.Delete.
 type AssignmentsVMSSClientDeleteResponse struct {
 	// Guest configuration assignment is an association between a machine and guest configuration.
-	Assignment
+	Assignment *Assignment
 }
 
 // AssignmentsVMSSClientGetResponse contains the response from method AssignmentsVMSSClient.Get.

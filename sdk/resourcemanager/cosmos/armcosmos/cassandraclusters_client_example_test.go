@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterCreate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterCreate.json
 func ExampleCassandraClustersClient_BeginCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -132,7 +132,7 @@ func ExampleCassandraClustersClient_BeginCreateUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterDeallocate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterDeallocate.json
 func ExampleCassandraClustersClient_BeginDeallocate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -153,7 +153,7 @@ func ExampleCassandraClustersClient_BeginDeallocate() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterDelete.json
 func ExampleCassandraClustersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -174,7 +174,7 @@ func ExampleCassandraClustersClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraCommand.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraCommand.json
 func ExampleCassandraClustersClient_BeginInvokeCommand() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -201,7 +201,7 @@ func ExampleCassandraClustersClient_BeginInvokeCommand() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraCommandAsync.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraCommandAsync.json
 func ExampleCassandraClustersClient_BeginInvokeCommandAsync() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -244,7 +244,7 @@ func ExampleCassandraClustersClient_BeginInvokeCommandAsync() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterStart.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterStart.json
 func ExampleCassandraClustersClient_BeginStart() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -265,7 +265,7 @@ func ExampleCassandraClustersClient_BeginStart() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterPatch.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterPatch.json
 func ExampleCassandraClustersClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -377,7 +377,7 @@ func ExampleCassandraClustersClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterGet.json
 func ExampleCassandraClustersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -461,7 +461,7 @@ func ExampleCassandraClustersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraBackup.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraBackup.json
 func ExampleCassandraClustersClient_GetBackup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -490,7 +490,7 @@ func ExampleCassandraClustersClient_GetBackup() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraCommandResult.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraCommandResult.json
 func ExampleCassandraClustersClient_GetCommandAsync() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -524,7 +524,7 @@ func ExampleCassandraClustersClient_GetCommandAsync() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraBackupsList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraBackupsList.json
 func ExampleCassandraClustersClient_NewListBackupsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -581,7 +581,7 @@ func ExampleCassandraClustersClient_NewListBackupsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterListByResourceGroup.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterListByResourceGroup.json
 func ExampleCassandraClustersClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -674,7 +674,7 @@ func ExampleCassandraClustersClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterListBySubscription.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterListBySubscription.json
 func ExampleCassandraClustersClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -767,7 +767,7 @@ func ExampleCassandraClustersClient_NewListBySubscriptionPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraListCommand.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraListCommand.json
 func ExampleCassandraClustersClient_NewListCommandPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -809,7 +809,7 @@ func ExampleCassandraClustersClient_NewListCommandPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraStatus.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraStatus.json
 func ExampleCassandraClustersClient_Status() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

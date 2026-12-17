@@ -1,6 +1,16 @@
 {
   "apiVersions": {
-    "Microsoft.Network": "2024-06-01"
+    "Microsoft.Network": "2026-06-01-preview"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Network",
+      "apiVersion": "2026-06-01-preview",
+      "resourceTypes": [
+        "privateDnsZones",
+        "privateDnsZones/virtualNetworkLinks"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

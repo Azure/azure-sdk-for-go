@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetDelete.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetDelete.json
 func ExampleFleetClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -33,7 +33,7 @@ func ExampleFleetClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetCreate.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetCreate.json
 func ExampleFleetClient_Create() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -74,7 +74,7 @@ func ExampleFleetClient_Create() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetGet.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetGet.json
 func ExampleFleetClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -109,7 +109,7 @@ func ExampleFleetClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetList_ListByResourceGroup.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetList_ListByResourceGroup.json
 func ExampleFleetClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -166,7 +166,7 @@ func ExampleFleetClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetList.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetList.json
 func ExampleFleetClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -223,7 +223,7 @@ func ExampleFleetClient_NewListPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetUpdate.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetUpdate.json
 func ExampleFleetClient_Update() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGarnetClusterCreate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGarnetClusterCreate.json
 func ExampleGarnetClustersClient_BeginCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -66,7 +66,7 @@ func ExampleGarnetClustersClient_BeginCreateUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGarnetClusterDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGarnetClusterDelete.json
 func ExampleGarnetClustersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -87,7 +87,7 @@ func ExampleGarnetClustersClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGarnetClusterPatch.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGarnetClusterPatch.json
 func ExampleGarnetClustersClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -136,7 +136,7 @@ func ExampleGarnetClustersClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGarnetClusterGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGarnetClusterGet.json
 func ExampleGarnetClustersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -201,7 +201,7 @@ func ExampleGarnetClustersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGarnetClusterListByResourceGroup.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGarnetClusterListByResourceGroup.json
 func ExampleGarnetClustersClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -249,7 +249,7 @@ func ExampleGarnetClustersClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGarnetClusterListBySubscription.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGarnetClusterListBySubscription.json
 func ExampleGarnetClustersClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

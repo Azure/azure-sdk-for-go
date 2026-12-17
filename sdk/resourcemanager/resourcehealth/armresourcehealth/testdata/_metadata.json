@@ -1,6 +1,18 @@
 {
   "apiVersions": {
-    "Microsoft.ResourceHealth": "2025-05-01"
+    "Microsoft.ResourceHealth": "2026-07-01"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ResourceHealth",
+      "apiVersion": "2026-07-01",
+      "resourceTypes": [
+        "emergingIssues",
+        "events",
+        "events/impactedResources",
+        "metadata"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

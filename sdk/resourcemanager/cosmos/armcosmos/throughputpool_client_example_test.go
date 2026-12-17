@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/throughputPool/CosmosDBThroughputPoolCreate.json
+// Generated from example definition: 2026-09-01-preview/throughputPool/CosmosDBThroughputPoolCreate.json
 func ExampleThroughputPoolClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -59,7 +59,7 @@ func ExampleThroughputPoolClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/throughputPool/CosmosDBThroughputPoolDelete.json
+// Generated from example definition: 2026-09-01-preview/throughputPool/CosmosDBThroughputPoolDelete.json
 func ExampleThroughputPoolClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -80,7 +80,7 @@ func ExampleThroughputPoolClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/throughputPool/CosmosDBThroughputPoolUpdate.json
+// Generated from example definition: 2026-09-01-preview/throughputPool/CosmosDBThroughputPoolUpdate.json
 func ExampleThroughputPoolClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -125,7 +125,7 @@ func ExampleThroughputPoolClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/throughputPool/CosmosDBThroughputPoolGet.json
+// Generated from example definition: 2026-09-01-preview/throughputPool/CosmosDBThroughputPoolGet.json
 func ExampleThroughputPoolClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

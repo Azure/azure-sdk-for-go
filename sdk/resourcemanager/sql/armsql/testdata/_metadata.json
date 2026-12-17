@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "Microsoft.Sql": "2026-08-01-preview"
+    "Microsoft.Sql": "2026-11-01-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.Sql",
-      "apiVersion": "2026-08-01-preview",
+      "apiVersion": "2026-11-01-preview",
       "resourceTypes": [
         "instancePools",
         "instancePools/operations",
@@ -19,6 +19,9 @@
         "locations/longTermRetentionServers/longTermRetentionDatabases",
         "locations/longTermRetentionServers/longTermRetentionDatabases/longTermRetentionBackups",
         "locations/managedDatabaseMoveOperationResults",
+        "locations/restorableDroppedManagedInstances",
+        "locations/restorableDroppedManagedInstances/restorableDroppedManagedDatabases",
+        "locations/restorableDroppedManagedInstances/restorableDroppedManagedDatabases/backupShortTermRetentionPolicies",
         "locations/serverTrustGroups",
         "locations/timeZones",
         "locations/usages",
@@ -44,6 +47,7 @@
         "managedInstances/databases/vulnerabilityAssessments/rules/baselines",
         "managedInstances/databases/vulnerabilityAssessments/scans",
         "managedInstances/distributedAvailabilityGroups",
+        "managedInstances/distributedAvailabilityGroups/databaseOperations",
         "managedInstances/dnsAliases",
         "managedInstances/dtc",
         "managedInstances/encryptionProtector",
@@ -57,6 +61,7 @@
         "managedInstances/restorableDroppedDatabases/backupShortTermRetentionPolicies",
         "managedInstances/securityAlertPolicies",
         "managedInstances/serverConfigurationOptions",
+        "managedInstances/serverProtectionSettings",
         "managedInstances/serverTrustCertificates",
         "managedInstances/sqlAgent",
         "managedInstances/startStopSchedules",
@@ -128,9 +133,11 @@
         "servers/outboundFirewallRules",
         "servers/privateEndpointConnections",
         "servers/privateLinkResources",
+        "servers/readerEndpoints",
         "servers/recoverableDatabases",
         "servers/restorableDroppedDatabases",
         "servers/securityAlertPolicies",
+        "servers/serverProtectionSettings",
         "servers/sqlVulnerabilityAssessments",
         "servers/sqlVulnerabilityAssessments/baselines",
         "servers/sqlVulnerabilityAssessments/baselines/rules",

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceCreateMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceCreateMax.json
 func ExampleManagedInstancesClient_BeginCreateOrUpdate_createManagedInstanceWithAllProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -131,7 +131,7 @@ func ExampleManagedInstancesClient_BeginCreateOrUpdate_createManagedInstanceWith
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceCreateMin.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceCreateMin.json
 func ExampleManagedInstancesClient_BeginCreateOrUpdate_createManagedInstanceWithMinimalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -204,7 +204,7 @@ func ExampleManagedInstancesClient_BeginCreateOrUpdate_createManagedInstanceWith
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceDelete.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceDelete.json
 func ExampleManagedInstancesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -230,7 +230,7 @@ func ExampleManagedInstancesClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/FailoverManagedInstance.json
+// Generated from example definition: 2026-11-01-preview/FailoverManagedInstance.json
 func ExampleManagedInstancesClient_BeginFailover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -257,7 +257,7 @@ func ExampleManagedInstancesClient_BeginFailover() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceReevaluateInaccessibleDatabaseState.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceReevaluateInaccessibleDatabaseState.json
 func ExampleManagedInstancesClient_BeginReevaluateInaccessibleDatabaseState() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -283,7 +283,7 @@ func ExampleManagedInstancesClient_BeginReevaluateInaccessibleDatabaseState() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceRefreshExternalGovernanceStatus.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceRefreshExternalGovernanceStatus.json
 func ExampleManagedInstancesClient_BeginRefreshStatus() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -321,7 +321,7 @@ func ExampleManagedInstancesClient_BeginRefreshStatus() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/StartManagedInstance.json
+// Generated from example definition: 2026-11-01-preview/StartManagedInstance.json
 func ExampleManagedInstancesClient_BeginStart() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -392,7 +392,7 @@ func ExampleManagedInstancesClient_BeginStart() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/StopManagedInstance.json
+// Generated from example definition: 2026-11-01-preview/StopManagedInstance.json
 func ExampleManagedInstancesClient_BeginStop() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -463,7 +463,7 @@ func ExampleManagedInstancesClient_BeginStop() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceRemoveMaintenanceConfiguration.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceRemoveMaintenanceConfiguration.json
 func ExampleManagedInstancesClient_BeginUpdate_removeMaintenancePolicyFromManagedInstanceSelectDefaultMaintenancePolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -525,7 +525,7 @@ func ExampleManagedInstancesClient_BeginUpdate_removeMaintenancePolicyFromManage
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceUpdateMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceUpdateMax.json
 func ExampleManagedInstancesClient_BeginUpdate_updateManagedInstanceWithAllProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -615,7 +615,7 @@ func ExampleManagedInstancesClient_BeginUpdate_updateManagedInstanceWithAllPrope
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceUpdateMin.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceUpdateMin.json
 func ExampleManagedInstancesClient_BeginUpdate_updateManagedInstanceWithMinimalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -682,7 +682,7 @@ func ExampleManagedInstancesClient_BeginUpdate_updateManagedInstanceWithMinimalP
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstancValidateAzureKeyVaultEncryptionKey.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstancValidateAzureKeyVaultEncryptionKey.json
 func ExampleManagedInstancesClient_BeginValidateAzureKeyVaultEncryptionKey() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -710,7 +710,7 @@ func ExampleManagedInstancesClient_BeginValidateAzureKeyVaultEncryptionKey() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceGet.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceGet.json
 func ExampleManagedInstancesClient_Get_getManagedInstance() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -780,7 +780,7 @@ func ExampleManagedInstancesClient_Get_getManagedInstance() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceGetWhileUpdating.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceGetWhileUpdating.json
 func ExampleManagedInstancesClient_Get_getManagedInstanceWhileResourceIsUpdating() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -841,7 +841,7 @@ func ExampleManagedInstancesClient_Get_getManagedInstanceWhileResourceIsUpdating
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceGetWithExpandEqualsAdministrators.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceGetWithExpandEqualsAdministrators.json
 func ExampleManagedInstancesClient_Get_getManagedInstanceWithExpandAdministratorsActivedirectory() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -912,7 +912,7 @@ func ExampleManagedInstancesClient_Get_getManagedInstanceWithExpandAdministrator
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceListByInstancePool.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceListByInstancePool.json
 func ExampleManagedInstancesClient_NewListByInstancePoolPager_listManagedInstancesByInstancePool() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1019,7 +1019,7 @@ func ExampleManagedInstancesClient_NewListByInstancePoolPager_listManagedInstanc
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceListByInstancePoolWithExpandEqualsAdministrators.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceListByInstancePoolWithExpandEqualsAdministrators.json
 func ExampleManagedInstancesClient_NewListByInstancePoolPager_listManagedInstancesByInstancePoolWithExpandAdministratorsActivedirectory() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1140,7 +1140,7 @@ func ExampleManagedInstancesClient_NewListByInstancePoolPager_listManagedInstanc
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceTopQueriesList.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceTopQueriesList.json
 func ExampleManagedInstancesClient_NewListByManagedInstancePager_obtainListOfInstanceSTopResourceConsumingQueries() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1393,7 +1393,7 @@ func ExampleManagedInstancesClient_NewListByManagedInstancePager_obtainListOfIns
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceTopQueriesListMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceTopQueriesListMax.json
 func ExampleManagedInstancesClient_NewListByManagedInstancePager_obtainListOfInstanceSTopResourceConsumingQueriesFullBlownRequestAndResponse() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1649,7 +1649,7 @@ func ExampleManagedInstancesClient_NewListByManagedInstancePager_obtainListOfIns
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceTopQueriesListMin.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceTopQueriesListMin.json
 func ExampleManagedInstancesClient_NewListByManagedInstancePager_obtainListOfInstanceSTopResourceConsumingQueriesMinimalRequestAndResponse() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1690,7 +1690,7 @@ func ExampleManagedInstancesClient_NewListByManagedInstancePager_obtainListOfIns
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceListByResourceGroup.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceListByResourceGroup.json
 func ExampleManagedInstancesClient_NewListByResourceGroupPager_listManagedInstancesByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1797,7 +1797,7 @@ func ExampleManagedInstancesClient_NewListByResourceGroupPager_listManagedInstan
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceListByResourceGroupWithExpandEqualsAdministrators.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceListByResourceGroupWithExpandEqualsAdministrators.json
 func ExampleManagedInstancesClient_NewListByResourceGroupPager_listManagedInstancesByResourceGroupWithExpandAdministratorsActivedirectory() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1918,7 +1918,7 @@ func ExampleManagedInstancesClient_NewListByResourceGroupPager_listManagedInstan
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ListOutboundNetworkDependenciesByManagedInstance.json
+// Generated from example definition: 2026-11-01-preview/ListOutboundNetworkDependenciesByManagedInstance.json
 func ExampleManagedInstancesClient_NewListOutboundNetworkDependenciesByManagedInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2062,7 +2062,7 @@ func ExampleManagedInstancesClient_NewListOutboundNetworkDependenciesByManagedIn
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceList.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceList.json
 func ExampleManagedInstancesClient_NewListPager_listManagedInstances() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2169,7 +2169,7 @@ func ExampleManagedInstancesClient_NewListPager_listManagedInstances() {
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceListWithExpandEqualsAdministrators.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceListWithExpandEqualsAdministrators.json
 func ExampleManagedInstancesClient_NewListPager_listManagedInstancesWithExpandAdministratorsActivedirectory() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

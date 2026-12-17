@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCancelMove.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCancelMove.json
 func ExampleManagedDatabasesClient_BeginCancelMove() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -41,7 +41,7 @@ func ExampleManagedDatabasesClient_BeginCancelMove() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCompleteMove.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCompleteMove.json
 func ExampleManagedDatabasesClient_BeginCompleteMove() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -69,7 +69,7 @@ func ExampleManagedDatabasesClient_BeginCompleteMove() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCompleteExternalRestore.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCompleteExternalRestore.json
 func ExampleManagedDatabasesClient_BeginCompleteRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -97,7 +97,7 @@ func ExampleManagedDatabasesClient_BeginCompleteRestore() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/CreateManagedDatabaseLedger.json
+// Generated from example definition: 2026-11-01-preview/CreateManagedDatabaseLedger.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseWithLedgerOn() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -144,7 +144,7 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCreateCrossSubscriptionPointInTimeRestore.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreateCrossSubscriptionPointInTimeRestore.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseUsingCrossSubscriptionPointInTimeRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -194,7 +194,7 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCreateMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreateMax.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseWithMaximalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -241,7 +241,7 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCreateMin.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreateMin.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseWithMinimalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -282,7 +282,7 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCreatePointInTimeRestore.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreatePointInTimeRestore.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseUsingPointInTimeRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -331,7 +331,52 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCreateRecovery.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreatePointInTimeRestoreFromDroppedManagedInstance.json
+func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseUsingPointInTimeRestoreFromADroppedManagedInstance() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewManagedDatabasesClient().BeginCreateOrUpdate(ctx, "target-rg", "target-mi", "restored-database", armsql.ManagedDatabase{
+		Location: to.Ptr("eastus"),
+		Properties: &armsql.ManagedDatabaseProperties{
+			CreateMode:                  to.Ptr(armsql.ManagedDatabaseCreateModePointInTimeRestore),
+			RestorableDroppedDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/providers/Microsoft.Sql/locations/eastus/restorableDroppedManagedInstances/dropped-mi,134300610000000000/restorableDroppedManagedDatabases/source-database,134300607000000000"),
+			RestorePointInTime:          to.Ptr(time.Date(2026, time.August, 1, 12, 20, 0, 0, time.UTC)),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.ManagedDatabasesClientCreateOrUpdateResponse{
+	// 	ManagedDatabase: armsql.ManagedDatabase{
+	// 		Location: to.Ptr("eastus"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/target-rg/providers/Microsoft.Sql/managedInstances/target-mi/databases/restored-database"),
+	// 		Name: to.Ptr("restored-database"),
+	// 		Type: to.Ptr("Microsoft.Sql/managedInstances/databases"),
+	// 		Properties: &armsql.ManagedDatabaseProperties{
+	// 			Collation: to.Ptr("SQL_Latin1_General_CP1_CI_AS"),
+	// 			Status: to.Ptr(armsql.ManagedDatabaseStatusOnline),
+	// 			CreationDate: to.Ptr(time.Date(2026, time.August, 2, 10, 0, 0, 0, time.UTC)),
+	// 			IsLedgerOn: to.Ptr(false),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreateRecovery.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseFromRestoringAGeoReplicatedBackup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -378,7 +423,7 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCreateRestoreExternalBackup.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreateRestoreExternalBackup.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseByRestoringFromAnExternalBackup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -430,7 +475,7 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCreateRestoreExternalBackupManagedIdentity.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreateRestoreExternalBackupManagedIdentity.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseByRestoringFromAnExternalBackupUsingManagedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -482,7 +527,7 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseCreateRestoreLtrBackup.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseCreateRestoreLtrBackup.json
 func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabaseFromRestoringALongTermRetentionBackup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -530,7 +575,7 @@ func ExampleManagedDatabasesClient_BeginCreateOrUpdate_createsANewManagedDatabas
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseDelete.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseDelete.json
 func ExampleManagedDatabasesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -556,7 +601,7 @@ func ExampleManagedDatabasesClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseReevaluateInaccessibleDatabaseState.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseReevaluateInaccessibleDatabaseState.json
 func ExampleManagedDatabasesClient_BeginReevaluateInaccessibleDatabaseState() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -595,7 +640,7 @@ func ExampleManagedDatabasesClient_BeginReevaluateInaccessibleDatabaseState() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseStartMoveMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseStartMoveMax.json
 func ExampleManagedDatabasesClient_BeginStartMove_startsAManagedDatabaseMoveWithAllOptionalParametersSpecified() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -624,7 +669,7 @@ func ExampleManagedDatabasesClient_BeginStartMove_startsAManagedDatabaseMoveWith
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseStartMoveMin.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseStartMoveMin.json
 func ExampleManagedDatabasesClient_BeginStartMove_startsAManagedDatabaseMoveWithNoOptionalParametersSpecified() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -652,7 +697,7 @@ func ExampleManagedDatabasesClient_BeginStartMove_startsAManagedDatabaseMoveWith
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseUpdateMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseUpdateMax.json
 func ExampleManagedDatabasesClient_BeginUpdate_updatesAManagedDatabaseWithMaximalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -690,7 +735,7 @@ func ExampleManagedDatabasesClient_BeginUpdate_updatesAManagedDatabaseWithMaxima
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseUpdateMin.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseUpdateMin.json
 func ExampleManagedDatabasesClient_BeginUpdate_updatesAManagedDatabaseWithMinimalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -728,7 +773,7 @@ func ExampleManagedDatabasesClient_BeginUpdate_updatesAManagedDatabaseWithMinima
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseGet.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseGet.json
 func ExampleManagedDatabasesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -763,7 +808,7 @@ func ExampleManagedDatabasesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedDatabaseListByManagedInstance.json
+// Generated from example definition: 2026-11-01-preview/ManagedDatabaseListByManagedInstance.json
 func ExampleManagedDatabasesClient_NewListByInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -838,7 +883,7 @@ func ExampleManagedDatabasesClient_NewListByInstancePager() {
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/InaccessibleManagedDatabaseListByManagedInstance.json
+// Generated from example definition: 2026-11-01-preview/InaccessibleManagedDatabaseListByManagedInstance.json
 func ExampleManagedDatabasesClient_NewListInaccessibleByInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

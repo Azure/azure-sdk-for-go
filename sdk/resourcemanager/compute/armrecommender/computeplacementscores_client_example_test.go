@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-05-preview/GetComputePlacementScores.json
+// Generated from example definition: 2026-12-05/GetComputePlacementScores.json
 func ExampleComputePlacementScoresClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -44,7 +44,7 @@ func ExampleComputePlacementScoresClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-05-preview/GenerateComputePlacementScores.json
+// Generated from example definition: 2026-12-05/GenerateComputePlacementScores.json
 func ExampleComputePlacementScoresClient_Post_returnsComputeVMPlacementScoresForGivenConfigurations() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -135,7 +135,7 @@ func ExampleComputePlacementScoresClient_Post_returnsComputeVMPlacementScoresFor
 	// }
 }
 
-// Generated from example definition: 2026-10-05-preview/GenerateComputePlacementScoresWithoutDesiredLocation.json
+// Generated from example definition: 2026-12-05/GenerateComputePlacementScoresWithoutDesiredLocation.json
 func ExampleComputePlacementScoresClient_Post_returnsComputeVMPlacementScoresUsingTheRequestURILocationAsTheDesiredLocationWhenDesiredLocationsIsNotSpecified() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

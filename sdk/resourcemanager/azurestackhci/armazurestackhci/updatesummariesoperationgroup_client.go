@@ -19,7 +19,7 @@ import (
 // UpdateSummariesOperationGroupClient contains the methods for the UpdateSummariesOperationGroup group.
 // Don't use this type directly, use NewUpdateSummariesOperationGroupClient() instead.
 //
-// Generated from API version 2026-10-01
+// Generated from API version 2027-01-01
 type UpdateSummariesOperationGroupClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -110,7 +110,7 @@ func (client *UpdateSummariesOperationGroupClient) checkHealthCreateRequest(ctx 
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261001)
+	reqQP.Set("api-version", version20270101)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -182,7 +182,7 @@ func (client *UpdateSummariesOperationGroupClient) checkUpdatesCreateRequest(ctx
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261001)
+	reqQP.Set("api-version", version20270101)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
 	if err := runtime.MarshalAsJSON(req, body); err != nil {

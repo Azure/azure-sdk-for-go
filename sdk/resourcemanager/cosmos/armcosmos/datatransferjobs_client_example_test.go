@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/data-transfer-service/CosmosDBDataTransferJobCancel.json
+// Generated from example definition: 2026-09-01-preview/data-transfer-service/CosmosDBDataTransferJobCancel.json
 func ExampleDataTransferJobsClient_Cancel() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -56,7 +56,7 @@ func ExampleDataTransferJobsClient_Cancel() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/data-transfer-service/CosmosDBDataTransferJobComplete.json
+// Generated from example definition: 2026-09-01-preview/data-transfer-service/CosmosDBDataTransferJobComplete.json
 func ExampleDataTransferJobsClient_Complete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -100,7 +100,7 @@ func ExampleDataTransferJobsClient_Complete() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/data-transfer-service/CosmosDBDataTransferJobCreate.json
+// Generated from example definition: 2026-09-01-preview/data-transfer-service/CosmosDBDataTransferJobCreate.json
 func ExampleDataTransferJobsClient_Create() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -157,7 +157,7 @@ func ExampleDataTransferJobsClient_Create() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/data-transfer-service/CosmosDBDataTransferJobGet.json
+// Generated from example definition: 2026-09-01-preview/data-transfer-service/CosmosDBDataTransferJobGet.json
 func ExampleDataTransferJobsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -201,7 +201,7 @@ func ExampleDataTransferJobsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/data-transfer-service/CosmosDBDataTransferJobFeed.json
+// Generated from example definition: 2026-09-01-preview/data-transfer-service/CosmosDBDataTransferJobFeed.json
 func ExampleDataTransferJobsClient_NewListByDatabaseAccountPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -254,7 +254,7 @@ func ExampleDataTransferJobsClient_NewListByDatabaseAccountPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/data-transfer-service/CosmosDBDataTransferJobPause.json
+// Generated from example definition: 2026-09-01-preview/data-transfer-service/CosmosDBDataTransferJobPause.json
 func ExampleDataTransferJobsClient_Pause() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -298,7 +298,7 @@ func ExampleDataTransferJobsClient_Pause() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/data-transfer-service/CosmosDBDataTransferJobResume.json
+// Generated from example definition: 2026-09-01-preview/data-transfer-service/CosmosDBDataTransferJobResume.json
 func ExampleDataTransferJobsClient_Resume() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

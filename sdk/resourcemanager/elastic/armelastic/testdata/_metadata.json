@@ -1,6 +1,18 @@
 {
   "apiVersions": {
-    "Microsoft.Elastic": "2025-06-01"
+    "Microsoft.Elastic": "2026-03-15-preview"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Elastic",
+      "apiVersion": "2026-03-15-preview",
+      "resourceTypes": [
+        "monitors",
+        "monitors/monitoredSubscriptions",
+        "monitors/openAIIntegrations",
+        "monitors/tagRules"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

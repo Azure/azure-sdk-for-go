@@ -14,6 +14,9 @@ func unmarshalActivityClassification(rawMsg json.RawMessage) (ActivityClassifica
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ActivityClassification
 	switch m["type"] {
 	case "AppendVariable":
@@ -136,6 +139,9 @@ func unmarshalCompressionReadSettingsClassification(rawMsg json.RawMessage) (Com
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CompressionReadSettingsClassification
 	switch m["type"] {
 	case "TarGZipReadSettings":
@@ -160,6 +166,9 @@ func unmarshalCopySinkClassification(rawMsg json.RawMessage) (CopySinkClassifica
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b CopySinkClassification
 	switch m["type"] {
@@ -271,6 +280,9 @@ func unmarshalCopySourceClassification(rawMsg json.RawMessage) (CopySourceClassi
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b CopySourceClassification
 	switch m["type"] {
@@ -499,6 +511,9 @@ func unmarshalCredentialClassification(rawMsg json.RawMessage) (CredentialClassi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CredentialClassification
 	switch m["type"] {
 	case "ManagedIdentity":
@@ -521,6 +536,9 @@ func unmarshalCustomSetupBaseClassification(rawMsg json.RawMessage) (CustomSetup
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b CustomSetupBaseClassification
 	switch m["type"] {
@@ -568,6 +586,9 @@ func unmarshalDataFlowClassification(rawMsg json.RawMessage) (DataFlowClassifica
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DataFlowClassification
 	switch m["type"] {
 	case "Flowlet":
@@ -592,6 +613,9 @@ func unmarshalDatasetClassification(rawMsg json.RawMessage) (DatasetClassificati
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DatasetClassification
 	switch m["type"] {
@@ -822,6 +846,9 @@ func unmarshalDatasetLocationClassification(rawMsg json.RawMessage) (DatasetLoca
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DatasetLocationClassification
 	switch m["type"] {
 	case "AmazonS3CompatibleLocation":
@@ -869,6 +896,9 @@ func unmarshalDatasetStorageFormatClassification(rawMsg json.RawMessage) (Datase
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DatasetStorageFormatClassification
 	switch m["type"] {
 	case "AvroFormat":
@@ -897,6 +927,9 @@ func unmarshalDependencyReferenceClassification(rawMsg json.RawMessage) (Depende
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DependencyReferenceClassification
 	switch m["type"] {
@@ -942,6 +975,9 @@ func unmarshalFactoryRepoConfigurationClassification(rawMsg json.RawMessage) (Fa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b FactoryRepoConfigurationClassification
 	switch m["type"] {
 	case "FactoryGitHubConfiguration":
@@ -964,6 +1000,9 @@ func unmarshalFormatReadSettingsClassification(rawMsg json.RawMessage) (FormatRe
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b FormatReadSettingsClassification
 	switch m["type"] {
@@ -994,6 +1033,9 @@ func unmarshalIntegrationRuntimeClassification(rawMsg json.RawMessage) (Integrat
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b IntegrationRuntimeClassification
 	switch m["type"] {
 	case string(IntegrationRuntimeTypeManaged):
@@ -1016,6 +1058,9 @@ func unmarshalIntegrationRuntimeStatusClassification(rawMsg json.RawMessage) (In
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b IntegrationRuntimeStatusClassification
 	switch m["type"] {
@@ -1040,6 +1085,9 @@ func unmarshalLinkedIntegrationRuntimeTypeClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b LinkedIntegrationRuntimeTypeClassification
 	switch m["authorizationType"] {
 	case "Key":
@@ -1062,6 +1110,9 @@ func unmarshalLinkedServiceClassification(rawMsg json.RawMessage) (LinkedService
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b LinkedServiceClassification
 	switch m["type"] {
@@ -1324,6 +1375,9 @@ func unmarshalSecretBaseClassification(rawMsg json.RawMessage) (SecretBaseClassi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SecretBaseClassification
 	switch m["type"] {
 	case "AzureKeyVaultSecret":
@@ -1346,6 +1400,9 @@ func unmarshalSsisObjectMetadataClassification(rawMsg json.RawMessage) (SsisObje
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SsisObjectMetadataClassification
 	switch m["type"] {
@@ -1392,6 +1449,9 @@ func unmarshalStoreReadSettingsClassification(rawMsg json.RawMessage) (StoreRead
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b StoreReadSettingsClassification
 	switch m["type"] {
@@ -1440,6 +1500,9 @@ func unmarshalStoreWriteSettingsClassification(rawMsg json.RawMessage) (StoreWri
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b StoreWriteSettingsClassification
 	switch m["type"] {
 	case "AzureBlobFSWriteSettings":
@@ -1472,6 +1535,9 @@ func unmarshalTriggerClassification(rawMsg json.RawMessage) (TriggerClassificati
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TriggerClassification
 	switch m["type"] {
@@ -1507,6 +1573,9 @@ func unmarshalWebLinkedServiceTypePropertiesClassification(rawMsg json.RawMessag
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WebLinkedServiceTypePropertiesClassification
 	switch m["authenticationType"] {

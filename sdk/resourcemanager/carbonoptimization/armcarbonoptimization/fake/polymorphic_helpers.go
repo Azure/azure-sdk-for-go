@@ -17,6 +17,9 @@ func unmarshalQueryFilterClassification(rawMsg json.RawMessage) (armcarbonoptimi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armcarbonoptimization.QueryFilterClassification
 	switch m["reportType"] {
 	case string(armcarbonoptimization.ReportTypeEnumItemDetailsReport):

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraKeyspaceCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraKeyspaceCreateUpdate.json
 func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraKeyspace() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -60,7 +60,7 @@ func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraKeyspace() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/cassandrarbac/CosmosDBCassandraRoleAssignmentCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/cassandrarbac/CosmosDBCassandraRoleAssignmentCreateUpdate.json
 func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -102,7 +102,7 @@ func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraRoleAssignment() 
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/cassandrarbac/CosmosDBCassandraRoleDefinitionCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/cassandrarbac/CosmosDBCassandraRoleDefinitionCreateUpdate.json
 func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -167,7 +167,7 @@ func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraRoleDefinition() 
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraTableCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraTableCreateUpdate.json
 func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraTable() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -257,7 +257,7 @@ func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraTable() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraViewCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraViewCreateUpdate.json
 func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraView() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -305,7 +305,7 @@ func ExampleCassandraResourcesClient_BeginCreateUpdateCassandraView() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraKeyspaceDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraKeyspaceDelete.json
 func ExampleCassandraResourcesClient_BeginDeleteCassandraKeyspace() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -326,7 +326,7 @@ func ExampleCassandraResourcesClient_BeginDeleteCassandraKeyspace() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/cassandrarbac/CosmosDBCassandraRoleAssignmentDelete.json
+// Generated from example definition: 2026-09-01-preview/cassandrarbac/CosmosDBCassandraRoleAssignmentDelete.json
 func ExampleCassandraResourcesClient_BeginDeleteCassandraRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -352,7 +352,7 @@ func ExampleCassandraResourcesClient_BeginDeleteCassandraRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/cassandrarbac/CosmosDBCassandraRoleDefinitionDelete.json
+// Generated from example definition: 2026-09-01-preview/cassandrarbac/CosmosDBCassandraRoleDefinitionDelete.json
 func ExampleCassandraResourcesClient_BeginDeleteCassandraRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -378,7 +378,7 @@ func ExampleCassandraResourcesClient_BeginDeleteCassandraRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraTableDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraTableDelete.json
 func ExampleCassandraResourcesClient_BeginDeleteCassandraTable() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -399,7 +399,7 @@ func ExampleCassandraResourcesClient_BeginDeleteCassandraTable() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraViewDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraViewDelete.json
 func ExampleCassandraResourcesClient_BeginDeleteCassandraView() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -425,7 +425,7 @@ func ExampleCassandraResourcesClient_BeginDeleteCassandraView() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraKeyspaceMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraKeyspaceMigrateToAutoscale.json
 func ExampleCassandraResourcesClient_BeginMigrateCassandraKeyspaceToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -466,7 +466,7 @@ func ExampleCassandraResourcesClient_BeginMigrateCassandraKeyspaceToAutoscale() 
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraKeyspaceMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraKeyspaceMigrateToManualThroughput.json
 func ExampleCassandraResourcesClient_BeginMigrateCassandraKeyspaceToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -504,7 +504,7 @@ func ExampleCassandraResourcesClient_BeginMigrateCassandraKeyspaceToManualThroug
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraTableMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraTableMigrateToAutoscale.json
 func ExampleCassandraResourcesClient_BeginMigrateCassandraTableToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -545,7 +545,7 @@ func ExampleCassandraResourcesClient_BeginMigrateCassandraTableToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraTableMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraTableMigrateToManualThroughput.json
 func ExampleCassandraResourcesClient_BeginMigrateCassandraTableToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -583,7 +583,7 @@ func ExampleCassandraResourcesClient_BeginMigrateCassandraTableToManualThroughpu
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraViewMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraViewMigrateToAutoscale.json
 func ExampleCassandraResourcesClient_BeginMigrateCassandraViewToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -621,7 +621,7 @@ func ExampleCassandraResourcesClient_BeginMigrateCassandraViewToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraViewMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraViewMigrateToManualThroughput.json
 func ExampleCassandraResourcesClient_BeginMigrateCassandraViewToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -656,7 +656,7 @@ func ExampleCassandraResourcesClient_BeginMigrateCassandraViewToManualThroughput
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraKeyspaceThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraKeyspaceThroughputUpdate.json
 func ExampleCassandraResourcesClient_BeginUpdateCassandraKeyspaceThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -708,7 +708,7 @@ func ExampleCassandraResourcesClient_BeginUpdateCassandraKeyspaceThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraTableThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraTableThroughputUpdate.json
 func ExampleCassandraResourcesClient_BeginUpdateCassandraTableThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -757,7 +757,7 @@ func ExampleCassandraResourcesClient_BeginUpdateCassandraTableThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraViewThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraViewThroughputUpdate.json
 func ExampleCassandraResourcesClient_BeginUpdateCassandraViewThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -802,7 +802,7 @@ func ExampleCassandraResourcesClient_BeginUpdateCassandraViewThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraKeyspaceGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraKeyspaceGet.json
 func ExampleCassandraResourcesClient_GetCassandraKeyspace() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -840,7 +840,7 @@ func ExampleCassandraResourcesClient_GetCassandraKeyspace() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraKeyspaceThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraKeyspaceThroughputGet.json
 func ExampleCassandraResourcesClient_GetCassandraKeyspaceThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -882,7 +882,7 @@ func ExampleCassandraResourcesClient_GetCassandraKeyspaceThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/cassandrarbac/CosmosDBCassandraRoleAssignmentGet.json
+// Generated from example definition: 2026-09-01-preview/cassandrarbac/CosmosDBCassandraRoleAssignmentGet.json
 func ExampleCassandraResourcesClient_GetCassandraRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -914,7 +914,7 @@ func ExampleCassandraResourcesClient_GetCassandraRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/cassandrarbac/CosmosDBCassandraRoleDefinitionGet.json
+// Generated from example definition: 2026-09-01-preview/cassandrarbac/CosmosDBCassandraRoleDefinitionGet.json
 func ExampleCassandraResourcesClient_GetCassandraRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -959,7 +959,7 @@ func ExampleCassandraResourcesClient_GetCassandraRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraTableGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraTableGet.json
 func ExampleCassandraResourcesClient_GetCassandraTable() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1018,7 +1018,7 @@ func ExampleCassandraResourcesClient_GetCassandraTable() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraTableThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraTableThroughputGet.json
 func ExampleCassandraResourcesClient_GetCassandraTableThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1060,7 +1060,7 @@ func ExampleCassandraResourcesClient_GetCassandraTableThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraViewGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraViewGet.json
 func ExampleCassandraResourcesClient_GetCassandraView() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1095,7 +1095,7 @@ func ExampleCassandraResourcesClient_GetCassandraView() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraViewThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraViewThroughputGet.json
 func ExampleCassandraResourcesClient_GetCassandraViewThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1131,7 +1131,7 @@ func ExampleCassandraResourcesClient_GetCassandraViewThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraKeyspaceList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraKeyspaceList.json
 func ExampleCassandraResourcesClient_NewListCassandraKeyspacesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1175,7 +1175,7 @@ func ExampleCassandraResourcesClient_NewListCassandraKeyspacesPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/cassandrarbac/CosmosDBCassandraRoleAssignmentList.json
+// Generated from example definition: 2026-09-01-preview/cassandrarbac/CosmosDBCassandraRoleAssignmentList.json
 func ExampleCassandraResourcesClient_NewListCassandraRoleAssignmentsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1216,7 +1216,7 @@ func ExampleCassandraResourcesClient_NewListCassandraRoleAssignmentsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/cassandrarbac/CosmosDBCassandraRoleDefinitionList.json
+// Generated from example definition: 2026-09-01-preview/cassandrarbac/CosmosDBCassandraRoleDefinitionList.json
 func ExampleCassandraResourcesClient_NewListCassandraRoleDefinitionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1270,7 +1270,7 @@ func ExampleCassandraResourcesClient_NewListCassandraRoleDefinitionsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraTableList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraTableList.json
 func ExampleCassandraResourcesClient_NewListCassandraTablesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1335,7 +1335,7 @@ func ExampleCassandraResourcesClient_NewListCassandraTablesPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBCassandraViewList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBCassandraViewList.json
 func ExampleCassandraResourcesClient_NewListCassandraViewsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

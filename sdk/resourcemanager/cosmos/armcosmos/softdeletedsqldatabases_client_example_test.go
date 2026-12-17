@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedSqlDatabasePurge.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedSqlDatabasePurge.json
 func ExampleSoftDeletedSQLDatabasesClient_BeginPurge() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -32,7 +32,7 @@ func ExampleSoftDeletedSQLDatabasesClient_BeginPurge() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedSqlDatabaseRestore.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedSqlDatabaseRestore.json
 func ExampleSoftDeletedSQLDatabasesClient_BeginRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -53,7 +53,7 @@ func ExampleSoftDeletedSQLDatabasesClient_BeginRestore() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedSqlDatabaseGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedSqlDatabaseGet.json
 func ExampleSoftDeletedSQLDatabasesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -91,7 +91,7 @@ func ExampleSoftDeletedSQLDatabasesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedSqlDatabaseList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedSqlDatabaseList.json
 func ExampleSoftDeletedSQLDatabasesClient_List() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

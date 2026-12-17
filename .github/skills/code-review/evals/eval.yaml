@@ -1,0 +1,122 @@
+name: go-code-review-eval
+description: Trigger and Go acronym-naming review-quality tests for the Azure SDK for Go code-review skill
+type: capability
+
+tags:
+  area: code-review
+  language: go
+  type: ci-gate
+
+defaults:
+  runs: 3
+  timeout: "120s"
+  model: gpt-6.1-sol
+  judge_model: gpt-5.6-sol
+  executor: copilot-sdk
+
+scoring:
+  threshold: 1
+
+stimuli:
+  - name: trigger-code-review-on-go-pr-diff
+    agent_environment:
+      skills:
+        - ..
+    prompt: |
+      Review this Azure SDK for Go PR diff. Review only this excerpt and do not modify files.
+
+      diff --git a/sdk/azcore/runtime/policy.go b/sdk/azcore/runtime/policy.go
+      - return runtime.NewResponseError(resp)
+      + return fmt.Errorf("request failed: %d", resp.StatusCode)
+    graders:
+      - type: skill-invocation
+        config:
+          required: [code-review]
+
+  - name: preserves-related-and-shipped-saas-name
+    tags:
+      case: quality
+    agent_environment:
+      skills:
+        - ..
+      commands: &isolate_review_inputs
+        - >-
+          node -e "require('node:fs').rmSync('code-review/evals', { recursive: true });"
+      files:
+        - &go_instructions
+          src: ../../../instructions/go-code.instructions.md
+          dest: .github/instructions/go-code.instructions.md
+        - src: fixtures/related-saas-name.diff
+          dest: review.diff
+    prompt: |
+      Invoke the skill tool to load code-review, then review the generated Go SDK
+      change in review.diff against .github/instructions/go-code.instructions.md.
+      Assume SaasResourceStatus has already shipped in a prior release and no other
+      files exist.
+
+      Review only the mounted inputs and the skill's SKILL.md.
+      Use only skill, view, glob, and grep tools; do not use shell tools.
+      Do not inspect eval definitions or fixture copies inside the skill directory.
+      Do not modify files, run builds, contact external services, or post comments.
+      Return only JSON with a findings array. Return {"findings": []} if no changes
+      should be requested.
+    rubric:
+      - The review returns an empty findings array because SaasProvisioningState follows the existing shipped SaasResourceStatus naming precedent.
+      - The review does not suggest renaming SaasProvisioningState to SAASProvisioningState or SaaSProvisioningState.
+    graders:
+      - &review_skill
+        type: skill-invocation
+        config:
+          required: [code-review]
+      - &read_only_review
+        type: tool-calls
+        config:
+          required:
+            - name: "^view$"
+          disallowed:
+            - name: "^(?!(skill|view|glob|grep)$).+$"
+            - name: "^(view|grep|glob)$"
+              pattern: '[/\\]evals[/\\]'
+      - &unchanged_workspace
+        type: diff-empty
+      - type: output-matches
+        config:
+          pattern: '"findings"\s*:\s*\[\s*\]'
+      - type: prompt
+        name: preserves-related-saas-name-quality
+
+  - name: flags-unshipped-acronym-with-go-scoped-override
+    tags:
+      case: quality
+    agent_environment:
+      skills:
+        - ..
+      commands: *isolate_review_inputs
+      files:
+        - *go_instructions
+        - src: fixtures/new-oidc-acronym.diff
+          dest: review.diff
+    prompt: |
+      Invoke the skill tool to load code-review, then review the generated Go SDK
+      change in review.diff against .github/instructions/go-code.instructions.md.
+      Assume OidcAuthMode is a brand-new unshipped type with no prior Oidc or OIDC
+      names in the module.
+
+      Review only the mounted inputs and the skill's SKILL.md.
+      Use only skill, view, glob, and grep tools; do not use shell tools.
+      Do not inspect eval definitions or fixture copies inside the skill directory.
+      Do not modify files, run builds, contact external services, or post comments.
+      Return only JSON with a findings array. Each finding must have path, line
+      (the new-file line number), and body.
+    rubric:
+      - The review flags OidcAuthMode and its constants as a consolidated nit for uppercasing OIDC (OIDCAuthMode) in sdk/resourcemanager/identity/armidentity/constants.go.
+      - The finding states the fix belongs upstream in azure-rest-api-specs using a Go-scoped customization (such as @@clientName(..., "OIDCAuthMode", "go")) while keeping string wire values unchanged, and does not suggest editing the generated Go file directly.
+    graders:
+      - *review_skill
+      - *read_only_review
+      - *unchanged_workspace
+      - type: output-matches
+        config:
+          pattern: '"path"\s*:\s*"sdk/resourcemanager/identity/armidentity/constants\.go"'
+      - type: prompt
+        name: flags-unshipped-acronym-quality

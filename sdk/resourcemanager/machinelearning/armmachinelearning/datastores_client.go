@@ -20,7 +20,7 @@ import (
 // DatastoresClient contains the methods for the Datastores group.
 // Don't use this type directly, use NewDatastoresClient() instead.
 //
-// Generated from API version 2026-03-15-preview
+// Generated from API version 2026-09-01
 type DatastoresClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -97,7 +97,7 @@ func (client *DatastoresClient) createOrUpdateCreateRequest(ctx context.Context,
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260315Preview)
+	reqQP.Set("api-version", version20260901)
 	if options != nil && options.SkipValidation != nil {
 		reqQP.Set("skipValidation", strconv.FormatBool(*options.SkipValidation))
 	}
@@ -175,7 +175,7 @@ func (client *DatastoresClient) deleteCreateRequest(ctx context.Context, resourc
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260315Preview)
+	reqQP.Set("api-version", version20260901)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -230,7 +230,7 @@ func (client *DatastoresClient) getCreateRequest(ctx context.Context, resourceGr
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260315Preview)
+	reqQP.Set("api-version", version20260901)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -298,7 +298,7 @@ func (client *DatastoresClient) listSecretsCreateRequest(ctx context.Context, re
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260315Preview)
+	reqQP.Set("api-version", version20260901)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	if options != nil && options.Body != nil {
@@ -380,12 +380,34 @@ func (client *DatastoresClient) listCreateRequest(ctx context.Context, resourceG
 	if err != nil {
 		return nil, err
 	}
+	if !firstPage {
+		queryURL, queryErr := url.Parse(nextLink)
+		if queryErr != nil {
+			return nil, queryErr
+		}
+		if queryURL.RawQuery != "" {
+			var rawQueryValues url.Values
+			rawQueryValues, queryErr = preserveQueryExpansions(queryURL.RawQuery, "names")
+			if queryErr != nil {
+				return nil, queryErr
+			}
+			req.Raw().URL.RawQuery = encodeQuery(req.Raw().URL.Query(), rawQueryValues)
+		}
+	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
+		rawQueryValues := url.Values{}
+		if req.Raw().URL.RawQuery != "" {
+			var queryErr error
+			rawQueryValues, queryErr = preserveQueryExpansions(req.Raw().URL.RawQuery, "names")
+			if queryErr != nil {
+				return nil, queryErr
+			}
+		}
 		if options != nil && options.Skip != nil {
 			reqQP.Set("$skip", *options.Skip)
 		}
-		reqQP.Set("api-version", version20260315Preview)
+		reqQP.Set("api-version", version20260901)
 		if options != nil && options.Count != nil {
 			reqQP.Set("count", strconv.FormatInt(int64(*options.Count), 10))
 		}
@@ -393,7 +415,9 @@ func (client *DatastoresClient) listCreateRequest(ctx context.Context, resourceG
 			reqQP.Set("isDefault", strconv.FormatBool(*options.IsDefault))
 		}
 		if options != nil && options.Names != nil {
-			reqQP.Set("names", strings.Join(options.Names, ","))
+			rawQueryValues.Set("names", expandQueryArray(options.Names, func(value string) string {
+				return value
+			}))
 		}
 		if options != nil && options.OrderBy != nil {
 			reqQP.Set("orderBy", *options.OrderBy)
@@ -404,7 +428,7 @@ func (client *DatastoresClient) listCreateRequest(ctx context.Context, resourceG
 		if options != nil && options.SearchText != nil {
 			reqQP.Set("searchText", *options.SearchText)
 		}
-		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+		req.Raw().URL.RawQuery = encodeQuery(reqQP, rawQueryValues)
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
 	return req, nil

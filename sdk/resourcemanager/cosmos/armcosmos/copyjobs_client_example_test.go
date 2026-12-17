@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/copy-jobs/CosmosDBCopyJobCancel.json
+// Generated from example definition: 2026-09-01-preview/copy-jobs/CosmosDBCopyJobCancel.json
 func ExampleCopyJobsClient_Cancel() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -71,7 +71,7 @@ func ExampleCopyJobsClient_Cancel() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/copy-jobs/CosmosDBCopyJobComplete.json
+// Generated from example definition: 2026-09-01-preview/copy-jobs/CosmosDBCopyJobComplete.json
 func ExampleCopyJobsClient_Complete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -130,7 +130,7 @@ func ExampleCopyJobsClient_Complete() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/copy-jobs/CosmosDBCopyJobCreate.json
+// Generated from example definition: 2026-09-01-preview/copy-jobs/CosmosDBCopyJobCreate.json
 func ExampleCopyJobsClient_Create() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -218,7 +218,7 @@ func ExampleCopyJobsClient_Create() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/copy-jobs/CosmosDBCopyJobGet.json
+// Generated from example definition: 2026-09-01-preview/copy-jobs/CosmosDBCopyJobGet.json
 func ExampleCopyJobsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -277,7 +277,7 @@ func ExampleCopyJobsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/copy-jobs/CosmosDBCopyJobFeed.json
+// Generated from example definition: 2026-09-01-preview/copy-jobs/CosmosDBCopyJobFeed.json
 func ExampleCopyJobsClient_NewListByDatabaseAccountPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -345,7 +345,7 @@ func ExampleCopyJobsClient_NewListByDatabaseAccountPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/copy-jobs/CosmosDBCopyJobPause.json
+// Generated from example definition: 2026-09-01-preview/copy-jobs/CosmosDBCopyJobPause.json
 func ExampleCopyJobsClient_Pause() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -404,7 +404,7 @@ func ExampleCopyJobsClient_Pause() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/copy-jobs/CosmosDBCopyJobResume.json
+// Generated from example definition: 2026-09-01-preview/copy-jobs/CosmosDBCopyJobResume.json
 func ExampleCopyJobsClient_Resume() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

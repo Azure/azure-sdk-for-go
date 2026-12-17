@@ -14,6 +14,9 @@ func unmarshalIssueNotificationTypeClassification(rawMsg json.RawMessage) (Issue
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b IssueNotificationTypeClassification
 	switch m["updateType"] {
 	case string(UpdateTypeIssueCreation):

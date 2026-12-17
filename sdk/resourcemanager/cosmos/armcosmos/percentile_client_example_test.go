@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBPercentileGetMetrics.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBPercentileGetMetrics.json
 func ExamplePercentileClient_NewListMetricsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

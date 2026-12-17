@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBPrivateLinkResourceGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBPrivateLinkResourceGet.json
 func ExamplePrivateLinkResourcesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -48,7 +48,7 @@ func ExamplePrivateLinkResourcesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBPrivateLinkResourceListGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBPrivateLinkResourceListGet.json
 func ExamplePrivateLinkResourcesClient_NewListByDatabaseAccountPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

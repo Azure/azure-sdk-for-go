@@ -5,7 +5,7 @@
 package armcosmos
 
 const (
-	version20260401Preview string = "2026-04-01-preview"
+	version20260901Preview string = "2026-09-01-preview"
 )
 
 // APIType - Enum to indicate the API type of the restorable database account.
@@ -639,6 +639,21 @@ func PossibleDistanceFunctionValues() []DistanceFunction {
 	}
 }
 
+// EmbeddingSourceAuthenticationType - The type of authentication to use when calling the embedding provider API.
+type EmbeddingSourceAuthenticationType string
+
+const (
+	// EmbeddingSourceAuthenticationTypeEntra - Microsoft Entra ID based authentication.
+	EmbeddingSourceAuthenticationTypeEntra EmbeddingSourceAuthenticationType = "Entra"
+)
+
+// PossibleEmbeddingSourceAuthenticationTypeValues returns the possible values for the EmbeddingSourceAuthenticationType const type.
+func PossibleEmbeddingSourceAuthenticationTypeValues() []EmbeddingSourceAuthenticationType {
+	return []EmbeddingSourceAuthenticationType{
+		EmbeddingSourceAuthenticationTypeEntra,
+	}
+}
+
 // EnableFullTextQuery - Describe the level of detail with which queries are to be logged.
 type EnableFullTextQuery string
 
@@ -701,6 +716,63 @@ func PossibleFleetspacePropertiesServiceTierValues() []FleetspacePropertiesServi
 	return []FleetspacePropertiesServiceTier{
 		FleetspacePropertiesServiceTierBusinessCritical,
 		FleetspacePropertiesServiceTierGeneralPurpose,
+	}
+}
+
+// FullTextFilterType - A filter applied during full text analysis.
+type FullTextFilterType string
+
+const (
+	// FullTextFilterTypeASCII - ASCII normalization filter.
+	FullTextFilterTypeASCII FullTextFilterType = "ascii"
+	// FullTextFilterTypeLowercase - Lowercase filter.
+	FullTextFilterTypeLowercase FullTextFilterType = "lowercase"
+	// FullTextFilterTypeStem - Stem filter.
+	FullTextFilterTypeStem FullTextFilterType = "stem"
+	// FullTextFilterTypeStop - Stop word filter.
+	FullTextFilterTypeStop FullTextFilterType = "stop"
+)
+
+// PossibleFullTextFilterTypeValues returns the possible values for the FullTextFilterType const type.
+func PossibleFullTextFilterTypeValues() []FullTextFilterType {
+	return []FullTextFilterType{
+		FullTextFilterTypeASCII,
+		FullTextFilterTypeLowercase,
+		FullTextFilterTypeStem,
+		FullTextFilterTypeStop,
+	}
+}
+
+// FullTextPackageType - The package used for full text processing.
+type FullTextPackageType string
+
+const (
+	// FullTextPackageTypeLegacy - Legacy package behavior.
+	FullTextPackageTypeLegacy FullTextPackageType = "legacy"
+	// FullTextPackageTypeStandard - Standard package behavior.
+	FullTextPackageTypeStandard FullTextPackageType = "standard"
+)
+
+// PossibleFullTextPackageTypeValues returns the possible values for the FullTextPackageType const type.
+func PossibleFullTextPackageTypeValues() []FullTextPackageType {
+	return []FullTextPackageType{
+		FullTextPackageTypeLegacy,
+		FullTextPackageTypeStandard,
+	}
+}
+
+// FullTextTokenizerType - The tokenizer used for full text processing.
+type FullTextTokenizerType string
+
+const (
+	// FullTextTokenizerTypeWord - Word tokenizer.
+	FullTextTokenizerTypeWord FullTextTokenizerType = "word"
+)
+
+// PossibleFullTextTokenizerTypeValues returns the possible values for the FullTextTokenizerType const type.
+func PossibleFullTextTokenizerTypeValues() []FullTextTokenizerType {
+	return []FullTextTokenizerType{
+		FullTextTokenizerTypeWord,
 	}
 }
 
@@ -1362,6 +1434,27 @@ func PossibleStatusValues() []Status {
 		StatusSucceeded,
 		StatusUninitialized,
 		StatusUpdating,
+	}
+}
+
+// StopWordListKindType - The stop word list kind used for full text analysis.
+type StopWordListKindType string
+
+const (
+	// StopWordListKindTypeBasic - Basic built-in stop word list.
+	StopWordListKindTypeBasic StopWordListKindType = "basic"
+	// StopWordListKindTypeExtended - Extended built-in stop word list.
+	StopWordListKindTypeExtended StopWordListKindType = "extended"
+	// StopWordListKindTypeNone - No built-in stop word list.
+	StopWordListKindTypeNone StopWordListKindType = "none"
+)
+
+// PossibleStopWordListKindTypeValues returns the possible values for the StopWordListKindType const type.
+func PossibleStopWordListKindTypeValues() []StopWordListKindType {
+	return []StopWordListKindType{
+		StopWordListKindTypeBasic,
+		StopWordListKindTypeExtended,
+		StopWordListKindTypeNone,
 	}
 }
 

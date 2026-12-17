@@ -12,7 +12,7 @@ import (
 )
 
 // Generated from example definition: 2026-10-01-preview/Endpoints_Get.json
-func ExampleEndpointsClient_Get_getAHorizonDbEndpoint() {
+func ExampleEndpointsClient_Get_getAHorizonDBEndpoint() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -45,7 +45,7 @@ func ExampleEndpointsClient_Get_getAHorizonDbEndpoint() {
 }
 
 // Generated from example definition: 2026-10-01-preview/Endpoints_GetReadOnly.json
-func ExampleEndpointsClient_Get_getAReadOnlyHorizonDbPoolEndpoint() {
+func ExampleEndpointsClient_Get_getAReadOnlyHorizonDBPoolEndpoint() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

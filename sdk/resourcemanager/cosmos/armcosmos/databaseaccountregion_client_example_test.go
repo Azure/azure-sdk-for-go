@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountRegionGetMetrics.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountRegionGetMetrics.json
 func ExampleDatabaseAccountRegionClient_NewListMetricsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

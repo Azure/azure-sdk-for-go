@@ -233,7 +233,7 @@ func ExampleFirewallRulesClient_Replace() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armsql.FirewallRulesClientReplaceResponse{
-	// 	FirewallRule: armsql.FirewallRule{
+	// 	FirewallRule: &armsql.FirewallRule{
 	// 		Name: to.Ptr("firewallrulecrudtest-5370"),
 	// 		Type: to.Ptr("Microsoft.Sql/servers/firewallRules"),
 	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/firewallrulecrudtest-12/providers/Microsoft.Sql/servers/firewallrulecrudtest-6285/firewallRules/firewallrulecrudtest-5370"),

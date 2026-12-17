@@ -12,7 +12,7 @@ import (
 )
 
 // Generated from example definition: 2026-09-01/HeatMap-GET-With-Null-Values.json
-func ExampleHeatMapClient_Get_heatMapGetWithNullValues() {
+func ExampleHeatMapClient_Get_heatMapGETWithNullValues() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -88,7 +88,7 @@ func ExampleHeatMapClient_Get_heatMapGetWithNullValues() {
 }
 
 // Generated from example definition: 2026-09-01/HeatMap-GET-With-TopLeft-BotRight.json
-func ExampleHeatMapClient_Get_heatMapGetWithTopLeftBotRight() {
+func ExampleHeatMapClient_Get_heatMapGETWithTopLeftBotRight() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -173,7 +173,7 @@ func ExampleHeatMapClient_Get_heatMapGetWithTopLeftBotRight() {
 }
 
 // Generated from example definition: 2026-09-01/HeatMap-GET.json
-func ExampleHeatMapClient_Get_heatMapGet() {
+func ExampleHeatMapClient_Get_heatMapGET() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

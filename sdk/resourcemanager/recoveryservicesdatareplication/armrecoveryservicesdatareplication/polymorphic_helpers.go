@@ -14,6 +14,9 @@ func unmarshalEventModelCustomPropertiesClassification(rawMsg json.RawMessage) (
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EventModelCustomPropertiesClassification
 	switch m["instanceType"] {
 	case "HyperVToAzStackHCI":
@@ -37,6 +40,9 @@ func unmarshalFabricAgentModelCustomPropertiesClassification(rawMsg json.RawMess
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b FabricAgentModelCustomPropertiesClassification
 	switch m["instanceType"] {
 	case "VMware":
@@ -57,6 +63,9 @@ func unmarshalFabricModelCustomPropertiesClassification(rawMsg json.RawMessage) 
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b FabricModelCustomPropertiesClassification
 	switch m["instanceType"] {
@@ -83,6 +92,9 @@ func unmarshalJobModelCustomPropertiesClassification(rawMsg json.RawMessage) (Jo
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b JobModelCustomPropertiesClassification
 	switch m["instanceType"] {
 	case "FailoverJobDetails":
@@ -108,6 +120,9 @@ func unmarshalPlannedFailoverModelCustomPropertiesClassification(rawMsg json.Raw
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PlannedFailoverModelCustomPropertiesClassification
 	switch m["instanceType"] {
 	case "HyperVToAzStackHCI":
@@ -130,6 +145,9 @@ func unmarshalPolicyModelCustomPropertiesClassification(rawMsg json.RawMessage) 
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b PolicyModelCustomPropertiesClassification
 	switch m["instanceType"] {
@@ -154,6 +172,9 @@ func unmarshalProtectedItemModelCustomPropertiesClassification(rawMsg json.RawMe
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ProtectedItemModelCustomPropertiesClassification
 	switch m["instanceType"] {
 	case "HyperVToAzStackHCI":
@@ -176,6 +197,9 @@ func unmarshalProtectedItemModelCustomPropertiesUpdateClassification(rawMsg json
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ProtectedItemModelCustomPropertiesUpdateClassification
 	switch m["instanceType"] {
@@ -200,6 +224,9 @@ func unmarshalRecoveryPointModelCustomPropertiesClassification(rawMsg json.RawMe
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RecoveryPointModelCustomPropertiesClassification
 	switch m["instanceType"] {
 	case "HyperVToAzStackHCI":
@@ -222,6 +249,9 @@ func unmarshalReplicationExtensionModelCustomPropertiesClassification(rawMsg jso
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ReplicationExtensionModelCustomPropertiesClassification
 	switch m["instanceType"] {

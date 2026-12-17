@@ -397,7 +397,7 @@ func (client *ZKPRollupsClient) listByResourceGroupHandleResponse(resp *http.Res
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.ZkpRollupListResult); err != nil {
+	if err := runtime.UnmarshalAsJSON(resp, &result.ZKPRollupListResult); err != nil {
 		return ZKPRollupsClientListByResourceGroupResponse{}, err
 	}
 	return result, nil
@@ -464,7 +464,7 @@ func (client *ZKPRollupsClient) listBySubscriptionHandleResponse(resp *http.Resp
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.ZkpRollupListResult); err != nil {
+	if err := runtime.UnmarshalAsJSON(resp, &result.ZKPRollupListResult); err != nil {
 		return ZKPRollupsClientListBySubscriptionResponse{}, err
 	}
 	return result, nil

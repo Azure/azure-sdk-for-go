@@ -75,7 +75,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateClientEncryptionKey() {
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerCreateUpdate.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContainerCreateUpdate() {
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDBSqlContainerCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -496,7 +496,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContaine
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBSqlContainerRestore.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContainerRestore() {
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDBSqlContainerRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -607,7 +607,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlContaine
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBSqlMaterializedViewCreateUpdate.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlMaterializedViewCreateUpdate() {
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDBSqlMaterializedViewCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -727,7 +727,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLContainer_cosmosDbSqlMaterial
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseCreateUpdate.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDbSqlDatabaseCreateUpdate() {
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDBSqlDatabaseCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -778,7 +778,7 @@ func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDbSqlDatabaseC
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBSqlDatabaseRestore.json
-func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDbSqlDatabaseRestore() {
+func ExampleSQLResourcesClient_BeginCreateUpdateSQLDatabase_cosmosDBSqlDatabaseRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

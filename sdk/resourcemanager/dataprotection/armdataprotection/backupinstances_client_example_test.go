@@ -293,7 +293,7 @@ func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceWithGe
 }
 
 // Generated from example definition: 2026-07-01/BackupInstanceOperations/PutBackupInstance_ADLSBlobBackupAutoProtection.json
-func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceWithAdlsBlobBackupAutoProtection() {
+func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceWithADLSBlobBackupAutoProtection() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -429,7 +429,7 @@ func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceWithAd
 }
 
 // Generated from example definition: 2026-07-01/BackupInstanceOperations/PutBackupInstance_ADLSBlobBackupDatasourceParameters.json
-func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceWithAdlsBlobBackupDatasourceParameters() {
+func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceWithADLSBlobBackupDatasourceParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -920,7 +920,7 @@ func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceWithPo
 }
 
 // Generated from example definition: 2026-07-01/BackupInstanceOperations/PutBackupInstance_ResourceGuardEnabled.json
-func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceToPerformCriticalOperationWithMua() {
+func ExampleBackupInstancesClient_BeginCreateOrUpdate_createBackupInstanceToPerformCriticalOperationWithMUA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1140,7 +1140,7 @@ func ExampleBackupInstancesClient_BeginStopProtection_stopProtection() {
 }
 
 // Generated from example definition: 2026-07-01/BackupInstanceOperations/StopProtection_ResourceGuardEnabled.json
-func ExampleBackupInstancesClient_BeginStopProtection_stopProtectionWithMua() {
+func ExampleBackupInstancesClient_BeginStopProtection_stopProtectionWithMUA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1171,7 +1171,7 @@ func ExampleBackupInstancesClient_BeginStopProtection_stopProtectionWithMua() {
 }
 
 // Generated from example definition: 2026-07-01/BackupInstanceOperations/SuspendBackup_ResourceGuardEnabled.json
-func ExampleBackupInstancesClient_BeginSuspendBackups_suspendBackupsWithMua() {
+func ExampleBackupInstancesClient_BeginSuspendBackups_suspendBackupsWithMUA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1926,7 +1926,7 @@ func ExampleBackupInstancesClient_Get_getBackupInstance() {
 }
 
 // Generated from example definition: 2026-07-01/BackupInstanceOperations/GetBackupInstance_ADLSBlobBackupAutoProtection.json
-func ExampleBackupInstancesClient_Get_getBackupInstanceWithAdlsBlobBackupAutoProtection() {
+func ExampleBackupInstancesClient_Get_getBackupInstanceWithADLSBlobBackupAutoProtection() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2008,7 +2008,7 @@ func ExampleBackupInstancesClient_Get_getBackupInstanceWithAdlsBlobBackupAutoPro
 }
 
 // Generated from example definition: 2026-07-01/BackupInstanceOperations/GetBackupInstance_ADLSBlobBackupDatasourceParameters.json
-func ExampleBackupInstancesClient_Get_getBackupInstanceForAdlsBlob() {
+func ExampleBackupInstancesClient_Get_getBackupInstanceForADLSBlob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2176,7 +2176,7 @@ func ExampleBackupInstancesClient_GetBackupInstanceOperationResult() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armdataprotection.BackupInstancesClientGetBackupInstanceOperationResultResponse{
-	// 	BackupInstanceResource: armdataprotection.BackupInstanceResource{
+	// 	BackupInstanceResource: &armdataprotection.BackupInstanceResource{
 	// 		Name: to.Ptr("testInstance1"),
 	// 		Type: to.Ptr("Microsoft.DataProtection/backupVaults/backupInstances"),
 	// 		ID: to.Ptr("/subscriptions/04cf684a-d41f-4550-9f70-7708a3a2283b/resourceGroups/SampleResourceGroup/providers/Microsoft.DataProtection/backupVaults/swaggerExample/backupInstances/testInstance1"),

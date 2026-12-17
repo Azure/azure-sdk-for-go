@@ -27,8 +27,18 @@ const (
 )
 
 func TestCostControlLifecycle(t *testing.T) {
+	var recordingVariables map[string]any
 	stopRecording := testutil.StartRecording(t, pathToPackage)
-	t.Cleanup(stopRecording)
+	t.Cleanup(func() {
+		if len(recordingVariables) > 0 {
+			require.NoError(t, recording.Stop(t, &recording.RecordingOptions{
+				UseHTTPS:  true,
+				Variables: recordingVariables,
+			}))
+			return
+		}
+		stopRecording()
+	})
 
 	subscriptionID := recording.GetEnvVariable("AZURE_SUBSCRIPTION_ID", recordedSubscriptionID)
 	resourceGroupName := recording.GetEnvVariable("AZURE_RESOURCE_GROUP", recordedResourceGroup)
@@ -52,16 +62,21 @@ func TestCostControlLifecycle(t *testing.T) {
 	})
 
 	costControl := newCostControl(25)
-	startDate := time.Now().UTC()
-	startDate = time.Date(startDate.Year(), startDate.Month(), 1, 0, 0, 0, 0, time.UTC)
-	if variables := recording.GetVariables(t); variables != nil {
-		if recordedDate, ok := variables["costControlStartDate"]; ok {
+	startDate := *costControl.Properties.TimePeriod.StartDate
+	if recording.GetRecordMode() == recording.PlaybackMode {
+		if recordedDate, ok := recording.GetVariables(t)["costControlStartDate"]; ok {
 			dateString, ok := recordedDate.(string)
 			require.True(t, ok, "recorded start date must be a string")
 			startDate, err = time.Parse(time.RFC3339, dateString)
 			require.NoError(t, err)
-		} else {
-			variables["costControlStartDate"] = startDate.Format(time.RFC3339)
+		}
+	} else {
+		now := time.Now().UTC()
+		startDate = time.Date(now.Year(), now.Month(), 1, 0, 0, 0, 0, time.UTC)
+		if recording.GetRecordMode() == recording.RecordingMode {
+			recordingVariables = map[string]any{
+				"costControlStartDate": startDate.Format(time.RFC3339),
+			}
 		}
 	}
 	costControl.Properties.TimePeriod.StartDate = ptr(startDate)

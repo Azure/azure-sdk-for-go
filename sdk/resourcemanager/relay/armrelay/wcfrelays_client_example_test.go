@@ -156,7 +156,7 @@ func ExampleWCFRelaysClient_Get() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrelay.WCFRelaysClientGetResponse{
-	// 	WcfRelay: armrelay.WcfRelay{
+	// 	WcfRelay: &armrelay.WcfRelay{
 	// 		Name: to.Ptr("example-Relay-Wcf-1194"),
 	// 		Type: to.Ptr("Microsoft.Relay/WcfRelays"),
 	// 		ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/Default-ServiceBus-WestUS/providers/Microsoft.Relay/namespaces/example-RelayNamespace-9953/WcfRelays/example-Relay-Wcf-1194"),

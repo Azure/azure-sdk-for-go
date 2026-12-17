@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-09-02-preview/JWTAuthenticators_Create_Or_Update.json
-func ExampleJWTAuthenticatorsClient_BeginCreateOrUpdate_createOrUpdateJwtAuthenticator() {
+func ExampleJWTAuthenticatorsClient_BeginCreateOrUpdate_createOrUpdateJWTAuthenticator() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -124,7 +124,7 @@ func ExampleJWTAuthenticatorsClient_BeginCreateOrUpdate_createOrUpdateJwtAuthent
 }
 
 // Generated from example definition: 2026-09-02-preview/JWTAuthenticators_Create_Or_Update_CustomCABundle.json
-func ExampleJWTAuthenticatorsClient_BeginCreateOrUpdate_createOrUpdateJwtAuthenticatorWithCustomCaBundle() {
+func ExampleJWTAuthenticatorsClient_BeginCreateOrUpdate_createOrUpdateJWTAuthenticatorWithCustomCABundle() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

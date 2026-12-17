@@ -17,6 +17,9 @@ func unmarshalGenerateUpgradeInsightsContentClassification(rawMsg json.RawMessag
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armcontainerservice.GenerateUpgradeInsightsContentClassification
 	switch m["upgradeType"] {
 	case string(armcontainerservice.UpgradeTypeAgentPool):

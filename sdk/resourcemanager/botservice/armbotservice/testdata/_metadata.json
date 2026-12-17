@@ -2,5 +2,18 @@
   "apiVersions": {
     "Microsoft.BotService": "2023-09-15-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.BotService",
+      "apiVersion": "2023-09-15-preview",
+      "resourceTypes": [
+        "botServices",
+        "botServices/channels",
+        "botServices/connections",
+        "botServices/networkSecurityPerimeterConfigurations",
+        "botServices/privateEndpointConnections"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

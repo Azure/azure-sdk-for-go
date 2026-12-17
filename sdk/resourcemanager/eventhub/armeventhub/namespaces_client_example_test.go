@@ -150,7 +150,7 @@ func ExampleNamespacesClient_BeginCreateOrUpdate_namespaceCreate() {
 }
 
 // Generated from example definition: 2026-07-01-preview/NameSpaces/EHNamespaceCreateWithIpAddressTypeDualStack.json
-func ExampleNamespacesClient_BeginCreateOrUpdate_namespaceCreateWithIPAddressTypeDualStack() {
+func ExampleNamespacesClient_BeginCreateOrUpdate_namespaceCreateWithIpAddressTypeDualStack() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -297,7 +297,7 @@ func ExampleNamespacesClient_BeginCreateOrUpdate_namespaceCreateWithIPAddressTyp
 }
 
 // Generated from example definition: 2026-07-01-preview/NameSpaces/NamespaceWithGeoDRCreate.json
-func ExampleNamespacesClient_BeginCreateOrUpdate_namespaceWithGeoDrCreate() {
+func ExampleNamespacesClient_BeginCreateOrUpdate_namespaceWithGeoDRCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1241,7 +1241,7 @@ func ExampleNamespacesClient_Update() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armeventhub.NamespacesClientUpdateResponse{
-	// 	EHNamespace: armeventhub.EHNamespace{
+	// 	EHNamespace: &armeventhub.EHNamespace{
 	// 		Name: to.Ptr("NamespaceSample"),
 	// 		Type: to.Ptr("Microsoft.EventHub/Namespaces"),
 	// 		ID: to.Ptr("/subscriptions/SampleSubscription/resourceGroups/ResurceGroupSample/providers/Microsoft.EventHub/namespaces/NamespaceSample"),

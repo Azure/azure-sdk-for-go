@@ -2189,6 +2189,15 @@ type EdgeMachineGPUJob struct {
 	Type *string
 }
 
+// EdgeMachineGPUJobListResult - The response of a EdgeMachineGpuJob list operation.
+type EdgeMachineGPUJobListResult struct {
+	// REQUIRED; The EdgeMachineGpuJob items on this page
+	Value []*EdgeMachineGPUJob
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // EdgeMachineGPUJobProperties - EdgeMachine GPU Job properties
 type EdgeMachineGPUJobProperties struct {
 	// REQUIRED; Type of GPU job to be performed.
@@ -2225,15 +2234,6 @@ type EdgeMachineGPUJobProperties struct {
 // GetEdgeMachineGPUJobProperties implements the EdgeMachineGPUJobPropertiesClassification interface for type EdgeMachineGPUJobProperties.
 func (e *EdgeMachineGPUJobProperties) GetEdgeMachineGPUJobProperties() *EdgeMachineGPUJobProperties {
 	return e
-}
-
-// EdgeMachineGpuJobListResult - The response of a EdgeMachineGpuJob list operation.
-type EdgeMachineGpuJobListResult struct {
-	// REQUIRED; The EdgeMachineGpuJob items on this page
-	Value []*EdgeMachineGPUJob
-
-	// The link to the next page of items
-	NextLink *string
 }
 
 // EdgeMachineGpuProperties - GPU resource properties

@@ -2,5 +2,37 @@
   "apiVersions": {
     "Microsoft.ContainerService": "2026-09-02-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ContainerService",
+      "apiVersion": "2026-09-02-preview",
+      "resourceTypes": [
+        "locations",
+        "locations/guardrailsVersions",
+        "locations/meshRevisionProfiles",
+        "locations/safeguardsVersions",
+        "maintenanceWindows",
+        "managedClusters",
+        "managedClusters/agentFabricMemberships",
+        "managedClusters/agentPools",
+        "managedClusters/agentPools/machines",
+        "managedClusters/agentPools/upgradeProfiles",
+        "managedClusters/alertConfigurations",
+        "managedClusters/identityBindings",
+        "managedClusters/jwtAuthenticators",
+        "managedClusters/loadBalancers",
+        "managedClusters/maintenanceConfigurations",
+        "managedClusters/managedNamespaces",
+        "managedClusters/meshMemberships",
+        "managedClusters/meshUpgradeProfiles",
+        "managedClusters/privateEndpointConnections",
+        "managedClusters/trustedAccessRoleBindings",
+        "managedClusters/upgradeInsights",
+        "managedClusters/upgradeProfiles",
+        "managedclustersnapshots",
+        "snapshots"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

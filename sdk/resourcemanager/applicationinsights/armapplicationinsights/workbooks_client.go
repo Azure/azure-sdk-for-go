@@ -282,8 +282,30 @@ func (client *WorkbooksClient) listByResourceGroupCreateRequest(ctx context.Cont
 	if err != nil {
 		return nil, err
 	}
+	if !firstPage {
+		queryURL, queryErr := url.Parse(nextLink)
+		if queryErr != nil {
+			return nil, queryErr
+		}
+		if queryURL.RawQuery != "" {
+			var rawQueryValues url.Values
+			rawQueryValues, queryErr = preserveQueryExpansions(queryURL.RawQuery, "tags")
+			if queryErr != nil {
+				return nil, queryErr
+			}
+			req.Raw().URL.RawQuery = encodeQuery(req.Raw().URL.Query(), rawQueryValues)
+		}
+	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
+		rawQueryValues := url.Values{}
+		if req.Raw().URL.RawQuery != "" {
+			var queryErr error
+			rawQueryValues, queryErr = preserveQueryExpansions(req.Raw().URL.RawQuery, "tags")
+			if queryErr != nil {
+				return nil, queryErr
+			}
+		}
 		reqQP.Set("api-version", version20230601)
 		if options != nil && options.CanFetchContent != nil {
 			reqQP.Set("canFetchContent", strconv.FormatBool(*options.CanFetchContent))
@@ -293,9 +315,11 @@ func (client *WorkbooksClient) listByResourceGroupCreateRequest(ctx context.Cont
 			reqQP.Set("sourceId", *options.SourceID)
 		}
 		if options != nil && options.Tags != nil {
-			reqQP.Set("tags", strings.Join(options.Tags, ","))
+			rawQueryValues.Set("tags", expandQueryArray(options.Tags, func(value string) string {
+				return value
+			}))
 		}
-		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+		req.Raw().URL.RawQuery = encodeQuery(reqQP, rawQueryValues)
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
 	return req, nil
@@ -360,17 +384,41 @@ func (client *WorkbooksClient) listBySubscriptionCreateRequest(ctx context.Conte
 	if err != nil {
 		return nil, err
 	}
+	if !firstPage {
+		queryURL, queryErr := url.Parse(nextLink)
+		if queryErr != nil {
+			return nil, queryErr
+		}
+		if queryURL.RawQuery != "" {
+			var rawQueryValues url.Values
+			rawQueryValues, queryErr = preserveQueryExpansions(queryURL.RawQuery, "tags")
+			if queryErr != nil {
+				return nil, queryErr
+			}
+			req.Raw().URL.RawQuery = encodeQuery(req.Raw().URL.Query(), rawQueryValues)
+		}
+	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
+		rawQueryValues := url.Values{}
+		if req.Raw().URL.RawQuery != "" {
+			var queryErr error
+			rawQueryValues, queryErr = preserveQueryExpansions(req.Raw().URL.RawQuery, "tags")
+			if queryErr != nil {
+				return nil, queryErr
+			}
+		}
 		reqQP.Set("api-version", version20230601)
 		if options != nil && options.CanFetchContent != nil {
 			reqQP.Set("canFetchContent", strconv.FormatBool(*options.CanFetchContent))
 		}
 		reqQP.Set("category", string(category))
 		if options != nil && options.Tags != nil {
-			reqQP.Set("tags", strings.Join(options.Tags, ","))
+			rawQueryValues.Set("tags", expandQueryArray(options.Tags, func(value string) string {
+				return value
+			}))
 		}
-		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+		req.Raw().URL.RawQuery = encodeQuery(reqQP, rawQueryValues)
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
 	return req, nil

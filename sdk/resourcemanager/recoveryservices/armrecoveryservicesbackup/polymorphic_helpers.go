@@ -14,6 +14,9 @@ func unmarshalBackupEngineBaseClassification(rawMsg json.RawMessage) (BackupEngi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BackupEngineBaseClassification
 	switch m["backupEngineType"] {
 	case string(BackupEngineTypeAzureBackupServerEngine):
@@ -36,6 +39,9 @@ func unmarshalBackupRequestClassification(rawMsg json.RawMessage) (BackupRequest
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b BackupRequestClassification
 	switch m["objectType"] {
@@ -62,6 +68,9 @@ func unmarshalILRRequestClassification(rawMsg json.RawMessage) (ILRRequestClassi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ILRRequestClassification
 	switch m["objectType"] {
 	case "AzureFileShareProvisionILRRequest":
@@ -84,6 +93,9 @@ func unmarshalJobClassification(rawMsg json.RawMessage) (JobClassification, erro
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b JobClassification
 	switch m["jobType"] {
@@ -118,6 +130,9 @@ func unmarshalOperationResultInfoBaseClassification(rawMsg json.RawMessage) (Ope
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b OperationResultInfoBaseClassification
 	switch m["objectType"] {
 	case "ExportJobsOperationResultInfo":
@@ -140,6 +155,9 @@ func unmarshalOperationStatusExtendedInfoClassification(rawMsg json.RawMessage) 
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b OperationStatusExtendedInfoClassification
 	switch m["objectType"] {
@@ -168,6 +186,9 @@ func unmarshalProtectableContainerClassification(rawMsg json.RawMessage) (Protec
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ProtectableContainerClassification
 	switch m["protectableContainerType"] {
 	case string(ProtectableContainerTypeStorageContainer):
@@ -190,6 +211,9 @@ func unmarshalProtectedItemClassification(rawMsg json.RawMessage) (ProtectedItem
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ProtectedItemClassification
 	switch m["protectedItemType"] {
@@ -238,6 +262,9 @@ func unmarshalProtectionContainerClassification(rawMsg json.RawMessage) (Protect
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ProtectionContainerClassification
 	switch m["containerType"] {
 	case string(ProtectableContainerTypeAzureBackupServerContainer):
@@ -281,6 +308,9 @@ func unmarshalProtectionIntentClassification(rawMsg json.RawMessage) (Protection
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ProtectionIntentClassification
 	switch m["protectionIntentItemType"] {
 	case string(ProtectionIntentItemTypeAzureResourceItem):
@@ -309,6 +339,9 @@ func unmarshalProtectionPolicyClassification(rawMsg json.RawMessage) (Protection
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ProtectionPolicyClassification
 	switch m["backupManagementType"] {
@@ -341,6 +374,9 @@ func unmarshalRPExtendedInfoClassification(rawMsg json.RawMessage) (RPExtendedIn
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RPExtendedInfoClassification
 	switch m["objectType"] {
 	case "IaasVMRPExtendedInfo":
@@ -361,6 +397,9 @@ func unmarshalRecoveryPointClassification(rawMsg json.RawMessage) (RecoveryPoint
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecoveryPointClassification
 	switch m["objectType"] {
@@ -402,6 +441,9 @@ func unmarshalRestoreRequestClassification(rawMsg json.RawMessage) (RestoreReque
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RestoreRequestClassification
 	switch m["objectType"] {
@@ -452,6 +494,9 @@ func unmarshalRetentionPolicyClassification(rawMsg json.RawMessage) (RetentionPo
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RetentionPolicyClassification
 	switch m["retentionPolicyType"] {
 	case "LongTermRetentionPolicy":
@@ -474,6 +519,9 @@ func unmarshalSchedulePolicyClassification(rawMsg json.RawMessage) (SchedulePoli
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SchedulePolicyClassification
 	switch m["schedulePolicyType"] {
@@ -502,6 +550,9 @@ func unmarshalTieringCostInfoClassification(rawMsg json.RawMessage) (TieringCost
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TieringCostInfoClassification
 	switch m["objectType"] {
 	case "TieringCostRehydrationInfo":
@@ -524,6 +575,9 @@ func unmarshalValidateOperationRequestClassification(rawMsg json.RawMessage) (Va
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ValidateOperationRequestClassification
 	switch m["objectType"] {
@@ -550,6 +604,9 @@ func unmarshalVaultStorageConfigOperationResultResponseClassification(rawMsg jso
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b VaultStorageConfigOperationResultResponseClassification
 	switch m["objectType"] {
 	case "PrepareDataMoveResponse":
@@ -570,6 +627,9 @@ func unmarshalWorkloadItemClassification(rawMsg json.RawMessage) (WorkloadItemCl
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WorkloadItemClassification
 	switch m["workloadItemType"] {
@@ -603,6 +663,9 @@ func unmarshalWorkloadProtectableItemClassification(rawMsg json.RawMessage) (Wor
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WorkloadProtectableItemClassification
 	switch m["protectableItemType"] {

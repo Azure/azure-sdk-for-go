@@ -2,5 +2,45 @@
   "apiVersions": {
     "Oracle.Database": "2026-06-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Oracle.Database",
+      "apiVersion": "2026-06-01",
+      "resourceTypes": [
+        "autonomousDatabases",
+        "autonomousDatabases/autonomousDatabaseBackups",
+        "cloudExadataInfrastructures",
+        "cloudExadataInfrastructures/dbServers",
+        "cloudVmClusters",
+        "cloudVmClusters/dbNodes",
+        "cloudVmClusters/virtualNetworkAddresses",
+        "dbSystems",
+        "exadbVmClusters",
+        "exadbVmClusters/dbNodes",
+        "exascaleDbStorageVaults",
+        "goldenGateConnections",
+        "goldenGateConnections/assignedDeployments",
+        "goldenGateDeployments",
+        "goldenGateDeployments/assignedConnections",
+        "locations",
+        "locations/autonomousDatabaseCharacterSets",
+        "locations/autonomousDatabaseNationalCharacterSets",
+        "locations/autonomousDbVersions",
+        "locations/databaseEditions",
+        "locations/databaseSystemShapes",
+        "locations/dbSystemDbVersions",
+        "locations/dbSystemShapes",
+        "locations/dnsPrivateViews",
+        "locations/dnsPrivateZones",
+        "locations/flexComponents",
+        "locations/giVersions",
+        "locations/giVersions/giMinorVersions",
+        "locations/systemVersions",
+        "networkAnchors",
+        "oracleSubscriptions",
+        "resourceAnchors"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

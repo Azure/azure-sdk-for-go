@@ -23,15 +23,15 @@ import (
 type ModuleServer struct {
 	// CreateOrUpdate is the fake for method ModuleClient.CreateOrUpdate
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusCreated
-	CreateOrUpdate func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, parameters armautomation.ModuleCreateOrUpdateParameters, options *armautomation.ModuleClientCreateOrUpdateOptions) (resp azfake.Responder[armautomation.ModuleClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
+	CreateOrUpdate func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, parameters armautomation.ModuleCreateOrUpdateParameters, options *armautomation.ModuleClientCreateOrUpdateOptions) (resp azfake.Responder[armautomation.ModuleClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
 
 	// Delete is the fake for method ModuleClient.Delete
 	// HTTP status codes to indicate success: http.StatusOK
-	Delete func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, options *armautomation.ModuleClientDeleteOptions) (resp azfake.Responder[armautomation.ModuleClientDeleteResponse], errResp azfake.ErrorResponder)
+	Delete func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, options *armautomation.ModuleClientDeleteOptions) (resp azfake.Responder[armautomation.ModuleClientDeleteResponse], errResp azfake.ErrorResponder)
 
 	// Get is the fake for method ModuleClient.Get
 	// HTTP status codes to indicate success: http.StatusOK
-	Get func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, options *armautomation.ModuleClientGetOptions) (resp azfake.Responder[armautomation.ModuleClientGetResponse], errResp azfake.ErrorResponder)
+	Get func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, options *armautomation.ModuleClientGetOptions) (resp azfake.Responder[armautomation.ModuleClientGetResponse], errResp azfake.ErrorResponder)
 
 	// NewListByAutomationAccountPager is the fake for method ModuleClient.NewListByAutomationAccountPager
 	// HTTP status codes to indicate success: http.StatusOK
@@ -39,7 +39,7 @@ type ModuleServer struct {
 
 	// Update is the fake for method ModuleClient.Update
 	// HTTP status codes to indicate success: http.StatusOK
-	Update func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, parameters armautomation.ModuleUpdateParameters, options *armautomation.ModuleClientUpdateOptions) (resp azfake.Responder[armautomation.ModuleClientUpdateResponse], errResp azfake.ErrorResponder)
+	Update func(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, parameters armautomation.ModuleUpdateParameters, options *armautomation.ModuleClientUpdateOptions) (resp azfake.Responder[armautomation.ModuleClientUpdateResponse], errResp azfake.ErrorResponder)
 }
 
 // NewModuleServerTransport creates a new instance of ModuleServerTransport with the provided implementation.
@@ -128,11 +128,11 @@ func (m *ModuleServerTransport) dispatchCreateOrUpdate(req *http.Request) (*http
 	if err != nil {
 		return nil, err
 	}
-	moduleNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
+	moduleNameParamParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
 	if err != nil {
 		return nil, err
 	}
-	respr, errRespr := m.srv.CreateOrUpdate(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParam, body, nil)
+	respr, errRespr := m.srv.CreateOrUpdate(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParamParam, body, nil)
 	if respErr := server.GetError(errRespr, req); respErr != nil {
 		return nil, respErr
 	}
@@ -165,11 +165,11 @@ func (m *ModuleServerTransport) dispatchDelete(req *http.Request) (*http.Respons
 	if err != nil {
 		return nil, err
 	}
-	moduleNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
+	moduleNameParamParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
 	if err != nil {
 		return nil, err
 	}
-	respr, errRespr := m.srv.Delete(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParam, nil)
+	respr, errRespr := m.srv.Delete(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParamParam, nil)
 	if respErr := server.GetError(errRespr, req); respErr != nil {
 		return nil, respErr
 	}
@@ -202,11 +202,11 @@ func (m *ModuleServerTransport) dispatchGet(req *http.Request) (*http.Response, 
 	if err != nil {
 		return nil, err
 	}
-	moduleNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
+	moduleNameParamParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
 	if err != nil {
 		return nil, err
 	}
-	respr, errRespr := m.srv.Get(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParam, nil)
+	respr, errRespr := m.srv.Get(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParamParam, nil)
 	if respErr := server.GetError(errRespr, req); respErr != nil {
 		return nil, respErr
 	}
@@ -284,11 +284,11 @@ func (m *ModuleServerTransport) dispatchUpdate(req *http.Request) (*http.Respons
 	if err != nil {
 		return nil, err
 	}
-	moduleNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
+	moduleNameParamParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
 	if err != nil {
 		return nil, err
 	}
-	respr, errRespr := m.srv.Update(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParam, body, nil)
+	respr, errRespr := m.srv.Update(req.Context(), resourceGroupNameParam, automationAccountNameParam, moduleNameParamParam, body, nil)
 	if respErr := server.GetError(errRespr, req); respErr != nil {
 		return nil, respErr
 	}

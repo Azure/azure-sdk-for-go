@@ -2,5 +2,42 @@
   "apiVersions": {
     "Microsoft.DevCenter": "2026-01-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DevCenter",
+      "apiVersion": "2026-01-01-preview",
+      "resourceTypes": [
+        "devcenters",
+        "devcenters/attachednetworks",
+        "devcenters/catalogs",
+        "devcenters/catalogs/environmentDefinitions",
+        "devcenters/catalogs/imageDefinitions",
+        "devcenters/catalogs/imageDefinitions/builds",
+        "devcenters/catalogs/tasks",
+        "devcenters/devboxdefinitions",
+        "devcenters/encryptionSets",
+        "devcenters/environmentTypes",
+        "devcenters/galleries",
+        "devcenters/galleries/images",
+        "devcenters/galleries/images/versions",
+        "devcenters/projectPolicies",
+        "networkConnections",
+        "networkConnections/healthChecks",
+        "projects",
+        "projects/allowedEnvironmentTypes",
+        "projects/attachednetworks",
+        "projects/catalogs",
+        "projects/catalogs/environmentDefinitions",
+        "projects/catalogs/imageDefinitions",
+        "projects/catalogs/imageDefinitions/builds",
+        "projects/devboxdefinitions",
+        "projects/environmentTypes",
+        "projects/images",
+        "projects/images/versions",
+        "projects/pools",
+        "projects/pools/schedules"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

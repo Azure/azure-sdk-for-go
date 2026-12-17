@@ -40,7 +40,7 @@ func ExampleProtectionPoliciesClient_BeginDelete() {
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/ProtectionPolicies_CreateOrUpdate_Complex.json
-func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateFullAzureVMProtectionPolicy() {
+func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateFullAzureVmProtectionPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -135,7 +135,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateFullAzureVMPro
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionPoliciesClientCreateOrUpdateResponse{
-	// 	ProtectionPolicyResource: armrecoveryservicesbackup.ProtectionPolicyResource{
+	// 	ProtectionPolicyResource: &armrecoveryservicesbackup.ProtectionPolicyResource{
 	// 		Name: to.Ptr("testPolicy1"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupPolicies"),
 	// 		ID: to.Ptr("/Subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/SwaggerTestRg/providers/Microsoft.RecoveryServices/vaults/NetSDKTestRsVault/backupPolicies/testPolicy1"),
@@ -222,7 +222,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateFullAzureVMPro
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/ProtectionPolicies_CreateOrUpdate_Simple.json
-func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateSimpleAzureVMProtectionPolicy() {
+func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateSimpleAzureVmProtectionPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -264,7 +264,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateSimpleAzureVMP
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionPoliciesClientCreateOrUpdateResponse{
-	// 	ProtectionPolicyResource: armrecoveryservicesbackup.ProtectionPolicyResource{
+	// 	ProtectionPolicyResource: &armrecoveryservicesbackup.ProtectionPolicyResource{
 	// 		Name: to.Ptr("testPolicy1"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupPolicies"),
 	// 		ID: to.Ptr("/Subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/SwaggerTestRg/providers/Microsoft.RecoveryServices/vaults/NetSDKTestRsVault/backupPolicies/testPolicy1"),
@@ -298,7 +298,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateSimpleAzureVMP
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/V2Policy/IaaS_v2_daily.json
-func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateEnhancedAzureVMProtectionPolicyWithDailyBackup() {
+func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateEnhancedAzureVmProtectionPolicyWithDailyBackup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -398,7 +398,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateEnhancedAzureV
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionPoliciesClientCreateOrUpdateResponse{
-	// 	ProtectionPolicyResource: armrecoveryservicesbackup.ProtectionPolicyResource{
+	// 	ProtectionPolicyResource: &armrecoveryservicesbackup.ProtectionPolicyResource{
 	// 		Name: to.Ptr("v2-daily-sample"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupPolicies"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/SwaggerTestRg/providers/Microsoft.RecoveryServices/vaults/NetSDKTestRsVault/backupPolicies/v2-daily-sample"),
@@ -489,7 +489,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateEnhancedAzureV
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/V2Policy/IaaS_v2_hourly.json
-func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateEnhancedAzureVMProtectionPolicyWithHourlyBackup() {
+func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateEnhancedAzureVmProtectionPolicyWithHourlyBackup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -587,7 +587,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateEnhancedAzureV
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionPoliciesClientCreateOrUpdateResponse{
-	// 	ProtectionPolicyResource: armrecoveryservicesbackup.ProtectionPolicyResource{
+	// 	ProtectionPolicyResource: &armrecoveryservicesbackup.ProtectionPolicyResource{
 	// 		Name: to.Ptr("v2-daily-sample"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupPolicies"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/SwaggerTestRg/providers/Microsoft.RecoveryServices/vaults/NetSDKTestRsVault/backupPolicies/v2-daily-sample"),
@@ -770,7 +770,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateDailyAzureStor
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionPoliciesClientCreateOrUpdateResponse{
-	// 	ProtectionPolicyResource: armrecoveryservicesbackup.ProtectionPolicyResource{
+	// 	ProtectionPolicyResource: &armrecoveryservicesbackup.ProtectionPolicyResource{
 	// 		Name: to.Ptr("dailyPolicy2"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupPolicies"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/SwaggerTestRg/providers/Microsoft.RecoveryServices/vaults/swaggertestvault/backupPolicies/dailyPolicy2"),
@@ -952,7 +952,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateAzureStorageVa
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionPoliciesClientCreateOrUpdateResponse{
-	// 	ProtectionPolicyResource: armrecoveryservicesbackup.ProtectionPolicyResource{
+	// 	ProtectionPolicyResource: &armrecoveryservicesbackup.ProtectionPolicyResource{
 	// 		Name: to.Ptr("newPolicyV2"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupPolicies"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/SwaggerTestRg/providers/Microsoft.RecoveryServices/vaults/swaggertestvault/backupPolicies/newPolicyV2"),
@@ -1123,7 +1123,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateHourlyAzureSto
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionPoliciesClientCreateOrUpdateResponse{
-	// 	ProtectionPolicyResource: armrecoveryservicesbackup.ProtectionPolicyResource{
+	// 	ProtectionPolicyResource: &armrecoveryservicesbackup.ProtectionPolicyResource{
 	// 		Name: to.Ptr("newPolicy2"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupPolicies"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/SwaggerTestRg/providers/Microsoft.RecoveryServices/vaults/swaggertestvault/backupPolicies/newPolicy2"),
@@ -1344,7 +1344,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateFullAzureWorkl
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionPoliciesClientCreateOrUpdateResponse{
-	// 	ProtectionPolicyResource: armrecoveryservicesbackup.ProtectionPolicyResource{
+	// 	ProtectionPolicyResource: &armrecoveryservicesbackup.ProtectionPolicyResource{
 	// 		Name: to.Ptr("testPolicy1"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupPolicies"),
 	// 		ID: to.Ptr("/Subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/SwaggerTestRg/providers/Microsoft.RecoveryServices/vaults/NetSDKTestRsVault/backupPolicies/testPolicy1"),
@@ -1471,7 +1471,7 @@ func ExampleProtectionPoliciesClient_CreateOrUpdate_createOrUpdateFullAzureWorkl
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/ProtectionPolicies_Get.json
-func ExampleProtectionPoliciesClient_Get_getAzureIaasVMProtectionPolicyDetails() {
+func ExampleProtectionPoliciesClient_Get_getAzureIaasVmProtectionPolicyDetails() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1523,7 +1523,7 @@ func ExampleProtectionPoliciesClient_Get_getAzureIaasVMProtectionPolicyDetails()
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/V2Policy/v2-Get-Policy.json
-func ExampleProtectionPoliciesClient_Get_getAzureIaasVMEnhancedProtectionPolicyDetails() {
+func ExampleProtectionPoliciesClient_Get_getAzureIaasVmEnhancedProtectionPolicyDetails() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

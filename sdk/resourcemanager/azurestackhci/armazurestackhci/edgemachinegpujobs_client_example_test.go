@@ -303,7 +303,7 @@ func ExampleEdgeMachineGPUJobsClient_NewListPager() {
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armazurestackhci.EdgeMachineGPUJobsClientListResponse{
-		// 	EdgeMachineGpuJobListResult: armazurestackhci.EdgeMachineGpuJobListResult{
+		// 	EdgeMachineGPUJobListResult: armazurestackhci.EdgeMachineGPUJobListResult{
 		// 		Value: []*armazurestackhci.EdgeMachineGPUJob{
 		// 			{
 		// 				Properties: &armazurestackhci.CreatePartitionGpuJobProperties{

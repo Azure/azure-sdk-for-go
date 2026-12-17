@@ -2,5 +2,27 @@
   "apiVersions": {
     "Microsoft.ServiceBus": "2026-07-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ServiceBus",
+      "apiVersion": "2026-07-01-preview",
+      "resourceTypes": [
+        "namespaces",
+        "namespaces/AuthorizationRules",
+        "namespaces/disasterRecoveryConfigs",
+        "namespaces/disasterRecoveryConfigs/authorizationRules",
+        "namespaces/migrationConfigurations",
+        "namespaces/networkRuleSets",
+        "namespaces/networkSecurityPerimeterConfigurations",
+        "namespaces/privateEndpointConnections",
+        "namespaces/queues",
+        "namespaces/queues/authorizationRules",
+        "namespaces/topics",
+        "namespaces/topics/authorizationRules",
+        "namespaces/topics/subscriptions",
+        "namespaces/topics/subscriptions/rules"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

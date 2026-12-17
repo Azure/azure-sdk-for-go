@@ -182,7 +182,7 @@ func ExampleCloudAccountsClient_BeginCreateOrUpdate_cloudAccountsCreateOrUpdateM
 }
 
 // Generated from example definition: 2026-11-03/CloudAccounts_CreateOrUpdate_MinimumSet_Gen.json
-func ExampleCloudAccountsClient_BeginCreateOrUpdate_cloudAccountsCreateOrUpdateMinimumSetCcaCreateWithRoleAssignments() {
+func ExampleCloudAccountsClient_BeginCreateOrUpdate_cloudAccountsCreateOrUpdateMinimumSetCCACreateWithRoleAssignments() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -2,5 +2,28 @@
   "apiVersions": {
     "Microsoft.DBforPostgreSQL": "2026-10-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DBforPostgreSQL",
+      "apiVersion": "2026-10-01",
+      "resourceTypes": [
+        "flexibleServers",
+        "flexibleServers/administrators",
+        "flexibleServers/advancedThreatProtectionSettings",
+        "flexibleServers/backups",
+        "flexibleServers/configurations",
+        "flexibleServers/databases",
+        "flexibleServers/firewallRules",
+        "flexibleServers/ltrBackupOperations",
+        "flexibleServers/maintenanceEvents",
+        "flexibleServers/majorVersionUpgradePrecheck",
+        "flexibleServers/migrations",
+        "flexibleServers/privateEndpointConnections",
+        "flexibleServers/privateLinkResources",
+        "flexibleServers/tuningOptions",
+        "flexibleServers/virtualendpoints"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

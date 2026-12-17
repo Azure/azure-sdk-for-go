@@ -560,6 +560,19 @@ type DistributedAvailabilityGroupsClientUpdateResponse struct {
 	DistributedAvailabilityGroup
 }
 
+// DistributedAvailabilityGroupsDatabaseOperationsClientGetResponse contains the response from method DistributedAvailabilityGroupsDatabaseOperationsClient.Get.
+type DistributedAvailabilityGroupsDatabaseOperationsClientGetResponse struct {
+	// An operation on a database in a distributed availability group.
+	DistributedAvailabilityGroupDatabaseOperation
+}
+
+// DistributedAvailabilityGroupsDatabaseOperationsClientListByDistributedAvailabilityGroupResponse contains the response from
+// method DistributedAvailabilityGroupsDatabaseOperationsClient.NewListByDistributedAvailabilityGroupPager.
+type DistributedAvailabilityGroupsDatabaseOperationsClientListByDistributedAvailabilityGroupResponse struct {
+	// A list of database operations in a distributed availability group.
+	DistributedAvailabilityGroupDatabaseOperationListResult
+}
+
 // ElasticPoolOperationsClientCancelResponse contains the response from method ElasticPoolOperationsClient.Cancel.
 type ElasticPoolOperationsClientCancelResponse struct {
 	// placeholder for future response values
@@ -1455,6 +1468,20 @@ type ManagedDatabaseColumnsClientListByTableResponse struct {
 	DatabaseColumnListResult
 }
 
+// ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientGetResponse contains the response from method
+// ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient.Get.
+type ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientGetResponse struct {
+	// A short term retention policy.
+	ManagedBackupShortTermRetentionPolicy
+}
+
+// ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientListByRestorableDroppedManagedDatabaseResponse
+// contains the response from method ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient.NewListByRestorableDroppedManagedDatabasePager.
+type ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientListByRestorableDroppedManagedDatabaseResponse struct {
+	// The response of a ManagedBackupShortTermRetentionPolicy list operation.
+	ManagedBackupShortTermRetentionPolicyListResult
+}
+
 // ManagedDatabaseMoveOperationsClientGetResponse contains the response from method ManagedDatabaseMoveOperationsClient.Get.
 type ManagedDatabaseMoveOperationsClientGetResponse struct {
 	// A managed database move operation.
@@ -1958,6 +1985,26 @@ type ManagedInstancePrivateLinkResourcesClientListByManagedInstanceResponse stru
 	ManagedInstancePrivateLinkListResult
 }
 
+// ManagedInstanceServerProtectionSettingsClientCreateOrUpdateResponse contains the response from method ManagedInstanceServerProtectionSettingsClient.BeginCreateOrUpdate.
+type ManagedInstanceServerProtectionSettingsClientCreateOrUpdateResponse struct {
+	// The singleton protection settings for a managed instance. The only supported
+	// resource name is default. Enabling protection is an irreversible opt-in.
+	ManagedInstanceServerProtectionSettings
+}
+
+// ManagedInstanceServerProtectionSettingsClientGetResponse contains the response from method ManagedInstanceServerProtectionSettingsClient.Get.
+type ManagedInstanceServerProtectionSettingsClientGetResponse struct {
+	// The singleton protection settings for a managed instance. The only supported
+	// resource name is default. Enabling protection is an irreversible opt-in.
+	ManagedInstanceServerProtectionSettings
+}
+
+// ManagedInstanceServerProtectionSettingsClientListByManagedInstanceResponse contains the response from method ManagedInstanceServerProtectionSettingsClient.NewListByManagedInstancePager.
+type ManagedInstanceServerProtectionSettingsClientListByManagedInstanceResponse struct {
+	// The response of a ManagedInstanceServerProtectionSettings list operation.
+	ManagedInstanceServerProtectionSettingsListResult
+}
+
 // ManagedInstanceTdeCertificatesClientCreateResponse contains the response from method ManagedInstanceTdeCertificatesClient.BeginCreate.
 type ManagedInstanceTdeCertificatesClientCreateResponse struct {
 	// placeholder for future response values
@@ -2252,6 +2299,41 @@ type PrivateLinkResourcesClientListByServerResponse struct {
 	PrivateLinkResourceListResult
 }
 
+// ReaderEndpointsClientCreateOrUpdateResponse contains the response from method ReaderEndpointsClient.BeginCreateOrUpdate.
+type ReaderEndpointsClientCreateOrUpdateResponse struct {
+	// A reader endpoint.
+	ReaderEndpoint
+}
+
+// ReaderEndpointsClientDeleteResponse contains the response from method ReaderEndpointsClient.BeginDelete.
+type ReaderEndpointsClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// ReaderEndpointsClientGetResponse contains the response from method ReaderEndpointsClient.Get.
+type ReaderEndpointsClientGetResponse struct {
+	// A reader endpoint.
+	ReaderEndpoint
+}
+
+// ReaderEndpointsClientListByServerResponse contains the response from method ReaderEndpointsClient.NewListByServerPager.
+type ReaderEndpointsClientListByServerResponse struct {
+	// A list of reader endpoints.
+	ReaderEndpointListResult
+}
+
+// ReaderEndpointsClientUpdateResponse contains the response from method ReaderEndpointsClient.BeginUpdate.
+type ReaderEndpointsClientUpdateResponse struct {
+	// A reader endpoint.
+	ReaderEndpoint
+}
+
+// ReaderEndpointsListClientListByDatabaseResponse contains the response from method ReaderEndpointsListClient.NewListByDatabasePager.
+type ReaderEndpointsListClientListByDatabaseResponse struct {
+	// A list of reader endpoints.
+	ReaderEndpointListResult
+}
+
 // RecommendedSensitivityLabelsClientUpdateResponse contains the response from method RecommendedSensitivityLabelsClient.Update.
 type RecommendedSensitivityLabelsClientUpdateResponse struct {
 	// placeholder for future response values
@@ -2350,6 +2432,31 @@ type RestorableDroppedManagedDatabasesClientGetResponse struct {
 type RestorableDroppedManagedDatabasesClientListByInstanceResponse struct {
 	// The response of a RestorableDroppedManagedDatabase list operation.
 	RestorableDroppedManagedDatabaseListResult
+}
+
+// RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientGetResponse contains the response from method RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient.Get.
+type RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientGetResponse struct {
+	// A restorable database under a dropped managed instance.
+	RestorableDroppedManagedDatabaseFromDroppedManagedInstance
+}
+
+// RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientListByDroppedManagedInstanceResponse contains the response
+// from method RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient.NewListByDroppedManagedInstancePager.
+type RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientListByDroppedManagedInstanceResponse struct {
+	// The response of a RestorableDroppedManagedDatabaseFromDroppedManagedInstance list operation.
+	RestorableDroppedManagedDatabaseFromDroppedManagedInstanceListResult
+}
+
+// RestorableDroppedManagedInstancesByLocationClientGetResponse contains the response from method RestorableDroppedManagedInstancesByLocationClient.Get.
+type RestorableDroppedManagedInstancesByLocationClientGetResponse struct {
+	// A restorable dropped managed instance in a location.
+	RestorableDroppedManagedInstanceByLocation
+}
+
+// RestorableDroppedManagedInstancesByLocationClientListByLocationResponse contains the response from method RestorableDroppedManagedInstancesByLocationClient.NewListByLocationPager.
+type RestorableDroppedManagedInstancesByLocationClientListByLocationResponse struct {
+	// The response of a RestorableDroppedManagedInstanceByLocation list operation.
+	RestorableDroppedManagedInstanceByLocationListResult
 }
 
 // RestorePointsClientCreateResponse contains the response from method RestorePointsClient.BeginCreate.
@@ -2481,6 +2588,18 @@ type ServerAzureADAdministratorsClientCreateOrUpdateResponse struct {
 // ServerAzureADAdministratorsClientDeleteResponse contains the response from method ServerAzureADAdministratorsClient.BeginDelete.
 type ServerAzureADAdministratorsClientDeleteResponse struct {
 	// placeholder for future response values
+}
+
+// ServerAzureADAdministratorsClientDisableResponse contains the response from method ServerAzureADAdministratorsClient.BeginDisable.
+type ServerAzureADAdministratorsClientDisableResponse struct {
+	// Azure Active Directory administrator.
+	ServerAzureADAdministrator
+}
+
+// ServerAzureADAdministratorsClientEnableResponse contains the response from method ServerAzureADAdministratorsClient.BeginEnable.
+type ServerAzureADAdministratorsClientEnableResponse struct {
+	// Azure Active Directory administrator.
+	ServerAzureADAdministrator
 }
 
 // ServerAzureADAdministratorsClientGetResponse contains the response from method ServerAzureADAdministratorsClient.Get.
@@ -2646,6 +2765,24 @@ type ServerKeysClientListByServerResponse struct {
 type ServerOperationsClientListByServerResponse struct {
 	// The response of a ServerOperation list operation.
 	ServerOperationListResult
+}
+
+// ServerProtectionSettingsClientCreateOrUpdateResponse contains the response from method ServerProtectionSettingsClient.BeginCreateOrUpdate.
+type ServerProtectionSettingsClientCreateOrUpdateResponse struct {
+	// The protection settings that always exist for a logical server under the name default.
+	ServerProtectionSettings
+}
+
+// ServerProtectionSettingsClientGetResponse contains the response from method ServerProtectionSettingsClient.Get.
+type ServerProtectionSettingsClientGetResponse struct {
+	// The protection settings that always exist for a logical server under the name default.
+	ServerProtectionSettings
+}
+
+// ServerProtectionSettingsClientListByServerResponse contains the response from method ServerProtectionSettingsClient.NewListByServerPager.
+type ServerProtectionSettingsClientListByServerResponse struct {
+	// The response of a ServerProtectionSettings list operation.
+	ServerProtectionSettingsListResult
 }
 
 // ServerSecurityAlertPoliciesClientCreateOrUpdateResponse contains the response from method ServerSecurityAlertPoliciesClient.BeginCreateOrUpdate.
@@ -2993,6 +3130,24 @@ type TimeZonesClientGetResponse struct {
 type TimeZonesClientListByLocationResponse struct {
 	// The response of a TimeZone list operation.
 	TimeZoneListResult
+}
+
+// TopQueriesClientListByDatabaseResponse contains the response from method TopQueriesClient.NewListByDatabasePager.
+type TopQueriesClientListByDatabaseResponse struct {
+	// A list of top resource consuming queries on database.
+	TopQueriesDatabaseListResult
+}
+
+// TopQueriesQueryTextClientListByQueryResponse contains the response from method TopQueriesQueryTextClient.NewListByQueryPager.
+type TopQueriesQueryTextClientListByQueryResponse struct {
+	// A list containing the text of the requested database query.
+	QueryTextResult
+}
+
+// TopQueryStatisticsClientListByQueryResponse contains the response from method TopQueryStatisticsClient.NewListByQueryPager.
+type TopQueryStatisticsClientListByQueryResponse struct {
+	// A list of query execution statistics for a database.
+	QueryStatisticsDatabaseListResult
 }
 
 // TransparentDataEncryptionsClientCreateOrUpdateResponse contains the response from method TransparentDataEncryptionsClient.BeginCreateOrUpdate.

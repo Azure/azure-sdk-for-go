@@ -2914,6 +2914,7 @@ func (o OfferDetail) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "privateOfferId", o.PrivateOfferID)
 	populate(objectMap, "privateOfferIds", o.PrivateOfferIDs)
 	populate(objectMap, "publisherId", o.PublisherID)
+	populate(objectMap, "saasResourceId", o.SaasResourceID)
 	populate(objectMap, "status", o.Status)
 	populate(objectMap, "termId", o.TermID)
 	populate(objectMap, "termUnit", o.TermUnit)
@@ -2946,6 +2947,9 @@ func (o *OfferDetail) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "publisherId":
 			err = unpopulate(val, "PublisherID", &o.PublisherID)
+			delete(rawMsg, key)
+		case "saasResourceId":
+			err = unpopulate(val, "SaasResourceID", &o.SaasResourceID)
 			delete(rawMsg, key)
 		case "status":
 			err = unpopulate(val, "Status", &o.Status)

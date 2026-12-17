@@ -1,5 +1,12 @@
 # Release History
 
+## 2.0.0-beta.4 (2026-12-17)
+### Features Added
+
+- Package API version: Microsoft.Confluent to `2026-12-10-preview`.
+- New field `SaasResourceID` in struct `OfferDetail`
+
+
 ## 2.0.0-beta.3 (2026-12-08)
 ### Features Added
 

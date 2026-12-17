@@ -1274,6 +1274,9 @@ type OfferDetail struct {
 	// Array of Private Offer Ids
 	PrivateOfferIDs []*string
 
+	// ARM SaaS resource id
+	SaasResourceID *string
+
 	// SaaS Offer Status
 	Status *SaaSOfferStatus
 

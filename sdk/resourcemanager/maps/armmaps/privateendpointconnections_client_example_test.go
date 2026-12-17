@@ -12,14 +12,14 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-10-01-preview/PrivateEndpointConnections_Update.json
+// Generated from example definition: 2026-12-01/PrivateEndpointConnections_Update.json
 func ExamplePrivateEndpointConnectionsClient_BeginCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -45,10 +45,10 @@ func ExamplePrivateEndpointConnectionsClient_BeginCreate() {
 	// 	PrivateEndpointConnection: armmaps.PrivateEndpointConnection{
 	// 		Name: to.Ptr("privateEndpointConnectionName"),
 	// 		Type: to.Ptr("Microsoft.Maps/accounts/privateEndpointConnections"),
-	// 		ID: to.Ptr("/subscriptions/52b8da2f-61e0-4a1f-8dde-336911f367fb/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateEndpointConnections/privateEndpointConnectionName"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateEndpointConnections/privateEndpointConnectionName"),
 	// 		Properties: &armmaps.PrivateEndpointConnectionProperties{
 	// 			PrivateEndpoint: &armmaps.PrivateEndpoint{
-	// 				ID: to.Ptr("/subscriptions/52b8da2f-61e0-4a1f-8dde-336911f367fb/resourceGroups/myResourceGroup/providers/Microsoft.Network/privateEndpoints/petest01"),
+	// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Network/privateEndpoints/petest01"),
 	// 			},
 	// 			PrivateLinkServiceConnectionState: &armmaps.PrivateLinkServiceConnectionState{
 	// 				Description: to.Ptr("Auto-Approved"),
@@ -60,14 +60,14 @@ func ExamplePrivateEndpointConnectionsClient_BeginCreate() {
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/PrivateEndpointConnections_Delete.json
+// Generated from example definition: 2026-12-01/PrivateEndpointConnections_Delete.json
 func ExamplePrivateEndpointConnectionsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -81,14 +81,14 @@ func ExamplePrivateEndpointConnectionsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2025-10-01-preview/PrivateEndpointConnections_Get.json
+// Generated from example definition: 2026-12-01/PrivateEndpointConnections_Get.json
 func ExamplePrivateEndpointConnectionsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -102,11 +102,11 @@ func ExamplePrivateEndpointConnectionsClient_Get() {
 	// res = armmaps.PrivateEndpointConnectionsClientGetResponse{
 	// 	PrivateEndpointConnection: armmaps.PrivateEndpointConnection{
 	// 		Name: to.Ptr("privateEndpointConnectionName"),
-	// 		Type: to.Ptr("Microsoft.StorageSync/storageSyncServices/privateEndpointConnections"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateEndpointConnections/privateEndpointConnectionName"),
+	// 		Type: to.Ptr("Microsoft.Maps/accounts/privateEndpointConnections"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateEndpointConnections/privateEndpointConnectionName"),
 	// 		Properties: &armmaps.PrivateEndpointConnectionProperties{
 	// 			PrivateEndpoint: &armmaps.PrivateEndpoint{
-	// 				ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Network/privateEndpoints/petest01"),
+	// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Network/privateEndpoints/petest01"),
 	// 			},
 	// 			PrivateLinkServiceConnectionState: &armmaps.PrivateLinkServiceConnectionState{
 	// 				Description: to.Ptr("Auto-Approved"),
@@ -118,14 +118,14 @@ func ExamplePrivateEndpointConnectionsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/PrivateEndpointConnections_ListByAccount.json
+// Generated from example definition: 2026-12-01/PrivateEndpointConnections_ListByAccount.json
 func ExamplePrivateEndpointConnectionsClient_NewListByAccountPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -146,10 +146,10 @@ func ExamplePrivateEndpointConnectionsClient_NewListByAccountPager() {
 		// 			{
 		// 				Name: to.Ptr("privateEndpointConnectionName"),
 		// 				Type: to.Ptr("Microsoft.Maps/accounts/privateEndpointConnections"),
-		// 				ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateEndpointConnections/privateEndpointConnectionName"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateEndpointConnections/privateEndpointConnectionName"),
 		// 				Properties: &armmaps.PrivateEndpointConnectionProperties{
 		// 					PrivateEndpoint: &armmaps.PrivateEndpoint{
-		// 						ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Network/privateEndpoints/petest01"),
+		// 						ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Network/privateEndpoints/petest01"),
 		// 					},
 		// 					PrivateLinkServiceConnectionState: &armmaps.PrivateLinkServiceConnectionState{
 		// 						Description: to.Ptr("Auto-Approved"),
@@ -161,10 +161,10 @@ func ExamplePrivateEndpointConnectionsClient_NewListByAccountPager() {
 		// 			{
 		// 				Name: to.Ptr("privateEndpointConnectionName2"),
 		// 				Type: to.Ptr("Microsoft.Maps/accounts/privateEndpointConnections"),
-		// 				ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateEndpointConnections/privateEndpointConnectionName2"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount/privateEndpointConnections/privateEndpointConnectionName2"),
 		// 				Properties: &armmaps.PrivateEndpointConnectionProperties{
 		// 					PrivateEndpoint: &armmaps.PrivateEndpoint{
-		// 						ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Network/privateEndpoints/petest02"),
+		// 						ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Network/privateEndpoints/petest02"),
 		// 					},
 		// 					PrivateLinkServiceConnectionState: &armmaps.PrivateLinkServiceConnectionState{
 		// 						Description: to.Ptr("Auto-Approved"),

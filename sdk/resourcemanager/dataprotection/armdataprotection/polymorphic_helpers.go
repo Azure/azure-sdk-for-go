@@ -333,6 +333,9 @@ func unmarshalCrossTenantAuthCredentialsClassification(rawMsg json.RawMessage) (
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CrossTenantAuthCredentialsClassification
 	switch m["objectType"] {
 	case "SecretStoreBasedAuthCredentials":

@@ -13,11 +13,11 @@ type BackupInstanceFromDPPCrossTenantVaultClientGetResponse struct {
 
 // BackupInstanceOperationResultFromDPPCrossTenantVaultClientGetResponse contains the response from method BackupInstanceOperationResultFromDPPCrossTenantVaultClient.Get.
 type BackupInstanceOperationResultFromDPPCrossTenantVaultClientGetResponse struct {
-	// Operation Job Extended Info
-	OperationJobExtendedInfo
-
 	// The URL to poll for the operation result while it is still in progress.
 	Location *string
+
+	// Operation Job Extended Info
+	OperationJobExtendedInfo *OperationJobExtendedInfo
 
 	// The recommended number of seconds to wait before polling again.
 	RetryAfter *int32

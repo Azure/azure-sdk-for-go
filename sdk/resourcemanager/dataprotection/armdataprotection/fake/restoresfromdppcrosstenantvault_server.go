@@ -11,7 +11,7 @@ import (
 	azfake "github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v5"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -58,8 +58,8 @@ func (r *RestoresFromDPPCrossTenantVaultServerTransport) dispatchToMethodFake(re
 	go func() {
 		var intercepted bool
 		var res result
-		if restoresFromDppCrossTenantVaultServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = restoresFromDppCrossTenantVaultServerTransportInterceptor.Do(req)
+		if restoresFromDPPCrossTenantVaultServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = restoresFromDPPCrossTenantVaultServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -142,7 +142,7 @@ func (r *RestoresFromDPPCrossTenantVaultServerTransport) dispatchBeginTrigger(re
 }
 
 // set this to conditionally intercept incoming requests to RestoresFromDPPCrossTenantVaultServerTransport
-var restoresFromDppCrossTenantVaultServerTransportInterceptor interface {
+var restoresFromDPPCrossTenantVaultServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

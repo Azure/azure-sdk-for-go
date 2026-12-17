@@ -17,6 +17,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/recording"
 	"github.com/stretchr/testify/require"
 )
@@ -104,7 +105,7 @@ func TestClient(t *testing.T) {
 	require.Equal(t, label, *setResp.Label)
 	require.Equal(t, contentType, *setResp.ContentType)
 	require.Equal(t, value, *setResp.Value)
-	require.NotNil(t, setResp.SyncToken)
+	require.NotEmpty(t, setResp.SyncToken)
 
 	getResp3, err6 := client.GetSetting(context.Background(), key, &azappconfig.GetSettingOptions{
 		Label:         to.Ptr(label),
@@ -136,7 +137,7 @@ func TestClient(t *testing.T) {
 	require.Equal(t, key, *setResp2.Key)
 	require.Equal(t, label, *setResp2.Label)
 	require.Equal(t, value, *setResp2.Value)
-	require.NotNil(t, setResp.SyncToken)
+	require.NotEmpty(t, setResp2.SyncToken)
 
 	setResp3, err8 := client.SetSetting(context.Background(), key, &value, &azappconfig.SetSettingOptions{
 		Label:           to.Ptr(label),
@@ -159,7 +160,7 @@ func TestClient(t *testing.T) {
 	require.Equal(t, label, *roResp.Label)
 	require.Equal(t, value, *roResp.Value)
 	require.True(t, *roResp.IsReadOnly)
-	require.NotNil(t, setResp.SyncToken)
+	require.NotEmpty(t, roResp.SyncToken)
 
 	roResp2, err10 := client.SetReadOnly(context.Background(), key, false, &azappconfig.SetReadOnlyOptions{
 		Label: to.Ptr(label),
@@ -175,7 +176,7 @@ func TestClient(t *testing.T) {
 	require.Equal(t, label, *roResp2.Label)
 	require.Equal(t, value, *roResp2.Value)
 	require.False(t, *roResp2.IsReadOnly)
-	require.NotNil(t, setResp.SyncToken)
+	require.NotEmpty(t, roResp2.SyncToken)
 
 	roResp3, err11 := client.SetReadOnly(context.Background(), key, true, &azappconfig.SetReadOnlyOptions{
 		Label:           to.Ptr(label),
@@ -200,7 +201,7 @@ func TestClient(t *testing.T) {
 	require.Equal(t, label, *roResp4.Label)
 	require.Equal(t, value, *roResp4.Value)
 	require.True(t, *roResp4.IsReadOnly)
-	require.NotNil(t, setResp.SyncToken)
+	require.NotEmpty(t, roResp4.SyncToken)
 
 	roResp5, err13 := client.SetReadOnly(context.Background(), key, false, &azappconfig.SetReadOnlyOptions{
 		Label:           to.Ptr(label),
@@ -225,7 +226,7 @@ func TestClient(t *testing.T) {
 	require.Equal(t, label, *roResp6.Label)
 	require.Equal(t, value, *roResp6.Value)
 	require.False(t, *roResp6.IsReadOnly)
-	require.NotNil(t, setResp.SyncToken)
+	require.NotEmpty(t, roResp6.SyncToken)
 
 	keyFilter := key
 	labelFilter := label
@@ -271,7 +272,7 @@ func TestClient(t *testing.T) {
 	require.Equal(t, key, *delResp.Key)
 	require.Equal(t, label, *delResp.Label)
 	require.Equal(t, value, *delResp.Value)
-	require.NotNil(t, setResp.SyncToken)
+	require.NotEmpty(t, delResp.SyncToken)
 
 	addResp2, err18 := client.AddSetting(context.Background(), key, &value, &azappconfig.AddSettingOptions{
 		Label:       to.Ptr(label),
@@ -1758,4 +1759,89 @@ func TestSnapshotDescription(t *testing.T) {
 	// Best-effort cleanup
 	require.NoError(t, CleanupSnapshot(client, snapshotName))
 	_, _ = client.DeleteSetting(context.Background(), seedKey, nil)
+}
+
+func TestMissingSyncToken(t *testing.T) {
+	const (
+		emptyPage = `{"items":[]}`
+		setting   = `{"key":"key","value":"value"}`
+		snapshot  = `{"name":"snapshot","status":"ready"}`
+	)
+	getSetting := func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+		resp, err := client.GetSetting(context.Background(), "key", nil)
+		return resp.SyncToken, err
+	}
+	for _, test := range []struct {
+		name string
+		body string
+		// emptyHeader sends a Sync-Token header without a value instead of omitting it
+		emptyHeader bool
+		call        func(*azappconfig.Client) (azappconfig.SyncToken, error)
+	}{
+		{name: "AddSetting", body: setting, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			resp, err := client.AddSetting(context.Background(), "key", nil, nil)
+			return resp.SyncToken, err
+		}},
+		{name: "DeleteSetting", body: setting, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			resp, err := client.DeleteSetting(context.Background(), "key", nil)
+			return resp.SyncToken, err
+		}},
+		{name: "GetSetting", body: setting, call: getSetting},
+		{name: "GetSetting with empty header", body: setting, emptyHeader: true, call: getSetting},
+		{name: "SetReadOnly true", body: setting, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			resp, err := client.SetReadOnly(context.Background(), "key", true, nil)
+			return resp.SyncToken, err
+		}},
+		{name: "SetReadOnly false", body: setting, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			resp, err := client.SetReadOnly(context.Background(), "key", false, nil)
+			return resp.SyncToken, err
+		}},
+		{name: "SetSetting", body: setting, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			resp, err := client.SetSetting(context.Background(), "key", nil, nil)
+			return resp.SyncToken, err
+		}},
+		{name: "NewListRevisionsPager", body: emptyPage, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			page, err := client.NewListRevisionsPager(azappconfig.SettingSelector{}, nil).NextPage(context.Background())
+			return page.SyncToken, err
+		}},
+		{name: "NewListSettingsPager", body: emptyPage, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			page, err := client.NewListSettingsPager(azappconfig.SettingSelector{}, nil).NextPage(context.Background())
+			return page.SyncToken, err
+		}},
+		{name: "NewListSnapshotsPager", body: emptyPage, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			page, err := client.NewListSnapshotsPager(nil).NextPage(context.Background())
+			return page.SyncToken, err
+		}},
+		{name: "NewListSettingsForSnapshotPager", body: emptyPage, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			page, err := client.NewListSettingsForSnapshotPager("snapshot", nil).NextPage(context.Background())
+			return page.SyncToken, err
+		}},
+		{name: "GetSnapshot", body: snapshot, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			resp, err := client.GetSnapshot(context.Background(), "snapshot", nil)
+			return resp.SyncToken, err
+		}},
+		{name: "ArchiveSnapshot", body: snapshot, call: func(client *azappconfig.Client) (azappconfig.SyncToken, error) {
+			resp, err := client.ArchiveSnapshot(context.Background(), "snapshot", nil)
+			return resp.SyncToken, err
+		}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			srv, close := mock.NewServer()
+			defer close()
+			response := []mock.ResponseOption{mock.WithBody([]byte(test.body))}
+			if test.emptyHeader {
+				response = append(response, mock.WithHeader("Sync-Token", ""))
+			}
+			srv.AppendResponse(response...)
+			client, err := azappconfig.NewClientFromConnectionString(
+				fmt.Sprintf("Endpoint=%s;Id=fake;Secret=ZmFrZQ==", srv.URL()),
+				&azappconfig.ClientOptions{ClientOptions: azcore.ClientOptions{Transport: srv}},
+			)
+			require.NoError(t, err)
+
+			syncToken, err := test.call(client)
+			require.NoError(t, err)
+			require.Empty(t, syncToken)
+		})
+	}
 }

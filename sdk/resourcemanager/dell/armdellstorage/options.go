@@ -22,6 +22,11 @@ type FileSystemsClientGetOptions struct {
 	// placeholder for future optional parameters
 }
 
+// FileSystemsClientLatestLinkedSaaSOptions contains the optional parameters for the FileSystemsClient.LatestLinkedSaaS method.
+type FileSystemsClientLatestLinkedSaaSOptions struct {
+	// placeholder for future optional parameters
+}
+
 // FileSystemsClientListByResourceGroupOptions contains the optional parameters for the FileSystemsClient.NewListByResourceGroupPager
 // method.
 type FileSystemsClientListByResourceGroupOptions struct {

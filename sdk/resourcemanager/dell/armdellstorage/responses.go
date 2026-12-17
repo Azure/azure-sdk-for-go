@@ -21,6 +21,12 @@ type FileSystemsClientGetResponse struct {
 	FileSystemResource
 }
 
+// FileSystemsClientLatestLinkedSaaSResponse contains the response from method FileSystemsClient.LatestLinkedSaaS.
+type FileSystemsClientLatestLinkedSaaSResponse struct {
+	// Response of get latest linked SaaS resource operation
+	LatestLinkedSaaSResponse
+}
+
 // FileSystemsClientListByResourceGroupResponse contains the response from method FileSystemsClient.NewListByResourceGroupPager.
 type FileSystemsClientListByResourceGroupResponse struct {
 	// The response of a FileSystemResource list operation.

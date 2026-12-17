@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "PureStorage.Block": "2026-05-01-preview"
+    "PureStorage.Block": "2026-10-01"
   },
   "resourceProviders": [
     {
       "providerNamespace": "PureStorage.Block",
-      "apiVersion": "2026-05-01-preview",
+      "apiVersion": "2026-10-01",
       "resourceTypes": [
         "storagePools",
         "storagePools/avsStorageContainers",

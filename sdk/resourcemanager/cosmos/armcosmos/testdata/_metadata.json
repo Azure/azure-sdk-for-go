@@ -1,21 +1,29 @@
 {
   "apiVersions": {
-    "Microsoft.DocumentDB": "2026-07-15"
+    "Microsoft.DocumentDB": "2026-09-01-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.DocumentDB",
-      "apiVersion": "2026-07-15",
+      "apiVersion": "2026-09-01-preview",
       "resourceTypes": [
         "cassandraClusters",
+        "cassandraClusters/backups",
+        "cassandraClusters/commands",
         "cassandraClusters/dataCenters",
         "databaseAccounts",
         "databaseAccounts/cassandraKeyspaces",
         "databaseAccounts/cassandraKeyspaces/tables",
         "databaseAccounts/cassandraKeyspaces/tables/throughputSettings",
         "databaseAccounts/cassandraKeyspaces/throughputSettings",
+        "databaseAccounts/cassandraKeyspaces/views",
+        "databaseAccounts/cassandraKeyspaces/views/throughputSettings",
         "databaseAccounts/cassandraRoleAssignments",
         "databaseAccounts/cassandraRoleDefinitions",
+        "databaseAccounts/chaosFaults",
+        "databaseAccounts/copyJobs",
+        "databaseAccounts/dataTransferJobs",
+        "databaseAccounts/graphs",
         "databaseAccounts/gremlinDatabases",
         "databaseAccounts/gremlinDatabases/graphs",
         "databaseAccounts/gremlinDatabases/graphs/throughputSettings",
@@ -30,6 +38,7 @@
         "databaseAccounts/mongodbDatabases/throughputSettings",
         "databaseAccounts/mongodbRoleDefinitions",
         "databaseAccounts/mongodbUserDefinitions",
+        "databaseAccounts/networkSecurityPerimeterConfigurations",
         "databaseAccounts/notebookWorkspaces",
         "databaseAccounts/privateEndpointConnections",
         "databaseAccounts/privateLinkResources",
@@ -49,10 +58,14 @@
         "databaseAccounts/tables",
         "databaseAccounts/tables/throughputSettings",
         "fleets",
+        "fleets/fleetAnalytics",
         "fleets/fleetspaces",
         "fleets/fleetspaces/fleetspaceAccounts",
+        "garnetClusters",
         "locations",
-        "locations/restorableDatabaseAccounts"
+        "locations/restorableDatabaseAccounts",
+        "throughputPools",
+        "throughputPools/throughputPoolAccounts"
       ]
     }
   ],

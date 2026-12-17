@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "Microsoft.Mission": "2026-04-01"
+    "Microsoft.Mission": "2026-10-01-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.Mission",
-      "apiVersion": "2026-04-01",
+      "apiVersion": "2026-10-01-preview",
       "resourceTypes": [
         "approvals",
         "communities",

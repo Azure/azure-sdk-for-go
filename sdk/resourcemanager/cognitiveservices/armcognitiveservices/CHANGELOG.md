@@ -1,6 +1,6 @@
 # Release History
 
-## 5.0.0-beta.1 (2026-12-15)
+## 5.0.0-beta.1 (2026-12-17)
 ### Breaking Changes
 
 - Field `AttachedAksCluster` of struct `AttachedAKSClustersClientDeleteResponse` has been removed

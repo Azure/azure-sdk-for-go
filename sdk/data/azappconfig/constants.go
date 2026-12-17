@@ -146,6 +146,11 @@ const (
 	FeatureFlagFieldsLastModified FeatureFlagFields = generated.FeatureFlagFieldsLastModified
 )
 
+// PossibleFeatureFlagFieldsValues returns the possible values for the FeatureFlagFields const type.
+func PossibleFeatureFlagFieldsValues() []FeatureFlagFields {
+	return generated.PossibleFeatureFlagFieldsValues()
+}
+
 // RequirementType describes how filters on a feature flag are combined.
 type RequirementType = generated.RequirementType
 

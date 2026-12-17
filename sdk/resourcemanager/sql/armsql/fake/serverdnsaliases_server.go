@@ -70,7 +70,7 @@ func (s *ServerDNSAliasesServerTransport) Do(req *http.Request) (*http.Response,
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return s.dispatchToMethodFake(req, method)
@@ -81,8 +81,8 @@ func (s *ServerDNSAliasesServerTransport) dispatchToMethodFake(req *http.Request
 	go func() {
 		var intercepted bool
 		var res result
-		if serverDnsAliasesServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = serverDnsAliasesServerTransportInterceptor.Do(req)
+		if serverDNSAliasesServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = serverDNSAliasesServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -339,7 +339,7 @@ func (s *ServerDNSAliasesServerTransport) dispatchNewListByServerPager(req *http
 }
 
 // set this to conditionally intercept incoming requests to ServerDNSAliasesServerTransport
-var serverDnsAliasesServerTransportInterceptor interface {
+var serverDNSAliasesServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

@@ -14,6 +14,9 @@ func unmarshalAdvancedFilterClassification(rawMsg json.RawMessage) (AdvancedFilt
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AdvancedFilterClassification
 	switch m["operatorType"] {
 	case string(AdvancedFilterOperatorTypeBoolEquals):
@@ -90,6 +93,9 @@ func unmarshalDeadLetterDestinationClassification(rawMsg json.RawMessage) (DeadL
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DeadLetterDestinationClassification
 	switch m["endpointType"] {
 	case string(DeadLetterEndPointTypeStorageBlob):
@@ -110,6 +116,9 @@ func unmarshalDeliveryAttributeMappingClassification(rawMsg json.RawMessage) (De
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DeliveryAttributeMappingClassification
 	switch m["type"] {
@@ -153,6 +162,9 @@ func unmarshalEventSubscriptionDestinationClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EventSubscriptionDestinationClassification
 	switch m["endpointType"] {
 	case string(EndpointTypeAzureFunction):
@@ -191,6 +203,9 @@ func unmarshalFilterClassification(rawMsg json.RawMessage) (FilterClassification
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b FilterClassification
 	switch m["operatorType"] {
@@ -268,6 +283,9 @@ func unmarshalInputSchemaMappingClassification(rawMsg json.RawMessage) (InputSch
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b InputSchemaMappingClassification
 	switch m["inputSchemaMappingType"] {
 	case string(InputSchemaMappingTypeJSON):
@@ -288,6 +306,9 @@ func unmarshalPartnerClientAuthenticationClassification(rawMsg json.RawMessage) 
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b PartnerClientAuthenticationClassification
 	switch m["clientAuthenticationType"] {
@@ -310,6 +331,9 @@ func unmarshalPartnerDestinationInfoClassification(rawMsg json.RawMessage) (Part
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PartnerDestinationInfoClassification
 	switch m["endpointType"] {
 	case string(PartnerEndpointTypeWebHook):
@@ -331,6 +355,9 @@ func unmarshalPartnerUpdateDestinationInfoClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PartnerUpdateDestinationInfoClassification
 	switch m["endpointType"] {
 	case string(PartnerEndpointTypeWebHook):
@@ -351,6 +378,9 @@ func unmarshalStaticRoutingEnrichmentClassification(rawMsg json.RawMessage) (Sta
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b StaticRoutingEnrichmentClassification
 	switch m["valueType"] {

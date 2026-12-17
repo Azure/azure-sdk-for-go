@@ -6,5 +6,5 @@ package armappnetwork
 
 const (
 	moduleName    = "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/appnetwork/armappnetwork"
-	moduleVersion = "v0.2.0"
+	moduleVersion = "v1.0.0"
 )

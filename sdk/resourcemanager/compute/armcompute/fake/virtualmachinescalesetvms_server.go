@@ -144,7 +144,7 @@ func (v *VirtualMachineScaleSetVMsServerTransport) Do(req *http.Request) (*http.
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return v.dispatchToMethodFake(req, method)
@@ -155,8 +155,8 @@ func (v *VirtualMachineScaleSetVMsServerTransport) dispatchToMethodFake(req *htt
 	go func() {
 		var intercepted bool
 		var res result
-		if virtualMachineScaleSetVMSServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = virtualMachineScaleSetVMSServerTransportInterceptor.Do(req)
+		if virtualMachineScaleSetVMsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = virtualMachineScaleSetVMsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -1048,11 +1048,8 @@ func (v *VirtualMachineScaleSetVMsServerTransport) dispatchRetrieveBootDiagnosti
 		return nil, err
 	}
 	sasURIExpirationTimeInMinutesParam, err := parseOptional(qp.Get("sasUriExpirationTimeInMinutes"), func(v string) (int32, error) {
-		p, parseErr := strconv.ParseInt(v, 10, 32)
-		if parseErr != nil {
-			return 0, parseErr
-		}
-		return int32(p), nil
+		parsed, parseErr := strconv.ParseInt(v, 10, 32)
+		return int32(parsed), parseErr
 	})
 	if err != nil {
 		return nil, err
@@ -1116,7 +1113,7 @@ func (v *VirtualMachineScaleSetVMsServerTransport) dispatchSimulateEviction(req 
 }
 
 // set this to conditionally intercept incoming requests to VirtualMachineScaleSetVMsServerTransport
-var virtualMachineScaleSetVMSServerTransportInterceptor interface {
+var virtualMachineScaleSetVMsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

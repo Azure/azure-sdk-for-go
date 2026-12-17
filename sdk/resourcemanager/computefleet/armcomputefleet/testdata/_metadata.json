@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.AzureFleet": "2026-08-01"
   },
-  "emitterVersion": "0.17.4"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.AzureFleet",
+      "apiVersion": "2026-08-01",
+      "resourceTypes": [
+        "fleets"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -64,7 +64,7 @@ func (o *OpenAIServerTransport) Do(req *http.Request) (*http.Response, error) {
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return o.dispatchToMethodFake(req, method)
@@ -75,8 +75,8 @@ func (o *OpenAIServerTransport) dispatchToMethodFake(req *http.Request, method s
 	go func() {
 		var intercepted bool
 		var res result
-		if openAiServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = openAiServerTransportInterceptor.Do(req)
+		if openAIServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = openAIServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -300,7 +300,7 @@ func (o *OpenAIServerTransport) dispatchNewListPager(req *http.Request) (*http.R
 }
 
 // set this to conditionally intercept incoming requests to OpenAIServerTransport
-var openAiServerTransportInterceptor interface {
+var openAIServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

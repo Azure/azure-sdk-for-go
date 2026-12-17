@@ -72,7 +72,7 @@ func ExampleSAPDatabaseInstancesClient_BeginCreate_sapDatabaseInstancesCreate() 
 }
 
 // Generated from example definition: 2024-09-01/SapDatabaseInstances_CreateForHaWithAvailabilitySet.json
-func ExampleSAPDatabaseInstancesClient_BeginCreate_createSapDatabaseInstancesForHaSystemWithAvailabilitySet() {
+func ExampleSAPDatabaseInstancesClient_BeginCreate_createSAPDatabaseInstancesForHASystemWithAvailabilitySet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -157,6 +157,222 @@ func ExampleSAPDatabaseInstancesClient_BeginDelete() {
 	if err != nil {
 		log.Fatalf("failed to poll the result: %v", err)
 	}
+}
+
+// Generated from example definition: 2024-09-01/SapDatabaseInstances_StartInstance.json
+func ExampleSAPDatabaseInstancesClient_BeginStart_startTheDatabaseInstanceOfTheSAPSystem() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStart(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStartOptions{
+		Body: &armworkloadssapvirtualinstance.StartRequest{}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStartResponse{
+	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
+	// 		Name: to.Ptr("db0"),
+	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
+	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
+	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
+	// 		Status: to.Ptr("Succeeded"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2024-09-01/SapDatabaseInstances_StartInstanceVM.json
+func ExampleSAPDatabaseInstancesClient_BeginStart_startVirtualMachineAndTheDatabaseInstanceOfTheSAPSystemOnIt() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStart(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStartOptions{
+		Body: &armworkloadssapvirtualinstance.StartRequest{
+			StartVM: to.Ptr(true),
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStartResponse{
+	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
+	// 		Name: to.Ptr("db0"),
+	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
+	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
+	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
+	// 		Status: to.Ptr("Succeeded"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2024-09-01/SapDatabaseInstances_StopInstance.json
+func ExampleSAPDatabaseInstancesClient_BeginStop_stopTheDatabaseInstanceOfTheSAPSystem() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStop(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStopOptions{
+		Body: &armworkloadssapvirtualinstance.StopRequest{
+			SoftStopTimeoutSeconds: to.Ptr[int64](0),
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStopResponse{
+	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
+	// 		Name: to.Ptr("db0"),
+	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
+	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
+	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
+	// 		Status: to.Ptr("Succeeded"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2024-09-01/SapDatabaseInstances_StopInstanceSoft.json
+func ExampleSAPDatabaseInstancesClient_BeginStop_softStopTheDatabaseInstanceOfTheSAPSystem() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStop(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStopOptions{
+		Body: &armworkloadssapvirtualinstance.StopRequest{
+			SoftStopTimeoutSeconds: to.Ptr[int64](300),
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStopResponse{
+	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
+	// 		Name: to.Ptr("db0"),
+	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
+	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
+	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
+	// 		Status: to.Ptr("Succeeded"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2024-09-01/SapDatabaseInstances_StopInstanceSoftVM.json
+func ExampleSAPDatabaseInstancesClient_BeginStop_softStopTheDatabaseInstanceOfTheSAPSystemAndTheUnderlyingVirtualMachineS() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStop(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStopOptions{
+		Body: &armworkloadssapvirtualinstance.StopRequest{
+			DeallocateVM:           to.Ptr(true),
+			SoftStopTimeoutSeconds: to.Ptr[int64](300),
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStopResponse{
+	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
+	// 		Name: to.Ptr("db0"),
+	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
+	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
+	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
+	// 		Status: to.Ptr("Succeeded"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2024-09-01/SapDatabaseInstances_StopInstanceVM.json
+func ExampleSAPDatabaseInstancesClient_BeginStop_stopTheDatabaseInstanceOfTheSAPSystemAndTheUnderlyingVirtualMachineS() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStop(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStopOptions{
+		Body: &armworkloadssapvirtualinstance.StopRequest{
+			DeallocateVM:           to.Ptr(true),
+			SoftStopTimeoutSeconds: to.Ptr[int64](0),
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStopResponse{
+	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
+	// 		Name: to.Ptr("db0"),
+	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
+	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
+	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
+	// 		Status: to.Ptr("Succeeded"),
+	// 	},
+	// }
 }
 
 // Generated from example definition: 2024-09-01/SapDatabaseInstances_Get.json
@@ -260,222 +476,6 @@ func ExampleSAPDatabaseInstancesClient_NewListPager() {
 		// 	},
 		// }
 	}
-}
-
-// Generated from example definition: 2024-09-01/SapDatabaseInstances_StartInstance.json
-func ExampleSAPDatabaseInstancesClient_BeginStart_startTheDatabaseInstanceOfTheSapSystem() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStart(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStartOptions{
-		Body: &armworkloadssapvirtualinstance.StartRequest{}})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStartResponse{
-	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
-	// 		Name: to.Ptr("db0"),
-	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
-	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
-	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
-	// 		Status: to.Ptr("Succeeded"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2024-09-01/SapDatabaseInstances_StartInstanceVM.json
-func ExampleSAPDatabaseInstancesClient_BeginStart_startVirtualMachineAndTheDatabaseInstanceOfTheSapSystemOnIt() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStart(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStartOptions{
-		Body: &armworkloadssapvirtualinstance.StartRequest{
-			StartVM: to.Ptr(true),
-		}})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStartResponse{
-	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
-	// 		Name: to.Ptr("db0"),
-	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
-	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
-	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
-	// 		Status: to.Ptr("Succeeded"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2024-09-01/SapDatabaseInstances_StopInstance.json
-func ExampleSAPDatabaseInstancesClient_BeginStop_stopTheDatabaseInstanceOfTheSapSystem() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStop(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStopOptions{
-		Body: &armworkloadssapvirtualinstance.StopRequest{
-			SoftStopTimeoutSeconds: to.Ptr[int64](0),
-		}})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStopResponse{
-	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
-	// 		Name: to.Ptr("db0"),
-	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
-	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
-	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
-	// 		Status: to.Ptr("Succeeded"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2024-09-01/SapDatabaseInstances_StopInstanceSoft.json
-func ExampleSAPDatabaseInstancesClient_BeginStop_softStopTheDatabaseInstanceOfTheSapSystem() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStop(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStopOptions{
-		Body: &armworkloadssapvirtualinstance.StopRequest{
-			SoftStopTimeoutSeconds: to.Ptr[int64](300),
-		}})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStopResponse{
-	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
-	// 		Name: to.Ptr("db0"),
-	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
-	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
-	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
-	// 		Status: to.Ptr("Succeeded"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2024-09-01/SapDatabaseInstances_StopInstanceSoftVM.json
-func ExampleSAPDatabaseInstancesClient_BeginStop_softStopTheDatabaseInstanceOfTheSapSystemAndTheUnderlyingVirtualMachineS() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStop(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStopOptions{
-		Body: &armworkloadssapvirtualinstance.StopRequest{
-			DeallocateVM:           to.Ptr(true),
-			SoftStopTimeoutSeconds: to.Ptr[int64](300),
-		}})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStopResponse{
-	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
-	// 		Name: to.Ptr("db0"),
-	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
-	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
-	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
-	// 		Status: to.Ptr("Succeeded"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2024-09-01/SapDatabaseInstances_StopInstanceVM.json
-func ExampleSAPDatabaseInstancesClient_BeginStop_stopTheDatabaseInstanceOfTheSapSystemAndTheUnderlyingVirtualMachineS() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadssapvirtualinstance.NewClientFactory("8e17e36c-42e9-4cd5-a078-7b44883414e0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewSAPDatabaseInstancesClient().BeginStop(ctx, "test-rg", "X00", "db0", &armworkloadssapvirtualinstance.SAPDatabaseInstancesClientBeginStopOptions{
-		Body: &armworkloadssapvirtualinstance.StopRequest{
-			DeallocateVM:           to.Ptr(true),
-			SoftStopTimeoutSeconds: to.Ptr[int64](0),
-		}})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadssapvirtualinstance.SAPDatabaseInstancesClientStopResponse{
-	// 	OperationStatusResult: armworkloadssapvirtualinstance.OperationStatusResult{
-	// 		Name: to.Ptr("db0"),
-	// 		EndTime: to.Ptr(time.Date(2022, time.November, 1, 3, 38, 7, 0, time.UTC)),
-	// 		ID: to.Ptr("/subscriptions/6d875e77-e412-4d7d-9af4-8895278b4443/resourceGroups/test-rg/providers/Microsoft.Workloads/sapVirtualInstances/X00/applicationInstances/db0"),
-	// 		StartTime: to.Ptr(time.Date(2022, time.November, 1, 3, 36, 7, 0, time.UTC)),
-	// 		Status: to.Ptr("Succeeded"),
-	// 	},
-	// }
 }
 
 // Generated from example definition: 2024-09-01/SapDatabaseInstances_Update.json

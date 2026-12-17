@@ -60,7 +60,7 @@ func (a *AssignmentsVMSSServerTransport) Do(req *http.Request) (*http.Response, 
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return a.dispatchToMethodFake(req, method)
@@ -71,8 +71,8 @@ func (a *AssignmentsVMSSServerTransport) dispatchToMethodFake(req *http.Request,
 	go func() {
 		var intercepted bool
 		var res result
-		if assignmentsVmssServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = assignmentsVmssServerTransportInterceptor.Do(req)
+		if assignmentsVMSSServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = assignmentsVMSSServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -257,7 +257,7 @@ func (a *AssignmentsVMSSServerTransport) dispatchNewListPager(req *http.Request)
 }
 
 // set this to conditionally intercept incoming requests to AssignmentsVMSSServerTransport
-var assignmentsVmssServerTransportInterceptor interface {
+var assignmentsVMSSServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

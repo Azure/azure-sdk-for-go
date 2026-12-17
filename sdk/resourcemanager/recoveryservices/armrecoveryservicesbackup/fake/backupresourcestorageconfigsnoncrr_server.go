@@ -51,7 +51,7 @@ func (b *BackupResourceStorageConfigsNonCRRServerTransport) Do(req *http.Request
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return b.dispatchToMethodFake(req, method)
@@ -62,8 +62,8 @@ func (b *BackupResourceStorageConfigsNonCRRServerTransport) dispatchToMethodFake
 	go func() {
 		var intercepted bool
 		var res result
-		if backupResourceStorageConfigsNonCrrServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = backupResourceStorageConfigsNonCrrServerTransportInterceptor.Do(req)
+		if backupResourceStorageConfigsNonCRRServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = backupResourceStorageConfigsNonCRRServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -197,7 +197,7 @@ func (b *BackupResourceStorageConfigsNonCRRServerTransport) dispatchUpdate(req *
 }
 
 // set this to conditionally intercept incoming requests to BackupResourceStorageConfigsNonCRRServerTransport
-var backupResourceStorageConfigsNonCrrServerTransportInterceptor interface {
+var backupResourceStorageConfigsNonCRRServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

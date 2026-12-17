@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDataTransferServiceCreate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDataTransferServiceCreate.json
 func ExampleServiceClient_BeginCreate_dataTransferServiceCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -63,8 +63,8 @@ func ExampleServiceClient_BeginCreate_dataTransferServiceCreate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGraphAPIComputeServiceCreate.json
-func ExampleServiceClient_BeginCreate_graphApiComputeServiceCreate() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBGraphAPIComputeServiceCreate.json
+func ExampleServiceClient_BeginCreate_graphAPIComputeServiceCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -116,7 +116,7 @@ func ExampleServiceClient_BeginCreate_graphApiComputeServiceCreate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMaterializedViewsBuilderServiceCreate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMaterializedViewsBuilderServiceCreate.json
 func ExampleServiceClient_BeginCreate_materializedViewsBuilderServiceCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -167,7 +167,7 @@ func ExampleServiceClient_BeginCreate_materializedViewsBuilderServiceCreate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/services/sqldedicatedgateway/CosmosDBSqlDedicatedGatewayServiceCreate.json
+// Generated from example definition: 2026-09-01-preview/services/sqldedicatedgateway/CosmosDBSqlDedicatedGatewayServiceCreate.json
 func ExampleServiceClient_BeginCreate_sqlDedicatedGatewayServiceCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -222,7 +222,7 @@ func ExampleServiceClient_BeginCreate_sqlDedicatedGatewayServiceCreate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDataTransferServiceDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDataTransferServiceDelete.json
 func ExampleServiceClient_BeginDelete_dataTransferServiceDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -248,8 +248,8 @@ func ExampleServiceClient_BeginDelete_dataTransferServiceDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGraphAPIComputeServiceDelete.json
-func ExampleServiceClient_BeginDelete_graphApiComputeServiceDelete() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBGraphAPIComputeServiceDelete.json
+func ExampleServiceClient_BeginDelete_graphAPIComputeServiceDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -274,7 +274,7 @@ func ExampleServiceClient_BeginDelete_graphApiComputeServiceDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMaterializedViewsBuilderServiceDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMaterializedViewsBuilderServiceDelete.json
 func ExampleServiceClient_BeginDelete_materializedViewsBuilderServiceDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -300,7 +300,7 @@ func ExampleServiceClient_BeginDelete_materializedViewsBuilderServiceDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/services/sqldedicatedgateway/CosmosDBSqlDedicatedGatewayServiceDelete.json
+// Generated from example definition: 2026-09-01-preview/services/sqldedicatedgateway/CosmosDBSqlDedicatedGatewayServiceDelete.json
 func ExampleServiceClient_BeginDelete_sqlDedicatedGatewayServiceDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -326,7 +326,7 @@ func ExampleServiceClient_BeginDelete_sqlDedicatedGatewayServiceDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDataTransferServiceGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDataTransferServiceGet.json
 func ExampleServiceClient_Get_dataTransferServiceGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -367,8 +367,8 @@ func ExampleServiceClient_Get_dataTransferServiceGet() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGraphAPIComputeServiceGet.json
-func ExampleServiceClient_Get_graphApiComputeServiceGet() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBGraphAPIComputeServiceGet.json
+func ExampleServiceClient_Get_graphAPIComputeServiceGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -410,7 +410,7 @@ func ExampleServiceClient_Get_graphApiComputeServiceGet() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBMaterializedViewsBuilderServiceGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBMaterializedViewsBuilderServiceGet.json
 func ExampleServiceClient_Get_materializedViewsBuilderServiceGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -451,7 +451,7 @@ func ExampleServiceClient_Get_materializedViewsBuilderServiceGet() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/services/sqldedicatedgateway/CosmosDBSqlDedicatedGatewayServiceGet.json
+// Generated from example definition: 2026-09-01-preview/services/sqldedicatedgateway/CosmosDBSqlDedicatedGatewayServiceGet.json
 func ExampleServiceClient_Get_sqlDedicatedGatewayServiceGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -495,7 +495,7 @@ func ExampleServiceClient_Get_sqlDedicatedGatewayServiceGet() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBServicesList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBServicesList.json
 func ExampleServiceClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -19,7 +19,7 @@ import (
 // ServerAdvisorsClient contains the methods for the ServerAdvisors group.
 // Don't use this type directly, use NewServerAdvisorsClient() instead.
 //
-// Generated from API version 2026-08-01-preview
+// Generated from API version 2026-11-01-preview
 type ServerAdvisorsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -64,7 +64,8 @@ func (client *ServerAdvisorsClient) Get(ctx context.Context, resourceGroupName s
 	if err != nil {
 		return ServerAdvisorsClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -91,7 +92,7 @@ func (client *ServerAdvisorsClient) getCreateRequest(ctx context.Context, resour
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260801Preview)
+	reqQP.Set("api-version", version20261101Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -129,7 +130,8 @@ func (client *ServerAdvisorsClient) ListByServer(ctx context.Context, resourceGr
 	if err != nil {
 		return ServerAdvisorsClientListByServerResponse{}, err
 	}
-	return client.listByServerHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listByServerHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listByServerCreateRequest creates the ListByServer request.
@@ -155,7 +157,7 @@ func (client *ServerAdvisorsClient) listByServerCreateRequest(ctx context.Contex
 	if options != nil && options.Expand != nil {
 		reqQP.Set("$expand", *options.Expand)
 	}
-	reqQP.Set("api-version", version20260801Preview)
+	reqQP.Set("api-version", version20261101Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -194,7 +196,8 @@ func (client *ServerAdvisorsClient) Update(ctx context.Context, resourceGroupNam
 	if err != nil {
 		return ServerAdvisorsClientUpdateResponse{}, err
 	}
-	return client.updateHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.updateHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // updateCreateRequest creates the Update request.
@@ -221,7 +224,7 @@ func (client *ServerAdvisorsClient) updateCreateRequest(ctx context.Context, res
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260801Preview)
+	reqQP.Set("api-version", version20261101Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

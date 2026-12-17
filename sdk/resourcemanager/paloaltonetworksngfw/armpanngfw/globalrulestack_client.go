@@ -20,7 +20,7 @@ import (
 // GlobalRulestackClient contains the methods for the GlobalRulestack group.
 // Don't use this type directly, use NewGlobalRulestackClient() instead.
 //
-// Generated from API version 2025-10-08
+// Generated from API version 2026-07-29-preview
 type GlobalRulestackClient struct {
 	internal *arm.Client
 }
@@ -61,7 +61,7 @@ func (client *GlobalRulestackClient) BeginCommit(ctx context.Context, globalRule
 	}
 }
 
-// Commit - Commit rulestack configuration
+// commit - Commit rulestack configuration
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *GlobalRulestackClient) commit(ctx context.Context, globalRulestackName string, options *GlobalRulestackClientBeginCommitOptions) (*http.Response, error) {
 	var err error
@@ -78,12 +78,13 @@ func (client *GlobalRulestackClient) commit(ctx context.Context, globalRulestack
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusAccepted) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// commitCreateRequest creates the Commit request.
+// commitCreateRequest creates the commit request.
 func (client *GlobalRulestackClient) commitCreateRequest(ctx context.Context, globalRulestackName string, _ *GlobalRulestackClientBeginCommitOptions) (*policy.Request, error) {
 	urlPath := "/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks/{globalRulestackName}/commit"
 	if globalRulestackName == "" {
@@ -95,7 +96,7 @@ func (client *GlobalRulestackClient) commitCreateRequest(ctx context.Context, gl
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -123,7 +124,7 @@ func (client *GlobalRulestackClient) BeginCreateOrUpdate(ctx context.Context, gl
 	}
 }
 
-// CreateOrUpdate - Create a GlobalRulestackResource
+// createOrUpdate - Create a GlobalRulestackResource
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *GlobalRulestackClient) createOrUpdate(ctx context.Context, globalRulestackName string, resource GlobalRulestackResource, options *GlobalRulestackClientBeginCreateOrUpdateOptions) (*http.Response, error) {
 	var err error
@@ -140,12 +141,13 @@ func (client *GlobalRulestackClient) createOrUpdate(ctx context.Context, globalR
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusCreated) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// createOrUpdateCreateRequest creates the CreateOrUpdate request.
+// createOrUpdateCreateRequest creates the createOrUpdate request.
 func (client *GlobalRulestackClient) createOrUpdateCreateRequest(ctx context.Context, globalRulestackName string, resource GlobalRulestackResource, _ *GlobalRulestackClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks/{globalRulestackName}"
 	if globalRulestackName == "" {
@@ -157,7 +159,7 @@ func (client *GlobalRulestackClient) createOrUpdateCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -189,7 +191,7 @@ func (client *GlobalRulestackClient) BeginDelete(ctx context.Context, globalRule
 	}
 }
 
-// Delete - Delete a GlobalRulestackResource
+// deleteOperation - Delete a GlobalRulestackResource
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *GlobalRulestackClient) deleteOperation(ctx context.Context, globalRulestackName string, options *GlobalRulestackClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
@@ -206,12 +208,13 @@ func (client *GlobalRulestackClient) deleteOperation(ctx context.Context, global
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted, http.StatusNoContent) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// deleteCreateRequest creates the Delete request.
+// deleteCreateRequest creates the delete request.
 func (client *GlobalRulestackClient) deleteCreateRequest(ctx context.Context, globalRulestackName string, _ *GlobalRulestackClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks/{globalRulestackName}"
 	if globalRulestackName == "" {
@@ -223,7 +226,7 @@ func (client *GlobalRulestackClient) deleteCreateRequest(ctx context.Context, gl
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -246,7 +249,8 @@ func (client *GlobalRulestackClient) Get(ctx context.Context, globalRulestackNam
 	if err != nil {
 		return GlobalRulestackClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -261,7 +265,7 @@ func (client *GlobalRulestackClient) getCreateRequest(ctx context.Context, globa
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -298,7 +302,8 @@ func (client *GlobalRulestackClient) GetChangeLog(ctx context.Context, globalRul
 	if err != nil {
 		return GlobalRulestackClientGetChangeLogResponse{}, err
 	}
-	return client.getChangeLogHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getChangeLogHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getChangeLogCreateRequest creates the GetChangeLog request.
@@ -313,7 +318,7 @@ func (client *GlobalRulestackClient) getChangeLogCreateRequest(ctx context.Conte
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -327,69 +332,6 @@ func (client *GlobalRulestackClient) getChangeLogHandleResponse(resp *http.Respo
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Changelog); err != nil {
 		return GlobalRulestackClientGetChangeLogResponse{}, err
-	}
-	return result, nil
-}
-
-// NewListPager - List GlobalRulestackResource resources by Tenant
-//   - options - GlobalRulestackClientListOptions contains the optional parameters for the GlobalRulestackClient.NewListPager
-//     method.
-func (client *GlobalRulestackClient) NewListPager(options *GlobalRulestackClientListOptions) *runtime.Pager[GlobalRulestackClientListResponse] {
-	return runtime.NewPager(runtime.PagingHandler[GlobalRulestackClientListResponse]{
-		More: func(page GlobalRulestackClientListResponse) bool {
-			return page.NextLink != nil && len(*page.NextLink) > 0
-		},
-		Fetcher: func(ctx context.Context, page *GlobalRulestackClientListResponse) (GlobalRulestackClientListResponse, error) {
-			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "GlobalRulestackClient.NewListPager")
-			nextLink := ""
-			if page != nil {
-				nextLink = *page.NextLink
-			}
-			req, err := client.listCreateRequest(ctx, nextLink, options)
-			if err != nil {
-				return GlobalRulestackClientListResponse{}, err
-			}
-			resp, err := client.internal.Pipeline().Do(req)
-			if err != nil {
-				return GlobalRulestackClientListResponse{}, err
-			}
-			return client.listHandleResponse(resp, http.StatusOK)
-		},
-		Tracer: client.internal.Tracer(),
-	})
-}
-
-// listCreateRequest creates the List request.
-func (client *GlobalRulestackClient) listCreateRequest(ctx context.Context, nextLink string, _ *GlobalRulestackClientListOptions) (*policy.Request, error) {
-	firstPage := nextLink == ""
-	var req *policy.Request
-	var err error
-	if firstPage {
-		urlPath := "/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks"
-		req, err = runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
-	} else {
-		req, err = runtime.NewRequestForNextLink(ctx, http.MethodGet, client.internal.Endpoint(), nextLink)
-	}
-	if err != nil {
-		return nil, err
-	}
-	if firstPage {
-		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20251008)
-		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
-		req.Raw().Header["Accept"] = []string{"application/json"}
-	}
-	return req, nil
-}
-
-// listHandleResponse handles the List response.
-func (client *GlobalRulestackClient) listHandleResponse(resp *http.Response, successCodes ...int) (GlobalRulestackClientListResponse, error) {
-	result := GlobalRulestackClientListResponse{}
-	if !runtime.HasStatusCode(resp, successCodes...) {
-		return result, runtime.NewResponseError(resp)
-	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.GlobalRulestackResourceListResult); err != nil {
-		return GlobalRulestackClientListResponse{}, err
 	}
 	return result, nil
 }
@@ -413,7 +355,8 @@ func (client *GlobalRulestackClient) ListAdvancedSecurityObjects(ctx context.Con
 	if err != nil {
 		return GlobalRulestackClientListAdvancedSecurityObjectsResponse{}, err
 	}
-	return client.listAdvancedSecurityObjectsHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listAdvancedSecurityObjectsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listAdvancedSecurityObjectsCreateRequest creates the ListAdvancedSecurityObjects request.
@@ -428,7 +371,7 @@ func (client *GlobalRulestackClient) listAdvancedSecurityObjectsCreateRequest(ct
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.Skip != nil {
 		reqQP.Set("skip", *options.Skip)
 	}
@@ -472,7 +415,8 @@ func (client *GlobalRulestackClient) ListAppIDs(ctx context.Context, globalRules
 	if err != nil {
 		return GlobalRulestackClientListAppIDsResponse{}, err
 	}
-	return client.listAppIDsHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listAppIDsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listAppIDsCreateRequest creates the ListAppIDs request.
@@ -487,7 +431,7 @@ func (client *GlobalRulestackClient) listAppIDsCreateRequest(ctx context.Context
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.AppIDVersion != nil {
 		reqQP.Set("appIdVersion", *options.AppIDVersion)
 	}
@@ -536,7 +480,8 @@ func (client *GlobalRulestackClient) ListCountries(ctx context.Context, globalRu
 	if err != nil {
 		return GlobalRulestackClientListCountriesResponse{}, err
 	}
-	return client.listCountriesHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listCountriesHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listCountriesCreateRequest creates the ListCountries request.
@@ -551,7 +496,7 @@ func (client *GlobalRulestackClient) listCountriesCreateRequest(ctx context.Cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.Skip != nil {
 		reqQP.Set("skip", *options.Skip)
 	}
@@ -594,7 +539,8 @@ func (client *GlobalRulestackClient) ListFirewalls(ctx context.Context, globalRu
 	if err != nil {
 		return GlobalRulestackClientListFirewallsResponse{}, err
 	}
-	return client.listFirewallsHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listFirewallsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listFirewallsCreateRequest creates the ListFirewalls request.
@@ -609,7 +555,7 @@ func (client *GlobalRulestackClient) listFirewallsCreateRequest(ctx context.Cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -646,7 +592,8 @@ func (client *GlobalRulestackClient) ListPredefinedURLCategories(ctx context.Con
 	if err != nil {
 		return GlobalRulestackClientListPredefinedURLCategoriesResponse{}, err
 	}
-	return client.listPredefinedURLCategoriesHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listPredefinedURLCategoriesHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listPredefinedURLCategoriesCreateRequest creates the ListPredefinedURLCategories request.
@@ -661,7 +608,7 @@ func (client *GlobalRulestackClient) listPredefinedURLCategoriesCreateRequest(ct
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.Skip != nil {
 		reqQP.Set("skip", *options.Skip)
 	}
@@ -704,7 +651,8 @@ func (client *GlobalRulestackClient) ListSecurityServices(ctx context.Context, g
 	if err != nil {
 		return GlobalRulestackClientListSecurityServicesResponse{}, err
 	}
-	return client.listSecurityServicesHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listSecurityServicesHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listSecurityServicesCreateRequest creates the ListSecurityServices request.
@@ -719,7 +667,7 @@ func (client *GlobalRulestackClient) listSecurityServicesCreateRequest(ctx conte
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.Skip != nil {
 		reqQP.Set("skip", *options.Skip)
 	}
@@ -744,6 +692,69 @@ func (client *GlobalRulestackClient) listSecurityServicesHandleResponse(resp *ht
 	return result, nil
 }
 
+// NewListPager - List GlobalRulestackResource resources by Tenant
+//   - options - GlobalRulestackClientListOptions contains the optional parameters for the GlobalRulestackClient.NewListPager
+//     method.
+func (client *GlobalRulestackClient) NewListPager(options *GlobalRulestackClientListOptions) *runtime.Pager[GlobalRulestackClientListResponse] {
+	return runtime.NewPager(runtime.PagingHandler[GlobalRulestackClientListResponse]{
+		More: func(page GlobalRulestackClientListResponse) bool {
+			return page.NextLink != nil && len(*page.NextLink) > 0
+		},
+		Fetcher: func(ctx context.Context, page *GlobalRulestackClientListResponse) (GlobalRulestackClientListResponse, error) {
+			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "GlobalRulestackClient.NewListPager")
+			nextLink := ""
+			if page != nil {
+				nextLink = *page.NextLink
+			}
+			req, err := client.listCreateRequest(ctx, nextLink, options)
+			if err != nil {
+				return GlobalRulestackClientListResponse{}, err
+			}
+			resp, err := client.internal.Pipeline().Do(req)
+			if err != nil {
+				return GlobalRulestackClientListResponse{}, err
+			}
+			return client.listHandleResponse(resp, http.StatusOK)
+		},
+		Tracer: client.internal.Tracer(),
+	})
+}
+
+// listCreateRequest creates the List request.
+func (client *GlobalRulestackClient) listCreateRequest(ctx context.Context, nextLink string, _ *GlobalRulestackClientListOptions) (*policy.Request, error) {
+	firstPage := nextLink == ""
+	var req *policy.Request
+	var err error
+	if firstPage {
+		urlPath := "/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks"
+		req, err = runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	} else {
+		req, err = runtime.NewRequestForNextLink(ctx, http.MethodGet, client.internal.Endpoint(), nextLink)
+	}
+	if err != nil {
+		return nil, err
+	}
+	if firstPage {
+		reqQP := req.Raw().URL.Query()
+		reqQP.Set("api-version", version20260729Preview)
+		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+		req.Raw().Header["Accept"] = []string{"application/json"}
+	}
+	return req, nil
+}
+
+// listHandleResponse handles the List response.
+func (client *GlobalRulestackClient) listHandleResponse(resp *http.Response, successCodes ...int) (GlobalRulestackClientListResponse, error) {
+	result := GlobalRulestackClientListResponse{}
+	if !runtime.HasStatusCode(resp, successCodes...) {
+		return result, runtime.NewResponseError(resp)
+	}
+	if err := runtime.UnmarshalAsJSON(resp, &result.GlobalRulestackResourceListResult); err != nil {
+		return GlobalRulestackClientListResponse{}, err
+	}
+	return result, nil
+}
+
 // Revert - Revert rulestack configuration
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - globalRulestackName - GlobalRulestack resource name
@@ -763,7 +774,8 @@ func (client *GlobalRulestackClient) Revert(ctx context.Context, globalRulestack
 		return GlobalRulestackClientRevertResponse{}, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusNoContent) {
-		return GlobalRulestackClientRevertResponse{}, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return GlobalRulestackClientRevertResponse{}, err
 	}
 	return GlobalRulestackClientRevertResponse{}, nil
 }
@@ -780,7 +792,7 @@ func (client *GlobalRulestackClient) revertCreateRequest(ctx context.Context, gl
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -804,7 +816,8 @@ func (client *GlobalRulestackClient) Update(ctx context.Context, globalRulestack
 	if err != nil {
 		return GlobalRulestackClientUpdateResponse{}, err
 	}
-	return client.updateHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.updateHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // updateCreateRequest creates the Update request.
@@ -819,7 +832,7 @@ func (client *GlobalRulestackClient) updateCreateRequest(ctx context.Context, gl
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

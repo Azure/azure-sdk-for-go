@@ -11,7 +11,49 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountPurge.json
+func ExampleSoftDeletedDatabaseAccountsClient_BeginPurge() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSoftDeletedDatabaseAccountsClient().BeginPurge(ctx, "rg1", "West US", "softdeleted-cosmosdb-1", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountRestore.json
+func ExampleSoftDeletedDatabaseAccountsClient_BeginRestore() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSoftDeletedDatabaseAccountsClient().BeginRestore(ctx, "rg2", "West US", "softdeleted-cosmosdb-2", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountGet.json
 func ExampleSoftDeletedDatabaseAccountsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -46,7 +88,7 @@ func ExampleSoftDeletedDatabaseAccountsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountListByLocation.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountListByLocation.json
 func ExampleSoftDeletedDatabaseAccountsClient_ListByLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -98,7 +140,7 @@ func ExampleSoftDeletedDatabaseAccountsClient_ListByLocation() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountListByResourceGroupAndLocation.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBSoftDeletedDatabaseAccountListByResourceGroupAndLocation.json
 func ExampleSoftDeletedDatabaseAccountsClient_ListByResourceGroupAndLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -148,46 +190,4 @@ func ExampleSoftDeletedDatabaseAccountsClient_ListByResourceGroupAndLocation() {
 	// 		},
 	// 	},
 	// }
-}
-
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountPurge.json
-func ExampleSoftDeletedDatabaseAccountsClient_BeginPurge() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewSoftDeletedDatabaseAccountsClient().BeginPurge(ctx, "rg1", "West US", "softdeleted-cosmosdb-1", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-04-01-preview/CosmosDBSoftDeletedDatabaseAccountRestore.json
-func ExampleSoftDeletedDatabaseAccountsClient_BeginRestore() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewSoftDeletedDatabaseAccountsClient().BeginRestore(ctx, "rg2", "West US", "softdeleted-cosmosdb-2", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
 }

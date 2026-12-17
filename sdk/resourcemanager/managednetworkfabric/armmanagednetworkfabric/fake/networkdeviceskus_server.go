@@ -12,7 +12,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/managednetworkfabric/armmanagednetworkfabric/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/managednetworkfabric/armmanagednetworkfabric/v3"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -52,7 +52,7 @@ func (n *NetworkDeviceSKUsServerTransport) Do(req *http.Request) (*http.Response
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return n.dispatchToMethodFake(req, method)
@@ -63,8 +63,8 @@ func (n *NetworkDeviceSKUsServerTransport) dispatchToMethodFake(req *http.Reques
 	go func() {
 		var intercepted bool
 		var res result
-		if networkDeviceSkUsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = networkDeviceSkUsServerTransportInterceptor.Do(req)
+		if networkDeviceSKUsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = networkDeviceSKUsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -151,7 +151,7 @@ func (n *NetworkDeviceSKUsServerTransport) dispatchNewListBySubscriptionPager(re
 }
 
 // set this to conditionally intercept incoming requests to NetworkDeviceSKUsServerTransport
-var networkDeviceSkUsServerTransportInterceptor interface {
+var networkDeviceSKUsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

@@ -12,29 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/SyncGroupCancelSync.json
-func ExampleSyncGroupsClient_CancelSync() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewSyncGroupsClient().CancelSync(ctx, "syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.SyncGroupsClientCancelSyncResponse{
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/SyncGroupCreate.json
+// Generated from example definition: 2026-11-01-preview/SyncGroupCreate.json
 func ExampleSyncGroupsClient_BeginCreateOrUpdate_createASyncGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -83,7 +61,7 @@ func ExampleSyncGroupsClient_BeginCreateOrUpdate_createASyncGroup() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/SyncGroupCreateWithIdentity.json
+// Generated from example definition: 2026-11-01-preview/SyncGroupCreateWithIdentity.json
 func ExampleSyncGroupsClient_BeginCreateOrUpdate_createASyncGroupWithUserAssignedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -144,7 +122,7 @@ func ExampleSyncGroupsClient_BeginCreateOrUpdate_createASyncGroupWithUserAssigne
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/SyncGroupUpdate.json
+// Generated from example definition: 2026-11-01-preview/SyncGroupUpdate.json
 func ExampleSyncGroupsClient_BeginCreateOrUpdate_updateASyncGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -193,7 +171,7 @@ func ExampleSyncGroupsClient_BeginCreateOrUpdate_updateASyncGroup() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/SyncGroupDelete.json
+// Generated from example definition: 2026-11-01-preview/SyncGroupDelete.json
 func ExampleSyncGroupsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -219,291 +197,7 @@ func ExampleSyncGroupsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/SyncGroupGet.json
-func ExampleSyncGroupsClient_Get_getASyncGroup() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewSyncGroupsClient().Get(ctx, "syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.SyncGroupsClientGetResponse{
-	// 	SyncGroup: armsql.SyncGroup{
-	// 		Name: to.Ptr("syncgroupcrud-3187"),
-	// 		Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328/syncGroups/syncgroupcrud-3187"),
-	// 		Properties: &armsql.SyncGroupProperties{
-	// 			ConflictResolutionPolicy: to.Ptr(armsql.SyncConflictResolutionPolicyHubWin),
-	// 			HubDatabaseUserName: to.Ptr("hubUser"),
-	// 			Interval: to.Ptr[int32](-1),
-	// 			LastSyncTime: to.Ptr(time.Date(1, time.January, 1, 8, 0, 0, 0, time.UTC)),
-	// 			PrivateEndpointName: to.Ptr("PE_67FDBBD6-B2D8-4014-9CC6-C68ABBCFD481_syncgroupcrud-3187"),
-	// 			SyncDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
-	// 			SyncState: to.Ptr(armsql.SyncGroupStateNotReady),
-	// 			UsePrivateLinkConnection: to.Ptr(true),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/SyncGroupGetWithIdentity.json
-func ExampleSyncGroupsClient_Get_getASyncGroupWithUserAssignedIdentity() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewSyncGroupsClient().Get(ctx, "syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.SyncGroupsClientGetResponse{
-	// 	SyncGroup: armsql.SyncGroup{
-	// 		Identity: &armsql.DataSyncParticipantIdentity{
-	// 			Type: to.Ptr(armsql.DataSyncParticipantIdentityTypeUserAssigned),
-	// 			UserAssignedIdentities: map[string]*armsql.DataSyncParticipantUserAssignedIdentity{
-	// 				"/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/test-umi": &armsql.DataSyncParticipantUserAssignedIdentity{
-	// 					ClientID: to.Ptr("0c29d9b7-0ae2-4014-96ea-faf8e0cf2bc7"),
-	// 					PrincipalID: to.Ptr("0c29d9b7-0ae2-4014-96ea-faf8e0cf2bc7"),
-	// 				},
-	// 			},
-	// 		},
-	// 		Properties: &armsql.SyncGroupProperties{
-	// 			Interval: to.Ptr[int32](-1),
-	// 			LastSyncTime: to.Ptr(time.Date(1, time.January, 1, 8, 0, 0, 0, time.UTC)),
-	// 			ConflictResolutionPolicy: to.Ptr(armsql.SyncConflictResolutionPolicyHubWin),
-	// 			SyncDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
-	// 			SyncState: to.Ptr(armsql.SyncGroupStateNotReady),
-	// 			UsePrivateLinkConnection: to.Ptr(true),
-	// 			PrivateEndpointName: to.Ptr("PE_67FDBBD6-B2D8-4014-9CC6-C68ABBCFD481_syncgroupcrud-3187"),
-	// 		},
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328/syncGroups/syncgroupcrud-3187"),
-	// 		Name: to.Ptr("syncgroupcrud-3187"),
-	// 		Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/SyncGroupListByDatabase.json
-func ExampleSyncGroupsClient_NewListByDatabasePager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewSyncGroupsClient().NewListByDatabasePager("syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armsql.SyncGroupsClientListByDatabaseResponse{
-		// 	SyncGroupListResult: armsql.SyncGroupListResult{
-		// 		Value: []*armsql.SyncGroup{
-		// 			{
-		// 				Name: to.Ptr("syncgroupcrud-3187"),
-		// 				Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
-		// 				ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328/syncGroups/syncgroupcrud-3187"),
-		// 				Properties: &armsql.SyncGroupProperties{
-		// 					ConflictResolutionPolicy: to.Ptr(armsql.SyncConflictResolutionPolicyHubWin),
-		// 					HubDatabaseUserName: to.Ptr("hubUser"),
-		// 					Interval: to.Ptr[int32](-1),
-		// 					LastSyncTime: to.Ptr(time.Date(1, time.January, 1, 8, 0, 0, 0, time.UTC)),
-		// 					PrivateEndpointName: to.Ptr("PE_67FDBBD6-B2D8-4014-9CC6-C68ABBCFD481_syncgroupcrud-3187"),
-		// 					SyncDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
-		// 					SyncState: to.Ptr(armsql.SyncGroupStateNotReady),
-		// 					UsePrivateLinkConnection: to.Ptr(true),
-		// 				},
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("syncgroupcrud-5374"),
-		// 				Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
-		// 				ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328/syncGroups/syncgroupcrud-5374"),
-		// 				Properties: &armsql.SyncGroupProperties{
-		// 					ConflictResolutionPolicy: to.Ptr(armsql.SyncConflictResolutionPolicyHubWin),
-		// 					HubDatabaseUserName: to.Ptr("hubUser"),
-		// 					Interval: to.Ptr[int32](-1),
-		// 					LastSyncTime: to.Ptr(time.Date(1, time.January, 1, 8, 0, 0, 0, time.UTC)),
-		// 					PrivateEndpointName: to.Ptr("PE_67FDBBD6-B2D8-4014-9CC6-C68ABBCFD481_syncgroupcrud-5374"),
-		// 					SyncDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
-		// 					SyncState: to.Ptr(armsql.SyncGroupStateNotReady),
-		// 					UsePrivateLinkConnection: to.Ptr(true),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-08-01-preview/SyncGroupGetHubSchema.json
-func ExampleSyncGroupsClient_NewListHubSchemasPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewSyncGroupsClient().NewListHubSchemasPager("syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armsql.SyncGroupsClientListHubSchemasResponse{
-		// 	SyncFullSchemaPropertiesListResult: armsql.SyncFullSchemaPropertiesListResult{
-		// 		Value: []*armsql.SyncFullSchemaProperties{
-		// 			{
-		// 				LastUpdateTime: to.Ptr(time.Date(2017, time.May, 30, 7, 16, 8, 210000000, time.UTC)),
-		// 				Tables: []*armsql.SyncFullSchemaTable{
-		// 					{
-		// 						Name: to.Ptr("dbo.myTable"),
-		// 						Columns: []*armsql.SyncFullSchemaTableColumn{
-		// 							{
-		// 								Name: to.Ptr("intField"),
-		// 								DataSize: to.Ptr("4"),
-		// 								DataType: to.Ptr("int"),
-		// 								HasError: to.Ptr(false),
-		// 								IsPrimaryKey: to.Ptr(false),
-		// 								QuotedName: to.Ptr("[intField]"),
-		// 							},
-		// 							{
-		// 								Name: to.Ptr("charField"),
-		// 								DataSize: to.Ptr("100"),
-		// 								DataType: to.Ptr("nvarchar"),
-		// 								HasError: to.Ptr(false),
-		// 								IsPrimaryKey: to.Ptr(false),
-		// 								QuotedName: to.Ptr("[charField]"),
-		// 							},
-		// 						},
-		// 						ErrorID: to.Ptr("Schema_TableHasNoPrimaryKey"),
-		// 						HasError: to.Ptr(true),
-		// 						QuotedName: to.Ptr("[dbo].[myTable]"),
-		// 					},
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-08-01-preview/SyncGroupGetLog.json
-func ExampleSyncGroupsClient_NewListLogsPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewSyncGroupsClient().NewListLogsPager("syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", "2017-01-01T00:00:00", "2017-12-31T00:00:00", armsql.SyncGroupsTypeAll, nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armsql.SyncGroupsClientListLogsResponse{
-		// 	SyncGroupLogListResult: armsql.SyncGroupLogListResult{
-		// 		Value: []*armsql.SyncGroupLogProperties{
-		// 			{
-		// 				Type: to.Ptr(armsql.SyncGroupLogTypeSuccess),
-		// 				OperationStatus: to.Ptr("SchemaRefreshSuccess"),
-		// 				Source: to.Ptr("syncgroupcrud-8475.database.windows.net/hub"),
-		// 				Timestamp: to.Ptr(time.Date(2017, time.May, 30, 7, 16, 8, 250000000, time.UTC)),
-		// 				TracingID: to.Ptr("c0480c8e-6269-424e-9404-b00efce0ebae"),
-		// 				Details: to.Ptr("Schema information obtained successfully."),
-		// 			},
-		// 			{
-		// 				Type: to.Ptr(armsql.SyncGroupLogTypeError),
-		// 				OperationStatus: to.Ptr("SchemaRefreshFailure"),
-		// 				Source: to.Ptr("syncgroupcrud-8475.database.windows.net/member"),
-		// 				Timestamp: to.Ptr(time.Date(2017, time.May, 30, 7, 3, 37, 573333300, time.UTC)),
-		// 				TracingID: to.Ptr("cd3aa28c-0c31-471f-8a77-f1b21c908cbd"),
-		// 				Details: to.Ptr("Getting schema information for the database failed with the exception \"Failed to connect to server .\nInner exception: SqlException Error Code: -2146232060 - SqlError Number:53, Message: A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server) \nInner exception: The network path was not found\n For more information, provide tracing ID ‘cd3aa28c-0c31-471f-8a77-f1b21c908cbd’ to customer support.\""),
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-08-01-preview/SyncGroupGetSyncDatabaseId.json
-func ExampleSyncGroupsClient_NewListSyncDatabaseIDsPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewSyncGroupsClient().NewListSyncDatabaseIDsPager("westus", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armsql.SyncGroupsClientListSyncDatabaseIDsResponse{
-		// 	SyncDatabaseIDListResult: armsql.SyncDatabaseIDListResult{
-		// 		Value: []*armsql.SyncDatabaseIDProperties{
-		// 			{
-		// 				ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-08-01-preview/SyncGroupRefreshHubSchema.json
+// Generated from example definition: 2026-11-01-preview/SyncGroupRefreshHubSchema.json
 func ExampleSyncGroupsClient_BeginRefreshHubSchema() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -529,29 +223,7 @@ func ExampleSyncGroupsClient_BeginRefreshHubSchema() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/SyncGroupTriggerSync.json
-func ExampleSyncGroupsClient_TriggerSync() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewSyncGroupsClient().TriggerSync(ctx, "syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.SyncGroupsClientTriggerSyncResponse{
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/SyncGroupPatch.json
+// Generated from example definition: 2026-11-01-preview/SyncGroupPatch.json
 func ExampleSyncGroupsClient_BeginUpdate_updateASyncGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -601,7 +273,7 @@ func ExampleSyncGroupsClient_BeginUpdate_updateASyncGroup() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/SyncGroupPatchAddAndRemoveIdentity.json
+// Generated from example definition: 2026-11-01-preview/SyncGroupPatchAddAndRemoveIdentity.json
 func ExampleSyncGroupsClient_BeginUpdate_updateASyncGroupWithNewUserAssignedIdentityAndRemoveOlderAssignedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -662,7 +334,7 @@ func ExampleSyncGroupsClient_BeginUpdate_updateASyncGroupWithNewUserAssignedIden
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/SyncGroupPatchWithIdentity.json
+// Generated from example definition: 2026-11-01-preview/SyncGroupPatchWithIdentity.json
 func ExampleSyncGroupsClient_BeginUpdate_updateASyncGroupWithUserAssignedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -721,5 +393,333 @@ func ExampleSyncGroupsClient_BeginUpdate_updateASyncGroupWithUserAssignedIdentit
 	// 		Name: to.Ptr("syncgroup"),
 	// 		Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
 	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/SyncGroupCancelSync.json
+func ExampleSyncGroupsClient_CancelSync() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewSyncGroupsClient().CancelSync(ctx, "syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.SyncGroupsClientCancelSyncResponse{
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/SyncGroupGet.json
+func ExampleSyncGroupsClient_Get_getASyncGroup() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewSyncGroupsClient().Get(ctx, "syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.SyncGroupsClientGetResponse{
+	// 	SyncGroup: armsql.SyncGroup{
+	// 		Name: to.Ptr("syncgroupcrud-3187"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328/syncGroups/syncgroupcrud-3187"),
+	// 		Properties: &armsql.SyncGroupProperties{
+	// 			ConflictResolutionPolicy: to.Ptr(armsql.SyncConflictResolutionPolicyHubWin),
+	// 			HubDatabaseUserName: to.Ptr("hubUser"),
+	// 			Interval: to.Ptr[int32](-1),
+	// 			LastSyncTime: to.Ptr(time.Date(1, time.January, 1, 8, 0, 0, 0, time.UTC)),
+	// 			PrivateEndpointName: to.Ptr("PE_67FDBBD6-B2D8-4014-9CC6-C68ABBCFD481_syncgroupcrud-3187"),
+	// 			SyncDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
+	// 			SyncState: to.Ptr(armsql.SyncGroupStateNotReady),
+	// 			UsePrivateLinkConnection: to.Ptr(true),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/SyncGroupGetWithIdentity.json
+func ExampleSyncGroupsClient_Get_getASyncGroupWithUserAssignedIdentity() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewSyncGroupsClient().Get(ctx, "syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.SyncGroupsClientGetResponse{
+	// 	SyncGroup: armsql.SyncGroup{
+	// 		Identity: &armsql.DataSyncParticipantIdentity{
+	// 			Type: to.Ptr(armsql.DataSyncParticipantIdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armsql.DataSyncParticipantUserAssignedIdentity{
+	// 				"/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/test-umi": &armsql.DataSyncParticipantUserAssignedIdentity{
+	// 					ClientID: to.Ptr("0c29d9b7-0ae2-4014-96ea-faf8e0cf2bc7"),
+	// 					PrincipalID: to.Ptr("0c29d9b7-0ae2-4014-96ea-faf8e0cf2bc7"),
+	// 				},
+	// 			},
+	// 		},
+	// 		Properties: &armsql.SyncGroupProperties{
+	// 			Interval: to.Ptr[int32](-1),
+	// 			LastSyncTime: to.Ptr(time.Date(1, time.January, 1, 8, 0, 0, 0, time.UTC)),
+	// 			ConflictResolutionPolicy: to.Ptr(armsql.SyncConflictResolutionPolicyHubWin),
+	// 			SyncDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
+	// 			SyncState: to.Ptr(armsql.SyncGroupStateNotReady),
+	// 			UsePrivateLinkConnection: to.Ptr(true),
+	// 			PrivateEndpointName: to.Ptr("PE_67FDBBD6-B2D8-4014-9CC6-C68ABBCFD481_syncgroupcrud-3187"),
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328/syncGroups/syncgroupcrud-3187"),
+	// 		Name: to.Ptr("syncgroupcrud-3187"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/SyncGroupListByDatabase.json
+func ExampleSyncGroupsClient_NewListByDatabasePager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewSyncGroupsClient().NewListByDatabasePager("syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armsql.SyncGroupsClientListByDatabaseResponse{
+		// 	SyncGroupListResult: armsql.SyncGroupListResult{
+		// 		Value: []*armsql.SyncGroup{
+		// 			{
+		// 				Name: to.Ptr("syncgroupcrud-3187"),
+		// 				Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
+		// 				ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328/syncGroups/syncgroupcrud-3187"),
+		// 				Properties: &armsql.SyncGroupProperties{
+		// 					ConflictResolutionPolicy: to.Ptr(armsql.SyncConflictResolutionPolicyHubWin),
+		// 					HubDatabaseUserName: to.Ptr("hubUser"),
+		// 					Interval: to.Ptr[int32](-1),
+		// 					LastSyncTime: to.Ptr(time.Date(1, time.January, 1, 8, 0, 0, 0, time.UTC)),
+		// 					PrivateEndpointName: to.Ptr("PE_67FDBBD6-B2D8-4014-9CC6-C68ABBCFD481_syncgroupcrud-3187"),
+		// 					SyncDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
+		// 					SyncState: to.Ptr(armsql.SyncGroupStateNotReady),
+		// 					UsePrivateLinkConnection: to.Ptr(true),
+		// 				},
+		// 			},
+		// 			{
+		// 				Name: to.Ptr("syncgroupcrud-5374"),
+		// 				Type: to.Ptr("Microsoft.Sql/servers/databases/syncGroups"),
+		// 				ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328/syncGroups/syncgroupcrud-5374"),
+		// 				Properties: &armsql.SyncGroupProperties{
+		// 					ConflictResolutionPolicy: to.Ptr(armsql.SyncConflictResolutionPolicyHubWin),
+		// 					HubDatabaseUserName: to.Ptr("hubUser"),
+		// 					Interval: to.Ptr[int32](-1),
+		// 					LastSyncTime: to.Ptr(time.Date(1, time.January, 1, 8, 0, 0, 0, time.UTC)),
+		// 					PrivateEndpointName: to.Ptr("PE_67FDBBD6-B2D8-4014-9CC6-C68ABBCFD481_syncgroupcrud-5374"),
+		// 					SyncDatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
+		// 					SyncState: to.Ptr(armsql.SyncGroupStateNotReady),
+		// 					UsePrivateLinkConnection: to.Ptr(true),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-11-01-preview/SyncGroupGetHubSchema.json
+func ExampleSyncGroupsClient_NewListHubSchemasPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewSyncGroupsClient().NewListHubSchemasPager("syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armsql.SyncGroupsClientListHubSchemasResponse{
+		// 	SyncFullSchemaPropertiesListResult: armsql.SyncFullSchemaPropertiesListResult{
+		// 		Value: []*armsql.SyncFullSchemaProperties{
+		// 			{
+		// 				LastUpdateTime: to.Ptr(time.Date(2017, time.May, 30, 7, 16, 8, 210000000, time.UTC)),
+		// 				Tables: []*armsql.SyncFullSchemaTable{
+		// 					{
+		// 						Name: to.Ptr("dbo.myTable"),
+		// 						Columns: []*armsql.SyncFullSchemaTableColumn{
+		// 							{
+		// 								Name: to.Ptr("intField"),
+		// 								DataSize: to.Ptr("4"),
+		// 								DataType: to.Ptr("int"),
+		// 								HasError: to.Ptr(false),
+		// 								IsPrimaryKey: to.Ptr(false),
+		// 								QuotedName: to.Ptr("[intField]"),
+		// 							},
+		// 							{
+		// 								Name: to.Ptr("charField"),
+		// 								DataSize: to.Ptr("100"),
+		// 								DataType: to.Ptr("nvarchar"),
+		// 								HasError: to.Ptr(false),
+		// 								IsPrimaryKey: to.Ptr(false),
+		// 								QuotedName: to.Ptr("[charField]"),
+		// 							},
+		// 						},
+		// 						ErrorID: to.Ptr("Schema_TableHasNoPrimaryKey"),
+		// 						HasError: to.Ptr(true),
+		// 						QuotedName: to.Ptr("[dbo].[myTable]"),
+		// 					},
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-11-01-preview/SyncGroupGetLog.json
+func ExampleSyncGroupsClient_NewListLogsPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewSyncGroupsClient().NewListLogsPager("syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", "2017-01-01T00:00:00", "2017-12-31T00:00:00", armsql.SyncGroupsTypeAll, nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armsql.SyncGroupsClientListLogsResponse{
+		// 	SyncGroupLogListResult: armsql.SyncGroupLogListResult{
+		// 		Value: []*armsql.SyncGroupLogProperties{
+		// 			{
+		// 				Type: to.Ptr(armsql.SyncGroupLogTypeSuccess),
+		// 				OperationStatus: to.Ptr("SchemaRefreshSuccess"),
+		// 				Source: to.Ptr("syncgroupcrud-8475.database.windows.net/hub"),
+		// 				Timestamp: to.Ptr(time.Date(2017, time.May, 30, 7, 16, 8, 250000000, time.UTC)),
+		// 				TracingID: to.Ptr("c0480c8e-6269-424e-9404-b00efce0ebae"),
+		// 				Details: to.Ptr("Schema information obtained successfully."),
+		// 			},
+		// 			{
+		// 				Type: to.Ptr(armsql.SyncGroupLogTypeError),
+		// 				OperationStatus: to.Ptr("SchemaRefreshFailure"),
+		// 				Source: to.Ptr("syncgroupcrud-8475.database.windows.net/member"),
+		// 				Timestamp: to.Ptr(time.Date(2017, time.May, 30, 7, 3, 37, 573333300, time.UTC)),
+		// 				TracingID: to.Ptr("cd3aa28c-0c31-471f-8a77-f1b21c908cbd"),
+		// 				Details: to.Ptr("Getting schema information for the database failed with the exception \"Failed to connect to server .\nInner exception: SqlException Error Code: -2146232060 - SqlError Number:53, Message: A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server) \nInner exception: The network path was not found\n For more information, provide tracing ID ‘cd3aa28c-0c31-471f-8a77-f1b21c908cbd’ to customer support.\""),
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-11-01-preview/SyncGroupGetSyncDatabaseId.json
+func ExampleSyncGroupsClient_NewListSyncDatabaseIDsPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewSyncGroupsClient().NewListSyncDatabaseIDsPager("westus", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armsql.SyncGroupsClientListSyncDatabaseIDsResponse{
+		// 	SyncDatabaseIDListResult: armsql.SyncDatabaseIDListResult{
+		// 		Value: []*armsql.SyncDatabaseIDProperties{
+		// 			{
+		// 				ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/syncgroupcrud-3521/providers/Microsoft.Sql/servers/syncgroupcrud-8475/databases/syncgroupcrud-4328"),
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-11-01-preview/SyncGroupTriggerSync.json
+func ExampleSyncGroupsClient_TriggerSync() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewSyncGroupsClient().TriggerSync(ctx, "syncgroupcrud-65440", "syncgroupcrud-8475", "syncgroupcrud-4328", "syncgroupcrud-3187", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.SyncGroupsClientTriggerSyncResponse{
 	// }
 }

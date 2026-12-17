@@ -67,13 +67,13 @@ type ConfigurationAssignmentsClientCreateOrUpdateResponse struct {
 // ConfigurationAssignmentsClientDeleteParentResponse contains the response from method ConfigurationAssignmentsClient.DeleteParent.
 type ConfigurationAssignmentsClientDeleteParentResponse struct {
 	// Configuration Assignment
-	ConfigurationAssignment
+	ConfigurationAssignment *ConfigurationAssignment
 }
 
 // ConfigurationAssignmentsClientDeleteResponse contains the response from method ConfigurationAssignmentsClient.Delete.
 type ConfigurationAssignmentsClientDeleteResponse struct {
 	// Configuration Assignment
-	ConfigurationAssignment
+	ConfigurationAssignment *ConfigurationAssignment
 }
 
 // ConfigurationAssignmentsClientGetParentResponse contains the response from method ConfigurationAssignmentsClient.GetParent.
@@ -109,7 +109,7 @@ type ConfigurationAssignmentsForResourceGroupClientCreateOrUpdateResponse struct
 // ConfigurationAssignmentsForResourceGroupClientDeleteResponse contains the response from method ConfigurationAssignmentsForResourceGroupClient.Delete.
 type ConfigurationAssignmentsForResourceGroupClientDeleteResponse struct {
 	// Configuration Assignment
-	ConfigurationAssignment
+	ConfigurationAssignment *ConfigurationAssignment
 }
 
 // ConfigurationAssignmentsForResourceGroupClientGetResponse contains the response from method ConfigurationAssignmentsForResourceGroupClient.Get.
@@ -133,7 +133,7 @@ type ConfigurationAssignmentsForSubscriptionsClientCreateOrUpdateResponse struct
 // ConfigurationAssignmentsForSubscriptionsClientDeleteResponse contains the response from method ConfigurationAssignmentsForSubscriptionsClient.Delete.
 type ConfigurationAssignmentsForSubscriptionsClientDeleteResponse struct {
 	// Configuration Assignment
-	ConfigurationAssignment
+	ConfigurationAssignment *ConfigurationAssignment
 }
 
 // ConfigurationAssignmentsForSubscriptionsClientGetResponse contains the response from method ConfigurationAssignmentsForSubscriptionsClient.Get.
@@ -163,7 +163,7 @@ type ConfigurationsClientCreateOrUpdateResponse struct {
 // ConfigurationsClientDeleteResponse contains the response from method ConfigurationsClient.Delete.
 type ConfigurationsClientDeleteResponse struct {
 	// Maintenance configuration record type
-	Configuration
+	Configuration *Configuration
 }
 
 // ConfigurationsClientGetResponse contains the response from method ConfigurationsClient.Get.

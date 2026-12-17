@@ -93,7 +93,8 @@ generator changelog <package-path>
 1. Determines the package status (new package vs. existing package)
 2. For new packages: generates changelog according to the template
 3. For existing packages: compares current package exports with previous released version and calculates the changelog
-4. Updates the CHANGELOG.md file, replacing existing version entry if it exists (skipped when `--report-file` is provided)
+4. When `testdata/_metadata.json` contains `apiVersions`, includes the package API version(s) at the top of `### Features Added`
+5. Updates the CHANGELOG.md file, replacing existing version entry if it exists (skipped when `--report-file` is provided)
 
 **Examples:**
 

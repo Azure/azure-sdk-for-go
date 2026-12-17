@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/CreateHciEdgeDevice.json
+// Generated from example definition: 2027-01-01/CreateHciEdgeDevice.json
 func ExampleEdgeDevicesClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -165,7 +165,7 @@ func ExampleEdgeDevicesClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DeleteEdgeDevices.json
+// Generated from example definition: 2027-01-01/DeleteEdgeDevices.json
 func ExampleEdgeDevicesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -186,7 +186,7 @@ func ExampleEdgeDevicesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/ValidateEdgeDevices.json
+// Generated from example definition: 2027-01-01/ValidateEdgeDevices.json
 func ExampleEdgeDevicesClient_BeginValidate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -221,7 +221,7 @@ func ExampleEdgeDevicesClient_BeginValidate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/GetEdgeDevices.json
+// Generated from example definition: 2027-01-01/GetEdgeDevices.json
 func ExampleEdgeDevicesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -278,7 +278,7 @@ func ExampleEdgeDevicesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/ListEdgeDevices.json
+// Generated from example definition: 2027-01-01/ListEdgeDevices.json
 func ExampleEdgeDevicesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

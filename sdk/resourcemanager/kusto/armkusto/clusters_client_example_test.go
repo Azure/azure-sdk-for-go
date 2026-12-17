@@ -81,38 +81,8 @@ func ExampleClustersClient_BeginAddLanguageExtensions() {
 	// }
 }
 
-// Generated from example definition: 2025-02-14/KustoClustersCheckNameAvailability.json
-func ExampleClustersClient_CheckNameAvailability() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewClustersClient().CheckNameAvailability(ctx, "westus", armkusto.ClusterCheckNameRequest{
-		Name: to.Ptr("kustoCluster"),
-		Type: to.Ptr("Microsoft.Kusto/clusters"),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientCheckNameAvailabilityResponse{
-	// 	CheckNameResult: armkusto.CheckNameResult{
-	// 		Name: to.Ptr("kuskusprod"),
-	// 		Message: to.Ptr("Name 'kuskusprod' is already taken. Please specify a different name"),
-	// 		NameAvailable: to.Ptr(false),
-	// 	},
-	// }
-}
-
 // Generated from example definition: 2025-02-14/KustoClusterCreateWithCMKFederatedIdentity.json
-func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCmkFederatedIdentity() {
+func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCMKFederatedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -208,7 +178,7 @@ func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCmkFederate
 }
 
 // Generated from example definition: 2025-02-14/KustoClusterCreateWithCMKUserAssignedIdentity.json
-func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCmkUserAssignedIdentity() {
+func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCMKUserAssignedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -497,6 +467,544 @@ func ExampleClustersClient_BeginDiagnoseVirtualNetwork() {
 	// }
 }
 
+// Generated from example definition: 2025-02-14/KustoClusterMigrate.json
+func ExampleClustersClient_BeginMigrate() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginMigrate(ctx, "kustorptest", "kustoCluster1", armkusto.ClusterMigrateRequest{
+		ClusterResourceID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/clusters/kustoCluster2"),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientMigrateResponse{
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClusterRemoveCalloutPolicy.json
+func ExampleClustersClient_BeginRemoveCalloutPolicy() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginRemoveCalloutPolicy(ctx, "kustorptest", "kustoCluster", armkusto.CalloutPolicyToRemove{
+		CalloutID: to.Ptr("*_kusto"),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientRemoveCalloutPolicyResponse{
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClusterRemoveLanguageExtensions.json
+func ExampleClustersClient_BeginRemoveLanguageExtensions() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginRemoveLanguageExtensions(ctx, "kustorptest", "kustoCluster", armkusto.LanguageExtensionsList{
+		Value: []*armkusto.LanguageExtension{
+			{
+				LanguageExtensionName: to.Ptr(armkusto.LanguageExtensionNamePYTHON),
+			},
+			{
+				LanguageExtensionName: to.Ptr(armkusto.LanguageExtensionNameR),
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientRemoveLanguageExtensionsResponse{
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClustersStart.json
+func ExampleClustersClient_BeginStart() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginStart(ctx, "kustorptest", "kustoCluster2", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientStartResponse{
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClustersStop.json
+func ExampleClustersClient_BeginStop() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginStop(ctx, "kustorptest", "kustoCluster2", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientStopResponse{
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClusterUpdateCMKKeyRotation.json
+func ExampleClustersClient_BeginUpdate_kustoClusterUpdateCMKKeyRotation() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustoRgTest", "kustoClusterCMK", armkusto.ClusterUpdate{
+		Location: to.Ptr("westus"),
+		Properties: &armkusto.ClusterProperties{
+			KeyVaultProperties: &armkusto.KeyVaultProperties{
+				KeyVaultURI:  to.Ptr("https://myvault.vault.azure.net"),
+				KeyName:      to.Ptr("myClusterCMKKey"),
+				KeyVersion:   to.Ptr("87654321-4321-4321-4321-210987654321"),
+				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
+			},
+		},
+	}, &armkusto.ClustersClientBeginUpdateOptions{
+		IfMatch: to.Ptr("*")})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientUpdateResponse{
+	// 	Cluster: armkusto.Cluster{
+	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.Kusto/Clusters/kustoClusterCMK"),
+	// 		Name: to.Ptr("kustoClusterCMK"),
+	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
+	// 		Location: to.Ptr("westus"),
+	// 		Properties: &armkusto.ClusterProperties{
+	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
+	// 			EnableDiskEncryption: to.Ptr(false),
+	// 			EnableStreamingIngest: to.Ptr(true),
+	// 			EnablePurge: to.Ptr(true),
+	// 			EnableAutoStop: to.Ptr(true),
+	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
+	// 			KeyVaultProperties: &armkusto.KeyVaultProperties{
+	// 				KeyVaultURI: to.Ptr("https://myvault.vault.azure.net"),
+	// 				KeyName: to.Ptr("myClusterCMKKey"),
+	// 				KeyVersion: to.Ptr("87654321-4321-4321-4321-210987654321"),
+	// 				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
+	// 			},
+	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
+	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
+	// 		},
+	// 		SKU: &armkusto.AzureSKU{
+	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
+	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+	// 			Capacity: to.Ptr[int32](2),
+	// 		},
+	// 		Identity: &armkusto.Identity{
+	// 			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": &armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 					ClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
+	// 					PrincipalID: to.Ptr("66666666-7777-8888-9999-000000000000"),
+	// 				},
+	// 			},
+	// 		},
+	// 		Etag: to.Ptr("abcd1234"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClusterUpdateDisableCMK.json
+func ExampleClustersClient_BeginUpdate_kustoClusterUpdateDisableCMK() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustoRgTest", "kustoClusterCMK", armkusto.ClusterUpdate{
+		Location: to.Ptr("westus"),
+		Properties: &armkusto.ClusterProperties{
+			KeyVaultProperties: &armkusto.KeyVaultProperties{},
+		},
+	}, &armkusto.ClustersClientBeginUpdateOptions{
+		IfMatch: to.Ptr("*")})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientUpdateResponse{
+	// 	Cluster: armkusto.Cluster{
+	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.Kusto/Clusters/kustoClusterCMK"),
+	// 		Name: to.Ptr("kustoClusterCMK"),
+	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
+	// 		Location: to.Ptr("westus"),
+	// 		Properties: &armkusto.ClusterProperties{
+	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
+	// 			EnableDiskEncryption: to.Ptr(false),
+	// 			EnableStreamingIngest: to.Ptr(true),
+	// 			EnablePurge: to.Ptr(true),
+	// 			EnableAutoStop: to.Ptr(true),
+	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
+	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
+	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
+	// 		},
+	// 		SKU: &armkusto.AzureSKU{
+	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
+	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+	// 			Capacity: to.Ptr[int32](2),
+	// 		},
+	// 		Identity: &armkusto.Identity{
+	// 			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": &armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 					ClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
+	// 					PrincipalID: to.Ptr("66666666-7777-8888-9999-000000000000"),
+	// 				},
+	// 			},
+	// 		},
+	// 		Etag: to.Ptr("abcd1234"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClusterUpdateEnableCMK.json
+func ExampleClustersClient_BeginUpdate_kustoClusterUpdateEnableCMK() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustoRgTest", "kustoCluster", armkusto.ClusterUpdate{
+		Location: to.Ptr("westus"),
+		Identity: &armkusto.Identity{
+			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
+			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": {},
+			},
+		},
+		Properties: &armkusto.ClusterProperties{
+			KeyVaultProperties: &armkusto.KeyVaultProperties{
+				KeyVaultURI:  to.Ptr("https://myvault.vault.azure.net"),
+				KeyName:      to.Ptr("myClusterCMKKey"),
+				KeyVersion:   to.Ptr("12345678-1234-1234-1234-123456789098"),
+				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
+			},
+		},
+	}, &armkusto.ClustersClientBeginUpdateOptions{
+		IfMatch: to.Ptr("*")})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientUpdateResponse{
+	// 	Cluster: armkusto.Cluster{
+	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.Kusto/Clusters/kustoCluster"),
+	// 		Name: to.Ptr("kustoCluster"),
+	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
+	// 		Location: to.Ptr("westus"),
+	// 		Properties: &armkusto.ClusterProperties{
+	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
+	// 			EnableDiskEncryption: to.Ptr(false),
+	// 			EnableStreamingIngest: to.Ptr(true),
+	// 			EnablePurge: to.Ptr(true),
+	// 			EnableAutoStop: to.Ptr(true),
+	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
+	// 			KeyVaultProperties: &armkusto.KeyVaultProperties{
+	// 				KeyVaultURI: to.Ptr("https://myvault.vault.azure.net"),
+	// 				KeyName: to.Ptr("myClusterCMKKey"),
+	// 				KeyVersion: to.Ptr("12345678-1234-1234-1234-123456789098"),
+	// 				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
+	// 			},
+	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
+	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
+	// 		},
+	// 		SKU: &armkusto.AzureSKU{
+	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
+	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+	// 			Capacity: to.Ptr[int32](2),
+	// 		},
+	// 		Identity: &armkusto.Identity{
+	// 			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": &armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 					ClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
+	// 					PrincipalID: to.Ptr("66666666-7777-8888-9999-000000000000"),
+	// 				},
+	// 			},
+	// 		},
+	// 		Etag: to.Ptr("abcd1234"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClusterUpdateWithCMKFederatedIdentity.json
+func ExampleClustersClient_BeginUpdate_kustoClusterUpdateWithCMKFederatedIdentity() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustoRgTest", "kustoCluster2", armkusto.ClusterUpdate{
+		Location: to.Ptr("westus"),
+		Identity: &armkusto.Identity{
+			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
+			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": {},
+			},
+		},
+		Properties: &armkusto.ClusterProperties{
+			EnableStreamingIngest: to.Ptr(true),
+			EnablePurge:           to.Ptr(true),
+			EnableAutoStop:        to.Ptr(true),
+			PublicIPType:          to.Ptr(armkusto.PublicIPTypeIPv4),
+			KeyVaultProperties: &armkusto.KeyVaultProperties{
+				KeyVaultURI:               to.Ptr("https://myvault.vault.azure.net"),
+				KeyName:                   to.Ptr("myClusterCMKKey"),
+				KeyVersion:                to.Ptr("12345678-1234-1234-1234-123456789098"),
+				UserIdentity:              to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
+				FederatedIdentityClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
+			},
+			EngineType:                    to.Ptr(armkusto.EngineTypeV3),
+			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
+		},
+	}, &armkusto.ClustersClientBeginUpdateOptions{
+		IfMatch: to.Ptr("*")})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientUpdateResponse{
+	// 	Cluster: armkusto.Cluster{
+	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.Kusto/Clusters/kustoCluster2"),
+	// 		Name: to.Ptr("kustoCluster2"),
+	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
+	// 		Location: to.Ptr("westus"),
+	// 		Properties: &armkusto.ClusterProperties{
+	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
+	// 			EnableDiskEncryption: to.Ptr(false),
+	// 			EnableStreamingIngest: to.Ptr(true),
+	// 			EnablePurge: to.Ptr(true),
+	// 			EnableAutoStop: to.Ptr(true),
+	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
+	// 			KeyVaultProperties: &armkusto.KeyVaultProperties{
+	// 				KeyVaultURI: to.Ptr("https://myvault.vault.azure.net"),
+	// 				KeyName: to.Ptr("myClusterCMKKey"),
+	// 				KeyVersion: to.Ptr("12345678-1234-1234-1234-123456789098"),
+	// 				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
+	// 				FederatedIdentityClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
+	// 			},
+	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
+	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
+	// 		},
+	// 		SKU: &armkusto.AzureSKU{
+	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
+	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+	// 			Capacity: to.Ptr[int32](2),
+	// 		},
+	// 		Identity: &armkusto.Identity{
+	// 			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": &armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClustersUpdate.json
+func ExampleClustersClient_BeginUpdate_kustoClustersUpdate() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustorptest", "kustoCluster2", armkusto.ClusterUpdate{
+		Location: to.Ptr("westus"),
+	}, &armkusto.ClustersClientBeginUpdateOptions{
+		IfMatch: to.Ptr("*")})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientUpdateResponse{
+	// 	Cluster: armkusto.Cluster{
+	// 		Name: to.Ptr("kustoCluster2"),
+	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
+	// 		Etag: to.Ptr("abcd123"),
+	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/kustoCluster2"),
+	// 		Identity: &armkusto.Identity{
+	// 			Type: to.Ptr(armkusto.IdentityTypeSystemAssigned),
+	// 			PrincipalID: to.Ptr("faabad1f-4876-463c-af9d-6ba2d2d2394c"),
+	// 			TenantID: to.Ptr("b932977f-6277-4ab7-a2cd-5bd21f07aaf4"),
+	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
+	// 			},
+	// 		},
+	// 		Location: to.Ptr("westus"),
+	// 		Properties: &armkusto.ClusterProperties{
+	// 			EnableAutoStop: to.Ptr(true),
+	// 			EnableDiskEncryption: to.Ptr(false),
+	// 			EnablePurge: to.Ptr(true),
+	// 			EnableStreamingIngest: to.Ptr(true),
+	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
+	// 			KeyVaultProperties: &armkusto.KeyVaultProperties{
+	// 				KeyName: to.Ptr("keyName"),
+	// 				KeyVaultURI: to.Ptr("https://dummy.keyvault.com"),
+	// 				KeyVersion: to.Ptr("keyVersion"),
+	// 			},
+	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
+	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
+	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
+	// 		},
+	// 		SKU: &armkusto.AzureSKU{
+	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
+	// 			Capacity: to.Ptr[int32](2),
+	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2025-02-14/KustoClustersCheckNameAvailability.json
+func ExampleClustersClient_CheckNameAvailability() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewClustersClient().CheckNameAvailability(ctx, "westus", armkusto.ClusterCheckNameRequest{
+		Name: to.Ptr("kustoCluster"),
+		Type: to.Ptr("Microsoft.Kusto/clusters"),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armkusto.ClustersClientCheckNameAvailabilityResponse{
+	// 	CheckNameResult: armkusto.CheckNameResult{
+	// 		Name: to.Ptr("kuskusprod"),
+	// 		Message: to.Ptr("Name 'kuskusprod' is already taken. Please specify a different name"),
+	// 		NameAvailable: to.Ptr(false),
+	// 	},
+	// }
+}
+
 // Generated from example definition: 2025-02-14/KustoClustersGet.json
 func ExampleClustersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
@@ -591,129 +1099,6 @@ func ExampleClustersClient_Get() {
 	// 		},
 	// 	},
 	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClustersList.json
-func ExampleClustersClient_NewListPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewClustersClient().NewListPager(nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armkusto.ClustersClientListResponse{
-		// 	ClusterListResult: armkusto.ClusterListResult{
-		// 		Value: []*armkusto.Cluster{
-		// 			{
-		// 				Name: to.Ptr("kustoCluster"),
-		// 				Type: to.Ptr("Microsoft.Kusto/Clusters"),
-		// 				Etag: to.Ptr("abcd123"),
-		// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/kustoCluster"),
-		// 				Location: to.Ptr("westus"),
-		// 				Properties: &armkusto.ClusterProperties{
-		// 					AllowedFqdnList: []*string{
-		// 						to.Ptr("my-stroage.blob.core.windows.net"),
-		// 					},
-		// 					AllowedIPRangeList: []*string{
-		// 					},
-		// 					CalloutPolicies: []*armkusto.CalloutPolicy{
-		// 						{
-		// 							CalloutID: to.Ptr("*_kusto"),
-		// 							CalloutType: to.Ptr(armkusto.CalloutTypeKusto),
-		// 							CalloutURIRegex: to.Ptr("*"),
-		// 							OutboundAccess: to.Ptr(armkusto.OutboundAccessAllow),
-		// 						},
-		// 					},
-		// 					EnableAutoStop: to.Ptr(true),
-		// 					EnableDiskEncryption: to.Ptr(false),
-		// 					EnableStreamingIngest: to.Ptr(true),
-		// 					EngineType: to.Ptr(armkusto.EngineTypeV3),
-		// 					KeyVaultProperties: &armkusto.KeyVaultProperties{
-		// 						KeyName: to.Ptr("keyName"),
-		// 						KeyVaultURI: to.Ptr("https://dummy.keyvault.com"),
-		// 						KeyVersion: to.Ptr("keyVersion"),
-		// 					},
-		// 					MigrationCluster: &armkusto.MigrationClusterProperties{
-		// 						DataIngestionURI: to.Ptr("https://ingest-kustocluster2.westus.kusto.windows.net"),
-		// 						ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/kustoCluster2"),
-		// 						Role: to.Ptr(armkusto.MigrationClusterRoleDestination),
-		// 						URI: to.Ptr("https://kustocluster2.westus.kusto.windows.net"),
-		// 					},
-		// 					PrivateEndpointConnections: []*armkusto.PrivateEndpointConnection{
-		// 						{
-		// 							Name: to.Ptr("privateEndpointTest"),
-		// 							Type: to.Ptr("Microsoft.Kusto/Clusters/PrivateEndpointConnections"),
-		// 							ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/kustoCluster/privateEndpointConnections/privateEndpointTest"),
-		// 							Properties: &armkusto.PrivateEndpointConnectionProperties{
-		// 								GroupID: to.Ptr("cluster"),
-		// 								PrivateEndpoint: &armkusto.PrivateEndpointProperty{
-		// 									ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/rg1Network/providers/Microsoft.Network/privateEndpoints/privateEndpointName"),
-		// 								},
-		// 								PrivateLinkServiceConnectionState: &armkusto.PrivateLinkServiceConnectionStateProperty{
-		// 									Description: to.Ptr("Auto-approved"),
-		// 									ActionsRequired: to.Ptr("None"),
-		// 									Status: to.Ptr("Approved"),
-		// 								},
-		// 								ProvisioningState: to.Ptr("Succeeded"),
-		// 							},
-		// 						},
-		// 					},
-		// 					ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
-		// 					PublicIPType: to.Ptr(armkusto.PublicIPTypeDualStack),
-		// 					PublicNetworkAccess: to.Ptr(armkusto.PublicNetworkAccessEnabled),
-		// 					RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagEnabled),
-		// 					ZoneStatus: to.Ptr(armkusto.ZoneStatusNonZonal),
-		// 				},
-		// 				SKU: &armkusto.AzureSKU{
-		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
-		// 					Capacity: to.Ptr[int32](2),
-		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-		// 				},
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("KustoClusterRPTest3"),
-		// 				Type: to.Ptr("Microsoft.Kusto/Clusters"),
-		// 				Etag: to.Ptr("abcd123"),
-		// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/KustoClusterRPTest3"),
-		// 				Location: to.Ptr("westus"),
-		// 				Properties: &armkusto.ClusterProperties{
-		// 					AllowedIPRangeList: []*string{
-		// 						to.Ptr("0.0.0.0/0"),
-		// 					},
-		// 					EnableDiskEncryption: to.Ptr(true),
-		// 					EnableStreamingIngest: to.Ptr(true),
-		// 					EngineType: to.Ptr(armkusto.EngineTypeV2),
-		// 					PrivateEndpointConnections: []*armkusto.PrivateEndpointConnection{
-		// 					},
-		// 					ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
-		// 					PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
-		// 					PublicNetworkAccess: to.Ptr(armkusto.PublicNetworkAccessEnabled),
-		// 					RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
-		// 				},
-		// 				SKU: &armkusto.AzureSKU{
-		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
-		// 					Capacity: to.Ptr[int32](2),
-		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
 }
 
 // Generated from example definition: 2025-02-14/KustoClustersListByResourceGroup.json
@@ -844,69 +1229,6 @@ func ExampleClustersClient_NewListCalloutPoliciesPager() {
 	}
 }
 
-// Generated from example definition: 2025-02-14/KustoClusterListFollowerDatabases.json
-func ExampleClustersClient_NewListFollowerDatabasesPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewClustersClient().NewListFollowerDatabasesPager("kustorptest", "kustoCluster", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armkusto.ClustersClientListFollowerDatabasesResponse{
-		// 	FollowerDatabaseListResult: armkusto.FollowerDatabaseListResult{
-		// 		Value: []*armkusto.FollowerDatabaseDefinition{
-		// 			{
-		// 				AttachedDatabaseConfigurationName: to.Ptr("attachedDbConfiguration"),
-		// 				ClusterResourceID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/clusters/follower1"),
-		// 				DatabaseName: to.Ptr("*"),
-		// 				DatabaseShareOrigin: to.Ptr(armkusto.DatabaseShareOriginDataShare),
-		// 			},
-		// 			{
-		// 				AttachedDatabaseConfigurationName: to.Ptr("attachedDbConfiguration2"),
-		// 				ClusterResourceID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/clusters/follower4"),
-		// 				DatabaseName: to.Ptr("db1"),
-		// 				DatabaseShareOrigin: to.Ptr(armkusto.DatabaseShareOriginDirect),
-		// 				TableLevelSharingProperties: &armkusto.TableLevelSharingProperties{
-		// 					ExternalTablesToExclude: []*string{
-		// 						to.Ptr("ExternalTable2"),
-		// 					},
-		// 					ExternalTablesToInclude: []*string{
-		// 						to.Ptr("ExternalTable1"),
-		// 					},
-		// 					MaterializedViewsToExclude: []*string{
-		// 						to.Ptr("MaterializedViewTable2"),
-		// 					},
-		// 					MaterializedViewsToInclude: []*string{
-		// 						to.Ptr("MaterializedViewTable1"),
-		// 					},
-		// 					TablesToExclude: []*string{
-		// 						to.Ptr("Table2"),
-		// 					},
-		// 					TablesToInclude: []*string{
-		// 						to.Ptr("Table1"),
-		// 					},
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
 // Generated from example definition: 2025-02-14/KustoClusterListFollowerDatabasesGet.json
 func ExampleClustersClient_NewListFollowerDatabasesGetPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
@@ -965,6 +1287,69 @@ func ExampleClustersClient_NewListFollowerDatabasesGetPager() {
 		// 						TablesToInclude: []*string{
 		// 							to.Ptr("Table1"),
 		// 						},
+		// 					},
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2025-02-14/KustoClusterListFollowerDatabases.json
+func ExampleClustersClient_NewListFollowerDatabasesPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewClustersClient().NewListFollowerDatabasesPager("kustorptest", "kustoCluster", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armkusto.ClustersClientListFollowerDatabasesResponse{
+		// 	FollowerDatabaseListResult: armkusto.FollowerDatabaseListResult{
+		// 		Value: []*armkusto.FollowerDatabaseDefinition{
+		// 			{
+		// 				AttachedDatabaseConfigurationName: to.Ptr("attachedDbConfiguration"),
+		// 				ClusterResourceID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/clusters/follower1"),
+		// 				DatabaseName: to.Ptr("*"),
+		// 				DatabaseShareOrigin: to.Ptr(armkusto.DatabaseShareOriginDataShare),
+		// 			},
+		// 			{
+		// 				AttachedDatabaseConfigurationName: to.Ptr("attachedDbConfiguration2"),
+		// 				ClusterResourceID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/clusters/follower4"),
+		// 				DatabaseName: to.Ptr("db1"),
+		// 				DatabaseShareOrigin: to.Ptr(armkusto.DatabaseShareOriginDirect),
+		// 				TableLevelSharingProperties: &armkusto.TableLevelSharingProperties{
+		// 					ExternalTablesToExclude: []*string{
+		// 						to.Ptr("ExternalTable2"),
+		// 					},
+		// 					ExternalTablesToInclude: []*string{
+		// 						to.Ptr("ExternalTable1"),
+		// 					},
+		// 					MaterializedViewsToExclude: []*string{
+		// 						to.Ptr("MaterializedViewTable2"),
+		// 					},
+		// 					MaterializedViewsToInclude: []*string{
+		// 						to.Ptr("MaterializedViewTable1"),
+		// 					},
+		// 					TablesToExclude: []*string{
+		// 						to.Ptr("Table2"),
+		// 					},
+		// 					TablesToInclude: []*string{
+		// 						to.Ptr("Table1"),
 		// 					},
 		// 				},
 		// 			},
@@ -1230,6 +1615,212 @@ func ExampleClustersClient_NewListOutboundNetworkDependenciesEndpointsPager() {
 	}
 }
 
+// Generated from example definition: 2025-02-14/KustoClustersList.json
+func ExampleClustersClient_NewListPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewClustersClient().NewListPager(nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armkusto.ClustersClientListResponse{
+		// 	ClusterListResult: armkusto.ClusterListResult{
+		// 		Value: []*armkusto.Cluster{
+		// 			{
+		// 				Name: to.Ptr("kustoCluster"),
+		// 				Type: to.Ptr("Microsoft.Kusto/Clusters"),
+		// 				Etag: to.Ptr("abcd123"),
+		// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/kustoCluster"),
+		// 				Location: to.Ptr("westus"),
+		// 				Properties: &armkusto.ClusterProperties{
+		// 					AllowedFqdnList: []*string{
+		// 						to.Ptr("my-stroage.blob.core.windows.net"),
+		// 					},
+		// 					AllowedIPRangeList: []*string{
+		// 					},
+		// 					CalloutPolicies: []*armkusto.CalloutPolicy{
+		// 						{
+		// 							CalloutID: to.Ptr("*_kusto"),
+		// 							CalloutType: to.Ptr(armkusto.CalloutTypeKusto),
+		// 							CalloutURIRegex: to.Ptr("*"),
+		// 							OutboundAccess: to.Ptr(armkusto.OutboundAccessAllow),
+		// 						},
+		// 					},
+		// 					EnableAutoStop: to.Ptr(true),
+		// 					EnableDiskEncryption: to.Ptr(false),
+		// 					EnableStreamingIngest: to.Ptr(true),
+		// 					EngineType: to.Ptr(armkusto.EngineTypeV3),
+		// 					KeyVaultProperties: &armkusto.KeyVaultProperties{
+		// 						KeyName: to.Ptr("keyName"),
+		// 						KeyVaultURI: to.Ptr("https://dummy.keyvault.com"),
+		// 						KeyVersion: to.Ptr("keyVersion"),
+		// 					},
+		// 					MigrationCluster: &armkusto.MigrationClusterProperties{
+		// 						DataIngestionURI: to.Ptr("https://ingest-kustocluster2.westus.kusto.windows.net"),
+		// 						ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/kustoCluster2"),
+		// 						Role: to.Ptr(armkusto.MigrationClusterRoleDestination),
+		// 						URI: to.Ptr("https://kustocluster2.westus.kusto.windows.net"),
+		// 					},
+		// 					PrivateEndpointConnections: []*armkusto.PrivateEndpointConnection{
+		// 						{
+		// 							Name: to.Ptr("privateEndpointTest"),
+		// 							Type: to.Ptr("Microsoft.Kusto/Clusters/PrivateEndpointConnections"),
+		// 							ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/kustoCluster/privateEndpointConnections/privateEndpointTest"),
+		// 							Properties: &armkusto.PrivateEndpointConnectionProperties{
+		// 								GroupID: to.Ptr("cluster"),
+		// 								PrivateEndpoint: &armkusto.PrivateEndpointProperty{
+		// 									ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/rg1Network/providers/Microsoft.Network/privateEndpoints/privateEndpointName"),
+		// 								},
+		// 								PrivateLinkServiceConnectionState: &armkusto.PrivateLinkServiceConnectionStateProperty{
+		// 									Description: to.Ptr("Auto-approved"),
+		// 									ActionsRequired: to.Ptr("None"),
+		// 									Status: to.Ptr("Approved"),
+		// 								},
+		// 								ProvisioningState: to.Ptr("Succeeded"),
+		// 							},
+		// 						},
+		// 					},
+		// 					ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
+		// 					PublicIPType: to.Ptr(armkusto.PublicIPTypeDualStack),
+		// 					PublicNetworkAccess: to.Ptr(armkusto.PublicNetworkAccessEnabled),
+		// 					RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagEnabled),
+		// 					ZoneStatus: to.Ptr(armkusto.ZoneStatusNonZonal),
+		// 				},
+		// 				SKU: &armkusto.AzureSKU{
+		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
+		// 					Capacity: to.Ptr[int32](2),
+		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+		// 				},
+		// 			},
+		// 			{
+		// 				Name: to.Ptr("KustoClusterRPTest3"),
+		// 				Type: to.Ptr("Microsoft.Kusto/Clusters"),
+		// 				Etag: to.Ptr("abcd123"),
+		// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/KustoClusterRPTest3"),
+		// 				Location: to.Ptr("westus"),
+		// 				Properties: &armkusto.ClusterProperties{
+		// 					AllowedIPRangeList: []*string{
+		// 						to.Ptr("0.0.0.0/0"),
+		// 					},
+		// 					EnableDiskEncryption: to.Ptr(true),
+		// 					EnableStreamingIngest: to.Ptr(true),
+		// 					EngineType: to.Ptr(armkusto.EngineTypeV2),
+		// 					PrivateEndpointConnections: []*armkusto.PrivateEndpointConnection{
+		// 					},
+		// 					ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
+		// 					PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
+		// 					PublicNetworkAccess: to.Ptr(armkusto.PublicNetworkAccessEnabled),
+		// 					RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
+		// 				},
+		// 				SKU: &armkusto.AzureSKU{
+		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
+		// 					Capacity: to.Ptr[int32](2),
+		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2025-02-14/KustoClustersListResourceSkus.json
+func ExampleClustersClient_NewListSKUsByResourcePager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewClustersClient().NewListSKUsByResourcePager("kustorptest", "kustoCluster", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armkusto.ClustersClientListSKUsByResourceResponse{
+		// 	ListResourceSKUsResult: armkusto.ListResourceSKUsResult{
+		// 		Value: []*armkusto.AzureResourceSKU{
+		// 			{
+		// 				Capacity: &armkusto.AzureCapacity{
+		// 					Default: to.Ptr[int32](2),
+		// 					Maximum: to.Ptr[int32](100),
+		// 					Minimum: to.Ptr[int32](2),
+		// 					ScaleType: to.Ptr(armkusto.AzureScaleTypeAutomatic),
+		// 				},
+		// 				ResourceType: to.Ptr("clusters"),
+		// 				SKU: &armkusto.AzureSKU{
+		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL8SV3),
+		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+		// 				},
+		// 			},
+		// 			{
+		// 				Capacity: &armkusto.AzureCapacity{
+		// 					Default: to.Ptr[int32](2),
+		// 					Maximum: to.Ptr[int32](100),
+		// 					Minimum: to.Ptr[int32](2),
+		// 					ScaleType: to.Ptr(armkusto.AzureScaleTypeAutomatic),
+		// 				},
+		// 				ResourceType: to.Ptr("clusters"),
+		// 				SKU: &armkusto.AzureSKU{
+		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL8AsV3),
+		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+		// 				},
+		// 			},
+		// 			{
+		// 				Capacity: &armkusto.AzureCapacity{
+		// 					Default: to.Ptr[int32](2),
+		// 					Maximum: to.Ptr[int32](100),
+		// 					Minimum: to.Ptr[int32](2),
+		// 					ScaleType: to.Ptr(armkusto.AzureScaleTypeAutomatic),
+		// 				},
+		// 				ResourceType: to.Ptr("clusters"),
+		// 				SKU: &armkusto.AzureSKU{
+		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
+		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+		// 				},
+		// 			},
+		// 			{
+		// 				Capacity: &armkusto.AzureCapacity{
+		// 					Default: to.Ptr[int32](2),
+		// 					Maximum: to.Ptr[int32](100),
+		// 					Minimum: to.Ptr[int32](2),
+		// 					ScaleType: to.Ptr(armkusto.AzureScaleTypeAutomatic),
+		// 				},
+		// 				ResourceType: to.Ptr("clusters"),
+		// 				SKU: &armkusto.AzureSKU{
+		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL16SV3),
+		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
 // Generated from example definition: 2025-02-14/KustoClustersListSkus.json
 func ExampleClustersClient_NewListSKUsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
@@ -1351,595 +1942,4 @@ func ExampleClustersClient_NewListSKUsPager() {
 		// 	},
 		// }
 	}
-}
-
-// Generated from example definition: 2025-02-14/KustoClustersListResourceSkus.json
-func ExampleClustersClient_NewListSKUsByResourcePager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewClustersClient().NewListSKUsByResourcePager("kustorptest", "kustoCluster", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armkusto.ClustersClientListSKUsByResourceResponse{
-		// 	ListResourceSKUsResult: armkusto.ListResourceSKUsResult{
-		// 		Value: []*armkusto.AzureResourceSKU{
-		// 			{
-		// 				Capacity: &armkusto.AzureCapacity{
-		// 					Default: to.Ptr[int32](2),
-		// 					Maximum: to.Ptr[int32](100),
-		// 					Minimum: to.Ptr[int32](2),
-		// 					ScaleType: to.Ptr(armkusto.AzureScaleTypeAutomatic),
-		// 				},
-		// 				ResourceType: to.Ptr("clusters"),
-		// 				SKU: &armkusto.AzureSKU{
-		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL8SV3),
-		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-		// 				},
-		// 			},
-		// 			{
-		// 				Capacity: &armkusto.AzureCapacity{
-		// 					Default: to.Ptr[int32](2),
-		// 					Maximum: to.Ptr[int32](100),
-		// 					Minimum: to.Ptr[int32](2),
-		// 					ScaleType: to.Ptr(armkusto.AzureScaleTypeAutomatic),
-		// 				},
-		// 				ResourceType: to.Ptr("clusters"),
-		// 				SKU: &armkusto.AzureSKU{
-		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL8AsV3),
-		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-		// 				},
-		// 			},
-		// 			{
-		// 				Capacity: &armkusto.AzureCapacity{
-		// 					Default: to.Ptr[int32](2),
-		// 					Maximum: to.Ptr[int32](100),
-		// 					Minimum: to.Ptr[int32](2),
-		// 					ScaleType: to.Ptr(armkusto.AzureScaleTypeAutomatic),
-		// 				},
-		// 				ResourceType: to.Ptr("clusters"),
-		// 				SKU: &armkusto.AzureSKU{
-		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
-		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-		// 				},
-		// 			},
-		// 			{
-		// 				Capacity: &armkusto.AzureCapacity{
-		// 					Default: to.Ptr[int32](2),
-		// 					Maximum: to.Ptr[int32](100),
-		// 					Minimum: to.Ptr[int32](2),
-		// 					ScaleType: to.Ptr(armkusto.AzureScaleTypeAutomatic),
-		// 				},
-		// 				ResourceType: to.Ptr("clusters"),
-		// 				SKU: &armkusto.AzureSKU{
-		// 					Name: to.Ptr(armkusto.AzureSKUNameStandardL16SV3),
-		// 					Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2025-02-14/KustoClusterMigrate.json
-func ExampleClustersClient_BeginMigrate() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginMigrate(ctx, "kustorptest", "kustoCluster1", armkusto.ClusterMigrateRequest{
-		ClusterResourceID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/clusters/kustoCluster2"),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientMigrateResponse{
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClusterRemoveCalloutPolicy.json
-func ExampleClustersClient_BeginRemoveCalloutPolicy() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginRemoveCalloutPolicy(ctx, "kustorptest", "kustoCluster", armkusto.CalloutPolicyToRemove{
-		CalloutID: to.Ptr("*_kusto"),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientRemoveCalloutPolicyResponse{
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClusterRemoveLanguageExtensions.json
-func ExampleClustersClient_BeginRemoveLanguageExtensions() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginRemoveLanguageExtensions(ctx, "kustorptest", "kustoCluster", armkusto.LanguageExtensionsList{
-		Value: []*armkusto.LanguageExtension{
-			{
-				LanguageExtensionName: to.Ptr(armkusto.LanguageExtensionNamePYTHON),
-			},
-			{
-				LanguageExtensionName: to.Ptr(armkusto.LanguageExtensionNameR),
-			},
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientRemoveLanguageExtensionsResponse{
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClustersStart.json
-func ExampleClustersClient_BeginStart() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginStart(ctx, "kustorptest", "kustoCluster2", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientStartResponse{
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClustersStop.json
-func ExampleClustersClient_BeginStop() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginStop(ctx, "kustorptest", "kustoCluster2", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientStopResponse{
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClusterUpdateCMKKeyRotation.json
-func ExampleClustersClient_BeginUpdate_kustoClusterUpdateCmkKeyRotation() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustoRgTest", "kustoClusterCMK", armkusto.ClusterUpdate{
-		Location: to.Ptr("westus"),
-		Properties: &armkusto.ClusterProperties{
-			KeyVaultProperties: &armkusto.KeyVaultProperties{
-				KeyVaultURI:  to.Ptr("https://myvault.vault.azure.net"),
-				KeyName:      to.Ptr("myClusterCMKKey"),
-				KeyVersion:   to.Ptr("87654321-4321-4321-4321-210987654321"),
-				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
-			},
-		},
-	}, &armkusto.ClustersClientBeginUpdateOptions{
-		IfMatch: to.Ptr("*")})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientUpdateResponse{
-	// 	Cluster: armkusto.Cluster{
-	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.Kusto/Clusters/kustoClusterCMK"),
-	// 		Name: to.Ptr("kustoClusterCMK"),
-	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
-	// 		Location: to.Ptr("westus"),
-	// 		Properties: &armkusto.ClusterProperties{
-	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
-	// 			EnableDiskEncryption: to.Ptr(false),
-	// 			EnableStreamingIngest: to.Ptr(true),
-	// 			EnablePurge: to.Ptr(true),
-	// 			EnableAutoStop: to.Ptr(true),
-	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
-	// 			KeyVaultProperties: &armkusto.KeyVaultProperties{
-	// 				KeyVaultURI: to.Ptr("https://myvault.vault.azure.net"),
-	// 				KeyName: to.Ptr("myClusterCMKKey"),
-	// 				KeyVersion: to.Ptr("87654321-4321-4321-4321-210987654321"),
-	// 				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
-	// 			},
-	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
-	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
-	// 		},
-	// 		SKU: &armkusto.AzureSKU{
-	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
-	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-	// 			Capacity: to.Ptr[int32](2),
-	// 		},
-	// 		Identity: &armkusto.Identity{
-	// 			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
-	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": &armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 					ClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
-	// 					PrincipalID: to.Ptr("66666666-7777-8888-9999-000000000000"),
-	// 				},
-	// 			},
-	// 		},
-	// 		Etag: to.Ptr("abcd1234"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClusterUpdateDisableCMK.json
-func ExampleClustersClient_BeginUpdate_kustoClusterUpdateDisableCmk() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustoRgTest", "kustoClusterCMK", armkusto.ClusterUpdate{
-		Location: to.Ptr("westus"),
-		Properties: &armkusto.ClusterProperties{
-			KeyVaultProperties: &armkusto.KeyVaultProperties{},
-		},
-	}, &armkusto.ClustersClientBeginUpdateOptions{
-		IfMatch: to.Ptr("*")})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientUpdateResponse{
-	// 	Cluster: armkusto.Cluster{
-	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.Kusto/Clusters/kustoClusterCMK"),
-	// 		Name: to.Ptr("kustoClusterCMK"),
-	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
-	// 		Location: to.Ptr("westus"),
-	// 		Properties: &armkusto.ClusterProperties{
-	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
-	// 			EnableDiskEncryption: to.Ptr(false),
-	// 			EnableStreamingIngest: to.Ptr(true),
-	// 			EnablePurge: to.Ptr(true),
-	// 			EnableAutoStop: to.Ptr(true),
-	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
-	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
-	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
-	// 		},
-	// 		SKU: &armkusto.AzureSKU{
-	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
-	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-	// 			Capacity: to.Ptr[int32](2),
-	// 		},
-	// 		Identity: &armkusto.Identity{
-	// 			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
-	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": &armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 					ClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
-	// 					PrincipalID: to.Ptr("66666666-7777-8888-9999-000000000000"),
-	// 				},
-	// 			},
-	// 		},
-	// 		Etag: to.Ptr("abcd1234"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClusterUpdateEnableCMK.json
-func ExampleClustersClient_BeginUpdate_kustoClusterUpdateEnableCmk() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustoRgTest", "kustoCluster", armkusto.ClusterUpdate{
-		Location: to.Ptr("westus"),
-		Identity: &armkusto.Identity{
-			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
-			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": {},
-			},
-		},
-		Properties: &armkusto.ClusterProperties{
-			KeyVaultProperties: &armkusto.KeyVaultProperties{
-				KeyVaultURI:  to.Ptr("https://myvault.vault.azure.net"),
-				KeyName:      to.Ptr("myClusterCMKKey"),
-				KeyVersion:   to.Ptr("12345678-1234-1234-1234-123456789098"),
-				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
-			},
-		},
-	}, &armkusto.ClustersClientBeginUpdateOptions{
-		IfMatch: to.Ptr("*")})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientUpdateResponse{
-	// 	Cluster: armkusto.Cluster{
-	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.Kusto/Clusters/kustoCluster"),
-	// 		Name: to.Ptr("kustoCluster"),
-	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
-	// 		Location: to.Ptr("westus"),
-	// 		Properties: &armkusto.ClusterProperties{
-	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
-	// 			EnableDiskEncryption: to.Ptr(false),
-	// 			EnableStreamingIngest: to.Ptr(true),
-	// 			EnablePurge: to.Ptr(true),
-	// 			EnableAutoStop: to.Ptr(true),
-	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
-	// 			KeyVaultProperties: &armkusto.KeyVaultProperties{
-	// 				KeyVaultURI: to.Ptr("https://myvault.vault.azure.net"),
-	// 				KeyName: to.Ptr("myClusterCMKKey"),
-	// 				KeyVersion: to.Ptr("12345678-1234-1234-1234-123456789098"),
-	// 				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
-	// 			},
-	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
-	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
-	// 		},
-	// 		SKU: &armkusto.AzureSKU{
-	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
-	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-	// 			Capacity: to.Ptr[int32](2),
-	// 		},
-	// 		Identity: &armkusto.Identity{
-	// 			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
-	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": &armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 					ClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
-	// 					PrincipalID: to.Ptr("66666666-7777-8888-9999-000000000000"),
-	// 				},
-	// 			},
-	// 		},
-	// 		Etag: to.Ptr("abcd1234"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClusterUpdateWithCMKFederatedIdentity.json
-func ExampleClustersClient_BeginUpdate_kustoClusterUpdateWithCmkFederatedIdentity() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustoRgTest", "kustoCluster2", armkusto.ClusterUpdate{
-		Location: to.Ptr("westus"),
-		Identity: &armkusto.Identity{
-			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
-			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": {},
-			},
-		},
-		Properties: &armkusto.ClusterProperties{
-			EnableStreamingIngest: to.Ptr(true),
-			EnablePurge:           to.Ptr(true),
-			EnableAutoStop:        to.Ptr(true),
-			PublicIPType:          to.Ptr(armkusto.PublicIPTypeIPv4),
-			KeyVaultProperties: &armkusto.KeyVaultProperties{
-				KeyVaultURI:               to.Ptr("https://myvault.vault.azure.net"),
-				KeyName:                   to.Ptr("myClusterCMKKey"),
-				KeyVersion:                to.Ptr("12345678-1234-1234-1234-123456789098"),
-				UserIdentity:              to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
-				FederatedIdentityClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
-			},
-			EngineType:                    to.Ptr(armkusto.EngineTypeV3),
-			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
-		},
-	}, &armkusto.ClustersClientBeginUpdateOptions{
-		IfMatch: to.Ptr("*")})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientUpdateResponse{
-	// 	Cluster: armkusto.Cluster{
-	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.Kusto/Clusters/kustoCluster2"),
-	// 		Name: to.Ptr("kustoCluster2"),
-	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
-	// 		Location: to.Ptr("westus"),
-	// 		Properties: &armkusto.ClusterProperties{
-	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
-	// 			EnableDiskEncryption: to.Ptr(false),
-	// 			EnableStreamingIngest: to.Ptr(true),
-	// 			EnablePurge: to.Ptr(true),
-	// 			EnableAutoStop: to.Ptr(true),
-	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
-	// 			KeyVaultProperties: &armkusto.KeyVaultProperties{
-	// 				KeyVaultURI: to.Ptr("https://myvault.vault.azure.net"),
-	// 				KeyName: to.Ptr("myClusterCMKKey"),
-	// 				KeyVersion: to.Ptr("12345678-1234-1234-1234-123456789098"),
-	// 				UserIdentity: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity"),
-	// 				FederatedIdentityClientID: to.Ptr("11111111-2222-3333-4444-555555555555"),
-	// 			},
-	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
-	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
-	// 		},
-	// 		SKU: &armkusto.AzureSKU{
-	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
-	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-	// 			Capacity: to.Ptr[int32](2),
-	// 		},
-	// 		Identity: &armkusto.Identity{
-	// 			Type: to.Ptr(armkusto.IdentityTypeUserAssigned),
-	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 				"/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustoRgTest/providers/Microsoft.ManagedIdentity/userAssignedIdentities/kustoClusterIdentity": &armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 				},
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-02-14/KustoClustersUpdate.json
-func ExampleClustersClient_BeginUpdate_kustoClustersUpdate() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armkusto.NewClientFactory("12345678-1234-1234-1234-123456789098", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewClustersClient().BeginUpdate(ctx, "kustorptest", "kustoCluster2", armkusto.ClusterUpdate{
-		Location: to.Ptr("westus"),
-	}, &armkusto.ClustersClientBeginUpdateOptions{
-		IfMatch: to.Ptr("*")})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armkusto.ClustersClientUpdateResponse{
-	// 	Cluster: armkusto.Cluster{
-	// 		Name: to.Ptr("kustoCluster2"),
-	// 		Type: to.Ptr("Microsoft.Kusto/Clusters"),
-	// 		Etag: to.Ptr("abcd123"),
-	// 		ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789098/resourceGroups/kustorptest/providers/Microsoft.Kusto/Clusters/kustoCluster2"),
-	// 		Identity: &armkusto.Identity{
-	// 			Type: to.Ptr(armkusto.IdentityTypeSystemAssigned),
-	// 			PrincipalID: to.Ptr("faabad1f-4876-463c-af9d-6ba2d2d2394c"),
-	// 			TenantID: to.Ptr("b932977f-6277-4ab7-a2cd-5bd21f07aaf4"),
-	// 			UserAssignedIdentities: map[string]*armkusto.ComponentsSgqdofSchemasIdentityPropertiesUserassignedidentitiesAdditionalproperties{
-	// 			},
-	// 		},
-	// 		Location: to.Ptr("westus"),
-	// 		Properties: &armkusto.ClusterProperties{
-	// 			EnableAutoStop: to.Ptr(true),
-	// 			EnableDiskEncryption: to.Ptr(false),
-	// 			EnablePurge: to.Ptr(true),
-	// 			EnableStreamingIngest: to.Ptr(true),
-	// 			EngineType: to.Ptr(armkusto.EngineTypeV3),
-	// 			KeyVaultProperties: &armkusto.KeyVaultProperties{
-	// 				KeyName: to.Ptr("keyName"),
-	// 				KeyVaultURI: to.Ptr("https://dummy.keyvault.com"),
-	// 				KeyVersion: to.Ptr("keyVersion"),
-	// 			},
-	// 			ProvisioningState: to.Ptr(armkusto.ProvisioningStateSucceeded),
-	// 			PublicIPType: to.Ptr(armkusto.PublicIPTypeIPv4),
-	// 			RestrictOutboundNetworkAccess: to.Ptr(armkusto.ClusterNetworkAccessFlagDisabled),
-	// 		},
-	// 		SKU: &armkusto.AzureSKU{
-	// 			Name: to.Ptr(armkusto.AzureSKUNameStandardL16AsV3),
-	// 			Capacity: to.Ptr[int32](2),
-	// 			Tier: to.Ptr(armkusto.AzureSKUTierStandard),
-	// 		},
-	// 	},
-	// }
 }

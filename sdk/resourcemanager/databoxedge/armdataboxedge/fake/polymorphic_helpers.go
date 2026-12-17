@@ -17,6 +17,9 @@ func unmarshalAddonClassification(rawMsg json.RawMessage) (armdataboxedge.AddonC
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armdataboxedge.AddonClassification
 	switch m["kind"] {
 	case string(armdataboxedge.AddonTypeArcForKubernetes):
@@ -39,6 +42,9 @@ func unmarshalRoleClassification(rawMsg json.RawMessage) (armdataboxedge.RoleCla
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armdataboxedge.RoleClassification
 	switch m["kind"] {
@@ -66,6 +72,9 @@ func unmarshalTriggerClassification(rawMsg json.RawMessage) (armdataboxedge.Trig
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armdataboxedge.TriggerClassification
 	switch m["kind"] {

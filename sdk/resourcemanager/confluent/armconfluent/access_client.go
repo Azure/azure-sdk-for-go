@@ -19,7 +19,7 @@ import (
 // AccessClient contains the methods for the Access group.
 // Don't use this type directly, use NewAccessClient() instead.
 //
-// Generated from API version 2026-06-02-preview
+// Generated from API version 2026-10-21-preview
 type AccessClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -65,7 +65,8 @@ func (client *AccessClient) CreateRoleBinding(ctx context.Context, resourceGroup
 	if err != nil {
 		return AccessClientCreateRoleBindingResponse{}, err
 	}
-	return client.createRoleBindingHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.createRoleBindingHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // createRoleBindingCreateRequest creates the CreateRoleBinding request.
@@ -88,7 +89,7 @@ func (client *AccessClient) createRoleBindingCreateRequest(ctx context.Context, 
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -132,7 +133,8 @@ func (client *AccessClient) DeleteRoleBinding(ctx context.Context, resourceGroup
 		return AccessClientDeleteRoleBindingResponse{}, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusNoContent) {
-		return AccessClientDeleteRoleBindingResponse{}, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return AccessClientDeleteRoleBindingResponse{}, err
 	}
 	return AccessClientDeleteRoleBindingResponse{}, nil
 }
@@ -161,7 +163,7 @@ func (client *AccessClient) deleteRoleBindingCreateRequest(ctx context.Context, 
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -186,7 +188,8 @@ func (client *AccessClient) InviteUser(ctx context.Context, resourceGroupName st
 	if err != nil {
 		return AccessClientInviteUserResponse{}, err
 	}
-	return client.inviteUserHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.inviteUserHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // inviteUserCreateRequest creates the InviteUser request.
@@ -209,7 +212,7 @@ func (client *AccessClient) inviteUserCreateRequest(ctx context.Context, resourc
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -251,7 +254,8 @@ func (client *AccessClient) ListClusters(ctx context.Context, resourceGroupName 
 	if err != nil {
 		return AccessClientListClustersResponse{}, err
 	}
-	return client.listClustersHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listClustersHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listClustersCreateRequest creates the ListClusters request.
@@ -274,7 +278,7 @@ func (client *AccessClient) listClustersCreateRequest(ctx context.Context, resou
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -316,7 +320,8 @@ func (client *AccessClient) ListEnvironments(ctx context.Context, resourceGroupN
 	if err != nil {
 		return AccessClientListEnvironmentsResponse{}, err
 	}
-	return client.listEnvironmentsHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listEnvironmentsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listEnvironmentsCreateRequest creates the ListEnvironments request.
@@ -339,7 +344,7 @@ func (client *AccessClient) listEnvironmentsCreateRequest(ctx context.Context, r
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -381,7 +386,8 @@ func (client *AccessClient) ListInvitations(ctx context.Context, resourceGroupNa
 	if err != nil {
 		return AccessClientListInvitationsResponse{}, err
 	}
-	return client.listInvitationsHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listInvitationsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listInvitationsCreateRequest creates the ListInvitations request.
@@ -404,7 +410,7 @@ func (client *AccessClient) listInvitationsCreateRequest(ctx context.Context, re
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -447,7 +453,8 @@ func (client *AccessClient) ListRoleBindingNameList(ctx context.Context, resourc
 	if err != nil {
 		return AccessClientListRoleBindingNameListResponse{}, err
 	}
-	return client.listRoleBindingNameListHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listRoleBindingNameListHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listRoleBindingNameListCreateRequest creates the ListRoleBindingNameList request.
@@ -470,7 +477,7 @@ func (client *AccessClient) listRoleBindingNameListCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -512,7 +519,8 @@ func (client *AccessClient) ListRoleBindings(ctx context.Context, resourceGroupN
 	if err != nil {
 		return AccessClientListRoleBindingsResponse{}, err
 	}
-	return client.listRoleBindingsHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listRoleBindingsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listRoleBindingsCreateRequest creates the ListRoleBindings request.
@@ -535,7 +543,7 @@ func (client *AccessClient) listRoleBindingsCreateRequest(ctx context.Context, r
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -578,7 +586,8 @@ func (client *AccessClient) ListServiceAccounts(ctx context.Context, resourceGro
 	if err != nil {
 		return AccessClientListServiceAccountsResponse{}, err
 	}
-	return client.listServiceAccountsHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listServiceAccountsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listServiceAccountsCreateRequest creates the ListServiceAccounts request.
@@ -601,7 +610,7 @@ func (client *AccessClient) listServiceAccountsCreateRequest(ctx context.Context
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -643,7 +652,8 @@ func (client *AccessClient) ListUsers(ctx context.Context, resourceGroupName str
 	if err != nil {
 		return AccessClientListUsersResponse{}, err
 	}
-	return client.listUsersHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listUsersHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listUsersCreateRequest creates the ListUsers request.
@@ -666,7 +676,7 @@ func (client *AccessClient) listUsersCreateRequest(ctx context.Context, resource
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

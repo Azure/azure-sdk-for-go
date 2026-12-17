@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-07-01/ClusterMetricsConfigurations_Create.json
+// Generated from example definition: 2026-08-01-preview/ClusterMetricsConfigurations_Create.json
 func ExampleMetricsConfigurationsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -91,7 +91,7 @@ func ExampleMetricsConfigurationsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-07-01/ClusterMetricsConfigurations_Delete.json
+// Generated from example definition: 2026-08-01-preview/ClusterMetricsConfigurations_Delete.json
 func ExampleMetricsConfigurationsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -112,133 +112,7 @@ func ExampleMetricsConfigurationsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-07-01/ClusterMetricsConfigurations_Get.json
-func ExampleMetricsConfigurationsClient_Get() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armnetworkcloud.NewClientFactory("123e4567-e89b-12d3-a456-426655440000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewMetricsConfigurationsClient().Get(ctx, "resourceGroupName", "clusterName", "default", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armnetworkcloud.MetricsConfigurationsClientGetResponse{
-	// 	ClusterMetricsConfiguration: armnetworkcloud.ClusterMetricsConfiguration{
-	// 		ExtendedLocation: &armnetworkcloud.ExtendedLocation{
-	// 			Name: to.Ptr("/subscriptions/123e4567-e89b-12d3-a456-426655440000/resourceGroups/resourceGroupName/providers/Microsoft.ExtendedLocation/customLocations/clusterExtendedLocationName"),
-	// 			Type: to.Ptr("CustomLocation"),
-	// 		},
-	// 		ID: to.Ptr("/subscriptions/123e4567-e89b-12d3-a456-426655440000/resourceGroups/resourceGroupName/providers/Microsoft.NetworkCloud/clusters/clusterName/metricsConfigurations/default"),
-	// 		Location: to.Ptr("location"),
-	// 		Name: to.Ptr("default"),
-	// 		Properties: &armnetworkcloud.ClusterMetricsConfigurationProperties{
-	// 			CollectionInterval: to.Ptr[int64](15),
-	// 			DetailedStatus: to.Ptr(armnetworkcloud.ClusterMetricsConfigurationDetailedStatusApplied),
-	// 			DetailedStatusMessage: to.Ptr("Metrics configuration has been successfully applied to all resources."),
-	// 			DisabledMetrics: []*string{
-	// 				to.Ptr("metric3"),
-	// 				to.Ptr("metric4"),
-	// 			},
-	// 			EnabledMetrics: []*string{
-	// 				to.Ptr("metric1"),
-	// 				to.Ptr("metric2"),
-	// 			},
-	// 			ProvisioningState: to.Ptr(armnetworkcloud.ClusterMetricsConfigurationProvisioningStateSucceeded),
-	// 		},
-	// 		SystemData: &armnetworkcloud.SystemData{
-	// 			CreatedAt: to.Ptr(time.Date(2021, time.January, 22, 13, 27, 3, 8000000, time.UTC)),
-	// 			CreatedBy: to.Ptr("identityA"),
-	// 			CreatedByType: to.Ptr(armnetworkcloud.CreatedByTypeApplication),
-	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.January, 22, 13, 29, 3, 1000000, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("identityB"),
-	// 			LastModifiedByType: to.Ptr(armnetworkcloud.CreatedByTypeUser),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 			"key1": to.Ptr("myvalue1"),
-	// 			"key2": to.Ptr("myvalue2"),
-	// 		},
-	// 		Type: to.Ptr("Microsoft.NetworkCloud/clusters/metricsConfigurations"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-07-01/ClusterMetricsConfigurations_ListByCluster.json
-func ExampleMetricsConfigurationsClient_NewListByClusterPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armnetworkcloud.NewClientFactory("123e4567-e89b-12d3-a456-426655440000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewMetricsConfigurationsClient().NewListByClusterPager("resourceGroupName", "clusterName", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armnetworkcloud.MetricsConfigurationsClientListByClusterResponse{
-		// 	ClusterMetricsConfigurationList: armnetworkcloud.ClusterMetricsConfigurationList{
-		// 		NextLink: to.Ptr("https://fully.qualified.hyperlink"),
-		// 		Value: []*armnetworkcloud.ClusterMetricsConfiguration{
-		// 			{
-		// 				ExtendedLocation: &armnetworkcloud.ExtendedLocation{
-		// 					Name: to.Ptr("/subscriptions/123e4567-e89b-12d3-a456-426655440000/resourceGroups/resourceGroupName/providers/Microsoft.ExtendedLocation/customLocations/clusterExtendedLocationName"),
-		// 					Type: to.Ptr("CustomLocation"),
-		// 				},
-		// 				ID: to.Ptr("/subscriptions/123e4567-e89b-12d3-a456-426655440000/resourceGroups/resourceGroupName/providers/Microsoft.NetworkCloud/clusters/clusterName/metricsConfigurations/default"),
-		// 				Location: to.Ptr("location"),
-		// 				Name: to.Ptr("default"),
-		// 				Properties: &armnetworkcloud.ClusterMetricsConfigurationProperties{
-		// 					CollectionInterval: to.Ptr[int64](15),
-		// 					DetailedStatus: to.Ptr(armnetworkcloud.ClusterMetricsConfigurationDetailedStatusApplied),
-		// 					DetailedStatusMessage: to.Ptr("Metrics configuration has been successfully applied to all resources."),
-		// 					DisabledMetrics: []*string{
-		// 						to.Ptr("metric3"),
-		// 						to.Ptr("metric4"),
-		// 					},
-		// 					EnabledMetrics: []*string{
-		// 						to.Ptr("metric1"),
-		// 						to.Ptr("metric2"),
-		// 					},
-		// 					ProvisioningState: to.Ptr(armnetworkcloud.ClusterMetricsConfigurationProvisioningStateSucceeded),
-		// 				},
-		// 				SystemData: &armnetworkcloud.SystemData{
-		// 					CreatedAt: to.Ptr(time.Date(2021, time.January, 22, 13, 27, 3, 8000000, time.UTC)),
-		// 					CreatedBy: to.Ptr("identityA"),
-		// 					CreatedByType: to.Ptr(armnetworkcloud.CreatedByTypeApplication),
-		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.January, 22, 13, 29, 3, 1000000, time.UTC)),
-		// 					LastModifiedBy: to.Ptr("identityB"),
-		// 					LastModifiedByType: to.Ptr(armnetworkcloud.CreatedByTypeUser),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 					"key1": to.Ptr("myvalue1"),
-		// 					"key2": to.Ptr("myvalue2"),
-		// 				},
-		// 				Type: to.Ptr("Microsoft.NetworkCloud/clusters/metricsConfigurations"),
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-07-01/ClusterMetricsConfigurations_Patch.json
+// Generated from example definition: 2026-08-01-preview/ClusterMetricsConfigurations_Patch.json
 func ExampleMetricsConfigurationsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -310,4 +184,130 @@ func ExampleMetricsConfigurationsClient_BeginUpdate() {
 	// 		Type: to.Ptr("Microsoft.NetworkCloud/clusters/metricsConfigurations"),
 	// 	},
 	// }
+}
+
+// Generated from example definition: 2026-08-01-preview/ClusterMetricsConfigurations_Get.json
+func ExampleMetricsConfigurationsClient_Get() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armnetworkcloud.NewClientFactory("123e4567-e89b-12d3-a456-426655440000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewMetricsConfigurationsClient().Get(ctx, "resourceGroupName", "clusterName", "default", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armnetworkcloud.MetricsConfigurationsClientGetResponse{
+	// 	ClusterMetricsConfiguration: armnetworkcloud.ClusterMetricsConfiguration{
+	// 		ExtendedLocation: &armnetworkcloud.ExtendedLocation{
+	// 			Name: to.Ptr("/subscriptions/123e4567-e89b-12d3-a456-426655440000/resourceGroups/resourceGroupName/providers/Microsoft.ExtendedLocation/customLocations/clusterExtendedLocationName"),
+	// 			Type: to.Ptr("CustomLocation"),
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/123e4567-e89b-12d3-a456-426655440000/resourceGroups/resourceGroupName/providers/Microsoft.NetworkCloud/clusters/clusterName/metricsConfigurations/default"),
+	// 		Location: to.Ptr("location"),
+	// 		Name: to.Ptr("default"),
+	// 		Properties: &armnetworkcloud.ClusterMetricsConfigurationProperties{
+	// 			CollectionInterval: to.Ptr[int64](15),
+	// 			DetailedStatus: to.Ptr(armnetworkcloud.ClusterMetricsConfigurationDetailedStatusApplied),
+	// 			DetailedStatusMessage: to.Ptr("Metrics configuration has been successfully applied to all resources."),
+	// 			DisabledMetrics: []*string{
+	// 				to.Ptr("metric3"),
+	// 				to.Ptr("metric4"),
+	// 			},
+	// 			EnabledMetrics: []*string{
+	// 				to.Ptr("metric1"),
+	// 				to.Ptr("metric2"),
+	// 			},
+	// 			ProvisioningState: to.Ptr(armnetworkcloud.ClusterMetricsConfigurationProvisioningStateSucceeded),
+	// 		},
+	// 		SystemData: &armnetworkcloud.SystemData{
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.January, 22, 13, 27, 3, 8000000, time.UTC)),
+	// 			CreatedBy: to.Ptr("identityA"),
+	// 			CreatedByType: to.Ptr(armnetworkcloud.CreatedByTypeApplication),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.January, 22, 13, 29, 3, 1000000, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("identityB"),
+	// 			LastModifiedByType: to.Ptr(armnetworkcloud.CreatedByTypeUser),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"key1": to.Ptr("myvalue1"),
+	// 			"key2": to.Ptr("myvalue2"),
+	// 		},
+	// 		Type: to.Ptr("Microsoft.NetworkCloud/clusters/metricsConfigurations"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-08-01-preview/ClusterMetricsConfigurations_ListByCluster.json
+func ExampleMetricsConfigurationsClient_NewListByClusterPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armnetworkcloud.NewClientFactory("123e4567-e89b-12d3-a456-426655440000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewMetricsConfigurationsClient().NewListByClusterPager("resourceGroupName", "clusterName", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armnetworkcloud.MetricsConfigurationsClientListByClusterResponse{
+		// 	ClusterMetricsConfigurationList: armnetworkcloud.ClusterMetricsConfigurationList{
+		// 		NextLink: to.Ptr("https://fully.qualified.hyperlink"),
+		// 		Value: []*armnetworkcloud.ClusterMetricsConfiguration{
+		// 			{
+		// 				ExtendedLocation: &armnetworkcloud.ExtendedLocation{
+		// 					Name: to.Ptr("/subscriptions/123e4567-e89b-12d3-a456-426655440000/resourceGroups/resourceGroupName/providers/Microsoft.ExtendedLocation/customLocations/clusterExtendedLocationName"),
+		// 					Type: to.Ptr("CustomLocation"),
+		// 				},
+		// 				ID: to.Ptr("/subscriptions/123e4567-e89b-12d3-a456-426655440000/resourceGroups/resourceGroupName/providers/Microsoft.NetworkCloud/clusters/clusterName/metricsConfigurations/default"),
+		// 				Location: to.Ptr("location"),
+		// 				Name: to.Ptr("default"),
+		// 				Properties: &armnetworkcloud.ClusterMetricsConfigurationProperties{
+		// 					CollectionInterval: to.Ptr[int64](15),
+		// 					DetailedStatus: to.Ptr(armnetworkcloud.ClusterMetricsConfigurationDetailedStatusApplied),
+		// 					DetailedStatusMessage: to.Ptr("Metrics configuration has been successfully applied to all resources."),
+		// 					DisabledMetrics: []*string{
+		// 						to.Ptr("metric3"),
+		// 						to.Ptr("metric4"),
+		// 					},
+		// 					EnabledMetrics: []*string{
+		// 						to.Ptr("metric1"),
+		// 						to.Ptr("metric2"),
+		// 					},
+		// 					ProvisioningState: to.Ptr(armnetworkcloud.ClusterMetricsConfigurationProvisioningStateSucceeded),
+		// 				},
+		// 				SystemData: &armnetworkcloud.SystemData{
+		// 					CreatedAt: to.Ptr(time.Date(2021, time.January, 22, 13, 27, 3, 8000000, time.UTC)),
+		// 					CreatedBy: to.Ptr("identityA"),
+		// 					CreatedByType: to.Ptr(armnetworkcloud.CreatedByTypeApplication),
+		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.January, 22, 13, 29, 3, 1000000, time.UTC)),
+		// 					LastModifiedBy: to.Ptr("identityB"),
+		// 					LastModifiedByType: to.Ptr(armnetworkcloud.CreatedByTypeUser),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 					"key1": to.Ptr("myvalue1"),
+		// 					"key2": to.Ptr("myvalue2"),
+		// 				},
+		// 				Type: to.Ptr("Microsoft.NetworkCloud/clusters/metricsConfigurations"),
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }

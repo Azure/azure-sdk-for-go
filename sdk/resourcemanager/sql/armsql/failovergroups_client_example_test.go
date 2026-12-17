@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/FailoverGroupCreateOrUpdate.json
+// Generated from example definition: 2026-11-01-preview/FailoverGroupCreateOrUpdate.json
 func ExampleFailoverGroupsClient_BeginCreateOrUpdate_createFailoverGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -86,7 +86,7 @@ func ExampleFailoverGroupsClient_BeginCreateOrUpdate_createFailoverGroup() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/FailoverGroupCreateOrUpdateStandbySecondary.json
+// Generated from example definition: 2026-11-01-preview/FailoverGroupCreateOrUpdateStandbySecondary.json
 func ExampleFailoverGroupsClient_BeginCreateOrUpdate_createFailoverGroupWithStandbySecondaryDatabaseOnPartnerServer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -161,7 +161,7 @@ func ExampleFailoverGroupsClient_BeginCreateOrUpdate_createFailoverGroupWithStan
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/FailoverGroupDelete.json
+// Generated from example definition: 2026-11-01-preview/FailoverGroupDelete.json
 func ExampleFailoverGroupsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -187,7 +187,7 @@ func ExampleFailoverGroupsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/FailoverGroupFailover.json
+// Generated from example definition: 2026-11-01-preview/FailoverGroupFailover.json
 func ExampleFailoverGroupsClient_BeginFailover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -242,7 +242,7 @@ func ExampleFailoverGroupsClient_BeginFailover() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/FailoverGroupForceFailoverAllowDataLoss.json
+// Generated from example definition: 2026-11-01-preview/FailoverGroupForceFailoverAllowDataLoss.json
 func ExampleFailoverGroupsClient_BeginForceFailoverAllowDataLoss() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -297,7 +297,191 @@ func ExampleFailoverGroupsClient_BeginForceFailoverAllowDataLoss() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/FailoverGroupGet.json
+// Generated from example definition: 2026-11-01-preview/FailoverGroupTryPlannedBeforeForcedFailover.json
+func ExampleFailoverGroupsClient_BeginTryPlannedBeforeForcedFailover() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewFailoverGroupsClient().BeginTryPlannedBeforeForcedFailover(ctx, "Default", "failovergroupsecondaryserver", "failovergrouptest3", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.FailoverGroupsClientTryPlannedBeforeForcedFailoverResponse{
+	// 	FailoverGroup: armsql.FailoverGroup{
+	// 		Name: to.Ptr("failovergrouptest3"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/failoverGroups"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupsecondaryserver/failoverGroups/failovergrouptest3"),
+	// 		Location: to.Ptr("Japan West"),
+	// 		Properties: &armsql.FailoverGroupProperties{
+	// 			Databases: []*string{
+	// 				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupsecondaryserver/databases/testdb1"),
+	// 				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupsecondaryserver/databases/testdb2"),
+	// 			},
+	// 			PartnerServers: []*armsql.PartnerInfo{
+	// 				{
+	// 					ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupprimaryserver"),
+	// 					Location: to.Ptr("Japan East"),
+	// 					ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRoleSecondary),
+	// 				},
+	// 			},
+	// 			ReadOnlyEndpoint: &armsql.FailoverGroupReadOnlyEndpoint{
+	// 				FailoverPolicy: to.Ptr(armsql.ReadOnlyEndpointFailoverPolicyDisabled),
+	// 				TargetServer: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupprimaryserver"),
+	// 			},
+	// 			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
+	// 				FailoverPolicy: to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
+	// 				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
+	// 			},
+	// 			ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRolePrimary),
+	// 			ReplicationState: to.Ptr("CATCH_UP"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/FailoverGroupUpdate.json
+func ExampleFailoverGroupsClient_BeginUpdate_updateFailoverGroup() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewFailoverGroupsClient().BeginUpdate(ctx, "Default", "failover-group-primary-server", "failover-group-test-1", armsql.FailoverGroupUpdate{
+		Properties: &armsql.FailoverGroupUpdateProperties{
+			Databases: []*string{
+				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/databases/testdb-1"),
+			},
+			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
+				FailoverPolicy:                         to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
+				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.FailoverGroupsClientUpdateResponse{
+	// 	FailoverGroup: armsql.FailoverGroup{
+	// 		Name: to.Ptr("failover-group-test-3"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/failoverGroups"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/failoverGroups/failover-group-test-3"),
+	// 		Location: to.Ptr("Japan East"),
+	// 		Properties: &armsql.FailoverGroupProperties{
+	// 			Databases: []*string{
+	// 				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/databases/testdb-1"),
+	// 			},
+	// 			PartnerServers: []*armsql.PartnerInfo{
+	// 				{
+	// 					ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-secondary-server"),
+	// 					Location: to.Ptr("Japan West"),
+	// 					ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRoleSecondary),
+	// 				},
+	// 			},
+	// 			ReadOnlyEndpoint: &armsql.FailoverGroupReadOnlyEndpoint{
+	// 				FailoverPolicy: to.Ptr(armsql.ReadOnlyEndpointFailoverPolicyDisabled),
+	// 				TargetServer: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-secondary-server"),
+	// 			},
+	// 			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
+	// 				FailoverPolicy: to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
+	// 				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
+	// 			},
+	// 			ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRolePrimary),
+	// 			ReplicationState: to.Ptr("CATCH_UP"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/FailoverGroupUpdateStandbySecondary.json
+func ExampleFailoverGroupsClient_BeginUpdate_addDatabaseToFailoverGroupWithStandbySecondaryOnPartnerServer() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewFailoverGroupsClient().BeginUpdate(ctx, "Default", "failover-group-primary-server", "failover-group-test-1", armsql.FailoverGroupUpdate{
+		Properties: &armsql.FailoverGroupUpdateProperties{
+			Databases: []*string{
+				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/databases/testdb-1"),
+			},
+			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
+				FailoverPolicy:                         to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
+				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
+			},
+			SecondaryType: to.Ptr(armsql.FailoverGroupDatabasesSecondaryTypeStandby),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.FailoverGroupsClientUpdateResponse{
+	// 	FailoverGroup: armsql.FailoverGroup{
+	// 		Name: to.Ptr("failover-group-test-3"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/failoverGroups"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/failoverGroups/failover-group-test-3"),
+	// 		Location: to.Ptr("Japan East"),
+	// 		Properties: &armsql.FailoverGroupProperties{
+	// 			Databases: []*string{
+	// 				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/databases/testdb-1"),
+	// 			},
+	// 			PartnerServers: []*armsql.PartnerInfo{
+	// 				{
+	// 					ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-secondary-server"),
+	// 					Location: to.Ptr("Japan West"),
+	// 					ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRoleSecondary),
+	// 				},
+	// 			},
+	// 			ReadOnlyEndpoint: &armsql.FailoverGroupReadOnlyEndpoint{
+	// 				FailoverPolicy: to.Ptr(armsql.ReadOnlyEndpointFailoverPolicyDisabled),
+	// 				TargetServer: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-secondary-server"),
+	// 			},
+	// 			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
+	// 				FailoverPolicy: to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
+	// 				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
+	// 			},
+	// 			ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRolePrimary),
+	// 			ReplicationState: to.Ptr("CATCH_UP"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/FailoverGroupGet.json
 func ExampleFailoverGroupsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -348,7 +532,7 @@ func ExampleFailoverGroupsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/FailoverGroupList.json
+// Generated from example definition: 2026-11-01-preview/FailoverGroupList.json
 func ExampleFailoverGroupsClient_NewListByServerPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -431,188 +615,4 @@ func ExampleFailoverGroupsClient_NewListByServerPager() {
 		// 	},
 		// }
 	}
-}
-
-// Generated from example definition: 2026-08-01-preview/FailoverGroupTryPlannedBeforeForcedFailover.json
-func ExampleFailoverGroupsClient_BeginTryPlannedBeforeForcedFailover() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewFailoverGroupsClient().BeginTryPlannedBeforeForcedFailover(ctx, "Default", "failovergroupsecondaryserver", "failovergrouptest3", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.FailoverGroupsClientTryPlannedBeforeForcedFailoverResponse{
-	// 	FailoverGroup: armsql.FailoverGroup{
-	// 		Name: to.Ptr("failovergrouptest3"),
-	// 		Type: to.Ptr("Microsoft.Sql/servers/failoverGroups"),
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupsecondaryserver/failoverGroups/failovergrouptest3"),
-	// 		Location: to.Ptr("Japan West"),
-	// 		Properties: &armsql.FailoverGroupProperties{
-	// 			Databases: []*string{
-	// 				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupsecondaryserver/databases/testdb1"),
-	// 				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupsecondaryserver/databases/testdb2"),
-	// 			},
-	// 			PartnerServers: []*armsql.PartnerInfo{
-	// 				{
-	// 					ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupprimaryserver"),
-	// 					Location: to.Ptr("Japan East"),
-	// 					ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRoleSecondary),
-	// 				},
-	// 			},
-	// 			ReadOnlyEndpoint: &armsql.FailoverGroupReadOnlyEndpoint{
-	// 				FailoverPolicy: to.Ptr(armsql.ReadOnlyEndpointFailoverPolicyDisabled),
-	// 				TargetServer: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failovergroupprimaryserver"),
-	// 			},
-	// 			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
-	// 				FailoverPolicy: to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
-	// 				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
-	// 			},
-	// 			ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRolePrimary),
-	// 			ReplicationState: to.Ptr("CATCH_UP"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/FailoverGroupUpdate.json
-func ExampleFailoverGroupsClient_BeginUpdate_updateFailoverGroup() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewFailoverGroupsClient().BeginUpdate(ctx, "Default", "failover-group-primary-server", "failover-group-test-1", armsql.FailoverGroupUpdate{
-		Properties: &armsql.FailoverGroupUpdateProperties{
-			Databases: []*string{
-				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/databases/testdb-1"),
-			},
-			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
-				FailoverPolicy:                         to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
-				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
-			},
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.FailoverGroupsClientUpdateResponse{
-	// 	FailoverGroup: armsql.FailoverGroup{
-	// 		Name: to.Ptr("failover-group-test-3"),
-	// 		Type: to.Ptr("Microsoft.Sql/servers/failoverGroups"),
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/failoverGroups/failover-group-test-3"),
-	// 		Location: to.Ptr("Japan East"),
-	// 		Properties: &armsql.FailoverGroupProperties{
-	// 			Databases: []*string{
-	// 				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/databases/testdb-1"),
-	// 			},
-	// 			PartnerServers: []*armsql.PartnerInfo{
-	// 				{
-	// 					ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-secondary-server"),
-	// 					Location: to.Ptr("Japan West"),
-	// 					ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRoleSecondary),
-	// 				},
-	// 			},
-	// 			ReadOnlyEndpoint: &armsql.FailoverGroupReadOnlyEndpoint{
-	// 				FailoverPolicy: to.Ptr(armsql.ReadOnlyEndpointFailoverPolicyDisabled),
-	// 				TargetServer: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-secondary-server"),
-	// 			},
-	// 			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
-	// 				FailoverPolicy: to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
-	// 				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
-	// 			},
-	// 			ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRolePrimary),
-	// 			ReplicationState: to.Ptr("CATCH_UP"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/FailoverGroupUpdateStandbySecondary.json
-func ExampleFailoverGroupsClient_BeginUpdate_addDatabaseToFailoverGroupWithStandbySecondaryOnPartnerServer() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewFailoverGroupsClient().BeginUpdate(ctx, "Default", "failover-group-primary-server", "failover-group-test-1", armsql.FailoverGroupUpdate{
-		Properties: &armsql.FailoverGroupUpdateProperties{
-			Databases: []*string{
-				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/databases/testdb-1"),
-			},
-			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
-				FailoverPolicy:                         to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
-				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
-			},
-			SecondaryType: to.Ptr(armsql.FailoverGroupDatabasesSecondaryTypeStandby),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.FailoverGroupsClientUpdateResponse{
-	// 	FailoverGroup: armsql.FailoverGroup{
-	// 		Name: to.Ptr("failover-group-test-3"),
-	// 		Type: to.Ptr("Microsoft.Sql/servers/failoverGroups"),
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/failoverGroups/failover-group-test-3"),
-	// 		Location: to.Ptr("Japan East"),
-	// 		Properties: &armsql.FailoverGroupProperties{
-	// 			Databases: []*string{
-	// 				to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-primary-server/databases/testdb-1"),
-	// 			},
-	// 			PartnerServers: []*armsql.PartnerInfo{
-	// 				{
-	// 					ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-secondary-server"),
-	// 					Location: to.Ptr("Japan West"),
-	// 					ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRoleSecondary),
-	// 				},
-	// 			},
-	// 			ReadOnlyEndpoint: &armsql.FailoverGroupReadOnlyEndpoint{
-	// 				FailoverPolicy: to.Ptr(armsql.ReadOnlyEndpointFailoverPolicyDisabled),
-	// 				TargetServer: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default/providers/Microsoft.Sql/servers/failover-group-secondary-server"),
-	// 			},
-	// 			ReadWriteEndpoint: &armsql.FailoverGroupReadWriteEndpoint{
-	// 				FailoverPolicy: to.Ptr(armsql.ReadWriteEndpointFailoverPolicyAutomatic),
-	// 				FailoverWithDataLossGracePeriodMinutes: to.Ptr[int32](120),
-	// 			},
-	// 			ReplicationRole: to.Ptr(armsql.FailoverGroupReplicationRolePrimary),
-	// 			ReplicationState: to.Ptr("CATCH_UP"),
-	// 		},
-	// 	},
-	// }
 }

@@ -14,6 +14,9 @@ func unmarshalMeterDetailsClassification(rawMsg json.RawMessage) (MeterDetailsCl
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MeterDetailsClassification
 	switch m["billingType"] {
 	case string(BillingTypePav2):

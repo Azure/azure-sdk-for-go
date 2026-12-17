@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/EdgeMachineDiskJobs_CreateOrUpdate_CreateVolume.json
+// Generated from example definition: 2027-01-01/EdgeMachineDiskJobs_CreateOrUpdate_CreateVolume.json
 func ExampleEdgeMachineDiskJobsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -77,7 +77,7 @@ func ExampleEdgeMachineDiskJobsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDiskJobs_Delete.json
+// Generated from example definition: 2027-01-01/EdgeMachineDiskJobs_Delete.json
 func ExampleEdgeMachineDiskJobsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -98,7 +98,7 @@ func ExampleEdgeMachineDiskJobsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDiskJobs_Get_CreateVolume.json
+// Generated from example definition: 2027-01-01/EdgeMachineDiskJobs_Get_CreateVolume.json
 func ExampleEdgeMachineDiskJobsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -171,7 +171,7 @@ func ExampleEdgeMachineDiskJobsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDiskJobs_List.json
+// Generated from example definition: 2027-01-01/EdgeMachineDiskJobs_List.json
 func ExampleEdgeMachineDiskJobsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

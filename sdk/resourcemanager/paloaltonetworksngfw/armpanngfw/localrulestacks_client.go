@@ -20,7 +20,7 @@ import (
 // LocalRulestacksClient contains the methods for the LocalRulestacks group.
 // Don't use this type directly, use NewLocalRulestacksClient() instead.
 //
-// Generated from API version 2025-10-08
+// Generated from API version 2026-07-29-preview
 type LocalRulestacksClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -68,7 +68,7 @@ func (client *LocalRulestacksClient) BeginCommit(ctx context.Context, resourceGr
 	}
 }
 
-// Commit - Commit rulestack configuration
+// commit - Commit rulestack configuration
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *LocalRulestacksClient) commit(ctx context.Context, resourceGroupName string, localRulestackName string, options *LocalRulestacksClientBeginCommitOptions) (*http.Response, error) {
 	var err error
@@ -85,12 +85,13 @@ func (client *LocalRulestacksClient) commit(ctx context.Context, resourceGroupNa
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusAccepted) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// commitCreateRequest creates the Commit request.
+// commitCreateRequest creates the commit request.
 func (client *LocalRulestacksClient) commitCreateRequest(ctx context.Context, resourceGroupName string, localRulestackName string, _ *LocalRulestacksClientBeginCommitOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PaloAltoNetworks.Cloudngfw/localRulestacks/{localRulestackName}/commit"
 	if client.subscriptionID == "" {
@@ -110,7 +111,7 @@ func (client *LocalRulestacksClient) commitCreateRequest(ctx context.Context, re
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -139,7 +140,7 @@ func (client *LocalRulestacksClient) BeginCreateOrUpdate(ctx context.Context, re
 	}
 }
 
-// CreateOrUpdate - Create a LocalRulestackResource
+// createOrUpdate - Create a LocalRulestackResource
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *LocalRulestacksClient) createOrUpdate(ctx context.Context, resourceGroupName string, localRulestackName string, resource LocalRulestackResource, options *LocalRulestacksClientBeginCreateOrUpdateOptions) (*http.Response, error) {
 	var err error
@@ -156,12 +157,13 @@ func (client *LocalRulestacksClient) createOrUpdate(ctx context.Context, resourc
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusCreated) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// createOrUpdateCreateRequest creates the CreateOrUpdate request.
+// createOrUpdateCreateRequest creates the createOrUpdate request.
 func (client *LocalRulestacksClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, localRulestackName string, resource LocalRulestackResource, _ *LocalRulestacksClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PaloAltoNetworks.Cloudngfw/localRulestacks/{localRulestackName}"
 	if client.subscriptionID == "" {
@@ -181,7 +183,7 @@ func (client *LocalRulestacksClient) createOrUpdateCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -214,7 +216,7 @@ func (client *LocalRulestacksClient) BeginDelete(ctx context.Context, resourceGr
 	}
 }
 
-// Delete - Delete a LocalRulestackResource
+// deleteOperation - Delete a LocalRulestackResource
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *LocalRulestacksClient) deleteOperation(ctx context.Context, resourceGroupName string, localRulestackName string, options *LocalRulestacksClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
@@ -231,12 +233,13 @@ func (client *LocalRulestacksClient) deleteOperation(ctx context.Context, resour
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted, http.StatusNoContent) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// deleteCreateRequest creates the Delete request.
+// deleteCreateRequest creates the delete request.
 func (client *LocalRulestacksClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, localRulestackName string, _ *LocalRulestacksClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PaloAltoNetworks.Cloudngfw/localRulestacks/{localRulestackName}"
 	if client.subscriptionID == "" {
@@ -256,7 +259,7 @@ func (client *LocalRulestacksClient) deleteCreateRequest(ctx context.Context, re
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -280,7 +283,8 @@ func (client *LocalRulestacksClient) Get(ctx context.Context, resourceGroupName 
 	if err != nil {
 		return LocalRulestacksClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -303,7 +307,7 @@ func (client *LocalRulestacksClient) getCreateRequest(ctx context.Context, resou
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -341,7 +345,8 @@ func (client *LocalRulestacksClient) GetChangeLog(ctx context.Context, resourceG
 	if err != nil {
 		return LocalRulestacksClientGetChangeLogResponse{}, err
 	}
-	return client.getChangeLogHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getChangeLogHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getChangeLogCreateRequest creates the GetChangeLog request.
@@ -364,7 +369,7 @@ func (client *LocalRulestacksClient) getChangeLogCreateRequest(ctx context.Conte
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -402,7 +407,8 @@ func (client *LocalRulestacksClient) GetSupportInfo(ctx context.Context, resourc
 	if err != nil {
 		return LocalRulestacksClientGetSupportInfoResponse{}, err
 	}
-	return client.getSupportInfoHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getSupportInfoHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getSupportInfoCreateRequest creates the GetSupportInfo request.
@@ -425,7 +431,7 @@ func (client *LocalRulestacksClient) getSupportInfoCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.Email != nil {
 		reqQP.Set("email", *options.Email)
 	}
@@ -466,7 +472,8 @@ func (client *LocalRulestacksClient) ListAdvancedSecurityObjects(ctx context.Con
 	if err != nil {
 		return LocalRulestacksClientListAdvancedSecurityObjectsResponse{}, err
 	}
-	return client.listAdvancedSecurityObjectsHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listAdvancedSecurityObjectsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listAdvancedSecurityObjectsCreateRequest creates the ListAdvancedSecurityObjects request.
@@ -489,7 +496,7 @@ func (client *LocalRulestacksClient) listAdvancedSecurityObjectsCreateRequest(ct
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.Skip != nil {
 		reqQP.Set("skip", *options.Skip)
 	}
@@ -510,6 +517,137 @@ func (client *LocalRulestacksClient) listAdvancedSecurityObjectsHandleResponse(r
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.AdvSecurityObjectListResponse); err != nil {
 		return LocalRulestacksClientListAdvancedSecurityObjectsResponse{}, err
+	}
+	return result, nil
+}
+
+// ListFirewalls - List of Firewalls associated with Rulestack
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - resourceGroupName - The name of the resource group. The name is case insensitive.
+//   - localRulestackName - LocalRulestack resource name
+//   - options - LocalRulestacksClientListFirewallsOptions contains the optional parameters for the LocalRulestacksClient.ListFirewalls
+//     method.
+func (client *LocalRulestacksClient) ListFirewalls(ctx context.Context, resourceGroupName string, localRulestackName string, options *LocalRulestacksClientListFirewallsOptions) (LocalRulestacksClientListFirewallsResponse, error) {
+	var err error
+	const operationName = "LocalRulestacksClient.ListFirewalls"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.listFirewallsCreateRequest(ctx, resourceGroupName, localRulestackName, options)
+	if err != nil {
+		return LocalRulestacksClientListFirewallsResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return LocalRulestacksClientListFirewallsResponse{}, err
+	}
+	resp, err := client.listFirewallsHandleResponse(httpResp, http.StatusOK)
+	return resp, err
+}
+
+// listFirewallsCreateRequest creates the ListFirewalls request.
+func (client *LocalRulestacksClient) listFirewallsCreateRequest(ctx context.Context, resourceGroupName string, localRulestackName string, _ *LocalRulestacksClientListFirewallsOptions) (*policy.Request, error) {
+	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PaloAltoNetworks.Cloudngfw/localRulestacks/{localRulestackName}/listFirewalls"
+	if client.subscriptionID == "" {
+		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
+	if resourceGroupName == "" {
+		return nil, errors.New("parameter resourceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
+	if localRulestackName == "" {
+		return nil, errors.New("parameter localRulestackName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{localRulestackName}", url.PathEscape(localRulestackName))
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20260729Preview)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	return req, nil
+}
+
+// listFirewallsHandleResponse handles the ListFirewalls response.
+func (client *LocalRulestacksClient) listFirewallsHandleResponse(resp *http.Response, successCodes ...int) (LocalRulestacksClientListFirewallsResponse, error) {
+	result := LocalRulestacksClientListFirewallsResponse{}
+	if !runtime.HasStatusCode(resp, successCodes...) {
+		return result, runtime.NewResponseError(resp)
+	}
+	if err := runtime.UnmarshalAsJSON(resp, &result.ListFirewallsResponse); err != nil {
+		return LocalRulestacksClientListFirewallsResponse{}, err
+	}
+	return result, nil
+}
+
+// ListSecurityServices - List the security services for rulestack
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - resourceGroupName - The name of the resource group. The name is case insensitive.
+//   - localRulestackName - LocalRulestack resource name
+//   - options - LocalRulestacksClientListSecurityServicesOptions contains the optional parameters for the LocalRulestacksClient.ListSecurityServices
+//     method.
+func (client *LocalRulestacksClient) ListSecurityServices(ctx context.Context, resourceGroupName string, localRulestackName string, typeParam SecurityServicesTypeEnum, options *LocalRulestacksClientListSecurityServicesOptions) (LocalRulestacksClientListSecurityServicesResponse, error) {
+	var err error
+	const operationName = "LocalRulestacksClient.ListSecurityServices"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.listSecurityServicesCreateRequest(ctx, resourceGroupName, localRulestackName, typeParam, options)
+	if err != nil {
+		return LocalRulestacksClientListSecurityServicesResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return LocalRulestacksClientListSecurityServicesResponse{}, err
+	}
+	resp, err := client.listSecurityServicesHandleResponse(httpResp, http.StatusOK)
+	return resp, err
+}
+
+// listSecurityServicesCreateRequest creates the ListSecurityServices request.
+func (client *LocalRulestacksClient) listSecurityServicesCreateRequest(ctx context.Context, resourceGroupName string, localRulestackName string, typeParam SecurityServicesTypeEnum, options *LocalRulestacksClientListSecurityServicesOptions) (*policy.Request, error) {
+	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PaloAltoNetworks.Cloudngfw/localRulestacks/{localRulestackName}/listSecurityServices"
+	if client.subscriptionID == "" {
+		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
+	if resourceGroupName == "" {
+		return nil, errors.New("parameter resourceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
+	if localRulestackName == "" {
+		return nil, errors.New("parameter localRulestackName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{localRulestackName}", url.PathEscape(localRulestackName))
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20260729Preview)
+	if options != nil && options.Skip != nil {
+		reqQP.Set("skip", *options.Skip)
+	}
+	if options != nil && options.Top != nil {
+		reqQP.Set("top", strconv.FormatInt(int64(*options.Top), 10))
+	}
+	reqQP.Set("type", string(typeParam))
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	return req, nil
+}
+
+// listSecurityServicesHandleResponse handles the ListSecurityServices response.
+func (client *LocalRulestacksClient) listSecurityServicesHandleResponse(resp *http.Response, successCodes ...int) (LocalRulestacksClientListSecurityServicesResponse, error) {
+	result := LocalRulestacksClientListSecurityServicesResponse{}
+	if !runtime.HasStatusCode(resp, successCodes...) {
+		return result, runtime.NewResponseError(resp)
+	}
+	if err := runtime.UnmarshalAsJSON(resp, &result.SecurityServicesResponse); err != nil {
+		return LocalRulestacksClientListSecurityServicesResponse{}, err
 	}
 	return result, nil
 }
@@ -572,7 +710,7 @@ func (client *LocalRulestacksClient) listAppIDsCreateRequest(ctx context.Context
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20251008)
+		reqQP.Set("api-version", version20260729Preview)
 		if options != nil && options.AppIDVersion != nil {
 			reqQP.Set("appIdVersion", *options.AppIDVersion)
 		}
@@ -656,7 +794,7 @@ func (client *LocalRulestacksClient) listByResourceGroupCreateRequest(ctx contex
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20251008)
+		reqQP.Set("api-version", version20260729Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -723,7 +861,7 @@ func (client *LocalRulestacksClient) listBySubscriptionCreateRequest(ctx context
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20251008)
+		reqQP.Set("api-version", version20260729Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -800,7 +938,7 @@ func (client *LocalRulestacksClient) listCountriesCreateRequest(ctx context.Cont
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20251008)
+		reqQP.Set("api-version", version20260729Preview)
 		if options != nil && options.Skip != nil {
 			reqQP.Set("skip", *options.Skip)
 		}
@@ -821,67 +959,6 @@ func (client *LocalRulestacksClient) listCountriesHandleResponse(resp *http.Resp
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.CountriesResponse); err != nil {
 		return LocalRulestacksClientListCountriesResponse{}, err
-	}
-	return result, nil
-}
-
-// ListFirewalls - List of Firewalls associated with Rulestack
-// If the operation fails it returns an *azcore.ResponseError type.
-//   - resourceGroupName - The name of the resource group. The name is case insensitive.
-//   - localRulestackName - LocalRulestack resource name
-//   - options - LocalRulestacksClientListFirewallsOptions contains the optional parameters for the LocalRulestacksClient.ListFirewalls
-//     method.
-func (client *LocalRulestacksClient) ListFirewalls(ctx context.Context, resourceGroupName string, localRulestackName string, options *LocalRulestacksClientListFirewallsOptions) (LocalRulestacksClientListFirewallsResponse, error) {
-	var err error
-	const operationName = "LocalRulestacksClient.ListFirewalls"
-	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
-	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
-	defer func() { endSpan(err) }()
-	req, err := client.listFirewallsCreateRequest(ctx, resourceGroupName, localRulestackName, options)
-	if err != nil {
-		return LocalRulestacksClientListFirewallsResponse{}, err
-	}
-	httpResp, err := client.internal.Pipeline().Do(req)
-	if err != nil {
-		return LocalRulestacksClientListFirewallsResponse{}, err
-	}
-	return client.listFirewallsHandleResponse(httpResp, http.StatusOK)
-}
-
-// listFirewallsCreateRequest creates the ListFirewalls request.
-func (client *LocalRulestacksClient) listFirewallsCreateRequest(ctx context.Context, resourceGroupName string, localRulestackName string, _ *LocalRulestacksClientListFirewallsOptions) (*policy.Request, error) {
-	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PaloAltoNetworks.Cloudngfw/localRulestacks/{localRulestackName}/listFirewalls"
-	if client.subscriptionID == "" {
-		return nil, errors.New("parameter subscriptionID cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
-	if resourceGroupName == "" {
-		return nil, errors.New("parameter resourceGroupName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
-	if localRulestackName == "" {
-		return nil, errors.New("parameter localRulestackName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{localRulestackName}", url.PathEscape(localRulestackName))
-	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
-	if err != nil {
-		return nil, err
-	}
-	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
-	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
-	req.Raw().Header["Accept"] = []string{"application/json"}
-	return req, nil
-}
-
-// listFirewallsHandleResponse handles the ListFirewalls response.
-func (client *LocalRulestacksClient) listFirewallsHandleResponse(resp *http.Response, successCodes ...int) (LocalRulestacksClientListFirewallsResponse, error) {
-	result := LocalRulestacksClientListFirewallsResponse{}
-	if !runtime.HasStatusCode(resp, successCodes...) {
-		return result, runtime.NewResponseError(resp)
-	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.ListFirewallsResponse); err != nil {
-		return LocalRulestacksClientListFirewallsResponse{}, err
 	}
 	return result, nil
 }
@@ -944,7 +1021,7 @@ func (client *LocalRulestacksClient) listPredefinedURLCategoriesCreateRequest(ct
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20251008)
+		reqQP.Set("api-version", version20260729Preview)
 		if options != nil && options.Skip != nil {
 			reqQP.Set("skip", *options.Skip)
 		}
@@ -969,74 +1046,6 @@ func (client *LocalRulestacksClient) listPredefinedURLCategoriesHandleResponse(r
 	return result, nil
 }
 
-// ListSecurityServices - List the security services for rulestack
-// If the operation fails it returns an *azcore.ResponseError type.
-//   - resourceGroupName - The name of the resource group. The name is case insensitive.
-//   - localRulestackName - LocalRulestack resource name
-//   - options - LocalRulestacksClientListSecurityServicesOptions contains the optional parameters for the LocalRulestacksClient.ListSecurityServices
-//     method.
-func (client *LocalRulestacksClient) ListSecurityServices(ctx context.Context, resourceGroupName string, localRulestackName string, typeParam SecurityServicesTypeEnum, options *LocalRulestacksClientListSecurityServicesOptions) (LocalRulestacksClientListSecurityServicesResponse, error) {
-	var err error
-	const operationName = "LocalRulestacksClient.ListSecurityServices"
-	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
-	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
-	defer func() { endSpan(err) }()
-	req, err := client.listSecurityServicesCreateRequest(ctx, resourceGroupName, localRulestackName, typeParam, options)
-	if err != nil {
-		return LocalRulestacksClientListSecurityServicesResponse{}, err
-	}
-	httpResp, err := client.internal.Pipeline().Do(req)
-	if err != nil {
-		return LocalRulestacksClientListSecurityServicesResponse{}, err
-	}
-	return client.listSecurityServicesHandleResponse(httpResp, http.StatusOK)
-}
-
-// listSecurityServicesCreateRequest creates the ListSecurityServices request.
-func (client *LocalRulestacksClient) listSecurityServicesCreateRequest(ctx context.Context, resourceGroupName string, localRulestackName string, typeParam SecurityServicesTypeEnum, options *LocalRulestacksClientListSecurityServicesOptions) (*policy.Request, error) {
-	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/PaloAltoNetworks.Cloudngfw/localRulestacks/{localRulestackName}/listSecurityServices"
-	if client.subscriptionID == "" {
-		return nil, errors.New("parameter subscriptionID cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
-	if resourceGroupName == "" {
-		return nil, errors.New("parameter resourceGroupName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
-	if localRulestackName == "" {
-		return nil, errors.New("parameter localRulestackName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{localRulestackName}", url.PathEscape(localRulestackName))
-	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
-	if err != nil {
-		return nil, err
-	}
-	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
-	if options != nil && options.Skip != nil {
-		reqQP.Set("skip", *options.Skip)
-	}
-	if options != nil && options.Top != nil {
-		reqQP.Set("top", strconv.FormatInt(int64(*options.Top), 10))
-	}
-	reqQP.Set("type", string(typeParam))
-	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
-	req.Raw().Header["Accept"] = []string{"application/json"}
-	return req, nil
-}
-
-// listSecurityServicesHandleResponse handles the ListSecurityServices response.
-func (client *LocalRulestacksClient) listSecurityServicesHandleResponse(resp *http.Response, successCodes ...int) (LocalRulestacksClientListSecurityServicesResponse, error) {
-	result := LocalRulestacksClientListSecurityServicesResponse{}
-	if !runtime.HasStatusCode(resp, successCodes...) {
-		return result, runtime.NewResponseError(resp)
-	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.SecurityServicesResponse); err != nil {
-		return LocalRulestacksClientListSecurityServicesResponse{}, err
-	}
-	return result, nil
-}
-
 // Revert - Revert rulestack configuration
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
@@ -1057,7 +1066,8 @@ func (client *LocalRulestacksClient) Revert(ctx context.Context, resourceGroupNa
 		return LocalRulestacksClientRevertResponse{}, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusNoContent) {
-		return LocalRulestacksClientRevertResponse{}, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return LocalRulestacksClientRevertResponse{}, err
 	}
 	return LocalRulestacksClientRevertResponse{}, nil
 }
@@ -1082,7 +1092,7 @@ func (client *LocalRulestacksClient) revertCreateRequest(ctx context.Context, re
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -1107,7 +1117,8 @@ func (client *LocalRulestacksClient) Update(ctx context.Context, resourceGroupNa
 	if err != nil {
 		return LocalRulestacksClientUpdateResponse{}, err
 	}
-	return client.updateHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.updateHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // updateCreateRequest creates the Update request.
@@ -1130,7 +1141,7 @@ func (client *LocalRulestacksClient) updateCreateRequest(ctx context.Context, re
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

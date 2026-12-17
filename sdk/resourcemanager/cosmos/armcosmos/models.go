@@ -156,6 +156,10 @@ type BackupPolicy struct {
 	// REQUIRED; Describes the mode of backups.
 	Type *BackupPolicyType
 
+	// The UTC timestamp until which changes that reduce backup retention are locked.
+	// While active, this timestamp can only be extended.
+	BackupRetentionLockExpirationTimestamp *time.Time
+
 	// The object representing the state of the migration between the backup policies.
 	MigrationState *BackupPolicyMigrationState
 }
@@ -1437,6 +1441,10 @@ type ContinuousModeBackupPolicy struct {
 	// Field has constant value BackupPolicyTypeContinuous, any specified value is ignored.
 	Type *BackupPolicyType
 
+	// The UTC timestamp until which changes that reduce backup retention are locked.
+	// While active, this timestamp can only be extended.
+	BackupRetentionLockExpirationTimestamp *time.Time
+
 	// Configuration values for continuous mode backup
 	ContinuousModeProperties *ContinuousModeProperties
 
@@ -1447,8 +1455,9 @@ type ContinuousModeBackupPolicy struct {
 // GetBackupPolicy implements the BackupPolicyClassification interface for type ContinuousModeBackupPolicy.
 func (c *ContinuousModeBackupPolicy) GetBackupPolicy() *BackupPolicy {
 	return &BackupPolicy{
-		MigrationState: c.MigrationState,
-		Type:           c.Type,
+		BackupRetentionLockExpirationTimestamp: c.BackupRetentionLockExpirationTimestamp,
+		MigrationState:                         c.MigrationState,
+		Type:                                   c.Type,
 	}
 }
 
@@ -1983,6 +1992,10 @@ type DatabaseAccountCreateUpdateProperties struct {
 	// Enables the cassandra connector on the Cosmos DB C* account
 	EnableCassandraConnector *bool
 
+	// Set to true when creating a Cosmos DB for NoSQL account to enable Integrated Embeddings. Enabling it requires continuous
+	// backup and all versions and deletes change feed. This setting cannot be changed after account creation.
+	EnableEmbeddingGenerator *bool
+
 	// Flag to indicate whether Free Tier is enabled.
 	EnableFreeTier *bool
 
@@ -2022,6 +2035,10 @@ type DatabaseAccountCreateUpdateProperties struct {
 
 	// An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account.
 	NetworkACLBypassResourceIDs []*string
+
+	// Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over
+	// individual partitions to available regions during a regional outage. Opt-in; defaults to false.
+	PerPartitionAutomaticFailoverEnabled *bool
 
 	// Whether requests from Public Network are allowed
 	PublicNetworkAccess *PublicNetworkAccess
@@ -2112,6 +2129,10 @@ type DatabaseAccountGetProperties struct {
 	// Enables the cassandra connector on the Cosmos DB C* account
 	EnableCassandraConnector *bool
 
+	// Flag to indicate whether Integrated Embeddings is enabled on the Cosmos DB account. This property is supported only for
+	// API for NoSQL accounts.
+	EnableEmbeddingGenerator *bool
+
 	// Flag to indicate whether Free Tier is enabled.
 	EnableFreeTier *bool
 
@@ -2151,6 +2172,10 @@ type DatabaseAccountGetProperties struct {
 
 	// An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account.
 	NetworkACLBypassResourceIDs []*string
+
+	// Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over
+	// individual partitions to available regions during a regional outage. Opt-in; defaults to false.
+	PerPartitionAutomaticFailoverEnabled *bool
 
 	// Whether requests from Public Network are allowed
 	PublicNetworkAccess *PublicNetworkAccess
@@ -2381,6 +2406,10 @@ type DatabaseAccountUpdateProperties struct {
 	// Enables the cassandra connector on the Cosmos DB C* account
 	EnableCassandraConnector *bool
 
+	// Set to true when creating a Cosmos DB for NoSQL account to enable Integrated Embeddings. Enabling it requires continuous
+	// backup and all versions and deletes change feed. This setting cannot be changed after account creation.
+	EnableEmbeddingGenerator *bool
+
 	// Flag to indicate whether Free Tier is enabled.
 	EnableFreeTier *bool
 
@@ -2424,6 +2453,10 @@ type DatabaseAccountUpdateProperties struct {
 	// An array that contains the Resource Ids for Network Acl Bypass for the Cosmos DB account.
 	NetworkACLBypassResourceIDs []*string
 
+	// Flag to indicate enabling/disabling of per-partition automatic failover on the account, which automatically fails over
+	// individual partitions to available regions during a regional outage. Opt-in; defaults to false.
+	PerPartitionAutomaticFailoverEnabled *bool
+
 	// Whether requests from Public Network are allowed
 	PublicNetworkAccess *PublicNetworkAccess
 
@@ -2459,6 +2492,26 @@ type DatabaseRestoreResource struct {
 type DiagnosticLogSettings struct {
 	// Describe the level of detail with which queries are to be logged.
 	EnableFullTextQuery *EnableFullTextQuery
+}
+
+// EmbeddingSource - Represents the embedding source configuration for Integrated Embeddings. When specified on a vector embedding,
+// the service will automatically generate embeddings from source document fields.
+type EmbeddingSource struct {
+	// REQUIRED; The authentication type Azure Cosmos DB uses when calling the embedding model endpoint.
+	AuthType *EmbeddingSourceAuthenticationType
+
+	// REQUIRED; The model deployment name used for generating embeddings.
+	DeploymentName *string
+
+	// REQUIRED; The endpoint URL of the AI model provider resource.
+	Endpoint *string
+
+	// REQUIRED; The name of the embedding model.
+	ModelName *string
+
+	// REQUIRED; The non-empty list of top-level source paths in the document to generate embeddings from. A source path cannot
+	// be the same as the destination vector embedding path.
+	SourcePaths []*string
 }
 
 // ErrorAdditionalInfo - The resource management error additional info.
@@ -2732,8 +2785,23 @@ type FullTextPath struct {
 	// REQUIRED; The path to the full text field in the document.
 	Path *string
 
+	// Custom words to add to the stop word list for this path.
+	AddStopWords []*string
+
+	// The filter pipeline applied to this path.
+	Filters []*FullTextFilterType
+
 	// The language of the full text field in the document.
 	Language *string
+
+	// Words to remove from the built-in stop word list for this path.
+	RemoveStopWords []*string
+
+	// The stop word list kind for this path.
+	StopWordListKind *StopWordListKindType
+
+	// The tokenizer method for this path.
+	Tokenizer *FullTextTokenizerType
 }
 
 // FullTextPolicy - Cosmos DB FullText Policy
@@ -2741,8 +2809,35 @@ type FullTextPolicy struct {
 	// The default language for a full text paths.
 	DefaultLanguage *string
 
+	// The default full text analysis specification inherited by full text paths that omit these settings.
+	DefaultSpec *FullTextSpec
+
 	// List of FullText Paths
 	FullTextPaths []*FullTextPath
+
+	// The full text package type.
+	Package *FullTextPackageType
+}
+
+// FullTextSpec - The default full text analysis specification for a full text policy.
+type FullTextSpec struct {
+	// Custom words to add to the stop word list.
+	AddStopWords []*string
+
+	// The filter pipeline of the full text analysis.
+	Filters []*FullTextFilterType
+
+	// The language of the full text analysis.
+	Language *string
+
+	// Words to remove from the built-in stop word list.
+	RemoveStopWords []*string
+
+	// The stop word list kind of the full text analysis.
+	StopWordListKind *StopWordListKindType
+
+	// The tokenizer method of the full text analysis.
+	Tokenizer *FullTextTokenizerType
 }
 
 // GarnetClusterResource - Representation of a Garnet cache cluster.
@@ -4800,6 +4895,10 @@ type PeriodicModeBackupPolicy struct {
 	// Field has constant value BackupPolicyTypePeriodic, any specified value is ignored.
 	Type *BackupPolicyType
 
+	// The UTC timestamp until which changes that reduce backup retention are locked.
+	// While active, this timestamp can only be extended.
+	BackupRetentionLockExpirationTimestamp *time.Time
+
 	// The object representing the state of the migration between the backup policies.
 	MigrationState *BackupPolicyMigrationState
 
@@ -4810,8 +4909,9 @@ type PeriodicModeBackupPolicy struct {
 // GetBackupPolicy implements the BackupPolicyClassification interface for type PeriodicModeBackupPolicy.
 func (p *PeriodicModeBackupPolicy) GetBackupPolicy() *BackupPolicy {
 	return &BackupPolicy{
-		MigrationState: p.MigrationState,
-		Type:           p.Type,
+		BackupRetentionLockExpirationTimestamp: p.BackupRetentionLockExpirationTimestamp,
+		MigrationState:                         p.MigrationState,
+		Type:                                   p.Type,
 	}
 }
 
@@ -7514,6 +7614,9 @@ type VectorEmbedding struct {
 
 	// REQUIRED; The path to the vector field in the document.
 	Path *string
+
+	// The embedding source configuration to automatically generate embeddings at the configured paths.
+	EmbeddingSource *EmbeddingSource
 }
 
 // VectorEmbeddingPolicy - Cosmos DB Vector Embedding Policy

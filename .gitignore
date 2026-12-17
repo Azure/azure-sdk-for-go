@@ -62,3 +62,6 @@ TempTypeSpecFiles/
 
 # Node modules for pinned tsp-client
 /eng/common/tsp-client/node_modules
+
+# Local Vally skill evaluation output
+/.github/skills/results/

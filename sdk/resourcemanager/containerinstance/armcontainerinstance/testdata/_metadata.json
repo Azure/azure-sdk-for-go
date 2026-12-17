@@ -1,6 +1,18 @@
 {
   "apiVersions": {
-    "Microsoft.ContainerInstance": "2025-09-01"
+    "Microsoft.ContainerInstance": "2026-07-01"
   },
-  "emitterVersion": "0.17.4"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ContainerInstance",
+      "apiVersion": "2026-07-01",
+      "resourceTypes": [
+        "containerGroupProfiles",
+        "containerGroupProfiles/revisions",
+        "ngroups",
+        "sandboxGroups"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

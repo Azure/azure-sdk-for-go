@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/CreateManagedShortTermRetentionPolicy.json
+// Generated from example definition: 2026-11-01-preview/CreateManagedShortTermRetentionPolicy.json
 func ExampleManagedBackupShortTermRetentionPoliciesClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -50,78 +50,7 @@ func ExampleManagedBackupShortTermRetentionPoliciesClient_BeginCreateOrUpdate() 
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/GetManagedShortTermRetentionPolicy.json
-func ExampleManagedBackupShortTermRetentionPoliciesClient_Get() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewManagedBackupShortTermRetentionPoliciesClient().Get(ctx, "Default-SQL-SouthEastAsia", "testsvr", "testdb", armsql.ManagedShortTermRetentionPolicyNameDefault, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.ManagedBackupShortTermRetentionPoliciesClientGetResponse{
-	// 	ManagedBackupShortTermRetentionPolicy: armsql.ManagedBackupShortTermRetentionPolicy{
-	// 		Name: to.Ptr("default"),
-	// 		Type: to.Ptr("Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies"),
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default-SQL-SouthEastAsia/providers/Microsoft.Sql/managedInstances/testsvr/databases/testdb/backupShortTermRetentionPolicies/default"),
-	// 		Properties: &armsql.ManagedBackupShortTermRetentionPolicyProperties{
-	// 			RetentionDays: to.Ptr[int32](14),
-	// 			ImmutabilityStatus: to.Ptr(armsql.ImmutabilityStatusEnabled),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/GetListManagedShortTermRetentionPolicy.json
-func ExampleManagedBackupShortTermRetentionPoliciesClient_NewListByDatabasePager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewManagedBackupShortTermRetentionPoliciesClient().NewListByDatabasePager("Default-SQL-SouthEastAsia", "testsvr", "testdb", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armsql.ManagedBackupShortTermRetentionPoliciesClientListByDatabaseResponse{
-		// 	ManagedBackupShortTermRetentionPolicyListResult: armsql.ManagedBackupShortTermRetentionPolicyListResult{
-		// 		Value: []*armsql.ManagedBackupShortTermRetentionPolicy{
-		// 			{
-		// 				Name: to.Ptr("default"),
-		// 				Type: to.Ptr("Microsoft.Sql/managedInstances/restorableDroppedDatabases/backupShortTermRetentionPolicies"),
-		// 				ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default-SQL-SouthEastAsia/providers/Microsoft.Sql/managedInstances/testsvr/databases/testdb,131403269876900000/backupShortTermRetentionPolicies/default"),
-		// 				Properties: &armsql.ManagedBackupShortTermRetentionPolicyProperties{
-		// 					RetentionDays: to.Ptr[int32](14),
-		// 					ImmutabilityStatus: to.Ptr(armsql.ImmutabilityStatusEnabled),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-08-01-preview/UpdateManagedShortTermRetentionPolicy.json
+// Generated from example definition: 2026-11-01-preview/UpdateManagedShortTermRetentionPolicy.json
 func ExampleManagedBackupShortTermRetentionPoliciesClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -159,4 +88,75 @@ func ExampleManagedBackupShortTermRetentionPoliciesClient_BeginUpdate() {
 	// 		},
 	// 	},
 	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/GetManagedShortTermRetentionPolicy.json
+func ExampleManagedBackupShortTermRetentionPoliciesClient_Get() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewManagedBackupShortTermRetentionPoliciesClient().Get(ctx, "Default-SQL-SouthEastAsia", "testsvr", "testdb", armsql.ManagedShortTermRetentionPolicyNameDefault, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.ManagedBackupShortTermRetentionPoliciesClientGetResponse{
+	// 	ManagedBackupShortTermRetentionPolicy: armsql.ManagedBackupShortTermRetentionPolicy{
+	// 		Name: to.Ptr("default"),
+	// 		Type: to.Ptr("Microsoft.Sql/managedInstances/databases/backupShortTermRetentionPolicies"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default-SQL-SouthEastAsia/providers/Microsoft.Sql/managedInstances/testsvr/databases/testdb/backupShortTermRetentionPolicies/default"),
+	// 		Properties: &armsql.ManagedBackupShortTermRetentionPolicyProperties{
+	// 			RetentionDays: to.Ptr[int32](14),
+	// 			ImmutabilityStatus: to.Ptr(armsql.ImmutabilityStatusEnabled),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/GetListManagedShortTermRetentionPolicy.json
+func ExampleManagedBackupShortTermRetentionPoliciesClient_NewListByDatabasePager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewManagedBackupShortTermRetentionPoliciesClient().NewListByDatabasePager("Default-SQL-SouthEastAsia", "testsvr", "testdb", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armsql.ManagedBackupShortTermRetentionPoliciesClientListByDatabaseResponse{
+		// 	ManagedBackupShortTermRetentionPolicyListResult: armsql.ManagedBackupShortTermRetentionPolicyListResult{
+		// 		Value: []*armsql.ManagedBackupShortTermRetentionPolicy{
+		// 			{
+		// 				Name: to.Ptr("default"),
+		// 				Type: to.Ptr("Microsoft.Sql/managedInstances/restorableDroppedDatabases/backupShortTermRetentionPolicies"),
+		// 				ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default-SQL-SouthEastAsia/providers/Microsoft.Sql/managedInstances/testsvr/databases/testdb,131403269876900000/backupShortTermRetentionPolicies/default"),
+		// 				Properties: &armsql.ManagedBackupShortTermRetentionPolicyProperties{
+		// 					RetentionDays: to.Ptr[int32](14),
+		// 					ImmutabilityStatus: to.Ptr(armsql.ImmutabilityStatusEnabled),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }

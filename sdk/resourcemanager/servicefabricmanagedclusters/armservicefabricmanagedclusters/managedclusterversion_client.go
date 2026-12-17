@@ -19,7 +19,7 @@ import (
 // ManagedClusterVersionClient contains the methods for the ManagedClusterVersion group.
 // Don't use this type directly, use NewManagedClusterVersionClient() instead.
 //
-// Generated from API version 2026-05-01-preview
+// Generated from API version 2026-09-01-preview
 type ManagedClusterVersionClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -66,7 +66,8 @@ func (client *ManagedClusterVersionClient) Get(ctx context.Context, location str
 	if err != nil {
 		return ManagedClusterVersionClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -89,7 +90,7 @@ func (client *ManagedClusterVersionClient) getCreateRequest(ctx context.Context,
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260501Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -130,7 +131,8 @@ func (client *ManagedClusterVersionClient) GetByEnvironment(ctx context.Context,
 	if err != nil {
 		return ManagedClusterVersionClientGetByEnvironmentResponse{}, err
 	}
-	return client.getByEnvironmentHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getByEnvironmentHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getByEnvironmentCreateRequest creates the GetByEnvironment request.
@@ -157,7 +159,7 @@ func (client *ManagedClusterVersionClient) getByEnvironmentCreateRequest(ctx con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260501Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -196,7 +198,8 @@ func (client *ManagedClusterVersionClient) List(ctx context.Context, location st
 	if err != nil {
 		return ManagedClusterVersionClientListResponse{}, err
 	}
-	return client.listHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listCreateRequest creates the List request.
@@ -215,7 +218,7 @@ func (client *ManagedClusterVersionClient) listCreateRequest(ctx context.Context
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260501Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -255,7 +258,8 @@ func (client *ManagedClusterVersionClient) ListByEnvironment(ctx context.Context
 	if err != nil {
 		return ManagedClusterVersionClientListByEnvironmentResponse{}, err
 	}
-	return client.listByEnvironmentHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listByEnvironmentHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listByEnvironmentCreateRequest creates the ListByEnvironment request.
@@ -278,7 +282,7 @@ func (client *ManagedClusterVersionClient) listByEnvironmentCreateRequest(ctx co
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260501Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil

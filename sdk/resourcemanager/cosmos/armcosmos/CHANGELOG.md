@@ -1,6 +1,6 @@
 # Release History
 
-## 4.1.0-beta.1 (2026-08-20)
+## 4.2.0-beta.1 (2026-12-07)
 ### Features Added
 
 - New value `ContinuousTierContinuous35Days` added to enum type `ContinuousTier`
@@ -16,8 +16,12 @@
 - New enum type `CopyJobType` with values `CopyJobTypeAzureBlobStorageToCassandraRU`, `CopyJobTypeCassandraRUToAzureBlobStorage`, `CopyJobTypeCassandraRUToCassandraRU`, `CopyJobTypeMongoRUToMongoRU`, `CopyJobTypeMongoRUToMongoVCore`, `CopyJobTypeNoSQLRUToNoSQLRU`
 - New enum type `DataTransferComponent` with values `DataTransferComponentAzureBlobStorage`, `DataTransferComponentBaseCosmosDataTransferDataSourceSink`, `DataTransferComponentCosmosDBCassandra`, `DataTransferComponentCosmosDBMongo`, `DataTransferComponentCosmosDBMongoVCore`, `DataTransferComponentCosmosDBSQL`
 - New enum type `DataTransferJobMode` with values `DataTransferJobModeOffline`, `DataTransferJobModeOnline`
+- New enum type `EmbeddingSourceAuthenticationType` with values `EmbeddingSourceAuthenticationTypeEntra`
 - New enum type `EnableFullTextQuery` with values `EnableFullTextQueryFalse`, `EnableFullTextQueryNone`, `EnableFullTextQueryTrue`
 - New enum type `FleetAnalyticsPropertiesStorageLocationType` with values `FleetAnalyticsPropertiesStorageLocationTypeFabricLakehouse`, `FleetAnalyticsPropertiesStorageLocationTypeStorageAccount`
+- New enum type `FullTextFilterType` with values `FullTextFilterTypeASCII`, `FullTextFilterTypeLowercase`, `FullTextFilterTypeStem`, `FullTextFilterTypeStop`
+- New enum type `FullTextPackageType` with values `FullTextPackageTypeLegacy`, `FullTextPackageTypeStandard`
+- New enum type `FullTextTokenizerType` with values `FullTextTokenizerTypeWord`
 - New enum type `GarnetAuthenticationType` with values `GarnetAuthenticationTypeEntra`
 - New enum type `GarnetCacheProvisioningState` with values `GarnetCacheProvisioningStateCanceled`, `GarnetCacheProvisioningStateCreating`, `GarnetCacheProvisioningStateDeleting`, `GarnetCacheProvisioningStateFailed`, `GarnetCacheProvisioningStateSucceeded`, `GarnetCacheProvisioningStateUpdating`
 - New enum type `IssueType` with values `IssueTypeConfigurationPropagationFailure`, `IssueTypeMissingIdentityConfiguration`, `IssueTypeMissingPerimeterConfiguration`, `IssueTypeUnknown`
@@ -25,6 +29,7 @@
 - New enum type `ResourceAssociationAccessMode` with values `ResourceAssociationAccessModeAudit`, `ResourceAssociationAccessModeEnforced`, `ResourceAssociationAccessModeLearning`
 - New enum type `Severity` with values `SeverityError`, `SeverityWarning`
 - New enum type `SoftDeleteActionKind` with values `SoftDeleteActionKindPermanentDeleteResource`, `SoftDeleteActionKindRestoreSoftDeletedResource`
+- New enum type `StopWordListKindType` with values `StopWordListKindTypeBasic`, `StopWordListKindTypeExtended`, `StopWordListKindTypeNone`
 - New enum type `SupportedActions` with values `SupportedActionsDisable`, `SupportedActionsEnable`
 - New enum type `ThroughputPolicyType` with values `ThroughputPolicyTypeCustom`, `ThroughputPolicyTypeEqual`, `ThroughputPolicyTypeNone`
 - New function `*AzureBlobDataTransferDataSourceSink.GetDataTransferDataSourceSink() *DataTransferDataSourceSink`
@@ -112,6 +117,7 @@
 - New function `*MongoRUToMongoRUCopyJobProperties.GetBaseCopyJobProperties() *BaseCopyJobProperties`
 - New function `*MongoRUToMongoVCoreCopyJobProperties.GetBaseCopyJobProperties() *BaseCopyJobProperties`
 - New function `*MongoVCoreDataTransferDataSourceSink.GetDataTransferDataSourceSink() *DataTransferDataSourceSink`
+- New function `PossibleCapacityModeValues() []CapacityMode`
 - New function `*SQLDataTransferDataSourceSink.GetBaseCosmosDataTransferDataSourceSink() *BaseCosmosDataTransferDataSourceSink`
 - New function `*SQLDataTransferDataSourceSink.GetDataTransferDataSourceSink() *DataTransferDataSourceSink`
 - New function `*SQLResourcesClient.BeginListSQLContainerPartitionMerge(ctx context.Context, resourceGroupName string, accountName string, databaseName string, containerName string, mergeParameters MergeParameters, options *SQLResourcesClientBeginListSQLContainerPartitionMergeOptions) (*runtime.Poller[SQLResourcesClientListSQLContainerPartitionMergeResponse], error)`
@@ -200,12 +206,14 @@
 - New struct `DataTransferJobGetResults`
 - New struct `DataTransferJobProperties`
 - New struct `DiagnosticLogSettings`
+- New struct `EmbeddingSource`
 - New struct `ErrorAdditionalInfo`
 - New struct `ErrorDetail`
 - New struct `ErrorResponse`
 - New struct `FleetAnalyticsListResult`
 - New struct `FleetAnalyticsProperties`
 - New struct `FleetAnalyticsResource`
+- New struct `FullTextSpec`
 - New struct `GarnetClusterResource`
 - New struct `GarnetClusterResourcePatch`
 - New struct `GarnetClusterResourcePatchProperties`
@@ -271,7 +279,6 @@
 - New struct `SoftDeletedSQLDatabaseResource`
 - New struct `SoftDeletedSQLDatabasesListResult`
 - New struct `SoftDeletionMetadata`
-- New struct `ThroughputBucketResource`
 - New struct `ThroughputPoolAccountProperties`
 - New struct `ThroughputPoolAccountResource`
 - New struct `ThroughputPoolAccountsListResult`
@@ -281,13 +288,28 @@
 - New struct `ThroughputPoolsListResult`
 - New field `ApproximateLastUsageTime` in struct `AccountKeyMetadata`
 - New field `ClusterType` in struct `ClusterResourceProperties`
-- New field `CapacityMode`, `DiagnosticLogSettings`, `EnableAllVersionsAndDeletesChangeFeed`, `EnableMaterializedViews`, `SoftDeleteConfiguration` in struct `DatabaseAccountCreateUpdateProperties`
-- New field `CapacityMode`, `CapacityModeChangeTransitionState`, `DiagnosticLogSettings`, `EnableAllVersionsAndDeletesChangeFeed`, `EnableMaterializedViews`, `SoftDeleteConfiguration`, `ThroughputPoolDedicatedRUs`, `ThroughputPoolMaxConsumableRUs` in struct `DatabaseAccountGetProperties`
+- New field `CapacityMode`, `DiagnosticLogSettings`, `EnableAllVersionsAndDeletesChangeFeed`, `EnableEmbeddingGenerator`, `EnableMaterializedViews`, `SoftDeleteConfiguration` in struct `DatabaseAccountCreateUpdateProperties`
+- New field `CapacityMode`, `CapacityModeChangeTransitionState`, `DiagnosticLogSettings`, `EnableAllVersionsAndDeletesChangeFeed`, `EnableEmbeddingGenerator`, `EnableMaterializedViews`, `SoftDeleteConfiguration`, `ThroughputPoolDedicatedRUs`, `ThroughputPoolMaxConsumableRUs` in struct `DatabaseAccountGetProperties`
 - New field `SkipAccountKeysLastUsageCheck` in struct `DatabaseAccountRegenerateKeyParameters`
-- New field `CapacityMode`, `DiagnosticLogSettings`, `EnableAllVersionsAndDeletesChangeFeed`, `EnableMaterializedViews`, `SoftDeleteConfiguration` in struct `DatabaseAccountUpdateProperties`
+- New field `CapacityMode`, `DiagnosticLogSettings`, `EnableAllVersionsAndDeletesChangeFeed`, `EnableEmbeddingGenerator`, `EnableMaterializedViews`, `SoftDeleteConfiguration` in struct `DatabaseAccountUpdateProperties`
+- New field `AddStopWords`, `Filters`, `RemoveStopWords`, `StopWordListKind`, `Tokenizer` in struct `FullTextPath`
+- New field `DefaultSpec`, `Package` in struct `FullTextPolicy`
 - New field `DataMaskingPolicy`, `MaterializedViewDefinition`, `MaterializedViews`, `MaterializedViewsProperties` in struct `RestorableSQLContainerPropertiesResourceContainer`
 - New field `DataMaskingPolicy`, `MaterializedViewDefinition`, `MaterializedViews`, `MaterializedViewsProperties` in struct `SQLContainerGetPropertiesResource`
 - New field `DataMaskingPolicy`, `MaterializedViewDefinition`, `MaterializedViews`, `MaterializedViewsProperties` in struct `SQLContainerResource`
+- New field `EmbeddingSource` in struct `VectorEmbedding`
+
+
+## 4.1.0 (2026-11-11)
+### Features Added
+
+- New struct `ThroughputBucketResource`
+- New field `BackupRetentionLockExpirationTimestamp` in struct `BackupPolicy`
+- New field `BackupRetentionLockExpirationTimestamp` in struct `ContinuousModeBackupPolicy`
+- New field `PerPartitionAutomaticFailoverEnabled` in struct `DatabaseAccountCreateUpdateProperties`
+- New field `PerPartitionAutomaticFailoverEnabled` in struct `DatabaseAccountGetProperties`
+- New field `PerPartitionAutomaticFailoverEnabled` in struct `DatabaseAccountUpdateProperties`
+- New field `BackupRetentionLockExpirationTimestamp` in struct `PeriodicModeBackupPolicy`
 - New field `ThroughputBuckets` in struct `ThroughputSettingsGetPropertiesResource`
 - New field `ThroughputBuckets` in struct `ThroughputSettingsResource`
 

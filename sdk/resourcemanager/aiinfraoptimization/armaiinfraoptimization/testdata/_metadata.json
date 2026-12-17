@@ -2,5 +2,12 @@
   "apiVersions": {
     "Microsoft.AIInfraOptimization": "2026-06-01-preview"
   },
-  "emitterVersion": "0.17.6"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.AIInfraOptimization",
+      "apiVersion": "2026-06-01-preview",
+      "resourceTypes": []
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

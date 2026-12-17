@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.Fabric": "2026-09-01-preview"
   },
-  "emitterVersion": "0.17.4"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Fabric",
+      "apiVersion": "2026-09-01-preview",
+      "resourceTypes": [
+        "capacities"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

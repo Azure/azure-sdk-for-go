@@ -540,7 +540,7 @@ func (t Client) GetTableSASURL(permissions SASPermissions, start time.Time, expi
 	}
 
 	serviceURL := t.client.Endpoint()
-	if !strings.Contains(serviceURL, "/") {
+	if !strings.HasSuffix(serviceURL, "/") {
 		serviceURL += "/"
 	}
 	serviceURL += t.name + "?" + qps

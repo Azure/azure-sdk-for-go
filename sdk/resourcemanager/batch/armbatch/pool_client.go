@@ -20,7 +20,7 @@ import (
 // PoolClient contains the methods for the Pool group.
 // Don't use this type directly, use NewPoolClient() instead.
 //
-// Generated from API version 2025-06-01
+// Generated from API version 2026-10-01
 type PoolClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -43,87 +43,6 @@ func NewPoolClient(subscriptionID string, credential azcore.TokenCredential, opt
 		internal:       cl,
 	}
 	return client, nil
-}
-
-// Create - Creates a new pool inside the specified account.
-// If the operation fails it returns an *azcore.ResponseError type.
-//   - resourceGroupName - The name of the resource group. The name is case insensitive.
-//   - accountName - A name for the Batch account which must be unique within the region. Batch account names must be between
-//     3 and 24 characters in length and must use only numbers and lowercase letters. This name is used as part of the DNS name
-//     that is used to access the Batch service in the region in which the account is created. For example: http://accountname.region.batch.azure.com/.
-//   - poolName - The pool name. This must be unique within the account.
-//   - parameters - Additional parameters for pool creation.
-//   - options - PoolClientCreateOptions contains the optional parameters for the PoolClient.Create method.
-func (client *PoolClient) Create(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters Pool, options *PoolClientCreateOptions) (PoolClientCreateResponse, error) {
-	var err error
-	const operationName = "PoolClient.Create"
-	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
-	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
-	defer func() { endSpan(err) }()
-	req, err := client.createCreateRequest(ctx, resourceGroupName, accountName, poolName, parameters, options)
-	if err != nil {
-		return PoolClientCreateResponse{}, err
-	}
-	httpResp, err := client.internal.Pipeline().Do(req)
-	if err != nil {
-		return PoolClientCreateResponse{}, err
-	}
-	return client.createHandleResponse(httpResp, http.StatusOK)
-}
-
-// createCreateRequest creates the Create request.
-func (client *PoolClient) createCreateRequest(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters Pool, options *PoolClientCreateOptions) (*policy.Request, error) {
-	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}"
-	if client.subscriptionID == "" {
-		return nil, errors.New("parameter subscriptionID cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
-	if resourceGroupName == "" {
-		return nil, errors.New("parameter resourceGroupName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
-	if accountName == "" {
-		return nil, errors.New("parameter accountName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{accountName}", url.PathEscape(accountName))
-	if poolName == "" {
-		return nil, errors.New("parameter poolName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{poolName}", url.PathEscape(poolName))
-	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
-	if err != nil {
-		return nil, err
-	}
-	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
-	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
-	req.Raw().Header["Accept"] = []string{"application/json"}
-	if options != nil && options.IfMatch != nil {
-		req.Raw().Header["If-Match"] = []string{*options.IfMatch}
-	}
-	if options != nil && options.IfNoneMatch != nil {
-		req.Raw().Header["If-None-Match"] = []string{*options.IfNoneMatch}
-	}
-	req.Raw().Header["Content-Type"] = []string{"application/json"}
-	if err := runtime.MarshalAsJSON(req, parameters); err != nil {
-		return nil, err
-	}
-	return req, nil
-}
-
-// createHandleResponse handles the Create response.
-func (client *PoolClient) createHandleResponse(resp *http.Response, successCodes ...int) (PoolClientCreateResponse, error) {
-	result := PoolClientCreateResponse{}
-	if !runtime.HasStatusCode(resp, successCodes...) {
-		return result, runtime.NewResponseError(resp)
-	}
-	if val := resp.Header.Get("Etag"); val != "" {
-		result.Etag = &val
-	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.Pool); err != nil {
-		return PoolClientCreateResponse{}, err
-	}
-	return result, nil
 }
 
 // BeginDelete - Deletes the specified pool.
@@ -151,7 +70,7 @@ func (client *PoolClient) BeginDelete(ctx context.Context, resourceGroupName str
 	}
 }
 
-// Delete - Deletes the specified pool.
+// deleteOperation - Deletes the specified pool.
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *PoolClient) deleteOperation(ctx context.Context, resourceGroupName string, accountName string, poolName string, options *PoolClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
@@ -168,12 +87,13 @@ func (client *PoolClient) deleteOperation(ctx context.Context, resourceGroupName
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted, http.StatusNoContent) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// deleteCreateRequest creates the Delete request.
+// deleteCreateRequest creates the delete request.
 func (client *PoolClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, accountName string, poolName string, _ *PoolClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}"
 	if client.subscriptionID == "" {
@@ -197,9 +117,91 @@ func (client *PoolClient) deleteCreateRequest(ctx context.Context, resourceGroup
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
+}
+
+// Create - Creates a new pool inside the specified account.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - resourceGroupName - The name of the resource group. The name is case insensitive.
+//   - accountName - A name for the Batch account which must be unique within the region. Batch account names must be between
+//     3 and 24 characters in length and must use only numbers and lowercase letters. This name is used as part of the DNS name
+//     that is used to access the Batch service in the region in which the account is created. For example: http://accountname.region.batch.azure.com/.
+//   - poolName - The pool name. This must be unique within the account.
+//   - parameters - Additional parameters for pool creation.
+//   - options - PoolClientCreateOptions contains the optional parameters for the PoolClient.Create method.
+func (client *PoolClient) Create(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters Pool, options *PoolClientCreateOptions) (PoolClientCreateResponse, error) {
+	var err error
+	const operationName = "PoolClient.Create"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.createCreateRequest(ctx, resourceGroupName, accountName, poolName, parameters, options)
+	if err != nil {
+		return PoolClientCreateResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return PoolClientCreateResponse{}, err
+	}
+	resp, err := client.createHandleResponse(httpResp, http.StatusOK)
+	return resp, err
+}
+
+// createCreateRequest creates the Create request.
+func (client *PoolClient) createCreateRequest(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters Pool, options *PoolClientCreateOptions) (*policy.Request, error) {
+	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}"
+	if client.subscriptionID == "" {
+		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
+	if resourceGroupName == "" {
+		return nil, errors.New("parameter resourceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
+	if accountName == "" {
+		return nil, errors.New("parameter accountName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{accountName}", url.PathEscape(accountName))
+	if poolName == "" {
+		return nil, errors.New("parameter poolName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{poolName}", url.PathEscape(poolName))
+	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20261001)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	if options != nil && options.IfMatch != nil {
+		req.Raw().Header["If-Match"] = []string{*options.IfMatch}
+	}
+	if options != nil && options.IfNoneMatch != nil {
+		req.Raw().Header["If-None-Match"] = []string{*options.IfNoneMatch}
+	}
+	req.Raw().Header["Content-Type"] = []string{"application/json"}
+	if err := runtime.MarshalAsJSON(req, parameters); err != nil {
+		return nil, err
+	}
+	return req, nil
+}
+
+// createHandleResponse handles the Create response.
+func (client *PoolClient) createHandleResponse(resp *http.Response, successCodes ...int) (PoolClientCreateResponse, error) {
+	result := PoolClientCreateResponse{}
+	if !runtime.HasStatusCode(resp, successCodes...) {
+		return result, runtime.NewResponseError(resp)
+	}
+	if val := resp.Header.Get("Etag"); val != "" {
+		result.ETag = &val
+	}
+	if err := runtime.UnmarshalAsJSON(resp, &result.Pool); err != nil {
+		return PoolClientCreateResponse{}, err
+	}
+	return result, nil
 }
 
 // DisableAutoScale - Disables automatic scaling for a pool.
@@ -224,7 +226,8 @@ func (client *PoolClient) DisableAutoScale(ctx context.Context, resourceGroupNam
 	if err != nil {
 		return PoolClientDisableAutoScaleResponse{}, err
 	}
-	return client.disableAutoScaleHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.disableAutoScaleHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // disableAutoScaleCreateRequest creates the DisableAutoScale request.
@@ -251,7 +254,7 @@ func (client *PoolClient) disableAutoScaleCreateRequest(ctx context.Context, res
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -264,7 +267,7 @@ func (client *PoolClient) disableAutoScaleHandleResponse(resp *http.Response, su
 		return result, runtime.NewResponseError(resp)
 	}
 	if val := resp.Header.Get("Etag"); val != "" {
-		result.Etag = &val
+		result.ETag = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Pool); err != nil {
 		return PoolClientDisableAutoScaleResponse{}, err
@@ -294,7 +297,8 @@ func (client *PoolClient) Get(ctx context.Context, resourceGroupName string, acc
 	if err != nil {
 		return PoolClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -321,7 +325,7 @@ func (client *PoolClient) getCreateRequest(ctx context.Context, resourceGroupNam
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -334,7 +338,7 @@ func (client *PoolClient) getHandleResponse(resp *http.Response, successCodes ..
 		return result, runtime.NewResponseError(resp)
 	}
 	if val := resp.Header.Get("Etag"); val != "" {
-		result.Etag = &val
+		result.ETag = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Pool); err != nil {
 		return PoolClientGetResponse{}, err
@@ -408,7 +412,7 @@ func (client *PoolClient) listByBatchAccountCreateRequest(ctx context.Context, r
 		if options != nil && options.Select != nil {
 			reqQP.Set("$select", *options.Select)
 		}
-		reqQP.Set("api-version", version20250601)
+		reqQP.Set("api-version", version20261001)
 		if options != nil && options.Maxresults != nil {
 			reqQP.Set("maxresults", strconv.FormatInt(int64(*options.Maxresults), 10))
 		}
@@ -458,7 +462,8 @@ func (client *PoolClient) StopResize(ctx context.Context, resourceGroupName stri
 	if err != nil {
 		return PoolClientStopResizeResponse{}, err
 	}
-	return client.stopResizeHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.stopResizeHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // stopResizeCreateRequest creates the StopResize request.
@@ -485,7 +490,7 @@ func (client *PoolClient) stopResizeCreateRequest(ctx context.Context, resourceG
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -498,7 +503,7 @@ func (client *PoolClient) stopResizeHandleResponse(resp *http.Response, successC
 		return result, runtime.NewResponseError(resp)
 	}
 	if val := resp.Header.Get("Etag"); val != "" {
-		result.Etag = &val
+		result.ETag = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Pool); err != nil {
 		return PoolClientStopResizeResponse{}, err
@@ -516,7 +521,7 @@ func (client *PoolClient) stopResizeHandleResponse(resp *http.Response, successC
 //   - parameters - Pool properties that should be updated. Properties that are supplied will be updated, any property not supplied
 //     will be unchanged.
 //   - options - PoolClientUpdateOptions contains the optional parameters for the PoolClient.Update method.
-func (client *PoolClient) Update(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters Pool, options *PoolClientUpdateOptions) (PoolClientUpdateResponse, error) {
+func (client *PoolClient) Update(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters PoolPatch, options *PoolClientUpdateOptions) (PoolClientUpdateResponse, error) {
 	var err error
 	const operationName = "PoolClient.Update"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
@@ -530,11 +535,12 @@ func (client *PoolClient) Update(ctx context.Context, resourceGroupName string, 
 	if err != nil {
 		return PoolClientUpdateResponse{}, err
 	}
-	return client.updateHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.updateHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // updateCreateRequest creates the Update request.
-func (client *PoolClient) updateCreateRequest(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters Pool, options *PoolClientUpdateOptions) (*policy.Request, error) {
+func (client *PoolClient) updateCreateRequest(ctx context.Context, resourceGroupName string, accountName string, poolName string, parameters PoolPatch, options *PoolClientUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Batch/batchAccounts/{accountName}/pools/{poolName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -557,7 +563,7 @@ func (client *PoolClient) updateCreateRequest(ctx context.Context, resourceGroup
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	if options != nil && options.IfMatch != nil {
@@ -577,7 +583,7 @@ func (client *PoolClient) updateHandleResponse(resp *http.Response, successCodes
 		return result, runtime.NewResponseError(resp)
 	}
 	if val := resp.Header.Get("Etag"); val != "" {
-		result.Etag = &val
+		result.ETag = &val
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.Pool); err != nil {
 		return PoolClientUpdateResponse{}, err

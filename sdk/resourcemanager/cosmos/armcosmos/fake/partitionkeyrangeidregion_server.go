@@ -47,7 +47,7 @@ func (p *PartitionKeyRangeIDRegionServerTransport) Do(req *http.Request) (*http.
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return p.dispatchToMethodFake(req, method)
@@ -58,8 +58,8 @@ func (p *PartitionKeyRangeIDRegionServerTransport) dispatchToMethodFake(req *htt
 	go func() {
 		var intercepted bool
 		var res result
-		if partitionKeyRangeIdRegionServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = partitionKeyRangeIdRegionServerTransportInterceptor.Do(req)
+		if partitionKeyRangeIDRegionServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = partitionKeyRangeIDRegionServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -140,7 +140,7 @@ func (p *PartitionKeyRangeIDRegionServerTransport) dispatchNewListMetricsPager(r
 }
 
 // set this to conditionally intercept incoming requests to PartitionKeyRangeIDRegionServerTransport
-var partitionKeyRangeIdRegionServerTransportInterceptor interface {
+var partitionKeyRangeIDRegionServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

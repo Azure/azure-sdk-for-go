@@ -12,7 +12,28 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetCreate.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetDelete.json
+func ExampleFleetClient_BeginDelete() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewFleetClient().BeginDelete(ctx, "rg1", "fleet1", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetCreate.json
 func ExampleFleetClient_Create() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -53,28 +74,7 @@ func ExampleFleetClient_Create() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetDelete.json
-func ExampleFleetClient_BeginDelete() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewFleetClient().BeginDelete(ctx, "rg1", "fleet1", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetGet.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetGet.json
 func ExampleFleetClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -109,64 +109,7 @@ func ExampleFleetClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetList.json
-func ExampleFleetClient_NewListPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewFleetClient().NewListPager(nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armcosmos.FleetClientListResponse{
-		// 	FleetListResult: armcosmos.FleetListResult{
-		// 		Value: []*armcosmos.FleetResource{
-		// 			{
-		// 				Name: to.Ptr("fleet1"),
-		// 				Type: to.Ptr("Microsoft.DocumentDB/fleets"),
-		// 				ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/rg1/providers/Microsoft.DocumentDB/fleets/fleet1"),
-		// 				Location: to.Ptr("West US"),
-		// 				Properties: &armcosmos.FleetResourceProperties{
-		// 					ProvisioningState: to.Ptr(armcosmos.StatusSucceeded),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 					"Dept": to.Ptr("Finance"),
-		// 					"Environment": to.Ptr("Production"),
-		// 				},
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("fleet2"),
-		// 				Type: to.Ptr("Microsoft.DocumentDB/fleets"),
-		// 				ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/rg2/providers/Microsoft.DocumentDB/fleets/fleet2"),
-		// 				Location: to.Ptr("East US"),
-		// 				Properties: &armcosmos.FleetResourceProperties{
-		// 					ProvisioningState: to.Ptr(armcosmos.StatusSucceeded),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 					"Dept": to.Ptr("IT"),
-		// 					"Environment": to.Ptr("Development"),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetList_ListByResourceGroup.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetList_ListByResourceGroup.json
 func ExampleFleetClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -223,7 +166,64 @@ func ExampleFleetClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetUpdate.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetList.json
+func ExampleFleetClient_NewListPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewFleetClient().NewListPager(nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armcosmos.FleetClientListResponse{
+		// 	FleetListResult: armcosmos.FleetListResult{
+		// 		Value: []*armcosmos.FleetResource{
+		// 			{
+		// 				Name: to.Ptr("fleet1"),
+		// 				Type: to.Ptr("Microsoft.DocumentDB/fleets"),
+		// 				ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/rg1/providers/Microsoft.DocumentDB/fleets/fleet1"),
+		// 				Location: to.Ptr("West US"),
+		// 				Properties: &armcosmos.FleetResourceProperties{
+		// 					ProvisioningState: to.Ptr(armcosmos.StatusSucceeded),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 					"Dept": to.Ptr("Finance"),
+		// 					"Environment": to.Ptr("Production"),
+		// 				},
+		// 			},
+		// 			{
+		// 				Name: to.Ptr("fleet2"),
+		// 				Type: to.Ptr("Microsoft.DocumentDB/fleets"),
+		// 				ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/rg2/providers/Microsoft.DocumentDB/fleets/fleet2"),
+		// 				Location: to.Ptr("East US"),
+		// 				Properties: &armcosmos.FleetResourceProperties{
+		// 					ProvisioningState: to.Ptr(armcosmos.StatusSucceeded),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 					"Dept": to.Ptr("IT"),
+		// 					"Environment": to.Ptr("Development"),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetUpdate.json
 func ExampleFleetClient_Update() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

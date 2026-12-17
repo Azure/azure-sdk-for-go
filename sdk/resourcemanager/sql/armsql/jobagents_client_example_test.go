@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/CreateOrUpdateJobAgent.json
+// Generated from example definition: 2026-11-01-preview/CreateOrUpdateJobAgent.json
 func ExampleJobAgentsClient_BeginCreateOrUpdate_createOrUpdateAJobAgent() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -56,7 +56,7 @@ func ExampleJobAgentsClient_BeginCreateOrUpdate_createOrUpdateAJobAgent() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/CreateOrUpdateJobAgentWithIdentity.json
+// Generated from example definition: 2026-11-01-preview/CreateOrUpdateJobAgentWithIdentity.json
 func ExampleJobAgentsClient_BeginCreateOrUpdate_createOrUpdateAJobAgentWithIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -111,7 +111,7 @@ func ExampleJobAgentsClient_BeginCreateOrUpdate_createOrUpdateAJobAgentWithIdent
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/CreateOrUpdateJobAgentWithSku.json
+// Generated from example definition: 2026-11-01-preview/CreateOrUpdateJobAgentWithSku.json
 func ExampleJobAgentsClient_BeginCreateOrUpdate_createOrUpdateAJobAgentWithSku() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -158,7 +158,7 @@ func ExampleJobAgentsClient_BeginCreateOrUpdate_createOrUpdateAJobAgentWithSku()
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DeleteJobAgent.json
+// Generated from example definition: 2026-11-01-preview/DeleteJobAgent.json
 func ExampleJobAgentsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -184,7 +184,143 @@ func ExampleJobAgentsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/GetJobAgent.json
+// Generated from example definition: 2026-11-01-preview/UpdateJobAgent.json
+func ExampleJobAgentsClient_BeginUpdate_updateAJobAgentSTags() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewJobAgentsClient().BeginUpdate(ctx, "group1", "server1", "agent1", armsql.JobAgentUpdate{
+		Tags: map[string]*string{
+			"mytag1": to.Ptr("myvalue1"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.JobAgentsClientUpdateResponse{
+	// 	JobAgent: armsql.JobAgent{
+	// 		Name: to.Ptr("agent1"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/jobAgents"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/jobAgents/agent1"),
+	// 		Location: to.Ptr("southeastasia"),
+	// 		Properties: &armsql.JobAgentProperties{
+	// 			DatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/databases/db1"),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"mytag1": to.Ptr("myvalue1"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/UpdateJobAgentWithIdentity.json
+func ExampleJobAgentsClient_BeginUpdate_updateAJobAgentSIdentity() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewJobAgentsClient().BeginUpdate(ctx, "group1", "server1", "agent1", armsql.JobAgentUpdate{
+		Identity: &armsql.JobAgentIdentity{
+			Type: to.Ptr(armsql.JobAgentIdentityTypeUserAssigned),
+			UserAssignedIdentities: map[string]*armsql.JobAgentUserAssignedIdentity{
+				"/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/test-umi": {},
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.JobAgentsClientUpdateResponse{
+	// 	JobAgent: armsql.JobAgent{
+	// 		Name: to.Ptr("agent1"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/jobAgents"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/jobAgents/agent1"),
+	// 		Identity: &armsql.JobAgentIdentity{
+	// 			Type: to.Ptr(armsql.JobAgentIdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armsql.JobAgentUserAssignedIdentity{
+	// 				"/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/test-umi": &armsql.JobAgentUserAssignedIdentity{
+	// 					ClientID: to.Ptr("e09c8507-0000-0000-97e2-18c5beec59dc"),
+	// 					PrincipalID: to.Ptr("0c29d9b7-0ae2-4014-96ea-faf8e0cf2bc7"),
+	// 				},
+	// 			},
+	// 		},
+	// 		Location: to.Ptr("southeastasia"),
+	// 		Properties: &armsql.JobAgentProperties{
+	// 			DatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/databases/db1"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/UpdateJobAgentWithSku.json
+func ExampleJobAgentsClient_BeginUpdate_updateAJobAgentSSku() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewJobAgentsClient().BeginUpdate(ctx, "group1", "server1", "agent1", armsql.JobAgentUpdate{
+		SKU: &armsql.SKU{
+			Name: to.Ptr("JA200"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.JobAgentsClientUpdateResponse{
+	// 	JobAgent: armsql.JobAgent{
+	// 		Name: to.Ptr("agent1"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/jobAgents"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/jobAgents/agent1"),
+	// 		Location: to.Ptr("southeastasia"),
+	// 		Properties: &armsql.JobAgentProperties{
+	// 			DatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/databases/db1"),
+	// 		},
+	// 		SKU: &armsql.SKU{
+	// 			Name: to.Ptr("JA200"),
+	// 			Capacity: to.Ptr[int32](200),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/GetJobAgent.json
 func ExampleJobAgentsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -219,7 +355,7 @@ func ExampleJobAgentsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ListJobAgentsByServer.json
+// Generated from example definition: 2026-11-01-preview/ListJobAgentsByServer.json
 func ExampleJobAgentsClient_NewListByServerPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -274,140 +410,4 @@ func ExampleJobAgentsClient_NewListByServerPager() {
 		// 	},
 		// }
 	}
-}
-
-// Generated from example definition: 2026-08-01-preview/UpdateJobAgent.json
-func ExampleJobAgentsClient_BeginUpdate_updateAJobAgentSTags() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewJobAgentsClient().BeginUpdate(ctx, "group1", "server1", "agent1", armsql.JobAgentUpdate{
-		Tags: map[string]*string{
-			"mytag1": to.Ptr("myvalue1"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.JobAgentsClientUpdateResponse{
-	// 	JobAgent: armsql.JobAgent{
-	// 		Name: to.Ptr("agent1"),
-	// 		Type: to.Ptr("Microsoft.Sql/servers/jobAgents"),
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/jobAgents/agent1"),
-	// 		Location: to.Ptr("southeastasia"),
-	// 		Properties: &armsql.JobAgentProperties{
-	// 			DatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/databases/db1"),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 			"mytag1": to.Ptr("myvalue1"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/UpdateJobAgentWithIdentity.json
-func ExampleJobAgentsClient_BeginUpdate_updateAJobAgentSIdentity() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewJobAgentsClient().BeginUpdate(ctx, "group1", "server1", "agent1", armsql.JobAgentUpdate{
-		Identity: &armsql.JobAgentIdentity{
-			Type: to.Ptr(armsql.JobAgentIdentityTypeUserAssigned),
-			UserAssignedIdentities: map[string]*armsql.JobAgentUserAssignedIdentity{
-				"/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/test-umi": {},
-			},
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.JobAgentsClientUpdateResponse{
-	// 	JobAgent: armsql.JobAgent{
-	// 		Name: to.Ptr("agent1"),
-	// 		Type: to.Ptr("Microsoft.Sql/servers/jobAgents"),
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/jobAgents/agent1"),
-	// 		Identity: &armsql.JobAgentIdentity{
-	// 			Type: to.Ptr(armsql.JobAgentIdentityTypeUserAssigned),
-	// 			UserAssignedIdentities: map[string]*armsql.JobAgentUserAssignedIdentity{
-	// 				"/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.ManagedIdentity/userAssignedIdentities/test-umi": &armsql.JobAgentUserAssignedIdentity{
-	// 					ClientID: to.Ptr("e09c8507-0000-0000-97e2-18c5beec59dc"),
-	// 					PrincipalID: to.Ptr("0c29d9b7-0ae2-4014-96ea-faf8e0cf2bc7"),
-	// 				},
-	// 			},
-	// 		},
-	// 		Location: to.Ptr("southeastasia"),
-	// 		Properties: &armsql.JobAgentProperties{
-	// 			DatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/databases/db1"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-08-01-preview/UpdateJobAgentWithSku.json
-func ExampleJobAgentsClient_BeginUpdate_updateAJobAgentSSku() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewJobAgentsClient().BeginUpdate(ctx, "group1", "server1", "agent1", armsql.JobAgentUpdate{
-		SKU: &armsql.SKU{
-			Name: to.Ptr("JA200"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armsql.JobAgentsClientUpdateResponse{
-	// 	JobAgent: armsql.JobAgent{
-	// 		Name: to.Ptr("agent1"),
-	// 		Type: to.Ptr("Microsoft.Sql/servers/jobAgents"),
-	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/jobAgents/agent1"),
-	// 		Location: to.Ptr("southeastasia"),
-	// 		Properties: &armsql.JobAgentProperties{
-	// 			DatabaseID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/group1/providers/Microsoft.Sql/servers/server1/databases/db1"),
-	// 		},
-	// 		SKU: &armsql.SKU{
-	// 			Name: to.Ptr("JA200"),
-	// 			Capacity: to.Ptr[int32](200),
-	// 		},
-	// 	},
-	// }
 }

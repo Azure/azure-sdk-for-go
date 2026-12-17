@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterCreate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterCreate.json
 func ExampleCassandraClustersClient_BeginCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -132,7 +132,7 @@ func ExampleCassandraClustersClient_BeginCreateUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterDeallocate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterDeallocate.json
 func ExampleCassandraClustersClient_BeginDeallocate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -153,7 +153,7 @@ func ExampleCassandraClustersClient_BeginDeallocate() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterDelete.json
 func ExampleCassandraClustersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -174,7 +174,210 @@ func ExampleCassandraClustersClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraCommand.json
+func ExampleCassandraClustersClient_BeginInvokeCommand() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewCassandraClustersClient().BeginInvokeCommand(ctx, "cassandra-prod-rg", "cassandra-prod", armcosmos.CommandPostBody{
+		Arguments: map[string]*string{
+			"status": to.Ptr(""),
+		},
+		Command: to.Ptr("nodetool"),
+		Host:    to.Ptr("10.0.1.12"),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraCommandAsync.json
+func ExampleCassandraClustersClient_BeginInvokeCommandAsync() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewCassandraClustersClient().BeginInvokeCommandAsync(ctx, "cassandra-prod-rg", "cassandra-prod", armcosmos.CommandAsyncPostBody{
+		Arguments: map[string]any{
+			"status": "",
+		},
+		Command: to.Ptr("nodetool"),
+		Host:    to.Ptr("10.0.1.12"),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armcosmos.CassandraClustersClientInvokeCommandAsyncResponse{
+	// 	CommandPublicResource: armcosmos.CommandPublicResource{
+	// 		Arguments: map[string]any{
+	// 			"status": "",
+	// 		},
+	// 		CassandraStopStart: to.Ptr(false),
+	// 		Command: to.Ptr("nodetool"),
+	// 		Host: to.Ptr("10.0.1.12"),
+	// 		IsAdmin: to.Ptr(false),
+	// 		OutputFile: to.Ptr("301fc7c1-397f-4e4a-89db-478f61f89d67"),
+	// 		ReadWrite: to.Ptr(false),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterStart.json
+func ExampleCassandraClustersClient_BeginStart() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewCassandraClustersClient().BeginStart(ctx, "cassandra-prod-rg", "cassandra-prod", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterPatch.json
+func ExampleCassandraClustersClient_BeginUpdate() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewCassandraClustersClient().BeginUpdate(ctx, "cassandra-prod-rg", "cassandra-prod", armcosmos.ClusterResource{
+		Properties: &armcosmos.ClusterResourceProperties{
+			AuthenticationMethod: to.Ptr(armcosmos.AuthenticationMethodNone),
+			ExternalGossipCertificates: []*armcosmos.Certificate{
+				{
+					Pem: to.Ptr("-----BEGIN CERTIFICATE-----\n...Base64 encoded certificate...\n-----END CERTIFICATE-----"),
+				},
+			},
+			ExternalSeedNodes: []*armcosmos.SeedNode{
+				{
+					IPAddress: to.Ptr("10.52.221.2"),
+				},
+				{
+					IPAddress: to.Ptr("10.52.221.3"),
+				},
+				{
+					IPAddress: to.Ptr("10.52.221.4"),
+				},
+			},
+			HoursBetweenBackups: to.Ptr[int32](12),
+		},
+		Tags: map[string]*string{
+			"owner": to.Ptr("mike"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armcosmos.CassandraClustersClientUpdateResponse{
+	// 	ClusterResource: armcosmos.ClusterResource{
+	// 		Name: to.Ptr("cassandra-prod"),
+	// 		Type: to.Ptr("Microsoft.DocumentDB/cassandraClusters"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/cassandra-prod-rg/providers/Microsoft.DocumentDB/cassandraClusters/cassandra-prod"),
+	// 		Location: to.Ptr("West US"),
+	// 		Properties: &armcosmos.ClusterResourceProperties{
+	// 			AuthenticationMethod: to.Ptr(armcosmos.AuthenticationMethodCassandra),
+	// 			CassandraVersion: to.Ptr("3.11"),
+	// 			ClientCertificates: []*armcosmos.Certificate{
+	// 				{
+	// 					Pem: to.Ptr("-----BEGIN CERTIFICATE-----\n...Base64 encoded certificate...\n-----END CERTIFICATE-----"),
+	// 				},
+	// 			},
+	// 			ClusterNameOverride: to.Ptr("ClusterNameIllegalForAzureResource"),
+	// 			DelegatedManagementSubnetID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/customer-vnet-rg/providers/Microsoft.Network/virtualNetworks/customer-vnet/subnets/management"),
+	// 			ExternalGossipCertificates: []*armcosmos.Certificate{
+	// 				{
+	// 					Pem: to.Ptr("-----BEGIN CERTIFICATE-----\n...Base64 encoded certificate...\n-----END CERTIFICATE-----"),
+	// 				},
+	// 			},
+	// 			ExternalSeedNodes: []*armcosmos.SeedNode{
+	// 				{
+	// 					IPAddress: to.Ptr("10.52.221.2"),
+	// 				},
+	// 				{
+	// 					IPAddress: to.Ptr("10.52.221.3"),
+	// 				},
+	// 				{
+	// 					IPAddress: to.Ptr("10.52.221.4"),
+	// 				},
+	// 			},
+	// 			GossipCertificates: []*armcosmos.Certificate{
+	// 				{
+	// 					Pem: to.Ptr("-----BEGIN CERTIFICATE-----\n...Base64 encoded certificate...\n-----END CERTIFICATE-----"),
+	// 				},
+	// 			},
+	// 			HoursBetweenBackups: to.Ptr[int32](24),
+	// 			ProvisioningState: to.Ptr(armcosmos.ManagedCassandraProvisioningStateSucceeded),
+	// 			SeedNodes: []*armcosmos.SeedNode{
+	// 				{
+	// 					IPAddress: to.Ptr("10.52.221.2"),
+	// 				},
+	// 				{
+	// 					IPAddress: to.Ptr("10.52.221.3"),
+	// 				},
+	// 				{
+	// 					IPAddress: to.Ptr("10.52.221.4"),
+	// 				},
+	// 				{
+	// 					IPAddress: to.Ptr("192.168.12.2"),
+	// 				},
+	// 				{
+	// 					IPAddress: to.Ptr("192.168.12.3"),
+	// 				},
+	// 				{
+	// 					IPAddress: to.Ptr("192.168.12.4"),
+	// 				},
+	// 			},
+	// 		},
+	// 		Tags: map[string]*string{
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterGet.json
 func ExampleCassandraClustersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -258,7 +461,7 @@ func ExampleCassandraClustersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraBackup.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraBackup.json
 func ExampleCassandraClustersClient_GetBackup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -287,7 +490,7 @@ func ExampleCassandraClustersClient_GetBackup() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraCommandResult.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraCommandResult.json
 func ExampleCassandraClustersClient_GetCommandAsync() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -321,77 +524,7 @@ func ExampleCassandraClustersClient_GetCommandAsync() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraCommand.json
-func ExampleCassandraClustersClient_BeginInvokeCommand() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewCassandraClustersClient().BeginInvokeCommand(ctx, "cassandra-prod-rg", "cassandra-prod", armcosmos.CommandPostBody{
-		Arguments: map[string]*string{
-			"status": to.Ptr(""),
-		},
-		Command: to.Ptr("nodetool"),
-		Host:    to.Ptr("10.0.1.12"),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraCommandAsync.json
-func ExampleCassandraClustersClient_BeginInvokeCommandAsync() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewCassandraClustersClient().BeginInvokeCommandAsync(ctx, "cassandra-prod-rg", "cassandra-prod", armcosmos.CommandAsyncPostBody{
-		Arguments: map[string]any{
-			"status": "",
-		},
-		Command: to.Ptr("nodetool"),
-		Host:    to.Ptr("10.0.1.12"),
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armcosmos.CassandraClustersClientInvokeCommandAsyncResponse{
-	// 	CommandPublicResource: armcosmos.CommandPublicResource{
-	// 		Arguments: map[string]any{
-	// 			"status": "",
-	// 		},
-	// 		CassandraStopStart: to.Ptr(false),
-	// 		Command: to.Ptr("nodetool"),
-	// 		Host: to.Ptr("10.0.1.12"),
-	// 		IsAdmin: to.Ptr(false),
-	// 		OutputFile: to.Ptr("301fc7c1-397f-4e4a-89db-478f61f89d67"),
-	// 		ReadWrite: to.Ptr(false),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraBackupsList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraBackupsList.json
 func ExampleCassandraClustersClient_NewListBackupsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -448,7 +581,7 @@ func ExampleCassandraClustersClient_NewListBackupsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterListByResourceGroup.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterListByResourceGroup.json
 func ExampleCassandraClustersClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -541,7 +674,7 @@ func ExampleCassandraClustersClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterListBySubscription.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraClusterListBySubscription.json
 func ExampleCassandraClustersClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -634,7 +767,7 @@ func ExampleCassandraClustersClient_NewListBySubscriptionPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraListCommand.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraListCommand.json
 func ExampleCassandraClustersClient_NewListCommandPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -676,28 +809,7 @@ func ExampleCassandraClustersClient_NewListCommandPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterStart.json
-func ExampleCassandraClustersClient_BeginStart() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewCassandraClustersClient().BeginStart(ctx, "cassandra-prod-rg", "cassandra-prod", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraStatus.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBManagedCassandraStatus.json
 func ExampleCassandraClustersClient_Status() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -848,118 +960,6 @@ func ExampleCassandraClustersClient_Status() {
 	// 			RepairSchedules: map[string]*string{
 	// 				"00000000-0000-0001-0000-000000000000": to.Ptr("ACTIVE"),
 	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-04-01-preview/CosmosDBManagedCassandraClusterPatch.json
-func ExampleCassandraClustersClient_BeginUpdate() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewCassandraClustersClient().BeginUpdate(ctx, "cassandra-prod-rg", "cassandra-prod", armcosmos.ClusterResource{
-		Properties: &armcosmos.ClusterResourceProperties{
-			AuthenticationMethod: to.Ptr(armcosmos.AuthenticationMethodNone),
-			ExternalGossipCertificates: []*armcosmos.Certificate{
-				{
-					Pem: to.Ptr("-----BEGIN CERTIFICATE-----\n...Base64 encoded certificate...\n-----END CERTIFICATE-----"),
-				},
-			},
-			ExternalSeedNodes: []*armcosmos.SeedNode{
-				{
-					IPAddress: to.Ptr("10.52.221.2"),
-				},
-				{
-					IPAddress: to.Ptr("10.52.221.3"),
-				},
-				{
-					IPAddress: to.Ptr("10.52.221.4"),
-				},
-			},
-			HoursBetweenBackups: to.Ptr[int32](12),
-		},
-		Tags: map[string]*string{
-			"owner": to.Ptr("mike"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armcosmos.CassandraClustersClientUpdateResponse{
-	// 	ClusterResource: armcosmos.ClusterResource{
-	// 		Name: to.Ptr("cassandra-prod"),
-	// 		Type: to.Ptr("Microsoft.DocumentDB/cassandraClusters"),
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/cassandra-prod-rg/providers/Microsoft.DocumentDB/cassandraClusters/cassandra-prod"),
-	// 		Location: to.Ptr("West US"),
-	// 		Properties: &armcosmos.ClusterResourceProperties{
-	// 			AuthenticationMethod: to.Ptr(armcosmos.AuthenticationMethodCassandra),
-	// 			CassandraVersion: to.Ptr("3.11"),
-	// 			ClientCertificates: []*armcosmos.Certificate{
-	// 				{
-	// 					Pem: to.Ptr("-----BEGIN CERTIFICATE-----\n...Base64 encoded certificate...\n-----END CERTIFICATE-----"),
-	// 				},
-	// 			},
-	// 			ClusterNameOverride: to.Ptr("ClusterNameIllegalForAzureResource"),
-	// 			DelegatedManagementSubnetID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/customer-vnet-rg/providers/Microsoft.Network/virtualNetworks/customer-vnet/subnets/management"),
-	// 			ExternalGossipCertificates: []*armcosmos.Certificate{
-	// 				{
-	// 					Pem: to.Ptr("-----BEGIN CERTIFICATE-----\n...Base64 encoded certificate...\n-----END CERTIFICATE-----"),
-	// 				},
-	// 			},
-	// 			ExternalSeedNodes: []*armcosmos.SeedNode{
-	// 				{
-	// 					IPAddress: to.Ptr("10.52.221.2"),
-	// 				},
-	// 				{
-	// 					IPAddress: to.Ptr("10.52.221.3"),
-	// 				},
-	// 				{
-	// 					IPAddress: to.Ptr("10.52.221.4"),
-	// 				},
-	// 			},
-	// 			GossipCertificates: []*armcosmos.Certificate{
-	// 				{
-	// 					Pem: to.Ptr("-----BEGIN CERTIFICATE-----\n...Base64 encoded certificate...\n-----END CERTIFICATE-----"),
-	// 				},
-	// 			},
-	// 			HoursBetweenBackups: to.Ptr[int32](24),
-	// 			ProvisioningState: to.Ptr(armcosmos.ManagedCassandraProvisioningStateSucceeded),
-	// 			SeedNodes: []*armcosmos.SeedNode{
-	// 				{
-	// 					IPAddress: to.Ptr("10.52.221.2"),
-	// 				},
-	// 				{
-	// 					IPAddress: to.Ptr("10.52.221.3"),
-	// 				},
-	// 				{
-	// 					IPAddress: to.Ptr("10.52.221.4"),
-	// 				},
-	// 				{
-	// 					IPAddress: to.Ptr("192.168.12.2"),
-	// 				},
-	// 				{
-	// 					IPAddress: to.Ptr("192.168.12.3"),
-	// 				},
-	// 				{
-	// 					IPAddress: to.Ptr("192.168.12.4"),
-	// 				},
-	// 			},
-	// 		},
-	// 		Tags: map[string]*string{
 	// 		},
 	// 	},
 	// }

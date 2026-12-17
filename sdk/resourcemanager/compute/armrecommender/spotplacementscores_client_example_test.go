@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-05-preview/GetSpotPlacementScores.json
+// Generated from example definition: 2026-12-05/GetSpotPlacementScores.json
 func ExampleSpotPlacementScoresClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -44,7 +44,7 @@ func ExampleSpotPlacementScoresClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-05-preview/GenerateSpotPlacementScores.json
+// Generated from example definition: 2026-12-05/GenerateSpotPlacementScores.json
 func ExampleSpotPlacementScoresClient_Post_returnsSpotVMPlacementScoresForGivenConfigurations() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -131,11 +131,105 @@ func ExampleSpotPlacementScoresClient_Post_returnsSpotVMPlacementScoresForGivenC
 	// 				SKU: to.Ptr("Standard_D2_v2"),
 	// 			},
 	// 		},
+	// 		Priority: to.Ptr(armrecommender.SpotPlacementPrioritySpot),
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-10-05-preview/GenerateSpotPlacementScoresWithoutDesiredLocation.json
+// Generated from example definition: 2026-12-05/GenerateSpotPlacementScoresWithSpotPlusPriority.json
+func ExampleSpotPlacementScoresClient_Post_returnsSpotPlusVMPlacementScoresForGivenConfigurations() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armrecommender.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewSpotPlacementScoresClient().Post(ctx, "eastus", armrecommender.SpotPlacementScoresInput{
+		AvailabilityZones: to.Ptr(true),
+		DesiredCount:      to.Ptr[int32](1),
+		DesiredLocations: []*string{
+			to.Ptr("eastus"),
+			to.Ptr("eastus2"),
+		},
+		DesiredSizes: []*armrecommender.ResourceSize{
+			{
+				SKU: to.Ptr("Standard_D2_v2"),
+			},
+		},
+		Priority: to.Ptr(armrecommender.SpotPlacementPrioritySpotPlus),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armrecommender.SpotPlacementScoresClientPostResponse{
+	// 	SpotPlacementScoresResponse: armrecommender.SpotPlacementScoresResponse{
+	// 		AvailabilityZones: to.Ptr(true),
+	// 		DesiredCount: to.Ptr[int32](1),
+	// 		DesiredLocations: []*string{
+	// 			to.Ptr("eastus"),
+	// 			to.Ptr("eastus2"),
+	// 		},
+	// 		DesiredSizes: []*armrecommender.ResourceSize{
+	// 			{
+	// 				SKU: to.Ptr("Standard_D2_v2"),
+	// 			},
+	// 		},
+	// 		PlacementScores: []*armrecommender.PlacementScore{
+	// 			{
+	// 				AvailabilityZone: to.Ptr("1"),
+	// 				PlacementPreference: to.Ptr[int32](10),
+	// 				Region: to.Ptr("eastus"),
+	// 				Score: to.Ptr(armrecommender.PlacementScoreValueHigh),
+	// 				SKU: to.Ptr("Standard_D2_v2"),
+	// 			},
+	// 			{
+	// 				AvailabilityZone: to.Ptr("2"),
+	// 				PlacementPreference: to.Ptr[int32](9),
+	// 				Region: to.Ptr("eastus"),
+	// 				Score: to.Ptr(armrecommender.PlacementScoreValueHigh),
+	// 				SKU: to.Ptr("Standard_D2_v2"),
+	// 			},
+	// 			{
+	// 				AvailabilityZone: to.Ptr("3"),
+	// 				PlacementPreference: to.Ptr[int32](5),
+	// 				Region: to.Ptr("eastus"),
+	// 				Score: to.Ptr(armrecommender.PlacementScoreValueMedium),
+	// 				SKU: to.Ptr("Standard_D2_v2"),
+	// 			},
+	// 			{
+	// 				AvailabilityZone: to.Ptr("1"),
+	// 				PlacementPreference: to.Ptr[int32](10),
+	// 				Region: to.Ptr("eastus2"),
+	// 				Score: to.Ptr(armrecommender.PlacementScoreValueHigh),
+	// 				SKU: to.Ptr("Standard_D2_v2"),
+	// 			},
+	// 			{
+	// 				AvailabilityZone: to.Ptr("2"),
+	// 				PlacementPreference: to.Ptr[int32](6),
+	// 				Region: to.Ptr("eastus2"),
+	// 				Score: to.Ptr(armrecommender.PlacementScoreValueMedium),
+	// 				SKU: to.Ptr("Standard_D2_v2"),
+	// 			},
+	// 			{
+	// 				AvailabilityZone: to.Ptr("3"),
+	// 				PlacementPreference: to.Ptr[int32](9),
+	// 				Region: to.Ptr("eastus2"),
+	// 				Score: to.Ptr(armrecommender.PlacementScoreValueHigh),
+	// 				SKU: to.Ptr("Standard_D2_v2"),
+	// 			},
+	// 		},
+	// 		Priority: to.Ptr(armrecommender.SpotPlacementPrioritySpotPlus),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-05/GenerateSpotPlacementScoresWithoutDesiredLocation.json
 func ExampleSpotPlacementScoresClient_Post_returnsSpotVMPlacementScoresUsingTheRequestURILocationAsTheDesiredLocationWhenDesiredLocationsIsNotSpecified() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -196,6 +290,7 @@ func ExampleSpotPlacementScoresClient_Post_returnsSpotVMPlacementScoresUsingTheR
 	// 				SKU: to.Ptr("Standard_D2_v2"),
 	// 			},
 	// 		},
+	// 		Priority: to.Ptr(armrecommender.SpotPlacementPrioritySpot),
 	// 	},
 	// }
 }

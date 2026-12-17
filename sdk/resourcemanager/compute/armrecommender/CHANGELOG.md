@@ -1,5 +1,41 @@
 # Release History
 
+## 1.0.0 (2026-12-17)
+### Breaking Changes
+
+- Enum `SKUMixPlacementAllocationStrategy` has been removed
+- Enum `SKUMixPlacementCapacityLimitReason` has been removed
+- Enum `SKUMixPlacementCapacityType` has been removed
+- Enum `SKUMixPlacementOSType` has been removed
+- Enum `SKUMixPlacementPartialFulfillmentReason` has been removed
+- Enum `SKUMixPlacementPriority` has been removed
+- Enum `SKUMixPlacementZonalDistributionStrategy` has been removed
+- Function `*ClientFactory.NewSKUMixPlacementScoresClient` has been removed
+- Function `NewSKUMixPlacementScoresClient` has been removed
+- Function `*SKUMixPlacementScoresClient.Get` has been removed
+- Function `*SKUMixPlacementScoresClient.Post` has been removed
+- Struct `SKUMixPlacementBase` has been removed
+- Struct `SKUMixPlacementCapacityLimit` has been removed
+- Struct `SKUMixPlacementCapacityProfile` has been removed
+- Struct `SKUMixPlacementDeploymentChoice` has been removed
+- Struct `SKUMixPlacementInstanceDescription` has been removed
+- Struct `SKUMixPlacementItem` has been removed
+- Struct `SKUMixPlacementProperties` has been removed
+- Struct `SKUMixPlacementRequest` has been removed
+- Struct `SKUMixPlacementResponse` has been removed
+- Struct `SKUMixPlacementSpotPriorityProfile` has been removed
+- Struct `SKUMixPlacementVMSize` has been removed
+- Struct `SKUMixPlacementZoneAllocationPolicy` has been removed
+- Struct `SKUMixPlacementZonePreference` has been removed
+
+### Features Added
+
+- Package API version: Microsoft.Compute to `2026-12-05`.
+- New enum type `SpotPlacementPriority` with values `SpotPlacementPrioritySpot`, `SpotPlacementPrioritySpotPlus`
+- New field `Priority` in struct `SpotPlacementScoresInput`
+- New field `Priority` in struct `SpotPlacementScoresResponse`
+
+
 ## 0.4.0 (2026-11-05)
 ### Breaking Changes
 

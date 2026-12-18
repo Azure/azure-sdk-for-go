@@ -1,5 +1,16 @@
 # Release History
 
+## 1.8.0-beta.2 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+* Fixed `sas.QueryParameters` sharing the time format of `st`/`se` with `skt`/`ske`, so a SAS that used different formats for them could be re-encoded differently from what was signed (e.g. by `sas.URLParts.String()`) and intermittently fail authentication.
+
+### Other Changes
+
 ## 1.8.0-beta.1 (2026-11-12)
 
 ### Features Added

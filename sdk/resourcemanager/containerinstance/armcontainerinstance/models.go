@@ -45,7 +45,7 @@ type AzureFileVolume struct {
 	StorageAccountKeyReference *string
 
 	// The client id of the user-assigned managed identity that has access to the Azure File share.
-	UserAssignedIdentityClientID *string
+	UserManagedIdentityClientID *string
 }
 
 // CachedImages - The cached image and OS type.

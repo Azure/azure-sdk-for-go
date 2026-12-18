@@ -2,5 +2,15 @@
   "apiVersions": {
     "Kore.AgentPlatform": "2026-07-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Kore.AgentPlatform",
+      "apiVersion": "2026-07-01-preview",
+      "resourceTypes": [
+        "organizations",
+        "organizations/workspaces"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

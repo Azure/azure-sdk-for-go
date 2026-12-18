@@ -2,5 +2,12 @@
   "apiVersions": {
     "Qumulo.Storage": "2026-04-16"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Qumulo.Storage",
+      "apiVersion": "2026-04-16",
+      "resourceTypes": []
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

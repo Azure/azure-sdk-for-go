@@ -2,5 +2,26 @@
   "apiVersions": {
     "Microsoft.DBforMySQL": "2024-12-30"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DBforMySQL",
+      "apiVersion": "2024-12-30",
+      "resourceTypes": [
+        "flexibleServers",
+        "flexibleServers/administrators",
+        "flexibleServers/advancedThreatProtectionSettings",
+        "flexibleServers/backups",
+        "flexibleServers/backupsV2",
+        "flexibleServers/configurations",
+        "flexibleServers/databases",
+        "flexibleServers/firewallRules",
+        "flexibleServers/maintenances",
+        "flexibleServers/privateEndpointConnections",
+        "flexibleServers/privateLinkResources",
+        "locations",
+        "locations/capabilitySets"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

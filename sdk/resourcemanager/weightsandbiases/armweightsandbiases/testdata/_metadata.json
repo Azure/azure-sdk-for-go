@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.WeightsAndBiases": "2024-09-18"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.WeightsAndBiases",
+      "apiVersion": "2024-09-18",
+      "resourceTypes": [
+        "instances"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

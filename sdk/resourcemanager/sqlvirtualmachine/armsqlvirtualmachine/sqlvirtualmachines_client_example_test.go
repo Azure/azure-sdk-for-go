@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2023-10-01/CreateOrUpdateSqlVirtualMachineAutomatedBackupWeekly.json
-func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVirtualMachineForAutomatedBackUpSettingsWithWeeklyAndDaysOfTheWeekToRunTheBackUp() {
+func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASQLVirtualMachineForAutomatedBackUpSettingsWithWeeklyAndDaysOfTheWeekToRunTheBackUp() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -114,7 +114,7 @@ func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVir
 }
 
 // Generated from example definition: 2023-10-01/CreateOrUpdateSqlVirtualMachineMAX.json
-func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVirtualMachineWithMaxParameters() {
+func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASQLVirtualMachineWithMaxParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -267,7 +267,7 @@ func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVir
 }
 
 // Generated from example definition: 2023-10-01/CreateOrUpdateSqlVirtualMachineMIN.json
-func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVirtualMachineWithMinParameters() {
+func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASQLVirtualMachineWithMinParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -319,7 +319,7 @@ func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVir
 }
 
 // Generated from example definition: 2023-10-01/CreateOrUpdateSqlVirtualMachineStorageConfigurationEXTEND.json
-func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVirtualMachineForStorageConfigurationSettingsToExtendDataLogOrTempDbStoragePool() {
+func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASQLVirtualMachineForStorageConfigurationSettingsToEXTENDDataLogOrTempDBStoragePool() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -379,7 +379,7 @@ func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVir
 }
 
 // Generated from example definition: 2023-10-01/CreateOrUpdateSqlVirtualMachineStorageConfigurationNEW.json
-func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVirtualMachineForStorageConfigurationSettingsToNewDataLogAndTempDbStoragePool() {
+func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASQLVirtualMachineForStorageConfigurationSettingsToNEWDataLogAndTempDBStoragePool() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -456,7 +456,7 @@ func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVir
 }
 
 // Generated from example definition: 2023-10-01/CreateOrUpdateSqlVirtualMachineVmIdentitySettings.json
-func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVirtualMachineToEnableTheUsageOfVirtualMachineManagedIdentity() {
+func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASQLVirtualMachineToEnableTheUsageOfVirtualMachineManagedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -513,7 +513,7 @@ func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVir
 }
 
 // Generated from example definition: 2023-10-01/CreateOrUpdateVirtualMachineWithVMGroup.json
-func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASqlVirtualMachineAndJoinsItToASqlVirtualMachineGroup() {
+func ExampleSQLVirtualMachinesClient_BeginCreateOrUpdate_createsOrUpdatesASQLVirtualMachineAndJoinsItToASQLVirtualMachineGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -5,7 +5,7 @@
 package armmongocluster
 
 const (
-	version20260901 string = "2026-09-01"
+	version20261015Preview string = "2026-10-15-preview"
 )
 
 // ActionType - Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.
@@ -457,6 +457,26 @@ func PossibleReplicationStateValues() []ReplicationState {
 		ReplicationStateProvisioning,
 		ReplicationStateReconfiguring,
 		ReplicationStateUpdating,
+	}
+}
+
+// ServiceManagedFailoverMode - The service-managed failover modes for a cluster.
+type ServiceManagedFailoverMode string
+
+const (
+	// ServiceManagedFailoverModeDisabled - The service does not automatically promote a cross-region replica during a regional
+	// outage.
+	ServiceManagedFailoverModeDisabled ServiceManagedFailoverMode = "Disabled"
+	// ServiceManagedFailoverModeEnabled - The service automatically promotes a cross-region replica when it detects a regional
+	// outage on the primary cluster. Writes not yet replicated to the replica cluster can be lost.
+	ServiceManagedFailoverModeEnabled ServiceManagedFailoverMode = "Enabled"
+)
+
+// PossibleServiceManagedFailoverModeValues returns the possible values for the ServiceManagedFailoverMode const type.
+func PossibleServiceManagedFailoverModeValues() []ServiceManagedFailoverMode {
+	return []ServiceManagedFailoverMode{
+		ServiceManagedFailoverModeDisabled,
+		ServiceManagedFailoverModeEnabled,
 	}
 }
 

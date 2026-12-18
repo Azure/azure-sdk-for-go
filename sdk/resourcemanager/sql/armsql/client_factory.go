@@ -280,6 +280,14 @@ func (c *ClientFactory) NewDistributedAvailabilityGroupsClient() *DistributedAva
 	}
 }
 
+// NewDistributedAvailabilityGroupsDatabaseOperationsClient creates a new instance of DistributedAvailabilityGroupsDatabaseOperationsClient.
+func (c *ClientFactory) NewDistributedAvailabilityGroupsDatabaseOperationsClient() *DistributedAvailabilityGroupsDatabaseOperationsClient {
+	return &DistributedAvailabilityGroupsDatabaseOperationsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewElasticPoolOperationsClient creates a new instance of ElasticPoolOperationsClient.
 func (c *ClientFactory) NewElasticPoolOperationsClient() *ElasticPoolOperationsClient {
 	return &ElasticPoolOperationsClient{
@@ -536,6 +544,14 @@ func (c *ClientFactory) NewManagedDatabaseColumnsClient() *ManagedDatabaseColumn
 	}
 }
 
+// NewManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient creates a new instance of ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient.
+func (c *ClientFactory) NewManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient() *ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient {
+	return &ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewManagedDatabaseMoveOperationsClient creates a new instance of ManagedDatabaseMoveOperationsClient.
 func (c *ClientFactory) NewManagedDatabaseMoveOperationsClient() *ManagedDatabaseMoveOperationsClient {
 	return &ManagedDatabaseMoveOperationsClient{
@@ -736,6 +752,14 @@ func (c *ClientFactory) NewManagedInstancePrivateLinkResourcesClient() *ManagedI
 	}
 }
 
+// NewManagedInstanceServerProtectionSettingsClient creates a new instance of ManagedInstanceServerProtectionSettingsClient.
+func (c *ClientFactory) NewManagedInstanceServerProtectionSettingsClient() *ManagedInstanceServerProtectionSettingsClient {
+	return &ManagedInstanceServerProtectionSettingsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewManagedInstanceTdeCertificatesClient creates a new instance of ManagedInstanceTdeCertificatesClient.
 func (c *ClientFactory) NewManagedInstanceTdeCertificatesClient() *ManagedInstanceTdeCertificatesClient {
 	return &ManagedInstanceTdeCertificatesClient{
@@ -831,6 +855,22 @@ func (c *ClientFactory) NewPrivateLinkResourcesClient() *PrivateLinkResourcesCli
 	}
 }
 
+// NewReaderEndpointsClient creates a new instance of ReaderEndpointsClient.
+func (c *ClientFactory) NewReaderEndpointsClient() *ReaderEndpointsClient {
+	return &ReaderEndpointsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewReaderEndpointsListClient creates a new instance of ReaderEndpointsListClient.
+func (c *ClientFactory) NewReaderEndpointsListClient() *ReaderEndpointsListClient {
+	return &ReaderEndpointsListClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewRecommendedSensitivityLabelsClient creates a new instance of RecommendedSensitivityLabelsClient.
 func (c *ClientFactory) NewRecommendedSensitivityLabelsClient() *RecommendedSensitivityLabelsClient {
 	return &RecommendedSensitivityLabelsClient{
@@ -874,6 +914,22 @@ func (c *ClientFactory) NewRestorableDroppedDatabasesClient() *RestorableDropped
 // NewRestorableDroppedManagedDatabasesClient creates a new instance of RestorableDroppedManagedDatabasesClient.
 func (c *ClientFactory) NewRestorableDroppedManagedDatabasesClient() *RestorableDroppedManagedDatabasesClient {
 	return &RestorableDroppedManagedDatabasesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewRestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient creates a new instance of RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient.
+func (c *ClientFactory) NewRestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient() *RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient {
+	return &RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewRestorableDroppedManagedInstancesByLocationClient creates a new instance of RestorableDroppedManagedInstancesByLocationClient.
+func (c *ClientFactory) NewRestorableDroppedManagedInstancesByLocationClient() *RestorableDroppedManagedInstancesByLocationClient {
+	return &RestorableDroppedManagedInstancesByLocationClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}
@@ -991,6 +1047,14 @@ func (c *ClientFactory) NewServerOperationsClient() *ServerOperationsClient {
 	}
 }
 
+// NewServerProtectionSettingsClient creates a new instance of ServerProtectionSettingsClient.
+func (c *ClientFactory) NewServerProtectionSettingsClient() *ServerProtectionSettingsClient {
+	return &ServerProtectionSettingsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewServerSecurityAlertPoliciesClient creates a new instance of ServerSecurityAlertPoliciesClient.
 func (c *ClientFactory) NewServerSecurityAlertPoliciesClient() *ServerSecurityAlertPoliciesClient {
 	return &ServerSecurityAlertPoliciesClient{
@@ -1098,6 +1162,30 @@ func (c *ClientFactory) NewTdeCertificatesClient() *TdeCertificatesClient {
 // NewTimeZonesClient creates a new instance of TimeZonesClient.
 func (c *ClientFactory) NewTimeZonesClient() *TimeZonesClient {
 	return &TimeZonesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewTopQueriesClient creates a new instance of TopQueriesClient.
+func (c *ClientFactory) NewTopQueriesClient() *TopQueriesClient {
+	return &TopQueriesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewTopQueriesQueryTextClient creates a new instance of TopQueriesQueryTextClient.
+func (c *ClientFactory) NewTopQueriesQueryTextClient() *TopQueriesQueryTextClient {
+	return &TopQueriesQueryTextClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewTopQueryStatisticsClient creates a new instance of TopQueryStatisticsClient.
+func (c *ClientFactory) NewTopQueryStatisticsClient() *TopQueryStatisticsClient {
+	return &TopQueryStatisticsClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}

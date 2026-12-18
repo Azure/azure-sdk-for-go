@@ -2,5 +2,19 @@
   "apiVersions": {
     "Microsoft.ServiceNetworking": "2026-03-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ServiceNetworking",
+      "apiVersion": "2026-03-01",
+      "resourceTypes": [
+        "trafficControllers",
+        "trafficControllers/associations",
+        "trafficControllers/frontends",
+        "trafficControllers/privateEndpointConnections",
+        "trafficControllers/privateLinkResources",
+        "trafficControllers/securityPolicies"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

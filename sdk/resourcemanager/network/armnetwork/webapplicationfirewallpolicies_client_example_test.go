@@ -39,7 +39,7 @@ func ExampleWebApplicationFirewallPoliciesClient_BeginDelete() {
 }
 
 // Generated from example definition: 2026-05-01/WafPolicyCreateOrUpdate.json
-func ExampleWebApplicationFirewallPoliciesClient_CreateOrUpdate_createsOrUpdatesAWafPolicyWithinAResourceGroup() {
+func ExampleWebApplicationFirewallPoliciesClient_CreateOrUpdate_createsOrUpdatesAWAFPolicyWithinAResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -707,7 +707,7 @@ func ExampleWebApplicationFirewallPoliciesClient_CreateOrUpdate_createsOrUpdates
 }
 
 // Generated from example definition: 2026-05-01/WafPolicyCreateOrUpdateBasic.json
-func ExampleWebApplicationFirewallPoliciesClient_CreateOrUpdate_createsOrUpdatesABasicTierWafPolicyWithinAResourceGroup() {
+func ExampleWebApplicationFirewallPoliciesClient_CreateOrUpdate_createsOrUpdatesABasicTierWAFPolicyWithinAResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1376,7 +1376,7 @@ func ExampleWebApplicationFirewallPoliciesClient_CreateOrUpdate_createsOrUpdates
 }
 
 // Generated from example definition: 2026-05-01/WafPolicyGet.json
-func ExampleWebApplicationFirewallPoliciesClient_Get_getsAWafPolicyWithinAResourceGroup() {
+func ExampleWebApplicationFirewallPoliciesClient_Get_getsAWAFPolicyWithinAResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1794,7 +1794,7 @@ func ExampleWebApplicationFirewallPoliciesClient_Get_getsAWafPolicyWithinAResour
 }
 
 // Generated from example definition: 2026-05-01/WafPolicyGetBasic.json
-func ExampleWebApplicationFirewallPoliciesClient_Get_getsABasicTierWafPolicyWithinAResourceGroup() {
+func ExampleWebApplicationFirewallPoliciesClient_Get_getsABasicTierWAFPolicyWithinAResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

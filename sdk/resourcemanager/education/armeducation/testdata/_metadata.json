@@ -2,5 +2,18 @@
   "apiVersions": {
     "Microsoft.Education": "2021-12-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Education",
+      "apiVersion": "2021-12-01-preview",
+      "resourceTypes": [
+        "grants",
+        "labs",
+        "labs/joinRequests",
+        "labs/students",
+        "studentLabs"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

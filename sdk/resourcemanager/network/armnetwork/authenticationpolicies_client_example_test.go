@@ -95,7 +95,7 @@ func ExampleAuthenticationPoliciesClient_BeginCreateOrUpdate_createsOrUpdatesAUs
 }
 
 // Generated from example definition: 2026-05-01/AuthenticationPolicyCreateOrUpdateJwtValidation.json
-func ExampleAuthenticationPoliciesClient_BeginCreateOrUpdate_createsOrUpdatesAJwtValidationAuthenticationPolicyWithinAResourceGroup() {
+func ExampleAuthenticationPoliciesClient_BeginCreateOrUpdate_createsOrUpdatesAJWTValidationAuthenticationPolicyWithinAResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

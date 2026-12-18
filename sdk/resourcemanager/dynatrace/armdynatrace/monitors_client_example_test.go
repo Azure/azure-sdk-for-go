@@ -546,7 +546,7 @@ func ExampleMonitorsClient_GetMetricStatus_monitorsGetMetricStatusMinimumSetGen(
 }
 
 // Generated from example definition: 2024-04-24/Monitors_GetSSODetails_MaximumSet_Gen.json
-func ExampleMonitorsClient_GetSSODetails_monitorsGetSsoDetailsMaximumSetGen() {
+func ExampleMonitorsClient_GetSSODetails_monitorsGetSSODetailsMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -582,7 +582,7 @@ func ExampleMonitorsClient_GetSSODetails_monitorsGetSsoDetailsMaximumSetGen() {
 }
 
 // Generated from example definition: 2024-04-24/Monitors_GetSSODetails_MinimumSet_Gen.json
-func ExampleMonitorsClient_GetSSODetails_monitorsGetSsoDetailsMinimumSetGen() {
+func ExampleMonitorsClient_GetSSODetails_monitorsGetSSODetailsMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

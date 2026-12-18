@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateDetectDS.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_detectSapSoftwareInstallationOnADistributedSystem() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_detectSAPSoftwareInstallationOnADistributedSystem() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -248,7 +248,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_detectSapSoftwareInstallationO
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateDetectHaAvailabilitySet.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_detectSapSoftwareInstallationOnAnHaSystemWithAvailabilitySet() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_detectSAPSoftwareInstallationOnAnHASystemWithAvailabilitySet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -482,7 +482,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_detectSapSoftwareInstallationO
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateDetectHaAvailabilityZone.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_detectSapSoftwareInstallationOnAnHaSystemWithAvailabilityZone() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_detectSAPSoftwareInstallationOnAnHASystemWithAvailabilityZone() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -716,7 +716,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_detectSapSoftwareInstallationO
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateDetectSingleServer.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_detectSapSoftwareInstallationOnASingleServerSystem() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_detectSAPSoftwareInstallationOnASingleServerSystem() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1401,7 +1401,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithDiskAn
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraDiskOsHaAvailabilitySetRecommended.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithDiskAndOSConfigurationForHaSystemWithAvailabilitySetRecommended() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithDiskAndOSConfigurationForHASystemWithAvailabilitySetRecommended() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1721,7 +1721,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithDiskAn
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraDiskOsHaAvailabilityZoneRecommended.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithDiskAndOSConfigurationForHaSystemWithAvailabilityZoneRecommended() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithDiskAndOSConfigurationForHASystemWithAvailabilityZoneRecommended() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2261,7 +2261,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithDiskAn
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraHaAvailabilitySet.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureOnlyForHaSystemWithAvailabilitySet() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureOnlyForHASystemWithAvailabilitySet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2504,7 +2504,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureOnlyForHaS
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraHaAvailabilityZone.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureOnlyForHaSystemWithAvailabilityZone() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureOnlyForHASystemWithAvailabilityZone() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3380,7 +3380,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConf
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraOsCustomResourceNamesHaAvailabilitySet.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConfigurationWithCustomResourceNamesForHaSystemWithAvailabilitySet() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConfigurationWithCustomResourceNamesForHASystemWithAvailabilitySet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3916,7 +3916,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConf
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraOsCustomResourceNamesHaAvailabilityZone.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConfigurationWithCustomResourceNamesForHaSystemWithAvailabilityZone() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConfigurationWithCustomResourceNamesForHASystemWithAvailabilityZone() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -4827,7 +4827,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConf
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraOsHaAvailabilitySetRecommended.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConfigurationForHaSystemWithAvailabilitySetRecommended() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConfigurationForHASystemWithAvailabilitySetRecommended() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -5055,7 +5055,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConf
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraOsHaAvailabilityZoneRecommended.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConfigurationForHaSystemWithAvailabilityZoneRecommended() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConfigurationForHASystemWithAvailabilityZoneRecommended() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -5537,7 +5537,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureOnlyForSin
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraWithExistingFileshare.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithAnExistingSapTransportDirectoryFileshare() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithAnExistingSAPTransportDirectoryFileshare() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -5773,7 +5773,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithAnExis
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraWithNewFileshare.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithANewSapTransportDirectoryFileshare() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithANewSAPTransportDirectoryFileshare() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -6233,7 +6233,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithOSConf
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInfraWithoutFileshare.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithoutASapTransportDirectoryFileshare() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithoutASAPTransportDirectoryFileshare() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -6465,7 +6465,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_createInfrastructureWithoutASa
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInstallDS.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_installSapSoftwareOnDistributedSystem() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_installSAPSoftwareOnDistributedSystem() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -6704,7 +6704,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_installSapSoftwareOnDistribute
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateInstallSingleServer.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_installSapSoftwareOnSingleServerSystem() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_installSAPSoftwareOnSingleServerSystem() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -6887,7 +6887,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_installSapSoftwareOnSingleServ
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateRegisterSapSolutions.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_registerExistingSapSystemAsVirtualInstanceForSapSolutions() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_registerExistingSAPSystemAsVirtualInstanceForSAPSolutions() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -6957,7 +6957,7 @@ func ExampleSAPVirtualInstancesClient_BeginCreate_registerExistingSapSystemAsVir
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_CreateRegisterSapSolutionsCustom.json
-func ExampleSAPVirtualInstancesClient_BeginCreate_registerExistingSapSystemAsVirtualInstanceForSapSolutionsWithOptionalCustomizations() {
+func ExampleSAPVirtualInstancesClient_BeginCreate_registerExistingSAPSystemAsVirtualInstanceForSAPSolutionsWithOptionalCustomizations() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -7230,7 +7230,7 @@ func ExampleSAPVirtualInstancesClient_BeginStop_softStopOfSapVirtualInstancesSto
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_SoftStopVMAndSystem.json
-func ExampleSAPVirtualInstancesClient_BeginStop_softStopTheVirtualMachineSAndTheSapSystemOnIt() {
+func ExampleSAPVirtualInstancesClient_BeginStop_softStopTheVirtualMachineSAndTheSAPSystemOnIt() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -7303,7 +7303,7 @@ func ExampleSAPVirtualInstancesClient_BeginStop_sapVirtualInstancesStop() {
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_StopVMAndSystem.json
-func ExampleSAPVirtualInstancesClient_BeginStop_stopTheVirtualMachineSAndTheSapSystemOnIt() {
+func ExampleSAPVirtualInstancesClient_BeginStop_stopTheVirtualMachineSAndTheSAPSystemOnIt() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -7625,7 +7625,7 @@ func ExampleSAPVirtualInstancesClient_Get_sapVirtualInstancesGet() {
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_GetAcssInstallationBlocked.json
-func ExampleSAPVirtualInstancesClient_Get_sapVirtualInstancesGetWithAcssInstallationBlocked() {
+func ExampleSAPVirtualInstancesClient_Get_sapVirtualInstancesGetWithACSSInstallationBlocked() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -8501,7 +8501,7 @@ func ExampleSAPVirtualInstancesClient_GetDiskConfigurations_sapDiskConfiguration
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_InvokeSapSupportedSku_Distributed.json
-func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkUsForDistributedNonHaEnvironment() {
+func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSKUsForDistributedNonHAEnvironment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -8623,7 +8623,7 @@ func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkUsForDist
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_InvokeSapSupportedSku_DistributedHA_AvSet.json
-func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkUsForDistributedHaEnvironmentWithAvailabilitySet() {
+func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSKUsForDistributedHAEnvironmentWithAvailabilitySet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -8746,7 +8746,7 @@ func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkUsForDist
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_InvokeSapSupportedSku_DistributedHA_AvZone.json
-func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkusForHaWithAvailabilityZone() {
+func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkusForHAWithAvailabilityZone() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -8849,7 +8849,7 @@ func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkusForHaWi
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_InvokeSapSupportedSku_SingleServer.json
-func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkUsForSingleServer() {
+func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSKUsForSingleServer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -8901,7 +8901,7 @@ func ExampleSAPVirtualInstancesClient_GetSapSupportedSKU_sapSupportedSkUsForSing
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_InvokeSizingRecommendations_S4HANA_Distributed.json
-func ExampleSAPVirtualInstancesClient_GetSizingRecommendations_sapSizingRecommendationsForNonHaDistributedSystem() {
+func ExampleSAPVirtualInstancesClient_GetSizingRecommendations_sapSizingRecommendationsForNonHADistributedSystem() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -8941,7 +8941,7 @@ func ExampleSAPVirtualInstancesClient_GetSizingRecommendations_sapSizingRecommen
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_InvokeSizingRecommendations_S4HANA_HA_AvSet.json
-func ExampleSAPVirtualInstancesClient_GetSizingRecommendations_sapSizingRecommendationsForHaWithAvailabilitySet() {
+func ExampleSAPVirtualInstancesClient_GetSizingRecommendations_sapSizingRecommendationsForHAWithAvailabilitySet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -8982,7 +8982,7 @@ func ExampleSAPVirtualInstancesClient_GetSizingRecommendations_sapSizingRecommen
 }
 
 // Generated from example definition: 2024-09-01/SapVirtualInstances_InvokeSizingRecommendations_S4HANA_HA_AvZone.json
-func ExampleSAPVirtualInstancesClient_GetSizingRecommendations_sapSizingRecommendationsForHaWithAvailabilityZone() {
+func ExampleSAPVirtualInstancesClient_GetSizingRecommendations_sapSizingRecommendationsForHAWithAvailabilityZone() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

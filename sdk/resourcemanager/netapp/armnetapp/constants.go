@@ -5,7 +5,7 @@
 package armnetapp
 
 const (
-	version20260915Preview string = "2026-09-15-preview"
+	version20261015Preview string = "2026-10-15-preview"
 )
 
 // AcceptGrowCapacityPoolForShortTermCloneSplit - While auto splitting the short term clone volume, if the parent pool does

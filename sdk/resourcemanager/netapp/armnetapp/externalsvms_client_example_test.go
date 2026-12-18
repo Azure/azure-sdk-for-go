@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-09-15-preview/ExternalSvms_CreateOrUpdate.json
+// Generated from example definition: 2026-10-15-preview/ExternalSvms_CreateOrUpdate.json
 func ExampleExternalSVMsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -53,7 +53,7 @@ func ExampleExternalSVMsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-15-preview/ExternalSvms_Delete.json
+// Generated from example definition: 2026-10-15-preview/ExternalSvms_Delete.json
 func ExampleExternalSVMsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -74,7 +74,7 @@ func ExampleExternalSVMsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-09-15-preview/ExternalSvms_Update.json
+// Generated from example definition: 2026-10-15-preview/ExternalSvms_Update.json
 func ExampleExternalSVMsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -85,7 +85,7 @@ func ExampleExternalSVMsClient_BeginUpdate() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewExternalSVMsClient().BeginUpdate(ctx, "contosoNetAppRg", "contoso-external-cluster", "contoso-svm", armnetapp.ExternalSvmTagsUpdate{
+	poller, err := clientFactory.NewExternalSVMsClient().BeginUpdate(ctx, "contosoNetAppRg", "contoso-external-cluster", "contoso-svm", armnetapp.ExternalSVMTagsUpdate{
 		Tags: map[string]*string{
 			"environment": to.Ptr("production"),
 		},
@@ -120,7 +120,7 @@ func ExampleExternalSVMsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-15-preview/ExternalSvms_Get.json
+// Generated from example definition: 2026-10-15-preview/ExternalSvms_Get.json
 func ExampleExternalSVMsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -155,7 +155,7 @@ func ExampleExternalSVMsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-15-preview/ExternalSvms_ListByParent.json
+// Generated from example definition: 2026-10-15-preview/ExternalSvms_ListByParent.json
 func ExampleExternalSVMsClient_NewListByParentPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -178,7 +178,7 @@ func ExampleExternalSVMsClient_NewListByParentPager() {
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armnetapp.ExternalSVMsClientListByParentResponse{
-		// 	ExternalSvmListResult: armnetapp.ExternalSvmListResult{
+		// 	ExternalSVMListResult: armnetapp.ExternalSVMListResult{
 		// 		Value: []*armnetapp.ExternalSVM{
 		// 			{
 		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contosoNetAppRg/providers/Microsoft.NetApp/externalClusters/contoso-external-cluster/externalSvms/contoso-svm"),

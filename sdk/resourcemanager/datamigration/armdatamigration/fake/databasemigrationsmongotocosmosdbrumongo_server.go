@@ -76,8 +76,8 @@ func (d *DatabaseMigrationsMongoToCosmosDbRUMongoServerTransport) dispatchToMeth
 	go func() {
 		var intercepted bool
 		var res result
-		if databaseMigrationsMongoToCosmosDbRuMongoServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = databaseMigrationsMongoToCosmosDbRuMongoServerTransportInterceptor.Do(req)
+		if databaseMigrationsMongoToCosmosDbRUMongoServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = databaseMigrationsMongoToCosmosDbRUMongoServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -295,7 +295,7 @@ func (d *DatabaseMigrationsMongoToCosmosDbRUMongoServerTransport) dispatchNewGet
 }
 
 // set this to conditionally intercept incoming requests to DatabaseMigrationsMongoToCosmosDbRUMongoServerTransport
-var databaseMigrationsMongoToCosmosDbRuMongoServerTransportInterceptor interface {
+var databaseMigrationsMongoToCosmosDbRUMongoServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

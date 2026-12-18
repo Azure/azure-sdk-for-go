@@ -367,7 +367,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createSaaSNetworkVirtual
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubDualStackPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVirtualHubForIPv4AndIpv6() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVirtualHubForIPv4AndIPv6() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -506,7 +506,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVirtualHubFor
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubIPv4Put.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVirtualHubForIPv4() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVirtualHubForIPv4() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -755,7 +755,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVirtualHubFor
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubSourceIPProtocolPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNvaInAVirtualHubWithSourceIPProtocolLoadDistribution() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNVAInAVirtualHubWithSourceIPProtocolLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -827,7 +827,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNv
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubSourceIPPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNvaInAVirtualHubWithSourceIPLoadDistribution() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNVAInAVirtualHubWithSourceIPLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -899,7 +899,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNv
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetAdditionalPrivatePut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNicAdditionalPrivateNic() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNicAdditionalPrivateNic() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1091,7 +1091,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetAdditionalPublicPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNicAdditionalPublicNic() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNicAdditionalPublicNic() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1283,7 +1283,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetBasicPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNic() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNic() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1443,7 +1443,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetDualStackPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetForIpv4AndIpv6() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetForIPv4AndIPv6() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1616,7 +1616,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetForIpv4An
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetIPv4Put.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetForIpv4() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetForIPv4() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1782,7 +1782,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetForIpv4()
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetIngressPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNicIncludingInternetIngress() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNicIncludingInternetIngress() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1952,7 +1952,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetNetworkProfilePut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNicIncludingNetworkProfile() {
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNicIncludingNetworkProfile() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2364,7 +2364,7 @@ func ExampleVirtualAppliancesClient_BeginReimage() {
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceEmptyRestart.json
-func ExampleVirtualAppliancesClient_BeginRestart_restartAllNetworkVirtualApplianceVMSInVMScaleSet() {
+func ExampleVirtualAppliancesClient_BeginRestart_restartAllNetworkVirtualApplianceVMsInVMScaleSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2394,7 +2394,7 @@ func ExampleVirtualAppliancesClient_BeginRestart_restartAllNetworkVirtualApplian
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceSpecificRestart.json
-func ExampleVirtualAppliancesClient_BeginRestart_restartSpecificNetworkVirtualApplianceVMSInVMScaleSet() {
+func ExampleVirtualAppliancesClient_BeginRestart_restartSpecificNetworkVirtualApplianceVMsInVMScaleSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2728,7 +2728,7 @@ func ExampleVirtualAppliancesClient_Get_getNetworkVirtualApplianceInVirtualHubWi
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubSourceIPGet.json
-func ExampleVirtualAppliancesClient_Get_getAManagedNvaInAVirtualHubWithSourceIPLoadDistribution() {
+func ExampleVirtualAppliancesClient_Get_getAManagedNVAInAVirtualHubWithSourceIPLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2776,7 +2776,7 @@ func ExampleVirtualAppliancesClient_Get_getAManagedNvaInAVirtualHubWithSourceIPL
 }
 
 // Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubSourceIPProtocolGet.json
-func ExampleVirtualAppliancesClient_Get_getAManagedNvaInAVirtualHubWithSourceIPProtocolLoadDistribution() {
+func ExampleVirtualAppliancesClient_Get_getAManagedNVAInAVirtualHubWithSourceIPProtocolLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

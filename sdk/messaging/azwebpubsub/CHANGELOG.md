@@ -1,12 +1,9 @@
 # Release History
 
-## 0.1.2 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 0.1.2 (2026-12-20)
 
 ### Bugs Fixed
+* Added stricter validation for URL path parameters.
 * Fixed `GenerateClientAccessURL` panicking when `options` is `nil` and the client was created with `NewClient`.
 * Fixed `GenerateClientAccessURL` failing with `MinutesToExpire must be greater than 0` when `ExpirationTimeInMinutes` was not set and the client was created with `NewClient`. It now defaults to 60 minutes, matching `NewClientFromConnectionString`.
 * Fixed `GenerateClientAccessURL` producing a malformed audience and client URL (for example `wss://<host>client/hubs/<hub>`) when the endpoint passed to `NewClient` has no trailing slash.

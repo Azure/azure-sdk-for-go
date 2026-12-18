@@ -1,0 +1,48 @@
+name: Skill Evaluations
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/skills/**"
+      - ".github/workflows/skill-eval.yml"
+      - "eng/common/scripts/eval/**"
+  pull_request:
+    paths:
+      - ".github/skills/**"
+      - ".github/workflows/skill-eval.yml"
+      - "eng/common/scripts/eval/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-skills:
+    name: Skill Compliance Check (Vally lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: eng/common/scripts/eval/package-lock.json
+
+      - name: Install Vally CLI (pinned via lockfile)
+        working-directory: eng/common/scripts/eval
+        run: npm ci
+
+      - name: Lint skills
+        run: ./eng/common/scripts/eval/node_modules/.bin/vally lint .
+
+      - name: Publish eval pipeline link
+        if: always()
+        run: |
+          {
+            echo "### Model-backed Skill Evaluations"
+            echo "This GitHub Actions check runs \`vally lint .\` only. To run model-backed \`vally eval\` against an upstream PR branch, trigger the internal Azure DevOps pipeline: [azure-sdk-for-go - eval-skills](https://dev.azure.com/azure-sdk/internal/_build?definitionId=8510) (\`eng/pipelines/skill-eval.yml\`)."
+          } >> "$GITHUB_STEP_SUMMARY"

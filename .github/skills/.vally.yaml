@@ -1,0 +1,5 @@
+paths:
+  evals:
+    - code-review/evals/
+  results: results/
+  evalFilenames: ["eval.yaml", "*.eval.yaml"]

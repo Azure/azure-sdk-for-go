@@ -228,6 +228,10 @@ func (f *FavoritesServerTransport) dispatchList(req *http.Request) (*http.Respon
 		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 	}
 	qp := req.URL.Query()
+	rawQP, err := parseRawURIQuery(req.URL.RawQuery)
+	if err != nil {
+		return nil, err
+	}
 	resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
 	if err != nil {
 		return nil, err
@@ -242,9 +246,16 @@ func (f *FavoritesServerTransport) dispatchList(req *http.Request) (*http.Respon
 	if err != nil {
 		return nil, err
 	}
-	tagsParam := splitHelper(qp.Get("tags"), ",")
+	var tagsParam []string
+	if rawQP.Has("tags") {
+		parsed, parseErr := parseURIQueryArray(rawQP.Get("tags"), func(v string) (string, error) { return v, nil })
+		if parseErr != nil {
+			return nil, parseErr
+		}
+		tagsParam = parsed
+	}
 	var options *armapplicationinsights.FavoritesClientListOptions
-	if favoriteTypeParam != nil || sourceTypeParam != nil || canFetchContentParam != nil || len(tagsParam) > 0 {
+	if favoriteTypeParam != nil || sourceTypeParam != nil || canFetchContentParam != nil || tagsParam != nil {
 		options = &armapplicationinsights.FavoritesClientListOptions{
 			FavoriteType:    favoriteTypeParam,
 			SourceType:      sourceTypeParam,

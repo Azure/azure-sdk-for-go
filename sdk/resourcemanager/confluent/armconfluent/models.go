@@ -254,7 +254,7 @@ type AccessRoleBindingNameListSuccessResponse struct {
 // ActivateSaaSParameterRequest - SaaS guid & PublisherId for Activate and Validate SaaS Resource
 type ActivateSaaSParameterRequest struct {
 	// REQUIRED; SaaS guid for Activate and Validate SaaS Resource
-	SaasGUID *string
+	SaaSGUID *string
 
 	// Publisher Id for Confluent resource
 	PublisherID *string
@@ -1274,6 +1274,9 @@ type OfferDetail struct {
 	// Array of Private Offer Ids
 	PrivateOfferIDs []*string
 
+	// ARM SaaS resource id
+	SaaSResourceID *string
+
 	// SaaS Offer Status
 	Status *SaaSOfferStatus
 
@@ -1584,7 +1587,7 @@ type SaaSData struct {
 // Marketplace SaaS resource details.
 type SaaSResourceDetailsResponse struct {
 	// Id of the Marketplace SaaS Resource
-	SaasID *string
+	SaaSID *string
 
 	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
 	ID *string

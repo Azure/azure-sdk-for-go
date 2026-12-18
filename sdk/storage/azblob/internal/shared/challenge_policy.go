@@ -26,9 +26,19 @@ func (pf policyFunc) Do(req *policy.Request) (*http.Response, error) {
 
 func NewRangePolicy() policy.Policy {
 	return policyFunc(func(req *policy.Request) (*http.Response, error) {
-		if headerValue := req.Raw().Header.Get("Range"); headerValue != "" {
-			req.Raw().Header.Del("Range")
-			req.Raw().Header["x-ms-range"] = []string{headerValue}
+		header := req.Raw().Header
+		if headerValue := header.Get(HeaderRange); headerValue != "" {
+			header.Del(HeaderRange)
+			header["x-ms-range"] = []string{headerValue}
+		}
+		// http.Transport only skips its automatic Accept-Encoding: gzip, and the transparent
+		// gunzip of the response that goes with it, while the request has a Range header.
+		// Since the range now lives in x-ms-range, the transport would otherwise negotiate
+		// gzip and decompress the stored byte slice it receives for the range, corrupting the
+		// data and stripping Content-Encoding and Content-Length. Pin identity unless the
+		// caller already chose an encoding.
+		if HeaderValue(header, "x-ms-range") != "" && HeaderValue(header, "Accept-Encoding") == "" {
+			header.Set("Accept-Encoding", "identity")
 		}
 		return req.Next()
 	})

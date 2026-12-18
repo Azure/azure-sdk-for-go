@@ -206,7 +206,7 @@ func ExampleSapMonitorsClient_NewListPager() {
 }
 
 // Generated from example definition: 2020-02-07-preview/SapMonitors_PatchTags.json
-func ExampleSapMonitorsClient_Update_updateTagsFieldOfASapMonitor() {
+func ExampleSapMonitorsClient_Update_updateTagsFieldOfASAPMonitor() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -251,7 +251,7 @@ func ExampleSapMonitorsClient_Update_updateTagsFieldOfASapMonitor() {
 }
 
 // Generated from example definition: 2020-02-07-preview/SapMonitors_PatchTags_Delete.json
-func ExampleSapMonitorsClient_Update_deleteTagsFieldOfASapMonitor() {
+func ExampleSapMonitorsClient_Update_deleteTagsFieldOfASAPMonitor() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

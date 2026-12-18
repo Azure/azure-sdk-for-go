@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceCreate.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceCreate.json
 func ExampleFleetspaceClient_BeginCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -69,7 +69,7 @@ func ExampleFleetspaceClient_BeginCreate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceDelete.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceDelete.json
 func ExampleFleetspaceClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -90,7 +90,7 @@ func ExampleFleetspaceClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceUpdate.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceUpdate.json
 func ExampleFleetspaceClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -143,7 +143,7 @@ func ExampleFleetspaceClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceGet.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceGet.json
 func ExampleFleetspaceClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -183,7 +183,7 @@ func ExampleFleetspaceClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceList.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceList.json
 func ExampleFleetspaceClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -39,7 +39,7 @@ type FactoriesServer struct {
 
 	// GetDataPlaneAccess is the fake for method FactoriesClient.GetDataPlaneAccess
 	// HTTP status codes to indicate success: http.StatusOK
-	GetDataPlaneAccess func(ctx context.Context, resourceGroupName string, factoryName string, policy armdatafactory.UserAccessPolicy, options *armdatafactory.FactoriesClientGetDataPlaneAccessOptions) (resp azfake.Responder[armdatafactory.FactoriesClientGetDataPlaneAccessResponse], errResp azfake.ErrorResponder)
+	GetDataPlaneAccess func(ctx context.Context, resourceGroupName string, factoryName string, policyParam armdatafactory.UserAccessPolicy, options *armdatafactory.FactoriesClientGetDataPlaneAccessOptions) (resp azfake.Responder[armdatafactory.FactoriesClientGetDataPlaneAccessResponse], errResp azfake.ErrorResponder)
 
 	// GetGitHubAccessToken is the fake for method FactoriesClient.GetGitHubAccessToken
 	// HTTP status codes to indicate success: http.StatusOK

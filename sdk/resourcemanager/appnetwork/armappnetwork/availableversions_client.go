@@ -19,7 +19,7 @@ import (
 // AvailableVersionsClient contains the methods for the AvailableVersions group.
 // Don't use this type directly, use NewAvailableVersionsClient() instead.
 //
-// Generated from API version 2026-08-01-preview
+// Generated from API version 2026-11-01
 type AvailableVersionsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -97,7 +97,7 @@ func (client *AvailableVersionsClient) listByLocationCreateRequest(ctx context.C
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260801Preview)
+		reqQP.Set("api-version", version20261101)
 		if options != nil && options.KubernetesVersion != nil {
 			reqQP.Set("kubernetesVersion", *options.KubernetesVersion)
 		}

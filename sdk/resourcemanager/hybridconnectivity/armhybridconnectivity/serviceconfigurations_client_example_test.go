@@ -60,7 +60,7 @@ func ExampleServiceConfigurationsClient_CreateOrupdate() {
 }
 
 // Generated from example definition: 2027-01-01/ServiceConfigurations_Delete_MaximumSet_Gen.json
-func ExampleServiceConfigurationsClient_Delete_serviceConfigurationsDeleteSshGeneratedByMaximumSetRule() {
+func ExampleServiceConfigurationsClient_Delete_serviceConfigurationsDeleteSSHGeneratedByMaximumSetRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -82,7 +82,7 @@ func ExampleServiceConfigurationsClient_Delete_serviceConfigurationsDeleteSshGen
 }
 
 // Generated from example definition: 2027-01-01/ServiceConfigurations_Delete_MinimumSet_Gen.json
-func ExampleServiceConfigurationsClient_Delete_serviceConfigurationsDeleteSshGeneratedByMinimumSetRule() {
+func ExampleServiceConfigurationsClient_Delete_serviceConfigurationsDeleteSSHGeneratedByMinimumSetRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

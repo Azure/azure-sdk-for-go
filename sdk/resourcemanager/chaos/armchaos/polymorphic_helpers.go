@@ -14,6 +14,9 @@ func unmarshalExperimentActionClassification(rawMsg json.RawMessage) (Experiment
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ExperimentActionClassification
 	switch m["type"] {
 	case string(ExperimentActionTypeContinuous):
@@ -58,6 +61,9 @@ func unmarshalTargetFilterClassification(rawMsg json.RawMessage) (TargetFilterCl
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TargetFilterClassification
 	switch m["type"] {
 	case string(FilterTypeSimple):
@@ -78,6 +84,9 @@ func unmarshalTargetSelectorClassification(rawMsg json.RawMessage) (TargetSelect
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TargetSelectorClassification
 	switch m["type"] {
@@ -105,6 +114,53 @@ func unmarshalTargetSelectorClassificationArray(rawMsg json.RawMessage) ([]Targe
 	fArray := make([]TargetSelectorClassification, len(rawMessages))
 	for index, rawMessage := range rawMessages {
 		f, err := unmarshalTargetSelectorClassification(rawMessage)
+		if err != nil {
+			return nil, err
+		}
+		fArray[index] = f
+	}
+	return fArray, nil
+}
+
+func unmarshalWorkspaceDiscoveryWarningClassification(rawMsg json.RawMessage) (WorkspaceDiscoveryWarningClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b WorkspaceDiscoveryWarningClassification
+	switch m["reason"] {
+	case string(WorkspaceDiscoveryWarningReasonAccessIndeterminate):
+		b = &WorkspaceDiscoveryAccessWarning{}
+	case string(WorkspaceDiscoveryWarningReasonRBACValidationFailed):
+		b = &WorkspaceDiscoveryPermissionWarning{}
+	case string(WorkspaceDiscoveryWarningReasonTargetNotFound):
+		b = &WorkspaceDiscoveryResourceWarning{}
+	default:
+		b = &WorkspaceDiscoveryWarning{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+func unmarshalWorkspaceDiscoveryWarningClassificationArray(rawMsg json.RawMessage) ([]WorkspaceDiscoveryWarningClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var rawMessages []json.RawMessage
+	if err := json.Unmarshal(rawMsg, &rawMessages); err != nil {
+		return nil, err
+	}
+	fArray := make([]WorkspaceDiscoveryWarningClassification, len(rawMessages))
+	for index, rawMessage := range rawMessages {
+		f, err := unmarshalWorkspaceDiscoveryWarningClassification(rawMessage)
 		if err != nil {
 			return nil, err
 		}

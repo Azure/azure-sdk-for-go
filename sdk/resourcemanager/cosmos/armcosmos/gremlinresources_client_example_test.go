@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinDatabaseCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinDatabaseCreateUpdate.json
 func ExampleGremlinResourcesClient_BeginCreateUpdateGremlinDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -63,7 +63,7 @@ func ExampleGremlinResourcesClient_BeginCreateUpdateGremlinDatabase() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphCreateUpdate.json
 func ExampleGremlinResourcesClient_BeginCreateUpdateGremlinGraph() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -199,7 +199,7 @@ func ExampleGremlinResourcesClient_BeginCreateUpdateGremlinGraph() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/gremlinrbac/CosmosDBGremlinRoleAssignmentCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/gremlinrbac/CosmosDBGremlinRoleAssignmentCreateUpdate.json
 func ExampleGremlinResourcesClient_BeginCreateUpdateGremlinRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -241,7 +241,7 @@ func ExampleGremlinResourcesClient_BeginCreateUpdateGremlinRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/gremlinrbac/CosmosDBGremlinRoleDefinitionCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/gremlinrbac/CosmosDBGremlinRoleDefinitionCreateUpdate.json
 func ExampleGremlinResourcesClient_BeginCreateUpdateGremlinRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -306,7 +306,7 @@ func ExampleGremlinResourcesClient_BeginCreateUpdateGremlinRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinDatabaseDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinDatabaseDelete.json
 func ExampleGremlinResourcesClient_BeginDeleteGremlinDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -327,7 +327,7 @@ func ExampleGremlinResourcesClient_BeginDeleteGremlinDatabase() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphDelete.json
 func ExampleGremlinResourcesClient_BeginDeleteGremlinGraph() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -348,7 +348,7 @@ func ExampleGremlinResourcesClient_BeginDeleteGremlinGraph() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/gremlinrbac/CosmosDBGremlinRoleAssignmentDelete.json
+// Generated from example definition: 2026-09-01-preview/gremlinrbac/CosmosDBGremlinRoleAssignmentDelete.json
 func ExampleGremlinResourcesClient_BeginDeleteGremlinRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -374,7 +374,7 @@ func ExampleGremlinResourcesClient_BeginDeleteGremlinRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/gremlinrbac/CosmosDBGremlinRoleDefinitionDelete.json
+// Generated from example definition: 2026-09-01-preview/gremlinrbac/CosmosDBGremlinRoleDefinitionDelete.json
 func ExampleGremlinResourcesClient_BeginDeleteGremlinRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -400,7 +400,7 @@ func ExampleGremlinResourcesClient_BeginDeleteGremlinRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinDatabaseMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinDatabaseMigrateToAutoscale.json
 func ExampleGremlinResourcesClient_BeginMigrateGremlinDatabaseToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -441,7 +441,7 @@ func ExampleGremlinResourcesClient_BeginMigrateGremlinDatabaseToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinDatabaseMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinDatabaseMigrateToManualThroughput.json
 func ExampleGremlinResourcesClient_BeginMigrateGremlinDatabaseToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -479,7 +479,7 @@ func ExampleGremlinResourcesClient_BeginMigrateGremlinDatabaseToManualThroughput
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphMigrateToAutoscale.json
 func ExampleGremlinResourcesClient_BeginMigrateGremlinGraphToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -520,7 +520,7 @@ func ExampleGremlinResourcesClient_BeginMigrateGremlinGraphToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphMigrateToManualThroughput.json
 func ExampleGremlinResourcesClient_BeginMigrateGremlinGraphToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -558,7 +558,7 @@ func ExampleGremlinResourcesClient_BeginMigrateGremlinGraphToManualThroughput() 
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphBackupInformation.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphBackupInformation.json
 func ExampleGremlinResourcesClient_BeginRetrieveContinuousBackupInformation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -591,7 +591,7 @@ func ExampleGremlinResourcesClient_BeginRetrieveContinuousBackupInformation() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinDatabaseThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinDatabaseThroughputUpdate.json
 func ExampleGremlinResourcesClient_BeginUpdateGremlinDatabaseThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -643,7 +643,7 @@ func ExampleGremlinResourcesClient_BeginUpdateGremlinDatabaseThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphThroughputUpdate.json
 func ExampleGremlinResourcesClient_BeginUpdateGremlinGraphThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -695,7 +695,7 @@ func ExampleGremlinResourcesClient_BeginUpdateGremlinGraphThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinDatabaseGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinDatabaseGet.json
 func ExampleGremlinResourcesClient_GetGremlinDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -733,7 +733,7 @@ func ExampleGremlinResourcesClient_GetGremlinDatabase() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinDatabaseThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinDatabaseThroughputGet.json
 func ExampleGremlinResourcesClient_GetGremlinDatabaseThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -775,7 +775,7 @@ func ExampleGremlinResourcesClient_GetGremlinDatabaseThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphGet.json
 func ExampleGremlinResourcesClient_GetGremlinGraph() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -853,7 +853,7 @@ func ExampleGremlinResourcesClient_GetGremlinGraph() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphThroughputGet.json
 func ExampleGremlinResourcesClient_GetGremlinGraphThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -895,7 +895,7 @@ func ExampleGremlinResourcesClient_GetGremlinGraphThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/gremlinrbac/CosmosDBGremlinRoleAssignmentGet.json
+// Generated from example definition: 2026-09-01-preview/gremlinrbac/CosmosDBGremlinRoleAssignmentGet.json
 func ExampleGremlinResourcesClient_GetGremlinRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -927,7 +927,7 @@ func ExampleGremlinResourcesClient_GetGremlinRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/gremlinrbac/CosmosDBGremlinRoleDefinitionGet.json
+// Generated from example definition: 2026-09-01-preview/gremlinrbac/CosmosDBGremlinRoleDefinitionGet.json
 func ExampleGremlinResourcesClient_GetGremlinRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -972,7 +972,7 @@ func ExampleGremlinResourcesClient_GetGremlinRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinDatabaseList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinDatabaseList.json
 func ExampleGremlinResourcesClient_NewListGremlinDatabasesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1019,7 +1019,7 @@ func ExampleGremlinResourcesClient_NewListGremlinDatabasesPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGremlinGraphList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGremlinGraphList.json
 func ExampleGremlinResourcesClient_NewListGremlinGraphsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1106,7 +1106,7 @@ func ExampleGremlinResourcesClient_NewListGremlinGraphsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/gremlinrbac/CosmosDBGremlinRoleAssignmentList.json
+// Generated from example definition: 2026-09-01-preview/gremlinrbac/CosmosDBGremlinRoleAssignmentList.json
 func ExampleGremlinResourcesClient_NewListGremlinRoleAssignmentsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1147,7 +1147,7 @@ func ExampleGremlinResourcesClient_NewListGremlinRoleAssignmentsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/gremlinrbac/CosmosDBGremlinRoleDefinitionList.json
+// Generated from example definition: 2026-09-01-preview/gremlinrbac/CosmosDBGremlinRoleDefinitionList.json
 func ExampleGremlinResourcesClient_NewListGremlinRoleDefinitionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

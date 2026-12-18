@@ -6,13 +6,14 @@ package armmachinelearning_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-03-15-preview/Datastore/AzureBlobWAccountKey/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Datastore/AzureBlobWAccountKey/createOrUpdate.json
 func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureBlobWAccountKey() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -37,7 +38,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureBlobWAcc
 			},
 			DatastoreType: to.Ptr(armmachinelearning.DatastoreTypeAzureBlob),
 			Endpoint:      to.Ptr("core.windows.net"),
-			Properties:    nil,
+			Properties:    azcore.NullValue[map[string]*string](),
 			Tags: map[string]*string{
 				"string": to.Ptr("string"),
 			},
@@ -87,7 +88,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureBlobWAcc
 	// }
 }
 
-// Generated from example definition: 2026-03-15-preview/Datastore/AzureDataLakeGen1WServicePrincipal/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Datastore/AzureDataLakeGen1WServicePrincipal/createOrUpdate.json
 func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureDataLakeGen1WServicePrincipal() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -113,7 +114,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureDataLake
 				TenantID: to.Ptr("00000000-1111-2222-3333-444444444444"),
 			},
 			DatastoreType: to.Ptr(armmachinelearning.DatastoreTypeAzureDataLakeGen1),
-			Properties:    nil,
+			Properties:    azcore.NullValue[map[string]*string](),
 			StoreName:     to.Ptr("string"),
 			Tags: map[string]*string{
 				"string": to.Ptr("string"),
@@ -163,7 +164,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureDataLake
 	// }
 }
 
-// Generated from example definition: 2026-03-15-preview/Datastore/AzureDataLakeGen2WServicePrincipal/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Datastore/AzureDataLakeGen2WServicePrincipal/createOrUpdate.json
 func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureDataLakeGen2WServicePrincipal() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -192,7 +193,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureDataLake
 			DatastoreType: to.Ptr(armmachinelearning.DatastoreTypeAzureDataLakeGen2),
 			Endpoint:      to.Ptr("string"),
 			Filesystem:    to.Ptr("string"),
-			Properties:    nil,
+			Properties:    azcore.NullValue[map[string]*string](),
 			Tags: map[string]*string{
 				"string": to.Ptr("string"),
 			},
@@ -245,7 +246,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureDataLake
 	// }
 }
 
-// Generated from example definition: 2026-03-15-preview/Datastore/AzureFileWAccountKey/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Datastore/AzureFileWAccountKey/createOrUpdate.json
 func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureFileStoreWAccountKey() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -270,7 +271,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureFileStor
 			DatastoreType: to.Ptr(armmachinelearning.DatastoreTypeAzureFile),
 			Endpoint:      to.Ptr("string"),
 			FileShareName: to.Ptr("string"),
-			Properties:    nil,
+			Properties:    azcore.NullValue[map[string]*string](),
 			Tags: map[string]*string{
 				"string": to.Ptr("string"),
 			},
@@ -319,7 +320,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureFileStor
 	// }
 }
 
-// Generated from example definition: 2026-03-15-preview/Datastore/delete.json
+// Generated from example definition: 2026-09-01/Datastore/delete.json
 func ExampleDatastoresClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -341,7 +342,7 @@ func ExampleDatastoresClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2026-03-15-preview/Datastore/get.json
+// Generated from example definition: 2026-09-01/Datastore/get.json
 func ExampleDatastoresClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -395,7 +396,7 @@ func ExampleDatastoresClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-03-15-preview/Datastore/listSecrets.json
+// Generated from example definition: 2026-09-01/Datastore/listSecrets.json
 func ExampleDatastoresClient_ListSecrets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -425,7 +426,7 @@ func ExampleDatastoresClient_ListSecrets() {
 	// }
 }
 
-// Generated from example definition: 2026-03-15-preview/Datastore/list.json
+// Generated from example definition: 2026-09-01/Datastore/list.json
 func ExampleDatastoresClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -457,7 +458,7 @@ func ExampleDatastoresClient_NewListPager() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.DatastoresClientListResponse{
 		// 	DatastoreResourceArmPaginatedResult: armmachinelearning.DatastoreResourceArmPaginatedResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/datastores?api-version=2025-07-01-preview&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/datastores?api-version=2026-09-01&$skip=2"),
 		// 		Value: []*armmachinelearning.Datastore{
 		// 			{
 		// 				Name: to.Ptr("string"),

@@ -1,6 +1,42 @@
 {
   "apiVersions": {
-    "Microsoft.ManagedNetworkFabric": "2025-07-15"
+    "Microsoft.ManagedNetworkFabric": "2026-01-15-preview"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ManagedNetworkFabric",
+      "apiVersion": "2026-01-15-preview",
+      "resourceTypes": [
+        "accessControlLists",
+        "edgeConnectors",
+        "fabrics",
+        "internetGatewayRules",
+        "internetGateways",
+        "ipCommunities",
+        "ipExtendedCommunities",
+        "ipPrefixes",
+        "l2IsolationDomains",
+        "l3IsolationDomains",
+        "l3IsolationDomains/externalNetworks",
+        "l3IsolationDomains/internalNetworks",
+        "neighborGroups",
+        "networkBootstrapDevices",
+        "networkBootstrapDevices/networkBootstrapInterfaces",
+        "networkDeviceSkus",
+        "networkDevices",
+        "networkDevices/networkInterfaces",
+        "networkFabricControllers",
+        "networkFabricSkus",
+        "networkFabrics",
+        "networkFabrics/networkToNetworkInterconnects",
+        "networkMonitors",
+        "networkPacketBrokers",
+        "networkRacks",
+        "networkTapRules",
+        "networkTaps",
+        "routePolicies"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

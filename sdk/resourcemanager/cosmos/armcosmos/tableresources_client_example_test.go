@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableCreateUpdate.json
 func ExampleTableResourcesClient_BeginCreateUpdateTable() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -58,7 +58,7 @@ func ExampleTableResourcesClient_BeginCreateUpdateTable() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/tablerbac/CosmosDBTableRoleAssignmentCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/tablerbac/CosmosDBTableRoleAssignmentCreateUpdate.json
 func ExampleTableResourcesClient_BeginCreateUpdateTableRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -100,7 +100,7 @@ func ExampleTableResourcesClient_BeginCreateUpdateTableRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/tablerbac/CosmosDBTableRoleDefinitionCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/tablerbac/CosmosDBTableRoleDefinitionCreateUpdate.json
 func ExampleTableResourcesClient_BeginCreateUpdateTableRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -165,7 +165,7 @@ func ExampleTableResourcesClient_BeginCreateUpdateTableRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableDelete.json
 func ExampleTableResourcesClient_BeginDeleteTable() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -186,7 +186,7 @@ func ExampleTableResourcesClient_BeginDeleteTable() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/tablerbac/CosmosDBTableRoleAssignmentDelete.json
+// Generated from example definition: 2026-09-01-preview/tablerbac/CosmosDBTableRoleAssignmentDelete.json
 func ExampleTableResourcesClient_BeginDeleteTableRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -212,7 +212,7 @@ func ExampleTableResourcesClient_BeginDeleteTableRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/tablerbac/CosmosDBTableRoleDefinitionDelete.json
+// Generated from example definition: 2026-09-01-preview/tablerbac/CosmosDBTableRoleDefinitionDelete.json
 func ExampleTableResourcesClient_BeginDeleteTableRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -238,7 +238,7 @@ func ExampleTableResourcesClient_BeginDeleteTableRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableMigrateToAutoscale.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableMigrateToAutoscale.json
 func ExampleTableResourcesClient_BeginMigrateTableToAutoscale() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -279,7 +279,7 @@ func ExampleTableResourcesClient_BeginMigrateTableToAutoscale() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableMigrateToManualThroughput.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableMigrateToManualThroughput.json
 func ExampleTableResourcesClient_BeginMigrateTableToManualThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -317,7 +317,7 @@ func ExampleTableResourcesClient_BeginMigrateTableToManualThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableBackupInformation.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableBackupInformation.json
 func ExampleTableResourcesClient_BeginRetrieveContinuousBackupInformation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -350,7 +350,7 @@ func ExampleTableResourcesClient_BeginRetrieveContinuousBackupInformation() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableThroughputUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableThroughputUpdate.json
 func ExampleTableResourcesClient_BeginUpdateTableThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -402,7 +402,7 @@ func ExampleTableResourcesClient_BeginUpdateTableThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableGet.json
 func ExampleTableResourcesClient_GetTable() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -440,7 +440,7 @@ func ExampleTableResourcesClient_GetTable() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/tablerbac/CosmosDBTableRoleAssignmentGet.json
+// Generated from example definition: 2026-09-01-preview/tablerbac/CosmosDBTableRoleAssignmentGet.json
 func ExampleTableResourcesClient_GetTableRoleAssignment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -472,7 +472,7 @@ func ExampleTableResourcesClient_GetTableRoleAssignment() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/tablerbac/CosmosDBTableRoleDefinitionGet.json
+// Generated from example definition: 2026-09-01-preview/tablerbac/CosmosDBTableRoleDefinitionGet.json
 func ExampleTableResourcesClient_GetTableRoleDefinition() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -517,7 +517,7 @@ func ExampleTableResourcesClient_GetTableRoleDefinition() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableThroughputGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableThroughputGet.json
 func ExampleTableResourcesClient_GetTableThroughput() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -559,7 +559,7 @@ func ExampleTableResourcesClient_GetTableThroughput() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/tablerbac/CosmosDBTableRoleAssignmentList.json
+// Generated from example definition: 2026-09-01-preview/tablerbac/CosmosDBTableRoleAssignmentList.json
 func ExampleTableResourcesClient_NewListTableRoleAssignmentsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -600,7 +600,7 @@ func ExampleTableResourcesClient_NewListTableRoleAssignmentsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/tablerbac/CosmosDBTableRoleDefinitionList.json
+// Generated from example definition: 2026-09-01-preview/tablerbac/CosmosDBTableRoleDefinitionList.json
 func ExampleTableResourcesClient_NewListTableRoleDefinitionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -654,7 +654,7 @@ func ExampleTableResourcesClient_NewListTableRoleDefinitionsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBTableList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBTableList.json
 func ExampleTableResourcesClient_NewListTablesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

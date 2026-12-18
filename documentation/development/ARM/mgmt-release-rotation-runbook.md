@@ -41,7 +41,7 @@ Use the [Management Release Assistant](https://github.com/Azure/azure-sdk-for-go
 | Next Steps to Merge | Ask the service team to apply the listed fixes; send pipeline infrastructure or generator failures to the Go owner. Refresh analysis after fixes; do not redo CI diagnosis. |
 | Manual Edits to Auto-Generated Files Detected | Ask the manual edit author to revert the listed manual edits. The service team fixes source-spec issues and regenerates; the Go owner handles generator issues. Do not patch generated output. |
 | Breaking-Change Review | Use the reported statuses. Escalate **Unapproved**, **Unverifiable**, or verification failures to the Go owner; do not repeat suppression matching or grant exceptions. All-approved items alone are not a ready verdict. |
-| First On-Board Service - Action Required | Ask the service team to complete all listed namespace, pipeline, and README service-name requirements and resolve any verification failures. Refresh analysis after fixes. |
+| First On-Board Service - Action Required | Ask the service team to complete all listed namespace and README service-name requirements and resolve any verification failures. Refresh analysis after fixes. |
 | PR is ready to merge | Continue with Step 4; this is advisory, not human approval. |
 
 Do not approve while any reported blocker remains. Ask the Go owner to resolve incomplete or contradictory results. Keep the next action on the existing PR thread.

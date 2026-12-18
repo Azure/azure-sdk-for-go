@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/AdministratorCreateOrUpdate.json
+// Generated from example definition: 2026-11-01-preview/AdministratorCreateOrUpdate.json
 func ExampleServerAzureADAdministratorsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -57,7 +57,7 @@ func ExampleServerAzureADAdministratorsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/AdministratorDelete.json
+// Generated from example definition: 2026-11-01-preview/AdministratorDelete.json
 func ExampleServerAzureADAdministratorsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -83,7 +83,85 @@ func ExampleServerAzureADAdministratorsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/AdministratorGet.json
+// Generated from example definition: 2026-11-01-preview/AdministratorDisable.json
+func ExampleServerAzureADAdministratorsClient_BeginDisable() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewServerAzureADAdministratorsClient().BeginDisable(ctx, "sqlcrudtest-4799", "sqlcrudtest-6440", armsql.AdministratorNameActiveDirectory, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.ServerAzureADAdministratorsClientDisableResponse{
+	// 	ServerAzureADAdministrator: armsql.ServerAzureADAdministrator{
+	// 		Name: to.Ptr("ActiveDirectory"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/administrators"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/sqlcrudtest-4799/providers/Microsoft.Sql/servers/sqlcrudtest-6440/administrators/ActiveDirectory"),
+	// 		Properties: &armsql.AdministratorProperties{
+	// 			AdministratorType: to.Ptr(armsql.AdministratorTypeActiveDirectory),
+	// 			AzureADOnlyAuthentication: to.Ptr(true),
+	// 			Login: to.Ptr("bob@contoso.com"),
+	// 			Sid: to.Ptr("c6b82b90-a647-49cb-8a62-0d2d3cb7ac7c"),
+	// 			TenantID: to.Ptr("c6b82b90-a647-49cb-8a62-0d2d3cb7ac7c"),
+	// 			Status: to.Ptr(armsql.ExternalAdminStatusDisabled),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/AdministratorEnable.json
+func ExampleServerAzureADAdministratorsClient_BeginEnable() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewServerAzureADAdministratorsClient().BeginEnable(ctx, "sqlcrudtest-4799", "sqlcrudtest-6440", armsql.AdministratorNameActiveDirectory, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.ServerAzureADAdministratorsClientEnableResponse{
+	// 	ServerAzureADAdministrator: armsql.ServerAzureADAdministrator{
+	// 		Name: to.Ptr("ActiveDirectory"),
+	// 		Type: to.Ptr("Microsoft.Sql/servers/administrators"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/sqlcrudtest-4799/providers/Microsoft.Sql/servers/sqlcrudtest-6440/administrators/ActiveDirectory"),
+	// 		Properties: &armsql.AdministratorProperties{
+	// 			AdministratorType: to.Ptr(armsql.AdministratorTypeActiveDirectory),
+	// 			AzureADOnlyAuthentication: to.Ptr(true),
+	// 			Login: to.Ptr("bob@contoso.com"),
+	// 			Sid: to.Ptr("c6b82b90-a647-49cb-8a62-0d2d3cb7ac7c"),
+	// 			TenantID: to.Ptr("c6b82b90-a647-49cb-8a62-0d2d3cb7ac7c"),
+	// 			Status: to.Ptr(armsql.ExternalAdminStatusEnabled),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/AdministratorGet.json
 func ExampleServerAzureADAdministratorsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -112,12 +190,13 @@ func ExampleServerAzureADAdministratorsClient_Get() {
 	// 			Login: to.Ptr("bob@contoso.com"),
 	// 			Sid: to.Ptr("c6b82b90-a647-49cb-8a62-0d2d3cb7ac7c"),
 	// 			TenantID: to.Ptr("c6b82b90-a647-49cb-8a62-0d2d3cb7ac7c"),
+	// 			Status: to.Ptr(armsql.ExternalAdminStatusDisabled),
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/AdministratorList.json
+// Generated from example definition: 2026-11-01-preview/AdministratorList.json
 func ExampleServerAzureADAdministratorsClient_NewListByServerPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -152,6 +231,7 @@ func ExampleServerAzureADAdministratorsClient_NewListByServerPager() {
 		// 					Login: to.Ptr("bob@contoso.com"),
 		// 					Sid: to.Ptr("c6b82b90-a647-49cb-8a62-0d2d3cb7ac7c"),
 		// 					TenantID: to.Ptr("c6b82b90-a647-49cb-8a62-0d2d3cb7ac7c"),
+		// 					Status: to.Ptr(armsql.ExternalAdminStatusEnabled),
 		// 				},
 		// 			},
 		// 		},

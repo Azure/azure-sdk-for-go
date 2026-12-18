@@ -13,8 +13,8 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountCreateMax.json
-func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCreateMax() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountCreateMax.json
+func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDBDatabaseAccountCreateMax() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -253,6 +253,7 @@ func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCr
 	// 			},
 	// 			CapacityMode: to.Ptr(armcosmos.CapacityModeProvisioned),
 	// 			EnableMaterializedViews: to.Ptr(false),
+	// 			EnableEmbeddingGenerator: to.Ptr(false),
 	// 			EnableBurstCapacity: to.Ptr(true),
 	// 			EnforceHierarchicalPartitionKeyIDLastLevel: to.Ptr(false),
 	// 			MinimalTLSVersion: to.Ptr(armcosmos.MinimalTLSVersionTls12),
@@ -287,8 +288,8 @@ func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCr
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountCreateMin.json
-func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCreateMin() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountCreateMin.json
+func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDBDatabaseAccountCreateMin() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -397,6 +398,7 @@ func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCr
 	// 			},
 	// 			CapacityMode: to.Ptr(armcosmos.CapacityModeProvisioned),
 	// 			EnableMaterializedViews: to.Ptr(false),
+	// 			EnableEmbeddingGenerator: to.Ptr(false),
 	// 			MinimalTLSVersion: to.Ptr(armcosmos.MinimalTLSVersionTLS),
 	// 			KeysMetadata: &armcosmos.DatabaseAccountKeysMetadata{
 	// 				PrimaryMasterKey: &armcosmos.AccountKeyMetadata{
@@ -426,8 +428,8 @@ func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCr
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBRestoreDatabaseAccountCreateUpdate.json
-func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbRestoreDatabaseAccountCreateUpdateJson() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBRestoreDatabaseAccountCreateUpdate.json
+func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDBRestoreDatabaseAccountCreateUpdateJson() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -605,7 +607,7 @@ func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbRestoreDatabaseAc
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountDelete.json
 func ExampleDatabaseAccountsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -626,7 +628,7 @@ func ExampleDatabaseAccountsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountFailoverPriorityChange.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountFailoverPriorityChange.json
 func ExampleDatabaseAccountsClient_BeginFailoverPriorityChange() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -658,7 +660,7 @@ func ExampleDatabaseAccountsClient_BeginFailoverPriorityChange() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountOfflineRegion.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountOfflineRegion.json
 func ExampleDatabaseAccountsClient_BeginOfflineRegion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -686,7 +688,7 @@ func ExampleDatabaseAccountsClient_BeginOfflineRegion() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountOnlineRegion.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountOnlineRegion.json
 func ExampleDatabaseAccountsClient_BeginOnlineRegion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -714,7 +716,7 @@ func ExampleDatabaseAccountsClient_BeginOnlineRegion() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountRegenerateKey.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountRegenerateKey.json
 func ExampleDatabaseAccountsClient_BeginRegenerateKey() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -743,7 +745,7 @@ func ExampleDatabaseAccountsClient_BeginRegenerateKey() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountPatch.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountPatch.json
 func ExampleDatabaseAccountsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -964,6 +966,7 @@ func ExampleDatabaseAccountsClient_BeginUpdate() {
 	// 				PreviousCapacityMode: to.Ptr(armcosmos.CapacityModeServerless),
 	// 			},
 	// 			EnableMaterializedViews: to.Ptr(false),
+	// 			EnableEmbeddingGenerator: to.Ptr(false),
 	// 			EnableBurstCapacity: to.Ptr(true),
 	// 			EnforceHierarchicalPartitionKeyIDLastLevel: to.Ptr(false),
 	// 			MinimalTLSVersion: to.Ptr(armcosmos.MinimalTLSVersionTLS),
@@ -988,6 +991,7 @@ func ExampleDatabaseAccountsClient_BeginUpdate() {
 	// 			EnablePriorityBasedExecution: to.Ptr(true),
 	// 			DefaultPriorityLevel: to.Ptr(armcosmos.DefaultPriorityLevelLow),
 	// 			EnablePerRegionPerPartitionAutoscale: to.Ptr(true),
+	// 			EnableAllVersionsAndDeletesChangeFeed: to.Ptr(true),
 	// 			ThroughputPoolDedicatedRUs: to.Ptr[int64](300000),
 	// 			ThroughputPoolMaxConsumableRUs: to.Ptr[int64](700000),
 	// 		},
@@ -998,7 +1002,7 @@ func ExampleDatabaseAccountsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountCheckNameExists.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountCheckNameExists.json
 func ExampleDatabaseAccountsClient_CheckNameExists() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1020,7 +1024,7 @@ func ExampleDatabaseAccountsClient_CheckNameExists() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountGet.json
 func ExampleDatabaseAccountsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1195,7 +1199,7 @@ func ExampleDatabaseAccountsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountListReadOnlyKeys_GetReadOnlyKeys.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountListReadOnlyKeys_GetReadOnlyKeys.json
 func ExampleDatabaseAccountsClient_GetReadOnlyKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1221,8 +1225,8 @@ func ExampleDatabaseAccountsClient_GetReadOnlyKeys() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountListConnectionStrings.json
-func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDbDatabaseAccountListConnectionStrings() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountListConnectionStrings.json
+func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDBDatabaseAccountListConnectionStrings() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1253,8 +1257,8 @@ func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDbDatabaseAccount
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountListConnectionStringsMongo.json
-func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDbDatabaseAccountListConnectionStringsMongo() {
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountListConnectionStringsMongo.json
+func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDBDatabaseAccountListConnectionStringsMongo() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1283,7 +1287,7 @@ func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDbDatabaseAccount
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountListKeys.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountListKeys.json
 func ExampleDatabaseAccountsClient_ListKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1311,7 +1315,7 @@ func ExampleDatabaseAccountsClient_ListKeys() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountListReadOnlyKeys.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountListReadOnlyKeys.json
 func ExampleDatabaseAccountsClient_ListReadOnlyKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1337,7 +1341,7 @@ func ExampleDatabaseAccountsClient_ListReadOnlyKeys() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountListByResourceGroup.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountListByResourceGroup.json
 func ExampleDatabaseAccountsClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1487,7 +1491,7 @@ func ExampleDatabaseAccountsClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountGetMetricDefinitions.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountGetMetricDefinitions.json
 func ExampleDatabaseAccountsClient_NewListMetricDefinitionsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1541,7 +1545,7 @@ func ExampleDatabaseAccountsClient_NewListMetricDefinitionsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountGetMetrics.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountGetMetrics.json
 func ExampleDatabaseAccountsClient_NewListMetricsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1608,7 +1612,7 @@ func ExampleDatabaseAccountsClient_NewListMetricsPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountList.json
 func ExampleDatabaseAccountsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1783,7 +1787,7 @@ func ExampleDatabaseAccountsClient_NewListPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBDatabaseAccountGetUsages.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountGetUsages.json
 func ExampleDatabaseAccountsClient_NewListUsagesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

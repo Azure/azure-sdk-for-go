@@ -12,8 +12,8 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-03-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate.json
-func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePlGatewayFastpathCapability() {
+// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate.json
+func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLGatewayFastpathCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -54,8 +54,8 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 	// }
 }
 
-// Generated from example definition: 2026-03-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_NAT64.json
-func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkApplianceNat64Capability() {
+// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_NAT64.json
+func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkApplianceNAT64Capability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -93,8 +93,8 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 	// }
 }
 
-// Generated from example definition: 2026-03-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLGateway.json
-func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePlGatewayCapability() {
+// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLGateway.json
+func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLGatewayCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -135,8 +135,8 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 	// }
 }
 
-// Generated from example definition: 2026-03-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLIPForwarders.json
-func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePlipForwardersCapability() {
+// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLIPForwarders.json
+func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLIPForwardersCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -177,7 +177,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 	// }
 }
 
-// Generated from example definition: 2026-03-01/VirtualNetworkApplianceCapabilities_Delete.json
+// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_Delete.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -198,7 +198,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-03-01/VirtualNetworkApplianceCapabilities_Get.json
+// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_Get.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -231,7 +231,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-03-01/VirtualNetworkApplianceCapabilities_List.json
+// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_List.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

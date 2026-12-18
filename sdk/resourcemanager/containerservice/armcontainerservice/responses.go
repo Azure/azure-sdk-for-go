@@ -346,11 +346,11 @@ type ManagedClustersClientGetAccessProfileResponse struct {
 
 // ManagedClustersClientGetCommandResultResponse contains the response from method ManagedClustersClient.GetCommandResult.
 type ManagedClustersClientGetCommandResultResponse struct {
-	// run command result.
-	RunCommandResult
-
 	// The Location header contains the URL where the status of the long running operation can be checked.
 	Location *string
+
+	// run command result.
+	RunCommandResult *RunCommandResult
 }
 
 // ManagedClustersClientGetGuardrailsVersionsResponse contains the response from method ManagedClustersClient.GetGuardrailsVersions.

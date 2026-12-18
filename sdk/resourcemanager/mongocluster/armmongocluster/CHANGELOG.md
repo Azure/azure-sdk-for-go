@@ -1,6 +1,15 @@
 # Release History
 
-## 1.3.0-beta.1 (2026-08-24)
+## 1.4.0-beta.1 (2026-11-30)
+### Features Added
+
+- New enum type `ServiceManagedFailoverMode` with values `ServiceManagedFailoverModeDisabled`, `ServiceManagedFailoverModeEnabled`
+- New struct `ServiceManagedFailoverProperties`
+- New field `ServiceManagedFailover` in struct `Properties`
+- New field `ServiceManagedFailover` in struct `UpdateProperties`
+
+
+## 1.3.0 (2026-11-17)
 ### Features Added
 
 - New value `PromoteOptionPlanned` added to enum type `PromoteOption`

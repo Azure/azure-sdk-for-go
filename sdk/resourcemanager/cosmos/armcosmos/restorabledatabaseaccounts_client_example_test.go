@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBRestorableDatabaseAccountGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBRestorableDatabaseAccountGet.json
 func ExampleRestorableDatabaseAccountsClient_GetByLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -59,7 +59,7 @@ func ExampleRestorableDatabaseAccountsClient_GetByLocation() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBRestorableDatabaseAccountList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBRestorableDatabaseAccountList.json
 func ExampleRestorableDatabaseAccountsClient_NewListByLocationPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -141,7 +141,7 @@ func ExampleRestorableDatabaseAccountsClient_NewListByLocationPager() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBRestorableDatabaseAccountNoLocationList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBRestorableDatabaseAccountNoLocationList.json
 func ExampleRestorableDatabaseAccountsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

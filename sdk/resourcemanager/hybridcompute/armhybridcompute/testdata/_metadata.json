@@ -1,6 +1,30 @@
 {
   "apiVersions": {
-    "Microsoft.HybridCompute": "2026-07-15"
+    "Microsoft.HybridCompute": "2026-09-01"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.HybridCompute",
+      "apiVersion": "2026-09-01",
+      "resourceTypes": [
+        "gateways",
+        "licenses",
+        "locations",
+        "locations/publishers",
+        "locations/publishers/extensionTypes",
+        "locations/publishers/extensionTypes/versions",
+        "machines",
+        "machines/applications",
+        "machines/extensions",
+        "machines/licenseProfiles",
+        "machines/runCommands",
+        "privateLinkScopes",
+        "privateLinkScopes/networkSecurityPerimeterConfigurations",
+        "privateLinkScopes/privateEndpointConnections",
+        "privateLinkScopes/privateLinkResources",
+        "settings"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

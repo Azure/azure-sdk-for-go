@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceAccountCreate.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceAccountCreate.json
 func ExampleFleetspaceAccountClient_BeginCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -57,7 +57,7 @@ func ExampleFleetspaceAccountClient_BeginCreate() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceAccountDelete.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceAccountDelete.json
 func ExampleFleetspaceAccountClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -78,7 +78,7 @@ func ExampleFleetspaceAccountClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceAccountGet.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceAccountGet.json
 func ExampleFleetspaceAccountClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -112,7 +112,7 @@ func ExampleFleetspaceAccountClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetspaceAccountList.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetspaceAccountList.json
 func ExampleFleetspaceAccountClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

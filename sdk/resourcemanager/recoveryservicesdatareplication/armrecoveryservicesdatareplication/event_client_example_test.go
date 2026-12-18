@@ -74,7 +74,7 @@ func ExampleEventClient_Get() {
 	// 					Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 	// 				},
 	// 			},
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIEventModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.EventModelCustomProperties{
 	// 				InstanceType: to.Ptr("EventModelCustomProperties"),
 	// 			},
 	// 			Description: to.Ptr("kwjzliiqagudb"),
@@ -164,7 +164,7 @@ func ExampleEventClient_NewListPager() {
 		// 							Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 		// 						},
 		// 					},
-		// 					CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIEventModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.EventModelCustomProperties{
 		// 						InstanceType: to.Ptr("EventModelCustomProperties"),
 		// 					},
 		// 					Description: to.Ptr("dk"),

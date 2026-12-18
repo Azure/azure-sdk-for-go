@@ -81,13 +81,17 @@ func copyFromReader[T ~[]byte](ctx context.Context, src io.Reader, dst chunkWrit
 			// some data was read, upload it
 			wg.Add(1) // We're posting a buffer to be sent
 
-			// NOTE: we must pass chunkNum as an arg to our goroutine else
-			// it's captured by reference and can change underneath us!
-			go func(chunkNum uint32) {
+			// Accumulate the flush position here, in the single reading
+			// goroutine, rather than in the concurrent upload goroutines.
+			actualSize += int64(n)
+
+			// NOTE: we must pass chunkNum, buffer and n as args to our
+			// goroutine else they're captured by reference and can change
+			// underneath us!
+			go func(chunkNum uint32, buffer T, n int) {
 				// Upload the outgoing chunk, matching the number of bytes read
 				offset := int64(chunkNum) * options.ChunkSize
 				appendDataOpts := options.getAppendDataOptions()
-				actualSize += int64(len(buffer[:n]))
 				_, err := dst.AppendData(ctx, offset, streaming.NopCloser(bytes.NewReader(buffer[:n])), appendDataOpts)
 				if err != nil {
 					select {
@@ -104,7 +108,7 @@ func copyFromReader[T ~[]byte](ctx context.Context, src io.Reader, dst chunkWrit
 				// we MUST do this after attempting to write to errCh
 				// to avoid it racing with the reading goroutine.
 				wg.Done()
-			}(chunkNum)
+			}(chunkNum, buffer, n)
 		} else {
 			// nothing was read so the buffer is empty, send it back for reuse/clean-up.
 			buffers.Release(buffer)

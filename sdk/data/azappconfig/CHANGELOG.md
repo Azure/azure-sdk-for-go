@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+* Methods and pagers no longer panic when a response doesn't include a `Sync-Token` header. The response's `SyncToken` is empty instead ([#27978](https://github.com/Azure/azure-sdk-for-go/issues/27978)).
+
 ### Other Changes
 
 ## 2.3.2 (2026-12-10)

@@ -11,10 +11,18 @@ import (
 )
 
 // SyncToken contains data used in the Sync-Token header.
+// A response's SyncToken is empty when the response doesn't include a Sync-Token header.
 // See [Azure App Configuration documentation] for more information on sync tokens.
 //
 // [Azure App Configuration documentation]: https://learn.microsoft.com/azure/azure-app-configuration/rest-api-consistency
 type SyncToken = exported.SyncToken
+
+func syncTokenFromGenerated(syncToken *string) SyncToken {
+	if syncToken == nil {
+		return ""
+	}
+	return SyncToken(*syncToken)
+}
 
 // AddSettingResponse contains the response from AddSetting method.
 type AddSettingResponse struct {

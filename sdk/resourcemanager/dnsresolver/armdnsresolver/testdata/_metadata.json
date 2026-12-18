@@ -2,5 +2,23 @@
   "apiVersions": {
     "Microsoft.Network": "2025-10-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Network",
+      "apiVersion": "2025-10-01-preview",
+      "resourceTypes": [
+        "dnsForwardingRulesets",
+        "dnsForwardingRulesets/forwardingRules",
+        "dnsForwardingRulesets/virtualNetworkLinks",
+        "dnsResolverDomainLists",
+        "dnsResolverPolicies",
+        "dnsResolverPolicies/dnsSecurityRules",
+        "dnsResolverPolicies/virtualNetworkLinks",
+        "dnsResolvers",
+        "dnsResolvers/inboundEndpoints",
+        "dnsResolvers/outboundEndpoints"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

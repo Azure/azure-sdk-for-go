@@ -63,8 +63,8 @@ func (n *NetworkFabricSKUsServerTransport) dispatchToMethodFake(req *http.Reques
 	go func() {
 		var intercepted bool
 		var res result
-		if networkFabricSkUsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = networkFabricSkUsServerTransportInterceptor.Do(req)
+		if networkFabricSKUsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = networkFabricSKUsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -151,7 +151,7 @@ func (n *NetworkFabricSKUsServerTransport) dispatchNewListBySubscriptionPager(re
 }
 
 // set this to conditionally intercept incoming requests to NetworkFabricSKUsServerTransport
-var networkFabricSkUsServerTransportInterceptor interface {
+var networkFabricSKUsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

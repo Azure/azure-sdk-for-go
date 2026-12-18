@@ -41,7 +41,7 @@ func ExampleFabricAgentClient_BeginCreate() {
 				Audience:      to.Ptr("dkjobanyqgzenivyxhvavottpc"),
 				AADAuthority:  to.Ptr("bubwwbowfhdmujrt"),
 			},
-			CustomProperties: &armrecoveryservicesdatareplication.VMwareFabricAgentModelCustomProperties{
+			CustomProperties: &armrecoveryservicesdatareplication.FabricAgentModelCustomProperties{
 				InstanceType: to.Ptr("FabricAgentModelCustomProperties"),
 			},
 		},
@@ -75,7 +75,7 @@ func ExampleFabricAgentClient_BeginCreate() {
 	// 				Audience: to.Ptr("dkjobanyqgzenivyxhvavottpc"),
 	// 				AADAuthority: to.Ptr("bubwwbowfhdmujrt"),
 	// 			},
-	// 			CustomProperties: &armrecoveryservicesdatareplication.VMwareFabricAgentModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.FabricAgentModelCustomProperties{
 	// 				InstanceType: to.Ptr("FabricAgentModelCustomProperties"),
 	// 			},
 	// 			CorrelationID: to.Ptr("t"),
@@ -230,7 +230,7 @@ func ExampleFabricAgentClient_Get() {
 	// 					Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 	// 				},
 	// 			},
-	// 			CustomProperties: &armrecoveryservicesdatareplication.VMwareFabricAgentModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.FabricAgentModelCustomProperties{
 	// 				InstanceType: to.Ptr("FabricAgentModelCustomProperties"),
 	// 			},
 	// 		},
@@ -327,7 +327,7 @@ func ExampleFabricAgentClient_NewListPager() {
 		// 						Audience: to.Ptr("dkjobanyqgzenivyxhvavottpc"),
 		// 						AADAuthority: to.Ptr("bubwwbowfhdmujrt"),
 		// 					},
-		// 					CustomProperties: &armrecoveryservicesdatareplication.VMwareFabricAgentModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.FabricAgentModelCustomProperties{
 		// 						InstanceType: to.Ptr("FabricAgentModelCustomProperties"),
 		// 					},
 		// 				},

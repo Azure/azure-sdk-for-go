@@ -6,6 +6,7 @@ package armmachinelearning_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
@@ -37,7 +38,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureBlobWAcc
 			},
 			DatastoreType: to.Ptr(armmachinelearning.DatastoreTypeAzureBlob),
 			Endpoint:      to.Ptr("core.windows.net"),
-			Properties:    nil,
+			Properties:    azcore.NullValue[map[string]*string](),
 			Tags: map[string]*string{
 				"string": to.Ptr("string"),
 			},
@@ -113,7 +114,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureDataLake
 				TenantID: to.Ptr("00000000-1111-2222-3333-444444444444"),
 			},
 			DatastoreType: to.Ptr(armmachinelearning.DatastoreTypeAzureDataLakeGen1),
-			Properties:    nil,
+			Properties:    azcore.NullValue[map[string]*string](),
 			StoreName:     to.Ptr("string"),
 			Tags: map[string]*string{
 				"string": to.Ptr("string"),
@@ -192,7 +193,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureDataLake
 			DatastoreType: to.Ptr(armmachinelearning.DatastoreTypeAzureDataLakeGen2),
 			Endpoint:      to.Ptr("string"),
 			Filesystem:    to.Ptr("string"),
-			Properties:    nil,
+			Properties:    azcore.NullValue[map[string]*string](),
 			Tags: map[string]*string{
 				"string": to.Ptr("string"),
 			},
@@ -270,7 +271,7 @@ func ExampleDatastoresClient_CreateOrUpdate_createOrUpdateDatastoreAzureFileStor
 			DatastoreType: to.Ptr(armmachinelearning.DatastoreTypeAzureFile),
 			Endpoint:      to.Ptr("string"),
 			FileShareName: to.Ptr("string"),
-			Properties:    nil,
+			Properties:    azcore.NullValue[map[string]*string](),
 			Tags: map[string]*string{
 				"string": to.Ptr("string"),
 			},

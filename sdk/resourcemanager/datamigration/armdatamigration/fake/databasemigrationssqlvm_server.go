@@ -81,8 +81,8 @@ func (d *DatabaseMigrationsSQLVMServerTransport) dispatchToMethodFake(req *http.
 	go func() {
 		var intercepted bool
 		var res result
-		if databaseMigrationsSqlvmServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = databaseMigrationsSqlvmServerTransportInterceptor.Do(req)
+		if databaseMigrationsSQLVMServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = databaseMigrationsSQLVMServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -375,7 +375,7 @@ func (d *DatabaseMigrationsSQLVMServerTransport) dispatchGet(req *http.Request) 
 }
 
 // set this to conditionally intercept incoming requests to DatabaseMigrationsSQLVMServerTransport
-var databaseMigrationsSqlvmServerTransportInterceptor interface {
+var databaseMigrationsSQLVMServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

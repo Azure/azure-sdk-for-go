@@ -2,5 +2,29 @@
   "apiVersions": {
     "Microsoft.ProviderHub": "2025-10-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ProviderHub",
+      "apiVersion": "2025-10-01",
+      "resourceTypes": [
+        "providerMonitorSettings",
+        "providerRegistrations",
+        "providerRegistrations/authorizedApplications",
+        "providerRegistrations/customRollouts",
+        "providerRegistrations/defaultRollouts",
+        "providerRegistrations/manifests",
+        "providerRegistrations/notificationRegistrations",
+        "providerRegistrations/operations",
+        "providerRegistrations/resourcetypeRegistrations",
+        "providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations",
+        "providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations",
+        "providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations",
+        "providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus",
+        "providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus",
+        "providerRegistrations/resourcetypeRegistrations/resourcetypeRegistrations/skus",
+        "providerRegistrations/resourcetypeRegistrations/skus"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

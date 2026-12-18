@@ -52,8 +52,8 @@ func (p *PrivateDNSZoneSuffixServerTransport) dispatchToMethodFake(req *http.Req
 	go func() {
 		var intercepted bool
 		var res result
-		if privateDnsZoneSuffixServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = privateDnsZoneSuffixServerTransportInterceptor.Do(req)
+		if privateDNSZoneSuffixServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = privateDNSZoneSuffixServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -95,7 +95,7 @@ func (p *PrivateDNSZoneSuffixServerTransport) dispatchGet(req *http.Request) (*h
 }
 
 // set this to conditionally intercept incoming requests to PrivateDNSZoneSuffixServerTransport
-var privateDnsZoneSuffixServerTransportInterceptor interface {
+var privateDNSZoneSuffixServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

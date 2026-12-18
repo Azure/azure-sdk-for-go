@@ -2,5 +2,17 @@
   "apiVersions": {
     "Microsoft.Workloads": "2024-09-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Workloads",
+      "apiVersion": "2024-09-01",
+      "resourceTypes": [
+        "sapVirtualInstances",
+        "sapVirtualInstances/applicationInstances",
+        "sapVirtualInstances/centralInstances",
+        "sapVirtualInstances/databaseInstances"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

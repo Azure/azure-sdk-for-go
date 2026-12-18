@@ -2,5 +2,19 @@
   "apiVersions": {
     "Microsoft.Dashboard": "2025-08-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Dashboard",
+      "apiVersion": "2025-08-01",
+      "resourceTypes": [
+        "dashboards",
+        "grafana",
+        "grafana/integrationFabrics",
+        "grafana/managedPrivateEndpoints",
+        "grafana/privateEndpointConnections",
+        "grafana/privateLinkResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

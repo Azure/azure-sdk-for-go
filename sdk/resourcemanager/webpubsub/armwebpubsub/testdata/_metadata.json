@@ -2,5 +2,21 @@
   "apiVersions": {
     "Microsoft.SignalRService": "2025-01-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.SignalRService",
+      "apiVersion": "2025-01-01-preview",
+      "resourceTypes": [
+        "webPubSub",
+        "webPubSub/customCertificates",
+        "webPubSub/customDomains",
+        "webPubSub/hubs",
+        "webPubSub/privateEndpointConnections",
+        "webPubSub/replicas",
+        "webPubSub/replicas/sharedPrivateLinkResources",
+        "webPubSub/sharedPrivateLinkResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

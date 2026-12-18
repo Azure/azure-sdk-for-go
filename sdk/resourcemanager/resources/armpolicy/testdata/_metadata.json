@@ -2,5 +2,19 @@
   "apiVersions": {
     "Microsoft.Authorization": "2026-06-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Authorization",
+      "apiVersion": "2026-06-01",
+      "resourceTypes": [
+        "dataPolicyManifests",
+        "policyAssignments",
+        "policyDefinitions",
+        "policyDefinitions/versions",
+        "policySetDefinitions",
+        "policySetDefinitions/versions"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

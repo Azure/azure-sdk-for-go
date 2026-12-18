@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.PortalServices": "2024-04-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.PortalServices",
+      "apiVersion": "2024-04-01-preview",
+      "resourceTypes": [
+        "copilotSettings"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

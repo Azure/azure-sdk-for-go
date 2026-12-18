@@ -2,5 +2,16 @@
   "apiVersions": {
     "Microsoft.ProgrammableConnectivity": "2024-01-15-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ProgrammableConnectivity",
+      "apiVersion": "2024-01-15-preview",
+      "resourceTypes": [
+        "gateways",
+        "operatorApiConnections",
+        "operatorApiPlans"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

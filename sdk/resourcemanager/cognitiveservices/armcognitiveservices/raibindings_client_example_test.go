@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-11-15-preview/PutRaiBinding.json
-func ExampleRaiBindingsClient_CreateOrUpdate_bindAnAzureOpenAiDeploymentToAnAcsPolicy() {
+func ExampleRaiBindingsClient_CreateOrUpdate_bindAnAzureOpenAIDeploymentToAnACSPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -52,7 +52,7 @@ func ExampleRaiBindingsClient_CreateOrUpdate_bindAnAzureOpenAiDeploymentToAnAcsP
 }
 
 // Generated from example definition: 2026-11-15-preview/UpdateRaiBinding.json
-func ExampleRaiBindingsClient_CreateOrUpdate_updateARaiBindingTargetConditionallyAcrossSubscriptions() {
+func ExampleRaiBindingsClient_CreateOrUpdate_updateARAIBindingTargetConditionallyAcrossSubscriptions() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

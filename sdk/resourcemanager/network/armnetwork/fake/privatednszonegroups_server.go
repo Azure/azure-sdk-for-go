@@ -75,8 +75,8 @@ func (p *PrivateDNSZoneGroupsServerTransport) dispatchToMethodFake(req *http.Req
 	go func() {
 		var intercepted bool
 		var res result
-		if privateDnsZoneGroupsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = privateDnsZoneGroupsServerTransportInterceptor.Do(req)
+		if privateDNSZoneGroupsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = privateDNSZoneGroupsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -283,7 +283,7 @@ func (p *PrivateDNSZoneGroupsServerTransport) dispatchNewListPager(req *http.Req
 }
 
 // set this to conditionally intercept incoming requests to PrivateDNSZoneGroupsServerTransport
-var privateDnsZoneGroupsServerTransportInterceptor interface {
+var privateDNSZoneGroupsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

@@ -14,6 +14,9 @@ func unmarshalContentInspectionPolicySourceClassification(rawMsg json.RawMessage
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ContentInspectionPolicySourceClassification
 	switch m["type"] {
 	case string(ContentInspectionPolicySourceTypeAddressPrefixes):
@@ -37,6 +40,9 @@ func unmarshalFQDNFilteringDestinationClassification(rawMsg json.RawMessage) (FQ
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b FQDNFilteringDestinationClassification
 	switch m["type"] {
 	case string(FQDNFilteringDestinationTypeFQDNs):
@@ -57,6 +63,9 @@ func unmarshalFQDNFilteringSourceClassification(rawMsg json.RawMessage) (FQDNFil
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b FQDNFilteringSourceClassification
 	switch m["type"] {
@@ -80,6 +89,9 @@ func unmarshalMCPPolicyDestinationClassification(rawMsg json.RawMessage) (MCPPol
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MCPPolicyDestinationClassification
 	switch m["type"] {
@@ -106,6 +118,9 @@ func unmarshalMCPPolicySourceClassification(rawMsg json.RawMessage) (MCPPolicySo
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MCPPolicySourceClassification
 	switch m["type"] {
 	case string(MCPPolicySourceTypeAddressPrefixes):
@@ -128,6 +143,9 @@ func unmarshalPolicyBaseClassification(rawMsg json.RawMessage) (PolicyBaseClassi
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b PolicyBaseClassification
 	switch m["type"] {
@@ -177,6 +195,9 @@ func unmarshalTLSInspectionCertificateBaseClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TLSInspectionCertificateBaseClassification
 	switch m["mode"] {
 	case string(TLSInspectionCertificateModeAzureManagedCA):
@@ -198,6 +219,9 @@ func unmarshalTLSInspectionPolicySourceClassification(rawMsg json.RawMessage) (T
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TLSInspectionPolicySourceClassification
 	switch m["type"] {
 	case string(TLSInspectionPolicySourceTypeWorkloadIDPatterns):
@@ -218,6 +242,9 @@ func unmarshalTLSInspectionRuleDestinationClassification(rawMsg json.RawMessage)
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TLSInspectionRuleDestinationClassification
 	switch m["type"] {
@@ -259,6 +286,9 @@ func unmarshalURLFilteringDestinationClassification(rawMsg json.RawMessage) (URL
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b URLFilteringDestinationClassification
 	switch m["type"] {
 	case string(URLFilteringDestinationTypeAddressPrefixes):
@@ -284,6 +314,9 @@ func unmarshalURLFilteringSourceClassification(rawMsg json.RawMessage) (URLFilte
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b URLFilteringSourceClassification
 	switch m["type"] {
 	case string(URLFilteringSourceTypeAddressPrefixes):
@@ -306,6 +339,9 @@ func unmarshalWorkloadBaseClassification(rawMsg json.RawMessage) (WorkloadBaseCl
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WorkloadBaseClassification
 	switch m["type"] {

@@ -2,5 +2,22 @@
   "apiVersions": {
     "Microsoft.ContainerService": "2026-11-02-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ContainerService",
+      "apiVersion": "2026-11-02-preview",
+      "resourceTypes": [
+        "fleets",
+        "fleets/autoUpgradeProfiles",
+        "fleets/clusterMeshProfiles",
+        "fleets/gates",
+        "fleets/identityBindingProfiles",
+        "fleets/managedNamespaces",
+        "fleets/members",
+        "fleets/updateRuns",
+        "fleets/updateStrategies"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

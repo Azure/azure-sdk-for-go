@@ -291,7 +291,7 @@ func ExampleContainerAppsSessionPoolsClient_BeginCreateOrUpdate_createOrUpdateSe
 }
 
 // Generated from example definition: 2026-07-01/SessionPools_McpServer_CreateOrUpdate.json
-func ExampleContainerAppsSessionPoolsClient_BeginCreateOrUpdate_createOrUpdateSessionPoolWithMcpServer() {
+func ExampleContainerAppsSessionPoolsClient_BeginCreateOrUpdate_createOrUpdateSessionPoolWithMCPServer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

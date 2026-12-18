@@ -2,5 +2,15 @@
   "apiVersions": {
     "Microsoft.BillingTrust": "2026-03-17-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.BillingTrust",
+      "apiVersion": "2026-03-17-preview",
+      "resourceTypes": [
+        "assessments",
+        "assessments/rules"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

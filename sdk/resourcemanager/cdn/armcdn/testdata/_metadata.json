@@ -2,5 +2,28 @@
   "apiVersions": {
     "Microsoft.Cdn": "2026-10-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Cdn",
+      "apiVersion": "2026-10-01",
+      "resourceTypes": [
+        "cdnWebApplicationFirewallPolicies",
+        "profiles",
+        "profiles/afdEndpoints",
+        "profiles/afdEndpoints/routes",
+        "profiles/customDomains",
+        "profiles/endpoints",
+        "profiles/endpoints/customDomains",
+        "profiles/endpoints/originGroups",
+        "profiles/endpoints/origins",
+        "profiles/originGroups",
+        "profiles/originGroups/origins",
+        "profiles/ruleSets",
+        "profiles/ruleSets/rules",
+        "profiles/secrets",
+        "profiles/securityPolicies"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

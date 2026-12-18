@@ -34,7 +34,7 @@ func ExampleRecoveryPointClient_Get() {
 	// 		Properties: &armrecoveryservicesdatareplication.RecoveryPointModelProperties{
 	// 			RecoveryPointTime: to.Ptr(time.Date(2023, time.August, 25, 0, 28, 56, 403000000, time.UTC)),
 	// 			RecoveryPointType: to.Ptr(armrecoveryservicesdatareplication.RecoveryPointTypeApplicationConsistent),
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIRecoveryPointModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.RecoveryPointModelCustomProperties{
 	// 				InstanceType: to.Ptr("RecoveryPointModelCustomProperties"),
 	// 			},
 	// 		},
@@ -82,7 +82,7 @@ func ExampleRecoveryPointClient_NewListPager() {
 		// 				Properties: &armrecoveryservicesdatareplication.RecoveryPointModelProperties{
 		// 					RecoveryPointTime: to.Ptr(time.Date(2023, time.August, 25, 0, 28, 56, 403000000, time.UTC)),
 		// 					RecoveryPointType: to.Ptr(armrecoveryservicesdatareplication.RecoveryPointTypeApplicationConsistent),
-		// 					CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIRecoveryPointModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.RecoveryPointModelCustomProperties{
 		// 						InstanceType: to.Ptr("RecoveryPointModelCustomProperties"),
 		// 					},
 		// 				},

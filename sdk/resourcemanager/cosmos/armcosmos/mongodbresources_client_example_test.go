@@ -14,7 +14,7 @@ import (
 )
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionCreateUpdate.json
-func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDbMongoDbcollectionCreateUpdate() {
+func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDBMongoDBCollectionCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -110,7 +110,7 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDbMo
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBCollectionRestore.json
-func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDbMongoDbcollectionRestore() {
+func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDBMongoDBCollectionRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -188,7 +188,7 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBCollection_cosmosDbMo
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseCreateUpdate.json
-func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDbMongoDbdatabaseCreateUpdate() {
+func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDBMongoDBDatabaseCreateUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -236,7 +236,7 @@ func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDbMong
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBMongoDBDatabaseRestore.json
-func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDbMongoDbdatabaseRestore() {
+func ExampleMongoDBResourcesClient_BeginCreateUpdateMongoDBDatabase_cosmosDBMongoDBDatabaseRestore() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

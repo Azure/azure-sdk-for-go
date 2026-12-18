@@ -7,7 +7,7 @@ package armhardwaresecuritymodules
 // CloudHsmClusterBackupStatusClientGetResponse contains the response from method CloudHsmClusterBackupStatusClient.Get.
 type CloudHsmClusterBackupStatusClientGetResponse struct {
 	// Backup operation Result
-	BackupResult
+	BackupResult *BackupResult
 
 	// The Location header contains the URL where the status of the long running operation can be checked.
 	Location *string
@@ -41,14 +41,14 @@ type CloudHsmClusterPrivateLinkResourcesClientListByCloudHsmClusterResponse stru
 
 // CloudHsmClusterRestoreStatusClientGetResponse contains the response from method CloudHsmClusterRestoreStatusClient.Get.
 type CloudHsmClusterRestoreStatusClientGetResponse struct {
-	// Restore operation properties
-	RestoreResult
-
 	// The Location header contains the URL where the status of the long running operation can be checked.
 	Location *string
 
 	// An opaque, globally-unique, server-generated string identifier for the request.
 	RequestID *string
+
+	// Restore operation properties
+	RestoreResult *RestoreResult
 }
 
 // CloudHsmClustersClientBackupResponse contains the response from method CloudHsmClustersClient.BeginBackup.

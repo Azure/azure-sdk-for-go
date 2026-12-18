@@ -2,5 +2,54 @@
   "apiVersions": {
     "Microsoft.MachineLearningServices": "2026-09-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.MachineLearningServices",
+      "apiVersion": "2026-09-01",
+      "resourceTypes": [
+        "registries",
+        "registries/codes",
+        "registries/codes/versions",
+        "registries/components",
+        "registries/components/versions",
+        "registries/data",
+        "registries/data/versions",
+        "registries/environments",
+        "registries/environments/versions",
+        "registries/models",
+        "registries/models/versions",
+        "workspaces",
+        "workspaces/batchEndpoints",
+        "workspaces/batchEndpoints/deployments",
+        "workspaces/capabilityHosts",
+        "workspaces/codes",
+        "workspaces/codes/versions",
+        "workspaces/components",
+        "workspaces/components/versions",
+        "workspaces/computes",
+        "workspaces/connections",
+        "workspaces/data",
+        "workspaces/data/versions",
+        "workspaces/datastores",
+        "workspaces/environments",
+        "workspaces/environments/versions",
+        "workspaces/featuresets",
+        "workspaces/featuresets/versions",
+        "workspaces/featuresets/versions/features",
+        "workspaces/featurestoreEntities",
+        "workspaces/featurestoreEntities/versions",
+        "workspaces/jobs",
+        "workspaces/marketplaceSubscriptions",
+        "workspaces/models",
+        "workspaces/models/versions",
+        "workspaces/onlineEndpoints",
+        "workspaces/onlineEndpoints/deployments",
+        "workspaces/outboundRules",
+        "workspaces/privateEndpointConnections",
+        "workspaces/schedules",
+        "workspaces/serverlessEndpoints"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

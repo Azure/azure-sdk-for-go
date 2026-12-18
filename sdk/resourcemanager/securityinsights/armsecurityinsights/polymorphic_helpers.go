@@ -14,6 +14,9 @@ func unmarshalAlertRuleClassification(rawMsg json.RawMessage) (AlertRuleClassifi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AlertRuleClassification
 	switch m["kind"] {
 	case string(AlertRuleKindFusion):
@@ -63,6 +66,9 @@ func unmarshalAlertRuleTemplateClassification(rawMsg json.RawMessage) (AlertRule
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b AlertRuleTemplateClassification
 	switch m["kind"] {
@@ -114,6 +120,9 @@ func unmarshalAutomationRuleActionClassification(rawMsg json.RawMessage) (Automa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AutomationRuleActionClassification
 	switch m["actionType"] {
 	case string(ActionTypeAddIncidentTask):
@@ -157,6 +166,9 @@ func unmarshalAutomationRuleConditionClassification(rawMsg json.RawMessage) (Aut
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b AutomationRuleConditionClassification
 	switch m["conditionType"] {
@@ -206,6 +218,9 @@ func unmarshalBillingStatisticClassification(rawMsg json.RawMessage) (BillingSta
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BillingStatisticClassification
 	switch m["kind"] {
 	case string(BillingStatisticKindSapSolutionUsage):
@@ -245,6 +260,9 @@ func unmarshalCcpAuthConfigClassification(rawMsg json.RawMessage) (CcpAuthConfig
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b CcpAuthConfigClassification
 	switch m["type"] {
@@ -286,6 +304,9 @@ func unmarshalDataConnectorClassification(rawMsg json.RawMessage) (DataConnector
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DataConnectorClassification
 	switch m["kind"] {
@@ -375,6 +396,9 @@ func unmarshalDataConnectorDefinitionClassification(rawMsg json.RawMessage) (Dat
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DataConnectorDefinitionClassification
 	switch m["kind"] {
 	case string(DataConnectorDefinitionKindCustomizable):
@@ -414,6 +438,9 @@ func unmarshalEntityClassification(rawMsg json.RawMessage) (EntityClassification
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b EntityClassification
 	switch m["kind"] {
@@ -497,6 +524,9 @@ func unmarshalEntityQueryClassification(rawMsg json.RawMessage) (EntityQueryClas
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EntityQueryClassification
 	switch m["kind"] {
 	case string(EntityQueryKindActivity):
@@ -539,6 +569,9 @@ func unmarshalEntityQueryItemClassification(rawMsg json.RawMessage) (EntityQuery
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EntityQueryItemClassification
 	switch m["kind"] {
 	case string(EntityQueryKindInsight):
@@ -579,6 +612,9 @@ func unmarshalEntityQueryTemplateClassification(rawMsg json.RawMessage) (EntityQ
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EntityQueryTemplateClassification
 	switch m["kind"] {
 	case string(EntityQueryTemplateKindActivity):
@@ -618,6 +654,9 @@ func unmarshalEntityTimelineItemClassification(rawMsg json.RawMessage) (EntityTi
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b EntityTimelineItemClassification
 	switch m["kind"] {
@@ -665,6 +704,9 @@ func unmarshalSecurityMLAnalyticsSettingClassification(rawMsg json.RawMessage) (
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SecurityMLAnalyticsSettingClassification
 	switch m["kind"] {
 	case string(SecurityMLAnalyticsSettingsKindAnomaly):
@@ -704,6 +746,9 @@ func unmarshalSettingsClassification(rawMsg json.RawMessage) (SettingsClassifica
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SettingsClassification
 	switch m["kind"] {
@@ -750,6 +795,9 @@ func unmarshalTIObjectClassification(rawMsg json.RawMessage) (TIObjectClassifica
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TIObjectClassification
 	switch m["kind"] {
@@ -798,6 +846,9 @@ func unmarshalThreatIntelligenceInformationClassification(rawMsg json.RawMessage
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ThreatIntelligenceInformationClassification
 	switch m["kind"] {

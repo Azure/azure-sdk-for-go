@@ -14,7 +14,7 @@ import (
 )
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountCreateMax.json
-func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCreateMax() {
+func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDBDatabaseAccountCreateMax() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -289,7 +289,7 @@ func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCr
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountCreateMin.json
-func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCreateMin() {
+func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDBDatabaseAccountCreateMin() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -429,7 +429,7 @@ func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbDatabaseAccountCr
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBRestoreDatabaseAccountCreateUpdate.json
-func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDbRestoreDatabaseAccountCreateUpdateJson() {
+func ExampleDatabaseAccountsClient_BeginCreateOrUpdate_cosmosDBRestoreDatabaseAccountCreateUpdateJson() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1226,7 +1226,7 @@ func ExampleDatabaseAccountsClient_GetReadOnlyKeys() {
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountListConnectionStrings.json
-func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDbDatabaseAccountListConnectionStrings() {
+func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDBDatabaseAccountListConnectionStrings() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1258,7 +1258,7 @@ func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDbDatabaseAccount
 }
 
 // Generated from example definition: 2026-09-01-preview/CosmosDBDatabaseAccountListConnectionStringsMongo.json
-func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDbDatabaseAccountListConnectionStringsMongo() {
+func ExampleDatabaseAccountsClient_ListConnectionStrings_cosmosDBDatabaseAccountListConnectionStringsMongo() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

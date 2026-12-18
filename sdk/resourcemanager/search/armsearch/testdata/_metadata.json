@@ -2,5 +2,18 @@
   "apiVersions": {
     "Microsoft.Search": "2026-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Search",
+      "apiVersion": "2026-11-01",
+      "resourceTypes": [
+        "searchServices",
+        "searchServices/createQueryKey",
+        "searchServices/networkSecurityPerimeterConfigurations",
+        "searchServices/privateEndpointConnections",
+        "searchServices/sharedPrivateLinkResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

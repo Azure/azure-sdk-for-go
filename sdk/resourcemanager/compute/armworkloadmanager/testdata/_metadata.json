@@ -2,5 +2,17 @@
   "apiVersions": {
     "Microsoft.Compute.WorkloadManager": "2026-11-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Compute",
+      "apiVersion": "2026-11-01-preview",
+      "resourceTypes": [
+        "workloadSpaces",
+        "workloadSpaces/capabilities",
+        "workloadSpaces/runtimeBindings",
+        "workloadSpaces/runtimeLinks"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

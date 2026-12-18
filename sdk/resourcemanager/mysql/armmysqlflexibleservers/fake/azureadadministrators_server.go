@@ -75,8 +75,8 @@ func (a *AzureADAdministratorsServerTransport) dispatchToMethodFake(req *http.Re
 	go func() {
 		var intercepted bool
 		var res result
-		if azureAdAdministratorsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = azureAdAdministratorsServerTransportInterceptor.Do(req)
+		if azureADAdministratorsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = azureADAdministratorsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -301,7 +301,7 @@ func (a *AzureADAdministratorsServerTransport) dispatchNewListByServerPager(req 
 }
 
 // set this to conditionally intercept incoming requests to AzureADAdministratorsServerTransport
-var azureAdAdministratorsServerTransportInterceptor interface {
+var azureADAdministratorsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

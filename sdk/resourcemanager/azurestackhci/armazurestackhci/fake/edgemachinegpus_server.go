@@ -75,8 +75,8 @@ func (e *EdgeMachineGPUsServerTransport) dispatchToMethodFake(req *http.Request,
 	go func() {
 		var intercepted bool
 		var res result
-		if edgeMachineGpUsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = edgeMachineGpUsServerTransportInterceptor.Do(req)
+		if edgeMachineGPUsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = edgeMachineGPUsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -283,7 +283,7 @@ func (e *EdgeMachineGPUsServerTransport) dispatchNewListPager(req *http.Request)
 }
 
 // set this to conditionally intercept incoming requests to EdgeMachineGPUsServerTransport
-var edgeMachineGpUsServerTransportInterceptor interface {
+var edgeMachineGPUsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

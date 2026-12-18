@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "Microsoft.IoTOperations": "2026-07-01"
+    "Microsoft.IoTOperations": "2026-10-01"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.IoTOperations",
-      "apiVersion": "2026-07-01",
+      "apiVersion": "2026-10-01",
       "resourceTypes": [
         "instances",
         "instances/akriConnectorTemplates",

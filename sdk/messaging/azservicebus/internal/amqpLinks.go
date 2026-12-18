@@ -330,6 +330,9 @@ func (l *AMQPLinksImpl) Get(ctx context.Context) (*LinksWithID, error) {
 
 func (links *AMQPLinksImpl) Retry(ctx context.Context, eventName azlog.Event, operation string, fn RetryWithLinksFn, o exported.RetryOptions) error {
 	var lastID LinkID
+	// failedErr holds the error returned by the last failed attempt, so we can
+	// clean up that revision when the context expires during backoff.
+	var failedErr error
 
 	didQuickRetry := false
 
@@ -337,20 +340,23 @@ func (links *AMQPLinksImpl) Retry(ctx context.Context, eventName azlog.Event, op
 		return links.getRecoveryKindFunc(err) == RecoveryKindFatal
 	}
 
-	return utils.Retry(ctx, eventName, links.Prefix()+"("+operation+")", func(ctx context.Context, args *utils.RetryFnArgs) error {
+	err := utils.Retry(ctx, eventName, links.Prefix()+"("+operation+")", func(ctx context.Context, args *utils.RetryFnArgs) error {
 		if err := links.RecoverIfNeeded(ctx, lastID, args.LastErr); err != nil {
+			failedErr = err
 			return err
 		}
 
 		linksWithVersion, err := links.Get(ctx)
 
 		if err != nil {
+			failedErr = err
 			return err
 		}
 
 		lastID = linksWithVersion.ID
 
 		if err := fn(ctx, linksWithVersion, args); err != nil {
+			failedErr = err
 			if args.I == 0 && !didQuickRetry && IsLinkError(err) {
 				// go-amqp will asynchronously handle detaches. This means errors that you get
 				// back from Send(), for instance, can actually be from much earlier in time
@@ -380,6 +386,23 @@ func (links *AMQPLinksImpl) Retry(ctx context.Context, eventName azlog.Event, op
 
 		return nil
 	}, isFatalErrorFunc, o)
+
+	if err != nil {
+		if IsCancelError(err) && failedErr != nil {
+			// The context expired during backoff after a recoverable failure, and
+			// utils.Retry discarded the original failure by returning the context error.
+			// Clean up the failed revision so the next call does not reuse it, but still
+			// return the context error.
+			links.closeIfNeeded(context.Background(), failedErr, &lastID)
+		} else {
+			switch links.getRecoveryKindFunc(err) {
+			case RecoveryKindLink, RecoveryKindConn:
+				links.closeIfNeeded(context.Background(), err, &lastID)
+			}
+		}
+	}
+
+	return err
 }
 
 // EntityPath is the full entity path for the queue/topic/subscription.
@@ -413,8 +436,16 @@ func (l *AMQPLinksImpl) Close(ctx context.Context, permanent bool) error {
 // if you're trying to exit out of a function quickly but still need to react
 // to a returned error.
 func (links *AMQPLinksImpl) CloseIfNeeded(ctx context.Context, err error) RecoveryKind {
+	return links.closeIfNeeded(ctx, err, nil)
+}
+
+func (links *AMQPLinksImpl) closeIfNeeded(ctx context.Context, err error, lastID *LinkID) RecoveryKind {
 	links.mu.Lock()
 	defer links.mu.Unlock()
+
+	if lastID != nil && links.id != *lastID {
+		return RecoveryKindNone
+	}
 
 	if IsCancelError(err) {
 		links.Writef(exported.EventConn, "No close needed for cancellation")
@@ -434,7 +465,11 @@ func (links *AMQPLinksImpl) CloseIfNeeded(ctx context.Context, err error) Recove
 	case RecoveryKindConn:
 		links.Writef(exported.EventConn, "Closing connection AND links for error %s", err.Error())
 		_ = links.closeWithoutLocking(ctx, false)
-		_ = links.ns.Close(false)
+		if lastID != nil {
+			_ = links.ns.CloseIfNeeded(lastID.Conn)
+		} else {
+			_ = links.ns.Close(false)
+		}
 		return rk
 	case RecoveryKindNone:
 		return rk

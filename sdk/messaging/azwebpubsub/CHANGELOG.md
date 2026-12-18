@@ -1,10 +1,6 @@
 # Release History
 
-## 0.1.2 (Unreleased)
-
-### Features Added
-
-### Breaking Changes
+## 0.1.2 (2026-12-20)
 
 ### Bugs Fixed
 * Added stricter validation for URL path parameters.

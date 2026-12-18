@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-03-01/BillingAccountQuery.json
+// Generated from example definition: 2026-06-01/BillingAccountQuery.json
 func ExampleQueryClient_Usage_billingAccountQueryLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -74,7 +74,7 @@ func ExampleQueryClient_Usage_billingAccountQueryLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/70664866/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -129,7 +129,7 @@ func ExampleQueryClient_Usage_billingAccountQueryLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/BillingAccountQueryGrouping.json
+// Generated from example definition: 2026-06-01/BillingAccountQueryGrouping.json
 func ExampleQueryClient_Usage_billingAccountQueryGroupingLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -166,7 +166,7 @@ func ExampleQueryClient_Usage_billingAccountQueryGroupingLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/70664866/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -208,7 +208,7 @@ func ExampleQueryClient_Usage_billingAccountQueryGroupingLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/DepartmentQuery.json
+// Generated from example definition: 2026-06-01/DepartmentQuery.json
 func ExampleQueryClient_Usage_departmentQueryLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -270,7 +270,7 @@ func ExampleQueryClient_Usage_departmentQueryLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/70664866/departments/123/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -325,7 +325,7 @@ func ExampleQueryClient_Usage_departmentQueryLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/DepartmentQueryGrouping.json
+// Generated from example definition: 2026-06-01/DepartmentQueryGrouping.json
 func ExampleQueryClient_Usage_departmentQueryGroupingLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -362,7 +362,7 @@ func ExampleQueryClient_Usage_departmentQueryGroupingLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/70664866/departments/123/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -404,7 +404,7 @@ func ExampleQueryClient_Usage_departmentQueryGroupingLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/EnrollmentAccountQuery.json
+// Generated from example definition: 2026-06-01/EnrollmentAccountQuery.json
 func ExampleQueryClient_Usage_enrollmentAccountQueryLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -466,7 +466,7 @@ func ExampleQueryClient_Usage_enrollmentAccountQueryLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/70664866/enrollmentAccounts/456/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -521,7 +521,7 @@ func ExampleQueryClient_Usage_enrollmentAccountQueryLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/EnrollmentAccountQueryGrouping.json
+// Generated from example definition: 2026-06-01/EnrollmentAccountQueryGrouping.json
 func ExampleQueryClient_Usage_enrollmentAccountQueryGroupingLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -558,7 +558,7 @@ func ExampleQueryClient_Usage_enrollmentAccountQueryGroupingLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/70664866/enrollmentAccounts/456/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -607,8 +607,8 @@ func ExampleQueryClient_Usage_enrollmentAccountQueryGroupingLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/MCABillingAccountQuery.json
-func ExampleQueryClient_Usage_billingAccountQueryMCA() {
+// Generated from example definition: 2026-06-01/MCABillingAccountQuery.json
+func ExampleQueryClient_Usage_billingAccountQueryMca() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -669,7 +669,7 @@ func ExampleQueryClient_Usage_billingAccountQueryMCA() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -724,8 +724,8 @@ func ExampleQueryClient_Usage_billingAccountQueryMCA() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/MCABillingAccountQueryGrouping.json
-func ExampleQueryClient_Usage_billingAccountQueryGroupingMCA() {
+// Generated from example definition: 2026-06-01/MCABillingAccountQueryGrouping.json
+func ExampleQueryClient_Usage_billingAccountQueryGroupingMca() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -761,7 +761,7 @@ func ExampleQueryClient_Usage_billingAccountQueryGroupingMCA() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -803,8 +803,8 @@ func ExampleQueryClient_Usage_billingAccountQueryGroupingMCA() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/MCABillingProfileQuery.json
-func ExampleQueryClient_Usage_billingProfileQueryMCA() {
+// Generated from example definition: 2026-06-01/MCABillingProfileQuery.json
+func ExampleQueryClient_Usage_billingProfileQueryMca() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -865,7 +865,7 @@ func ExampleQueryClient_Usage_billingProfileQueryMCA() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/billingProfiles/13579/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -920,8 +920,8 @@ func ExampleQueryClient_Usage_billingProfileQueryMCA() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/MCABillingProfileQueryGrouping.json
-func ExampleQueryClient_Usage_billingProfileQueryGroupingMCA() {
+// Generated from example definition: 2026-06-01/MCABillingProfileQueryGrouping.json
+func ExampleQueryClient_Usage_billingProfileQueryGroupingMca() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -957,7 +957,7 @@ func ExampleQueryClient_Usage_billingProfileQueryGroupingMCA() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/billingProfiles/13579/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -999,8 +999,8 @@ func ExampleQueryClient_Usage_billingProfileQueryGroupingMCA() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/MCACustomerQuery.json
-func ExampleQueryClient_Usage_customerQueryMCA() {
+// Generated from example definition: 2026-06-01/MCACustomerQuery.json
+func ExampleQueryClient_Usage_customerQueryMca() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1061,7 +1061,7 @@ func ExampleQueryClient_Usage_customerQueryMCA() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/customers/5678/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -1116,8 +1116,8 @@ func ExampleQueryClient_Usage_customerQueryMCA() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/MCACustomerQueryGrouping.json
-func ExampleQueryClient_Usage_customerQueryGroupingMCA() {
+// Generated from example definition: 2026-06-01/MCACustomerQueryGrouping.json
+func ExampleQueryClient_Usage_customerQueryGroupingMca() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1153,7 +1153,7 @@ func ExampleQueryClient_Usage_customerQueryGroupingMCA() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/customers/5678/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -1195,8 +1195,8 @@ func ExampleQueryClient_Usage_customerQueryGroupingMCA() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/MCAInvoiceSectionQuery.json
-func ExampleQueryClient_Usage_invoiceSectionQueryMCA() {
+// Generated from example definition: 2026-06-01/MCAInvoiceSectionQuery.json
+func ExampleQueryClient_Usage_invoiceSectionQueryMca() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1257,7 +1257,7 @@ func ExampleQueryClient_Usage_invoiceSectionQueryMCA() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/billingProfiles/13579/invoiceSections/9876/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -1312,8 +1312,8 @@ func ExampleQueryClient_Usage_invoiceSectionQueryMCA() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/MCAInvoiceSectionQueryGrouping.json
-func ExampleQueryClient_Usage_invoiceSectionQueryGroupingMCA() {
+// Generated from example definition: 2026-06-01/MCAInvoiceSectionQueryGrouping.json
+func ExampleQueryClient_Usage_invoiceSectionQueryGroupingMca() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1349,7 +1349,7 @@ func ExampleQueryClient_Usage_invoiceSectionQueryGroupingMCA() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Billing/billingAccounts/12345:6789/billingProfiles/13579/invoiceSections/9876/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -1391,7 +1391,7 @@ func ExampleQueryClient_Usage_invoiceSectionQueryGroupingMCA() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/ManagementGroupQuery.json
+// Generated from example definition: 2026-06-01/ManagementGroupQuery.json
 func ExampleQueryClient_Usage_managementGroupQueryLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1453,7 +1453,7 @@ func ExampleQueryClient_Usage_managementGroupQueryLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Management/managementGroups/MyMgId/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -1508,7 +1508,7 @@ func ExampleQueryClient_Usage_managementGroupQueryLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/ManagementGroupQueryGrouping.json
+// Generated from example definition: 2026-06-01/ManagementGroupQueryGrouping.json
 func ExampleQueryClient_Usage_managementGroupQueryGroupingLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1545,7 +1545,7 @@ func ExampleQueryClient_Usage_managementGroupQueryGroupingLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/providers/Microsoft.Management/managementGroups/MyMgId/providers/Microsoft.CostManagement/Query/ad67fd91-c131-4bda-9ba9-7187ecb1cebd"),
@@ -1594,7 +1594,7 @@ func ExampleQueryClient_Usage_managementGroupQueryGroupingLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/ResourceGroupQuery.json
+// Generated from example definition: 2026-06-01/ResourceGroupQuery.json
 func ExampleQueryClient_Usage_resourceGroupQueryLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1656,7 +1656,7 @@ func ExampleQueryClient_Usage_resourceGroupQueryLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("9af9459d-441d-4055-9ed0-83d4c4a363fb"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/subscriptions/55312978-ba1b-415c-9304-c4b9c43c0481/resourcegroups/ScreenSharingTest-peer/providers/Microsoft.CostManagement/Query/9af9459d-441d-4055-9ed0-83d4c4a363fb"),
@@ -1698,7 +1698,7 @@ func ExampleQueryClient_Usage_resourceGroupQueryLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/ResourceGroupQueryGrouping.json
+// Generated from example definition: 2026-06-01/ResourceGroupQueryGrouping.json
 func ExampleQueryClient_Usage_resourceGroupQueryGroupingLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1735,7 +1735,7 @@ func ExampleQueryClient_Usage_resourceGroupQueryGroupingLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("9af9459d-441d-4055-9ed0-83d4c4a363fb"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourcegroups/ScreenSharingTest-peer/providers/Microsoft.CostManagement/Query/9af9459d-441d-4055-9ed0-83d4c4a363fb"),
@@ -1777,7 +1777,7 @@ func ExampleQueryClient_Usage_resourceGroupQueryGroupingLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/SubscriptionQuery.json
+// Generated from example definition: 2026-06-01/SubscriptionQuery.json
 func ExampleQueryClient_Usage_subscriptionQueryLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1839,7 +1839,7 @@ func ExampleQueryClient_Usage_subscriptionQueryLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("55312978-ba1b-415c-9304-cfd9c43c0481"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CostManagement/Query/00000000-0000-0000-0000-000000000000"),
@@ -1893,7 +1893,7 @@ func ExampleQueryClient_Usage_subscriptionQueryLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/SubscriptionQueryGrouping.json
+// Generated from example definition: 2026-06-01/SubscriptionQueryGrouping.json
 func ExampleQueryClient_Usage_subscriptionQueryGroupingLegacy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1930,7 +1930,7 @@ func ExampleQueryClient_Usage_subscriptionQueryGroupingLegacy() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armcostmanagement.QueryClientUsageResponse{
-	// 	QueryResult: &armcostmanagement.QueryResult{
+	// 	QueryResult: armcostmanagement.QueryResult{
 	// 		Name: to.Ptr("55312978-ba1b-415c-9304-cfd9c43c0481"),
 	// 		Type: to.Ptr("microsoft.costmanagement/Query"),
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.CostManagement/Query/00000000-0000-0000-0000-000000000000"),
@@ -1976,7 +1976,7 @@ func ExampleQueryClient_Usage_subscriptionQueryGroupingLegacy() {
 	// }
 }
 
-// Generated from example definition: 2025-03-01/ExternalBillingAccountsQuery.json
+// Generated from example definition: 2026-06-01/ExternalBillingAccountsQuery.json
 func ExampleQueryClient_UsageByExternalCloudProviderType_externalBillingAccountQueryList() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2084,7 +2084,7 @@ func ExampleQueryClient_UsageByExternalCloudProviderType_externalBillingAccountQ
 	// }
 }
 
-// Generated from example definition: 2025-03-01/ExternalSubscriptionsQuery.json
+// Generated from example definition: 2026-06-01/ExternalSubscriptionsQuery.json
 func ExampleQueryClient_UsageByExternalCloudProviderType_externalSubscriptionsQuery() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

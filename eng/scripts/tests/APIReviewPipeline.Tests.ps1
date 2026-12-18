@@ -1,6 +1,7 @@
 BeforeAll {
   $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot .. .. ..)).Path
   $approvalScript = Join-Path $repoRoot 'eng/scripts/Get-GoPackageApprovalStatus.ps1'
+  $confirmPublishedScript = Join-Path $repoRoot 'eng/scripts/Confirm-GoPackagePublished.ps1'
 
   function global:azsdk {
     param([Parameter(ValueFromRemainingArguments = $true)] [object[]] $Arguments)
@@ -70,6 +71,17 @@ Describe 'Go release approval' {
     & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk' -RequireApiHash
 
     ($global:AzSdkArguments -join '|') | Should -Match "--api-hash\|$('a' * 64)"
+  }
+
+  It 'uses the same full package name as release recording' {
+    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
+    $packageInfo | Add-Member -NotePropertyName Group -NotePropertyValue 'example-group'
+    $packageInfo | ConvertTo-Json | Set-Content -Path $packageInfoFile
+    $global:AzSdkResponse = '{"operation_status":"Succeeded","result":{"isApproved":true}}'
+
+    & $approvalScript -PackageInfoFiles @($packageInfoFile) -AzSdkExePath 'azsdk'
+
+    ($global:AzSdkArguments -join '|') | Should -Match '--package-name\|example-group:sdk/service/example\|'
   }
 
   It 'blocks release when a required API hash is missing' {
@@ -360,5 +372,69 @@ Describe 'Go release pipeline' {
     )) {
       $section | Should -Match "eq\(variables\['GoApiReviewRequired'\], 'true'\)"
     }
+  }
+
+  It 'records a confirmed publication after preparing any missing hash and CLI' {
+    $template = Get-Content (Join-Path $repoRoot 'eng/pipelines/templates/jobs/archetype-go-release.yml') -Raw
+    $tag = $template.IndexOf('/steps/create-tags-and-git-release.yml')
+    $confirm = $template.IndexOf('displayName: Verify the Go package was published', $tag)
+    $prepare = $template.IndexOf('displayName: Prepare Go API hash for release recording', $confirm)
+    $install = $template.IndexOf('/steps/install-azsdk-cli.yml', $prepare)
+    $mark = $template.IndexOf('/steps/mark-package-released.yml', $install)
+    $confirm | Should -BeGreaterThan $tag
+    $prepare | Should -BeGreaterThan $confirm
+    $install | Should -BeGreaterThan $prepare
+    $mark | Should -BeGreaterThan $install
+
+    $recording = $template.Substring($tag, $mark - $tag)
+    $recording | Should -Match 'IncludeReviewExempt'
+    $recording | Should -Match "ne\(variables\['GoReviewHashPrepared'\], 'true'\)"
+    $recording | Should -Match "eq\(variables\['Skip.MarkPackageReleased'\], 'true'\)"
+    $recording | Should -Match "eq\(variables\['IsRequesterAuthorizedToSkipApiReview'\], 'true'\)"
+    $template.Substring($mark) | Should -Match 'RequireApiReviewHub: true'
+    $recording | Should -Match "eq\(variables\['System.TeamProject'\], 'internal'\)"
+  }
+}
+
+Describe 'Confirming Go package publication' {
+  BeforeAll {
+    function global:git {
+      param([Parameter(ValueFromRemainingArguments = $true)] [object[]] $Arguments)
+      $global:LASTEXITCODE = $global:GitExitCode
+      return $global:GitRemoteRefs
+    }
+  }
+  AfterAll {
+    Remove-Item Function:\git
+    Remove-Variable GitExitCode, GitRemoteRefs -Scope Global
+  }
+  BeforeEach {
+    $packageInfoPath = Join-Path $TestDrive 'published-package.json'
+    @{ Name = 'sdk/service/example'; Version = '1.2.3' } |
+      ConvertTo-Json | Set-Content -Path $packageInfoPath
+    $expectedCommit = 'a' * 40
+    $tag = 'refs/tags/sdk/service/example/v1.2.3'
+    $global:GitExitCode = 0
+    $global:GitRemoteRefs = @()
+  }
+
+  It 'accepts a lightweight or annotated tag for the source commit' {
+    $global:GitRemoteRefs = @("$expectedCommit`t$tag")
+    { & $confirmPublishedScript -PackageInfoFile $packageInfoPath -ExpectedCommit $expectedCommit } | Should -Not -Throw
+    $global:GitRemoteRefs = @("$('b' * 40)`t$tag", "$expectedCommit`t${tag}^{}")
+    { & $confirmPublishedScript -PackageInfoFile $packageInfoPath -ExpectedCommit $expectedCommit } | Should -Not -Throw
+  }
+
+  It 'rejects a missing tag or a tag for a different commit' {
+    $global:GitExitCode = 2
+    { & $confirmPublishedScript -PackageInfoFile $packageInfoPath -ExpectedCommit $expectedCommit } | Should -Throw '*was not found*'
+    $global:GitExitCode = 0
+    $global:GitRemoteRefs = @("$('b' * 40)`t$tag")
+    { & $confirmPublishedScript -PackageInfoFile $packageInfoPath -ExpectedCommit $expectedCommit } | Should -Throw '*does not point to the source commit*'
+  }
+
+  It 'reports failures querying the remote repository' {
+    $global:GitExitCode = 128
+    { & $confirmPublishedScript -PackageInfoFile $packageInfoPath -ExpectedCommit $expectedCommit } | Should -Throw '*Failed to query published tag*'
   }
 }

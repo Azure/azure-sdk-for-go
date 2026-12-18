@@ -10,6 +10,9 @@ Package-info JSON files containing the published package name, version, and API 
 
 .PARAMETER AzSdkExePath
 The path to the azsdk executable.
+
+.PARAMETER RequireApiReviewHub
+Fail unless API Review Hub confirms the release with the supplied API hash.
 #>
 [CmdletBinding()]
 param (
@@ -20,7 +23,9 @@ param (
     [string] $RepoOwner = "",
 
     [ValidateNotNullOrEmpty()]
-    [string] $AzSdkExePath = "azsdk"
+    [string] $AzSdkExePath = "azsdk",
+
+    [switch] $RequireApiReviewHub
 )
 
 Set-StrictMode -Version 4
@@ -82,6 +87,17 @@ function Set-PackageReleased([string] $PackageName, [string] $PackageVersion, [s
         $failureMessage = if ($errors.Count -gt 0) { $errors -join "; " } else { "azsdk exited with code $exitCode." }
         throw "Mark released failed: $failureMessage"
     }
+
+    if ($RequireApiReviewHub -and (
+        -not $hasReviewHubResult -or
+        -not $response.api_review_hub.PSObject.Properties["isReleased"] -or
+        $response.api_review_hub.isReleased -isnot [bool] -or
+        $response.api_review_hub.isReleased -ne $true -or
+        -not $response.api_review_hub.PSObject.Properties["releasedApiHash"] -or
+        $response.api_review_hub.releasedApiHash -cne $ApiHash
+    )) {
+        throw "API Review Hub did not confirm release of $PackageName $PackageVersion with API hash $ApiHash."
+    }
 }
 
 $packageInfoPaths = @($PackageInfoFiles | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
@@ -108,6 +124,9 @@ foreach ($packageInfoFile in $packageInfoPaths) {
         }
         if ([string]::IsNullOrWhiteSpace($packageVersion)) {
             throw "Package-info file does not contain a package Version."
+        }
+        if ($RequireApiReviewHub -and [string]::IsNullOrWhiteSpace($apiHash)) {
+            throw "Package-info file does not contain an ApiHash required for API Review Hub."
         }
 
         $fullPackageName = Get-FullPackageName -PackageInfo $packageInfo -UseColonSeparator

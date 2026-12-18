@@ -90,4 +90,26 @@ $global:LASTEXITCODE = 0
     (Get-Content -Raw $packageInfoFile | ConvertFrom-Json).PSObject.Properties['ApiHash'] | Should -BeNullOrEmpty
     Test-Path $outputDirectory | Should -BeFalse
   }
+
+  It 'generates a release-recording hash for an exempt <SdkType> SDK package' -TestCases @(
+    @{ SdkType = 'mgmt'; Name = 'sdk/resourcemanager/example/armexample'; IsNewSdk = $true }
+    @{ SdkType = 'client'; Name = 'sdk/service/example'; IsNewSdk = $false }
+  ) {
+    param($SdkType, $Name, $IsNewSdk)
+    $info = Get-Content -Raw $packageInfoFile | ConvertFrom-Json
+    $info.Name = $Name
+    $info.SdkType = $SdkType
+    $info.IsNewSdk = $IsNewSdk
+    $info | ConvertTo-Json | Set-Content $packageInfoFile
+    $modulePath = Join-Path $sourceRoot $Name
+    New-Item -ItemType Directory -Path $modulePath -Force | Out-Null
+    Set-Content -Path (Join-Path $modulePath 'go.mod') -Value 'module example'
+    $global:BundleTestPath = $Name
+
+    & $setHashScript -PackageInfoFile $packageInfoFile -SourceRoot $sourceRoot `
+      -ApigenPath $apigen -OutputDirectory $outputDirectory -IncludeReviewExempt
+
+    $info = Get-Content -Raw $packageInfoFile | ConvertFrom-Json
+    $info.ApiHash | Should -Be (Get-FileHash (Join-Path $outputDirectory 'api.md') -Algorithm SHA256).Hash.ToLowerInvariant()
+  }
 }

@@ -10,7 +10,8 @@ param(
   [Parameter(Mandatory = $true)]
   [string] $ApigenPath,
   [Parameter(Mandatory = $true)]
-  [string] $OutputDirectory
+  [string] $OutputDirectory,
+  [switch] $IncludeReviewExempt
 )
 
 Set-StrictMode -Version 3
@@ -27,7 +28,7 @@ foreach ($field in @('Name', 'Version', 'ReleaseStatus')) {
 if ($packageInfo.ReleaseStatus -eq 'Unreleased') {
   throw "Package $($packageInfo.Name) is not marked for release."
 }
-if (-not (Test-GoApiReviewRequired $packageInfo)) {
+if (-not (Test-GoApiReviewRequired $packageInfo) -and -not $IncludeReviewExempt) {
   Write-Host "API review is not required for $($packageInfo.Name)."
   return
 }

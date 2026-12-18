@@ -78,11 +78,12 @@ foreach ($packageInfoFile in $packageInfoPaths) {
             $cliVersionConfirmed = $true
         }
 
+        $fullPackageName = Get-FullPackageName -PackageInfo $packageInfo -UseColonSeparator
         $arguments = @(
             "package",
             "get-approval-status",
             "--language", $LanguageShort,
-            "--package-name", $packageName,
+            "--package-name", $fullPackageName,
             "--package-version", $packageVersion,
             "--output", "json"
         )

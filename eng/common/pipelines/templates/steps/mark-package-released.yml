@@ -7,6 +7,9 @@ parameters:
   - name: SourceRootPath
     type: string
     default: $(Build.SourcesDirectory)
+  - name: RequireApiReviewHub
+    type: boolean
+    default: false
 
 steps:
   # Include this template only after package publishing in the release stage.
@@ -34,4 +37,5 @@ steps:
         -PackageInfoFiles @('${{ join(''',''', parameters.PackageInfoFiles) }}')
         -RepoOwner '${{ parameters.RepoOwner }}'
         -AzSdkExePath '$(AZSDK)'
+        -RequireApiReviewHub:$${{ parameters.RequireApiReviewHub }}
       workingDirectory: $(Pipeline.Workspace)

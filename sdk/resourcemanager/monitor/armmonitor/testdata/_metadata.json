@@ -18,5 +18,122 @@
     "VmInsightsOnboarding": "2018-11-27-preview",
     "DiagnosticsSettings": "2021-05-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2015-04-01",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2016-03-01",
+      "resourceTypes": [
+        "logprofiles"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2018-11-27-preview",
+      "resourceTypes": [
+        "vmInsightsOnboardingStatuses"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2019-03-01",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2021-05-01-preview",
+      "resourceTypes": [
+        "diagnosticSettings",
+        "diagnosticSettingsCategories"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2021-10-01",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2023-01-01-preview",
+      "resourceTypes": [
+        "activityLogAlerts"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2023-05-01-preview",
+      "resourceTypes": [
+        "tenantActionGroups"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2023-06-01-preview",
+      "resourceTypes": [
+        "privateLinkScopes",
+        "privateLinkScopes/privateEndpointConnections",
+        "privateLinkScopes/privateLinkResources",
+        "privateLinkScopes/scopedResources"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2024-02-01",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2024-03-11",
+      "resourceTypes": [
+        "dataCollectionEndpoints",
+        "dataCollectionRuleAssociations",
+        "dataCollectionRules"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2024-10-01-preview",
+      "resourceTypes": [
+        "actionGroups"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2025-01-01-preview",
+      "resourceTypes": [
+        "scheduledQueryRules"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2025-09-01-preview",
+      "resourceTypes": [
+        "autoscalesettings"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Insights",
+      "apiVersion": "2026-01-01",
+      "resourceTypes": [
+        "metricAlerts"
+      ]
+    },
+    {
+      "providerNamespace": "microsoft.insights",
+      "apiVersion": "2016-03-01",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "microsoft.insights",
+      "apiVersion": "2016-09-01",
+      "resourceTypes": [
+        "diagnosticSettings"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

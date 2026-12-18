@@ -2,5 +2,19 @@
   "apiVersions": {
     "Microsoft.HybridConnectivity": "2027-01-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.HybridConnectivity",
+      "apiVersion": "2027-01-01",
+      "resourceTypes": [
+        "endpoints",
+        "endpoints/serviceConfigurations",
+        "publicCloudConnectors",
+        "solutionConfigurations",
+        "solutionConfigurations/inventory",
+        "solutionTypes"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

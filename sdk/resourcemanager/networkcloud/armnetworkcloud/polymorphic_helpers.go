@@ -14,6 +14,9 @@ func unmarshalSecretArchiveProviderConfigurationClassification(rawMsg json.RawMe
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SecretArchiveProviderConfigurationClassification
 	switch m["provider"] {
 	case string(SecretArchiveProviderTypeCyberArk):

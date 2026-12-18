@@ -602,6 +602,19 @@ type DistributedAvailabilityGroupsClientListByInstanceOptions struct {
 	// placeholder for future optional parameters
 }
 
+// DistributedAvailabilityGroupsDatabaseOperationsClientGetOptions contains the optional parameters for the DistributedAvailabilityGroupsDatabaseOperationsClient.Get
+// method.
+type DistributedAvailabilityGroupsDatabaseOperationsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// DistributedAvailabilityGroupsDatabaseOperationsClientListByDistributedAvailabilityGroupOptions contains the optional parameters
+// for the DistributedAvailabilityGroupsDatabaseOperationsClient.NewListByDistributedAvailabilityGroupPager method.
+type DistributedAvailabilityGroupsDatabaseOperationsClientListByDistributedAvailabilityGroupOptions struct {
+	// An OData filter expression that filters elements in the collection.
+	Filter *string
+}
+
 // ElasticPoolOperationsClientCancelOptions contains the optional parameters for the ElasticPoolOperationsClient.Cancel method.
 type ElasticPoolOperationsClientCancelOptions struct {
 	// placeholder for future optional parameters
@@ -1704,6 +1717,19 @@ type ManagedDatabaseColumnsClientListByTableOptions struct {
 	Filter *string
 }
 
+// ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientGetOptions contains the optional parameters
+// for the ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient.Get method.
+type ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientListByRestorableDroppedManagedDatabaseOptions
+// contains the optional parameters for the ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient.NewListByRestorableDroppedManagedDatabasePager
+// method.
+type ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientListByRestorableDroppedManagedDatabaseOptions struct {
+	// placeholder for future optional parameters
+}
+
 // ManagedDatabaseMoveOperationsClientGetOptions contains the optional parameters for the ManagedDatabaseMoveOperationsClient.Get
 // method.
 type ManagedDatabaseMoveOperationsClientGetOptions struct {
@@ -2279,6 +2305,25 @@ type ManagedInstancePrivateLinkResourcesClientListByManagedInstanceOptions struc
 	// placeholder for future optional parameters
 }
 
+// ManagedInstanceServerProtectionSettingsClientBeginCreateOrUpdateOptions contains the optional parameters for the ManagedInstanceServerProtectionSettingsClient.BeginCreateOrUpdate
+// method.
+type ManagedInstanceServerProtectionSettingsClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ManagedInstanceServerProtectionSettingsClientGetOptions contains the optional parameters for the ManagedInstanceServerProtectionSettingsClient.Get
+// method.
+type ManagedInstanceServerProtectionSettingsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ManagedInstanceServerProtectionSettingsClientListByManagedInstanceOptions contains the optional parameters for the ManagedInstanceServerProtectionSettingsClient.NewListByManagedInstancePager
+// method.
+type ManagedInstanceServerProtectionSettingsClientListByManagedInstanceOptions struct {
+	// placeholder for future optional parameters
+}
+
 // ManagedInstanceTdeCertificatesClientBeginCreateOptions contains the optional parameters for the ManagedInstanceTdeCertificatesClient.BeginCreate
 // method.
 type ManagedInstanceTdeCertificatesClientBeginCreateOptions struct {
@@ -2619,6 +2664,42 @@ type PrivateLinkResourcesClientListByServerOptions struct {
 	// placeholder for future optional parameters
 }
 
+// ReaderEndpointsClientBeginCreateOrUpdateOptions contains the optional parameters for the ReaderEndpointsClient.BeginCreateOrUpdate
+// method.
+type ReaderEndpointsClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ReaderEndpointsClientBeginDeleteOptions contains the optional parameters for the ReaderEndpointsClient.BeginDelete method.
+type ReaderEndpointsClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ReaderEndpointsClientBeginUpdateOptions contains the optional parameters for the ReaderEndpointsClient.BeginUpdate method.
+type ReaderEndpointsClientBeginUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ReaderEndpointsClientGetOptions contains the optional parameters for the ReaderEndpointsClient.Get method.
+type ReaderEndpointsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ReaderEndpointsClientListByServerOptions contains the optional parameters for the ReaderEndpointsClient.NewListByServerPager
+// method.
+type ReaderEndpointsClientListByServerOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ReaderEndpointsListClientListByDatabaseOptions contains the optional parameters for the ReaderEndpointsListClient.NewListByDatabasePager
+// method.
+type ReaderEndpointsListClientListByDatabaseOptions struct {
+	// placeholder for future optional parameters
+}
+
 // RecommendedSensitivityLabelsClientUpdateOptions contains the optional parameters for the RecommendedSensitivityLabelsClient.Update
 // method.
 type RecommendedSensitivityLabelsClientUpdateOptions struct {
@@ -2731,6 +2812,31 @@ type RestorableDroppedManagedDatabasesClientGetOptions struct {
 // RestorableDroppedManagedDatabasesClientListByInstanceOptions contains the optional parameters for the RestorableDroppedManagedDatabasesClient.NewListByInstancePager
 // method.
 type RestorableDroppedManagedDatabasesClientListByInstanceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientGetOptions contains the optional parameters for the RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient.Get
+// method.
+type RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientListByDroppedManagedInstanceOptions contains the optional
+// parameters for the RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient.NewListByDroppedManagedInstancePager
+// method.
+type RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientListByDroppedManagedInstanceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// RestorableDroppedManagedInstancesByLocationClientGetOptions contains the optional parameters for the RestorableDroppedManagedInstancesByLocationClient.Get
+// method.
+type RestorableDroppedManagedInstancesByLocationClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// RestorableDroppedManagedInstancesByLocationClientListByLocationOptions contains the optional parameters for the RestorableDroppedManagedInstancesByLocationClient.NewListByLocationPager
+// method.
+type RestorableDroppedManagedInstancesByLocationClientListByLocationOptions struct {
 	// placeholder for future optional parameters
 }
 
@@ -2872,6 +2978,20 @@ type ServerAzureADAdministratorsClientBeginCreateOrUpdateOptions struct {
 // ServerAzureADAdministratorsClientBeginDeleteOptions contains the optional parameters for the ServerAzureADAdministratorsClient.BeginDelete
 // method.
 type ServerAzureADAdministratorsClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ServerAzureADAdministratorsClientBeginDisableOptions contains the optional parameters for the ServerAzureADAdministratorsClient.BeginDisable
+// method.
+type ServerAzureADAdministratorsClientBeginDisableOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ServerAzureADAdministratorsClientBeginEnableOptions contains the optional parameters for the ServerAzureADAdministratorsClient.BeginEnable
+// method.
+type ServerAzureADAdministratorsClientBeginEnableOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
@@ -3046,6 +3166,24 @@ type ServerKeysClientListByServerOptions struct {
 // ServerOperationsClientListByServerOptions contains the optional parameters for the ServerOperationsClient.NewListByServerPager
 // method.
 type ServerOperationsClientListByServerOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ServerProtectionSettingsClientBeginCreateOrUpdateOptions contains the optional parameters for the ServerProtectionSettingsClient.BeginCreateOrUpdate
+// method.
+type ServerProtectionSettingsClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ServerProtectionSettingsClientGetOptions contains the optional parameters for the ServerProtectionSettingsClient.Get method.
+type ServerProtectionSettingsClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ServerProtectionSettingsClientListByServerOptions contains the optional parameters for the ServerProtectionSettingsClient.NewListByServerPager
+// method.
+type ServerProtectionSettingsClientListByServerOptions struct {
 	// placeholder for future optional parameters
 }
 
@@ -3405,6 +3543,25 @@ type TimeZonesClientGetOptions struct {
 
 // TimeZonesClientListByLocationOptions contains the optional parameters for the TimeZonesClient.NewListByLocationPager method.
 type TimeZonesClientListByLocationOptions struct {
+	// placeholder for future optional parameters
+}
+
+// TopQueriesClientListByDatabaseOptions contains the optional parameters for the TopQueriesClient.NewListByDatabasePager
+// method.
+type TopQueriesClientListByDatabaseOptions struct {
+	// placeholder for future optional parameters
+}
+
+// TopQueriesQueryTextClientListByQueryOptions contains the optional parameters for the TopQueriesQueryTextClient.NewListByQueryPager
+// method.
+type TopQueriesQueryTextClientListByQueryOptions struct {
+	// Whether to include query text in the response. Defaults to false.
+	IncludeQueryText *bool
+}
+
+// TopQueryStatisticsClientListByQueryOptions contains the optional parameters for the TopQueryStatisticsClient.NewListByQueryPager
+// method.
+type TopQueryStatisticsClientListByQueryOptions struct {
 	// placeholder for future optional parameters
 }
 

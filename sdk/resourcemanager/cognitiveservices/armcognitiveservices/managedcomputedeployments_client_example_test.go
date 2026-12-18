@@ -87,7 +87,7 @@ func ExampleManagedComputeDeploymentsClient_BeginCreateOrUpdate_createOrUpdateMa
 }
 
 // Generated from example definition: 2026-11-15-preview/CreateOrUpdateVmManagedComputeDeployment.json
-func ExampleManagedComputeDeploymentsClient_BeginCreateOrUpdate_createOrUpdateVMManagedComputeDeployment() {
+func ExampleManagedComputeDeploymentsClient_BeginCreateOrUpdate_createOrUpdateVmManagedComputeDeployment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -249,7 +249,7 @@ func ExampleManagedComputeDeploymentsClient_BeginUpdate_updateManagedComputeDepl
 }
 
 // Generated from example definition: 2026-11-15-preview/UpdateVmManagedComputeDeployment.json
-func ExampleManagedComputeDeploymentsClient_BeginUpdate_updateVMManagedComputeDeployment() {
+func ExampleManagedComputeDeploymentsClient_BeginUpdate_updateVmManagedComputeDeployment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -367,7 +367,7 @@ func ExampleManagedComputeDeploymentsClient_Get_getManagedComputeDeployment() {
 }
 
 // Generated from example definition: 2026-11-15-preview/GetVmManagedComputeDeployment.json
-func ExampleManagedComputeDeploymentsClient_Get_getVMManagedComputeDeployment() {
+func ExampleManagedComputeDeploymentsClient_Get_getVmManagedComputeDeployment() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -528,7 +528,7 @@ func ExampleManagedComputeDeploymentsClient_NewListPager_listManagedComputeDeplo
 }
 
 // Generated from example definition: 2026-11-15-preview/ListVmManagedComputeDeployments.json
-func ExampleManagedComputeDeploymentsClient_NewListPager_listVMManagedComputeDeployments() {
+func ExampleManagedComputeDeploymentsClient_NewListPager_listVmManagedComputeDeployments() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -2,5 +2,20 @@
   "apiVersions": {
     "Microsoft.StorageMover": "2026-05-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.StorageMover",
+      "apiVersion": "2026-05-01",
+      "resourceTypes": [
+        "storageMovers",
+        "storageMovers/agents",
+        "storageMovers/connections",
+        "storageMovers/endpoints",
+        "storageMovers/projects",
+        "storageMovers/projects/jobDefinitions",
+        "storageMovers/projects/jobDefinitions/jobRuns"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

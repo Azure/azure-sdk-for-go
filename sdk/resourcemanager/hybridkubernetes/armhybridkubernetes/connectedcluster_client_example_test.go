@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2024-12-01-preview/CreateClusterAgentless_KindAWSExample.json
-func ExampleConnectedClusterClient_BeginCreateOrReplace_createClusterAgentlessKindAwsExample() {
+func ExampleConnectedClusterClient_BeginCreateOrReplace_createClusterAgentlessKindAWSExample() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -685,7 +685,7 @@ func ExampleConnectedClusterClient_ListClusterUserCredential_listClusterUserCred
 }
 
 // Generated from example definition: 2024-12-01-preview/ConnectedClustersListClusterCredentialResultHPAAD.json
-func ExampleConnectedClusterClient_ListClusterUserCredential_listClusterUserCredentialCspExample() {
+func ExampleConnectedClusterClient_ListClusterUserCredential_listClusterUserCredentialCSPExample() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -718,7 +718,7 @@ func ExampleConnectedClusterClient_ListClusterUserCredential_listClusterUserCred
 }
 
 // Generated from example definition: 2024-12-01-preview/ConnectedClustersListClusterCredentialResultHPToken.json
-func ExampleConnectedClusterClient_ListClusterUserCredential_listClusterUserCredentialNonAadCspExample() {
+func ExampleConnectedClusterClient_ListClusterUserCredential_listClusterUserCredentialNonAadCSPExample() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

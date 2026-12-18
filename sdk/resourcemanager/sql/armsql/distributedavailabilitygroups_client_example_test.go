@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsCreateMax.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsCreateMax.json
 func ExampleDistributedAvailabilityGroupsClient_BeginCreateOrUpdate_createADistributedAvailabilityGroupWithAllProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -73,7 +73,7 @@ func ExampleDistributedAvailabilityGroupsClient_BeginCreateOrUpdate_createADistr
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsCreateMin.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsCreateMin.json
 func ExampleDistributedAvailabilityGroupsClient_BeginCreateOrUpdate_createADistributedAvailabilityGroupWithMinimalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -130,7 +130,7 @@ func ExampleDistributedAvailabilityGroupsClient_BeginCreateOrUpdate_createADistr
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsDelete.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsDelete.json
 func ExampleDistributedAvailabilityGroupsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -156,7 +156,7 @@ func ExampleDistributedAvailabilityGroupsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsFailover.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsFailover.json
 func ExampleDistributedAvailabilityGroupsClient_BeginFailover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -222,7 +222,7 @@ func ExampleDistributedAvailabilityGroupsClient_BeginFailover() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsSetRole.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsSetRole.json
 func ExampleDistributedAvailabilityGroupsClient_BeginSetRole() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -260,7 +260,7 @@ func ExampleDistributedAvailabilityGroupsClient_BeginSetRole() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsUpdate.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsUpdate.json
 func ExampleDistributedAvailabilityGroupsClient_BeginUpdate_updateTheDistributedAvailabilityGroupReplicationModeBeforeDeletingIt() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -299,7 +299,7 @@ func ExampleDistributedAvailabilityGroupsClient_BeginUpdate_updateTheDistributed
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsUpdateDatabases.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsUpdateDatabases.json
 func ExampleDistributedAvailabilityGroupsClient_BeginUpdate_updateTheDatabasesOfADistributedAvailabilityGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -415,7 +415,7 @@ func ExampleDistributedAvailabilityGroupsClient_BeginUpdate_updateTheDatabasesOf
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsGet.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsGet.json
 func ExampleDistributedAvailabilityGroupsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -476,7 +476,7 @@ func ExampleDistributedAvailabilityGroupsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/DistributedAvailabilityGroupsListByInstance.json
+// Generated from example definition: 2026-11-01-preview/DistributedAvailabilityGroupsListByInstance.json
 func ExampleDistributedAvailabilityGroupsClient_NewListByInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

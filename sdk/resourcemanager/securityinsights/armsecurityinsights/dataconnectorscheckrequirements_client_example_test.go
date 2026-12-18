@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsAzureActiveDirectory.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAadipAzureActiveDirectoryIdentityProtection() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAADIPAzureActiveDirectoryIdentityProtection() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -44,7 +44,7 @@ func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAadip
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsAzureActiveDirectoryNoAuthorization.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAadipAzureActiveDirectoryIdentityProtectionNoAuthorization() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAADIPAzureActiveDirectoryIdentityProtectionNoAuthorization() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -75,7 +75,7 @@ func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAadip
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsAzureActiveDirectoryNoLicense.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAadipAzureActiveDirectoryIdentityProtectionNoLicense() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAADIPAzureActiveDirectoryIdentityProtectionNoLicense() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -106,7 +106,7 @@ func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAadip
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsAzureSecurityCenter.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForAsc() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForASC() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -385,7 +385,7 @@ func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOffic
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsOfficeATP.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOfficeAtp() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOfficeATP() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -416,7 +416,7 @@ func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOffic
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsOfficeIRM.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOfficeIrm() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOfficeIRM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -447,7 +447,7 @@ func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOffic
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsOfficePowerBI.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOfficePowerBi() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForOfficePowerBI() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -509,7 +509,7 @@ func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForPurvi
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsThreatIntelligence.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForTi() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForTI() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -540,7 +540,7 @@ func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForTi() 
 }
 
 // Generated from example definition: 2025-10-01-preview/dataConnectors/CheckRequirementsThreatIntelligenceTaxii.json
-func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForTiTaxii() {
+func ExampleDataConnectorsCheckRequirementsClient_Post_checkRequirementsForTITaxii() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

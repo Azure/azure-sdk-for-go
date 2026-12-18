@@ -1,5 +1,97 @@
 # Release History
 
+## 2.0.0-beta.11 (2026-12-03)
+### Features Added
+
+- New enum type `BlockDropWhenImmutablePitrBackupInRetention` with values `BlockDropWhenImmutablePitrBackupInRetentionDisabled`, `BlockDropWhenImmutablePitrBackupInRetentionEnabled`
+- New enum type `DatabaseOperationType` with values `DatabaseOperationTypeCreate`
+- New enum type `ExecutionType` with values `ExecutionTypeAborted`, `ExecutionTypeAny`, `ExecutionTypeException`, `ExecutionTypeIrregular`, `ExecutionTypeRegular`
+- New enum type `ExternalAdminStatus` with values `ExternalAdminStatusDisabled`, `ExternalAdminStatusEnabled`
+- New enum type `ReaderEndpointProvisioningState` with values `ReaderEndpointProvisioningStateCanceled`, `ReaderEndpointProvisioningStateCreated`, `ReaderEndpointProvisioningStateFailed`, `ReaderEndpointProvisioningStateInProgress`, `ReaderEndpointProvisioningStateSucceeded`
+- New enum type `ServerProtectionSettingsName` with values `ServerProtectionSettingsNameDefault`
+- New function `*ClientFactory.NewDistributedAvailabilityGroupsDatabaseOperationsClient() *DistributedAvailabilityGroupsDatabaseOperationsClient`
+- New function `*ClientFactory.NewManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient() *ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient`
+- New function `*ClientFactory.NewManagedInstanceServerProtectionSettingsClient() *ManagedInstanceServerProtectionSettingsClient`
+- New function `*ClientFactory.NewReaderEndpointsClient() *ReaderEndpointsClient`
+- New function `*ClientFactory.NewReaderEndpointsListClient() *ReaderEndpointsListClient`
+- New function `*ClientFactory.NewRestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient() *RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient`
+- New function `*ClientFactory.NewRestorableDroppedManagedInstancesByLocationClient() *RestorableDroppedManagedInstancesByLocationClient`
+- New function `*ClientFactory.NewServerProtectionSettingsClient() *ServerProtectionSettingsClient`
+- New function `*ClientFactory.NewTopQueriesClient() *TopQueriesClient`
+- New function `*ClientFactory.NewTopQueriesQueryTextClient() *TopQueriesQueryTextClient`
+- New function `*ClientFactory.NewTopQueryStatisticsClient() *TopQueryStatisticsClient`
+- New function `NewDistributedAvailabilityGroupsDatabaseOperationsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*DistributedAvailabilityGroupsDatabaseOperationsClient, error)`
+- New function `*DistributedAvailabilityGroupsDatabaseOperationsClient.Get(ctx context.Context, resourceGroupName string, managedInstanceName string, distributedAvailabilityGroupName string, operationID string, options *DistributedAvailabilityGroupsDatabaseOperationsClientGetOptions) (DistributedAvailabilityGroupsDatabaseOperationsClientGetResponse, error)`
+- New function `*DistributedAvailabilityGroupsDatabaseOperationsClient.NewListByDistributedAvailabilityGroupPager(resourceGroupName string, managedInstanceName string, distributedAvailabilityGroupName string, options *DistributedAvailabilityGroupsDatabaseOperationsClientListByDistributedAvailabilityGroupOptions) *runtime.Pager[DistributedAvailabilityGroupsDatabaseOperationsClientListByDistributedAvailabilityGroupResponse]`
+- New function `NewManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient, error)`
+- New function `*ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient.Get(ctx context.Context, locationName string, restorableDroppedManagedInstanceID string, restorableDroppedDatabaseID string, policyName ManagedShortTermRetentionPolicyName, options *ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientGetOptions) (ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientGetResponse, error)`
+- New function `*ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient.NewListByRestorableDroppedManagedDatabasePager(locationName string, restorableDroppedManagedInstanceID string, restorableDroppedDatabaseID string, options *ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientListByRestorableDroppedManagedDatabaseOptions) *runtime.Pager[ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClientListByRestorableDroppedManagedDatabaseResponse]`
+- New function `NewManagedInstanceServerProtectionSettingsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*ManagedInstanceServerProtectionSettingsClient, error)`
+- New function `*ManagedInstanceServerProtectionSettingsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, managedInstanceName string, serverProtectionSettingsName ServerProtectionSettingsName, parameters ManagedInstanceServerProtectionSettings, options *ManagedInstanceServerProtectionSettingsClientBeginCreateOrUpdateOptions) (*runtime.Poller[ManagedInstanceServerProtectionSettingsClientCreateOrUpdateResponse], error)`
+- New function `*ManagedInstanceServerProtectionSettingsClient.Get(ctx context.Context, resourceGroupName string, managedInstanceName string, serverProtectionSettingsName ServerProtectionSettingsName, options *ManagedInstanceServerProtectionSettingsClientGetOptions) (ManagedInstanceServerProtectionSettingsClientGetResponse, error)`
+- New function `*ManagedInstanceServerProtectionSettingsClient.NewListByManagedInstancePager(resourceGroupName string, managedInstanceName string, options *ManagedInstanceServerProtectionSettingsClientListByManagedInstanceOptions) *runtime.Pager[ManagedInstanceServerProtectionSettingsClientListByManagedInstanceResponse]`
+- New function `NewReaderEndpointsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*ReaderEndpointsClient, error)`
+- New function `*ReaderEndpointsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, serverName string, readerEndpointName string, parameters ReaderEndpoint, options *ReaderEndpointsClientBeginCreateOrUpdateOptions) (*runtime.Poller[ReaderEndpointsClientCreateOrUpdateResponse], error)`
+- New function `*ReaderEndpointsClient.BeginDelete(ctx context.Context, resourceGroupName string, serverName string, readerEndpointName string, options *ReaderEndpointsClientBeginDeleteOptions) (*runtime.Poller[ReaderEndpointsClientDeleteResponse], error)`
+- New function `*ReaderEndpointsClient.Get(ctx context.Context, resourceGroupName string, serverName string, readerEndpointName string, options *ReaderEndpointsClientGetOptions) (ReaderEndpointsClientGetResponse, error)`
+- New function `*ReaderEndpointsClient.NewListByServerPager(resourceGroupName string, serverName string, options *ReaderEndpointsClientListByServerOptions) *runtime.Pager[ReaderEndpointsClientListByServerResponse]`
+- New function `*ReaderEndpointsClient.BeginUpdate(ctx context.Context, resourceGroupName string, serverName string, readerEndpointName string, parameters ReaderEndpointUpdate, options *ReaderEndpointsClientBeginUpdateOptions) (*runtime.Poller[ReaderEndpointsClientUpdateResponse], error)`
+- New function `NewReaderEndpointsListClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*ReaderEndpointsListClient, error)`
+- New function `*ReaderEndpointsListClient.NewListByDatabasePager(resourceGroupName string, serverName string, databaseName string, options *ReaderEndpointsListClientListByDatabaseOptions) *runtime.Pager[ReaderEndpointsListClientListByDatabaseResponse]`
+- New function `NewRestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient, error)`
+- New function `*RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient.Get(ctx context.Context, locationName string, restorableDroppedManagedInstanceID string, restorableDroppedDatabaseID string, options *RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientGetOptions) (RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientGetResponse, error)`
+- New function `*RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient.NewListByDroppedManagedInstancePager(locationName string, restorableDroppedManagedInstanceID string, options *RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientListByDroppedManagedInstanceOptions) *runtime.Pager[RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClientListByDroppedManagedInstanceResponse]`
+- New function `NewRestorableDroppedManagedInstancesByLocationClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*RestorableDroppedManagedInstancesByLocationClient, error)`
+- New function `*RestorableDroppedManagedInstancesByLocationClient.Get(ctx context.Context, locationName string, restorableDroppedManagedInstanceID string, options *RestorableDroppedManagedInstancesByLocationClientGetOptions) (RestorableDroppedManagedInstancesByLocationClientGetResponse, error)`
+- New function `*RestorableDroppedManagedInstancesByLocationClient.NewListByLocationPager(locationName string, options *RestorableDroppedManagedInstancesByLocationClientListByLocationOptions) *runtime.Pager[RestorableDroppedManagedInstancesByLocationClientListByLocationResponse]`
+- New function `*ServerAzureADAdministratorsClient.BeginDisable(ctx context.Context, resourceGroupName string, serverName string, administratorName AdministratorName, options *ServerAzureADAdministratorsClientBeginDisableOptions) (*runtime.Poller[ServerAzureADAdministratorsClientDisableResponse], error)`
+- New function `*ServerAzureADAdministratorsClient.BeginEnable(ctx context.Context, resourceGroupName string, serverName string, administratorName AdministratorName, options *ServerAzureADAdministratorsClientBeginEnableOptions) (*runtime.Poller[ServerAzureADAdministratorsClientEnableResponse], error)`
+- New function `NewServerProtectionSettingsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*ServerProtectionSettingsClient, error)`
+- New function `*ServerProtectionSettingsClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, serverName string, serverProtectionSettingsName ServerProtectionSettingsName, parameters ServerProtectionSettings, options *ServerProtectionSettingsClientBeginCreateOrUpdateOptions) (*runtime.Poller[ServerProtectionSettingsClientCreateOrUpdateResponse], error)`
+- New function `*ServerProtectionSettingsClient.Get(ctx context.Context, resourceGroupName string, serverName string, serverProtectionSettingsName ServerProtectionSettingsName, options *ServerProtectionSettingsClientGetOptions) (ServerProtectionSettingsClientGetResponse, error)`
+- New function `*ServerProtectionSettingsClient.NewListByServerPager(resourceGroupName string, serverName string, options *ServerProtectionSettingsClientListByServerOptions) *runtime.Pager[ServerProtectionSettingsClientListByServerResponse]`
+- New function `NewTopQueriesClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*TopQueriesClient, error)`
+- New function `*TopQueriesClient.NewListByDatabasePager(resourceGroupName string, serverName string, databaseName string, options *TopQueriesClientListByDatabaseOptions) *runtime.Pager[TopQueriesClientListByDatabaseResponse]`
+- New function `NewTopQueriesQueryTextClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*TopQueriesQueryTextClient, error)`
+- New function `*TopQueriesQueryTextClient.NewListByQueryPager(resourceGroupName string, serverName string, databaseName string, topQueryName string, options *TopQueriesQueryTextClientListByQueryOptions) *runtime.Pager[TopQueriesQueryTextClientListByQueryResponse]`
+- New function `NewTopQueryStatisticsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*TopQueryStatisticsClient, error)`
+- New function `*TopQueryStatisticsClient.NewListByQueryPager(resourceGroupName string, serverName string, databaseName string, topQueryName string, options *TopQueryStatisticsClientListByQueryOptions) *runtime.Pager[TopQueryStatisticsClientListByQueryResponse]`
+- New struct `DistributedAvailabilityGroupDatabaseOperation`
+- New struct `DistributedAvailabilityGroupDatabaseOperationListResult`
+- New struct `DistributedAvailabilityGroupDatabaseOperationProperties`
+- New struct `ErrorAdditionalInfo`
+- New struct `ErrorDetail`
+- New struct `ManagedInstanceServerProtectionSettings`
+- New struct `ManagedInstanceServerProtectionSettingsListResult`
+- New struct `MetricQuery`
+- New struct `QueryMetric`
+- New struct `QueryMetricIntervalDetails`
+- New struct `QueryMetrics`
+- New struct `QueryStatisticsDatabase`
+- New struct `QueryStatisticsDatabaseListResult`
+- New struct `QueryTextDatabase`
+- New struct `QueryTextResult`
+- New struct `ReaderEndpoint`
+- New struct `ReaderEndpointListResult`
+- New struct `ReaderEndpointPrimaryInfo`
+- New struct `ReaderEndpointProperties`
+- New struct `ReaderEndpointUpdate`
+- New struct `ReaderEndpointUpdateProperties`
+- New struct `RestorableDroppedManagedDatabaseFromDroppedManagedInstance`
+- New struct `RestorableDroppedManagedDatabaseFromDroppedManagedInstanceListResult`
+- New struct `RestorableDroppedManagedInstanceByLocation`
+- New struct `RestorableDroppedManagedInstanceByLocationListResult`
+- New struct `RestorableDroppedManagedInstanceProperties`
+- New struct `ServerProtectionSettings`
+- New struct `ServerProtectionSettingsListResult`
+- New struct `ServerProtectionSettingsProperties`
+- New struct `TopQueriesDatabase`
+- New struct `TopQueriesDatabaseListResult`
+- New field `Status` in struct `AdministratorProperties`
+- New field `ResourceGroupName` in struct `RestorableDroppedManagedDatabaseProperties`
+- New field `Status` in struct `ServerExternalAdministrator`
+
+
 ## 2.0.0-beta.10 (2026-11-24)
 ### Features Added
 

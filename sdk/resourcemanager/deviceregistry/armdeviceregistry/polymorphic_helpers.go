@@ -14,6 +14,9 @@ func unmarshalDatasetDestinationClassification(rawMsg json.RawMessage) (DatasetD
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DatasetDestinationClassification
 	switch m["target"] {
 	case string(DatasetDestinationTargetBrokerStateStore):
@@ -58,6 +61,9 @@ func unmarshalEventDestinationClassification(rawMsg json.RawMessage) (EventDesti
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EventDestinationClassification
 	switch m["target"] {
 	case string(EventDestinationTargetMqtt):
@@ -99,6 +105,9 @@ func unmarshalStreamDestinationClassification(rawMsg json.RawMessage) (StreamDes
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b StreamDestinationClassification
 	switch m["target"] {

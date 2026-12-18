@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.Spatio": "2026-04-15"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Orbital",
+      "apiVersion": "2026-04-15",
+      "resourceTypes": [
+        "geoCatalogs"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -359,7 +359,7 @@ func ExampleGalleryImageVersionsClient_BeginCreateOrUpdate_createOrUpdateASimple
 }
 
 // Generated from example definition: 2026-03-03/galleryExamples/GalleryImageVersion_Create_WithCVMDataDiskEncryption.json
-func ExampleGalleryImageVersionsClient_BeginCreateOrUpdate_createOrUpdateAGalleryImageVersionWithCvmDataDiskEncryptionUsingCustomerManagedKey() {
+func ExampleGalleryImageVersionsClient_BeginCreateOrUpdate_createOrUpdateAGalleryImageVersionWithCVMDataDiskEncryptionUsingCustomerManagedKey() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1652,7 +1652,7 @@ func ExampleGalleryImageVersionsClient_BeginCreateOrUpdate_createOrUpdateASimple
 }
 
 // Generated from example definition: 2026-03-03/galleryExamples/GalleryImageVersion_Create_WithVHD_UefiSettings.json
-func ExampleGalleryImageVersionsClient_BeginCreateOrUpdate_createOrUpdateASimpleGalleryImageVersionUsingVhdAsASourceWithCustomUefiKeys() {
+func ExampleGalleryImageVersionsClient_BeginCreateOrUpdate_createOrUpdateASimpleGalleryImageVersionUsingVhdAsASourceWithCustomUEFIKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

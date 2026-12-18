@@ -338,7 +338,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithEncryptionAt
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_EnableFIPS.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithFipsEnabledOS() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithFIPSEnabledOS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -387,7 +387,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithFipsEnabledO
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_EnableUltraSSD.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithUltraSsdEnabled() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithUltraSSDEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -530,7 +530,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createFlexNodeAgentPool() {
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_GPUMIG.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithGpumig() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithGPUMIG() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -680,7 +680,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithMessageOfThe
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_MixedMIG.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithMixedMigProfiles() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithMixedMIGProfiles() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -751,7 +751,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithMixedMigProf
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_OSSKU.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithOssku() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithOSSKU() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -848,7 +848,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithOssku() {
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_PPG.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithPpg() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithPPG() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -897,7 +897,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithPpg() {
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_PerNICPublicIP.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithPerNicPublicIPConfiguration() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithPerNICPublicIPConfiguration() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -998,7 +998,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithPerNicPublic
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_SingleMIG.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithSingleMigProfile() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithSingleMIGProfile() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1512,7 +1512,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithUpgradeGateE
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_WasmWasi.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithKrustletAndTheWasiRuntime() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithKrustletAndTheWASIRuntime() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1565,7 +1565,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithKrustletAndT
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_WindowsDisableOutboundNAT.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createWindowsAgentPoolWithDisablingOutboundNat() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createWindowsAgentPoolWithDisablingOutboundNAT() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1620,7 +1620,7 @@ func ExampleAgentPoolsClient_BeginCreateOrUpdate_createWindowsAgentPoolWithDisab
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsCreate_WindowsOSSKU.json
-func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithWindowsOssku() {
+func ExampleAgentPoolsClient_BeginCreateOrUpdate_createAgentPoolWithWindowsOSSKU() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1893,7 +1893,7 @@ func ExampleAgentPoolsClient_BeginDeleteMachines() {
 }
 
 // Generated from example definition: 2026-09-02-preview/AgentPoolsUpdate_Scale.json
-func ExampleAgentPoolsClient_BeginUpdate_updateAgentPoolScaleVmss() {
+func ExampleAgentPoolsClient_BeginUpdate_updateAgentPoolScaleVMSS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

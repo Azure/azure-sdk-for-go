@@ -6,6 +6,7 @@ package armcognitiveservices_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cognitiveservices/armcognitiveservices/v4"
@@ -162,7 +163,7 @@ func ExampleAccountsClient_BeginCreate_createAccountMin() {
 }
 
 // Generated from example definition: 2026-11-15-preview/CreateAccountWithAgentHostingConfiguration.json
-func ExampleAccountsClient_BeginCreate_createAFoundryAccountWithCustomerOwnedAksHosting() {
+func ExampleAccountsClient_BeginCreate_createAFoundryAccountWithCustomerOwnedAKSHosting() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -247,7 +248,7 @@ func ExampleAccountsClient_BeginCreate_createAFoundryAccountWithCustomerOwnedAks
 }
 
 // Generated from example definition: 2026-11-15-preview/CreateAccountWithTrustedCertificateSources.json
-func ExampleAccountsClient_BeginCreate_createAnAccountWithPrivateCaTrust() {
+func ExampleAccountsClient_BeginCreate_createAnAccountWithPrivateCATrust() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -412,7 +413,7 @@ func ExampleAccountsClient_BeginUpdate_updateAccount() {
 }
 
 // Generated from example definition: 2026-11-15-preview/UpdateAccountClearTrustedCertificateSources.json
-func ExampleAccountsClient_BeginUpdate_clearAccountPrivateCaTrustUsingAnEmptyArray() {
+func ExampleAccountsClient_BeginUpdate_clearAccountPrivateCATrustUsingAnEmptyArray() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -458,7 +459,7 @@ func ExampleAccountsClient_BeginUpdate_clearAccountPrivateCaTrustUsingAnEmptyArr
 }
 
 // Generated from example definition: 2026-11-15-preview/UpdateAccountPreserveTrustedCertificateSources.json
-func ExampleAccountsClient_BeginUpdate_updateAccountTagsWhilePreservingPrivateCaTrustWithNull() {
+func ExampleAccountsClient_BeginUpdate_updateAccountTagsWhilePreservingPrivateCATrustWithNull() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -473,7 +474,7 @@ func ExampleAccountsClient_BeginUpdate_updateAccountTagsWhilePreservingPrivateCa
 			"environment": to.Ptr("production"),
 		},
 		Properties: &armcognitiveservices.AccountProperties{
-			TrustedCertificateSources: nil,
+			TrustedCertificateSources: azcore.NullValue[[]*armcognitiveservices.TrustedCertificateSource](),
 		},
 	}, nil)
 	if err != nil {
@@ -524,7 +525,7 @@ func ExampleAccountsClient_BeginUpdate_updateAccountTagsWhilePreservingPrivateCa
 }
 
 // Generated from example definition: 2026-11-15-preview/UpdateAccountRotateTrustedCertificateSources.json
-func ExampleAccountsClient_BeginUpdate_rotateAPinnedCaBundleWhileRetainingOtherReferences() {
+func ExampleAccountsClient_BeginUpdate_rotateAPinnedCABundleWhileRetainingOtherReferences() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -720,7 +721,7 @@ func ExampleAccountsClient_Get_getAccount() {
 }
 
 // Generated from example definition: 2026-11-15-preview/GetAccountWithTrustedCertificateSources.json
-func ExampleAccountsClient_Get_getAnAccountWithPrivateCaTrust() {
+func ExampleAccountsClient_Get_getAnAccountWithPrivateCATrust() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

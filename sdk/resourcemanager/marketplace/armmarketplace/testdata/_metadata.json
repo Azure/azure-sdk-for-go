@@ -2,5 +2,18 @@
   "apiVersions": {
     "Microsoft.Marketplace": "2025-01-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Marketplace",
+      "apiVersion": "2025-01-01",
+      "resourceTypes": [
+        "privateStores",
+        "privateStores/adminRequestApprovals",
+        "privateStores/collections",
+        "privateStores/collections/offers",
+        "privateStores/requestApprovals"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

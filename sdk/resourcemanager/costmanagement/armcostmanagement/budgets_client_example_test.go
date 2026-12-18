@@ -175,7 +175,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateCostSubscriptionBudget() 
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/EA/BillingAccountEA-AlertRule-ReservationIdFilter.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingAccountEaAlertRuleReservationIdFilter() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingAccountEAAlertRuleReservationIdFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -269,7 +269,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBil
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/EA/BillingAccountEA-AlertRule-ReservedResourceTypeFilter.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingAccountEaAlertRuleReservedResourceTypeFilter() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingAccountEAAlertRuleReservedResourceTypeFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -363,7 +363,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBil
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/EA/BillingAccountEA-AlertRule.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingAccountEaAlertRule() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingAccountEAAlertRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -438,7 +438,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBil
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/MCA/BillingProfile-AlertRule-ReservationIdFilter.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingProfileMcaAlertRuleReservationIdFilter() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingProfileMCAAlertRuleReservationIdFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -532,7 +532,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBil
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/MCA/BillingProfile-AlertRule-ReservedResourceTypeFilter.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingProfileMcaAlertRuleReservedResourceTypeFilter() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingProfileMCAAlertRuleReservedResourceTypeFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -626,7 +626,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBil
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/MCA/BillingProfile-AlertRule.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingProfileMcaAlertRuleJson() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBillingProfileMCAAlertRuleJson() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -701,7 +701,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationBil
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/MCA/Customer-AlertRule-ReservationIdFilter.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationCustomerCspAlertRuleReservationIdFilter() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationCustomerCSPAlertRuleReservationIdFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -795,7 +795,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationCus
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/MCA/Customer-AlertRule-ReservedResourceTypeFilter.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationCustomerCspAlertRuleReservedResourceTypeFilter() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationCustomerCSPAlertRuleReservedResourceTypeFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -889,7 +889,7 @@ func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationCus
 }
 
 // Generated from example definition: 2025-03-01/Budgets/CreateOrUpdate/ReservationUtilization/MCA/Customer-AlertRule.json
-func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationCustomerCspAlertRuleJson() {
+func ExampleBudgetsClient_CreateOrUpdate_createOrUpdateReservationUtilizationCustomerCSPAlertRuleJson() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1140,7 +1140,7 @@ func ExampleBudgetsClient_Get_getReservationUtilizationAlertRule() {
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/EA/BillingAccountBudgetsList-EA-CategoryTypeFilter.json
-func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListEaCategoryTypeFilter() {
+func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListEACategoryTypeFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1201,7 +1201,7 @@ func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListEaCategoryTypeFi
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/EA/BillingAccountBudgetsList-EA.json
-func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListEa() {
+func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListEA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1323,7 +1323,7 @@ func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListEa() {
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/EA/DepartmentBudgetsList.json
-func ExampleBudgetsClient_NewListPager_departmentBudgetsListEa() {
+func ExampleBudgetsClient_NewListPager_departmentBudgetsListEA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1416,7 +1416,7 @@ func ExampleBudgetsClient_NewListPager_departmentBudgetsListEa() {
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/EA/EnrollmentAccountBudgetsList.json
-func ExampleBudgetsClient_NewListPager_enrollmentAccountBudgetsListEa() {
+func ExampleBudgetsClient_NewListPager_enrollmentAccountBudgetsListEA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1509,7 +1509,7 @@ func ExampleBudgetsClient_NewListPager_enrollmentAccountBudgetsListEa() {
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/MCA/BillingAccountBudgetsList-MCA-CategoryTypeFilter.json
-func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListMcaCategoryTypeFilter() {
+func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListMCACategoryTypeFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1570,7 +1570,7 @@ func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListMcaCategoryTypeF
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/MCA/BillingAccountBudgetsList-MCA.json
-func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListMca() {
+func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1692,7 +1692,7 @@ func ExampleBudgetsClient_NewListPager_billingAccountBudgetsListMca() {
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/MCA/BillingProfileBudgetsList-CategoryTypeFilter.json
-func ExampleBudgetsClient_NewListPager_billingProfileBudgetsListMcaCategoryTypeFilter() {
+func ExampleBudgetsClient_NewListPager_billingProfileBudgetsListMCACategoryTypeFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1791,7 +1791,7 @@ func ExampleBudgetsClient_NewListPager_billingProfileBudgetsListMcaCategoryTypeF
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/MCA/BillingProfileBudgetsList.json
-func ExampleBudgetsClient_NewListPager_billingProfileBudgetsListMca() {
+func ExampleBudgetsClient_NewListPager_billingProfileBudgetsListMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1951,7 +1951,7 @@ func ExampleBudgetsClient_NewListPager_billingProfileBudgetsListMca() {
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/MCA/CustomerBudgetsList-CategoryTypeFilter.json
-func ExampleBudgetsClient_NewListPager_customerBudgetsListMcaCspCategoryTypeFilter() {
+func ExampleBudgetsClient_NewListPager_customerBudgetsListMCACSPCategoryTypeFilter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2050,7 +2050,7 @@ func ExampleBudgetsClient_NewListPager_customerBudgetsListMcaCspCategoryTypeFilt
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/MCA/CustomerBudgetsList.json
-func ExampleBudgetsClient_NewListPager_customerBudgetsListMcaCsp() {
+func ExampleBudgetsClient_NewListPager_customerBudgetsListMCACSP() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2210,7 +2210,7 @@ func ExampleBudgetsClient_NewListPager_customerBudgetsListMcaCsp() {
 }
 
 // Generated from example definition: 2025-03-01/Budgets/List/MCA/InvoiceSectionBudgetsList.json
-func ExampleBudgetsClient_NewListPager_invoiceSectionBudgetsListMca() {
+func ExampleBudgetsClient_NewListPager_invoiceSectionBudgetsListMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

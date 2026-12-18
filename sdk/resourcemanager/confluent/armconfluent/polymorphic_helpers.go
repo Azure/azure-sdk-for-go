@@ -14,6 +14,9 @@ func unmarshalConnectorServiceTypeInfoBaseClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ConnectorServiceTypeInfoBaseClassification
 	switch m["connectorServiceType"] {
 	case string(ConnectorServiceTypeAzureBlobStorageSinkConnector):
@@ -42,6 +45,9 @@ func unmarshalPartnerInfoBaseClassification(rawMsg json.RawMessage) (PartnerInfo
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b PartnerInfoBaseClassification
 	switch m["partnerConnectorType"] {

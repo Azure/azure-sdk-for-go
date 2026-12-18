@@ -2,5 +2,18 @@
   "apiVersions": {
     "Nginx.NginxPlus": "2025-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Nginx.NginxPlus",
+      "apiVersion": "2025-11-01",
+      "resourceTypes": [
+        "nginxDeployments",
+        "nginxDeployments/apiKeys",
+        "nginxDeployments/certificates",
+        "nginxDeployments/configurations",
+        "nginxDeployments/wafPolicies"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

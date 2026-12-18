@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-07-01/DotNetComponents_CreateOrUpdate.json
-func ExampleDotNetComponentsClient_BeginCreateOrUpdate_createOrUpdateNetComponent() {
+func ExampleDotNetComponentsClient_BeginCreateOrUpdate_createOrUpdateNETComponent() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -64,7 +64,7 @@ func ExampleDotNetComponentsClient_BeginCreateOrUpdate_createOrUpdateNetComponen
 }
 
 // Generated from example definition: 2026-07-01/DotNetComponents_CreateOrUpdate_ServiceBind.json
-func ExampleDotNetComponentsClient_BeginCreateOrUpdate_createOrUpdateNetComponentWithServiceBinds() {
+func ExampleDotNetComponentsClient_BeginCreateOrUpdate_createOrUpdateNETComponentWithServiceBinds() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -148,7 +148,7 @@ func ExampleDotNetComponentsClient_BeginDelete() {
 }
 
 // Generated from example definition: 2026-07-01/DotNetComponents_Patch.json
-func ExampleDotNetComponentsClient_BeginUpdate_patchNetComponent() {
+func ExampleDotNetComponentsClient_BeginUpdate_patchNETComponent() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -199,7 +199,7 @@ func ExampleDotNetComponentsClient_BeginUpdate_patchNetComponent() {
 }
 
 // Generated from example definition: 2026-07-01/DotNetComponents_Patch_ServiceBind.json
-func ExampleDotNetComponentsClient_BeginUpdate_patchNetComponentWithServiceBinds() {
+func ExampleDotNetComponentsClient_BeginUpdate_patchNETComponentWithServiceBinds() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -262,7 +262,7 @@ func ExampleDotNetComponentsClient_BeginUpdate_patchNetComponentWithServiceBinds
 }
 
 // Generated from example definition: 2026-07-01/DotNetComponents_Get.json
-func ExampleDotNetComponentsClient_Get_getNetComponent() {
+func ExampleDotNetComponentsClient_Get_getNETComponent() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -299,7 +299,7 @@ func ExampleDotNetComponentsClient_Get_getNetComponent() {
 }
 
 // Generated from example definition: 2026-07-01/DotNetComponents_Get_ServiceBind.json
-func ExampleDotNetComponentsClient_Get_getNetComponentWithServiceBinds() {
+func ExampleDotNetComponentsClient_Get_getNETComponentWithServiceBinds() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -342,7 +342,7 @@ func ExampleDotNetComponentsClient_Get_getNetComponentWithServiceBinds() {
 }
 
 // Generated from example definition: 2026-07-01/DotNetComponents_List.json
-func ExampleDotNetComponentsClient_NewListPager_listNetComponents() {
+func ExampleDotNetComponentsClient_NewListPager_listNETComponents() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -403,7 +403,7 @@ func ExampleDotNetComponentsClient_NewListPager_listNetComponents() {
 }
 
 // Generated from example definition: 2026-07-01/DotNetComponents_List_ServiceBind.json
-func ExampleDotNetComponentsClient_NewListPager_listNetComponentsWithServiceBinds() {
+func ExampleDotNetComponentsClient_NewListPager_listNETComponentsWithServiceBinds() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

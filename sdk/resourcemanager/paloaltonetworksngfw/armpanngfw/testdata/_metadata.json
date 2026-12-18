@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "PaloAltoNetworks.Cloudngfw": "2026-09-25-preview"
+    "PaloAltoNetworks.Cloudngfw": "2026-07-29-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "PaloAltoNetworks.Cloudngfw",
-      "apiVersion": "2026-09-25-preview",
+      "apiVersion": "2026-07-29-preview",
       "resourceTypes": [
         "firewalls",
         "firewalls/customCaptureConfigurations",
@@ -22,8 +22,7 @@
         "localRulestacks/certificates",
         "localRulestacks/fqdnlists",
         "localRulestacks/localRules",
-        "localRulestacks/prefixlists",
-        "marketplaceOffers"
+        "localRulestacks/prefixlists"
       ]
     }
   ],

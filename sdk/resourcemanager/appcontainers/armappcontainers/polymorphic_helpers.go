@@ -14,6 +14,9 @@ func unmarshalJavaComponentPropertiesClassification(rawMsg json.RawMessage) (Jav
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b JavaComponentPropertiesClassification
 	switch m["componentType"] {
 	case string(JavaComponentTypeSpringBootAdmin):

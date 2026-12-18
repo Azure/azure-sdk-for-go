@@ -5,5 +5,5 @@ package internal
 
 const (
 	ModuleName = "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azadmin"
-	Version    = "v1.6.0"
+	Version    = "v1.7.0-beta.1"
 )

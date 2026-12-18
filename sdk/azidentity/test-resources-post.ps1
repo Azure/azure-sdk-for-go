@@ -46,7 +46,9 @@ $image = "$($DeploymentOutputs['AZIDENTITY_ACR_LOGIN_SERVER'])/azidentity-manage
 Set-Content -Path "$PSScriptRoot/Dockerfile" -Value @"
 FROM mcr.microsoft.com/oss/go/microsoft/golang:latest AS builder
 ENV GOARCH=amd64 GOWORK=off
-COPY . /azidentity
+COPY azidentity /azidentity
+COPY azcore /azcore
+COPY internal /internal
 WORKDIR /azidentity/testdata/managed-id-test
 RUN go mod tidy
 RUN go build -o /build/managed-id-test .
@@ -58,8 +60,8 @@ COPY --from=builder /build/* .
 RUN chmod +x managed-id-test
 CMD ["./managed-id-test"]
 "@
-# build from sdk/azidentity because we need that dir in the context (because the test app uses local azidentity)
-docker build -t $image "$PSScriptRoot"
+# The fixture uses relative replacements for these three sibling modules.
+docker build -t $image -f "$PSScriptRoot/Dockerfile" (Split-Path $PSScriptRoot -Parent)
 az acr login -n $DeploymentOutputs['AZIDENTITY_ACR_NAME']
 docker push $image
 Write-Host "##[endgroup]"

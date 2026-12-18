@@ -1,5 +1,11 @@
 # Release History
 
+## 1.8.0-beta.2 (Unreleased)
+
+### Bugs Fixed
+* Fixed `service.Client.GetSASURL` dropping the `DeletePreviousVersion`, `PermanentDelete`, `FilterByTags`, `Tag` and
+  `SetImmutabilityPolicy` account SAS permissions.
+
 ## 1.8.0-beta.1 (2026-11-13)
 
 ### Features Added

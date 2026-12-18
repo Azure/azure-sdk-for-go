@@ -2,6 +2,16 @@
 
 <!-- cspell:ignore azcertificates francescomari -->
 
+## 1.6.1-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+
+### Other Changes
+
 ## 1.6.0 (2026-12-04)
 ### Features Added
 

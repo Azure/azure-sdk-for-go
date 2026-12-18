@@ -6975,3 +6975,64 @@ func (s *UnrecordedTestSuite) TestUploadFileWithStructuredMessageCRC64() {
 	_require.NoError(err)
 	_require.EqualValues(contentD, downloadedData)
 }
+
+func TestFileCreateExpiresOnWithoutExpiryType(t *testing.T) {
+	_require := require.New(t)
+	ct := &captureTransport{}
+
+	fClient, err := file.NewClientWithNoCredential("https://fake.dfs.core.windows.net/myfs/dir1/file.txt", &file.ClientOptions{
+		ClientOptions: policy.ClientOptions{Transport: ct},
+	})
+	_require.NoError(err)
+
+	_, err = fClient.Create(context.Background(), &file.CreateOptions{
+		Expiry: file.CreateExpiryValues{ExpiresOn: "5000"},
+	})
+	_require.Error(err)
+	_require.Contains(err.Error(), "ExpiryType")
+	_require.Nil(ct.req, "no request should be sent without an expiry type")
+}
+
+func TestFileSetExpiryExpiresOnWithoutExpiryType(t *testing.T) {
+	_require := require.New(t)
+	ct := &captureTransport{}
+
+	fClient, err := file.NewClientWithNoCredential("https://fake.dfs.core.windows.net/myfs/dir1/file.txt", &file.ClientOptions{
+		ClientOptions: policy.ClientOptions{Transport: ct},
+	})
+	_require.NoError(err)
+
+	_, err = fClient.SetExpiry(context.Background(), file.SetExpiryValues{ExpiresOn: "5000"}, nil)
+	_require.Error(err)
+	_require.Contains(err.Error(), "ExpiryType")
+	_require.Nil(ct.req, "no request should be sent without an expiry type")
+}
+
+func TestFileCreateExpiryHeaders(t *testing.T) {
+	_require := require.New(t)
+	ct := &captureTransport{}
+
+	fClient, err := file.NewClientWithNoCredential("https://fake.dfs.core.windows.net/myfs/dir1/file.txt", &file.ClientOptions{
+		ClientOptions: policy.ClientOptions{Transport: ct},
+	})
+	_require.NoError(err)
+
+	// the generated client stores these headers under non-canonical keys, so they must be read with the same raw keys
+	header := func(key string) []string {
+		return ct.req.Header[key] //nolint:staticcheck // SA1008
+	}
+
+	_, err = fClient.Create(context.Background(), &file.CreateOptions{
+		Expiry: file.CreateExpiryValues{ExpiryType: file.CreateExpiryTypeRelativeToNow, ExpiresOn: "5000"},
+	})
+	_require.NoError(err)
+	_require.Equal([]string{"RelativeToNow"}, header("x-ms-expiry-option"))
+	_require.Equal([]string{"5000"}, header("x-ms-expiry-time"))
+
+	_, err = fClient.Create(context.Background(), &file.CreateOptions{
+		Expiry: file.CreateExpiryValues{ExpiryType: file.CreateExpiryTypeNeverExpire},
+	})
+	_require.NoError(err)
+	_require.Equal([]string{"NeverExpire"}, header("x-ms-expiry-option"))
+	_require.Empty(header("x-ms-expiry-time"))
+}

@@ -1,6 +1,7 @@
 BeforeAll {
   $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot .. .. ..)).Path
   $approvalScript = Join-Path $repoRoot 'eng/scripts/Get-GoPackageApprovalStatus.ps1'
+  $markReleasedScript = Join-Path $repoRoot 'eng/scripts/Mark-GoPackageReleased.ps1'
   $confirmPublishedScript = Join-Path $repoRoot 'eng/scripts/Confirm-GoPackagePublished.ps1'
 
   function global:azsdk {
@@ -348,6 +349,73 @@ if ($global:ApiViewTestError) { Write-Error 'APIView upload failed' }
   }
 }
 
+Describe 'Go release recording' {
+  BeforeEach {
+    $packageInfoFile = Join-Path $TestDrive 'release.json'
+    @{
+      Name = 'sdk/service/example'
+      Group = 'example-group'
+      Version = '1.2.3'
+      ApiHash = 'a' * 64
+    } | ConvertTo-Json | Set-Content $packageInfoFile
+    $global:LanguageShort = 'go'
+    $global:AzSdkArguments = @()
+    $global:AzSdkExitCode = 0
+    $global:AzSdkVersion = '0.6.55'
+    $global:AzSdkVersionRequests = 0
+    $global:AzSdkResponse = @{
+      operation_status = 'Succeeded'
+      api_review_hub = @{ isReleased = $true; releasedApiHash = 'a' * 64 }
+      api_view = @{ isReleased = $true }
+    } | ConvertTo-Json -Compress
+  }
+
+  It 'marks the matching package, version and hash released' {
+    { & $markReleasedScript -PackageInfoFile $packageInfoFile -AzSdkExePath 'azsdk' } | Should -Not -Throw
+    ($global:AzSdkArguments -join '|') | Should -Be (@(
+      'package', 'mark-released', '--language', 'go',
+      '--package-name', 'example-group:sdk/service/example',
+      '--package-version', '1.2.3', '--api-hash', ('a' * 64), '--output', 'json'
+    ) -join '|')
+  }
+
+  It 'fails when Hub has not confirmed the released hash despite APIView success' -TestCases @(
+    @{ Hub = $null }
+    @{ Hub = @{ skipped = $true } }
+    @{ Hub = @{ isReleased = 'true'; releasedApiHash = 'a' * 64 } }
+    @{ Hub = @{ isReleased = $false; releasedApiHash = 'a' * 64 } }
+    @{ Hub = @{ isReleased = $true; releasedApiHash = 'b' * 64 } }
+  ) {
+    param($Hub)
+    $global:AzSdkResponse = @{
+      operation_status = 'Succeeded'
+      api_review_hub = $Hub
+      api_view = @{ isReleased = $true }
+    } | ConvertTo-Json -Compress
+    { & $markReleasedScript -PackageInfoFile $packageInfoFile -AzSdkExePath 'azsdk' } |
+      Should -Throw '*API Review Hub did not confirm release*'
+  }
+
+  It 'requires a hash before calling the CLI' {
+    $packageInfo = Get-Content $packageInfoFile -Raw | ConvertFrom-Json
+    $packageInfo.PSObject.Properties.Remove('ApiHash')
+    $packageInfo | ConvertTo-Json | Set-Content $packageInfoFile
+    { & $markReleasedScript -PackageInfoFile $packageInfoFile -AzSdkExePath 'azsdk' } |
+      Should -Throw '*non-empty ApiHash*'
+    $global:AzSdkVersionRequests | Should -Be 0
+  }
+
+  It 'surfaces CLI errors and malformed responses' {
+    $global:AzSdkExitCode = 1
+    $global:AzSdkResponse = '{"operation_status":"Failed","response_errors":["Hub unavailable"]}'
+    { & $markReleasedScript -PackageInfoFile $packageInfoFile -AzSdkExePath 'azsdk' } |
+      Should -Throw '*Hub unavailable*'
+    $global:AzSdkResponse = 'unexpected CLI failure'
+    { & $markReleasedScript -PackageInfoFile $packageInfoFile -AzSdkExePath 'azsdk' } |
+      Should -Throw '*unexpected CLI failure*'
+  }
+}
+
 Describe 'Go release pipeline' {
   It 'checks approval before creating a release tag' {
     $template = Get-Content (Join-Path $repoRoot 'eng/pipelines/templates/jobs/archetype-go-release.yml') -Raw
@@ -380,7 +448,7 @@ Describe 'Go release pipeline' {
     $confirm = $template.IndexOf('displayName: Verify the Go package was published', $tag)
     $prepare = $template.IndexOf('displayName: Prepare Go API hash for release recording', $confirm)
     $install = $template.IndexOf('/steps/install-azsdk-cli.yml', $prepare)
-    $mark = $template.IndexOf('/steps/mark-package-released.yml', $install)
+    $mark = $template.IndexOf('displayName: Mark Go package released', $install)
     $confirm | Should -BeGreaterThan $tag
     $prepare | Should -BeGreaterThan $confirm
     $install | Should -BeGreaterThan $prepare
@@ -391,7 +459,10 @@ Describe 'Go release pipeline' {
     $recording | Should -Match "ne\(variables\['GoReviewHashPrepared'\], 'true'\)"
     $recording | Should -Match "eq\(variables\['Skip.MarkPackageReleased'\], 'true'\)"
     $recording | Should -Match "eq\(variables\['IsRequesterAuthorizedToSkipApiReview'\], 'true'\)"
-    $template.Substring($mark) | Should -Match 'RequireApiReviewHub: true'
+    $markSection = $template.Substring($mark, $template.IndexOf('- download: current', $mark) - $mark)
+    $markSection | Should -Match 'Mark-GoPackageReleased.ps1'
+    $markSection | Should -Match "eq\(variables\['Skip.MarkPackageReleased'\], 'true'\)"
+    $markSection | Should -Match "eq\(variables\['IsRequesterAuthorizedToSkipApiReview'\], 'true'\)"
     $recording | Should -Match "eq\(variables\['System.TeamProject'\], 'internal'\)"
   }
 }

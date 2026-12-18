@@ -384,12 +384,27 @@ stages:
                       )
                     )
                   )
-            - template: /eng/common/pipelines/templates/steps/mark-package-released.yml
-              parameters:
-                PackageInfoFiles:
-                  - $(GoReleasePackageInfoFile)
-                SourceRootPath: $(Build.SourcesDirectory)
-                RequireApiReviewHub: true
+            - task: AzureCLI@2
+              displayName: Mark Go package released
+              condition: >-
+                and(
+                  succeeded(),
+                  not(
+                    and(
+                      eq(variables['Skip.MarkPackageReleased'], 'true'),
+                      eq(variables['IsRequesterAuthorizedToSkipApiReview'], 'true')
+                    )
+                  )
+                )
+              inputs:
+                azureSubscription: 'ADO to ARH Service Connection'
+                scriptType: pscore
+                scriptLocation: scriptPath
+                scriptPath: $(Build.SourcesDirectory)/eng/scripts/Mark-GoPackageReleased.ps1
+                arguments: >
+                  -PackageInfoFile '$(GoReleasePackageInfoFile)'
+                  -AzSdkExePath '$(AZSDK)'
+                workingDirectory: $(Pipeline.Workspace)
           - download: current
             artifact: 'packages'
           - template: /eng/common/pipelines/templates/steps/set-default-branch.yml

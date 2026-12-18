@@ -84,52 +84,6 @@ Describe "Mark-PackageReleased.ps1" {
         ($global:CapturedAzSdkArguments -join "|") | Should Not Match "--api-hash"
     }
 
-    It "requires confirmation of the API Review Hub release when requested" {
-        $global:AzSdkOutput = '{"operation_status":"Succeeded","api_review_hub":{"isReleased":true,"releasedApiHash":"abc123"},"api_view":null}'
-        { & $scriptPath -PackageInfoFiles $packageInfoPath -RequireApiReviewHub:$true } | Should Not Throw
-        ($global:CapturedAzSdkArguments -join "|") | Should Match "--api-hash\|abc123"
-    }
-
-    It "preserves backend fallback when strict Hub recording is disabled" {
-        $global:AzSdkOutput = '{"operation_status":"Succeeded","api_review_hub":null,"api_view":{"isReleased":true}}'
-        { & $scriptPath -PackageInfoFiles $packageInfoPath -RequireApiReviewHub:$false } | Should Not Throw
-    }
-
-    It "rejects a successful CLI fallback when API Review Hub has not confirmed the requested hash" {
-        foreach ($hubResult in @(
-            'null',
-            '{"skipped":true}',
-            '{"isReleased":"true","releasedApiHash":"abc123"}',
-            '{"isReleased":false,"releasedApiHash":"abc123"}',
-            '{"isReleased":true,"releasedApiHash":"different"}'
-        )) {
-            $global:AzSdkOutput = "{`"operation_status`":`"Succeeded`",`"api_review_hub`":$hubResult,`"api_view`":{`"isReleased`":true}}"
-            $caughtError = $null
-            try {
-                & $scriptPath -PackageInfoFiles $packageInfoPath -RequireApiReviewHub
-            }
-            catch {
-                $caughtError = $_
-            }
-            $caughtError.Exception.Message | Should Match "API Review Hub did not confirm release"
-        }
-    }
-
-    It "requires an API hash before attempting strict Hub recording" {
-        $packageInfo = Get-Content $packageInfoPath -Raw | ConvertFrom-Json
-        $packageInfo.PSObject.Properties.Remove("ApiHash")
-        $packageInfo | ConvertTo-Json | Set-Content $packageInfoPath
-        $caughtError = $null
-        try {
-            & $scriptPath -PackageInfoFiles $packageInfoPath -RequireApiReviewHub
-        }
-        catch {
-            $caughtError = $_
-        }
-        $caughtError.Exception.Message | Should Match "does not contain an ApiHash"
-        $global:CapturedAzSdkInvocations.Count | Should Be 0
-    }
-
     It "fails without prompting when the azsdk executable is unavailable" {
         $missingExecutable = Join-Path $TestDrive "missing-azsdk.exe"
         $caughtError = $null

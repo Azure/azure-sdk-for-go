@@ -117,6 +117,14 @@ func (c *ClientFactory) NewLogIngestionSettingsResourcesClient() *LogIngestionSe
 	}
 }
 
+// NewMarketplaceOffersClient creates a new instance of MarketplaceOffersClient.
+func (c *ClientFactory) NewMarketplaceOffersClient() *MarketplaceOffersClient {
+	return &MarketplaceOffersClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewMetricsObjectFirewallClient creates a new instance of MetricsObjectFirewallClient.
 func (c *ClientFactory) NewMetricsObjectFirewallClient() *MetricsObjectFirewallClient {
 	return &MetricsObjectFirewallClient{
@@ -135,6 +143,14 @@ func (c *ClientFactory) NewOperationsClient() *OperationsClient {
 // NewPaloAltoNetworksCloudngfwOperationsClient creates a new instance of PaloAltoNetworksCloudngfwOperationsClient.
 func (c *ClientFactory) NewPaloAltoNetworksCloudngfwOperationsClient() *PaloAltoNetworksCloudngfwOperationsClient {
 	return &PaloAltoNetworksCloudngfwOperationsClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient creates a new instance of PaloAltoNetworksCloudngfwOperationsOperationGroupClient.
+func (c *ClientFactory) NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient() *PaloAltoNetworksCloudngfwOperationsOperationGroupClient {
+	return &PaloAltoNetworksCloudngfwOperationsOperationGroupClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}

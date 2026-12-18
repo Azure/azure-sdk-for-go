@@ -14,6 +14,13 @@ openapi-type: "data-plane"
 output-folder: ../azwebpubsub
 use: "@autorest/go@4.0.0-preview.80"
 directive:
+    # Reject dot segments before URL escaping and path normalization.
+    - from: client.go
+      where: $
+      transform: |
+        return $.replace(/^(\turlPath = strings.ReplaceAll\(urlPath, "\{([^}]+)\}", url.PathEscape\((.+)\)\)\r?\n)/gm,
+            (statement, _, name, value) =>
+                `\tif ${value} == "." || ${value} == ".." {\n\t\treturn nil, errors.New("parameter ${name} cannot be '.' or '..'")\n\t}\n${statement}`);
     # Remove HealthAPI
     - from: swagger-document
       remove-operation: 'HealthApi_GetServiceStatus'

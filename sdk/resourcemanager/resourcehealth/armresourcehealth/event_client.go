@@ -19,7 +19,7 @@ import (
 // EventClient contains the methods for the Event group.
 // Don't use this type directly, use NewEventClient() instead.
 //
-// Generated from API version 2025-05-01
+// Generated from API version 2026-07-01
 type EventClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -64,7 +64,8 @@ func (client *EventClient) FetchBilllingCommunicationDetailsBySubscriptionIDAndT
 	if err != nil {
 		return EventClientFetchBilllingCommunicationDetailsBySubscriptionIDAndTrackingIDResponse{}, err
 	}
-	return client.fetchBilllingCommunicationDetailsBySubscriptionIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.fetchBilllingCommunicationDetailsBySubscriptionIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // fetchBilllingCommunicationDetailsBySubscriptionIDAndTrackingIDCreateRequest creates the FetchBilllingCommunicationDetailsBySubscriptionIDAndTrackingID request.
@@ -83,7 +84,7 @@ func (client *EventClient) fetchBilllingCommunicationDetailsBySubscriptionIDAndT
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250501)
+	reqQP.Set("api-version", version20260701)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -121,7 +122,8 @@ func (client *EventClient) FetchDetailsBySubscriptionIDAndTrackingID(ctx context
 	if err != nil {
 		return EventClientFetchDetailsBySubscriptionIDAndTrackingIDResponse{}, err
 	}
-	return client.fetchDetailsBySubscriptionIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.fetchDetailsBySubscriptionIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // fetchDetailsBySubscriptionIDAndTrackingIDCreateRequest creates the FetchDetailsBySubscriptionIDAndTrackingID request.
@@ -140,7 +142,7 @@ func (client *EventClient) fetchDetailsBySubscriptionIDAndTrackingIDCreateReques
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250501)
+	reqQP.Set("api-version", version20260701)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -178,7 +180,8 @@ func (client *EventClient) FetchDetailsByTenantIDAndTrackingID(ctx context.Conte
 	if err != nil {
 		return EventClientFetchDetailsByTenantIDAndTrackingIDResponse{}, err
 	}
-	return client.fetchDetailsByTenantIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.fetchDetailsByTenantIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // fetchDetailsByTenantIDAndTrackingIDCreateRequest creates the FetchDetailsByTenantIDAndTrackingID request.
@@ -193,7 +196,7 @@ func (client *EventClient) fetchDetailsByTenantIDAndTrackingIDCreateRequest(ctx 
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250501)
+	reqQP.Set("api-version", version20260701)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -230,7 +233,8 @@ func (client *EventClient) GetBySubscriptionIDAndTrackingID(ctx context.Context,
 	if err != nil {
 		return EventClientGetBySubscriptionIDAndTrackingIDResponse{}, err
 	}
-	return client.getBySubscriptionIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getBySubscriptionIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getBySubscriptionIDAndTrackingIDCreateRequest creates the GetBySubscriptionIDAndTrackingID request.
@@ -252,7 +256,7 @@ func (client *EventClient) getBySubscriptionIDAndTrackingIDCreateRequest(ctx con
 	if options != nil && options.Filter != nil {
 		reqQP.Set("$filter", *options.Filter)
 	}
-	reqQP.Set("api-version", version20250501)
+	reqQP.Set("api-version", version20260701)
 	if options != nil && options.QueryStartTime != nil {
 		reqQP.Set("queryStartTime", *options.QueryStartTime)
 	}
@@ -292,7 +296,8 @@ func (client *EventClient) GetByTenantIDAndTrackingID(ctx context.Context, event
 	if err != nil {
 		return EventClientGetByTenantIDAndTrackingIDResponse{}, err
 	}
-	return client.getByTenantIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getByTenantIDAndTrackingIDHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getByTenantIDAndTrackingIDCreateRequest creates the GetByTenantIDAndTrackingID request.
@@ -310,7 +315,7 @@ func (client *EventClient) getByTenantIDAndTrackingIDCreateRequest(ctx context.C
 	if options != nil && options.Filter != nil {
 		reqQP.Set("$filter", *options.Filter)
 	}
-	reqQP.Set("api-version", version20250501)
+	reqQP.Set("api-version", version20260701)
 	if options != nil && options.QueryStartTime != nil {
 		reqQP.Set("queryStartTime", *options.QueryStartTime)
 	}

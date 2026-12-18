@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_BulkDownload.json
-func ExampleDomainListsClient_BeginBulk_downloadDnsResolverDomainListDomains() {
+func ExampleDomainListsClient_BeginBulk_downloadDNSResolverDomainListDomains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -66,7 +66,7 @@ func ExampleDomainListsClient_BeginBulk_downloadDnsResolverDomainListDomains() {
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_BulkUpload.json
-func ExampleDomainListsClient_BeginBulk_uploadDnsResolverDomainListDomains() {
+func ExampleDomainListsClient_BeginBulk_uploadDNSResolverDomainListDomains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -119,7 +119,7 @@ func ExampleDomainListsClient_BeginBulk_uploadDnsResolverDomainListDomains() {
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_BulkDomains_Put.json
-func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDnsResolverDomainListWithBulkNumberOfDomains() {
+func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDNSResolverDomainListWithBulkNumberOfDomains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -172,7 +172,7 @@ func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDnsResolverDomainListWit
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_Put.json
-func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDnsResolverDomainListWithLessThan1000Domains() {
+func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDNSResolverDomainListWithLessThan1000Domains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -251,8 +251,66 @@ func ExampleDomainListsClient_BeginDelete() {
 	}
 }
 
+// Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_Patch.json
+func ExampleDomainListsClient_BeginUpdate() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armdnsresolver.NewClientFactory("abdd4249-9f34-4cc6-8e42-c2e32110603e", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewDomainListsClient().BeginUpdate(ctx, "sampleResourceGroup", "sampleDnsResolverDomainList", armdnsresolver.DomainListPatch{
+		Properties: &armdnsresolver.DomainListPatchProperties{
+			Domains: []*string{
+				to.Ptr("contoso.com"),
+			},
+		},
+		Tags: map[string]*string{
+			"key1": to.Ptr("value1"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armdnsresolver.DomainListsClientUpdateResponse{
+	// 	DomainList: armdnsresolver.DomainList{
+	// 		Name: to.Ptr("sampleDnsResolverDomainList"),
+	// 		Type: to.Ptr("Microsoft.Network/dnsResolverDomainLists"),
+	// 		Etag: to.Ptr("00000000-0000-0000-0000-000000000000"),
+	// 		ID: to.Ptr("/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/resourceGroups/sampleResourceGroup/providers/Microsoft.Network/dnsResolverDomainLists/sampleDnsResolverDomainList"),
+	// 		Location: to.Ptr("westus2"),
+	// 		Properties: &armdnsresolver.DomainListProperties{
+	// 			Domains: []*string{
+	// 				to.Ptr("contoso.com"),
+	// 			},
+	// 			ProvisioningState: to.Ptr(armdnsresolver.ProvisioningStateSucceeded),
+	// 			ResourceGUID: to.Ptr("b6b2d964-8588-4e3a-a7fe-8a5b7fe8eca5"),
+	// 		},
+	// 		SystemData: &armdnsresolver.SystemData{
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.April, 1, 1, 1, 1, 107505600, time.UTC)),
+	// 			CreatedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.April, 2, 2, 3, 1, 197434600, time.UTC)),
+	// 			LastModifiedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"key1": to.Ptr("value1"),
+	// 		},
+	// 	},
+	// }
+}
+
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_BulkDomains_Get.json
-func ExampleDomainListsClient_Get_retrieveDnsResolverDomainListWithBulkNumberOfDomains() {
+func ExampleDomainListsClient_Get_retrieveDNSResolverDomainListWithBulkNumberOfDomains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -295,7 +353,7 @@ func ExampleDomainListsClient_Get_retrieveDnsResolverDomainListWithBulkNumberOfD
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_Get.json
-func ExampleDomainListsClient_Get_retrieveDnsResolverDomainListWithLessThan1000Domains() {
+func ExampleDomainListsClient_Get_retrieveDNSResolverDomainListWithLessThan1000Domains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -337,82 +395,6 @@ func ExampleDomainListsClient_Get_retrieveDnsResolverDomainListWithLessThan1000D
 	// 		},
 	// 	},
 	// }
-}
-
-// Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_ListBySubscription.json
-func ExampleDomainListsClient_NewListPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armdnsresolver.NewClientFactory("abdd4249-9f34-4cc6-8e42-c2e32110603e", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewDomainListsClient().NewListPager(nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armdnsresolver.DomainListsClientListResponse{
-		// 	DomainListListResult: armdnsresolver.DomainListListResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/providers/Microsoft.Network/dnsResolverDomainLists?$skipToken=skipToken&api-version=2025-10-01-preview"),
-		// 		Value: []*armdnsresolver.DomainList{
-		// 			{
-		// 				Name: to.Ptr("sampleDnsResolverDomainList1"),
-		// 				Type: to.Ptr("Microsoft.Network/dnsResolverDomainLists"),
-		// 				Etag: to.Ptr("00000000-0000-0000-0000-000000000000"),
-		// 				ID: to.Ptr("/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/resourceGroups/sampleResourceGroup/providers/Microsoft.Network/dnsResolverDomainLists/sampleDnsResolverDomainList1"),
-		// 				Location: to.Ptr("westus2"),
-		// 				Properties: &armdnsresolver.DomainListProperties{
-		// 					Domains: []*string{
-		// 						to.Ptr("contoso.com"),
-		// 					},
-		// 					ProvisioningState: to.Ptr(armdnsresolver.ProvisioningStateSucceeded),
-		// 					ResourceGUID: to.Ptr("ad9c8da4-3bb2-4821-a878-c2cb07b01fb6"),
-		// 				},
-		// 				SystemData: &armdnsresolver.SystemData{
-		// 					CreatedAt: to.Ptr(time.Date(2021, time.April, 1, 1, 1, 1, 107505600, time.UTC)),
-		// 					CreatedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
-		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.April, 2, 2, 3, 1, 197434600, time.UTC)),
-		// 					LastModifiedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 					"key1": to.Ptr("value1"),
-		// 				},
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("sampleDnsResolverDomainList2"),
-		// 				Type: to.Ptr("Microsoft.Network/dnsResolverDomainLists"),
-		// 				Etag: to.Ptr("00000000-0000-0000-0000-000000000000"),
-		// 				ID: to.Ptr("/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/resourceGroups/sampleResourceGroup/providers/Microsoft.Network/dnsResolverDomainLists/sampleDnsResolverDomainList2"),
-		// 				Location: to.Ptr("westus2"),
-		// 				Properties: &armdnsresolver.DomainListProperties{
-		// 					DomainsURL: to.Ptr("/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/resourceGroups/sampleResourceGroup/providers/Microsoft.Network/dnsResolverDomainLists/sampleDnsResolverDomainList2/bulk"),
-		// 					ProvisioningState: to.Ptr(armdnsresolver.ProvisioningStateSucceeded),
-		// 					ResourceGUID: to.Ptr("b6b2d964-8588-4e3a-a7fe-8a5b7fe8eca5"),
-		// 				},
-		// 				SystemData: &armdnsresolver.SystemData{
-		// 					CreatedAt: to.Ptr(time.Date(2021, time.April, 1, 1, 1, 1, 107505600, time.UTC)),
-		// 					CreatedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
-		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.April, 2, 2, 3, 1, 197434600, time.UTC)),
-		// 					LastModifiedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
-		// 				},
-		// 				Tags: map[string]*string{
-		// 					"key1": to.Ptr("value1"),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_ListByResourceGroup.json
@@ -491,8 +473,8 @@ func ExampleDomainListsClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_Patch.json
-func ExampleDomainListsClient_BeginUpdate() {
+// Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_ListBySubscription.json
+func ExampleDomainListsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -502,49 +484,67 @@ func ExampleDomainListsClient_BeginUpdate() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewDomainListsClient().BeginUpdate(ctx, "sampleResourceGroup", "sampleDnsResolverDomainList", armdnsresolver.DomainListPatch{
-		Properties: &armdnsresolver.DomainListPatchProperties{
-			Domains: []*string{
-				to.Ptr("contoso.com"),
-			},
-		},
-		Tags: map[string]*string{
-			"key1": to.Ptr("value1"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
+	pager := clientFactory.NewDomainListsClient().NewListPager(nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armdnsresolver.DomainListsClientListResponse{
+		// 	DomainListListResult: armdnsresolver.DomainListListResult{
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/providers/Microsoft.Network/dnsResolverDomainLists?$skipToken=skipToken&api-version=2025-10-01-preview"),
+		// 		Value: []*armdnsresolver.DomainList{
+		// 			{
+		// 				Name: to.Ptr("sampleDnsResolverDomainList1"),
+		// 				Type: to.Ptr("Microsoft.Network/dnsResolverDomainLists"),
+		// 				Etag: to.Ptr("00000000-0000-0000-0000-000000000000"),
+		// 				ID: to.Ptr("/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/resourceGroups/sampleResourceGroup/providers/Microsoft.Network/dnsResolverDomainLists/sampleDnsResolverDomainList1"),
+		// 				Location: to.Ptr("westus2"),
+		// 				Properties: &armdnsresolver.DomainListProperties{
+		// 					Domains: []*string{
+		// 						to.Ptr("contoso.com"),
+		// 					},
+		// 					ProvisioningState: to.Ptr(armdnsresolver.ProvisioningStateSucceeded),
+		// 					ResourceGUID: to.Ptr("ad9c8da4-3bb2-4821-a878-c2cb07b01fb6"),
+		// 				},
+		// 				SystemData: &armdnsresolver.SystemData{
+		// 					CreatedAt: to.Ptr(time.Date(2021, time.April, 1, 1, 1, 1, 107505600, time.UTC)),
+		// 					CreatedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
+		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.April, 2, 2, 3, 1, 197434600, time.UTC)),
+		// 					LastModifiedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 					"key1": to.Ptr("value1"),
+		// 				},
+		// 			},
+		// 			{
+		// 				Name: to.Ptr("sampleDnsResolverDomainList2"),
+		// 				Type: to.Ptr("Microsoft.Network/dnsResolverDomainLists"),
+		// 				Etag: to.Ptr("00000000-0000-0000-0000-000000000000"),
+		// 				ID: to.Ptr("/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/resourceGroups/sampleResourceGroup/providers/Microsoft.Network/dnsResolverDomainLists/sampleDnsResolverDomainList2"),
+		// 				Location: to.Ptr("westus2"),
+		// 				Properties: &armdnsresolver.DomainListProperties{
+		// 					DomainsURL: to.Ptr("/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/resourceGroups/sampleResourceGroup/providers/Microsoft.Network/dnsResolverDomainLists/sampleDnsResolverDomainList2/bulk"),
+		// 					ProvisioningState: to.Ptr(armdnsresolver.ProvisioningStateSucceeded),
+		// 					ResourceGUID: to.Ptr("b6b2d964-8588-4e3a-a7fe-8a5b7fe8eca5"),
+		// 				},
+		// 				SystemData: &armdnsresolver.SystemData{
+		// 					CreatedAt: to.Ptr(time.Date(2021, time.April, 1, 1, 1, 1, 107505600, time.UTC)),
+		// 					CreatedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
+		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.April, 2, 2, 3, 1, 197434600, time.UTC)),
+		// 					LastModifiedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 					"key1": to.Ptr("value1"),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
 	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armdnsresolver.DomainListsClientUpdateResponse{
-	// 	DomainList: armdnsresolver.DomainList{
-	// 		Name: to.Ptr("sampleDnsResolverDomainList"),
-	// 		Type: to.Ptr("Microsoft.Network/dnsResolverDomainLists"),
-	// 		Etag: to.Ptr("00000000-0000-0000-0000-000000000000"),
-	// 		ID: to.Ptr("/subscriptions/abdd4249-9f34-4cc6-8e42-c2e32110603e/resourceGroups/sampleResourceGroup/providers/Microsoft.Network/dnsResolverDomainLists/sampleDnsResolverDomainList"),
-	// 		Location: to.Ptr("westus2"),
-	// 		Properties: &armdnsresolver.DomainListProperties{
-	// 			Domains: []*string{
-	// 				to.Ptr("contoso.com"),
-	// 			},
-	// 			ProvisioningState: to.Ptr(armdnsresolver.ProvisioningStateSucceeded),
-	// 			ResourceGUID: to.Ptr("b6b2d964-8588-4e3a-a7fe-8a5b7fe8eca5"),
-	// 		},
-	// 		SystemData: &armdnsresolver.SystemData{
-	// 			CreatedAt: to.Ptr(time.Date(2021, time.April, 1, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
-	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.April, 2, 2, 3, 1, 197434600, time.UTC)),
-	// 			LastModifiedByType: to.Ptr(armdnsresolver.CreatedByTypeApplication),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 			"key1": to.Ptr("value1"),
-	// 		},
-	// 	},
-	// }
 }

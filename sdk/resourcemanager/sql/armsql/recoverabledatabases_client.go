@@ -19,7 +19,7 @@ import (
 // RecoverableDatabasesClient contains the methods for the RecoverableDatabases group.
 // Don't use this type directly, use NewRecoverableDatabasesClient() instead.
 //
-// Generated from API version 2026-08-01-preview
+// Generated from API version 2026-11-01-preview
 type RecoverableDatabasesClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -65,7 +65,8 @@ func (client *RecoverableDatabasesClient) Get(ctx context.Context, resourceGroup
 	if err != nil {
 		return RecoverableDatabasesClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -98,7 +99,7 @@ func (client *RecoverableDatabasesClient) getCreateRequest(ctx context.Context, 
 	if options != nil && options.Filter != nil {
 		reqQP.Set("$filter", *options.Filter)
 	}
-	reqQP.Set("api-version", version20260801Preview)
+	reqQP.Set("api-version", version20261101Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -174,7 +175,7 @@ func (client *RecoverableDatabasesClient) listByServerCreateRequest(ctx context.
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260801Preview)
+		reqQP.Set("api-version", version20261101Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

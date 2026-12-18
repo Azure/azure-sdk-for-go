@@ -1,6 +1,20 @@
 {
   "apiVersions": {
-    "Commvault.ContentStore": "2026-09-30"
+    "Commvault.ContentStore": "2026-11-03"
   },
-  "emitterVersion": "0.17.5"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Commvault.ContentStore",
+      "apiVersion": "2026-11-03",
+      "resourceTypes": [
+        "cloudAccounts",
+        "cloudAccounts/plans",
+        "cloudAccounts/protectionGroups",
+        "cloudAccounts/protectionGroups/protectedItems",
+        "cloudAccounts/roleMappings",
+        "cloudAccounts/storages"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

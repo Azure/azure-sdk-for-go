@@ -1,6 +1,30 @@
 {
   "apiVersions": {
-    "PaloAltoNetworks.Cloudngfw": "2025-10-08"
+    "PaloAltoNetworks.Cloudngfw": "2026-07-29-preview"
   },
-  "emitterVersion": "0.17.4"
+  "resourceProviders": [
+    {
+      "providerNamespace": "PaloAltoNetworks.Cloudngfw",
+      "apiVersion": "2026-07-29-preview",
+      "resourceTypes": [
+        "firewalls",
+        "firewalls/customCaptureConfigurations",
+        "firewalls/logIngestionSettings",
+        "firewalls/metrics",
+        "firewalls/statuses",
+        "globalRulestacks",
+        "globalRulestacks/certificates",
+        "globalRulestacks/fqdnlists",
+        "globalRulestacks/postRules",
+        "globalRulestacks/preRules",
+        "globalRulestacks/prefixlists",
+        "localRulestacks",
+        "localRulestacks/certificates",
+        "localRulestacks/fqdnlists",
+        "localRulestacks/localRules",
+        "localRulestacks/prefixlists"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

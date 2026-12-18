@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-05-01-preview/Clusters/ClusterQuotaConfigurationGet.json
+// Generated from example definition: 2026-07-01-preview/Clusters/ClusterQuotaConfigurationGet.json
 func ExampleConfigurationClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -40,7 +40,7 @@ func ExampleConfigurationClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2025-05-01-preview/Clusters/ClusterQuotaConfigurationPatch.json
+// Generated from example definition: 2026-07-01-preview/Clusters/ClusterQuotaConfigurationPatch.json
 func ExampleConfigurationClient_Patch() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -64,7 +64,7 @@ func ExampleConfigurationClient_Patch() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armeventhub.ConfigurationClientPatchResponse{
-	// 	ClusterQuotaConfigurationProperties: armeventhub.ClusterQuotaConfigurationProperties{
+	// 	ClusterQuotaConfigurationProperties: &armeventhub.ClusterQuotaConfigurationProperties{
 	// 		Settings: map[string]*string{
 	// 			"eventhub-per-namespace-quota": to.Ptr("20"),
 	// 			"namespaces-per-cluster-quota": to.Ptr("200"),

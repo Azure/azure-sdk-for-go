@@ -52,7 +52,7 @@ func (r *RackSKUsServerTransport) Do(req *http.Request) (*http.Response, error) 
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return r.dispatchToMethodFake(req, method)
@@ -63,8 +63,8 @@ func (r *RackSKUsServerTransport) dispatchToMethodFake(req *http.Request, method
 	go func() {
 		var intercepted bool
 		var res result
-		if rackSkUsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = rackSkUsServerTransportInterceptor.Do(req)
+		if rackSKUsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = rackSKUsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -151,7 +151,7 @@ func (r *RackSKUsServerTransport) dispatchNewListBySubscriptionPager(req *http.R
 }
 
 // set this to conditionally intercept incoming requests to RackSKUsServerTransport
-var rackSkUsServerTransportInterceptor interface {
+var rackSKUsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

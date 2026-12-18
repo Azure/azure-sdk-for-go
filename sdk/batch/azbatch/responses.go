@@ -11,54 +11,6 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 )
 
-// CancelCertificateDeletionResponse contains the response from method Client.CancelCertificateDeletion.
-type CancelCertificateDeletionResponse struct {
-	// The client-request-id provided by the client during the request. This will be returned only if the return-client-request-id
-	// parameter was set to true.
-	ClientRequestID *string
-
-	// The OData ID of the resource to which the request applied.
-	DataServiceID *string
-
-	// The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between
-	// requests. In particular, you can pass the ETag to one of the If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match
-	// headers.
-	ETag *azcore.ETag
-
-	// The time at which the resource was last modified.
-	LastModified *time.Time
-
-	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
-	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
-	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
-	// request was made, and the region that Account resides in.
-	RequestID *string
-}
-
-// CreateCertificateResponse contains the response from method Client.CreateCertificate.
-type CreateCertificateResponse struct {
-	// The client-request-id provided by the client during the request. This will be returned only if the return-client-request-id
-	// parameter was set to true.
-	ClientRequestID *string
-
-	// The OData ID of the resource to which the request applied.
-	DataServiceID *string
-
-	// The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between
-	// requests. In particular, you can pass the ETag to one of the If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match
-	// headers.
-	ETag *azcore.ETag
-
-	// The time at which the resource was last modified.
-	LastModified *time.Time
-
-	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
-	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
-	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
-	// request was made, and the region that Account resides in.
-	RequestID *string
-}
-
 // CreateJobResponse contains the response from method Client.CreateJob.
 type CreateJobResponse struct {
 	// The client-request-id provided by the client during the request. This will be returned only if the return-client-request-id
@@ -74,7 +26,7 @@ type CreateJobResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -98,7 +50,7 @@ type CreateJobScheduleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -122,7 +74,7 @@ type CreateNodeUserResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -146,7 +98,7 @@ type CreatePoolResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -157,8 +109,8 @@ type CreatePoolResponse struct {
 
 // CreateTaskCollectionResponse contains the response from method Client.CreateTaskCollection.
 type CreateTaskCollectionResponse struct {
-	// The result of adding a collection of Tasks to a Job.
-	AddTaskCollectionResult
+	// The result of creating a collection of Tasks to a Job.
+	CreateTaskCollectionResult
 
 	// The client-request-id provided by the client during the request. This will be returned only if the return-client-request-id
 	// parameter was set to true.
@@ -170,7 +122,7 @@ type CreateTaskCollectionResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -194,7 +146,7 @@ type CreateTaskResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -218,28 +170,7 @@ type DeallocateNodeResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
-
-	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
-	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
-	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
-	// request was made, and the region that Account resides in.
-	RequestID *string
-}
-
-// DeleteCertificateResponse contains the response from method Client.DeleteCertificate.
-type DeleteCertificateResponse struct {
-	// The client-request-id provided by the client during the request. This will be returned only if the return-client-request-id
-	// parameter was set to true.
-	ClientRequestID *string
-
-	// The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between
-	// requests. In particular, you can pass the ETag to one of the If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match
-	// headers.
-	ETag *azcore.ETag
-
-	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -354,7 +285,7 @@ type DisableJobResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -378,7 +309,7 @@ type DisableJobScheduleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -402,7 +333,7 @@ type DisableNodeSchedulingResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -426,7 +357,7 @@ type DisablePoolAutoScaleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -450,7 +381,7 @@ type EnableJobResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -474,7 +405,7 @@ type EnableJobScheduleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -498,7 +429,7 @@ type EnableNodeSchedulingResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -522,7 +453,7 @@ type EnablePoolAutoScaleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -549,7 +480,7 @@ type EvaluatePoolAutoScaleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -573,32 +504,7 @@ type GetApplicationResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
-
-	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
-	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
-	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
-	// request was made, and the region that Account resides in.
-	RequestID *string
-}
-
-// GetCertificateResponse contains the response from method Client.GetCertificate.
-type GetCertificateResponse struct {
-	// A Certificate that can be installed on Compute Nodes and can be used to
-	// authenticate operations on the machine.
-	Certificate
-
-	// The client-request-id provided by the client during the request. This will be returned only if the return-client-request-id
-	// parameter was set to true.
-	ClientRequestID *string
-
-	// The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between
-	// requests. In particular, you can pass the ETag to one of the If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match
-	// headers.
-	ETag *azcore.ETag
-
-	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -622,7 +528,7 @@ type GetJobResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -647,7 +553,7 @@ type GetJobScheduleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -671,7 +577,7 @@ type GetJobTaskCountsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -695,7 +601,7 @@ type GetNodeExtensionResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -719,7 +625,7 @@ type GetNodeFilePropertiesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// Whether the object represents a directory.
 	OCPBatchFileIsDirectory *bool
@@ -761,7 +667,7 @@ type GetNodeFileResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// Whether the object represents a directory.
 	OCPBatchFileIsDirectory *bool
@@ -797,7 +703,7 @@ type GetNodeRemoteLoginSettingsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -821,7 +727,7 @@ type GetNodeResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -845,7 +751,7 @@ type GetPoolResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -869,7 +775,7 @@ type GetTaskFilePropertiesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// Whether the object represents a directory.
 	OCPBatchFileIsDirectory *bool
@@ -911,7 +817,7 @@ type GetTaskFileResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// Whether the object represents a directory.
 	OCPBatchFileIsDirectory *bool
@@ -958,7 +864,7 @@ type GetTaskResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -979,7 +885,7 @@ type JobScheduleExistsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1003,31 +909,7 @@ type ListApplicationsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
-
-	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
-	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
-	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
-	// request was made, and the region that Account resides in.
-	RequestID *string
-}
-
-// ListCertificatesResponse contains the response from method Client.NewListCertificatesPager.
-type ListCertificatesResponse struct {
-	// The result of listing the Certificates in the Account.
-	CertificateListResult
-
-	// The client-request-id provided by the client during the request. This will be returned only if the return-client-request-id
-	// parameter was set to true.
-	ClientRequestID *string
-
-	// The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between
-	// requests. In particular, you can pass the ETag to one of the If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match
-	// headers.
-	ETag *azcore.ETag
-
-	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1052,7 +934,7 @@ type ListJobPreparationAndReleaseTaskStatusResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1076,7 +958,7 @@ type ListJobSchedulesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1100,7 +982,7 @@ type ListJobsFromScheduleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1124,7 +1006,7 @@ type ListJobsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1148,7 +1030,7 @@ type ListNodeExtensionsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1173,7 +1055,7 @@ type ListNodeFilesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1197,7 +1079,7 @@ type ListNodesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1221,7 +1103,7 @@ type ListPoolNodeCountsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1245,7 +1127,7 @@ type ListPoolsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1269,7 +1151,7 @@ type ListSubTasksResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1293,7 +1175,7 @@ type ListSupportedImagesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1318,7 +1200,7 @@ type ListTaskFilesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1342,7 +1224,7 @@ type ListTasksResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1363,7 +1245,7 @@ type PoolExistsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1387,7 +1269,7 @@ type ReactivateTaskResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1411,7 +1293,7 @@ type RebootNodeResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1435,7 +1317,7 @@ type ReimageNodeResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1459,7 +1341,7 @@ type RemoveNodesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1483,7 +1365,7 @@ type ReplaceJobResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1507,7 +1389,7 @@ type ReplaceJobScheduleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1531,7 +1413,7 @@ type ReplaceNodeUserResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1555,7 +1437,7 @@ type ReplacePoolPropertiesResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1579,7 +1461,7 @@ type ReplaceTaskResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1603,7 +1485,7 @@ type ResizePoolResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1627,7 +1509,7 @@ type StartNodeResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1651,7 +1533,7 @@ type StopPoolResizeResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1675,7 +1557,7 @@ type TerminateJobResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1699,7 +1581,7 @@ type TerminateJobScheduleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1723,7 +1605,7 @@ type TerminateTaskResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1747,7 +1629,7 @@ type UpdateJobResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1771,7 +1653,7 @@ type UpdateJobScheduleResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1795,7 +1677,7 @@ type UpdatePoolResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
@@ -1819,31 +1701,7 @@ type UploadNodeLogsResponse struct {
 	ETag *azcore.ETag
 
 	// The time at which the resource was last modified.
-	LastModified *time.Time
-
-	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
-	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,
-	// include the value of this request ID, the approximate time that the request was made, the Batch Account against which the
-	// request was made, and the region that Account resides in.
-	RequestID *string
-}
-
-// listPoolUsageMetricsResponse contains the response from method Client.NewlistPoolUsageMetricsPager.
-type listPoolUsageMetricsResponse struct {
-	// The result of a listing the usage metrics for an Account.
-	listPoolUsageMetricsResult
-
-	// The client-request-id provided by the client during the request. This will be returned only if the return-client-request-id
-	// parameter was set to true.
-	ClientRequestID *string
-
-	// The ETag HTTP response header. This is an opaque string. You can use it to detect whether the resource has changed between
-	// requests. In particular, you can pass the ETag to one of the If-Modified-Since, If-Unmodified-Since, If-Match or If-None-Match
-	// headers.
-	ETag *azcore.ETag
-
-	// The time at which the resource was last modified.
-	LastModified *time.Time
+	Lastmodified *time.Time
 
 	// A unique identifier for the request that was made to the Batch service. If a request is consistently failing and you have
 	// verified that the request is properly formulated, you may use this value to report the error to Microsoft. In your report,

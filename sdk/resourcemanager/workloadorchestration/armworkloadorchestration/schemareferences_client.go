@@ -19,7 +19,7 @@ import (
 // SchemaReferencesClient contains the methods for the SchemaReferences group.
 // Don't use this type directly, use NewSchemaReferencesClient() instead.
 //
-// Generated from API version 2025-06-01
+// Generated from API version 2026-05-01-preview
 type SchemaReferencesClient struct {
 	internal *arm.Client
 }
@@ -62,7 +62,7 @@ func (client *SchemaReferencesClient) BeginCreateOrUpdate(ctx context.Context, r
 	}
 }
 
-// CreateOrUpdate - Create or update a Schema Reference Resource
+// createOrUpdate - Create or update a Schema Reference Resource
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *SchemaReferencesClient) createOrUpdate(ctx context.Context, resourceURI string, schemaReferenceName string, resource SchemaReference, options *SchemaReferencesClientBeginCreateOrUpdateOptions) (*http.Response, error) {
 	var err error
@@ -79,12 +79,13 @@ func (client *SchemaReferencesClient) createOrUpdate(ctx context.Context, resour
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusCreated) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// createOrUpdateCreateRequest creates the CreateOrUpdate request.
+// createOrUpdateCreateRequest creates the createOrUpdate request.
 func (client *SchemaReferencesClient) createOrUpdateCreateRequest(ctx context.Context, resourceURI string, schemaReferenceName string, resource SchemaReference, _ *SchemaReferencesClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/{resourceUri}/providers/Microsoft.Edge/schemaReferences/{schemaReferenceName}"
 	if resourceURI == "" {
@@ -100,7 +101,7 @@ func (client *SchemaReferencesClient) createOrUpdateCreateRequest(ctx context.Co
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20260501Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -133,7 +134,7 @@ func (client *SchemaReferencesClient) BeginDelete(ctx context.Context, resourceU
 	}
 }
 
-// Delete - Delete a Schema Reference Resource
+// deleteOperation - Delete a Schema Reference Resource
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *SchemaReferencesClient) deleteOperation(ctx context.Context, resourceURI string, schemaReferenceName string, options *SchemaReferencesClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
@@ -150,12 +151,13 @@ func (client *SchemaReferencesClient) deleteOperation(ctx context.Context, resou
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusAccepted, http.StatusNoContent) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// deleteCreateRequest creates the Delete request.
+// deleteCreateRequest creates the delete request.
 func (client *SchemaReferencesClient) deleteCreateRequest(ctx context.Context, resourceURI string, schemaReferenceName string, _ *SchemaReferencesClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/{resourceUri}/providers/Microsoft.Edge/schemaReferences/{schemaReferenceName}"
 	if resourceURI == "" {
@@ -171,7 +173,7 @@ func (client *SchemaReferencesClient) deleteCreateRequest(ctx context.Context, r
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20260501Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -195,7 +197,8 @@ func (client *SchemaReferencesClient) Get(ctx context.Context, resourceURI strin
 	if err != nil {
 		return SchemaReferencesClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -214,7 +217,7 @@ func (client *SchemaReferencesClient) getCreateRequest(ctx context.Context, reso
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20260501Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -281,7 +284,7 @@ func (client *SchemaReferencesClient) listByResourceGroupCreateRequest(ctx conte
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20250601)
+		reqQP.Set("api-version", version20260501Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -320,7 +323,8 @@ func (client *SchemaReferencesClient) Update(ctx context.Context, resourceURI st
 	if err != nil {
 		return SchemaReferencesClientUpdateResponse{}, err
 	}
-	return client.updateHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.updateHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // updateCreateRequest creates the Update request.
@@ -339,7 +343,7 @@ func (client *SchemaReferencesClient) updateCreateRequest(ctx context.Context, r
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20260501Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

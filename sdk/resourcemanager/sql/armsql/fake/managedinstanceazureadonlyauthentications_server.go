@@ -64,7 +64,7 @@ func (m *ManagedInstanceAzureADOnlyAuthenticationsServerTransport) Do(req *http.
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return m.dispatchToMethodFake(req, method)
@@ -75,8 +75,8 @@ func (m *ManagedInstanceAzureADOnlyAuthenticationsServerTransport) dispatchToMet
 	go func() {
 		var intercepted bool
 		var res result
-		if managedInstanceAzureAdOnlyAuthenticationsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = managedInstanceAzureAdOnlyAuthenticationsServerTransportInterceptor.Do(req)
+		if managedInstanceAzureADOnlyAuthenticationsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = managedInstanceAzureADOnlyAuthenticationsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -301,7 +301,7 @@ func (m *ManagedInstanceAzureADOnlyAuthenticationsServerTransport) dispatchNewLi
 }
 
 // set this to conditionally intercept incoming requests to ManagedInstanceAzureADOnlyAuthenticationsServerTransport
-var managedInstanceAzureAdOnlyAuthenticationsServerTransportInterceptor interface {
+var managedInstanceAzureADOnlyAuthenticationsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

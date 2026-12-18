@@ -2,5 +2,15 @@
   "apiVersions": {
     "Microsoft.SecretSyncController": "2026-09-25-preview"
   },
-  "emitterVersion": "0.17.4"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.SecretSyncController",
+      "apiVersion": "2026-09-25-preview",
+      "resourceTypes": [
+        "azureKeyVaultSecretProviderClasses",
+        "secretSyncs"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

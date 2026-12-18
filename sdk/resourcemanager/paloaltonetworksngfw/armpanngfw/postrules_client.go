@@ -19,7 +19,7 @@ import (
 // PostRulesClient contains the methods for the PostRules group.
 // Don't use this type directly, use NewPostRulesClient() instead.
 //
-// Generated from API version 2025-10-08
+// Generated from API version 2026-07-29-preview
 type PostRulesClient struct {
 	internal *arm.Client
 }
@@ -62,7 +62,7 @@ func (client *PostRulesClient) BeginCreateOrUpdate(ctx context.Context, globalRu
 	}
 }
 
-// CreateOrUpdate - Create a PostRulesResource
+// createOrUpdate - Create a PostRulesResource
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *PostRulesClient) createOrUpdate(ctx context.Context, globalRulestackName string, priority string, resource PostRulesResource, options *PostRulesClientBeginCreateOrUpdateOptions) (*http.Response, error) {
 	var err error
@@ -79,12 +79,13 @@ func (client *PostRulesClient) createOrUpdate(ctx context.Context, globalRulesta
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusCreated) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// createOrUpdateCreateRequest creates the CreateOrUpdate request.
+// createOrUpdateCreateRequest creates the createOrUpdate request.
 func (client *PostRulesClient) createOrUpdateCreateRequest(ctx context.Context, globalRulestackName string, priority string, resource PostRulesResource, _ *PostRulesClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks/{globalRulestackName}/postRules/{priority}"
 	if globalRulestackName == "" {
@@ -100,7 +101,7 @@ func (client *PostRulesClient) createOrUpdateCreateRequest(ctx context.Context, 
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -132,7 +133,7 @@ func (client *PostRulesClient) BeginDelete(ctx context.Context, globalRulestackN
 	}
 }
 
-// Delete - Delete a PostRulesResource
+// deleteOperation - Delete a PostRulesResource
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *PostRulesClient) deleteOperation(ctx context.Context, globalRulestackName string, priority string, options *PostRulesClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
@@ -149,12 +150,13 @@ func (client *PostRulesClient) deleteOperation(ctx context.Context, globalRulest
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted, http.StatusNoContent) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// deleteCreateRequest creates the Delete request.
+// deleteCreateRequest creates the delete request.
 func (client *PostRulesClient) deleteCreateRequest(ctx context.Context, globalRulestackName string, priority string, _ *PostRulesClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks/{globalRulestackName}/postRules/{priority}"
 	if globalRulestackName == "" {
@@ -170,7 +172,7 @@ func (client *PostRulesClient) deleteCreateRequest(ctx context.Context, globalRu
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -194,7 +196,8 @@ func (client *PostRulesClient) Get(ctx context.Context, globalRulestackName stri
 	if err != nil {
 		return PostRulesClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -213,7 +216,7 @@ func (client *PostRulesClient) getCreateRequest(ctx context.Context, globalRules
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -250,7 +253,8 @@ func (client *PostRulesClient) GetCounters(ctx context.Context, globalRulestackN
 	if err != nil {
 		return PostRulesClientGetCountersResponse{}, err
 	}
-	return client.getCountersHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getCountersHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCountersCreateRequest creates the GetCounters request.
@@ -269,7 +273,7 @@ func (client *PostRulesClient) getCountersCreateRequest(ctx context.Context, glo
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.FirewallName != nil {
 		reqQP.Set("firewallName", *options.FirewallName)
 	}
@@ -338,7 +342,7 @@ func (client *PostRulesClient) listCreateRequest(ctx context.Context, globalRule
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20251008)
+		reqQP.Set("api-version", version20260729Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -378,7 +382,8 @@ func (client *PostRulesClient) RefreshCounters(ctx context.Context, globalRulest
 		return PostRulesClientRefreshCountersResponse{}, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusNoContent) {
-		return PostRulesClientRefreshCountersResponse{}, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return PostRulesClientRefreshCountersResponse{}, err
 	}
 	return PostRulesClientRefreshCountersResponse{}, nil
 }
@@ -399,7 +404,7 @@ func (client *PostRulesClient) refreshCountersCreateRequest(ctx context.Context,
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.FirewallName != nil {
 		reqQP.Set("firewallName", *options.FirewallName)
 	}
@@ -426,7 +431,8 @@ func (client *PostRulesClient) ResetCounters(ctx context.Context, globalRulestac
 	if err != nil {
 		return PostRulesClientResetCountersResponse{}, err
 	}
-	return client.resetCountersHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.resetCountersHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // resetCountersCreateRequest creates the ResetCounters request.
@@ -445,7 +451,7 @@ func (client *PostRulesClient) resetCountersCreateRequest(ctx context.Context, g
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20251008)
+	reqQP.Set("api-version", version20260729Preview)
 	if options != nil && options.FirewallName != nil {
 		reqQP.Set("firewallName", *options.FirewallName)
 	}

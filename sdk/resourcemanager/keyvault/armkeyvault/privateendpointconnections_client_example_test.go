@@ -13,7 +13,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-05-15/deletePrivateEndpointConnection.json
+// Generated from example definition: 2026-10-01-preview/deletePrivateEndpointConnection.json
 func ExamplePrivateEndpointConnectionsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -47,7 +47,7 @@ func ExamplePrivateEndpointConnectionsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-05-15/getPrivateEndpointConnection.json
+// Generated from example definition: 2026-10-01-preview/getPrivateEndpointConnection.json
 func ExamplePrivateEndpointConnectionsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -66,7 +66,7 @@ func ExamplePrivateEndpointConnectionsClient_Get() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armkeyvault.PrivateEndpointConnectionsClientGetResponse{
-	// 	PrivateEndpointConnection: armkeyvault.PrivateEndpointConnection{
+	// 	PrivateEndpointConnection: &armkeyvault.PrivateEndpointConnection{
 	// 		Name: to.Ptr("sample-pec"),
 	// 		Type: to.Ptr("Microsoft.KeyVault/vaults/privateEndpointConnections"),
 	// 		Etag: to.Ptr(azcore.ETag("")),
@@ -86,7 +86,7 @@ func ExamplePrivateEndpointConnectionsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-05-15/listPrivateEndpointConnection.json
+// Generated from example definition: 2026-10-01-preview/listPrivateEndpointConnection.json
 func ExamplePrivateEndpointConnectionsClient_NewListByResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -151,7 +151,7 @@ func ExamplePrivateEndpointConnectionsClient_NewListByResourcePager() {
 	}
 }
 
-// Generated from example definition: 2026-05-15/putPrivateEndpointConnection.json
+// Generated from example definition: 2026-10-01-preview/putPrivateEndpointConnection.json
 func ExamplePrivateEndpointConnectionsClient_Put() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

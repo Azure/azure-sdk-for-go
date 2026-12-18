@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/EdgeMachineDiskPrivilegedJobs_CreateOrUpdate_DeleteVolume.json
+// Generated from example definition: 2027-01-01/EdgeMachineDiskPrivilegedJobs_CreateOrUpdate_DeleteVolume.json
 func ExampleEdgeMachineDiskPrivilegedJobsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -74,7 +74,7 @@ func ExampleEdgeMachineDiskPrivilegedJobsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDiskPrivilegedJobs_Delete.json
+// Generated from example definition: 2027-01-01/EdgeMachineDiskPrivilegedJobs_Delete.json
 func ExampleEdgeMachineDiskPrivilegedJobsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -95,7 +95,7 @@ func ExampleEdgeMachineDiskPrivilegedJobsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDiskPrivilegedJobs_Get_DeleteVolume.json
+// Generated from example definition: 2027-01-01/EdgeMachineDiskPrivilegedJobs_Get_DeleteVolume.json
 func ExampleEdgeMachineDiskPrivilegedJobsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -166,7 +166,7 @@ func ExampleEdgeMachineDiskPrivilegedJobsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineDiskPrivilegedJobs_List.json
+// Generated from example definition: 2027-01-01/EdgeMachineDiskPrivilegedJobs_List.json
 func ExampleEdgeMachineDiskPrivilegedJobsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -1,6 +1,18 @@
 {
   "apiVersions": {
-    "Microsoft.DocumentDB": "2026-06-15-preview"
+    "Microsoft.DocumentDB": "2026-10-15-preview"
   },
-  "emitterVersion": "0.17.4"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DocumentDB",
+      "apiVersion": "2026-10-15-preview",
+      "resourceTypes": [
+        "mongoClusters",
+        "mongoClusters/firewallRules",
+        "mongoClusters/privateEndpointConnections",
+        "mongoClusters/users"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

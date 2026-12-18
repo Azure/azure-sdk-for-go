@@ -12,7 +12,28 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetAnalyticsCreate.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetAnalyticsDelete.json
+func ExampleFleetAnalyticsClient_BeginDelete() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armcosmos.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewFleetAnalyticsClient().BeginDelete(ctx, "rg1", "fleet1", "storageAccount", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetAnalyticsCreate.json
 func ExampleFleetAnalyticsClient_Create() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -49,28 +70,7 @@ func ExampleFleetAnalyticsClient_Create() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetAnalyticsDelete.json
-func ExampleFleetAnalyticsClient_BeginDelete() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armcosmos.NewClientFactory("ffffffff-ffff-ffff-ffff-ffffffffffff", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewFleetAnalyticsClient().BeginDelete(ctx, "rg1", "fleet1", "storageAccount", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	_, err = poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetAnalyticsGet.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetAnalyticsGet.json
 func ExampleFleetAnalyticsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -102,7 +102,7 @@ func ExampleFleetAnalyticsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/fleet/CosmosDBFleetAnalyticsList.json
+// Generated from example definition: 2026-09-01-preview/fleet/CosmosDBFleetAnalyticsList.json
 func ExampleFleetAnalyticsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

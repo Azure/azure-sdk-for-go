@@ -19,7 +19,7 @@ import (
 // FleetAnalyticsClient contains the methods for the FleetAnalytics group.
 // Don't use this type directly, use NewFleetAnalyticsClient() instead.
 //
-// Generated from API version 2026-04-01-preview
+// Generated from API version 2026-09-01-preview
 type FleetAnalyticsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -30,6 +30,9 @@ type FleetAnalyticsClient struct {
 //   - credential - used to authorize requests. Usually a credential from azidentity.
 //   - options - Contains optional client configuration. Pass nil to accept the default values.
 func NewFleetAnalyticsClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*FleetAnalyticsClient, error) {
+	if subscriptionID == "" {
+		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
 	cl, err := arm.NewClient(moduleName, moduleVersion, credential, options)
 	if err != nil {
 		return nil, err
@@ -39,76 +42,6 @@ func NewFleetAnalyticsClient(subscriptionID string, credential azcore.TokenCrede
 		internal:       cl,
 	}
 	return client, nil
-}
-
-// Create - Creates an Azure Cosmos DB FleetAnalytics under a fleet.
-// If the operation fails it returns an *azcore.ResponseError type.
-//   - resourceGroupName - The name of the resource group. The name is case insensitive.
-//   - fleetName - Cosmos DB fleet name. Needs to be unique under a subscription.
-//   - fleetAnalyticsName - Cosmos DB fleetAnalytics name.
-//   - body - The parameters to provide for the current FleetAnalytics.
-//   - options - FleetAnalyticsClientCreateOptions contains the optional parameters for the FleetAnalyticsClient.Create method.
-func (client *FleetAnalyticsClient) Create(ctx context.Context, resourceGroupName string, fleetName string, fleetAnalyticsName string, body FleetAnalyticsResource, options *FleetAnalyticsClientCreateOptions) (FleetAnalyticsClientCreateResponse, error) {
-	var err error
-	const operationName = "FleetAnalyticsClient.Create"
-	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
-	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
-	defer func() { endSpan(err) }()
-	req, err := client.createCreateRequest(ctx, resourceGroupName, fleetName, fleetAnalyticsName, body, options)
-	if err != nil {
-		return FleetAnalyticsClientCreateResponse{}, err
-	}
-	httpResp, err := client.internal.Pipeline().Do(req)
-	if err != nil {
-		return FleetAnalyticsClientCreateResponse{}, err
-	}
-	return client.createHandleResponse(httpResp, http.StatusOK, http.StatusCreated)
-}
-
-// createCreateRequest creates the Create request.
-func (client *FleetAnalyticsClient) createCreateRequest(ctx context.Context, resourceGroupName string, fleetName string, fleetAnalyticsName string, body FleetAnalyticsResource, _ *FleetAnalyticsClientCreateOptions) (*policy.Request, error) {
-	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetAnalytics/{fleetAnalyticsName}"
-	if client.subscriptionID == "" {
-		return nil, errors.New("parameter client.subscriptionID cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
-	if resourceGroupName == "" {
-		return nil, errors.New("parameter resourceGroupName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
-	if fleetName == "" {
-		return nil, errors.New("parameter fleetName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{fleetName}", url.PathEscape(fleetName))
-	if fleetAnalyticsName == "" {
-		return nil, errors.New("parameter fleetAnalyticsName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{fleetAnalyticsName}", url.PathEscape(fleetAnalyticsName))
-	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
-	if err != nil {
-		return nil, err
-	}
-	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
-	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
-	req.Raw().Header["Accept"] = []string{"application/json"}
-	req.Raw().Header["Content-Type"] = []string{"application/json"}
-	if err := runtime.MarshalAsJSON(req, body); err != nil {
-		return nil, err
-	}
-	return req, nil
-}
-
-// createHandleResponse handles the Create response.
-func (client *FleetAnalyticsClient) createHandleResponse(resp *http.Response, successCodes ...int) (FleetAnalyticsClientCreateResponse, error) {
-	result := FleetAnalyticsClientCreateResponse{}
-	if !runtime.HasStatusCode(resp, successCodes...) {
-		return result, runtime.NewResponseError(resp)
-	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.FleetAnalyticsResource); err != nil {
-		return FleetAnalyticsClientCreateResponse{}, err
-	}
-	return result, nil
 }
 
 // BeginDelete - Deletes an existing Azure Cosmos DB FleetAnalytics.
@@ -136,7 +69,7 @@ func (client *FleetAnalyticsClient) BeginDelete(ctx context.Context, resourceGro
 	}
 }
 
-// Delete - Deletes an existing Azure Cosmos DB FleetAnalytics.
+// deleteOperation - Deletes an existing Azure Cosmos DB FleetAnalytics.
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *FleetAnalyticsClient) deleteOperation(ctx context.Context, resourceGroupName string, fleetName string, fleetAnalyticsName string, options *FleetAnalyticsClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
@@ -153,16 +86,17 @@ func (client *FleetAnalyticsClient) deleteOperation(ctx context.Context, resourc
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusAccepted, http.StatusNoContent) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// deleteCreateRequest creates the Delete request.
+// deleteCreateRequest creates the delete request.
 func (client *FleetAnalyticsClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, fleetName string, fleetAnalyticsName string, _ *FleetAnalyticsClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetAnalytics/{fleetAnalyticsName}"
 	if client.subscriptionID == "" {
-		return nil, errors.New("parameter client.subscriptionID cannot be empty")
+		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
@@ -182,9 +116,80 @@ func (client *FleetAnalyticsClient) deleteCreateRequest(ctx context.Context, res
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
+}
+
+// Create - Creates an Azure Cosmos DB FleetAnalytics under a fleet.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - resourceGroupName - The name of the resource group. The name is case insensitive.
+//   - fleetName - Cosmos DB fleet name. Needs to be unique under a subscription.
+//   - fleetAnalyticsName - Cosmos DB fleetAnalytics name.
+//   - body - The parameters to provide for the current FleetAnalytics.
+//   - options - FleetAnalyticsClientCreateOptions contains the optional parameters for the FleetAnalyticsClient.Create method.
+func (client *FleetAnalyticsClient) Create(ctx context.Context, resourceGroupName string, fleetName string, fleetAnalyticsName string, body FleetAnalyticsResource, options *FleetAnalyticsClientCreateOptions) (FleetAnalyticsClientCreateResponse, error) {
+	var err error
+	const operationName = "FleetAnalyticsClient.Create"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.createCreateRequest(ctx, resourceGroupName, fleetName, fleetAnalyticsName, body, options)
+	if err != nil {
+		return FleetAnalyticsClientCreateResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return FleetAnalyticsClientCreateResponse{}, err
+	}
+	resp, err := client.createHandleResponse(httpResp, http.StatusOK, http.StatusCreated)
+	return resp, err
+}
+
+// createCreateRequest creates the Create request.
+func (client *FleetAnalyticsClient) createCreateRequest(ctx context.Context, resourceGroupName string, fleetName string, fleetAnalyticsName string, body FleetAnalyticsResource, _ *FleetAnalyticsClientCreateOptions) (*policy.Request, error) {
+	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetAnalytics/{fleetAnalyticsName}"
+	if client.subscriptionID == "" {
+		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
+	if resourceGroupName == "" {
+		return nil, errors.New("parameter resourceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
+	if fleetName == "" {
+		return nil, errors.New("parameter fleetName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{fleetName}", url.PathEscape(fleetName))
+	if fleetAnalyticsName == "" {
+		return nil, errors.New("parameter fleetAnalyticsName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{fleetAnalyticsName}", url.PathEscape(fleetAnalyticsName))
+	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20260901Preview)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	req.Raw().Header["Content-Type"] = []string{"application/json"}
+	if err := runtime.MarshalAsJSON(req, body); err != nil {
+		return nil, err
+	}
+	return req, nil
+}
+
+// createHandleResponse handles the Create response.
+func (client *FleetAnalyticsClient) createHandleResponse(resp *http.Response, successCodes ...int) (FleetAnalyticsClientCreateResponse, error) {
+	result := FleetAnalyticsClientCreateResponse{}
+	if !runtime.HasStatusCode(resp, successCodes...) {
+		return result, runtime.NewResponseError(resp)
+	}
+	if err := runtime.UnmarshalAsJSON(resp, &result.FleetAnalyticsResource); err != nil {
+		return FleetAnalyticsClientCreateResponse{}, err
+	}
+	return result, nil
 }
 
 // Get - Retrieves the properties of an existing Azure Cosmos DB FleetAnalytics under a fleet
@@ -207,14 +212,15 @@ func (client *FleetAnalyticsClient) Get(ctx context.Context, resourceGroupName s
 	if err != nil {
 		return FleetAnalyticsClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
 func (client *FleetAnalyticsClient) getCreateRequest(ctx context.Context, resourceGroupName string, fleetName string, fleetAnalyticsName string, _ *FleetAnalyticsClientGetOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetAnalytics/{fleetAnalyticsName}"
 	if client.subscriptionID == "" {
-		return nil, errors.New("parameter client.subscriptionID cannot be empty")
+		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if resourceGroupName == "" {
@@ -234,7 +240,7 @@ func (client *FleetAnalyticsClient) getCreateRequest(ctx context.Context, resour
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260401Preview)
+	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -289,7 +295,7 @@ func (client *FleetAnalyticsClient) listCreateRequest(ctx context.Context, resou
 	if firstPage {
 		urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DocumentDB/fleets/{fleetName}/fleetAnalytics"
 		if client.subscriptionID == "" {
-			return nil, errors.New("parameter client.subscriptionID cannot be empty")
+			return nil, errors.New("parameter subscriptionID cannot be empty")
 		}
 		urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 		if resourceGroupName == "" {
@@ -309,7 +315,7 @@ func (client *FleetAnalyticsClient) listCreateRequest(ctx context.Context, resou
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260401Preview)
+		reqQP.Set("api-version", version20260901Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

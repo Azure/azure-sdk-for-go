@@ -8,12 +8,12 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/batch/armbatch/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/batch/armbatch/v5"
 	"log"
 )
 
-// Generated from example definition: 2025-06-01/BatchAccountCreate_BYOS.json
-func ExampleAccountClient_BeginCreate_batchAccountCreateByos() {
+// Generated from example definition: 2026-10-01/BatchAccountCreate_BYOS.json
+func ExampleAccountClient_BeginCreate_batchAccountCreateBYOS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -77,7 +77,7 @@ func ExampleAccountClient_BeginCreate_batchAccountCreateByos() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountCreate_Default.json
+// Generated from example definition: 2026-10-01/BatchAccountCreate_Default.json
 func ExampleAccountClient_BeginCreate_batchAccountCreateDefault() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -133,7 +133,7 @@ func ExampleAccountClient_BeginCreate_batchAccountCreateDefault() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountCreate_SystemAssignedIdentity.json
+// Generated from example definition: 2026-10-01/BatchAccountCreate_SystemAssignedIdentity.json
 func ExampleAccountClient_BeginCreate_batchAccountCreateSystemAssignedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -194,7 +194,7 @@ func ExampleAccountClient_BeginCreate_batchAccountCreateSystemAssignedIdentity()
 	// }
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountCreate_UserAssignedIdentity.json
+// Generated from example definition: 2026-10-01/BatchAccountCreate_UserAssignedIdentity.json
 func ExampleAccountClient_BeginCreate_batchAccountCreateUserAssignedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -262,7 +262,7 @@ func ExampleAccountClient_BeginCreate_batchAccountCreateUserAssignedIdentity() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/PrivateBatchAccountCreate.json
+// Generated from example definition: 2026-10-01/PrivateBatchAccountCreate.json
 func ExampleAccountClient_BeginCreate_privateBatchAccountCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -327,7 +327,7 @@ func ExampleAccountClient_BeginCreate_privateBatchAccountCreate() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountDelete.json
+// Generated from example definition: 2026-10-01/BatchAccountDelete.json
 func ExampleAccountClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -353,7 +353,7 @@ func ExampleAccountClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountGet.json
+// Generated from example definition: 2026-10-01/BatchAccountGet.json
 func ExampleAccountClient_Get_batchAccountGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -398,7 +398,7 @@ func ExampleAccountClient_Get_batchAccountGet() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/PrivateBatchAccountGet.json
+// Generated from example definition: 2026-10-01/PrivateBatchAccountGet.json
 func ExampleAccountClient_Get_privateBatchAccountGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -456,7 +456,7 @@ func ExampleAccountClient_Get_privateBatchAccountGet() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/DetectorGet.json
+// Generated from example definition: 2026-10-01/DetectorGet.json
 func ExampleAccountClient_GetDetector() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -486,7 +486,7 @@ func ExampleAccountClient_GetDetector() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountGetKeys.json
+// Generated from example definition: 2026-10-01/BatchAccountGetKeys.json
 func ExampleAccountClient_GetKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -513,61 +513,7 @@ func ExampleAccountClient_GetKeys() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountList.json
-func ExampleAccountClient_NewListPager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armbatch.NewClientFactory("12345678-1234-1234-1234-123456789012", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewAccountClient().NewListPager(nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armbatch.AccountClientListResponse{
-		// 	AccountListResult: armbatch.AccountListResult{
-		// 		Value: []*armbatch.Account{
-		// 			{
-		// 				Name: to.Ptr("sampleacct"),
-		// 				Type: to.Ptr("Microsoft.Batch/batchAccounts"),
-		// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Batch/batchAccounts/sampleacct"),
-		// 				Identity: &armbatch.AccountIdentity{
-		// 					Type: to.Ptr(armbatch.ResourceIdentityTypeNone),
-		// 				},
-		// 				Location: to.Ptr("japaneast"),
-		// 				Properties: &armbatch.AccountProperties{
-		// 					AccountEndpoint: to.Ptr("sampleacct.japaneast.batch.azure.com"),
-		// 					ActiveJobAndJobScheduleQuota: to.Ptr[int32](20),
-		// 					AutoStorage: &armbatch.AutoStorageProperties{
-		// 						LastKeySync: to.Ptr(time.Date(2016, time.March, 10, 23, 48, 38, 987847900, time.UTC)),
-		// 						StorageAccountID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Storage/storageAccounts/samplestorage"),
-		// 					},
-		// 					DedicatedCoreQuota: to.Ptr[int32](20),
-		// 					LowPriorityCoreQuota: to.Ptr[int32](20),
-		// 					PoolAllocationMode: to.Ptr(armbatch.PoolAllocationModeBatchService),
-		// 					PoolQuota: to.Ptr[int32](20),
-		// 					ProvisioningState: to.Ptr(armbatch.ProvisioningStateSucceeded),
-		// 					PublicNetworkAccess: to.Ptr(armbatch.PublicNetworkAccessTypeEnabled),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
-	}
-}
-
-// Generated from example definition: 2025-06-01/BatchAccountListByResourceGroup.json
+// Generated from example definition: 2026-10-01/BatchAccountListByResourceGroup.json
 func ExampleAccountClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -621,7 +567,7 @@ func ExampleAccountClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2025-06-01/DetectorList.json
+// Generated from example definition: 2026-10-01/DetectorList.json
 func ExampleAccountClient_NewListDetectorsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -660,7 +606,7 @@ func ExampleAccountClient_NewListDetectorsPager() {
 	}
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountListOutboundNetworkDependenciesEndpoints.json
+// Generated from example definition: 2026-10-01/BatchAccountListOutboundNetworkDependenciesEndpoints.json
 func ExampleAccountClient_NewListOutboundNetworkDependenciesEndpointsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -783,7 +729,61 @@ func ExampleAccountClient_NewListOutboundNetworkDependenciesEndpointsPager() {
 	}
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountRegenerateKey.json
+// Generated from example definition: 2026-10-01/BatchAccountList.json
+func ExampleAccountClient_NewListPager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armbatch.NewClientFactory("12345678-1234-1234-1234-123456789012", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewAccountClient().NewListPager(nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armbatch.AccountClientListResponse{
+		// 	AccountListResult: armbatch.AccountListResult{
+		// 		Value: []*armbatch.Account{
+		// 			{
+		// 				Name: to.Ptr("sampleacct"),
+		// 				Type: to.Ptr("Microsoft.Batch/batchAccounts"),
+		// 				ID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Batch/batchAccounts/sampleacct"),
+		// 				Identity: &armbatch.AccountIdentity{
+		// 					Type: to.Ptr(armbatch.ResourceIdentityTypeNone),
+		// 				},
+		// 				Location: to.Ptr("japaneast"),
+		// 				Properties: &armbatch.AccountProperties{
+		// 					AccountEndpoint: to.Ptr("sampleacct.japaneast.batch.azure.com"),
+		// 					ActiveJobAndJobScheduleQuota: to.Ptr[int32](20),
+		// 					AutoStorage: &armbatch.AutoStorageProperties{
+		// 						LastKeySync: to.Ptr(time.Date(2016, time.March, 10, 23, 48, 38, 987847900, time.UTC)),
+		// 						StorageAccountID: to.Ptr("/subscriptions/12345678-1234-1234-1234-123456789012/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.Storage/storageAccounts/samplestorage"),
+		// 					},
+		// 					DedicatedCoreQuota: to.Ptr[int32](20),
+		// 					LowPriorityCoreQuota: to.Ptr[int32](20),
+		// 					PoolAllocationMode: to.Ptr(armbatch.PoolAllocationModeBatchService),
+		// 					PoolQuota: to.Ptr[int32](20),
+		// 					ProvisioningState: to.Ptr(armbatch.ProvisioningStateSucceeded),
+		// 					PublicNetworkAccess: to.Ptr(armbatch.PublicNetworkAccessTypeEnabled),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
+}
+
+// Generated from example definition: 2026-10-01/BatchAccountRegenerateKey.json
 func ExampleAccountClient_RegenerateKey() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -812,7 +812,7 @@ func ExampleAccountClient_RegenerateKey() {
 	// }
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountSynchronizeAutoStorageKeys.json
+// Generated from example definition: 2026-10-01/BatchAccountSynchronizeAutoStorageKeys.json
 func ExampleAccountClient_SynchronizeAutoStorageKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -829,7 +829,7 @@ func ExampleAccountClient_SynchronizeAutoStorageKeys() {
 	}
 }
 
-// Generated from example definition: 2025-06-01/BatchAccountUpdate.json
+// Generated from example definition: 2026-10-01/BatchAccountUpdate.json
 func ExampleAccountClient_Update() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

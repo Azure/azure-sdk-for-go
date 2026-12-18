@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGraphResourceCreateUpdate.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGraphResourceCreateUpdate.json
 func ExampleGraphResourcesClient_BeginCreateUpdateGraph() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -60,7 +60,7 @@ func ExampleGraphResourcesClient_BeginCreateUpdateGraph() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGraphResourceDelete.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGraphResourceDelete.json
 func ExampleGraphResourcesClient_BeginDeleteGraphResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -86,7 +86,7 @@ func ExampleGraphResourcesClient_BeginDeleteGraphResource() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGraphResourceGet.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGraphResourceGet.json
 func ExampleGraphResourcesClient_GetGraph() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -121,7 +121,7 @@ func ExampleGraphResourcesClient_GetGraph() {
 	// }
 }
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBGraphResourceList.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBGraphResourceList.json
 func ExampleGraphResourcesClient_NewListGraphsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

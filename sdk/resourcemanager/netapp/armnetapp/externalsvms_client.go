@@ -19,7 +19,7 @@ import (
 // ExternalSVMsClient contains the methods for the ExternalSVMs group.
 // Don't use this type directly, use NewExternalSVMsClient() instead.
 //
-// Generated from API version 2026-08-15-preview
+// Generated from API version 2026-10-15-preview
 type ExternalSVMsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -86,7 +86,8 @@ func (client *ExternalSVMsClient) createOrUpdate(ctx context.Context, resourceGr
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusCreated) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
@@ -115,7 +116,7 @@ func (client *ExternalSVMsClient) createOrUpdateCreateRequest(ctx context.Contex
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260815Preview)
+	reqQP.Set("api-version", version20261015Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -166,7 +167,8 @@ func (client *ExternalSVMsClient) deleteOperation(ctx context.Context, resourceG
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusAccepted, http.StatusNoContent) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
@@ -195,7 +197,7 @@ func (client *ExternalSVMsClient) deleteCreateRequest(ctx context.Context, resou
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260815Preview)
+	reqQP.Set("api-version", version20261015Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -208,7 +210,7 @@ func (client *ExternalSVMsClient) deleteCreateRequest(ctx context.Context, resou
 //   - properties - The resource properties to be updated.
 //   - options - ExternalSVMsClientBeginUpdateOptions contains the optional parameters for the ExternalSVMsClient.BeginUpdate
 //     method.
-func (client *ExternalSVMsClient) BeginUpdate(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSvmTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions) (*runtime.Poller[ExternalSVMsClientUpdateResponse], error) {
+func (client *ExternalSVMsClient) BeginUpdate(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSVMTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions) (*runtime.Poller[ExternalSVMsClientUpdateResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.update(ctx, resourceGroupName, externalClusterName, externalSvmName, properties, options)
 		if err != nil {
@@ -227,7 +229,7 @@ func (client *ExternalSVMsClient) BeginUpdate(ctx context.Context, resourceGroup
 
 // update - Patch the specified External SVM
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *ExternalSVMsClient) update(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSvmTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions) (*http.Response, error) {
+func (client *ExternalSVMsClient) update(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSVMTagsUpdate, options *ExternalSVMsClientBeginUpdateOptions) (*http.Response, error) {
 	var err error
 	const operationName = "ExternalSVMsClient.BeginUpdate"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
@@ -242,13 +244,14 @@ func (client *ExternalSVMsClient) update(ctx context.Context, resourceGroupName 
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
 // updateCreateRequest creates the update request.
-func (client *ExternalSVMsClient) updateCreateRequest(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSvmTagsUpdate, _ *ExternalSVMsClientBeginUpdateOptions) (*policy.Request, error) {
+func (client *ExternalSVMsClient) updateCreateRequest(ctx context.Context, resourceGroupName string, externalClusterName string, externalSvmName string, properties ExternalSVMTagsUpdate, _ *ExternalSVMsClientBeginUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.NetApp/externalClusters/{externalClusterName}/externalSvms/{externalSvmName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -271,7 +274,7 @@ func (client *ExternalSVMsClient) updateCreateRequest(ctx context.Context, resou
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260815Preview)
+	reqQP.Set("api-version", version20261015Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -301,7 +304,8 @@ func (client *ExternalSVMsClient) Get(ctx context.Context, resourceGroupName str
 	if err != nil {
 		return ExternalSVMsClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -328,7 +332,7 @@ func (client *ExternalSVMsClient) getCreateRequest(ctx context.Context, resource
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260815Preview)
+	reqQP.Set("api-version", version20261015Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -404,7 +408,7 @@ func (client *ExternalSVMsClient) listByParentCreateRequest(ctx context.Context,
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260815Preview)
+		reqQP.Set("api-version", version20261015Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -417,7 +421,7 @@ func (client *ExternalSVMsClient) listByParentHandleResponse(resp *http.Response
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.ExternalSvmListResult); err != nil {
+	if err := runtime.UnmarshalAsJSON(resp, &result.ExternalSVMListResult); err != nil {
 		return ExternalSVMsClientListByParentResponse{}, err
 	}
 	return result, nil

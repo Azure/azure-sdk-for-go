@@ -14,10 +14,17 @@ func unmarshalJobParameterBaseClassification(rawMsg json.RawMessage) (JobParamet
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b JobParameterBaseClassification
 	switch m["jobType"] {
 	case string(JobTypeDeploy):
 		b = &DeployJobParameter{}
+	case string(JobTypePublish):
+		b = &PublishJobParameter{}
+	case string(JobTypeUninstall):
+		b = &UninstallJobParameter{}
 	default:
 		b = &JobParameterBase{}
 	}
@@ -35,10 +42,17 @@ func unmarshalJobStepStatisticsBaseClassification(rawMsg json.RawMessage) (JobSt
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b JobStepStatisticsBaseClassification
 	switch m["statisticsType"] {
 	case string(JobTypeDeploy):
 		b = &DeployJobStepStatistics{}
+	case string(JobTypePublish):
+		b = &PublishJobStepStatistics{}
+	case string(JobTypeUninstall):
+		b = &UninstallJobStepStatistics{}
 	default:
 		b = &JobStepStatisticsBase{}
 	}

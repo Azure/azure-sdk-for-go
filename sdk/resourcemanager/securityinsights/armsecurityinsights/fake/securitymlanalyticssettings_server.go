@@ -60,7 +60,7 @@ func (s *SecurityMLAnalyticsSettingsServerTransport) Do(req *http.Request) (*htt
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return s.dispatchToMethodFake(req, method)
@@ -71,8 +71,8 @@ func (s *SecurityMLAnalyticsSettingsServerTransport) dispatchToMethodFake(req *h
 	go func() {
 		var intercepted bool
 		var res result
-		if securityMlAnalyticsSettingsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = securityMlAnalyticsSettingsServerTransportInterceptor.Do(req)
+		if securityMLAnalyticsSettingsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = securityMLAnalyticsSettingsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -261,7 +261,7 @@ func (s *SecurityMLAnalyticsSettingsServerTransport) dispatchNewListPager(req *h
 }
 
 // set this to conditionally intercept incoming requests to SecurityMLAnalyticsSettingsServerTransport
-var securityMlAnalyticsSettingsServerTransportInterceptor interface {
+var securityMLAnalyticsSettingsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

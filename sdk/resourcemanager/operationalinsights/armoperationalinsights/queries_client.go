@@ -20,7 +20,7 @@ import (
 // QueriesClient contains the methods for the Queries group.
 // Don't use this type directly, use NewQueriesClient() instead.
 //
-// Generated from API version 2025-07-01
+// Generated from API version 2026-03-01
 type QueriesClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -66,7 +66,8 @@ func (client *QueriesClient) Delete(ctx context.Context, resourceGroupName strin
 		return QueriesClientDeleteResponse{}, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusNoContent) {
-		return QueriesClientDeleteResponse{}, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return QueriesClientDeleteResponse{}, err
 	}
 	return QueriesClientDeleteResponse{}, nil
 }
@@ -95,7 +96,7 @@ func (client *QueriesClient) deleteCreateRequest(ctx context.Context, resourceGr
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250701)
+	reqQP.Set("api-version", version20260301)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -120,7 +121,8 @@ func (client *QueriesClient) Get(ctx context.Context, resourceGroupName string, 
 	if err != nil {
 		return QueriesClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -147,7 +149,7 @@ func (client *QueriesClient) getCreateRequest(ctx context.Context, resourceGroup
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250701)
+	reqQP.Set("api-version", version20260301)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -228,7 +230,7 @@ func (client *QueriesClient) listCreateRequest(ctx context.Context, resourceGrou
 		if options != nil && options.Top != nil {
 			reqQP.Set("$top", strconv.FormatInt(*options.Top, 10))
 		}
-		reqQP.Set("api-version", version20250701)
+		reqQP.Set("api-version", version20260301)
 		if options != nil && options.IncludeBody != nil {
 			reqQP.Set("includeBody", strconv.FormatBool(*options.IncludeBody))
 		}
@@ -246,76 +248,6 @@ func (client *QueriesClient) listHandleResponse(resp *http.Response, successCode
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.LogAnalyticsQueryPackQueryListResult); err != nil {
 		return QueriesClientListResponse{}, err
-	}
-	return result, nil
-}
-
-// Put - Adds or Updates a specific Query within a Log Analytics QueryPack.
-// If the operation fails it returns an *azcore.ResponseError type.
-//   - resourceGroupName - The name of the resource group. The name is case insensitive.
-//   - queryPackName - The name of the Log Analytics QueryPack resource.
-//   - id - The id of a specific query defined in the Log Analytics QueryPack
-//   - queryPayload - Properties that need to be specified to create a new query and add it to a Log Analytics QueryPack.
-//   - options - QueriesClientPutOptions contains the optional parameters for the QueriesClient.Put method.
-func (client *QueriesClient) Put(ctx context.Context, resourceGroupName string, queryPackName string, id string, queryPayload LogAnalyticsQueryPackQuery, options *QueriesClientPutOptions) (QueriesClientPutResponse, error) {
-	var err error
-	const operationName = "QueriesClient.Put"
-	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
-	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
-	defer func() { endSpan(err) }()
-	req, err := client.putCreateRequest(ctx, resourceGroupName, queryPackName, id, queryPayload, options)
-	if err != nil {
-		return QueriesClientPutResponse{}, err
-	}
-	httpResp, err := client.internal.Pipeline().Do(req)
-	if err != nil {
-		return QueriesClientPutResponse{}, err
-	}
-	return client.putHandleResponse(httpResp, http.StatusOK)
-}
-
-// putCreateRequest creates the Put request.
-func (client *QueriesClient) putCreateRequest(ctx context.Context, resourceGroupName string, queryPackName string, id string, queryPayload LogAnalyticsQueryPackQuery, _ *QueriesClientPutOptions) (*policy.Request, error) {
-	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks/{queryPackName}/queries/{id}"
-	if client.subscriptionID == "" {
-		return nil, errors.New("parameter subscriptionID cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
-	if resourceGroupName == "" {
-		return nil, errors.New("parameter resourceGroupName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
-	if queryPackName == "" {
-		return nil, errors.New("parameter queryPackName cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{queryPackName}", url.PathEscape(queryPackName))
-	if id == "" {
-		return nil, errors.New("parameter id cannot be empty")
-	}
-	urlPath = strings.ReplaceAll(urlPath, "{id}", url.PathEscape(id))
-	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
-	if err != nil {
-		return nil, err
-	}
-	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250701)
-	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
-	req.Raw().Header["Accept"] = []string{"application/json"}
-	req.Raw().Header["Content-Type"] = []string{"application/json"}
-	if err := runtime.MarshalAsJSON(req, queryPayload); err != nil {
-		return nil, err
-	}
-	return req, nil
-}
-
-// putHandleResponse handles the Put response.
-func (client *QueriesClient) putHandleResponse(resp *http.Response, successCodes ...int) (QueriesClientPutResponse, error) {
-	result := QueriesClientPutResponse{}
-	if !runtime.HasStatusCode(resp, successCodes...) {
-		return result, runtime.NewResponseError(resp)
-	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.LogAnalyticsQueryPackQuery); err != nil {
-		return QueriesClientPutResponse{}, err
 	}
 	return result, nil
 }
@@ -384,7 +316,7 @@ func (client *QueriesClient) searchCreateRequest(ctx context.Context, resourceGr
 		if options != nil && options.Top != nil {
 			reqQP.Set("$top", strconv.FormatInt(*options.Top, 10))
 		}
-		reqQP.Set("api-version", version20250701)
+		reqQP.Set("api-version", version20260301)
 		if options != nil && options.IncludeBody != nil {
 			reqQP.Set("includeBody", strconv.FormatBool(*options.IncludeBody))
 		}
@@ -410,6 +342,77 @@ func (client *QueriesClient) searchHandleResponse(resp *http.Response, successCo
 	return result, nil
 }
 
+// Put - Adds or Updates a specific Query within a Log Analytics QueryPack.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - resourceGroupName - The name of the resource group. The name is case insensitive.
+//   - queryPackName - The name of the Log Analytics QueryPack resource.
+//   - id - The id of a specific query defined in the Log Analytics QueryPack
+//   - queryPayload - Properties that need to be specified to create a new query and add it to a Log Analytics QueryPack.
+//   - options - QueriesClientPutOptions contains the optional parameters for the QueriesClient.Put method.
+func (client *QueriesClient) Put(ctx context.Context, resourceGroupName string, queryPackName string, id string, queryPayload LogAnalyticsQueryPackQuery, options *QueriesClientPutOptions) (QueriesClientPutResponse, error) {
+	var err error
+	const operationName = "QueriesClient.Put"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.putCreateRequest(ctx, resourceGroupName, queryPackName, id, queryPayload, options)
+	if err != nil {
+		return QueriesClientPutResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return QueriesClientPutResponse{}, err
+	}
+	resp, err := client.putHandleResponse(httpResp, http.StatusOK)
+	return resp, err
+}
+
+// putCreateRequest creates the Put request.
+func (client *QueriesClient) putCreateRequest(ctx context.Context, resourceGroupName string, queryPackName string, id string, queryPayload LogAnalyticsQueryPackQuery, _ *QueriesClientPutOptions) (*policy.Request, error) {
+	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/queryPacks/{queryPackName}/queries/{id}"
+	if client.subscriptionID == "" {
+		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
+	if resourceGroupName == "" {
+		return nil, errors.New("parameter resourceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
+	if queryPackName == "" {
+		return nil, errors.New("parameter queryPackName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{queryPackName}", url.PathEscape(queryPackName))
+	if id == "" {
+		return nil, errors.New("parameter id cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{id}", url.PathEscape(id))
+	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20260301)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	req.Raw().Header["Content-Type"] = []string{"application/json"}
+	if err := runtime.MarshalAsJSON(req, queryPayload); err != nil {
+		return nil, err
+	}
+	return req, nil
+}
+
+// putHandleResponse handles the Put response.
+func (client *QueriesClient) putHandleResponse(resp *http.Response, successCodes ...int) (QueriesClientPutResponse, error) {
+	result := QueriesClientPutResponse{}
+	if !runtime.HasStatusCode(resp, successCodes...) {
+		return result, runtime.NewResponseError(resp)
+	}
+	if err := runtime.UnmarshalAsJSON(resp, &result.LogAnalyticsQueryPackQuery); err != nil {
+		return QueriesClientPutResponse{}, err
+	}
+	return result, nil
+}
+
 // Update - Adds or Updates a specific Query within a Log Analytics QueryPack.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
@@ -431,7 +434,8 @@ func (client *QueriesClient) Update(ctx context.Context, resourceGroupName strin
 	if err != nil {
 		return QueriesClientUpdateResponse{}, err
 	}
-	return client.updateHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.updateHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // updateCreateRequest creates the Update request.
@@ -458,7 +462,7 @@ func (client *QueriesClient) updateCreateRequest(ctx context.Context, resourceGr
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250701)
+	reqQP.Set("api-version", version20260301)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

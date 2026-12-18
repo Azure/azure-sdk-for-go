@@ -19,7 +19,7 @@ import (
 // DatabaseRecommendedActionsClient contains the methods for the DatabaseRecommendedActions group.
 // Don't use this type directly, use NewDatabaseRecommendedActionsClient() instead.
 //
-// Generated from API version 2026-08-01-preview
+// Generated from API version 2026-11-01-preview
 type DatabaseRecommendedActionsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -67,7 +67,8 @@ func (client *DatabaseRecommendedActionsClient) Get(ctx context.Context, resourc
 	if err != nil {
 		return DatabaseRecommendedActionsClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -102,7 +103,7 @@ func (client *DatabaseRecommendedActionsClient) getCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260801Preview)
+	reqQP.Set("api-version", version20261101Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -142,7 +143,8 @@ func (client *DatabaseRecommendedActionsClient) ListByDatabaseAdvisor(ctx contex
 	if err != nil {
 		return DatabaseRecommendedActionsClientListByDatabaseAdvisorResponse{}, err
 	}
-	return client.listByDatabaseAdvisorHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.listByDatabaseAdvisorHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // listByDatabaseAdvisorCreateRequest creates the ListByDatabaseAdvisor request.
@@ -173,7 +175,7 @@ func (client *DatabaseRecommendedActionsClient) listByDatabaseAdvisorCreateReque
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260801Preview)
+	reqQP.Set("api-version", version20261101Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -215,7 +217,8 @@ func (client *DatabaseRecommendedActionsClient) Update(ctx context.Context, reso
 	if err != nil {
 		return DatabaseRecommendedActionsClientUpdateResponse{}, err
 	}
-	return client.updateHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.updateHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // updateCreateRequest creates the Update request.
@@ -250,7 +253,7 @@ func (client *DatabaseRecommendedActionsClient) updateCreateRequest(ctx context.
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260801Preview)
+	reqQP.Set("api-version", version20261101Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

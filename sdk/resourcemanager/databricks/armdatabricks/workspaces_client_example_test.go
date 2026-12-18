@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-01-01/DisableEncryption.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_revertCustomerManagedKeyCmkEncryptionToMicrosoftManagedKeysEncryptionOnAWorkspace() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_revertCustomerManagedKeyCMKEncryptionToMicrosoftManagedKeysEncryptionOnAWorkspace() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -119,7 +119,7 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate_revertCustomerManagedKeyCmkEncr
 }
 
 // Generated from example definition: 2026-01-01/EnableEncryption.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_enableCustomerManagedKeyCmkEncryptionOnAWorkspaceWhichIsPreparedForEncryption() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_enableCustomerManagedKeyCMKEncryptionOnAWorkspaceWhichIsPreparedForEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -234,7 +234,7 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate_enableCustomerManagedKeyCmkEncr
 }
 
 // Generated from example definition: 2026-01-01/PrepareEncryption.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWhichIsReadyForCustomerManagedKeyCmkEncryption() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWhichIsReadyForCustomerManagedKeyCMKEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -684,7 +684,7 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate_createOrUpdateAWorkspaceWithEnh
 }
 
 // Generated from example definition: 2026-01-01/WorkspaceManagedDiskEncryptionCreate.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWithCustomerManagedKeyCmkEncryptionForManagedDisks() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWithCustomerManagedKeyCMKEncryptionForManagedDisks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -785,7 +785,7 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWithCustomerMan
 }
 
 // Generated from example definition: 2026-01-01/WorkspaceManagedDiskEncryptionUpdate.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_updateAWorkspaceWithCustomerManagedKeyCmkEncryptionForManagedDisks() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_updateAWorkspaceWithCustomerManagedKeyCMKEncryptionForManagedDisks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -941,6 +941,73 @@ func ExampleWorkspacesClient_BeginDelete_deleteAWorkspaceWithForceDeletionParame
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armdatabricks.WorkspacesClientDeleteResponse{
+	// }
+}
+
+// Generated from example definition: 2026-01-01/WorkspaceUpdate.json
+func ExampleWorkspacesClient_BeginUpdate() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armdatabricks.NewClientFactory("11111111-1111-1111-1111-111111111111", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewWorkspacesClient().BeginUpdate(ctx, "rg", "myWorkspace", armdatabricks.WorkspaceUpdate{
+		Tags: map[string]*string{
+			"mytag1": to.Ptr("myvalue1"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armdatabricks.WorkspacesClientUpdateResponse{
+	// 	Workspace: armdatabricks.Workspace{
+	// 		Type: to.Ptr("Microsoft.Databricks/workspaces"),
+	// 		ID: to.Ptr("/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg/providers/Microsoft.Databricks/workspaces/myWorkspace"),
+	// 		Location: to.Ptr("East US 2"),
+	// 		Properties: &armdatabricks.WorkspaceProperties{
+	// 			Authorizations: []*armdatabricks.WorkspaceProviderAuthorization{
+	// 				{
+	// 					PrincipalID: to.Ptr("00000000-0000-0000-0000-000000000000"),
+	// 					RoleDefinitionID: to.Ptr("11111111-1111-1111-1111-111111111111"),
+	// 				},
+	// 			},
+	// 			ComputeMode: to.Ptr(armdatabricks.ComputeModeHybrid),
+	// 			CreatedBy: &armdatabricks.CreatedBy{
+	// 				ApplicationID: to.Ptr("44444444-4444-4444-4444-444444444444"),
+	// 				Oid: to.Ptr("22222222-2222-2222-2222-222222222222"),
+	// 				Puid: to.Ptr("33333333"),
+	// 			},
+	// 			CreatedDateTime: to.Ptr(time.Date(2020, time.February, 20, 0, 10, 29, 285843900, time.UTC)),
+	// 			IsUcEnabled: to.Ptr(true),
+	// 			ManagedResourceGroupID: to.Ptr("/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/myManagedRG"),
+	// 			ProvisioningState: to.Ptr(armdatabricks.ProvisioningStateSucceeded),
+	// 			UIDefinitionURI: to.Ptr("https://path/to/workspaceCreateUiDefinition.json"),
+	// 			UpdatedBy: &armdatabricks.CreatedBy{
+	// 				ApplicationID: to.Ptr("44444444-4444-4444-4444-444444444444"),
+	// 				Oid: to.Ptr("22222222-2222-2222-2222-222222222222"),
+	// 				Puid: to.Ptr("33333333"),
+	// 			},
+	// 			WorkspaceID: to.Ptr("6666666666666666"),
+	// 			WorkspaceURL: to.Ptr("adb-6666666666666666.19.azuredatabricks.net"),
+	// 		},
+	// 		SKU: &armdatabricks.SKU{
+	// 			Name: to.Ptr("premium"),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"mytag1": to.Ptr("myvalue1"),
+	// 		},
+	// 	},
 	// }
 }
 
@@ -1164,7 +1231,7 @@ func ExampleWorkspacesClient_Get_getAWorkspaceWithCustomParameters() {
 }
 
 // Generated from example definition: 2026-01-01/WorkspaceManagedDiskEncryptionGet.json
-func ExampleWorkspacesClient_Get_getAWorkspaceWithCustomerManagedKeyCmkEncryptionForManagedDisks() {
+func ExampleWorkspacesClient_Get_getAWorkspaceWithCustomerManagedKeyCMKEncryptionForManagedDisks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1438,71 +1505,4 @@ func ExampleWorkspacesClient_NewListBySubscriptionPager() {
 		// 	},
 		// }
 	}
-}
-
-// Generated from example definition: 2026-01-01/WorkspaceUpdate.json
-func ExampleWorkspacesClient_BeginUpdate() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armdatabricks.NewClientFactory("11111111-1111-1111-1111-111111111111", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	poller, err := clientFactory.NewWorkspacesClient().BeginUpdate(ctx, "rg", "myWorkspace", armdatabricks.WorkspaceUpdate{
-		Tags: map[string]*string{
-			"mytag1": to.Ptr("myvalue1"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	res, err := poller.PollUntilDone(ctx, nil)
-	if err != nil {
-		log.Fatalf("failed to poll the result: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armdatabricks.WorkspacesClientUpdateResponse{
-	// 	Workspace: armdatabricks.Workspace{
-	// 		Type: to.Ptr("Microsoft.Databricks/workspaces"),
-	// 		ID: to.Ptr("/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg/providers/Microsoft.Databricks/workspaces/myWorkspace"),
-	// 		Location: to.Ptr("East US 2"),
-	// 		Properties: &armdatabricks.WorkspaceProperties{
-	// 			Authorizations: []*armdatabricks.WorkspaceProviderAuthorization{
-	// 				{
-	// 					PrincipalID: to.Ptr("00000000-0000-0000-0000-000000000000"),
-	// 					RoleDefinitionID: to.Ptr("11111111-1111-1111-1111-111111111111"),
-	// 				},
-	// 			},
-	// 			ComputeMode: to.Ptr(armdatabricks.ComputeModeHybrid),
-	// 			CreatedBy: &armdatabricks.CreatedBy{
-	// 				ApplicationID: to.Ptr("44444444-4444-4444-4444-444444444444"),
-	// 				Oid: to.Ptr("22222222-2222-2222-2222-222222222222"),
-	// 				Puid: to.Ptr("33333333"),
-	// 			},
-	// 			CreatedDateTime: to.Ptr(time.Date(2020, time.February, 20, 0, 10, 29, 285843900, time.UTC)),
-	// 			IsUcEnabled: to.Ptr(true),
-	// 			ManagedResourceGroupID: to.Ptr("/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/myManagedRG"),
-	// 			ProvisioningState: to.Ptr(armdatabricks.ProvisioningStateSucceeded),
-	// 			UIDefinitionURI: to.Ptr("https://path/to/workspaceCreateUiDefinition.json"),
-	// 			UpdatedBy: &armdatabricks.CreatedBy{
-	// 				ApplicationID: to.Ptr("44444444-4444-4444-4444-444444444444"),
-	// 				Oid: to.Ptr("22222222-2222-2222-2222-222222222222"),
-	// 				Puid: to.Ptr("33333333"),
-	// 			},
-	// 			WorkspaceID: to.Ptr("6666666666666666"),
-	// 			WorkspaceURL: to.Ptr("adb-6666666666666666.19.azuredatabricks.net"),
-	// 		},
-	// 		SKU: &armdatabricks.SKU{
-	// 			Name: to.Ptr("premium"),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 			"mytag1": to.Ptr("myvalue1"),
-	// 		},
-	// 	},
-	// }
 }

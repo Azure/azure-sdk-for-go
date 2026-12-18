@@ -20,7 +20,7 @@ import (
 // PrivateLinkResourceClient contains the methods for the PrivateLinkResource group.
 // Don't use this type directly, use NewPrivateLinkResourceClient() instead.
 //
-// Generated from API version 2025-06-01
+// Generated from API version 2026-10-01
 type PrivateLinkResourceClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -67,7 +67,8 @@ func (client *PrivateLinkResourceClient) Get(ctx context.Context, resourceGroupN
 	if err != nil {
 		return PrivateLinkResourceClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -94,7 +95,7 @@ func (client *PrivateLinkResourceClient) getCreateRequest(ctx context.Context, r
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20261001)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -172,7 +173,7 @@ func (client *PrivateLinkResourceClient) listByBatchAccountCreateRequest(ctx con
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20250601)
+		reqQP.Set("api-version", version20261001)
 		if options != nil && options.Maxresults != nil {
 			reqQP.Set("maxresults", strconv.FormatInt(int64(*options.Maxresults), 10))
 		}

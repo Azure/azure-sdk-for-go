@@ -6,6 +6,7 @@ package aztables
 import (
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"testing"
 	"time"
@@ -261,4 +262,37 @@ func TestSASCosmosClientReadOnly(t *testing.T) {
 	}
 
 	require.Equal(t, 4, count)
+}
+
+func TestGetTableSASURLPath(t *testing.T) {
+	cred, err := NewSharedKeyCredential("fakeaccount", "ZmFrZS1rZXk=")
+	require.NoError(t, err)
+
+	start := time.Date(2026, 11, 7, 0, 0, 0, 0, time.UTC)
+	expiry := start.Add(time.Hour)
+
+	for _, serviceURL := range []string{
+		"https://fakeaccount.table.core.windows.net",
+		"https://fakeaccount.table.core.windows.net/",
+	} {
+		t.Run(serviceURL, func(t *testing.T) {
+			serviceClient, err := NewServiceClientWithSharedKey(serviceURL, cred, nil)
+			require.NoError(t, err)
+			fromService, err := serviceClient.NewClient("faketable").GetTableSASURL(SASPermissions{Read: true}, start, expiry)
+			require.NoError(t, err)
+
+			client, err := NewClientWithSharedKey("https://fakeaccount.table.core.windows.net/faketable", cred, nil)
+			require.NoError(t, err)
+			fromClient, err := client.GetTableSASURL(SASPermissions{Read: true}, start, expiry)
+			require.NoError(t, err)
+
+			for _, sasURL := range []string{fromService, fromClient} {
+				u, err := url.Parse(sasURL)
+				require.NoError(t, err)
+				require.Equal(t, "fakeaccount.table.core.windows.net", u.Host)
+				require.Equal(t, "/faketable", u.Path)
+				require.Equal(t, "faketable", u.Query().Get("tn"))
+			}
+		})
+	}
 }

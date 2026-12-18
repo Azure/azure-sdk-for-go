@@ -8,14 +8,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/http"
-	"regexp"
-	"slices"
-
 	azfake "github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/hybridconnectivity/armhybridconnectivity"
+	"net/http"
+	"regexp"
+	"slices"
 )
 
 // GenerateGCPTemplateServer is a fake server for instances of the armhybridconnectivity.GenerateGCPTemplateClient type.
@@ -43,7 +42,7 @@ func (g *GenerateGCPTemplateServerTransport) Do(req *http.Request) (*http.Respon
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
-		return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
+		return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}
 	}
 
 	return g.dispatchToMethodFake(req, method)
@@ -54,8 +53,8 @@ func (g *GenerateGCPTemplateServerTransport) dispatchToMethodFake(req *http.Requ
 	go func() {
 		var intercepted bool
 		var res result
-		if generateGcpTemplateServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = generateGcpTemplateServerTransportInterceptor.Do(req)
+		if generateGCPTemplateServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = generateGCPTemplateServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -107,7 +106,7 @@ func (g *GenerateGCPTemplateServerTransport) dispatchPost(req *http.Request) (*h
 }
 
 // set this to conditionally intercept incoming requests to GenerateGCPTemplateServerTransport
-var generateGcpTemplateServerTransportInterceptor interface {
+var generateGCPTemplateServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

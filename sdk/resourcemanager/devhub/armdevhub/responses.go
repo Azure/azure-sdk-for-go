@@ -152,7 +152,7 @@ type WorkflowClientCreateOrUpdateResponse struct {
 // WorkflowClientDeleteResponse contains the response from method WorkflowClient.Delete.
 type WorkflowClientDeleteResponse struct {
 	// delete response if content must be provided on delete operation
-	DeleteWorkflowResponse
+	DeleteWorkflowResponse *DeleteWorkflowResponse
 }
 
 // WorkflowClientGetResponse contains the response from method WorkflowClient.Get.

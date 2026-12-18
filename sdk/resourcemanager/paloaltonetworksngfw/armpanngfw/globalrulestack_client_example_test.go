@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_commit_MaximumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_commit_MaximumSet_Gen.json
 func ExampleGlobalRulestackClient_BeginCommit_globalRulestackCommitMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -33,7 +33,7 @@ func ExampleGlobalRulestackClient_BeginCommit_globalRulestackCommitMaximumSetGen
 	}
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_commit_MinimumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_commit_MinimumSet_Gen.json
 func ExampleGlobalRulestackClient_BeginCommit_globalRulestackCommitMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -54,7 +54,7 @@ func ExampleGlobalRulestackClient_BeginCommit_globalRulestackCommitMinimumSetGen
 	}
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleGlobalRulestackClient_BeginCreateOrUpdate_globalRulestackCreateOrUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -160,7 +160,7 @@ func ExampleGlobalRulestackClient_BeginCreateOrUpdate_globalRulestackCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_CreateOrUpdate_MinimumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_CreateOrUpdate_MinimumSet_Gen.json
 func ExampleGlobalRulestackClient_BeginCreateOrUpdate_globalRulestackCreateOrUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -195,7 +195,7 @@ func ExampleGlobalRulestackClient_BeginCreateOrUpdate_globalRulestackCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_Delete_MaximumSet_Gen.json
 func ExampleGlobalRulestackClient_BeginDelete_globalRulestackDeleteMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -221,7 +221,7 @@ func ExampleGlobalRulestackClient_BeginDelete_globalRulestackDeleteMaximumSetGen
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_Delete_MinimumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_Delete_MinimumSet_Gen.json
 func ExampleGlobalRulestackClient_BeginDelete_globalRulestackDeleteMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -247,7 +247,7 @@ func ExampleGlobalRulestackClient_BeginDelete_globalRulestackDeleteMinimumSetGen
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_Get_MaximumSet_Gen.json
 func ExampleGlobalRulestackClient_Get_globalRulestackGetMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -316,7 +316,7 @@ func ExampleGlobalRulestackClient_Get_globalRulestackGetMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_Get_MinimumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_Get_MinimumSet_Gen.json
 func ExampleGlobalRulestackClient_Get_globalRulestackGetMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -344,7 +344,7 @@ func ExampleGlobalRulestackClient_Get_globalRulestackGetMinimumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_getChangeLog_MaximumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_getChangeLog_MaximumSet_Gen.json
 func ExampleGlobalRulestackClient_GetChangeLog_globalRulestackGetChangeLogMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -373,7 +373,7 @@ func ExampleGlobalRulestackClient_GetChangeLog_globalRulestackGetChangeLogMaximu
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_getChangeLog_MinimumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_getChangeLog_MinimumSet_Gen.json
 func ExampleGlobalRulestackClient_GetChangeLog_globalRulestackGetChangeLogMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -400,7 +400,380 @@ func ExampleGlobalRulestackClient_GetChangeLog_globalRulestackGetChangeLogMinimu
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listAdvancedSecurityObjects_MaximumSet_Gen.json
+func ExampleGlobalRulestackClient_ListAdvancedSecurityObjects_globalRulestackListAdvancedSecurityObjectsMaximumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListAdvancedSecurityObjects(ctx, "praval", armpanngfw.AdvSecurityObjectTypeEnum("globalRulestacks"), &armpanngfw.GlobalRulestackClientListAdvancedSecurityObjectsOptions{
+		Skip: to.Ptr("a6a321"),
+		Top:  to.Ptr[int32](20)})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListAdvancedSecurityObjectsResponse{
+	// 	AdvSecurityObjectListResponse: armpanngfw.AdvSecurityObjectListResponse{
+	// 		NextLink: to.Ptr("a5324fa34"),
+	// 		Value: &armpanngfw.AdvSecurityObjectModel{
+	// 			Type: to.Ptr("globalRulestacks"),
+	// 			Entry: []*armpanngfw.NameDescriptionObject{
+	// 				{
+	// 					Name: to.Ptr("aaaaaaaaaa"),
+	// 					Description: to.Ptr("aaaaaaaaaaaa"),
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listAdvancedSecurityObjects_MinimumSet_Gen.json
+func ExampleGlobalRulestackClient_ListAdvancedSecurityObjects_globalRulestackListAdvancedSecurityObjectsMinimumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListAdvancedSecurityObjects(ctx, "praval", armpanngfw.AdvSecurityObjectTypeEnum("globalRulestacks"), nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListAdvancedSecurityObjectsResponse{
+	// 	AdvSecurityObjectListResponse: armpanngfw.AdvSecurityObjectListResponse{
+	// 		Value: &armpanngfw.AdvSecurityObjectModel{
+	// 			Entry: []*armpanngfw.NameDescriptionObject{
+	// 				{
+	// 					Name: to.Ptr("aaaaaaaaaa"),
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listAppIds_MaximumSet_Gen.json
+func ExampleGlobalRulestackClient_ListAppIDs_globalRulestackListAppIdsMaximumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListAppIDs(ctx, "praval", &armpanngfw.GlobalRulestackClientListAppIDsOptions{
+		AppIDVersion: to.Ptr("8543"),
+		AppPrefix:    to.Ptr("pref"),
+		Skip:         to.Ptr("a6a321"),
+		Top:          to.Ptr[int32](20)})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListAppIDsResponse{
+	// 	ListAppIDResponse: armpanngfw.ListAppIDResponse{
+	// 		NextLink: to.Ptr("https://management.azure.com/providers/PaloAltoNetworks.Cloudngfw/globalrulestacks/praval/listAppIds?api-version=2026-07-29-preview&$skiptoken=xyz"),
+	// 		Value: []*string{
+	// 			to.Ptr("aaaaaaaaaaaaaaaaaaaaaaa"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listAppIds_MinimumSet_Gen.json
+func ExampleGlobalRulestackClient_ListAppIDs_globalRulestackListAppIdsMinimumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListAppIDs(ctx, "praval", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListAppIDsResponse{
+	// 	ListAppIDResponse: armpanngfw.ListAppIDResponse{
+	// 		Value: []*string{
+	// 			to.Ptr("aaaaaaaaaaaaaaaaaaaaaaa"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listCountries_MaximumSet_Gen.json
+func ExampleGlobalRulestackClient_ListCountries_globalRulestackListCountriesMaximumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListCountries(ctx, "praval", &armpanngfw.GlobalRulestackClientListCountriesOptions{
+		Skip: to.Ptr("a6a321"),
+		Top:  to.Ptr[int32](20)})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListCountriesResponse{
+	// 	CountriesResponse: armpanngfw.CountriesResponse{
+	// 		NextLink: to.Ptr("https://management.azure.com/providers/PaloAltoNetworks.Cloudngfw/globalrulestacks/praval/listCountries?api-version=2026-07-29-preview&$skiptoken=xyz"),
+	// 		Value: []*armpanngfw.Country{
+	// 			{
+	// 				Description: to.Ptr("aaaaa"),
+	// 				Code: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listCountries_MinimumSet_Gen.json
+func ExampleGlobalRulestackClient_ListCountries_globalRulestackListCountriesMinimumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListCountries(ctx, "praval", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListCountriesResponse{
+	// 	CountriesResponse: armpanngfw.CountriesResponse{
+	// 		Value: []*armpanngfw.Country{
+	// 			{
+	// 				Code: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listFirewalls_MaximumSet_Gen.json
+func ExampleGlobalRulestackClient_ListFirewalls_globalRulestackListFirewallsMaximumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListFirewalls(ctx, "praval", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListFirewallsResponse{
+	// 	ListFirewallsResponse: armpanngfw.ListFirewallsResponse{
+	// 		NextLink: to.Ptr("a5324fa34"),
+	// 		Value: []*string{
+	// 			to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listFirewalls_MinimumSet_Gen.json
+func ExampleGlobalRulestackClient_ListFirewalls_globalRulestackListFirewallsMinimumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListFirewalls(ctx, "praval", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListFirewallsResponse{
+	// 	ListFirewallsResponse: armpanngfw.ListFirewallsResponse{
+	// 		Value: []*string{
+	// 			to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listPredefinedUrlCategories_MaximumSet_Gen.json
+func ExampleGlobalRulestackClient_ListPredefinedURLCategories_globalRulestackListPredefinedUrlCategoriesMaximumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListPredefinedURLCategories(ctx, "praval", &armpanngfw.GlobalRulestackClientListPredefinedURLCategoriesOptions{
+		Skip: to.Ptr("a6a321"),
+		Top:  to.Ptr[int32](20)})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListPredefinedURLCategoriesResponse{
+	// 	PredefinedURLCategoriesResponse: armpanngfw.PredefinedURLCategoriesResponse{
+	// 		NextLink: to.Ptr("https://management.azure.com/providers/PaloAltoNetworks.Cloudngfw/globalrulestacks/praval/listPredefinedUrlCategories?api-version=2026-07-29-preview&$skiptoken=xyz"),
+	// 		Value: []*armpanngfw.PredefinedURLCategory{
+	// 			{
+	// 				Name: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
+	// 				Action: to.Ptr("aaaaaaa"),
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listPredefinedUrlCategories_MinimumSet_Gen.json
+func ExampleGlobalRulestackClient_ListPredefinedURLCategories_globalRulestackListPredefinedUrlCategoriesMinimumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListPredefinedURLCategories(ctx, "praval", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListPredefinedURLCategoriesResponse{
+	// 	PredefinedURLCategoriesResponse: armpanngfw.PredefinedURLCategoriesResponse{
+	// 		Value: []*armpanngfw.PredefinedURLCategory{
+	// 			{
+	// 				Name: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
+	// 				Action: to.Ptr("aaaaaaa"),
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listSecurityServices_MaximumSet_Gen.json
+func ExampleGlobalRulestackClient_ListSecurityServices_globalRulestackListSecurityServicesMaximumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListSecurityServices(ctx, "praval", armpanngfw.SecurityServicesTypeEnum("globalRulestacks"), &armpanngfw.GlobalRulestackClientListSecurityServicesOptions{
+		Skip: to.Ptr("a6a321"),
+		Top:  to.Ptr[int32](20)})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListSecurityServicesResponse{
+	// 	SecurityServicesResponse: armpanngfw.SecurityServicesResponse{
+	// 		NextLink: to.Ptr("a5324fa34"),
+	// 		Value: &armpanngfw.SecurityServicesTypeList{
+	// 			Type: to.Ptr("globalRulestacks"),
+	// 			Entry: []*armpanngfw.NameDescriptionObject{
+	// 				{
+	// 					Name: to.Ptr("aaaaaaaaaa"),
+	// 					Description: to.Ptr("aaaaaaaaaaaa"),
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_listSecurityServices_MinimumSet_Gen.json
+func ExampleGlobalRulestackClient_ListSecurityServices_globalRulestackListSecurityServicesMinimumSetGen() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewGlobalRulestackClient().ListSecurityServices(ctx, "praval", armpanngfw.SecurityServicesTypeEnum("globalRulestacks"), nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armpanngfw.GlobalRulestackClientListSecurityServicesResponse{
+	// 	SecurityServicesResponse: armpanngfw.SecurityServicesResponse{
+	// 		Value: &armpanngfw.SecurityServicesTypeList{
+	// 			Entry: []*armpanngfw.NameDescriptionObject{
+	// 				{
+	// 					Name: to.Ptr("aaaaaaaaaa"),
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_List_MaximumSet_Gen.json
 func ExampleGlobalRulestackClient_NewListPager_globalRulestackListMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -424,7 +797,7 @@ func ExampleGlobalRulestackClient_NewListPager_globalRulestackListMaximumSetGen(
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armpanngfw.GlobalRulestackClientListResponse{
 		// 	GlobalRulestackResourceListResult: armpanngfw.GlobalRulestackResourceListResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/subid/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks?api-version=2025-10-08&$skiptoken=xyz"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/subid/providers/PaloAltoNetworks.Cloudngfw/globalRulestacks?api-version=2026-07-29-preview&$skiptoken=xyz"),
 		// 		Value: []*armpanngfw.GlobalRulestackResource{
 		// 			{
 		// 				Name: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaa"),
@@ -479,7 +852,7 @@ func ExampleGlobalRulestackClient_NewListPager_globalRulestackListMaximumSetGen(
 	}
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_List_MinimumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_List_MinimumSet_Gen.json
 func ExampleGlobalRulestackClient_NewListPager_globalRulestackListMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -516,380 +889,7 @@ func ExampleGlobalRulestackClient_NewListPager_globalRulestackListMinimumSetGen(
 	}
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_listAdvancedSecurityObjects_MaximumSet_Gen.json
-func ExampleGlobalRulestackClient_ListAdvancedSecurityObjects_globalRulestackListAdvancedSecurityObjectsMaximumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListAdvancedSecurityObjects(ctx, "praval", armpanngfw.AdvSecurityObjectTypeEnum("globalRulestacks"), &armpanngfw.GlobalRulestackClientListAdvancedSecurityObjectsOptions{
-		Skip: to.Ptr("a6a321"),
-		Top:  to.Ptr[int32](20)})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListAdvancedSecurityObjectsResponse{
-	// 	AdvSecurityObjectListResponse: armpanngfw.AdvSecurityObjectListResponse{
-	// 		NextLink: to.Ptr("a5324fa34"),
-	// 		Value: &armpanngfw.AdvSecurityObjectModel{
-	// 			Type: to.Ptr("globalRulestacks"),
-	// 			Entry: []*armpanngfw.NameDescriptionObject{
-	// 				{
-	// 					Name: to.Ptr("aaaaaaaaaa"),
-	// 					Description: to.Ptr("aaaaaaaaaaaa"),
-	// 				},
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listAdvancedSecurityObjects_MinimumSet_Gen.json
-func ExampleGlobalRulestackClient_ListAdvancedSecurityObjects_globalRulestackListAdvancedSecurityObjectsMinimumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListAdvancedSecurityObjects(ctx, "praval", armpanngfw.AdvSecurityObjectTypeEnum("globalRulestacks"), nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListAdvancedSecurityObjectsResponse{
-	// 	AdvSecurityObjectListResponse: armpanngfw.AdvSecurityObjectListResponse{
-	// 		Value: &armpanngfw.AdvSecurityObjectModel{
-	// 			Entry: []*armpanngfw.NameDescriptionObject{
-	// 				{
-	// 					Name: to.Ptr("aaaaaaaaaa"),
-	// 				},
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listAppIds_MaximumSet_Gen.json
-func ExampleGlobalRulestackClient_ListAppIDs_globalRulestackListAppIdsMaximumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListAppIDs(ctx, "praval", &armpanngfw.GlobalRulestackClientListAppIDsOptions{
-		AppIDVersion: to.Ptr("8543"),
-		AppPrefix:    to.Ptr("pref"),
-		Skip:         to.Ptr("a6a321"),
-		Top:          to.Ptr[int32](20)})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListAppIDsResponse{
-	// 	ListAppIDResponse: armpanngfw.ListAppIDResponse{
-	// 		NextLink: to.Ptr("https://management.azure.com/providers/PaloAltoNetworks.Cloudngfw/globalrulestacks/praval/listAppIds?api-version=2025-10-08&$skiptoken=xyz"),
-	// 		Value: []*string{
-	// 			to.Ptr("aaaaaaaaaaaaaaaaaaaaaaa"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listAppIds_MinimumSet_Gen.json
-func ExampleGlobalRulestackClient_ListAppIDs_globalRulestackListAppIdsMinimumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListAppIDs(ctx, "praval", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListAppIDsResponse{
-	// 	ListAppIDResponse: armpanngfw.ListAppIDResponse{
-	// 		Value: []*string{
-	// 			to.Ptr("aaaaaaaaaaaaaaaaaaaaaaa"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listCountries_MaximumSet_Gen.json
-func ExampleGlobalRulestackClient_ListCountries_globalRulestackListCountriesMaximumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListCountries(ctx, "praval", &armpanngfw.GlobalRulestackClientListCountriesOptions{
-		Skip: to.Ptr("a6a321"),
-		Top:  to.Ptr[int32](20)})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListCountriesResponse{
-	// 	CountriesResponse: armpanngfw.CountriesResponse{
-	// 		NextLink: to.Ptr("https://management.azure.com/providers/PaloAltoNetworks.Cloudngfw/globalrulestacks/praval/listCountries?api-version=2025-10-08&$skiptoken=xyz"),
-	// 		Value: []*armpanngfw.Country{
-	// 			{
-	// 				Description: to.Ptr("aaaaa"),
-	// 				Code: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listCountries_MinimumSet_Gen.json
-func ExampleGlobalRulestackClient_ListCountries_globalRulestackListCountriesMinimumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListCountries(ctx, "praval", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListCountriesResponse{
-	// 	CountriesResponse: armpanngfw.CountriesResponse{
-	// 		Value: []*armpanngfw.Country{
-	// 			{
-	// 				Code: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listFirewalls_MaximumSet_Gen.json
-func ExampleGlobalRulestackClient_ListFirewalls_globalRulestackListFirewallsMaximumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListFirewalls(ctx, "praval", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListFirewallsResponse{
-	// 	ListFirewallsResponse: armpanngfw.ListFirewallsResponse{
-	// 		NextLink: to.Ptr("a5324fa34"),
-	// 		Value: []*string{
-	// 			to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listFirewalls_MinimumSet_Gen.json
-func ExampleGlobalRulestackClient_ListFirewalls_globalRulestackListFirewallsMinimumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListFirewalls(ctx, "praval", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListFirewallsResponse{
-	// 	ListFirewallsResponse: armpanngfw.ListFirewallsResponse{
-	// 		Value: []*string{
-	// 			to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listPredefinedUrlCategories_MaximumSet_Gen.json
-func ExampleGlobalRulestackClient_ListPredefinedURLCategories_globalRulestackListPredefinedUrlCategoriesMaximumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListPredefinedURLCategories(ctx, "praval", &armpanngfw.GlobalRulestackClientListPredefinedURLCategoriesOptions{
-		Skip: to.Ptr("a6a321"),
-		Top:  to.Ptr[int32](20)})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListPredefinedURLCategoriesResponse{
-	// 	PredefinedURLCategoriesResponse: armpanngfw.PredefinedURLCategoriesResponse{
-	// 		NextLink: to.Ptr("https://management.azure.com/providers/PaloAltoNetworks.Cloudngfw/globalrulestacks/praval/listPredefinedUrlCategories?api-version=2025-10-08&$skiptoken=xyz"),
-	// 		Value: []*armpanngfw.PredefinedURLCategory{
-	// 			{
-	// 				Name: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
-	// 				Action: to.Ptr("aaaaaaa"),
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listPredefinedUrlCategories_MinimumSet_Gen.json
-func ExampleGlobalRulestackClient_ListPredefinedURLCategories_globalRulestackListPredefinedUrlCategoriesMinimumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListPredefinedURLCategories(ctx, "praval", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListPredefinedURLCategoriesResponse{
-	// 	PredefinedURLCategoriesResponse: armpanngfw.PredefinedURLCategoriesResponse{
-	// 		Value: []*armpanngfw.PredefinedURLCategory{
-	// 			{
-	// 				Name: to.Ptr("aaaaaaaaaaaaaaaaaaaaaaaaa"),
-	// 				Action: to.Ptr("aaaaaaa"),
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listSecurityServices_MaximumSet_Gen.json
-func ExampleGlobalRulestackClient_ListSecurityServices_globalRulestackListSecurityServicesMaximumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListSecurityServices(ctx, "praval", armpanngfw.SecurityServicesTypeEnum("globalRulestacks"), &armpanngfw.GlobalRulestackClientListSecurityServicesOptions{
-		Skip: to.Ptr("a6a321"),
-		Top:  to.Ptr[int32](20)})
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListSecurityServicesResponse{
-	// 	SecurityServicesResponse: armpanngfw.SecurityServicesResponse{
-	// 		NextLink: to.Ptr("a5324fa34"),
-	// 		Value: &armpanngfw.SecurityServicesTypeList{
-	// 			Type: to.Ptr("globalRulestacks"),
-	// 			Entry: []*armpanngfw.NameDescriptionObject{
-	// 				{
-	// 					Name: to.Ptr("aaaaaaaaaa"),
-	// 					Description: to.Ptr("aaaaaaaaaaaa"),
-	// 				},
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_listSecurityServices_MinimumSet_Gen.json
-func ExampleGlobalRulestackClient_ListSecurityServices_globalRulestackListSecurityServicesMinimumSetGen() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armpanngfw.NewClientFactory("<subscriptionID>", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewGlobalRulestackClient().ListSecurityServices(ctx, "praval", armpanngfw.SecurityServicesTypeEnum("globalRulestacks"), nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armpanngfw.GlobalRulestackClientListSecurityServicesResponse{
-	// 	SecurityServicesResponse: armpanngfw.SecurityServicesResponse{
-	// 		Value: &armpanngfw.SecurityServicesTypeList{
-	// 			Entry: []*armpanngfw.NameDescriptionObject{
-	// 				{
-	// 					Name: to.Ptr("aaaaaaaaaa"),
-	// 				},
-	// 			},
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-08/GlobalRulestack_revert_MaximumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_revert_MaximumSet_Gen.json
 func ExampleGlobalRulestackClient_Revert_globalRulestackRevertMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -906,7 +906,7 @@ func ExampleGlobalRulestackClient_Revert_globalRulestackRevertMaximumSetGen() {
 	}
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_revert_MinimumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_revert_MinimumSet_Gen.json
 func ExampleGlobalRulestackClient_Revert_globalRulestackRevertMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -923,7 +923,7 @@ func ExampleGlobalRulestackClient_Revert_globalRulestackRevertMinimumSetGen() {
 	}
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_Update_MaximumSet_Gen.json
 func ExampleGlobalRulestackClient_Update_globalRulestackUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1024,7 +1024,7 @@ func ExampleGlobalRulestackClient_Update_globalRulestackUpdateMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2025-10-08/GlobalRulestack_Update_MinimumSet_Gen.json
+// Generated from example definition: 2026-07-29-preview/GlobalRulestack_Update_MinimumSet_Gen.json
 func ExampleGlobalRulestackClient_Update_globalRulestackUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

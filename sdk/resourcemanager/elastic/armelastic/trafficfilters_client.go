@@ -19,7 +19,7 @@ import (
 // TrafficFiltersClient contains the methods for the TrafficFilters group.
 // Don't use this type directly, use NewTrafficFiltersClient() instead.
 //
-// Generated from API version 2025-06-01
+// Generated from API version 2026-03-15-preview
 type TrafficFiltersClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -65,7 +65,8 @@ func (client *TrafficFiltersClient) Delete(ctx context.Context, resourceGroupNam
 		return TrafficFiltersClientDeleteResponse{}, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK) {
-		return TrafficFiltersClientDeleteResponse{}, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return TrafficFiltersClientDeleteResponse{}, err
 	}
 	return TrafficFiltersClientDeleteResponse{}, nil
 }
@@ -90,7 +91,7 @@ func (client *TrafficFiltersClient) deleteCreateRequest(ctx context.Context, res
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20260315Preview)
 	if options != nil && options.RulesetID != nil {
 		reqQP.Set("rulesetId", *options.RulesetID)
 	}

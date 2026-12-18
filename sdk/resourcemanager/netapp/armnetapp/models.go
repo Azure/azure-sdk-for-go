@@ -2554,6 +2554,15 @@ type ExternalSVM struct {
 	Type *string
 }
 
+// ExternalSVMListResult - The response of a ExternalSvm list operation.
+type ExternalSVMListResult struct {
+	// REQUIRED; The ExternalSvm items on this page
+	Value []*ExternalSVM
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // ExternalSVMProperties - External SVM properties
 type ExternalSVMProperties struct {
 	// REQUIRED; Name of the external ONTAP SVM (different from Azure resource name). Must be unique across the cluster.
@@ -2566,17 +2575,8 @@ type ExternalSVMProperties struct {
 	SVMPeerResourceIDs []*string
 }
 
-// ExternalSvmListResult - The response of a ExternalSvm list operation.
-type ExternalSvmListResult struct {
-	// REQUIRED; The ExternalSvm items on this page
-	Value []*ExternalSVM
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// ExternalSvmTagsUpdate - The type used for updating tags in ExternalSvm resources.
-type ExternalSvmTagsUpdate struct {
+// ExternalSVMTagsUpdate - The type used for updating tags in ExternalSvm resources.
+type ExternalSVMTagsUpdate struct {
 	// Resource tags.
 	Tags map[string]*string
 }
@@ -3507,6 +3507,15 @@ type SVMPeer struct {
 	Type *string
 }
 
+// SVMPeerListResult - The response of a SvmPeer list operation.
+type SVMPeerListResult struct {
+	// REQUIRED; The SvmPeer items on this page
+	Value []*SVMPeer
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // SVMPeerProperties - SVM Peer properties
 type SVMPeerProperties struct {
 	// READ-ONLY; Command to accept the peer relationship
@@ -3782,112 +3791,6 @@ type SubscriptionQuotaItemProperties struct {
 	Usage *int32
 }
 
-// SubvolumeInfo - Subvolume Information properties
-// Deprecated. This resource type will be removed in a future API version.
-type SubvolumeInfo struct {
-	// Subvolume Properties
-	Properties *SubvolumeProperties
-
-	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-	ID *string
-
-	// READ-ONLY; The name of the resource
-	Name *string
-
-	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
-	SystemData *SystemData
-
-	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-	Type *string
-}
-
-// SubvolumeModel - Result of the post subvolume and action is to get metadata of the subvolume.
-type SubvolumeModel struct {
-	// It represents the minimal properties of the subvolume.
-	Properties *SubvolumeModelProperties
-
-	// READ-ONLY; Resource Id
-	ID *string
-
-	// READ-ONLY; Resource name
-	Name *string
-
-	// READ-ONLY; Resource type
-	Type *string
-}
-
-// SubvolumeModelProperties - Properties which represents actual subvolume model which is stored as a file in the system.
-type SubvolumeModelProperties struct {
-	// Most recent access time and date
-	AccessedTimeStamp *time.Time
-
-	// Bytes used
-	BytesUsed *int64
-
-	// Most recent change time and date
-	ChangedTimeStamp *time.Time
-
-	// Creation time and date
-	CreationTimeStamp *time.Time
-
-	// Most recent modification time and date
-	ModifiedTimeStamp *time.Time
-
-	// Path to the parent subvolume
-	ParentPath *string
-
-	// Path to the subvolume
-	Path *string
-
-	// Permissions of the subvolume
-	Permissions *string
-
-	// Azure lifecycle management
-	ProvisioningState *string
-
-	// Size of subvolume
-	Size *int64
-}
-
-// SubvolumePatchParams - Parameters with which a subvolume can be updated
-type SubvolumePatchParams struct {
-	// path to the subvolume
-	Path *string
-
-	// Truncate subvolume to the provided size in bytes
-	Size *int64
-}
-
-// SubvolumePatchRequest - Subvolume Patch Request properties
-type SubvolumePatchRequest struct {
-	// Subvolume Properties
-	Properties *SubvolumePatchParams
-}
-
-// SubvolumeProperties - This represents path associated with the subvolume
-type SubvolumeProperties struct {
-	// parent path to the subvolume
-	ParentPath *string
-
-	// Path to the subvolume
-	Path *string
-
-	// Truncate subvolume to the provided size in bytes
-	Size *int64
-
-	// READ-ONLY; Azure lifecycle management
-	ProvisioningState *string
-}
-
-// SubvolumesList - List of Subvolumes
-type SubvolumesList struct {
-	// REQUIRED; The SubvolumeInfo items on this page
-	Value []*SubvolumeInfo
-
-	// The link to the next page of items
-	NextLink *string
-}
-
 // SuspectFile - Suspect file information
 type SuspectFile struct {
 	// READ-ONLY; The creation date and time of the file
@@ -3908,15 +3811,6 @@ type SvmPeerCommandResponseProperties struct {
 	// A command that needs to be run on the external ONTAP to accept svm peering. Will only be present if <code>svmPeeringStatus</code>
 	// is <code>pending</code>
 	SvmPeeringCommand *string
-}
-
-// SvmPeerListResult - The response of a SvmPeer list operation.
-type SvmPeerListResult struct {
-	// REQUIRED; The SvmPeer items on this page
-	Value []*SVMPeer
-
-	// The link to the next page of items
-	NextLink *string
 }
 
 // SystemData - Metadata pertaining to creation and last modification of the resource.
@@ -4381,10 +4275,6 @@ type VolumeProperties struct {
 	// has finished. Defaults to false
 	DeleteBaseSnapshot *bool
 
-	// Flag indicating whether subvolume operations are enabled on the volume
-	// Deprecated. Subvolume operations and this flag will be removed in a future API version.
-	EnableSubvolumes *EnableSubvolumes
-
 	// Source of key used to encrypt data in volume. Applicable if NetApp account has encryption.keySource = 'Microsoft.KeyVault'.
 	// Possible values (case-insensitive) are: 'Microsoft.NetApp, Microsoft.KeyVault'
 	EncryptionKeySource *EncryptionKeySource
@@ -4482,6 +4372,9 @@ type VolumeProperties struct {
 	// What type of volume is this. For destination volumes in Cross Region Replication, set type to DataProtection. For creating
 	// clone volume, set type to ShortTermClone
 	VolumeType *string
+
+	// Specifies the workload application type.
+	WorkloadApplicationType *WorkloadApplicationType
 
 	// READ-ONLY; Actual throughput in MiB/s for auto qosType volumes calculated based on size and serviceLevel
 	ActualThroughputMibps *float32

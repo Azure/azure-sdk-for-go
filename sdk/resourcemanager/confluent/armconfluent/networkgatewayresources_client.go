@@ -19,7 +19,7 @@ import (
 // NetworkGatewayResourcesClient contains the methods for the NetworkGatewayResources group.
 // Don't use this type directly, use NewNetworkGatewayResourcesClient() instead.
 //
-// Generated from API version 2026-06-02-preview
+// Generated from API version 2026-10-21-preview
 type NetworkGatewayResourcesClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -70,7 +70,7 @@ func (client *NetworkGatewayResourcesClient) BeginCreateOrReplace(ctx context.Co
 	}
 }
 
-// CreateOrReplace - Create or replace a confluent network gateway
+// createOrReplace - Create or replace a confluent network gateway
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *NetworkGatewayResourcesClient) createOrReplace(ctx context.Context, resourceGroupName string, organizationName string, environmentID string, networkGatewayID string, resource NetworkGatewayResource, options *NetworkGatewayResourcesClientBeginCreateOrReplaceOptions) (*http.Response, error) {
 	var err error
@@ -87,12 +87,13 @@ func (client *NetworkGatewayResourcesClient) createOrReplace(ctx context.Context
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusCreated) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// createOrReplaceCreateRequest creates the CreateOrReplace request.
+// createOrReplaceCreateRequest creates the createOrReplace request.
 func (client *NetworkGatewayResourcesClient) createOrReplaceCreateRequest(ctx context.Context, resourceGroupName string, organizationName string, environmentID string, networkGatewayID string, resource NetworkGatewayResource, _ *NetworkGatewayResourcesClientBeginCreateOrReplaceOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Confluent/organizations/{organizationName}/environments/{environmentId}/networkGateways/{networkGatewayId}"
 	if client.subscriptionID == "" {
@@ -120,7 +121,7 @@ func (client *NetworkGatewayResourcesClient) createOrReplaceCreateRequest(ctx co
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -155,7 +156,7 @@ func (client *NetworkGatewayResourcesClient) BeginDelete(ctx context.Context, re
 	}
 }
 
-// Delete - Delete confluent network gateway by id
+// deleteOperation - Delete confluent network gateway by id
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *NetworkGatewayResourcesClient) deleteOperation(ctx context.Context, resourceGroupName string, organizationName string, environmentID string, networkGatewayID string, options *NetworkGatewayResourcesClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
@@ -172,12 +173,13 @@ func (client *NetworkGatewayResourcesClient) deleteOperation(ctx context.Context
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusAccepted, http.StatusNoContent) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// deleteCreateRequest creates the Delete request.
+// deleteCreateRequest creates the delete request.
 func (client *NetworkGatewayResourcesClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, organizationName string, environmentID string, networkGatewayID string, _ *NetworkGatewayResourcesClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Confluent/organizations/{organizationName}/environments/{environmentId}/networkGateways/{networkGatewayId}"
 	if client.subscriptionID == "" {
@@ -205,7 +207,7 @@ func (client *NetworkGatewayResourcesClient) deleteCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -232,7 +234,8 @@ func (client *NetworkGatewayResourcesClient) Get(ctx context.Context, resourceGr
 	if err != nil {
 		return NetworkGatewayResourcesClientGetResponse{}, err
 	}
-	return client.getHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
+	return resp, err
 }
 
 // getCreateRequest creates the Get request.
@@ -263,7 +266,7 @@ func (client *NetworkGatewayResourcesClient) getCreateRequest(ctx context.Contex
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260602Preview)
+	reqQP.Set("api-version", version20261021Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -344,7 +347,7 @@ func (client *NetworkGatewayResourcesClient) listCreateRequest(ctx context.Conte
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260602Preview)
+		reqQP.Set("api-version", version20261021Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

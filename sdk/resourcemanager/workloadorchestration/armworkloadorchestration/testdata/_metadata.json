@@ -1,6 +1,35 @@
 {
   "apiVersions": {
-    "Microsoft.Edge": "2025-06-01"
+    "Microsoft.Edge": "2026-05-01-preview"
   },
-  "emitterVersion": "0.17.4"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Edge",
+      "apiVersion": "2025-06-01",
+      "resourceTypes": [
+        "configTemplates",
+        "configTemplates/versions",
+        "contexts",
+        "contexts/siteReferences",
+        "contexts/workflows",
+        "contexts/workflows/versions",
+        "contexts/workflows/versions/executions",
+        "diagnostics",
+        "jobs",
+        "schemaReferences",
+        "schemas",
+        "schemas/dynamicSchemas",
+        "schemas/dynamicSchemas/versions",
+        "schemas/versions",
+        "solutionTemplates",
+        "solutionTemplates/versions",
+        "targets",
+        "targets/solutions",
+        "targets/solutions/instances",
+        "targets/solutions/instances/histories",
+        "targets/solutions/versions"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

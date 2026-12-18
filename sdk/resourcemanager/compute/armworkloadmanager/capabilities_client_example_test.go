@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-11-01-preview/Capabilities_CreateOrUpdate_AgentSandbox.json
-func ExampleCapabilitiesClient_BeginCreateOrUpdate() {
+func ExampleCapabilitiesClient_BeginCreateOrUpdate_enableTheAgentSandboxCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -24,8 +24,7 @@ func ExampleCapabilitiesClient_BeginCreateOrUpdate() {
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewCapabilitiesClient().BeginCreateOrUpdate(ctx, "rg-workload", "managed-agents-prod", "agentSandbox", armworkloadmanager.Capability{
-		Location: to.Ptr("eastus2"),
-		Kind:     to.Ptr(armworkloadmanager.CapabilityKindAgentSandbox),
+		Kind: to.Ptr(armworkloadmanager.CapabilityKindAgentSandbox),
 		Properties: &armworkloadmanager.CapabilityProperties{
 			VersionPolicy: to.Ptr(armworkloadmanager.VersionPolicyServiceManaged),
 		},
@@ -45,12 +44,53 @@ func ExampleCapabilitiesClient_BeginCreateOrUpdate() {
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/capabilities/agentSandbox"),
 	// 		Name: to.Ptr("agentSandbox"),
 	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/capabilities"),
-	// 		Location: to.Ptr("eastus2"),
 	// 		Kind: to.Ptr(armworkloadmanager.CapabilityKindAgentSandbox),
 	// 		Properties: &armworkloadmanager.CapabilityProperties{
 	// 			VersionPolicy: to.Ptr(armworkloadmanager.VersionPolicyServiceManaged),
-	// 			EffectiveVersion: to.Ptr("service-selected"),
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.CapabilityStateReady),
+	// 			Message: to.Ptr("The AKS core profile is enabled. Workload runtime capacity and data-plane configuration are not verified by this operation."),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/Capabilities_CreateOrUpdate_PodSnapshotRestore.json
+func ExampleCapabilitiesClient_BeginCreateOrUpdate_enableThePodSnapshotRestoreCapabilityWithTheDefaultVersionPolicy() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewCapabilitiesClient().BeginCreateOrUpdate(ctx, "rg-workload", "managed-agents-prod", "podSnapshotRestore", armworkloadmanager.Capability{
+		Kind:       to.Ptr(armworkloadmanager.CapabilityKindPodSnapshotRestore),
+		Properties: &armworkloadmanager.CapabilityProperties{},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadmanager.CapabilitiesClientCreateOrUpdateResponse{
+	// 	Capability: armworkloadmanager.Capability{
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/capabilities/podSnapshotRestore"),
+	// 		Name: to.Ptr("podSnapshotRestore"),
+	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/capabilities"),
+	// 		Kind: to.Ptr(armworkloadmanager.CapabilityKindPodSnapshotRestore),
+	// 		Properties: &armworkloadmanager.CapabilityProperties{
+	// 			VersionPolicy: to.Ptr(armworkloadmanager.VersionPolicyServiceManaged),
+	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.CapabilityStateReady),
+	// 			Message: to.Ptr("The AKS core profile is enabled. Workload runtime capacity and data-plane configuration are not verified by this operation."),
 	// 		},
 	// 	},
 	// }
@@ -74,83 +114,6 @@ func ExampleCapabilitiesClient_BeginDelete() {
 	_, err = poller.PollUntilDone(ctx, nil)
 	if err != nil {
 		log.Fatalf("failed to poll the result: %v", err)
-	}
-}
-
-// Generated from example definition: 2026-11-01-preview/Capabilities_Get.json
-func ExampleCapabilitiesClient_Get() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewCapabilitiesClient().Get(ctx, "rg-workload", "managed-agents-prod", "agentSandbox", nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armworkloadmanager.CapabilitiesClientGetResponse{
-	// 	Capability: armworkloadmanager.Capability{
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/capabilities/agentSandbox"),
-	// 		Name: to.Ptr("agentSandbox"),
-	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/capabilities"),
-	// 		Location: to.Ptr("eastus2"),
-	// 		Kind: to.Ptr(armworkloadmanager.CapabilityKindAgentSandbox),
-	// 		Properties: &armworkloadmanager.CapabilityProperties{
-	// 			VersionPolicy: to.Ptr(armworkloadmanager.VersionPolicyServiceManaged),
-	// 			EffectiveVersion: to.Ptr("service-selected"),
-	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-11-01-preview/Capabilities_ListByWorkloadSpace.json
-func ExampleCapabilitiesClient_NewListByWorkloadSpacePager() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	pager := clientFactory.NewCapabilitiesClient().NewListByWorkloadSpacePager("rg-workload", "managed-agents-prod", nil)
-	for pager.More() {
-		page, err := pager.NextPage(ctx)
-		if err != nil {
-			log.Fatalf("failed to advance page: %v", err)
-		}
-		for _, v := range page.Value {
-			// You could use page here. We use blank identifier for just demo purposes.
-			_ = v
-		}
-		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armworkloadmanager.CapabilitiesClientListByWorkloadSpaceResponse{
-		// 	CapabilityListResult: armworkloadmanager.CapabilityListResult{
-		// 		Value: []*armworkloadmanager.Capability{
-		// 			{
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/capabilities/agentSandbox"),
-		// 				Name: to.Ptr("agentSandbox"),
-		// 				Type: to.Ptr("Microsoft.Compute/workloadSpaces/capabilities"),
-		// 				Location: to.Ptr("eastus2"),
-		// 				Kind: to.Ptr(armworkloadmanager.CapabilityKindAgentSandbox),
-		// 				Properties: &armworkloadmanager.CapabilityProperties{
-		// 					VersionPolicy: to.Ptr(armworkloadmanager.VersionPolicyServiceManaged),
-		// 					EffectiveVersion: to.Ptr("service-selected"),
-		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
-		// 				},
-		// 			},
-		// 		},
-		// 	},
-		// }
 	}
 }
 
@@ -185,13 +148,90 @@ func ExampleCapabilitiesClient_BeginUpdate() {
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/capabilities/agentSandbox"),
 	// 		Name: to.Ptr("agentSandbox"),
 	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/capabilities"),
-	// 		Location: to.Ptr("eastus2"),
 	// 		Kind: to.Ptr(armworkloadmanager.CapabilityKindAgentSandbox),
 	// 		Properties: &armworkloadmanager.CapabilityProperties{
 	// 			VersionPolicy: to.Ptr(armworkloadmanager.VersionPolicyServiceManaged),
-	// 			EffectiveVersion: to.Ptr("service-selected"),
 	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.CapabilityStateReady),
+	// 			Message: to.Ptr("The AKS core profile is enabled. Workload runtime capacity and data-plane configuration are not verified by this operation."),
 	// 		},
 	// 	},
 	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/Capabilities_Get.json
+func ExampleCapabilitiesClient_Get() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewCapabilitiesClient().Get(ctx, "rg-workload", "managed-agents-prod", "agentSandbox", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armworkloadmanager.CapabilitiesClientGetResponse{
+	// 	Capability: armworkloadmanager.Capability{
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/capabilities/agentSandbox"),
+	// 		Name: to.Ptr("agentSandbox"),
+	// 		Type: to.Ptr("Microsoft.Compute/workloadSpaces/capabilities"),
+	// 		Kind: to.Ptr(armworkloadmanager.CapabilityKindAgentSandbox),
+	// 		Properties: &armworkloadmanager.CapabilityProperties{
+	// 			VersionPolicy: to.Ptr(armworkloadmanager.VersionPolicyServiceManaged),
+	// 			ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+	// 			State: to.Ptr(armworkloadmanager.CapabilityStateReady),
+	// 			Message: to.Ptr("The AKS core profile is enabled. Workload runtime capacity and data-plane configuration are not verified by this operation."),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/Capabilities_ListByWorkloadSpace.json
+func ExampleCapabilitiesClient_NewListByWorkloadSpacePager() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armworkloadmanager.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	pager := clientFactory.NewCapabilitiesClient().NewListByWorkloadSpacePager("rg-workload", "managed-agents-prod", nil)
+	for pager.More() {
+		page, err := pager.NextPage(ctx)
+		if err != nil {
+			log.Fatalf("failed to advance page: %v", err)
+		}
+		for _, v := range page.Value {
+			// You could use page here. We use blank identifier for just demo purposes.
+			_ = v
+		}
+		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+		// page = armworkloadmanager.CapabilitiesClientListByWorkloadSpaceResponse{
+		// 	CapabilityListResult: armworkloadmanager.CapabilityListResult{
+		// 		Value: []*armworkloadmanager.Capability{
+		// 			{
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-workload/providers/Microsoft.Compute/workloadSpaces/managed-agents-prod/capabilities/agentSandbox"),
+		// 				Name: to.Ptr("agentSandbox"),
+		// 				Type: to.Ptr("Microsoft.Compute/workloadSpaces/capabilities"),
+		// 				Kind: to.Ptr(armworkloadmanager.CapabilityKindAgentSandbox),
+		// 				Properties: &armworkloadmanager.CapabilityProperties{
+		// 					VersionPolicy: to.Ptr(armworkloadmanager.VersionPolicyServiceManaged),
+		// 					ProvisioningState: to.Ptr(armworkloadmanager.ProvisioningStateSucceeded),
+		// 					State: to.Ptr(armworkloadmanager.CapabilityStateReady),
+		// 					Message: to.Ptr("The AKS core profile is enabled. Workload runtime capacity and data-plane configuration are not verified by this operation."),
+		// 				},
+		// 			},
+		// 		},
+		// 	},
+		// }
+	}
 }

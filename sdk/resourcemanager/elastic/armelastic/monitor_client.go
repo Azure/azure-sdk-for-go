@@ -19,7 +19,7 @@ import (
 // MonitorClient contains the methods for the Monitor group.
 // Don't use this type directly, use NewMonitorClient() instead.
 //
-// Generated from API version 2025-06-01
+// Generated from API version 2026-03-15-preview
 type MonitorClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -66,7 +66,7 @@ func (client *MonitorClient) BeginUpgrade(ctx context.Context, resourceGroupName
 	}
 }
 
-// Upgrade - Upgrade the Elastic monitor resource to a newer version, ensuring optimal observability and performance.
+// upgrade - Upgrade the Elastic monitor resource to a newer version, ensuring optimal observability and performance.
 // If the operation fails it returns an *azcore.ResponseError type.
 func (client *MonitorClient) upgrade(ctx context.Context, resourceGroupName string, monitorName string, options *MonitorClientBeginUpgradeOptions) (*http.Response, error) {
 	var err error
@@ -83,12 +83,13 @@ func (client *MonitorClient) upgrade(ctx context.Context, resourceGroupName stri
 		return nil, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusAccepted) {
-		return nil, runtime.NewResponseError(httpResp)
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
 	}
 	return httpResp, nil
 }
 
-// upgradeCreateRequest creates the Upgrade request.
+// upgradeCreateRequest creates the upgrade request.
 func (client *MonitorClient) upgradeCreateRequest(ctx context.Context, resourceGroupName string, monitorName string, options *MonitorClientBeginUpgradeOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/upgrade"
 	if client.subscriptionID == "" {
@@ -108,7 +109,7 @@ func (client *MonitorClient) upgradeCreateRequest(ctx context.Context, resourceG
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250601)
+	reqQP.Set("api-version", version20260315Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	if options != nil && options.Body != nil {
 		req.Raw().Header["Content-Type"] = []string{"application/json"}

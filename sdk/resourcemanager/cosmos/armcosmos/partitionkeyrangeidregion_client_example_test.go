@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-04-01-preview/CosmosDBPKeyRangeIdRegionGetMetrics.json
+// Generated from example definition: 2026-09-01-preview/CosmosDBPKeyRangeIdRegionGetMetrics.json
 func ExamplePartitionKeyRangeIDRegionClient_NewListMetricsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

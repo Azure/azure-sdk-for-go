@@ -7,11 +7,11 @@ package armnetapp_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v11"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/netapp/armnetapp/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-08-15-preview/SvmPeers_Get.json
+// Generated from example definition: 2026-10-15-preview/SvmPeers_Get.json
 func ExampleSVMPeersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -50,7 +50,7 @@ func ExampleSVMPeersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-15-preview/SvmPeers_ListByParent.json
+// Generated from example definition: 2026-10-15-preview/SvmPeers_ListByParent.json
 func ExampleSVMPeersClient_NewListByParentPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -73,7 +73,7 @@ func ExampleSVMPeersClient_NewListByParentPager() {
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armnetapp.SVMPeersClientListByParentResponse{
-		// 	SvmPeerListResult: armnetapp.SvmPeerListResult{
+		// 	SVMPeerListResult: armnetapp.SVMPeerListResult{
 		// 		Value: []*armnetapp.SVMPeer{
 		// 			{
 		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contosoNetAppRg/providers/Microsoft.NetApp/externalClusters/contoso-external-cluster/clusterPeers/peerA/svmPeers/svm-peerA"),

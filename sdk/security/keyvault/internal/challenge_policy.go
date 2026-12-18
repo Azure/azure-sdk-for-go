@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"strings"
 	"sync"
@@ -15,6 +16,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
 )
 
 const challengeMatchError = `challenge resource "%s" doesn't match the requested domain. Set DisableChallengeResourceVerification to true in your client options to disable. See https://aka.ms/azsdk/blog/vault-uri for more information`
@@ -29,17 +31,64 @@ type keyVaultAuthorizer struct {
 	// tro is the policy's authentication parameters. These are discovered from an authentication challenge
 	// elicited ahead of the first client request.
 	//
-	// Protected by troLock.
-	tro policy.TokenRequestOptions
-	// Lock protecting tro in case there are multiple concurrent initial requests.
+	// The options and the origin that supplied them are protected by troLock.
+	tro     policy.TokenRequestOptions
+	origin  challengeOrigin
 	troLock sync.RWMutex
 
 	verifyChallengeResource bool
 }
 
+type challengeOrigin struct {
+	host string
+	port string
+}
+
+func requestOrigin(u *url.URL) (challengeOrigin, error) {
+	if u == nil || !strings.EqualFold(u.Scheme, "https") || u.Hostname() == "" {
+		return challengeOrigin{}, errors.New("authentication requires an HTTPS origin for Key Vault")
+	}
+	host := strings.ToLower(u.Hostname())
+	if addr, err := netip.ParseAddr(host); err == nil {
+		host = addr.String()
+	}
+	port := u.Port()
+	if port == "" {
+		port = "443"
+	} else {
+		port = strings.TrimLeft(port, "0")
+		if port == "" {
+			port = "0"
+		}
+	}
+	return challengeOrigin{host: host, port: port}, nil
+}
+
+var errChallengeOrigin = errors.New("request origin doesn't match the Key Vault authentication challenge origin")
+
 type reqBody struct {
 	body        io.ReadSeekCloser
 	contentType string
+}
+
+type keyVaultChallengePolicy struct {
+	policy.Policy
+	authenticate bool
+}
+
+func (p keyVaultChallengePolicy) Do(req *policy.Request) (*http.Response, error) {
+	res, err := p.Policy.Do(req)
+	if p.authenticate && err == nil && res != nil && res.Request != nil && res.Request.URL != nil {
+		origin, originErr := requestOrigin(req.Raw().URL)
+		responseOrigin, responseErr := requestOrigin(res.Request.URL)
+		if originErr == nil && (responseErr != nil || responseOrigin != origin) {
+			if res.Body != nil {
+				_ = res.Body.Close()
+			}
+			return nil, errorinfo.NonRetriableError(errChallengeOrigin)
+		}
+	}
+	return res, err
 }
 
 func NewKeyVaultChallengePolicy(cred azcore.TokenCredential, opts *KeyVaultChallengePolicyOptions) policy.Policy {
@@ -49,16 +98,26 @@ func NewKeyVaultChallengePolicy(cred azcore.TokenCredential, opts *KeyVaultChall
 	kv := keyVaultAuthorizer{
 		verifyChallengeResource: !opts.DisableChallengeResourceVerification,
 	}
-	return runtime.NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
+	bearer := runtime.NewBearerTokenPolicy(cred, nil, &policy.BearerTokenOptions{
 		AuthorizationHandler: policy.AuthorizationHandler{
 			OnRequest:   kv.authorize,
 			OnChallenge: kv.authorizeOnChallenge,
 		},
 	})
+	return keyVaultChallengePolicy{Policy: bearer, authenticate: cred != nil}
 }
 
 func (k *keyVaultAuthorizer) authorize(req *policy.Request, authNZ func(policy.TokenRequestOptions) error) error {
-	tro := k.getTokenRequestOptions()
+	origin, err := requestOrigin(req.Raw().URL)
+	if err != nil {
+		return err
+	}
+	k.troLock.RLock()
+	tro, cachedOrigin := k.tro, k.origin
+	k.troLock.RUnlock()
+	if cachedOrigin.host != "" && cachedOrigin != origin {
+		return errChallengeOrigin
+	}
 	if len(tro.Scopes) == 0 || tro.TenantID == "" {
 		if body := req.Body(); body != nil {
 			// We don't know the scope or tenant ID because we haven't seen a challenge yet. We elicit one now by sending
@@ -78,8 +137,21 @@ func (k *keyVaultAuthorizer) authorize(req *policy.Request, authNZ func(policy.T
 }
 
 func (k *keyVaultAuthorizer) authorizeOnChallenge(req *policy.Request, res *http.Response, authNZ func(policy.TokenRequestOptions) error) error {
-	// parse the challenge
-	if err := k.updateTokenRequestOptions(res, req.Raw()); err != nil {
+	origin, err := requestOrigin(req.Raw().URL)
+	if err != nil {
+		return err
+	}
+	if res.Request != nil && res.Request.URL != nil {
+		responseOrigin, err := requestOrigin(res.Request.URL)
+		if err != nil || responseOrigin != origin {
+			return errChallengeOrigin
+		}
+	}
+	tro, err := k.parseChallenge(res, req.Raw())
+	if err != nil {
+		return err
+	}
+	if err := k.cacheChallenge(origin, tro); err != nil {
 		return err
 	}
 	// reattach the request's original body, if it was removed by authorize(). If a bug prevents recovering
@@ -91,7 +163,7 @@ func (k *keyVaultAuthorizer) authorizeOnChallenge(req *policy.Request, res *http
 		}
 	}
 	// authenticate with the parameters supplied by Key Vault, authorize the request, send it again
-	return authNZ(k.getTokenRequestOptions())
+	return authNZ(tro)
 }
 
 // parses Tenant ID from auth challenge
@@ -106,11 +178,10 @@ func parseTenant(url string) string {
 	return tenant
 }
 
-// updateTokenRequestOptions parses authentication parameters from Key Vault's challenge
-func (k *keyVaultAuthorizer) updateTokenRequestOptions(resp *http.Response, req *http.Request) error {
+func (k *keyVaultAuthorizer) parseChallenge(resp *http.Response, req *http.Request) (policy.TokenRequestOptions, error) {
 	authHeader := resp.Header.Get("WWW-Authenticate")
 	if authHeader == "" {
-		return errors.New("response has no WWW-Authenticate header for challenge authentication")
+		return policy.TokenRequestOptions{}, errors.New("response has no WWW-Authenticate header for challenge authentication")
 	}
 
 	// Strip down to auth and resource
@@ -137,40 +208,36 @@ func (k *keyVaultAuthorizer) updateTokenRequestOptions(resp *http.Response, req 
 		scope = v
 	}
 	if scope == "" {
-		return errors.New("could not find a valid resource in the WWW-Authenticate header")
+		return policy.TokenRequestOptions{}, errors.New("could not find a valid resource in the WWW-Authenticate header")
 	}
 	if k.verifyChallengeResource {
 		// the challenge resource's host must match the requested vault's host
 		parsed, err := url.Parse(scope)
 		if err != nil {
-			return fmt.Errorf("invalid challenge resource %q: %v", scope, err)
+			return policy.TokenRequestOptions{}, fmt.Errorf("invalid challenge resource %q: %v", scope, err)
 		}
-		if !strings.HasSuffix(req.URL.Host, "."+parsed.Host) {
-			return fmt.Errorf(challengeMatchError, scope)
+		host := strings.ToLower(req.URL.Hostname())
+		resourceHost := strings.ToLower(parsed.Hostname())
+		if resourceHost == "" || !strings.HasSuffix(host, "."+resourceHost) {
+			return policy.TokenRequestOptions{}, fmt.Errorf(challengeMatchError, scope)
 		}
 	}
 	if !strings.HasSuffix(scope, "/.default") {
 		scope += "/.default"
 	}
-	k.setTokenRequestOptions(policy.TokenRequestOptions{
+	return policy.TokenRequestOptions{
 		TenantID: parseTenant(vals["authorization"]),
 		Scopes:   []string{scope},
-	})
-	return nil
+	}, nil
 }
 
-// Returns a (possibly-zero) copy of TokenRequestOptions.
-//
-// The returned value's Scopes and other fields must not be modified.
-func (k *keyVaultAuthorizer) getTokenRequestOptions() policy.TokenRequestOptions {
-	k.troLock.RLock()
-	defer k.troLock.RUnlock()
-	return k.tro // Copy.
-}
-
-// After calling this function, tro.Scopes and other fields must not be modified.
-func (k *keyVaultAuthorizer) setTokenRequestOptions(tro policy.TokenRequestOptions) {
+func (k *keyVaultAuthorizer) cacheChallenge(origin challengeOrigin, tro policy.TokenRequestOptions) error {
 	k.troLock.Lock()
 	defer k.troLock.Unlock()
-	k.tro = tro // Copy.
+	// Concurrent initial requests can both receive challenges before either is cached.
+	if k.origin.host != "" && k.origin != origin {
+		return errChallengeOrigin
+	}
+	k.origin, k.tro = origin, tro
+	return nil
 }

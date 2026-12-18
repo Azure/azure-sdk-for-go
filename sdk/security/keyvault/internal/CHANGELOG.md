@@ -7,6 +7,8 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+* `KeyVaultChallengePolicy` now restricts cached authentication parameters to the origin that supplied the challenge.
+* Redirected responses from a different origin are rejected; their challenges are not cached.
 
 ### Other Changes
 

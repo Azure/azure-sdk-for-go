@@ -78,7 +78,7 @@ func ExampleValidationsClient_ValidateOrganization() {
 	// 					to.Ptr("nrbzkbcpvsakewlgubfmej"),
 	// 				},
 	// 				Status: to.Ptr(armconfluent.SaaSOfferStatusStarted),
-	// 				SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
+	// 				SaaSResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
 	// 			},
 	// 			UserDetail: &armconfluent.UserDetail{
 	// 				FirstName: to.Ptr("gqxqhtniapwvnsliaifhvmbtvvrciebktpeadanapfcqzflomz"),

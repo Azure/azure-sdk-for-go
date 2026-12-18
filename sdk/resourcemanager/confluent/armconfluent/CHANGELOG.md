@@ -1,10 +1,17 @@
 # Release History
 
-## 2.0.0-beta.4 (2026-12-17)
+## 2.0.0-beta.4 (2026-12-18)
+### Breaking Changes
+
+- Field `SaasGUID` of struct `ActivateSaaSParameterRequest` has been removed
+- Field `SaasID` of struct `SaaSResourceDetailsResponse` has been removed
+
 ### Features Added
 
 - Package API version: Microsoft.Confluent to `2026-12-10-preview`.
-- New field `SaasResourceID` in struct `OfferDetail`
+- New field `SaaSGUID` in struct `ActivateSaaSParameterRequest`
+- New field `SaaSResourceID` in struct `OfferDetail`
+- New field `SaaSID` in struct `SaaSResourceDetailsResponse`
 
 
 ## 2.0.0-beta.3 (2026-12-08)

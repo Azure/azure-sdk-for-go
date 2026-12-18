@@ -24,7 +24,7 @@ func ExampleOrganizationClient_BeginActivateResource_organizationActivateResourc
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewOrganizationClient().BeginActivateResource(ctx, armconfluent.ActivateSaaSParameterRequest{
-		SaasGUID:    to.Ptr("a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"),
+		SaaSGUID:    to.Ptr("a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"),
 		PublisherID: to.Ptr("confluent"),
 	}, nil)
 	if err != nil {
@@ -66,7 +66,7 @@ func ExampleOrganizationClient_BeginActivateResource_organizationActivateResourc
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewOrganizationClient().BeginActivateResource(ctx, armconfluent.ActivateSaaSParameterRequest{
-		SaasGUID: to.Ptr("a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"),
+		SaaSGUID: to.Ptr("a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"),
 	}, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
@@ -154,7 +154,7 @@ func ExampleOrganizationClient_BeginCreate() {
 	// 					to.Ptr("nrbzkbcpvsakewlgubfmej"),
 	// 				},
 	// 				Status: to.Ptr(armconfluent.SaaSOfferStatusStarted),
-	// 				SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
+	// 				SaaSResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
 	// 			},
 	// 			UserDetail: &armconfluent.UserDetail{
 	// 				FirstName: to.Ptr("gqxqhtniapwvnsliaifhvmbtvvrciebktpeadanapfcqzflomz"),
@@ -276,7 +276,7 @@ func ExampleOrganizationClient_BeginLinkSaaS() {
 	// 				TermUnit: to.Ptr("P1M"),
 	// 				TermID: to.Ptr("monthly-term-001"),
 	// 				Status: to.Ptr(armconfluent.SaaSOfferStatusSubscribed),
-	// 				SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
+	// 				SaaSResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
 	// 			},
 	// 			UserDetail: &armconfluent.UserDetail{
 	// 				FirstName: to.Ptr("John"),
@@ -465,7 +465,7 @@ func ExampleOrganizationClient_Get() {
 	// 					to.Ptr("nrbzkbcpvsakewlgubfmej"),
 	// 				},
 	// 				Status: to.Ptr(armconfluent.SaaSOfferStatusStarted),
-	// 				SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
+	// 				SaaSResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
 	// 			},
 	// 			UserDetail: &armconfluent.UserDetail{
 	// 				FirstName: to.Ptr("gqxqhtniapwvnsliaifhvmbtvvrciebktpeadanapfcqzflomz"),
@@ -922,7 +922,7 @@ func ExampleOrganizationClient_NewListByResourceGroupPager() {
 		// 							to.Ptr("nrbzkbcpvsakewlgubfmej"),
 		// 						},
 		// 						Status: to.Ptr(armconfluent.SaaSOfferStatusStarted),
-		// 						SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
+		// 						SaaSResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
 		// 					},
 		// 					UserDetail: &armconfluent.UserDetail{
 		// 						FirstName: to.Ptr("gqxqhtniapwvnsliaifhvmbtvvrciebktpeadanapfcqzflomz"),
@@ -1000,7 +1000,7 @@ func ExampleOrganizationClient_NewListBySubscriptionPager() {
 		// 							to.Ptr("nrbzkbcpvsakewlgubfmej"),
 		// 						},
 		// 						Status: to.Ptr(armconfluent.SaaSOfferStatusStarted),
-		// 						SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
+		// 						SaaSResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
 		// 					},
 		// 					UserDetail: &armconfluent.UserDetail{
 		// 						FirstName: to.Ptr("gqxqhtniapwvnsliaifhvmbtvvrciebktpeadanapfcqzflomz"),
@@ -1327,7 +1327,7 @@ func ExampleOrganizationClient_Update() {
 	// 					to.Ptr("nrbzkbcpvsakewlgubfmej"),
 	// 				},
 	// 				Status: to.Ptr(armconfluent.SaaSOfferStatusStarted),
-	// 				SaasResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
+	// 				SaaSResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
 	// 			},
 	// 			UserDetail: &armconfluent.UserDetail{
 	// 				FirstName: to.Ptr("gqxqhtniapwvnsliaifhvmbtvvrciebktpeadanapfcqzflomz"),

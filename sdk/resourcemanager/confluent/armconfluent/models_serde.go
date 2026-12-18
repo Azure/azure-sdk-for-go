@@ -683,7 +683,7 @@ func (a *AccessRoleBindingNameListSuccessResponse) UnmarshalJSON(data []byte) er
 func (a ActivateSaaSParameterRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "publisherId", a.PublisherID)
-	populate(objectMap, "saasGuid", a.SaasGUID)
+	populate(objectMap, "saasGuid", a.SaaSGUID)
 	return json.Marshal(objectMap)
 }
 
@@ -700,7 +700,7 @@ func (a *ActivateSaaSParameterRequest) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "PublisherID", &a.PublisherID)
 			delete(rawMsg, key)
 		case "saasGuid":
-			err = unpopulate(val, "SaasGUID", &a.SaasGUID)
+			err = unpopulate(val, "SaaSGUID", &a.SaaSGUID)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -2914,7 +2914,7 @@ func (o OfferDetail) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "privateOfferId", o.PrivateOfferID)
 	populate(objectMap, "privateOfferIds", o.PrivateOfferIDs)
 	populate(objectMap, "publisherId", o.PublisherID)
-	populate(objectMap, "saasResourceId", o.SaasResourceID)
+	populate(objectMap, "saasResourceId", o.SaaSResourceID)
 	populate(objectMap, "status", o.Status)
 	populate(objectMap, "termId", o.TermID)
 	populate(objectMap, "termUnit", o.TermUnit)
@@ -2949,7 +2949,7 @@ func (o *OfferDetail) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "PublisherID", &o.PublisherID)
 			delete(rawMsg, key)
 		case "saasResourceId":
-			err = unpopulate(val, "SaasResourceID", &o.SaasResourceID)
+			err = unpopulate(val, "SaaSResourceID", &o.SaaSResourceID)
 			delete(rawMsg, key)
 		case "status":
 			err = unpopulate(val, "Status", &o.Status)
@@ -3730,7 +3730,7 @@ func (s SaaSResourceDetailsResponse) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "id", s.ID)
 	populate(objectMap, "name", s.Name)
-	populate(objectMap, "saasId", s.SaasID)
+	populate(objectMap, "saasId", s.SaaSID)
 	populate(objectMap, "systemData", s.SystemData)
 	populate(objectMap, "type", s.Type)
 	return json.Marshal(objectMap)
@@ -3752,7 +3752,7 @@ func (s *SaaSResourceDetailsResponse) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "Name", &s.Name)
 			delete(rawMsg, key)
 		case "saasId":
-			err = unpopulate(val, "SaasID", &s.SaasID)
+			err = unpopulate(val, "SaaSID", &s.SaaSID)
 			delete(rawMsg, key)
 		case "systemData":
 			err = unpopulate(val, "SystemData", &s.SystemData)

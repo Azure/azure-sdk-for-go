@@ -23,6 +23,8 @@ Param (
 
 . (Join-Path $PSScriptRoot ".." common scripts common.ps1)
 
+$CHANGELOG_CURRENT_STATUS = "(Current)"
+
 $moduleProperties = Get-PkgProperties -PackageName $ModulePath
 
 if (!$moduleProperties)
@@ -31,12 +33,13 @@ if (!$moduleProperties)
   exit 1
 }
 
-$incrementVersion = !$NewVersionString;
+$releasedVersion = $moduleProperties.Version
+$incrementVersion = !$NewVersionString
 
 if ($incrementVersion) {
-  $semVer = [AzureEngSemanticVersion]::ParseVersionString($moduleProperties.Version);
+  $semVer = [AzureEngSemanticVersion]::ParseVersionString($releasedVersion)
   if (!$semVer) {
-    LogError "Could not parse existing version $($moduleProperties.Version)"
+    LogError "Could not parse existing version $releasedVersion"
     exit 1
   }
 
@@ -54,22 +57,70 @@ Write-Verbose "New Version: $semVer"
 
 # Update version in version file.
 $versionFileContent = Get-Content -Path $moduleProperties.VersionFile -Raw
-$newVersionFileContent = $versionFileContent -replace $moduleProperties.Version, $semVer.ToString()
+$newVersionFileContent = $versionFileContent -replace [regex]::Escape($releasedVersion), $semVer.ToString()
 $newVersionFileContent | Set-Content -Path $moduleProperties.VersionFile -NoNewline
 
-$unreleased = $incrementVersion
 $updateExisting = !$incrementVersion
 
 if ($ReplaceLatestEntryTitle) {
   $updateExisting = $ReplaceLatestEntryTitle
 }
 
-# Update change log entry
-& "${RepoRoot}/eng/common/scripts/Update-ChangeLog.ps1" `
-  -Version $semVer.ToString() `
-  -ChangelogPath $moduleProperties.ChangeLogPath `
-  -Unreleased $unreleased `
-  -ReplaceLatestEntryTitle $updateExisting `
-  -ReleaseDate $releaseDate
+if ($incrementVersion) {
+  $publishDate = if ($ReleaseDate) {
+    try {
+      ([DateTime]$ReleaseDate).ToString($CHANGELOG_DATE_FORMAT)
+    }
+    catch {
+      LogError "Invalid 'ReleaseDate' [$ReleaseDate]. Please use a valid date in the format '$CHANGELOG_DATE_FORMAT'."
+      exit 1
+    }
+  }
+  else {
+    Get-Date -Format $CHANGELOG_DATE_FORMAT
+  }
+
+  # Stamp the released entry's (Current) status with the actual publish date before adding the next (Current) entry.
+  $changeLogEntries = Get-ChangeLogEntries -ChangeLogLocation $moduleProperties.ChangeLogPath
+  if ($changeLogEntries -and $changeLogEntries.Contains($releasedVersion) -and ($changeLogEntries[$releasedVersion].ReleaseStatus -ieq $CHANGELOG_CURRENT_STATUS)) {
+    $changeLogEntries[$releasedVersion].ReleaseStatus = "($publishDate)"
+    $changeLogEntries[$releasedVersion].ReleaseTitle = "$($changeLogEntries.InitialAtxHeader)# $releasedVersion ($publishDate)"
+    Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $changeLogEntries
+  }
+
+  # Add the next version entry (do not pass -ReleaseDate when -Unreleased is true).
+  $LASTEXITCODE = 0
+  & "${RepoRoot}/eng/common/scripts/Update-ChangeLog.ps1" `
+    -Version $semVer.ToString() `
+    -ChangelogPath $moduleProperties.ChangeLogPath `
+    -Unreleased $true `
+    -ReplaceLatestEntryTitle $updateExisting
+
+  if ($LASTEXITCODE -ne 0) {
+    exit $LASTEXITCODE
+  }
+
+  # Ensure the newly added next-version entry uses the (Current) marker.
+  $nextVersion = $semVer.ToString()
+  $updatedEntries = Get-ChangeLogEntries -ChangeLogLocation $moduleProperties.ChangeLogPath
+  if ($updatedEntries -and $updatedEntries.Contains($nextVersion) -and ($updatedEntries[$nextVersion].ReleaseStatus -ieq $CHANGELOG_UNRELEASED_STATUS)) {
+    $updatedEntries[$nextVersion].ReleaseStatus = $CHANGELOG_CURRENT_STATUS
+    $updatedEntries[$nextVersion].ReleaseTitle = "$($updatedEntries.InitialAtxHeader)# $nextVersion $CHANGELOG_CURRENT_STATUS"
+    Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $updatedEntries
+  }
+}
+else {
+  $LASTEXITCODE = 0
+  & "${RepoRoot}/eng/common/scripts/Update-ChangeLog.ps1" `
+    -Version $semVer.ToString() `
+    -ChangelogPath $moduleProperties.ChangeLogPath `
+    -Unreleased $false `
+    -ReplaceLatestEntryTitle $updateExisting `
+    -ReleaseDate $ReleaseDate
+
+  if ($LASTEXITCODE -ne 0) {
+    exit $LASTEXITCODE
+  }
+}
 
 exit 0

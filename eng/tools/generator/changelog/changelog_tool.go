@@ -14,7 +14,6 @@ import (
 	"regexp"
 	"sort"
 	"strings"
-	"time"
 
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/repo"
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/utils"
@@ -436,7 +435,40 @@ func getPreviousVersionAndExports(modulePath string, sdkRepo repo.SDKRepository,
 	return oriExports, previousVersion, nil
 }
 
-// AddChangelogToFileWithReplacement adds changelog to file, replacing existing version if it exists
+const (
+	// CurrentReleaseStatus is the default changelog release status marker for upcoming/releasing versions.
+	CurrentReleaseStatus = utils.ChangelogCurrentStatus
+)
+
+var changelogHeaderRegex = regexp.MustCompile(`^##\s+(\S+)\s+\(([^)]+)\)\s*$`)
+
+func parseChangelogHeader(line string) (ver, status string, ok bool) {
+	matches := changelogHeaderRegex.FindStringSubmatch(strings.TrimSpace(line))
+	if len(matches) != 3 {
+		return "", "", false
+	}
+	return matches[1], matches[2], true
+}
+
+func shouldReplaceChangelogEntry(line, targetVersion string) bool {
+	trimmed := strings.TrimSpace(line)
+	if !strings.HasPrefix(trimmed, "## ") {
+		return false
+	}
+	if ver, status, ok := parseChangelogHeader(trimmed); ok {
+		if ver == targetVersion {
+			return true
+		}
+		if strings.EqualFold(status, CurrentReleaseStatus) || strings.EqualFold(status, "Unreleased") {
+			return true
+		}
+		return false
+	}
+	fields := strings.Fields(strings.TrimPrefix(trimmed, "## "))
+	return len(fields) > 0 && fields[0] == targetVersion
+}
+
+// AddChangelogToFileWithReplacement adds changelog to file, replacing an existing matching version or (Current)/(Unreleased) entry if it exists
 func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Version, modulePath, releaseDate string) (string, error) {
 	path := filepath.Join(modulePath, utils.ChangelogFileName)
 	b, err := os.ReadFile(path)
@@ -447,10 +479,10 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 	oldChangelog := string(b)
 	additionalChangelog := changelog.ToCompactMarkdown()
 	if releaseDate == "" {
-		releaseDate = time.Now().Format("2006-01-02")
+		releaseDate = CurrentReleaseStatus
 	}
 
-	// Look for existing version entry and replace it
+	// Look for existing version or Current/Unreleased entry and replace it
 	versionString := version.String()
 
 	lines := strings.Split(oldChangelog, "\n")
@@ -480,8 +512,8 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 	for ; i < len(lines); i++ {
 		line := lines[i]
 
-		// Check if this is a version header
-		if strings.HasPrefix(strings.TrimSpace(line), "## ") && strings.Contains(line, versionString) {
+		// Replace an existing entry matching this exact version or a prior (Current)/(Unreleased) entry.
+		if shouldReplaceChangelogEntry(line, versionString) {
 			skipLines = true
 			continue
 		}
@@ -512,7 +544,7 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 }
 
 // UpdateLatestChangelogVersion updates the version of the latest (first) changelog entry
-// This is used when setting a specific version - it keeps the changelog content but updates the version number and date
+// This is used when setting a specific version - it keeps the changelog content but updates the version number and status/date
 func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version, releaseDate string) error {
 	changelogPath := filepath.Join(modulePath, utils.ChangelogFileName)
 	b, err := os.ReadFile(changelogPath)
@@ -521,7 +553,7 @@ func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version,
 	}
 
 	if releaseDate == "" {
-		releaseDate = time.Now().Format("2006-01-02")
+		releaseDate = CurrentReleaseStatus
 	}
 
 	lines := strings.Split(string(b), "\n")
@@ -531,7 +563,7 @@ func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version,
 	for _, line := range lines {
 		trimmed := strings.TrimSpace(line)
 
-		// Look for the first version header (e.g., "## 1.0.0 (2025-01-01)" or "## 1.0.0 (Unreleased)")
+		// Look for the first version header (e.g., "## 1.0.0 (Current)", "## 1.0.0 (2025-01-01)", or "## 1.0.0 (Unreleased)")
 		if !foundFirstVersion && strings.HasPrefix(trimmed, "## ") {
 			// Replace the version line with the new version
 			updatedLines = append(updatedLines, fmt.Sprintf("## %s (%s)", newVersion.String(), releaseDate))
@@ -562,7 +594,7 @@ func CreateNewChangelog(modulePath string, sdkRepo repo.SDKRepository, packageVe
 	}
 
 	if releaseDate == "" {
-		releaseDate = time.Now().Format("2006-01-02")
+		releaseDate = CurrentReleaseStatus
 	}
 
 	apiVersions, err := readAPIVersions(modulePath)

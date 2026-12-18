@@ -9,9 +9,9 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
 
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/flags"
+	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/utils"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 )
@@ -137,7 +137,7 @@ func buildReplaceMap(rpName, packageName, packageConfig, packageTitle, commitID,
 	replaceMap[PackageTitleKey] = packageTitle
 	replaceMap[CommitIDKey] = commitID
 	if releaseDate == "" {
-		replaceMap[ReleaseDate] = time.Now().Format("2006-01-02")
+		replaceMap[ReleaseDate] = utils.ChangelogCurrentStatus
 	} else {
 		replaceMap[ReleaseDate] = releaseDate
 	}

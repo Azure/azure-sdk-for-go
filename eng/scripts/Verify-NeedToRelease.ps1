@@ -13,19 +13,27 @@ Write-Host "Using API URL $apiUrl"
 
 # VERIFY CHANGELOG
 $PackageProp = Get-PkgProperties -PackageName $PackageName -ServiceDirectory $ServiceDirectory
-$changeLogEntries = Get-ChangeLogEntries -ChangeLogLocation $PackageProp.ChangeLogPath
-$changeLogEntry = $changeLogEntries[$PackageProp.Version]
-
-if (!$changeLogEntry)
+if (!$PackageProp -or !$PackageProp.ChangeLogPath -or !(Test-Path $PackageProp.ChangeLogPath))
 {
-  Write-Host "Changelog does not exist for package: $PackageName, version: $($PackageProp.Version)."
+  Write-Host "Changelog does not exist for package: $PackageName."
   Write-Output "##vso[task.setvariable variable=NeedToRelease;isOutput=true]false"
   return
 }
 
-if ([System.String]::IsNullOrEmpty($changeLogEntry.ReleaseStatus) -or $changeLogEntry.ReleaseStatus -eq $CHANGELOG_UNRELEASED_STATUS)
+$changeLogStatus = [PSCustomObject]@{
+  IsValid = $false
+  Message = ""
+}
+$isValidForRelease = Confirm-ChangeLogEntry `
+  -ChangeLogLocation $PackageProp.ChangeLogPath `
+  -VersionString $PackageProp.Version `
+  -ForRelease $true `
+  -ChangeLogStatus $changeLogStatus `
+  -SuppressErrors $true
+
+if (!$isValidForRelease)
 {
-  Write-Host "Changelog is not in release status for package: $PackageName, version: $($PackageProp.Version)."
+  Write-Host "Changelog is not ready for release for package: $PackageName, version: $($PackageProp.Version). $($changeLogStatus.Message)"
   Write-Output "##vso[task.setvariable variable=NeedToRelease;isOutput=true]false"
   return
 }

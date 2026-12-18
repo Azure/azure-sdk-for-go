@@ -9,7 +9,6 @@ import (
 	"path/filepath"
 	"strings"
 	"text/template"
-	"time"
 )
 
 func ParseTypeSpecTemplates(templateDir, outputDir string, data map[string]any, funcMap template.FuncMap) error {
@@ -18,7 +17,7 @@ func ParseTypeSpecTemplates(templateDir, outputDir string, data map[string]any, 
 	}
 
 	if data["releaseDate"] == "" {
-		data["releaseDate"] = time.Now().Format("2006-01-02")
+		data["releaseDate"] = "Current"
 	}
 
 	tpl := template.New("parse.tpl").Funcs(funcMap)

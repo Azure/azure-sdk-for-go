@@ -11,18 +11,16 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azdatalake"
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azdatalake/sas"
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azdatalake/service"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
 func TestGetSASURLAccountPermissions(t *testing.T) {
 	cred, err := azdatalake.NewSharedKeyCredential("acct1", "ZmFrZWtleQ==")
-	if err != nil {
-		t.Fatal(err)
-	}
+	require.NoError(t, err)
 
 	client, err := service.NewClientWithSharedKeyCredential("https://acct1.dfs.example.test/", cred, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
+	require.NoError(t, err)
 
 	resources := sas.AccountResourceTypes{Service: true, Container: true, Object: true}
 	tests := []struct {
@@ -56,18 +54,12 @@ func TestGetSASURLAccountPermissions(t *testing.T) {
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			sasURL, err := client.GetSASURL(resources, test.permissions, time.Now().Add(time.Hour), nil)
-			if err != nil {
-				t.Fatal(err)
-			}
+			require.NoError(t, err)
 
 			parsedURL, err := url.Parse(sasURL)
-			if err != nil {
-				t.Fatal(err)
-			}
+			require.NoError(t, err)
 
-			if got, want := parsedURL.Query().Get("sp"), test.permissions.String(); got != want {
-				t.Errorf("SAS permissions = %q, want %q", got, want)
-			}
+			assert.Equal(t, test.permissions.String(), parsedURL.Query().Get("sp"))
 		})
 	}
 }

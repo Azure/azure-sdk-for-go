@@ -39,6 +39,11 @@ const (
 	SettingFieldsTags SettingFields = generated.SettingFieldsTags
 )
 
+// PossibleSettingFieldsValues returns the possible values for the SettingFields const type.
+func PossibleSettingFieldsValues() []SettingFields {
+	return generated.PossibleSettingFieldsValues()
+}
+
 // SnapshotFields are fields to retrieve from a snapshot.
 type SnapshotFields = generated.SnapshotFields
 
@@ -80,6 +85,11 @@ const (
 	SnapshotFieldsTags SnapshotFields = generated.SnapshotFieldsTags
 )
 
+// PossibleSnapshotFieldsValues returns the possible values for the SnapshotFields const type.
+func PossibleSnapshotFieldsValues() []SnapshotFields {
+	return generated.PossibleSnapshotFieldsValues()
+}
+
 // SnapshotStatus contains the current status of the snapshot
 type SnapshotStatus = generated.SnapshotStatus
 
@@ -97,6 +107,11 @@ const (
 	SnapshotStatusReady SnapshotStatus = generated.SnapshotStatusReady
 )
 
+// PossibleSnapshotStatusValues returns the possible values for the SnapshotStatus const type.
+func PossibleSnapshotStatusValues() []SnapshotStatus {
+	return generated.PossibleSnapshotStatusValues()
+}
+
 // CompositionType is the composition of filters used to create a snapshot.
 type CompositionType = generated.CompositionType
 
@@ -107,3 +122,8 @@ const (
 	// Snapshot is composed with a Key and Label filter
 	CompositionTypeKeyLabel CompositionType = generated.CompositionTypeKeyLabel
 )
+
+// PossibleCompositionTypeValues returns the possible values for the CompositionType const type.
+func PossibleCompositionTypeValues() []CompositionType {
+	return generated.PossibleCompositionTypeValues()
+}

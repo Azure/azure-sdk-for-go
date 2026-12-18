@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"time"
 
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/changelog"
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/cmd/v2/common"
@@ -145,7 +144,7 @@ Examples:
 func processChangelog(sdkRoot, packagePath string, verbose, reportOnly bool) (*ChangelogResult, error) {
 	result := &ChangelogResult{
 		PackagePath: packagePath,
-		ReleaseDate: time.Now().Format("2006-01-02"),
+		ReleaseDate: changelog.CurrentReleaseStatus,
 	}
 
 	// Initialize SDK repo

@@ -6,7 +6,8 @@ package utils
 const (
 	SDKRemoteURL = "https://github.com/Azure/azure-sdk-for-go.git"
 
-	ChangelogFileName     = "CHANGELOG.md"
+	ChangelogFileName      = "CHANGELOG.md"
+	ChangelogCurrentStatus = "Current"
 	GoModFileName         = "go.mod"
 	SdkRootPath           = "/sdk"
 	ReadmeFileName        = "README.md"

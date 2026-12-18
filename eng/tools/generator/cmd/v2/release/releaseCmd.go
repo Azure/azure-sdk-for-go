@@ -259,9 +259,6 @@ func (c *commandContext) generateFromRequest(sdkRepo repo.SDKRepository, specRep
 			c.namespaceName = info.Name
 			c.flags.SpecRPName = info.SpecName
 			c.flags.PackageConfig = info.Tag
-			if info.ReleaseDate != nil {
-				c.flags.ReleaseDate = info.ReleaseDate.Format("2006-01-02")
-			}
 			if err = c.generate(sdkRepo, specCommitHash); err != nil {
 				generateErr = append(generateErr, err)
 				continue
@@ -302,9 +299,6 @@ func (c *commandContext) generateFromRequest(sdkRepo repo.SDKRepository, specRep
 			c.rpName = rpName
 			c.namespaceName = packageInfo.Name
 			c.flags.TypeSpecConfig = packageInfo.TspConfigPath
-			if packageInfo.ReleaseDate != nil {
-				c.flags.ReleaseDate = packageInfo.ReleaseDate.Format("2006-01-02")
-			}
 			if err = c.generate(sdkRepo, specCommitHash); err != nil {
 				generateErr = append(generateErr, err)
 				continue

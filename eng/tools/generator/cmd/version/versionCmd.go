@@ -228,7 +228,7 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 
 		if sdkVersion != "" {
 			// Version was specified - just update the version in the latest changelog entry
-			// Empty string for releaseDate will use current date
+			// Empty string for releaseDate will use Current status
 			if err := changelog.UpdateLatestChangelogVersion(packagePath, newVersion, ""); err != nil {
 				result.Success = false
 				result.Message = fmt.Sprintf("Failed to update CHANGELOG.md version: %v", err)
@@ -236,7 +236,7 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 			}
 		} else if changelogData != nil {
 			// Version was calculated - add/update changelog with generated content
-			// Empty string for releaseDate will use current date
+			// Empty string for releaseDate will use Current status
 			_, err = changelog.AddChangelogToFileWithReplacement(changelogData, newVersion, packagePath, "")
 			if err != nil {
 				result.Success = false
@@ -258,7 +258,7 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 		if verbose {
 			log.Printf("Creating new CHANGELOG.md for new package...")
 		}
-		// Empty string for releaseDate will use current date
+		// Empty string for releaseDate will use Current status
 		if err := changelog.CreateNewChangelog(packagePath, sdkRepo, newVersion.String(), ""); err != nil {
 			result.Success = false
 			result.Message = fmt.Sprintf("Failed to create CHANGELOG.md: %v", err)

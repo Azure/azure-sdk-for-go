@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-10-01-preview/GetOperations.json
+// Generated from example definition: 2026-12-01/GetOperations.json
 func ExampleClient_NewListOperationsPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -93,36 +93,6 @@ func ExampleClient_NewListOperationsPager() {
 		// 					Operation: to.Ptr("Generate new primary or secondary key"),
 		// 					Provider: to.Ptr("Microsoft Maps"),
 		// 					Resource: to.Ptr("Maps Account"),
-		// 				},
-		// 				IsDataAction: to.Ptr(false),
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("Microsoft.Maps/accounts/creators/write"),
-		// 				Display: &armmaps.OperationDisplay{
-		// 					Description: to.Ptr("Create or update a Maps Creator."),
-		// 					Operation: to.Ptr("Create or update a Maps Creator."),
-		// 					Provider: to.Ptr("Microsoft Maps"),
-		// 					Resource: to.Ptr("Creator"),
-		// 				},
-		// 				IsDataAction: to.Ptr(false),
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("Microsoft.Maps/accounts/creators/read"),
-		// 				Display: &armmaps.OperationDisplay{
-		// 					Description: to.Ptr("Get a Maps Creator."),
-		// 					Operation: to.Ptr("Get a Maps Creator."),
-		// 					Provider: to.Ptr("Microsoft Maps"),
-		// 					Resource: to.Ptr("Creator"),
-		// 				},
-		// 				IsDataAction: to.Ptr(false),
-		// 			},
-		// 			{
-		// 				Name: to.Ptr("Microsoft.Maps/accounts/creators/delete"),
-		// 				Display: &armmaps.OperationDisplay{
-		// 					Description: to.Ptr("Delete a Maps Creator."),
-		// 					Operation: to.Ptr("Delete a Maps Creator."),
-		// 					Provider: to.Ptr("Microsoft Maps"),
-		// 					Resource: to.Ptr("Creator"),
 		// 				},
 		// 				IsDataAction: to.Ptr(false),
 		// 			},

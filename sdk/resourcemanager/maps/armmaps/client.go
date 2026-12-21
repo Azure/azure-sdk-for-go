@@ -17,7 +17,7 @@ import (
 // Client contains the methods for the service.
 // Don't use this type directly, use NewClient() instead.
 //
-// Generated from API version 2025-10-01-preview
+// Generated from API version 2026-12-01
 type Client struct {
 	internal *arm.Client
 }
@@ -79,7 +79,7 @@ func (client *Client) listOperationsCreateRequest(ctx context.Context, nextLink 
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20251001Preview)
+		reqQP.Set("api-version", version20261201)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

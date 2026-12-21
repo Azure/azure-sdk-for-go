@@ -121,7 +121,9 @@ jobs:
         inputs:
           version: '$(GO_VERSION_LATEST)'
 
-      - script: npm install -g @azure-tools/typespec-client-generator-cli
+      # Pin tsp-client to 0.33.1 because 0.34.0 prefers main.tsp over client.tsp,
+      # dropping Go client.tsp customizations across resource manager specs.
+      - script: npm install -g @azure-tools/typespec-client-generator-cli@0.33.1
         displayName: 'Install tsp-client'
 
       - script: |

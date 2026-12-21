@@ -11,7 +11,6 @@ import (
 	"strings"
 
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/flags"
-	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/utils"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 )
@@ -57,7 +56,6 @@ func BindFlags(flagSet *pflag.FlagSet) {
 	flagSet.String("template-path", "eng/tools/generator/template/rpName/packageName", "Specifies the path of the template")
 	flagSet.String("package-title", "", "Specifies the title of this package")
 	flagSet.String("commit", "", "Specifies the commit hash of azure-rest-api-specs")
-	flagSet.String("release-date", "", "Specifies the release date in changelog")
 	flagSet.String("package-config", "", "Additional config for package")
 	flagSet.String("package-version", "", "Specify the version number of this release")
 }
@@ -69,7 +67,6 @@ func ParseFlags(flagSet *pflag.FlagSet) Flags {
 		TemplatePath:   flags.GetString(flagSet, "template-path"),
 		PackageTitle:   flags.GetString(flagSet, "package-title"),
 		Commit:         flags.GetString(flagSet, "commit"),
-		ReleaseDate:    flags.GetString(flagSet, "release-date"),
 		PackageConfig:  flags.GetString(flagSet, "package-config"),
 		PackageVersion: flags.GetString(flagSet, "package-version"),
 	}
@@ -81,7 +78,6 @@ type Flags struct {
 	TemplatePath   string
 	PackageTitle   string
 	Commit         string
-	ReleaseDate    string
 	PackageConfig  string
 	PackageVersion string
 }
@@ -104,7 +100,7 @@ func GeneratePackageByTemplate(rpName, packageName string, flags Flags) error {
 	}
 
 	// build the replaceMap
-	buildReplaceMap(rpName, packageName, flags.PackageConfig, flags.PackageTitle, flags.Commit, flags.ReleaseDate, flags.PackageVersion)
+	buildReplaceMap(rpName, packageName, flags.PackageConfig, flags.PackageTitle, flags.Commit, flags.PackageVersion)
 
 	// copy everything to destination directory
 	for _, file := range fileList {
@@ -128,7 +124,7 @@ func GeneratePackageByTemplate(rpName, packageName string, flags Flags) error {
 	return nil
 }
 
-func buildReplaceMap(rpName, packageName, packageConfig, packageTitle, commitID, releaseDate, packageVersion string) {
+func buildReplaceMap(rpName, packageName, packageConfig, packageTitle, commitID, packageVersion string) {
 	replaceMap = make(map[string]string)
 
 	replaceMap[RPNameKey] = rpName
@@ -136,11 +132,6 @@ func buildReplaceMap(rpName, packageName, packageConfig, packageTitle, commitID,
 	replaceMap[PackageConfigKey] = packageConfig
 	replaceMap[PackageTitleKey] = packageTitle
 	replaceMap[CommitIDKey] = commitID
-	if releaseDate == "" {
-		replaceMap[ReleaseDate] = utils.ChangelogCurrentStatus
-	} else {
-		replaceMap[ReleaseDate] = releaseDate
-	}
 	replaceMap[PackageVersion] = packageVersion
 }
 
@@ -182,7 +173,6 @@ const (
 	PackageTitleKey  = "{{packageTitle}}"
 	CommitIDKey      = "{{commitID}}"
 	FilenameSuffix   = ".tpl"
-	ReleaseDate      = "{{releaseDate}}"
 	PackageConfigKey = "{{packageConfig}}"
 	PackageVersion   = "{{packageVersion}}"
 )

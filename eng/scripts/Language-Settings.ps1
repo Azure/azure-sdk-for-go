@@ -225,19 +225,13 @@ function Get-AllPackageInfoFromRepo($ServiceDirectory)
 
 function SetPackageVersion ($PackageName, $Version, $ReleaseDate, $PackageProperties, $ReplaceLatestEntryTitle=$true)
 {
-  if(!$ReleaseDate) {
-    $ReleaseDate = Get-Date -Format "yyyy-MM-dd"
-  }
-
   if (!$PackageProperties) {
     $PackageProperties = Get-PkgProperties -PackageName $PackageName
   }
 
   & "${EngScriptsDir}/Update-ModuleVersion.ps1" `
     -ModulePath $PackageProperties.Name `
-    -NewVersionString $Version `
-    -ReleaseDate $ReleaseDate `
-    -ReplaceLatestEntryTitle $ReplaceLatestEntryTitle
+    -NewVersionString $Version
 }
 
 

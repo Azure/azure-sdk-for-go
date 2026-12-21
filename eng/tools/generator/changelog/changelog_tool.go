@@ -436,7 +436,7 @@ func getPreviousVersionAndExports(modulePath string, sdkRepo repo.SDKRepository,
 }
 
 const (
-	// CurrentReleaseStatus is the default changelog release status marker for upcoming/releasing versions.
+	// CurrentReleaseStatus is the changelog release status marker for upcoming/releasing versions.
 	CurrentReleaseStatus = utils.ChangelogCurrentStatus
 )
 
@@ -450,26 +450,13 @@ func parseChangelogHeader(line string) (ver, status string, ok bool) {
 	return matches[1], matches[2], true
 }
 
-func shouldReplaceChangelogEntry(line, targetVersion string) bool {
-	trimmed := strings.TrimSpace(line)
-	if !strings.HasPrefix(trimmed, "## ") {
-		return false
-	}
-	if ver, status, ok := parseChangelogHeader(trimmed); ok {
-		if ver == targetVersion {
-			return true
-		}
-		if strings.EqualFold(status, CurrentReleaseStatus) || strings.EqualFold(status, "Unreleased") {
-			return true
-		}
-		return false
-	}
-	fields := strings.Fields(strings.TrimPrefix(trimmed, "## "))
-	return len(fields) > 0 && fields[0] == targetVersion
+func isCurrentChangelogEntry(line string) bool {
+	_, status, ok := parseChangelogHeader(line)
+	return ok && strings.EqualFold(status, CurrentReleaseStatus)
 }
 
-// AddChangelogToFileWithReplacement adds changelog to file, replacing an existing matching version or (Current)/(Unreleased) entry if it exists
-func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Version, modulePath, releaseDate string) (string, error) {
+// AddChangelogToFileWithReplacement writes the generated changelog as the (Current) entry, replacing an existing (Current) entry if one exists.
+func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Version, modulePath string) (string, error) {
 	path := filepath.Join(modulePath, utils.ChangelogFileName)
 	b, err := os.ReadFile(path)
 	if err != nil {
@@ -478,11 +465,6 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 
 	oldChangelog := string(b)
 	additionalChangelog := changelog.ToCompactMarkdown()
-	if releaseDate == "" {
-		releaseDate = CurrentReleaseStatus
-	}
-
-	// Look for existing version or Current/Unreleased entry and replace it
 	versionString := version.String()
 
 	lines := strings.Split(oldChangelog, "\n")
@@ -492,7 +474,7 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 
 	// Add the new header
 	newLines = append(newLines, "# Release History", "")
-	newLines = append(newLines, fmt.Sprintf("## %s (%s)", versionString, releaseDate))
+	newLines = append(newLines, fmt.Sprintf("## %s (%s)", versionString, CurrentReleaseStatus))
 	newLines = append(newLines, additionalChangelog)
 	newLines = append(newLines, "")
 
@@ -512,13 +494,13 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 	for ; i < len(lines); i++ {
 		line := lines[i]
 
-		// Replace an existing entry matching this exact version or a prior (Current)/(Unreleased) entry.
-		if shouldReplaceChangelogEntry(line, versionString) {
+		// Replace an existing (Current) entry; preserve all dated historical entries.
+		if isCurrentChangelogEntry(line) {
 			skipLines = true
 			continue
 		}
 
-		// If we're skipping lines (inside the version we want to replace)
+		// If we're skipping lines (inside the (Current) entry being replaced)
 		if skipLines {
 			// Stop skipping when we hit the next version header
 			if strings.HasPrefix(strings.TrimSpace(line), "## ") {
@@ -533,7 +515,6 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 		newLines = append(newLines, line)
 	}
 
-	// If we didn't find the version, all content after "# Release History" has been added
 	finalChangelog := strings.Join(newLines, "\n")
 
 	if err = os.WriteFile(path, []byte(finalChangelog), 0644); err != nil {
@@ -543,17 +524,13 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 	return additionalChangelog, nil
 }
 
-// UpdateLatestChangelogVersion updates the version of the latest (first) changelog entry
-// This is used when setting a specific version - it keeps the changelog content but updates the version number and status/date
-func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version, releaseDate string) error {
+// UpdateLatestChangelogVersion updates the version of the latest (first) changelog entry,
+// keeping the changelog content and marking the entry as (Current).
+func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version) error {
 	changelogPath := filepath.Join(modulePath, utils.ChangelogFileName)
 	b, err := os.ReadFile(changelogPath)
 	if err != nil {
 		return fmt.Errorf("failed to read changelog: %v", err)
-	}
-
-	if releaseDate == "" {
-		releaseDate = CurrentReleaseStatus
 	}
 
 	lines := strings.Split(string(b), "\n")
@@ -563,10 +540,10 @@ func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version,
 	for _, line := range lines {
 		trimmed := strings.TrimSpace(line)
 
-		// Look for the first version header (e.g., "## 1.0.0 (Current)", "## 1.0.0 (2025-01-01)", or "## 1.0.0 (Unreleased)")
+		// Look for the first version header (e.g., "## 1.0.0 (Current)")
 		if !foundFirstVersion && strings.HasPrefix(trimmed, "## ") {
 			// Replace the version line with the new version
-			updatedLines = append(updatedLines, fmt.Sprintf("## %s (%s)", newVersion.String(), releaseDate))
+			updatedLines = append(updatedLines, fmt.Sprintf("## %s (%s)", newVersion.String(), CurrentReleaseStatus))
 			foundFirstVersion = true
 			continue
 		}
@@ -586,15 +563,11 @@ func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version,
 	return nil
 }
 
-// CreateNewChangelog creates a new changelog file for a new module
-func CreateNewChangelog(modulePath string, sdkRepo repo.SDKRepository, packageVersion, releaseDate string) error {
+// CreateNewChangelog creates a new changelog file for a new module with a (Current) entry.
+func CreateNewChangelog(modulePath string, sdkRepo repo.SDKRepository, packageVersion string) error {
 	moduleRelativePath, err := utils.GetRelativePath(modulePath, sdkRepo)
 	if err != nil {
 		return err
-	}
-
-	if releaseDate == "" {
-		releaseDate = CurrentReleaseStatus
 	}
 
 	apiVersions, err := readAPIVersions(modulePath)
@@ -607,7 +580,7 @@ func CreateNewChangelog(modulePath string, sdkRepo repo.SDKRepository, packageVe
 		featuresSection = fmt.Sprintf("### Features Added\n\n- %s\n\n", apiVersionItem)
 	}
 
-	content := fmt.Sprintf("# Release History\n\n## %s (%s)\n%s### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/%s` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt).", packageVersion, releaseDate, featuresSection, moduleRelativePath)
+	content := fmt.Sprintf("# Release History\n\n## %s (%s)\n%s### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/%s` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt).", packageVersion, CurrentReleaseStatus, featuresSection, moduleRelativePath)
 
 	// Write the changelog file
 	changelogPath := filepath.Join(modulePath, utils.ChangelogFileName)

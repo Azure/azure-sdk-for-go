@@ -16,10 +16,6 @@ func ParseTypeSpecTemplates(templateDir, outputDir string, data map[string]any, 
 		return err
 	}
 
-	if data["releaseDate"] == "" {
-		data["releaseDate"] = "Current"
-	}
-
 	tpl := template.New("parse.tpl").Funcs(funcMap)
 	tpl, err := tpl.ParseGlob(filepath.Join(templateDir, "*.tpl"))
 	if err != nil {

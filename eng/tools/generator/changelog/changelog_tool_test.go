@@ -229,15 +229,14 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 		name            string
 		initialContent  string
 		newVersion      string
-		releaseDate     string
 		expectedContent string
 		expectError     bool
 	}{
 		{
-			name: "Update unreleased version",
+			name: "Update Current version",
 			initialContent: `# Release History
 
-## 1.0.0 (Unreleased)
+## 1.0.0-beta.1 (Current)
 
 ### Features Added
 
@@ -250,77 +249,7 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 
 - Initial release
 `,
-			newVersion:  "1.0.0",
-			releaseDate: "2026-01-06",
-			expectedContent: `# Release History
-
-## 1.0.0 (2026-01-06)
-
-### Features Added
-
-- Added new feature X
-- Added new feature Y
-
-## 0.9.0 (2025-01-01)
-
-### Features Added
-
-- Initial release
-`,
-			expectError: false,
-		},
-		{
-			name: "Update with different version",
-			initialContent: `# Release History
-
-## 0.5.0 (Unreleased)
-
-### Bugs Fixed
-
-- Fixed bug A
-
-## 0.4.0 (2025-12-01)
-
-### Features Added
-
-- Feature B
-`,
-			newVersion:  "0.5.0",
-			releaseDate: "2026-01-06",
-			expectedContent: `# Release History
-
-## 0.5.0 (2026-01-06)
-
-### Bugs Fixed
-
-- Fixed bug A
-
-## 0.4.0 (2025-12-01)
-
-### Features Added
-
-- Feature B
-`,
-			expectError: false,
-		},
-		{
-			name: "Default empty releaseDate uses Current",
-			initialContent: `# Release History
-
-## 1.0.0-beta.1 (Unreleased)
-
-### Features Added
-
-- Added new feature X
-
-## 0.9.0 (2025-01-01)
-
-### Features Added
-
-- Initial release
-`,
-			newVersion:  "1.0.0",
-			releaseDate: "",
+			newVersion: "1.0.0",
 			expectedContent: `# Release History
 
 ## 1.0.0 (Current)
@@ -328,12 +257,46 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 ### Features Added
 
 - Added new feature X
+- Added new feature Y
 
 ## 0.9.0 (2025-01-01)
 
 ### Features Added
 
 - Initial release
+`,
+			expectError: false,
+		},
+		{
+			name: "Update with same version keeps Current",
+			initialContent: `# Release History
+
+## 0.5.0 (Current)
+
+### Bugs Fixed
+
+- Fixed bug A
+
+## 0.4.0 (2025-12-01)
+
+### Features Added
+
+- Feature B
+`,
+			newVersion: "0.5.0",
+			expectedContent: `# Release History
+
+## 0.5.0 (Current)
+
+### Bugs Fixed
+
+- Fixed bug A
+
+## 0.4.0 (2025-12-01)
+
+### Features Added
+
+- Feature B
 `,
 			expectError: false,
 		},
@@ -344,7 +307,6 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 No versions yet.
 `,
 			newVersion:  "1.0.0",
-			releaseDate: "2026-01-06",
 			expectError: true,
 		},
 	}
@@ -364,7 +326,7 @@ No versions yet.
 				t.Fatal(err)
 			}
 
-			err = UpdateLatestChangelogVersion(tempDir, version, tc.releaseDate)
+			err = UpdateLatestChangelogVersion(tempDir, version)
 
 			if tc.expectError {
 				require.Error(t, err)
@@ -401,12 +363,12 @@ func TestCreateNewChangelog(t *testing.T) {
 			0644,
 		))
 
-		require.NoError(t, CreateNewChangelog(modulePath, sdkRepo, "0.1.0", "2026-12-08"))
+		require.NoError(t, CreateNewChangelog(modulePath, sdkRepo, "0.1.0"))
 
 		actual, err := os.ReadFile(filepath.Join(modulePath, "CHANGELOG.md"))
 		require.NoError(t, err)
 
-		expected := "# Release History\n\n## 0.1.0 (2026-12-08)\n### Features Added\n\n- Package API versions: Compute to `2026-03-01`, Disk to `2026-03-02`, and Gallery to `2025-12-03`.\n\n### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt)."
+		expected := "# Release History\n\n## 0.1.0 (Current)\n### Features Added\n\n- Package API versions: Compute to `2026-03-01`, Disk to `2026-03-02`, and Gallery to `2025-12-03`.\n\n### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt)."
 		require.Equal(t, expected, string(actual))
 	})
 
@@ -421,27 +383,7 @@ func TestCreateNewChangelog(t *testing.T) {
 		modulePath := filepath.Join(rootDir, "sdk", "resourcemanager", "foo", "armfoo")
 		require.NoError(t, os.MkdirAll(modulePath, 0755))
 
-		require.NoError(t, CreateNewChangelog(modulePath, sdkRepo, "0.1.0", "2026-12-08"))
-
-		actual, err := os.ReadFile(filepath.Join(modulePath, "CHANGELOG.md"))
-		require.NoError(t, err)
-
-		expected := "# Release History\n\n## 0.1.0 (2026-12-08)\n### Other Changes\n\nThe package of `github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/foo/armfoo` is using our [next generation design principles](https://azure.github.io/azure-sdk/general_introduction.html).\n\nTo learn more, please refer to our documentation [Quick Start](https://aka.ms/azsdk/go/mgmt)."
-		require.Equal(t, expected, string(actual))
-	})
-
-	t.Run("default empty releaseDate uses Current", func(t *testing.T) {
-		rootDir := t.TempDir()
-		_, err := git.PlainInit(rootDir, false)
-		require.NoError(t, err)
-
-		sdkRepo, err := repo.OpenSDKRepository(rootDir)
-		require.NoError(t, err)
-
-		modulePath := filepath.Join(rootDir, "sdk", "resourcemanager", "foo", "armfoo")
-		require.NoError(t, os.MkdirAll(modulePath, 0755))
-
-		require.NoError(t, CreateNewChangelog(modulePath, sdkRepo, "0.1.0", ""))
+		require.NoError(t, CreateNewChangelog(modulePath, sdkRepo, "0.1.0"))
 
 		actual, err := os.ReadFile(filepath.Join(modulePath, "CHANGELOG.md"))
 		require.NoError(t, err)
@@ -462,11 +404,10 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 		name            string
 		initialContent  string
 		version         string
-		releaseDate     string
 		expectedContent string
 	}{
 		{
-			name: "replaces prior Current placeholder with different version",
+			name: "replaces existing Current entry with different version",
 			initialContent: `# Release History
 
 ## 1.2.1-beta.1 (Current)
@@ -485,8 +426,7 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 
 - Previous feature
 `,
-			version:     "1.3.0",
-			releaseDate: "",
+			version: "1.3.0",
 			expectedContent: `# Release History
 
 ## 1.3.0 (Current)
@@ -503,12 +443,14 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 `,
 		},
 		{
-			name: "replaces prior Unreleased placeholder with different version",
+			name: "replaces existing Current entry with same version",
 			initialContent: `# Release History
 
-## 1.2.1-beta.1 (Unreleased)
+## 1.3.0 (Current)
 
 ### Features Added
+
+- Old notes
 
 ## 1.2.0 (2026-12-09)
 
@@ -516,8 +458,7 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 
 - Previous feature
 `,
-			version:     "1.3.0",
-			releaseDate: "",
+			version: "1.3.0",
 			expectedContent: `# Release History
 
 ## 1.3.0 (Current)
@@ -534,7 +475,7 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 `,
 		},
 		{
-			name: "does not replace prerelease dated entry when adding stable version",
+			name: "prepends Current entry without replacing dated historical entries",
 			initialContent: `# Release History
 
 ## 1.0.0-beta.1 (2026-01-01)
@@ -543,8 +484,7 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 
 - Initial beta
 `,
-			version:     "1.0.0",
-			releaseDate: "",
+			version: "1.0.0",
 			expectedContent: `# Release History
 
 ## 1.0.0 (Current)
@@ -560,39 +500,6 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 - Initial beta
 `,
 		},
-		{
-			name: "replaces exact matching dated version",
-			initialContent: `# Release History
-
-## 1.2.0 (2026-12-09)
-
-### Features Added
-
-- Old notes
-
-## 1.1.0 (2026-11-01)
-
-### Features Added
-
-- Earlier release
-`,
-			version:     "1.2.0",
-			releaseDate: "",
-			expectedContent: `# Release History
-
-## 1.2.0 (Current)
-### Features Added
-
-- Package API version: Compute to ` + "`2026-03-01`" + `.
-
-
-## 1.1.0 (2026-11-01)
-
-### Features Added
-
-- Earlier release
-`,
-		},
 	}
 
 	for _, tc := range testCases {
@@ -604,7 +511,7 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 			ver, err := semver.NewVersion(tc.version)
 			require.NoError(t, err)
 
-			_, err = AddChangelogToFileWithReplacement(cl, ver, tempDir, tc.releaseDate)
+			_, err = AddChangelogToFileWithReplacement(cl, ver, tempDir)
 			require.NoError(t, err)
 
 			actual, err := os.ReadFile(changelogPath)

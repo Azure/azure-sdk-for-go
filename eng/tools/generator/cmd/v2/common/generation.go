@@ -54,7 +54,6 @@ type GenerateParam struct {
 	NamespaceConfig      string
 	SpecificPackageTitle string
 	SpecRPName           string
-	ReleaseDate          string
 	SkipGenerateExample  bool
 	RemoveTagSet         bool
 	ForceStableVersion   bool
@@ -143,7 +142,6 @@ func (ctx *GenerateContext) GenerateFromSwagger(rpMap map[string][]PackageInfo, 
 				NamespaceName:        packageInfo.Name,
 				SpecRPName:           packageInfo.SpecName,
 				NamespaceConfig:      packageInfo.Config,
-				ReleaseDate:          commonGenerateParam.ReleaseDate,
 				RemoveTagSet:         commonGenerateParam.RemoveTagSet,
 				SkipGenerateExample:  commonGenerateParam.SkipGenerateExample,
 				SpecificPackageTitle: commonGenerateParam.SpecificPackageTitle,
@@ -307,7 +305,6 @@ func (t *SwaggerOnBoardGenerator) PreGenerate(generateParam *GenerateParam) erro
 		Commit:         t.SpecCommitHash,
 		PackageConfig:  generateParam.NamespaceConfig,
 		PackageVersion: t.Version.String(),
-		ReleaseDate:    generateParam.ReleaseDate,
 	}); err != nil {
 		return err
 	}
@@ -326,7 +323,7 @@ func (t *SwaggerOnBoardGenerator) AfterGenerate(generateParam *GenerateParam) (*
 	}
 
 	log.Printf("Create changelog file...")
-	if err = changelog.CreateNewChangelog(t.PackagePath, *t.SDKRepo, "0.1.0", generateParam.ReleaseDate); err != nil {
+	if err = changelog.CreateNewChangelog(t.PackagePath, *t.SDKRepo, "0.1.0"); err != nil {
 		return nil, err
 	}
 
@@ -392,7 +389,7 @@ func (t *SwaggerUpdateGenerator) AfterGenerate(generateParam *GenerateParam) (*G
 	}
 
 	log.Printf("Add changelog to file...")
-	changelogMd, err := changelog.AddChangelogToFileWithReplacement(t.ChangelogResult.ChangelogData, newVersion, t.PackagePath, generateParam.ReleaseDate)
+	changelogMd, err := changelog.AddChangelogToFileWithReplacement(t.ChangelogResult.ChangelogData, newVersion, t.PackagePath)
 	if err != nil {
 		return nil, err
 	}
@@ -597,7 +594,6 @@ func (t *TypeSpecOnBoardGenerator) PreGenerate(generateParam *GenerateParam) err
 		"serviceDir":         strings.Replace(t.ModuleRelativePath, "sdk/", "", 1),
 		"packageTitle":       generateParam.SpecificPackageTitle,
 		"packageVersion":     t.Version.String(),
-		"releaseDate":        generateParam.ReleaseDate,
 	}
 	return typespec.ParseTypeSpecTemplates(filepath.Join(t.SDKPath, "eng/tools/generator/template/typespec"), t.ModulePath, sdkBasicInfo, nil)
 }
@@ -611,7 +607,7 @@ func (t *TypeSpecOnBoardGenerator) AfterGenerate(generateParam *GenerateParam) (
 	}
 
 	log.Printf("Create changelog file...")
-	if err = changelog.CreateNewChangelog(t.PackagePath, *t.SDKRepo, "0.1.0", generateParam.ReleaseDate); err != nil {
+	if err = changelog.CreateNewChangelog(t.PackagePath, *t.SDKRepo, "0.1.0"); err != nil {
 		return nil, err
 	}
 
@@ -696,7 +692,7 @@ func (t *TypeSpecUpdateGenerator) AfterGenerate(generateParam *GenerateParam) (*
 	}
 
 	log.Printf("Add changelog to file...")
-	changelogMd, err := changelog.AddChangelogToFileWithReplacement(t.ChangelogResult.ChangelogData, newVersion, t.ModulePath, generateParam.ReleaseDate)
+	changelogMd, err := changelog.AddChangelogToFileWithReplacement(t.ChangelogResult.ChangelogData, newVersion, t.ModulePath)
 	if err != nil {
 		return nil, err
 	}

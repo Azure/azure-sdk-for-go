@@ -16,14 +16,34 @@ This script bumps up package versions following conventions defined at https://g
 Param (
   [Parameter(Mandatory=$True)]
   [string] $ModulePath,
-  [string] $NewVersionString,
-  [string] $ReleaseDate,
-  [boolean] $ReplaceLatestEntryTitle=$false
- )
+  [string] $NewVersionString
+)
 
 . (Join-Path $PSScriptRoot ".." common scripts common.ps1)
 
 $CHANGELOG_CURRENT_STATUS = "(Current)"
+
+function New-CurrentChangeLogEntry {
+  param (
+    [Parameter(Mandatory = $true)]
+    [string] $Version,
+    [string] $InitialAtxHeader = "#"
+  )
+
+  $content = @("")
+  $sectionsAtxHeader = $InitialAtxHeader + "##"
+  foreach ($recommendedHeader in $RecommendedSectionHeaders) {
+    $content += "$sectionsAtxHeader $recommendedHeader"
+    $content += ""
+  }
+
+  return [pscustomobject]@{
+    ReleaseVersion = $Version
+    ReleaseStatus  = $CHANGELOG_CURRENT_STATUS
+    ReleaseTitle   = "$($InitialAtxHeader)# $Version $CHANGELOG_CURRENT_STATUS"
+    ReleaseContent = $content
+  }
+}
 
 $moduleProperties = Get-PkgProperties -PackageName $ModulePath
 
@@ -53,92 +73,45 @@ else {
   }
 }
 
-Write-Verbose "New Version: $semVer"
+$nextVersion = $semVer.ToString()
+Write-Verbose "New Version: $nextVersion"
 
 # Update version in version file.
 $versionFileContent = Get-Content -Path $moduleProperties.VersionFile -Raw
-$newVersionFileContent = $versionFileContent -replace [regex]::Escape($releasedVersion), $semVer.ToString()
+$newVersionFileContent = $versionFileContent -replace [regex]::Escape($releasedVersion), $nextVersion
 $newVersionFileContent | Set-Content -Path $moduleProperties.VersionFile -NoNewline
 
-$updateExisting = !$incrementVersion
-
-if ($ReplaceLatestEntryTitle) {
-  $updateExisting = $ReplaceLatestEntryTitle
+$changeLogEntries = Get-ChangeLogEntries -ChangeLogLocation $moduleProperties.ChangeLogPath
+if (!$changeLogEntries) {
+  LogError "Failed to read changelog at [$($moduleProperties.ChangeLogPath)]."
+  exit 1
 }
 
 if ($incrementVersion) {
-  $publishDate = if ($ReleaseDate) {
-    try {
-      ([DateTime]$ReleaseDate).ToString($CHANGELOG_DATE_FORMAT)
-    }
-    catch {
-      LogError "Invalid 'ReleaseDate' [$ReleaseDate]. Please use a valid date in the format '$CHANGELOG_DATE_FORMAT'."
-      exit 1
-    }
-  }
-  else {
-    Get-Date -Format $CHANGELOG_DATE_FORMAT
-  }
-
-  # Stamp the released entry's (Current) status with the actual publish date before adding the next (Current) entry.
-  $changeLogEntries = Get-ChangeLogEntries -ChangeLogLocation $moduleProperties.ChangeLogPath
-  if ($changeLogEntries -and $changeLogEntries.Contains($releasedVersion) -and ($changeLogEntries[$releasedVersion].ReleaseStatus -ieq $CHANGELOG_CURRENT_STATUS)) {
+  # Stamp the released entry's (Current) status with the actual publish date.
+  $publishDate = Get-Date -Format $CHANGELOG_DATE_FORMAT
+  if ($changeLogEntries.Contains($releasedVersion) -and ($changeLogEntries[$releasedVersion].ReleaseStatus -ieq $CHANGELOG_CURRENT_STATUS)) {
     $changeLogEntries[$releasedVersion].ReleaseStatus = "($publishDate)"
     $changeLogEntries[$releasedVersion].ReleaseTitle = "$($changeLogEntries.InitialAtxHeader)# $releasedVersion ($publishDate)"
-    Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $changeLogEntries
-  }
-
-  $nextVersion = $semVer.ToString()
-  $existingCurrent = $null
-  if ($changeLogEntries) {
-    $existingCurrent = $changeLogEntries.Values | Where-Object { $_.ReleaseStatus -ieq $CHANGELOG_CURRENT_STATUS } | Select-Object -First 1
-  }
-
-  if ($existingCurrent) {
-    # Reuse the existing (Current) entry rather than adding a duplicate one.
-    if (($existingCurrent.ReleaseVersion -ne $nextVersion) -and (-not $changeLogEntries.Contains($nextVersion))) {
-      $existingVersion = $existingCurrent.ReleaseVersion
-      $existingCurrent.ReleaseVersion = $nextVersion
-      $existingCurrent.ReleaseTitle = "$($changeLogEntries.InitialAtxHeader)# $nextVersion $CHANGELOG_CURRENT_STATUS"
-      $changeLogEntries.Remove($existingVersion)
-      $changeLogEntries.Insert(0, $nextVersion, $existingCurrent)
-      Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $changeLogEntries
-    }
-  }
-  else {
-    # Add the next version entry (do not pass -ReleaseDate when -Unreleased is true).
-    $LASTEXITCODE = 0
-    & "${RepoRoot}/eng/common/scripts/Update-ChangeLog.ps1" `
-      -Version $nextVersion `
-      -ChangelogPath $moduleProperties.ChangeLogPath `
-      -Unreleased $true `
-      -ReplaceLatestEntryTitle $updateExisting
-
-    if ($LASTEXITCODE -ne 0) {
-      exit $LASTEXITCODE
-    }
-
-    # Ensure the newly added next-version entry uses the (Current) marker.
-    $updatedEntries = Get-ChangeLogEntries -ChangeLogLocation $moduleProperties.ChangeLogPath
-    if ($updatedEntries -and $updatedEntries.Contains($nextVersion) -and ($updatedEntries[$nextVersion].ReleaseStatus -ieq $CHANGELOG_UNRELEASED_STATUS)) {
-      $updatedEntries[$nextVersion].ReleaseStatus = $CHANGELOG_CURRENT_STATUS
-      $updatedEntries[$nextVersion].ReleaseTitle = "$($updatedEntries.InitialAtxHeader)# $nextVersion $CHANGELOG_CURRENT_STATUS"
-      Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $updatedEntries
-    }
   }
 }
-else {
-  $LASTEXITCODE = 0
-  & "${RepoRoot}/eng/common/scripts/Update-ChangeLog.ps1" `
-    -Version $semVer.ToString() `
-    -ChangelogPath $moduleProperties.ChangeLogPath `
-    -Unreleased $false `
-    -ReplaceLatestEntryTitle $updateExisting `
-    -ReleaseDate $ReleaseDate
 
-  if ($LASTEXITCODE -ne 0) {
-    exit $LASTEXITCODE
+$existingCurrent = $changeLogEntries.Values | Where-Object { $_.ReleaseStatus -ieq $CHANGELOG_CURRENT_STATUS } | Select-Object -First 1
+if ($existingCurrent) {
+  # Reuse the existing (Current) entry rather than adding a duplicate one.
+  if (($existingCurrent.ReleaseVersion -ne $nextVersion) -and (-not $changeLogEntries.Contains($nextVersion))) {
+    $existingVersion = $existingCurrent.ReleaseVersion
+    $existingCurrent.ReleaseVersion = $nextVersion
+    $existingCurrent.ReleaseTitle = "$($changeLogEntries.InitialAtxHeader)# $nextVersion $CHANGELOG_CURRENT_STATUS"
+    $changeLogEntries.Remove($existingVersion)
+    $changeLogEntries.Insert(0, $nextVersion, $existingCurrent)
   }
 }
+elseif (-not $changeLogEntries.Contains($nextVersion)) {
+  $newEntry = New-CurrentChangeLogEntry -Version $nextVersion -InitialAtxHeader $changeLogEntries.InitialAtxHeader
+  $changeLogEntries.Insert(0, $nextVersion, $newEntry)
+}
+
+Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $changeLogEntries
 
 exit 0

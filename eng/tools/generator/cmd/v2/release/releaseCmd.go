@@ -67,7 +67,6 @@ type Flags struct {
 	PackageTitle        string
 	SDKRepo             string
 	SpecRPName          string
-	ReleaseDate         string
 	SkipCreateBranch    bool
 	SkipGenerateExample bool
 	PackageConfig       string
@@ -83,7 +82,6 @@ func BindFlags(flagSet *pflag.FlagSet) {
 	flagSet.String("sdk-repo", "https://github.com/Azure/azure-sdk-for-go", "Specifies the sdk repo URL for generation")
 	flagSet.String("spec-repo", "https://github.com/Azure/azure-rest-api-specs", "Specifies the swagger repo URL for generation")
 	flagSet.String("spec-rp-name", "", "Specifies the swagger spec RP name, default is RP name")
-	flagSet.String("release-date", "", "Specifies the release date in changelog")
 	flagSet.Bool("skip-create-branch", false, "Skip create release branch after generation")
 	flagSet.Bool("skip-generate-example", false, "Skip generate example for SDK in the same time")
 	flagSet.String("package-config", "", "Additional config for package")
@@ -100,7 +98,6 @@ func ParseFlags(flagSet *pflag.FlagSet) Flags {
 		SDKRepo:             flags.GetString(flagSet, "sdk-repo"),
 		SwaggerRepo:         flags.GetString(flagSet, "spec-repo"),
 		SpecRPName:          flags.GetString(flagSet, "spec-rp-name"),
-		ReleaseDate:         flags.GetString(flagSet, "release-date"),
 		SkipCreateBranch:    flags.GetBool(flagSet, "skip-create-branch"),
 		SkipGenerateExample: flags.GetBool(flagSet, "skip-generate-example"),
 		PackageConfig:       flags.GetString(flagSet, "package-config"),
@@ -167,7 +164,6 @@ func (c *commandContext) generate(sdkRepo repo.SDKRepository, specCommitHash str
 			NamespaceName:        c.namespaceName,
 			SpecificPackageTitle: c.flags.PackageTitle,
 			SpecRPName:           c.flags.SpecRPName,
-			ReleaseDate:          c.flags.ReleaseDate,
 			SkipGenerateExample:  c.flags.SkipGenerateExample,
 			TypeSpecEmitOption:   c.flags.TypeSpecGoOption,
 			TspClientOptions:     c.flags.TspClientOption,
@@ -186,7 +182,6 @@ func (c *commandContext) generate(sdkRepo repo.SDKRepository, specCommitHash str
 			NamespaceConfig:      c.flags.PackageConfig,
 			SpecificPackageTitle: c.flags.PackageTitle,
 			SpecRPName:           c.flags.SpecRPName,
-			ReleaseDate:          c.flags.ReleaseDate,
 			SkipGenerateExample:  c.flags.SkipGenerateExample,
 			ForceStableVersion:   c.flags.ForceStableVersion,
 		})

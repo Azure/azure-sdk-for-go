@@ -1,5 +1,20 @@
 # Release History
 
+## 6.0.0 (2026-12-21)
+### Breaking Changes
+
+- Function `*PrivateEndpointConnectionsClient.CreateOrUpdate` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, workspaceName string, privateEndpointConnectionName string, body PrivateEndpointConnection, options *PrivateEndpointConnectionsClientCreateOrUpdateOptions)` to `(ctx context.Context, resourceGroupName string, workspaceName string, privateEndpointConnectionName string, properties PrivateEndpointConnection, options *PrivateEndpointConnectionsClientCreateOrUpdateOptions)`
+- Function `*WorkspaceConnectionsClient.Create` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, workspaceName string, connectionName string, body WorkspaceConnectionPropertiesV2BasicResource, options *WorkspaceConnectionsClientCreateOptions)` to `(ctx context.Context, resourceGroupName string, workspaceName string, connectionName string, parameters WorkspaceConnectionPropertiesV2BasicResource, options *WorkspaceConnectionsClientCreateOptions)`
+- Function `*WorkspacesClient.BeginCreateOrUpdate` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, workspaceName string, body Workspace, options *WorkspacesClientBeginCreateOrUpdateOptions)` to `(ctx context.Context, resourceGroupName string, workspaceName string, parameters Workspace, options *WorkspacesClientBeginCreateOrUpdateOptions)`
+- Function `*WorkspacesClient.BeginUpdate` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, workspaceName string, body WorkspaceUpdateParameters, options *WorkspacesClientBeginUpdateOptions)` to `(ctx context.Context, resourceGroupName string, workspaceName string, parameters WorkspaceUpdateParameters, options *WorkspacesClientBeginUpdateOptions)`
+- Type of `RegistryPrivateEndpointConnectionProperties.ProvisioningState` has been changed from `*string` to `*RegistryPrivateEndpointConnectionProvisioningState`
+
+### Features Added
+
+- Package API version: Microsoft.MachineLearningServices to `2026-11-01`.
+- New enum type `RegistryPrivateEndpointConnectionProvisioningState` with values `RegistryPrivateEndpointConnectionProvisioningStateCanceled`, `RegistryPrivateEndpointConnectionProvisioningStateFailed`, `RegistryPrivateEndpointConnectionProvisioningStateProvisioning`, `RegistryPrivateEndpointConnectionProvisioningStateSucceeded`
+
+
 ## 5.0.0 (2026-12-07)
 ### Breaking Changes
 

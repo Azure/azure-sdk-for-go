@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01/ManagedNetwork/createOrUpdateRule.json
+// Generated from example definition: 2026-11-01/ManagedNetwork/createOrUpdateRule.json
 func ExampleManagedNetworkSettingsRuleClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -56,7 +56,7 @@ func ExampleManagedNetworkSettingsRuleClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/ManagedNetwork/deleteRule.json
+// Generated from example definition: 2026-11-01/ManagedNetwork/deleteRule.json
 func ExampleManagedNetworkSettingsRuleClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -82,7 +82,7 @@ func ExampleManagedNetworkSettingsRuleClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/ManagedNetwork/getRule.json
+// Generated from example definition: 2026-11-01/ManagedNetwork/getRule.json
 func ExampleManagedNetworkSettingsRuleClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -115,7 +115,7 @@ func ExampleManagedNetworkSettingsRuleClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/ManagedNetwork/listRule.json
+// Generated from example definition: 2026-11-01/ManagedNetwork/listRule.json
 func ExampleManagedNetworkSettingsRuleClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

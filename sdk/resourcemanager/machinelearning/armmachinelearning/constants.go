@@ -5,7 +5,7 @@
 package armmachinelearning
 
 const (
-	version20260901 string = "2026-09-01"
+	version20261101 string = "2026-11-01"
 )
 
 // ActionType - Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.
@@ -3018,6 +3018,30 @@ func PossibleReferenceTypeValues() []ReferenceType {
 		ReferenceTypeDataPath,
 		ReferenceTypeID,
 		ReferenceTypeOutputPath,
+	}
+}
+
+// RegistryPrivateEndpointConnectionProvisioningState - Provisioning state of a registry private endpoint connection.
+type RegistryPrivateEndpointConnectionProvisioningState string
+
+const (
+	// RegistryPrivateEndpointConnectionProvisioningStateCanceled - Provisioning was canceled.
+	RegistryPrivateEndpointConnectionProvisioningStateCanceled RegistryPrivateEndpointConnectionProvisioningState = "Canceled"
+	// RegistryPrivateEndpointConnectionProvisioningStateFailed - Provisioning failed.
+	RegistryPrivateEndpointConnectionProvisioningStateFailed RegistryPrivateEndpointConnectionProvisioningState = "Failed"
+	// RegistryPrivateEndpointConnectionProvisioningStateProvisioning - The connection is being provisioned.
+	RegistryPrivateEndpointConnectionProvisioningStateProvisioning RegistryPrivateEndpointConnectionProvisioningState = "Provisioning"
+	// RegistryPrivateEndpointConnectionProvisioningStateSucceeded - The connection was provisioned successfully.
+	RegistryPrivateEndpointConnectionProvisioningStateSucceeded RegistryPrivateEndpointConnectionProvisioningState = "Succeeded"
+)
+
+// PossibleRegistryPrivateEndpointConnectionProvisioningStateValues returns the possible values for the RegistryPrivateEndpointConnectionProvisioningState const type.
+func PossibleRegistryPrivateEndpointConnectionProvisioningStateValues() []RegistryPrivateEndpointConnectionProvisioningState {
+	return []RegistryPrivateEndpointConnectionProvisioningState{
+		RegistryPrivateEndpointConnectionProvisioningStateCanceled,
+		RegistryPrivateEndpointConnectionProvisioningStateFailed,
+		RegistryPrivateEndpointConnectionProvisioningStateProvisioning,
+		RegistryPrivateEndpointConnectionProvisioningStateSucceeded,
 	}
 }
 

@@ -35,7 +35,7 @@ func ExampleTelemetryExporterResourcesClient_CheckExistence() {
 }
 
 // Generated from example definition: 2026-11-01/AiGatewayTelemetryExporterCreate.json
-func ExampleTelemetryExporterResourcesClient_CreateOrUpdate_createOrUpdateAnAiGatewayTelemetryExporter() {
+func ExampleTelemetryExporterResourcesClient_CreateOrUpdate_createOrUpdateAnAIGatewayTelemetryExporter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

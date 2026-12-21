@@ -14,6 +14,9 @@ func unmarshalLimitJSONObjectClassification(rawMsg json.RawMessage) (LimitJSONOb
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b LimitJSONObjectClassification
 	switch m["limitObjectType"] {
 	case string(LimitTypeLimitValue):

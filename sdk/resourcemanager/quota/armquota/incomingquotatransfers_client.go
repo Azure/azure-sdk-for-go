@@ -15,6 +15,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 )
 
 // IncomingQuotaTransfersClient - Recipient-side incoming quota transfer operations.
@@ -127,11 +128,11 @@ func (client *IncomingQuotaTransfersClient) approveCreateRequest(ctx context.Con
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["If-Match"] = []string{ifMatch}
-	if options != nil && options.RepeatabilityFirstSent != nil {
-		req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(*options.RepeatabilityFirstSent).String()}
-	}
-	if options != nil && options.RepeatabilityRequestID != nil {
-		req.Raw().Header["Repeatability-Request-ID"] = []string{*options.RepeatabilityRequestID}
+	req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(time.Now()).String()}
+	if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {
+		return nil, uuidErr
+	} else {
+		req.Raw().Header["Repeatability-Request-ID"] = []string{uuidV}
 	}
 	if options != nil && options.Body != nil {
 		req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -414,11 +415,11 @@ func (client *IncomingQuotaTransfersClient) rejectCreateRequest(ctx context.Cont
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["If-Match"] = []string{ifMatch}
-	if options != nil && options.RepeatabilityFirstSent != nil {
-		req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(*options.RepeatabilityFirstSent).String()}
-	}
-	if options != nil && options.RepeatabilityRequestID != nil {
-		req.Raw().Header["Repeatability-Request-ID"] = []string{*options.RepeatabilityRequestID}
+	req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(time.Now()).String()}
+	if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {
+		return nil, uuidErr
+	} else {
+		req.Raw().Header["Repeatability-Request-ID"] = []string{uuidV}
 	}
 	if options != nil && options.Body != nil {
 		req.Raw().Header["Content-Type"] = []string{"application/json"}

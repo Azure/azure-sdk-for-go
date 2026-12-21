@@ -98,7 +98,7 @@ func ExampleModelProviderResourcesClient_CreateOrUpdate_createAFoundryModelProvi
 }
 
 // Generated from example definition: 2026-11-01/AiGatewayModelProviderCreateCustom.json
-func ExampleModelProviderResourcesClient_CreateOrUpdate_createACustomModelProviderWithApiKeyAuthentication() {
+func ExampleModelProviderResourcesClient_CreateOrUpdate_createACustomModelProviderWithAPIKeyAuthentication() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

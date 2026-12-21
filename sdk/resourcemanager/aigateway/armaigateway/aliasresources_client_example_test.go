@@ -35,7 +35,7 @@ func ExampleAliasResourcesClient_CheckExistence() {
 }
 
 // Generated from example definition: 2026-11-01/AiGatewayAliasCreate.json
-func ExampleAliasResourcesClient_CreateOrUpdate_createOrUpdateAnAiGatewayAlias() {
+func ExampleAliasResourcesClient_CreateOrUpdate_createOrUpdateAnAIGatewayAlias() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -126,7 +126,7 @@ func ExampleAliasResourcesClient_CreateOrUpdate_createOrUpdateAnAiGatewayAlias()
 }
 
 // Generated from example definition: 2026-11-01/AiGatewayAliasCreateAutoModelSelection.json
-func ExampleAliasResourcesClient_CreateOrUpdate_createAnAiGatewayAliasWithAutomaticModelSelectionAndFailover() {
+func ExampleAliasResourcesClient_CreateOrUpdate_createAnAIGatewayAliasWithAutomaticModelSelectionAndFailover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

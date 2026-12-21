@@ -30,10 +30,25 @@ type AIGateway struct {
 	Type *string
 }
 
+// AIGatewayListResult - The response of a AiGateway list operation.
+type AIGatewayListResult struct {
+	// REQUIRED; The AiGateway items on this page
+	Value []*AIGateway
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // AIGatewayProperties - The properties of an AI gateway.
 type AIGatewayProperties struct {
 	// READ-ONLY; The description of the resource.
 	AIGatewayID *string
+}
+
+// AIGatewayTagsUpdate - The type used for updating tags in AiGateway resources.
+type AIGatewayTagsUpdate struct {
+	// Resource tags.
+	Tags map[string]*string
 }
 
 // APIDefinitionInfo - Information about the formal API definition for the app.
@@ -144,21 +159,6 @@ type AddressResponseProperties struct {
 
 	// Additional virtual IPs.
 	VipMappings []*VirtualIPMapping
-}
-
-// AiGatewayListResult - The response of a AiGateway list operation.
-type AiGatewayListResult struct {
-	// REQUIRED; The AiGateway items on this page
-	Value []*AIGateway
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// AiGatewayTagsUpdate - The type used for updating tags in AiGateway resources.
-type AiGatewayTagsUpdate struct {
-	// Resource tags.
-	Tags map[string]*string
 }
 
 // AiIntegration - AI integration configuration for the app.

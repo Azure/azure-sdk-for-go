@@ -5,9 +5,17 @@
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.ApiManagement",
-      "apiVersion": "2026-09-01-preview",
+      "apiVersion": "2026-11-01",
       "resourceTypes": [
-        "aigateways"
+        "aigateways",
+        "aigateways/apiKeys",
+        "aigateways/privateEndpointConnections",
+        "aigateways/workspaces",
+        "aigateways/workspaces/aliases",
+        "aigateways/workspaces/modelProviders",
+        "aigateways/workspaces/modelProviders/models",
+        "aigateways/workspaces/telemetryExporters",
+        "aigateways/workspaces/toolServers"
       ]
     }
   ],

@@ -524,8 +524,9 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 	return additionalChangelog, nil
 }
 
-// UpdateLatestChangelogVersion updates the version of the latest (first) changelog entry,
-// keeping the changelog content and marking the entry as (Current).
+// UpdateLatestChangelogVersion updates the version of the (Current) changelog entry,
+// keeping its content. If the changelog has only dated historical entries and no (Current)
+// entry, it prepends a new (Current) entry without modifying historical entries.
 func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version) error {
 	changelogPath := filepath.Join(modulePath, utils.ChangelogFileName)
 	b, err := os.ReadFile(changelogPath)
@@ -534,29 +535,32 @@ func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version)
 	}
 
 	lines := strings.Split(string(b), "\n")
-	var updatedLines []string
-	foundFirstVersion := false
+	newHeader := fmt.Sprintf("## %s (%s)", newVersion.String(), CurrentReleaseStatus)
 
-	for _, line := range lines {
-		trimmed := strings.TrimSpace(line)
-
-		// Look for the first version header (e.g., "## 1.0.0 (Current)")
-		if !foundFirstVersion && strings.HasPrefix(trimmed, "## ") {
-			// Replace the version line with the new version
-			updatedLines = append(updatedLines, fmt.Sprintf("## %s (%s)", newVersion.String(), CurrentReleaseStatus))
-			foundFirstVersion = true
-			continue
+	firstVersionIdx := -1
+	for i, line := range lines {
+		if isCurrentChangelogEntry(line) {
+			lines[i] = newHeader
+			if err = os.WriteFile(changelogPath, []byte(strings.Join(lines, "\n")), 0644); err != nil {
+				return fmt.Errorf("failed to write changelog: %v", err)
+			}
+			return nil
 		}
-
-		updatedLines = append(updatedLines, line)
+		if firstVersionIdx == -1 && strings.HasPrefix(strings.TrimSpace(line), "## ") {
+			firstVersionIdx = i
+		}
 	}
 
-	if !foundFirstVersion {
+	if firstVersionIdx == -1 {
 		return fmt.Errorf("no version entry found in changelog")
 	}
 
-	finalChangelog := strings.Join(updatedLines, "\n")
-	if err = os.WriteFile(changelogPath, []byte(finalChangelog), 0644); err != nil {
+	updatedLines := make([]string, 0, len(lines)+2)
+	updatedLines = append(updatedLines, lines[:firstVersionIdx]...)
+	updatedLines = append(updatedLines, newHeader, "")
+	updatedLines = append(updatedLines, lines[firstVersionIdx:]...)
+
+	if err = os.WriteFile(changelogPath, []byte(strings.Join(updatedLines, "\n")), 0644); err != nil {
 		return fmt.Errorf("failed to write changelog: %v", err)
 	}
 

@@ -301,6 +301,29 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 			expectError: false,
 		},
 		{
+			name: "Prepends Current entry when only dated historical entries exist",
+			initialContent: `# Release History
+
+## 1.2.0 (2026-12-09)
+
+### Features Added
+
+- Previous feature
+`,
+			newVersion: "1.3.0",
+			expectedContent: `# Release History
+
+## 1.3.0 (Current)
+
+## 1.2.0 (2026-12-09)
+
+### Features Added
+
+- Previous feature
+`,
+			expectError: false,
+		},
+		{
 			name: "No version entry",
 			initialContent: `# Release History
 

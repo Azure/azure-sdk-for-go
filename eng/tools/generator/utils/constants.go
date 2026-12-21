@@ -8,10 +8,10 @@ const (
 
 	ChangelogFileName      = "CHANGELOG.md"
 	ChangelogCurrentStatus = "Current"
-	GoModFileName         = "go.mod"
-	SdkRootPath           = "/sdk"
-	ReadmeFileName        = "README.md"
-	ClientFactoryFileName = "client_factory.go"
+	GoModFileName          = "go.mod"
+	SdkRootPath            = "/sdk"
+	ReadmeFileName         = "README.md"
+	ClientFactoryFileName  = "client_factory.go"
 
 	SDKReleaseTypeStable = "stable"
 	SDKReleaseTypeBeta   = "beta"

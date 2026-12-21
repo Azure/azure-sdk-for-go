@@ -88,25 +88,43 @@ if ($incrementVersion) {
     Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $changeLogEntries
   }
 
-  # Add the next version entry (do not pass -ReleaseDate when -Unreleased is true).
-  $LASTEXITCODE = 0
-  & "${RepoRoot}/eng/common/scripts/Update-ChangeLog.ps1" `
-    -Version $semVer.ToString() `
-    -ChangelogPath $moduleProperties.ChangeLogPath `
-    -Unreleased $true `
-    -ReplaceLatestEntryTitle $updateExisting
-
-  if ($LASTEXITCODE -ne 0) {
-    exit $LASTEXITCODE
+  $nextVersion = $semVer.ToString()
+  $existingCurrent = $null
+  if ($changeLogEntries) {
+    $existingCurrent = $changeLogEntries.Values | Where-Object { $_.ReleaseStatus -ieq $CHANGELOG_CURRENT_STATUS } | Select-Object -First 1
   }
 
-  # Ensure the newly added next-version entry uses the (Current) marker.
-  $nextVersion = $semVer.ToString()
-  $updatedEntries = Get-ChangeLogEntries -ChangeLogLocation $moduleProperties.ChangeLogPath
-  if ($updatedEntries -and $updatedEntries.Contains($nextVersion) -and ($updatedEntries[$nextVersion].ReleaseStatus -ieq $CHANGELOG_UNRELEASED_STATUS)) {
-    $updatedEntries[$nextVersion].ReleaseStatus = $CHANGELOG_CURRENT_STATUS
-    $updatedEntries[$nextVersion].ReleaseTitle = "$($updatedEntries.InitialAtxHeader)# $nextVersion $CHANGELOG_CURRENT_STATUS"
-    Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $updatedEntries
+  if ($existingCurrent) {
+    # Reuse the existing (Current) entry rather than adding a duplicate one.
+    if (($existingCurrent.ReleaseVersion -ne $nextVersion) -and (-not $changeLogEntries.Contains($nextVersion))) {
+      $existingVersion = $existingCurrent.ReleaseVersion
+      $existingCurrent.ReleaseVersion = $nextVersion
+      $existingCurrent.ReleaseTitle = "$($changeLogEntries.InitialAtxHeader)# $nextVersion $CHANGELOG_CURRENT_STATUS"
+      $changeLogEntries.Remove($existingVersion)
+      $changeLogEntries.Insert(0, $nextVersion, $existingCurrent)
+      Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $changeLogEntries
+    }
+  }
+  else {
+    # Add the next version entry (do not pass -ReleaseDate when -Unreleased is true).
+    $LASTEXITCODE = 0
+    & "${RepoRoot}/eng/common/scripts/Update-ChangeLog.ps1" `
+      -Version $nextVersion `
+      -ChangelogPath $moduleProperties.ChangeLogPath `
+      -Unreleased $true `
+      -ReplaceLatestEntryTitle $updateExisting
+
+    if ($LASTEXITCODE -ne 0) {
+      exit $LASTEXITCODE
+    }
+
+    # Ensure the newly added next-version entry uses the (Current) marker.
+    $updatedEntries = Get-ChangeLogEntries -ChangeLogLocation $moduleProperties.ChangeLogPath
+    if ($updatedEntries -and $updatedEntries.Contains($nextVersion) -and ($updatedEntries[$nextVersion].ReleaseStatus -ieq $CHANGELOG_UNRELEASED_STATUS)) {
+      $updatedEntries[$nextVersion].ReleaseStatus = $CHANGELOG_CURRENT_STATUS
+      $updatedEntries[$nextVersion].ReleaseTitle = "$($updatedEntries.InitialAtxHeader)# $nextVersion $CHANGELOG_CURRENT_STATUS"
+      Set-ChangeLogContent -ChangeLogLocation $moduleProperties.ChangeLogPath -ChangeLogEntries $updatedEntries
+    }
   }
 }
 else {

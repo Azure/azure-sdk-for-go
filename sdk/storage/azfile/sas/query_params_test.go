@@ -221,3 +221,15 @@ func TestEncode(t *testing.T) {
 		require.Equal(t, expected, queryParams.Encode())
 	}
 }
+
+func TestEncodeKeepsStartExpiryAndSignedKeyTimeFormats(t *testing.T) {
+	// st/se and skt/ske use different time formats; each must be encoded in the format it was parsed with.
+	const sas = "se=2021-01-02T05%3A06Z&sig=x&ske=2021-01-03T00%3A00%3A00Z&skoid=o&sks=f&skt=2021-01-01T00%3A00%3A00Z&sktid=t&skv=2025-07-05&st=2021-01-01"
+	values, err := url.ParseQuery(sas)
+	require.NoError(t, err)
+	// map iteration order is random, so parse several times to exercise both key orders
+	for range 20 {
+		queryParams := NewQueryParameters(values, false)
+		require.Equal(t, sas, queryParams.Encode())
+	}
+}

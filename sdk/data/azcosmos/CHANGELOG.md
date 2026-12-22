@@ -10,6 +10,8 @@
 
 ### Bugs Fixed
 
+* When a read attempt times out, start the next allowed retry in the next preferred region if cross-region retries are enabled.
+
 ### Other Changes
 
 ## 1.6.0-beta.6 (2026-11-12)

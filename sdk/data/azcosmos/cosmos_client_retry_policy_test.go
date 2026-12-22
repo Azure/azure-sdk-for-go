@@ -2295,6 +2295,43 @@ func TestReadAttemptTimeoutOuterDelay(t *testing.T) {
 	assert.Len(t, verifier.requests, 3)
 }
 
+func TestReadAttemptTimeoutAdvancesPreferredRegion(t *testing.T) {
+	for _, enabled := range []bool{true, false} {
+		t.Run(fmt.Sprintf("enabled=%t", enabled), func(t *testing.T) {
+			var hosts []string
+			transport := retryPolicyTransportFunc(func(req *http.Request) (*http.Response, error) {
+				hosts = append(hosts, req.URL.Hostname())
+				if len(hosts) <= 2 {
+					<-req.Context().Done()
+					return nil, req.Context().Err()
+				}
+				return readAttemptTimeoutResponse(req, http.StatusOK), nil
+			})
+			client, verifier := newReadAttemptTimeoutTestClient(t, "https://cosmos.test", transport, policy.RetryOptions{
+				MaxRetries: 2, TryTimeout: 50 * time.Millisecond, RetryDelay: time.Millisecond,
+			})
+			regions := []string{"East US", "Central US", "West US"}
+			client.gem.locationCache = makeGEMWithRegions(t, false, regions, enabled).locationCache
+			container, err := client.NewContainer("db", "container")
+			require.NoError(t, err)
+			for range 2 {
+				_, err = container.ReadItem(context.Background(), NewPartitionKeyString("pk"), "item", nil)
+				require.NoError(t, err)
+			}
+
+			require.Len(t, hosts, 4)
+			if enabled {
+				assert.Equal(t, []string{"east-us.documents.azure.com", "central-us.documents.azure.com", "west-us.documents.azure.com", "east-us.documents.azure.com"}, hosts)
+			} else {
+				assert.Equal(t, []string{hosts[0], hosts[0], hosts[0], hosts[0]}, hosts)
+			}
+			assert.Empty(t, client.gem.locationCache.locationUnavailabilityInfoMap)
+			require.Len(t, verifier.requests, 4)
+			assert.Equal(t, retryContext{}, *verifier.requests[2].retryContext)
+		})
+	}
+}
+
 func TestReadAttemptTimeoutCrossRegionWait(t *testing.T) {
 	for _, notSent := range []bool{false, true} {
 		t.Run(fmt.Sprintf("notSent=%t", notSent), func(t *testing.T) {

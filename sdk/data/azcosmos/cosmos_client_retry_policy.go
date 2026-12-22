@@ -186,19 +186,28 @@ const (
 	connectionErrorAmbiguous
 )
 
+// readRegionOffset carries only the routing position across azcore attempts.
+// Retry budgets and endpoint health are independent of an attempt timeout.
+type readRegionOffset int
+
 func (p *clientRetryPolicy) Do(req *policy.Request) (*http.Response, error) {
 	o := pipelineRequestOptions{}
 	if !req.OperationValue(&o) {
 		return nil, fmt.Errorf("failed to obtain request options, please check request being sent: %s", req.Body())
 	}
 
+	var offset readRegionOffset
+	if !o.isWriteOperation && req.OperationValue(&offset) {
+		req.SetOperationValue(readRegionOffset(0))
+	}
 	retryContext := retryContext{}
 	for {
 		// Update the retry context with the latest retry values
 		req.SetOperationValue(retryContext)
 		// Consume the one-shot resolveFromHead override.
-		locationIndex := retryContext.retryCount
+		locationIndex := int(offset) + retryContext.retryCount
 		if retryContext.resolveFromHead {
+			offset = 0
 			locationIndex = 0
 			retryContext.resolveFromHead = false
 		}
@@ -218,9 +227,12 @@ func (p *clientRetryPolicy) Do(req *policy.Request) (*http.Response, error) {
 			}
 			if ctxErr := req.Raw().Context().Err(); ctxErr != nil {
 				if !o.isWriteOperation {
-					// A send or body read failed with a done request context
-					// (attempt timeout or caller cancellation/deadline). Let
-					// azcore check the caller and decide on a fresh attempt.
+					// Only azcore can decide whether the caller still has time
+					// for a fresh attempt. If it retries, try the next region
+					// without marking the current one unavailable to other reads.
+					if ctxErr == context.DeadlineExceeded && p.gem.locationCache.enableCrossRegionRetries {
+						req.SetOperationValue(readRegionOffset(locationIndex + 1))
+					}
 					return nil, err
 				}
 				return nil, errorinfo.NonRetriableError(fmt.Errorf("%w: underlying transport error: %v", ctxErr, err))

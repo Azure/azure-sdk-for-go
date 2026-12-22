@@ -39,7 +39,7 @@ Before writing any comment, run through this gate. If any item applies, stay sil
    parameters** — `userId string` should be `userID string`. Parameters aren't public surface, but leaving
    them inconsistent looks sloppy and spreads.
 
-   **Generated example function names are excluded** (`.github/instructions/go-code.instructions.md`, Rule 9). In generated `*_example_test.go` files, `Example*` scenario suffixes intentionally preserve source casing and can change on regeneration (for example, `VM` to `Vm` or `IP` to `Ip`). Do not flag them or suggest changing the emitter or spec to restore Go acronym casing; continue checking API identifiers.
+   **Generated example function names are excluded.** In generated `*_example_test.go` files, `Example*` scenario suffixes intentionally preserve source casing and can change on regeneration (for example, `VM` to `Vm` or `IP` to `Ip`). Do not flag them or suggest changing the emitter or spec to restore Go acronym casing; continue checking API identifiers.
 
    Before flagging acronym casing on generated code, apply the ordered checks in
    `.github/instructions/go-code.instructions.md` (Rule 7): preserve shipped names (including previews; treat

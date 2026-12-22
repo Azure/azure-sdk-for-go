@@ -14,6 +14,9 @@ func unmarshalAgentDeploymentPropertiesClassification(rawMsg json.RawMessage) (A
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AgentDeploymentPropertiesClassification
 	switch m["deploymentType"] {
 	case string(AgentDeploymentTypeHosted):
@@ -29,6 +32,49 @@ func unmarshalAgentDeploymentPropertiesClassification(rawMsg json.RawMessage) (A
 	return b, nil
 }
 
+func unmarshalAgentHostingConfigurationClassification(rawMsg json.RawMessage) (AgentHostingConfigurationClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b AgentHostingConfigurationClassification
+	switch m["hostingType"] {
+	case string(AgentHostingTypeManagedCluster):
+		b = &ManagedClusterAgentHostingConfiguration{}
+	default:
+		b = &AgentHostingConfiguration{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+func unmarshalAgentHostingConfigurationClassificationArray(rawMsg json.RawMessage) ([]AgentHostingConfigurationClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var rawMessages []json.RawMessage
+	if err := json.Unmarshal(rawMsg, &rawMessages); err != nil {
+		return nil, err
+	}
+	fArray := make([]AgentHostingConfigurationClassification, len(rawMessages))
+	for index, rawMessage := range rawMessages {
+		f, err := unmarshalAgentHostingConfigurationClassification(rawMessage)
+		if err != nil {
+			return nil, err
+		}
+		fArray[index] = f
+	}
+	return fArray, nil
+}
+
 func unmarshalApplicationAuthorizationPolicyClassification(rawMsg json.RawMessage) (ApplicationAuthorizationPolicyClassification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
@@ -36,6 +82,9 @@ func unmarshalApplicationAuthorizationPolicyClassification(rawMsg json.RawMessag
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ApplicationAuthorizationPolicyClassification
 	switch m["type"] {
@@ -54,6 +103,32 @@ func unmarshalApplicationAuthorizationPolicyClassification(rawMsg json.RawMessag
 	return b, nil
 }
 
+func unmarshalComputePropertiesClassification(rawMsg json.RawMessage) (ComputePropertiesClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b ComputePropertiesClassification
+	switch m["computeType"] {
+	case string(ComputeTypeCluster):
+		b = &ClusterComputeProperties{}
+	case string(ComputeTypeContainerInstance):
+		b = &ContainerInstanceComputeProperties{}
+	default:
+		b = &ComputeProperties{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
 func unmarshalConnectionPropertiesV2Classification(rawMsg json.RawMessage) (ConnectionPropertiesV2Classification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
@@ -61,6 +136,9 @@ func unmarshalConnectionPropertiesV2Classification(rawMsg json.RawMessage) (Conn
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ConnectionPropertiesV2Classification
 	switch m["authType"] {
@@ -104,6 +182,9 @@ func unmarshalOutboundRuleClassification(rawMsg json.RawMessage) (OutboundRuleCl
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b OutboundRuleClassification
 	switch m["type"] {

@@ -7,11 +7,11 @@ package armdataprotection_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-07-01/JobCRUD/GetJob.json
+// Generated from example definition: 2026-08-31-preview/JobCRUD/GetJob.json
 func ExampleJobsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -77,7 +77,7 @@ func ExampleJobsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-07-01/JobCRUD/ListJobs.json
+// Generated from example definition: 2026-08-31-preview/JobCRUD/ListJobs.json
 func ExampleJobsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

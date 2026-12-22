@@ -21,7 +21,7 @@ function authorization(core, pat) {
     core.setSecret(token);
     return `Bearer ${token}`;
   } catch (error) {
-    core.warning(`Azure DevOps authentication unavailable (CLI status ${error.status ?? error.code ?? "unknown"}); use PR namespace comments and manually verify inaccessible release pipelines.`);
+    core.warning(`Azure DevOps authentication unavailable (CLI status ${error.status ?? error.code ?? "unknown"}); falling back to PR namespace comments.`);
     return null;
   }
 }
@@ -43,7 +43,7 @@ function devOpsReader(header, fetchImpl = fetch) {
     } catch {
       throw new Error(`Azure DevOps ${route} did not return valid JSON.`);
     }
-    return { data, continuation: response.headers.get("x-ms-continuationtoken") };
+    return { data };
   };
 }
 
@@ -118,36 +118,6 @@ async function namespaceEvidence(api, body, adoRead) {
   return { status: issue ? "satisfied" : "missing", source: issue ? "pr-comment" : null, issue, notes };
 }
 
-async function releasePipeline(path, repo, adoRead) {
-  const definitions = [];
-  const tokens = new Set();
-  let continuation;
-  do {
-    const response = await adoRead("internal", "build/definitions", {
-      repositoryId: `${repo.owner}/${repo.repo}`, repositoryType: "GitHub",
-      yamlFilename: `${path}/ci.yml`, includeAllProperties: "true", processType: "2",
-      ...(continuation ? { continuationToken: continuation } : {}),
-    });
-    if (!Array.isArray(response.data.value) || response.data.count !== response.data.value.length) {
-      throw new Error("Invalid release-pipeline definition response.");
-    }
-    definitions.push(...response.data.value);
-    continuation = response.continuation;
-    if (continuation && (tokens.has(continuation) || tokens.size >= 100)) {
-      throw new Error("Incomplete release-pipeline definition pagination.");
-    }
-    tokens.add(continuation);
-  } while (continuation);
-  if (new Set(definitions.map((definition) => definition.id)).size !== definitions.length ||
-      definitions.some((definition) => !Number.isSafeInteger(definition.id) || definition.id <= 0 ||
-      definition.repository?.id !== `${repo.owner}/${repo.repo}` ||
-      definition.repository?.type !== "GitHub" ||
-      definition.process?.yamlFilename?.replace(/^\//, "") !== `${path}/ci.yml`)) {
-    throw new Error("Release-pipeline definitions do not match the module and repository.");
-  }
-  return { status: definitions.length ? "satisfied" : "missing", definition_ids: definitions.map((item) => item.id) };
-}
-
 async function checkOnboarding(api, modules, body, readText, adoRead) {
   const newModules = modules.filter((module) => module.first_onboard);
   if (!newModules.length) return [];
@@ -165,7 +135,6 @@ async function checkOnboarding(api, modules, body, readText, adoRead) {
   for (const { path } of newModules) {
     results.push({
       path, service_token: serviceToken(path), namespace,
-      pipeline: await verify(`Release pipelines for ${path}`, () => releasePipeline(path, api.context.repo, adoRead)),
       readme: await verify(`README for ${path}`, async () => ({
         status: "semantic-review-required", text: (await readText(`${path}/README.md`)).split(/^##\s/m)[0],
       })),
@@ -174,4 +143,4 @@ async function checkOnboarding(api, modules, body, readText, adoRead) {
   return results;
 }
 
-module.exports = { authorization, devOpsReader, checkOnboarding, namespaceEvidence, releasePipeline, serviceToken };
+module.exports = { authorization, devOpsReader, checkOnboarding, namespaceEvidence, serviceToken };

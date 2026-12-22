@@ -14,6 +14,9 @@ func unmarshalAuthenticationSettingPropertiesClassification(rawMsg json.RawMessa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AuthenticationSettingPropertiesClassification
 	switch m["authenticationKind"] {
 	case string(AuthenticationKindManagedIdentity):
@@ -34,6 +37,9 @@ func unmarshalDiscoveryRuleSpecificationClassification(rawMsg json.RawMessage) (
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DiscoveryRuleSpecificationClassification
 	switch m["kind"] {
@@ -57,6 +63,9 @@ func unmarshalSignalDefinitionPropertiesClassification(rawMsg json.RawMessage) (
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SignalDefinitionPropertiesClassification
 	switch m["signalKind"] {
@@ -82,6 +91,9 @@ func unmarshalSignalRecommendationConfigurationClassification(rawMsg json.RawMes
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SignalRecommendationConfigurationClassification
 	switch m["signalKind"] {

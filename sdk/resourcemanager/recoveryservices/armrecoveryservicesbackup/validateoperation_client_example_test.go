@@ -56,7 +56,7 @@ func ExampleValidateOperationClient_BeginTrigger_triggerValidateOperation() {
 }
 
 // Generated from example definition: 2026-10-01/AzureWorkload/TriggerValidateOperation_SnapshotFilesystemClash.json
-func ExampleValidateOperationClient_BeginTrigger_validateSqlSnapshotRestoreAfterResolvingFilesystemClashes() {
+func ExampleValidateOperationClient_BeginTrigger_validateSQLSnapshotRestoreAfterResolvingFilesystemClashes() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

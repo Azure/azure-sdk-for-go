@@ -931,40 +931,6 @@ type SnapshotsClientListOptions struct {
 	// placeholder for future optional parameters
 }
 
-// SubvolumesClientBeginCreateOptions contains the optional parameters for the SubvolumesClient.BeginCreate method.
-type SubvolumesClientBeginCreateOptions struct {
-	// Resumes the long-running operation from the provided token.
-	ResumeToken string
-}
-
-// SubvolumesClientBeginDeleteOptions contains the optional parameters for the SubvolumesClient.BeginDelete method.
-type SubvolumesClientBeginDeleteOptions struct {
-	// Resumes the long-running operation from the provided token.
-	ResumeToken string
-}
-
-// SubvolumesClientBeginGetMetadataOptions contains the optional parameters for the SubvolumesClient.BeginGetMetadata method.
-type SubvolumesClientBeginGetMetadataOptions struct {
-	// Resumes the long-running operation from the provided token.
-	ResumeToken string
-}
-
-// SubvolumesClientBeginUpdateOptions contains the optional parameters for the SubvolumesClient.BeginUpdate method.
-type SubvolumesClientBeginUpdateOptions struct {
-	// Resumes the long-running operation from the provided token.
-	ResumeToken string
-}
-
-// SubvolumesClientGetOptions contains the optional parameters for the SubvolumesClient.Get method.
-type SubvolumesClientGetOptions struct {
-	// placeholder for future optional parameters
-}
-
-// SubvolumesClientListByVolumeOptions contains the optional parameters for the SubvolumesClient.NewListByVolumePager method.
-type SubvolumesClientListByVolumeOptions struct {
-	// placeholder for future optional parameters
-}
-
 // VolumeGroupsClientBeginCreateOptions contains the optional parameters for the VolumeGroupsClient.BeginCreate method.
 type VolumeGroupsClientBeginCreateOptions struct {
 	// Resumes the long-running operation from the provided token.

@@ -21,7 +21,7 @@ function hasBlockers(review) {
     review.mergeable === false || review.mergeable_state === "blocked" ||
     ciFailuresBlock(review) ||
     review.breaking_changes.some((item) => !["skipped", "approved"].includes(item.status)) ||
-    review.onboarding.some((item) => item.pipeline.status !== "satisfied" || item.namespace.status !== "satisfied" ||
+    review.onboarding.some((item) => item.namespace.status !== "satisfied" ||
       item.readme.status === "unverifiable");
 }
 
@@ -61,7 +61,9 @@ function assertReviewResult(review, prNumber, headSHA) {
     const validBreaking = Array.isArray(review.breaking_changes) && review.breaking_changes.every((item) =>
       Array.isArray(item.items) && item.items.every((entry) => ["Approved", "Unapproved", "Unverifiable"].includes(entry.status)));
     const validOnboarding = Array.isArray(review.onboarding) && review.onboarding.every((item) =>
-      item.pipeline?.status !== "satisfied" || (Array.isArray(item.pipeline.definition_ids) && item.pipeline.definition_ids.length > 0));
+      ["satisfied", "missing", "unverifiable"].includes(item.namespace?.status) &&
+      (item.namespace.status !== "satisfied" || (typeof item.namespace.issue === "string" && item.namespace.issue.trim().length > 0)) &&
+      ["semantic-review-required", "unverifiable"].includes(item.readme?.status));
     if (review.pipeline?.status !== "completed" || !Array.isArray(review.pipeline.failures) ||
         review.pipeline.classification_required !== ciFailuresBlock(review) ||
         !Array.isArray(review.modules) || !validOnboarding || !validBreaking ||
@@ -165,8 +167,6 @@ function formatReviewComment(review, body = "") {
   const outstanding = [];
   for (const item of review.onboarding) {
     const module = `\`${markdown(item.path)}\``;
-    if (item.pipeline.status === "missing") outstanding.push(`- **Pipeline setup** (${module}): comment \`/azp run prepare-pipelines\` on this PR.`);
-    if (item.pipeline.status === "unverifiable") outstanding.push(`- **Pipeline setup** (${module}): ${item.pipeline.errors.map(markdown).join("; ")}. A maintainer must verify the release pipeline.`);
     if (item.namespace.status === "missing") outstanding.push(`- **Namespace approval** (${module}): no approval was established by the available Release Plan or namespace-related PR comment signals. Get namespace approval and comment its GitHub issue or PR link.`);
     if (item.namespace.status === "unverifiable") outstanding.push(`- **Namespace approval** (${module}): ${item.namespace.errors.map(markdown).join("; ")}. A maintainer must verify approval.`);
     if (item.readme.status === "unverifiable") outstanding.push(`- **README service name** (\`${markdown(item.path)}/README.md\`): ${item.readme.errors.map(markdown).join("; ")}. Resolve the access failure before naming review.`);

@@ -47,22 +47,6 @@ func (c *ClientFactory) NewClient() *Client {
 	}
 }
 
-// NewCreatorsClient creates a new instance of CreatorsClient.
-func (c *ClientFactory) NewCreatorsClient() *CreatorsClient {
-	return &CreatorsClient{
-		subscriptionID: c.subscriptionID,
-		internal:       c.internal,
-	}
-}
-
-// NewOperationResultClient creates a new instance of OperationResultClient.
-func (c *ClientFactory) NewOperationResultClient() *OperationResultClient {
-	return &OperationResultClient{
-		subscriptionID: c.subscriptionID,
-		internal:       c.internal,
-	}
-}
-
 // NewOperationStatusClient creates a new instance of OperationStatusClient.
 func (c *ClientFactory) NewOperationStatusClient() *OperationStatusClient {
 	return &OperationStatusClient{

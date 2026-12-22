@@ -14,6 +14,9 @@ func unmarshalApplicationGroupPolicyClassification(rawMsg json.RawMessage) (Appl
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ApplicationGroupPolicyClassification
 	switch m["type"] {
 	case string(ApplicationGroupPolicyTypeThrottlingPolicy):

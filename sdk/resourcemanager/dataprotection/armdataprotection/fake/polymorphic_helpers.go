@@ -6,7 +6,7 @@ package fake
 
 import (
 	"encoding/json"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v5"
 )
 
 func unmarshalAzureBackupRestoreRequestClassification(rawMsg json.RawMessage) (armdataprotection.AzureBackupRestoreRequestClassification, error) {
@@ -16,6 +16,9 @@ func unmarshalAzureBackupRestoreRequestClassification(rawMsg json.RawMessage) (a
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armdataprotection.AzureBackupRestoreRequestClassification
 	switch m["objectType"] {
@@ -41,6 +44,9 @@ func unmarshalFeatureValidationRequestBaseClassification(rawMsg json.RawMessage)
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armdataprotection.FeatureValidationRequestBaseClassification
 	switch m["objectType"] {

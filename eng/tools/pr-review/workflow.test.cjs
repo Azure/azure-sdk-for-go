@@ -536,7 +536,6 @@ test("the actual safe-output guard cleans up rejected reviews without consuming 
     modules: [{ path: "sdk/resourcemanager/compute/armcompute", first_onboard: true }],
     onboarding: [{
       path: "sdk/resourcemanager/compute/armcompute",
-      pipeline: { status: "satisfied", definition_ids: [10], errors: [] },
       namespace: { status: "satisfied", issue: "https://github.com/Azure/azure-sdk/issues/1", errors: [] },
       readme: { status: "semantic-review-required", text: "# Azure Compute", errors: [] },
     }],

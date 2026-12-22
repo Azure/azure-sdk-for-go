@@ -1,6 +1,13 @@
 {
   "apiVersions": {
-    "Microsoft.Carbon": "2025-04-01"
+    "Microsoft.Carbon": "2026-05-01-preview"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Carbon",
+      "apiVersion": "2026-05-01-preview",
+      "resourceTypes": []
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -17,6 +17,9 @@ func unmarshalSettingClassification(rawMsg json.RawMessage) (armcostmanagement.S
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armcostmanagement.SettingClassification
 	switch m["kind"] {
 	case string(armcostmanagement.SettingsKindTaginheritance):

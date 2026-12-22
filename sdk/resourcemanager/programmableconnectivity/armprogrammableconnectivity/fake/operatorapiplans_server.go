@@ -64,8 +64,8 @@ func (o *OperatorAPIPlansServerTransport) dispatchToMethodFake(req *http.Request
 	go func() {
 		var intercepted bool
 		var res result
-		if operatorApiPlansServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = operatorApiPlansServerTransportInterceptor.Do(req)
+		if operatorAPIPlansServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = operatorAPIPlansServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -133,21 +133,15 @@ func (o *OperatorAPIPlansServerTransport) dispatchNewListBySubscriptionPager(req
 		qp := req.URL.Query()
 		filterParam := getOptional(qp.Get("$filter"))
 		topParam, err := parseOptional(qp.Get("$top"), func(v string) (int32, error) {
-			p, parseErr := strconv.ParseInt(v, 10, 32)
-			if parseErr != nil {
-				return 0, parseErr
-			}
-			return int32(p), nil
+			parsed, parseErr := strconv.ParseInt(v, 10, 32)
+			return int32(parsed), parseErr
 		})
 		if err != nil {
 			return nil, err
 		}
 		skipParam, err := parseOptional(qp.Get("$skip"), func(v string) (int32, error) {
-			p, parseErr := strconv.ParseInt(v, 10, 32)
-			if parseErr != nil {
-				return 0, parseErr
-			}
-			return int32(p), nil
+			parsed, parseErr := strconv.ParseInt(v, 10, 32)
+			return int32(parsed), parseErr
 		})
 		if err != nil {
 			return nil, err
@@ -182,7 +176,7 @@ func (o *OperatorAPIPlansServerTransport) dispatchNewListBySubscriptionPager(req
 }
 
 // set this to conditionally intercept incoming requests to OperatorAPIPlansServerTransport
-var operatorApiPlansServerTransportInterceptor interface {
+var operatorAPIPlansServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

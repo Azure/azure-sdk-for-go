@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const { test } = require("node:test");
 const { checkBreakingChanges, moduleVersion, breakingItems, fetchSpecText } = require("./breaking-change-review.cjs");
-const { checkOnboarding, namespaceEvidence, releasePipeline, serviceToken, devOpsReader, authorization } = require("./onboarding-review.cjs");
+const { checkOnboarding, namespaceEvidence, serviceToken, devOpsReader, authorization } = require("./onboarding-review.cjs");
 const { markReadyForReview, gatherModules, checkPipelines, runReview } = require("./review-steps.cjs");
 const { assertReviewResult, assertAgentOutput, hasBlockers, needsAgent, formatReviewComment, prepareAgentOutput,
   guardAndPrepareAgentOutput, publishDeterministicReview, completePublishedReview } = require("./review-output.cjs");
@@ -39,8 +39,6 @@ function fixture(first = false) {
     ]),
     specification: suppression,
     writes: [], reads: [], logs: [], adoCalls: [], fetched: [], pages: [],
-    definitions: [{ id: 10, repository: { id: "Azure/azure-sdk-for-go", type: "GitHub" },
-      process: { yamlFilename: `${path}/ci.yml` } }],
     publishedComment: {
       id: 123, issue_url: "https://api.github.com/repos/Azure/azure-sdk-for-go/issues/42",
       body: "<!-- gh-aw-workflow-id: mgmt-review -->\nReview findings.",
@@ -114,7 +112,6 @@ function fixture(first = false) {
     if (route === "wit/workitems/99") return { data: { fields: {
       "Custom.ReleasePlanID": 37, "Custom.NamespaceApprovalIssue": "https://github.com/Azure/azure-sdk/issues/123",
     } } };
-    if (route === "build/definitions") return { data: { count: state.definitions.length, value: state.definitions } };
     throw new Error(`Unexpected Azure DevOps route ${route}.`);
   };
   state.fetchText = async (url) => {
@@ -318,25 +315,13 @@ test("workflow comments alone or incomplete comment lists do not establish names
   await assert.rejects(namespaceEvidence({ ...state.api, prNumber: 42, commentCount: 2 }, "", state.adoRead), /incomplete/);
 });
 
-test("release-pipeline creation requires a definition for the exact repository and module YAML", async () => {
-  const state = fixture();
-  assert.equal((await releasePipeline(path, state.api.context.repo, state.adoRead)).status, "satisfied");
-  const request = state.adoCalls[0];
-  assert.equal(request.project, "internal");
-  assert.equal(request.parameters.yamlFilename, `${path}/ci.yml`);
-  state.definitions = [];
-  assert.equal((await releasePipeline(path, state.api.context.repo, state.adoRead)).status, "missing");
-  state.definitions = [{ id: 1, repository: { id: "Another/repo", type: "GitHub" }, process: { yamlFilename: `${path}/ci.yml` } }];
-  await assert.rejects(releasePipeline(path, state.api.context.repo, state.adoRead), /do not match/);
-});
-
-test("inaccessible pipelines and README files remain verification errors, not naming issues", async () => {
+test("inaccessible README files remain verification errors, not naming issues", async () => {
   const state = fixture(true);
   state.texts.delete(`${path}/README.md`);
   const results = await checkOnboarding({ ...state.api, prNumber: 42, commentCount: 0 },
     [{ path, first_onboard: true }], "", async () => { throw new Error("README access denied."); },
-    async () => { throw new Error("Pipeline access denied."); });
-  assert.equal(results[0].pipeline.status, "unverifiable");
+    state.adoRead);
+  assert.equal(results[0].namespace.status, "missing");
   assert.deepEqual(results[0].readme, { status: "unverifiable", errors: ["README access denied."] });
 });
 
@@ -414,7 +399,7 @@ test("read clients restrict credential forwarding and preserve HTTP errors", asy
     return { ok: false, status: 403 };
   });
   await assert.rejects(read("Release", "wit/wiql"), /HTTP 403/);
-  await assert.rejects(devOpsReader(null)("internal", "build/definitions"), /authentication/);
+  await assert.rejects(devOpsReader(null)("Release", "wit/wiql"), /authentication/);
   await assert.rejects(fetchSpecText("https://example.com/spec"), /host/);
   const notFound = await fetchSpecText("https://raw.githubusercontent.com/Azure/spec/commit/file", async (_, options) => {
     assert.equal(options.redirect, "error");
@@ -487,15 +472,15 @@ test("absent suppressions link to the pinned directory and never infer approval"
 
 test("the publisher combines only outstanding mechanical and semantic onboarding items", async () => {
   const state = fixture(true);
-  state.definitions = [];
+  state.pr.body = "";
   const result = await state.run();
   const heading = "## ⚠️ First On-Board Service — Action Required";
   const body = formatReviewComment(result, `CI diagnosis.\n\n${heading}\n\n- **README service name**: confirm ${path}/README.md.`);
   assert.equal(body.split(heading).length - 1, 1);
-  assert.match(body, /Pipeline setup/);
+  assert.match(body, /\*\*Namespace approval\*\*/);
   assert.match(body, /README service name/);
-  assert.doesNotMatch(body, /\*\*Namespace approval\*\*/);
-  assert.ok(body.indexOf("CI diagnosis") < body.indexOf("Pipeline setup"));
+  assert.doesNotMatch(body, /Pipeline setup/);
+  assert.ok(body.indexOf("CI diagnosis") < body.indexOf("Namespace approval"));
 });
 
 test("pending CI is published without the agent and updates only completion labels", async () => {
@@ -567,7 +552,7 @@ test("malformed approval rows and missing onboarding evidence cannot be publishe
   invalid.breaking_changes[0].items[0].status = "Unknown";
   assert.throws(() => assertReviewResult(invalid, 42, headSHA), /incomplete or invalid/);
   const missing = structuredClone(review);
-  missing.onboarding[0].pipeline.definition_ids = [];
+  missing.onboarding[0].namespace.issue = "";
   assert.throws(() => assertReviewResult(missing, 42, headSHA), /incomplete or invalid/);
 });
 

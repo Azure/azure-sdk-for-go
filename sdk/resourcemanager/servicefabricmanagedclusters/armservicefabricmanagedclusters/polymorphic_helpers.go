@@ -14,6 +14,9 @@ func unmarshalFaultSimulationContentClassification(rawMsg json.RawMessage) (Faul
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b FaultSimulationContentClassification
 	switch m["faultKind"] {
 	case string(FaultKindZone):
@@ -34,6 +37,9 @@ func unmarshalPartitionClassification(rawMsg json.RawMessage) (PartitionClassifi
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b PartitionClassification
 	switch m["partitionScheme"] {
@@ -60,6 +66,9 @@ func unmarshalScalingMechanismClassification(rawMsg json.RawMessage) (ScalingMec
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ScalingMechanismClassification
 	switch m["kind"] {
 	case string(ServiceScalingMechanismKindAddRemoveIncrementalNamedPartition):
@@ -83,6 +92,9 @@ func unmarshalScalingTriggerClassification(rawMsg json.RawMessage) (ScalingTrigg
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ScalingTriggerClassification
 	switch m["kind"] {
 	case string(ServiceScalingTriggerKindAveragePartitionLoadTrigger):
@@ -105,6 +117,9 @@ func unmarshalServicePlacementPolicyClassification(rawMsg json.RawMessage) (Serv
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ServicePlacementPolicyClassification
 	switch m["type"] {
@@ -153,6 +168,9 @@ func unmarshalServiceResourcePropertiesClassification(rawMsg json.RawMessage) (S
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ServiceResourcePropertiesClassification
 	switch m["serviceKind"] {

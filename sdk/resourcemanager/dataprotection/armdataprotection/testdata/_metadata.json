@@ -1,6 +1,31 @@
 {
   "apiVersions": {
-    "Microsoft.DataProtection": "2026-07-01"
+    "Microsoft.DataProtection": "2026-08-31-preview"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DataProtection",
+      "apiVersion": "2026-08-31-preview",
+      "resourceTypes": [
+        "backupVaults",
+        "backupVaults/backupInstances",
+        "backupVaults/backupInstances/operationResults",
+        "backupVaults/backupInstances/recoveryPoints",
+        "backupVaults/backupJobs",
+        "backupVaults/backupPolicies",
+        "backupVaults/backupResourceGuardProxies",
+        "backupVaults/crossTenantVaultMappings",
+        "backupVaults/crossTenantVaultMappings/backupInstances",
+        "backupVaults/crossTenantVaultMappings/backupInstances/recoveryPoints",
+        "backupVaults/crossTenantVaultMappings/backupJobs",
+        "backupVaults/deletedBackupInstances",
+        "backupVaults/operationResults",
+        "backupVaults/operationStatus",
+        "locations",
+        "locations/deletedVaults",
+        "resourceGuards"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

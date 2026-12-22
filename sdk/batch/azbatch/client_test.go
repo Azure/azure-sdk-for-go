@@ -6,18 +6,276 @@ package azbatch_test
 import (
 	"context"
 	"encoding/json"
+	"io"
+	"net/http"
 	"reflect"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/batch/azbatch"
-	"github.com/Azure/azure-sdk-for-go/sdk/internal/recording"
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 var ctx = context.Background()
+
+func TestNewClient(t *testing.T) {
+	t.Parallel()
+	for _, options := range []*azbatch.ClientOptions{nil, {}} {
+		client, err := azbatch.NewClient("https://batch.local", &fake.TokenCredential{}, options)
+		require.NoError(t, err)
+		require.NotNil(t, client)
+	}
+}
+
+func TestCreateJobRequest(t *testing.T) {
+	t.Parallel()
+	srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+	defer close()
+	date := time.Date(2026, time.November, 18, 0, 0, 0, 0, time.UTC)
+	srv.AppendResponse(
+		mock.WithStatusCode(http.StatusCreated),
+		mock.WithHeader("ETag", `"etag"`),
+		mock.WithHeader("request-id", "server-request-id"),
+		mock.WithPredicate(func(req *http.Request) bool {
+			assert.Equal(t, http.MethodPost, req.Method)
+			assert.Equal(t, "/jobs", req.URL.Path)
+			assert.Equal(t, "2026-10-01", req.URL.Query().Get("api-version"))
+			assert.Equal(t, "42", req.URL.Query().Get("timeOut"))
+			assert.Equal(t, "request-id", req.Header.Get("client-request-id"))
+			assert.Equal(t, date.Format(http.TimeFormat), req.Header.Get("ocp-date"))
+			body, err := io.ReadAll(req.Body)
+			assert.NoError(t, err)
+			assert.JSONEq(t, `{"id":"job","poolInfo":{"poolId":"pool"}}`, string(body))
+			return true
+		}),
+	)
+	// A matching predicate also consumes the following queued response.
+	srv.AppendResponse()
+	client, err := azbatch.NewClient("https://batch.local", &fake.TokenCredential{}, &azbatch.ClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: srv},
+	})
+	require.NoError(t, err)
+	response, err := client.CreateJob(ctx, azbatch.CreateJobContent{
+		ID:       to.Ptr("job"),
+		PoolInfo: &azbatch.PoolInfo{PoolID: to.Ptr("pool")},
+	}, &azbatch.CreateJobOptions{
+		ClientRequestID: to.Ptr("request-id"),
+		OCPDate:         &date,
+		Timeout:         to.Ptr(int32(42)),
+	})
+	require.NoError(t, err)
+	require.Equal(t, to.Ptr(azcore.ETag(`"etag"`)), response.ETag)
+	require.Equal(t, to.Ptr("server-request-id"), response.RequestID)
+}
+
+func TestOptionalRequestBodies(t *testing.T) {
+	t.Parallel()
+	for _, test := range []struct {
+		name       string
+		path       string
+		statusCode int
+		body       string
+		call       func(*azbatch.Client, bool) error
+	}{
+		{
+			name:       "DeallocateNode",
+			path:       "/pools/pool/nodes/node/deallocate",
+			statusCode: http.StatusAccepted,
+			body:       `{"nodeDeallocateOption":"taskcompletion"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.DeallocateNodeOptions{}
+				if withBody {
+					options.Options = &azbatch.DeallocateNodeContent{
+						NodeDeallocateOption: to.Ptr(azbatch.NodeDeallocateOptionTaskCompletion),
+					}
+				}
+				_, err := client.DeallocateNode(ctx, "pool", "node", options)
+				return err
+			},
+		},
+		{
+			name:       "DisableNodeScheduling",
+			path:       "/pools/pool/nodes/node/disablescheduling",
+			statusCode: http.StatusOK,
+			body:       `{"nodeDisableSchedulingOption":"taskcompletion"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.DisableNodeSchedulingOptions{}
+				if withBody {
+					options.Options = &azbatch.DisableNodeSchedulingContent{
+						NodeDisableSchedulingOption: to.Ptr(azbatch.NodeDisableSchedulingOptionTaskCompletion),
+					}
+				}
+				_, err := client.DisableNodeScheduling(ctx, "pool", "node", options)
+				return err
+			},
+		},
+		{
+			name:       "RebootNode",
+			path:       "/pools/pool/nodes/node/reboot",
+			statusCode: http.StatusAccepted,
+			body:       `{"nodeRebootOption":"taskcompletion"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.RebootNodeOptions{}
+				if withBody {
+					options.Options = &azbatch.RebootNodeContent{
+						NodeRebootKind: to.Ptr(azbatch.NodeRebootKindTaskCompletion),
+					}
+				}
+				_, err := client.RebootNode(ctx, "pool", "node", options)
+				return err
+			},
+		},
+		{
+			name:       "ReimageNode",
+			path:       "/pools/pool/nodes/node/reimage",
+			statusCode: http.StatusAccepted,
+			body:       `{"nodeReimageOption":"taskcompletion"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.ReimageNodeOptions{}
+				if withBody {
+					options.Options = &azbatch.ReimageNodeContent{
+						NodeReimageOption: to.Ptr(azbatch.NodeReimageOptionTaskCompletion),
+					}
+				}
+				_, err := client.ReimageNode(ctx, "pool", "node", options)
+				return err
+			},
+		},
+		{
+			name:       "TerminateJob",
+			path:       "/jobs/job/terminate",
+			statusCode: http.StatusAccepted,
+			body:       `{"terminateReason":"requested by user"}`,
+			call: func(client *azbatch.Client, withBody bool) error {
+				options := &azbatch.TerminateJobOptions{}
+				if withBody {
+					options.Options = &azbatch.TerminateJobContent{
+						TerminationReason: to.Ptr("requested by user"),
+					}
+				}
+				_, err := client.TerminateJob(ctx, "job", options)
+				return err
+			},
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			for _, body := range []struct {
+				name    string
+				include bool
+			}{
+				{name: "WithBody", include: true},
+				{name: "WithoutBody"},
+			} {
+				t.Run(body.name, func(t *testing.T) {
+					t.Parallel()
+					srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+					defer close()
+					srv.AppendResponse(
+						mock.WithStatusCode(test.statusCode),
+						mock.WithPredicate(func(req *http.Request) bool {
+							assert.Equal(t, http.MethodPost, req.Method)
+							assert.Equal(t, test.path, req.URL.Path)
+							assert.Equal(t, "2026-10-01", req.URL.Query().Get("api-version"))
+							data, err := io.ReadAll(req.Body)
+							assert.NoError(t, err)
+							if body.include {
+								assert.Equal(t, "application/json; odata=minimalmetadata", req.Header.Get("Content-Type"))
+								assert.JSONEq(t, test.body, string(data))
+							} else {
+								assert.Empty(t, data)
+								assert.Empty(t, req.Header.Get("Content-Type"))
+							}
+							return true
+						}),
+					)
+					srv.AppendResponse()
+					client, err := azbatch.NewClient("https://batch.local", &fake.TokenCredential{}, &azbatch.ClientOptions{
+						ClientOptions: azcore.ClientOptions{Transport: srv},
+					})
+					require.NoError(t, err)
+					require.NoError(t, test.call(client, body.include))
+				})
+			}
+		})
+	}
+}
+
+func TestFileResponseHeaders(t *testing.T) {
+	t.Parallel()
+	created := time.Date(2026, time.November, 18, 0, 0, 0, 0, time.UTC)
+	check := func(t *testing.T, requestID *string, directory *bool, mode, url *string, creationTime *time.Time) {
+		t.Helper()
+		assert.Equal(t, to.Ptr("server-request-id"), requestID)
+		assert.Equal(t, to.Ptr(false), directory)
+		assert.Equal(t, to.Ptr("0644"), mode)
+		assert.Equal(t, to.Ptr("https://batch.local/file.txt"), url)
+		require.NotNil(t, creationTime)
+		assert.WithinDuration(t, created, *creationTime, 0)
+	}
+	for _, test := range []struct {
+		name string
+		get  func(*testing.T, *azbatch.Client)
+	}{
+		{
+			name: "NodeFile",
+			get: func(t *testing.T, client *azbatch.Client) {
+				response, err := client.GetNodeFile(ctx, "pool", "node", "file.txt", nil)
+				require.NoError(t, err)
+				defer func() { assert.NoError(t, response.Body.Close()) }()
+				check(t, response.RequestID, response.OCPBatchFileIsDirectory, response.OCPBatchFileMode, response.OCPBatchFileURL, response.OCPCreationTime)
+			},
+		},
+		{
+			name: "NodeFileProperties",
+			get: func(t *testing.T, client *azbatch.Client) {
+				response, err := client.GetNodeFileProperties(ctx, "pool", "node", "file.txt", nil)
+				require.NoError(t, err)
+				check(t, response.RequestID, response.OCPBatchFileIsDirectory, response.OCPBatchFileMode, response.OCPBatchFileURL, response.OCPCreationTime)
+			},
+		},
+		{
+			name: "TaskFile",
+			get: func(t *testing.T, client *azbatch.Client) {
+				response, err := client.GetTaskFile(ctx, "job", "task", "file.txt", nil)
+				require.NoError(t, err)
+				defer func() { assert.NoError(t, response.Body.Close()) }()
+				check(t, response.RequestID, response.OCPBatchFileIsDirectory, response.OCPBatchFileMode, response.OCPBatchFileURL, response.OCPCreationTime)
+			},
+		},
+		{
+			name: "TaskFileProperties",
+			get: func(t *testing.T, client *azbatch.Client) {
+				response, err := client.GetTaskFileProperties(ctx, "job", "task", "file.txt", nil)
+				require.NoError(t, err)
+				check(t, response.RequestID, response.OCPBatchFileIsDirectory, response.OCPBatchFileMode, response.OCPBatchFileURL, response.OCPCreationTime)
+			},
+		},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+			srv, close := mock.NewServer(mock.WithTransformAllRequestsToTestServerUrl())
+			defer close()
+			srv.SetResponse(
+				mock.WithHeader("request-id", "server-request-id"),
+				mock.WithHeader("ocp-batch-file-isdirectory", "false"),
+				mock.WithHeader("ocp-batch-file-mode", "0644"),
+				mock.WithHeader("ocp-batch-file-url", "https://batch.local/file.txt"),
+				mock.WithHeader("ocp-creation-time", created.Format(http.TimeFormat)),
+			)
+			client, err := azbatch.NewClient("https://batch.local", &fake.TokenCredential{}, &azbatch.ClientOptions{
+				ClientOptions: azcore.ClientOptions{Transport: srv},
+			})
+			require.NoError(t, err)
+			test.get(t, client)
+		})
+	}
+}
 
 func TestApplications(t *testing.T) {
 	client := record(t)
@@ -33,40 +291,6 @@ func TestApplications(t *testing.T) {
 			require.NotNil(t, ga)
 		}
 	}
-}
-
-func TestCertificates(t *testing.T) {
-	if recording.GetRecordMode() != recording.PlaybackMode {
-		t.Skip("https://github.com/Azure/azure-sdk-for-go/issues/24713")
-	}
-	client := record(t)
-	cc, err := client.CreateCertificate(ctx, azbatch.Certificate{
-		Format: to.Ptr(azbatch.CertificateFormatCER),
-		// no secret here, only an expired, self-signed cert, private key not included
-		Data:                to.Ptr("MIIDazCCAlOgAwIBAgIUF2VIP4+AnEtb52KTCHbo4+fESfswDQYJKoZIhvcNAQELBQAwRTELMAkGA1UEBhMCQVUxEzARBgNVBAgMClNvbWUtU3RhdGUxITAfBgNVBAoMGEludGVybmV0IFdpZGdpdHMgUHR5IEx0ZDAeFw0xOTEwMzAyMjQ2MjBaFw0yMjA4MTkyMjQ2MjBaMEUxCzAJBgNVBAYTAkFVMRMwEQYDVQQIDApTb21lLVN0YXRlMSEwHwYDVQQKDBhJbnRlcm5ldCBXaWRnaXRzIFB0eSBMdGQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDL1hG+JYCfIPp3tlZ05J4pYIJ3Ckfs432bE3rYuWlR2w9KqdjWkKxuAxpjJ+T+uoqVaT3BFMfi4ZRYOCI69s4+lP3DwR8uBCp9xyVkF8thXfS3iui0liGDviVBoBJJWvjDFU8a/Hseg+QfoxAb6tx0kEc7V3ozBLWoIDJjfwJ3NdsLZGVtAC34qCWeEIvS97CDA4g3Kc6hYJIrAa7pxHzo/Nd0U3e7z+DlBcJV7dY6TZUyjBVTpzppWe+XQEOfKsjkDNykHEC1C1bClG0u7unS7QOBMd6bOGkeL+Bc+n22slTzs5amsbDLNuobSaUsFt9vgD5jRD6FwhpXwj/Ek0F7AgMBAAGjUzBRMB0GA1UdDgQWBBT6Mf9uXFB67bY2PeW3GCTKfkO7vDAfBgNVHSMEGDAWgBT6Mf9uXFB67bY2PeW3GCTKfkO7vDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQCZ1+kTISX85v9/ag7glavaPFUYsOSOOofl8gSzov7L01YL+srq7tXdvZmWrjQ/dnOYh18rp9rb24vwIYxNioNG/M2cW1jBJwEGsDPOwdPV1VPcRmmUJW9kY130gRHBCd/NqB7dIkcQnpNsxPIIWI+sRQp73U0ijhOByDnCNHLHon6vbfFTwkO1XggmV5BdZ3uQJNJyckILyNzlhmf6zhonMp4lVzkgxWsAm2vgdawd6dmBa+7Avb2QK9s+IdUSutFhDgW2L12Obgh12Y4sf1iKQXA0RbZ2k+XQIz8EKZa7vJQY0ciYXSgB/BV3a96xX3cxLIPL8Vam8Ytkopi3gsGA"),
-		Thumbprint:          to.Ptr("8CA6895C58FD5C9AEED13121F784629BE0261977"),
-		ThumbprintAlgorithm: to.Ptr("sha1"),
-	}, nil)
-	require.NoError(t, err)
-	require.NotNil(t, cc)
-
-	n := 0
-	for certs := client.NewListCertificatesPager(nil); certs.More(); {
-		page, err := certs.NextPage(ctx)
-		require.NoError(t, err)
-		require.NotNil(t, page)
-		for _, c := range page.Value {
-			require.NotNil(t, c)
-			gc, err := client.GetCertificate(ctx, *c.ThumbprintAlgorithm, *c.Thumbprint, nil)
-			require.NoError(t, err)
-			require.NotNil(t, gc)
-			dc, err := client.DeleteCertificate(ctx, *c.ThumbprintAlgorithm, *c.Thumbprint, nil)
-			require.NoError(t, err)
-			require.NotNil(t, dc)
-			n++
-		}
-	}
-	require.Greater(t, n, 0, "no certificates found")
 }
 
 func TestDeallocateNode(t *testing.T) {
@@ -183,11 +407,11 @@ func TestJob(t *testing.T) {
 		Constraints: &azbatch.JobConstraints{
 			MaxWallClockTime: to.Ptr("PT1H"),
 		},
-		ID:                 to.Ptr(jid),
-		JobPreparationTask: &azbatch.JobPreparationTask{CommandLine: to.Ptr("/bin/sh -c 'echo preparing'")},
-		JobReleaseTask:     &azbatch.JobReleaseTask{CommandLine: to.Ptr("/bin/sh -c 'echo release'")},
-		OnAllTasksComplete: to.Ptr(azbatch.OnAllTasksCompleteNoAction),
-		PoolInfo:           &azbatch.PoolInfo{PoolID: to.Ptr(poolID)},
+		ID:                   to.Ptr(jid),
+		JobPreparationTask:   &azbatch.JobPreparationTask{CommandLine: to.Ptr("/bin/sh -c 'echo preparing'")},
+		JobReleaseTask:       &azbatch.JobReleaseTask{CommandLine: to.Ptr("/bin/sh -c 'echo release'")},
+		AllTasksCompleteMode: to.Ptr(azbatch.AllTasksCompleteModeNoAction),
+		PoolInfo:             &azbatch.PoolInfo{PoolID: to.Ptr(poolID)},
 	}, nil)
 	require.NoError(t, err)
 	require.NotNil(t, cj)
@@ -372,7 +596,7 @@ func TestNode(t *testing.T) {
 	require.NotNil(t, df)
 
 	rm, err := client.RemoveNodes(ctx, poolID, azbatch.RemoveNodeContent{
-		NodeList: []string{*node.ID},
+		NodeIDs: []string{*node.ID},
 	}, nil)
 	require.NoError(t, err)
 	require.NotNil(t, rm)
@@ -427,7 +651,7 @@ func TestPool(t *testing.T) {
 
 	_, err = poll(
 		func() azbatch.Pool {
-			gp, err := client.GetPool(ctx, *pool.ID, &azbatch.GetPoolOptions{SelectParam: []string{"allocationState"}})
+			gp, err := client.GetPool(ctx, *pool.ID, &azbatch.GetPoolOptions{Select: []string{"allocationState"}})
 			require.NoError(t, err)
 			return gp.Pool
 		},
@@ -485,6 +709,68 @@ func TestReimageNode(t *testing.T) {
 	require.NotNil(t, rn)
 }
 
+func TestModelAcronyms(t *testing.T) {
+	t.Parallel()
+	for _, test := range []struct {
+		model any
+		body  string
+	}{
+		{
+			model: &azbatch.OSDisk{DiskSizeGB: to.Ptr(int32(64))},
+			body:  `{"diskSizeGB":64}`,
+		},
+		{
+			model: &azbatch.JobNetworkConfiguration{SkipWithdrawFromVNet: to.Ptr(true)},
+			body:  `{"skipWithdrawFromVNet":true}`,
+		},
+		{
+			model: &azbatch.NetworkConfiguration{
+				DynamicVNetAssignmentScope: to.Ptr(azbatch.DynamicVNetAssignmentScopeJob),
+			},
+			body: `{"dynamicVNetAssignmentScope":"job"}`,
+		},
+		{
+			model: &azbatch.JobStatistics{
+				ReadIOGiB:  to.Ptr(float32(1.5)),
+				WriteIOGiB: to.Ptr(float32(2.5)),
+				ReadIOPS:   to.Ptr(int64(3)),
+				WriteIOPS:  to.Ptr(int64(4)),
+			},
+			body: `{"readIOGiB":1.5,"writeIOGiB":2.5,"readIOps":"3","writeIOps":"4"}`,
+		},
+		{
+			model: &azbatch.JobScheduleStatistics{
+				ReadIOGiB:  to.Ptr(float32(1.5)),
+				WriteIOGiB: to.Ptr(float32(2.5)),
+			},
+			body: `{"readIOGiB":1.5,"writeIOGiB":2.5}`,
+		},
+		{
+			model: &azbatch.TaskStatistics{
+				ReadIOGiB:  to.Ptr(float32(1.5)),
+				WriteIOGiB: to.Ptr(float32(2.5)),
+			},
+			body: `{"readIOGiB":1.5,"writeIOGiB":2.5}`,
+		},
+		{
+			model: &azbatch.VirtualMachineConfiguration{
+				OSDisk: &azbatch.OSDisk{DiskSizeGB: to.Ptr(int32(64))},
+			},
+			body: `{"osDisk":{"diskSizeGB":64}}`,
+		},
+	} {
+		t.Run(reflect.TypeOf(test.model).Elem().Name(), func(t *testing.T) {
+			t.Parallel()
+			data, err := json.Marshal(test.model)
+			require.NoError(t, err)
+			assert.JSONEq(t, test.body, string(data))
+			decoded := reflect.New(reflect.TypeOf(test.model).Elem()).Interface()
+			require.NoError(t, json.Unmarshal([]byte(test.body), decoded))
+			assert.Equal(t, test.model, decoded)
+		})
+	}
+}
+
 func TestSerDe(t *testing.T) {
 	t.Parallel()
 	for _, model := range []interface {
@@ -492,12 +778,11 @@ func TestSerDe(t *testing.T) {
 		json.Unmarshaler
 	}{
 		&azbatch.AccountListSupportedImagesResult{},
-		&azbatch.AddTaskCollectionResult{},
+		&azbatch.CreateTaskCollectionResult{},
 		&azbatch.AffinityInfo{},
 		&azbatch.Application{},
 		&azbatch.ApplicationListResult{},
 		&azbatch.ApplicationPackageReference{},
-		&azbatch.AuthenticationTokenSettings{},
 		&azbatch.AutoPoolSpecification{},
 		&azbatch.AutoScaleRun{},
 		&azbatch.AutoScaleRunError{},
@@ -505,9 +790,6 @@ func TestSerDe(t *testing.T) {
 		&azbatch.AutomaticOSUpgradePolicy{},
 		&azbatch.AzureBlobFileSystemConfiguration{},
 		&azbatch.AzureFileShareConfiguration{},
-		&azbatch.Certificate{},
-		&azbatch.CertificateListResult{},
-		&azbatch.CertificateReference{},
 		&azbatch.CIFSMountConfiguration{},
 		&azbatch.ContainerConfiguration{},
 		&azbatch.ContainerHostBindMountEntry{},
@@ -519,7 +801,6 @@ func TestSerDe(t *testing.T) {
 		&azbatch.CreateTaskContent{},
 		&azbatch.DataDisk{},
 		&azbatch.DeallocateNodeContent{},
-		&azbatch.DeleteCertificateError{},
 		&azbatch.DiffDiskSettings{},
 		&azbatch.DisableJobContent{},
 		&azbatch.DisableNodeSchedulingContent{},
@@ -535,8 +816,8 @@ func TestSerDe(t *testing.T) {
 		&azbatch.ExitConditions{},
 		&azbatch.ExitOptions{},
 		&azbatch.FileProperties{},
-		&azbatch.HTTPHeader{},
-		&azbatch.ImageReference{},
+		&azbatch.OutputFileUploadHeader{},
+		&azbatch.VMImageReference{},
 		&azbatch.InboundEndpoint{},
 		&azbatch.InboundNATPool{},
 		&azbatch.InstanceViewStatus{},
@@ -561,7 +842,6 @@ func TestSerDe(t *testing.T) {
 		&azbatch.JobSpecification{},
 		&azbatch.JobStatistics{},
 		&azbatch.LinuxUserConfiguration{},
-		&azbatch.ListCertificatesResponse{},
 		&azbatch.ListPoolNodeCountsResult{},
 		&azbatch.ManagedDisk{},
 		&azbatch.MetadataItem{},
@@ -599,7 +879,6 @@ func TestSerDe(t *testing.T) {
 		&azbatch.PoolResourceStatistics{},
 		&azbatch.PoolSpecification{},
 		&azbatch.PoolStatistics{},
-		&azbatch.PoolUsageStatistics{},
 		&azbatch.PublicIPAddressConfiguration{},
 		&azbatch.RebootNodeContent{},
 		&azbatch.RecentJob{},
@@ -617,7 +896,7 @@ func TestSerDe(t *testing.T) {
 		&azbatch.Subtask{},
 		&azbatch.SupportedImage{},
 		&azbatch.Task{},
-		&azbatch.TaskAddResult{},
+		&azbatch.TaskCreateResult{},
 		&azbatch.TaskConstraints{},
 		&azbatch.TaskContainerExecutionInfo{},
 		&azbatch.TaskContainerSettings{},
@@ -681,9 +960,9 @@ func TestTask(t *testing.T) {
 	client, poolID := createDefaultPool(t)
 	jid := randomString(t)
 	cj, err := client.CreateJob(ctx, azbatch.CreateJobContent{
-		ID:                 to.Ptr(jid),
-		OnAllTasksComplete: to.Ptr(azbatch.OnAllTasksCompleteTerminateJob),
-		PoolInfo:           &azbatch.PoolInfo{PoolID: to.Ptr(poolID)},
+		ID:                   to.Ptr(jid),
+		AllTasksCompleteMode: to.Ptr(azbatch.AllTasksCompleteModeTerminateJob),
+		PoolInfo:             &azbatch.PoolInfo{PoolID: to.Ptr(poolID)},
 	}, nil)
 	require.NoError(t, err)
 	require.NotNil(t, cj)
@@ -730,7 +1009,7 @@ func TestTask(t *testing.T) {
 
 	tid := randomString(t)
 	ctc, err := client.CreateTaskCollection(ctx, jid, azbatch.TaskGroup{
-		Value: []azbatch.CreateTaskContent{
+		Values: []azbatch.CreateTaskContent{
 			{
 				CommandLine: to.Ptr("/bin/sh -c 'echo done > $AZ_BATCH_TASK_DIR/task.txt'"),
 				ID:          to.Ptr(tid),

@@ -58,13 +58,22 @@ func (client *Client) addConnectionToGroupCreateRequest(ctx context.Context, hub
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if group == "" {
 		return nil, errors.New("parameter group cannot be empty")
 	}
+	if group == "." || group == ".." {
+		return nil, errors.New("parameter group cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{group}", url.PathEscape(group))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.endpoint, urlPath))
@@ -105,6 +114,9 @@ func (client *Client) addConnectionsToGroupsCreateRequest(ctx context.Context, h
 	urlPath := "/api/hubs/{hub}/:addToGroups"
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
+	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -150,13 +162,22 @@ func (client *Client) addUserToGroupCreateRequest(ctx context.Context, hub strin
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if group == "" {
 		return nil, errors.New("parameter group cannot be empty")
 	}
+	if group == "." || group == ".." {
+		return nil, errors.New("parameter group cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{group}", url.PathEscape(group))
 	if userID == "" {
 		return nil, errors.New("parameter userID cannot be empty")
+	}
+	if userID == "." || userID == ".." {
+		return nil, errors.New("parameter userId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{userId}", url.PathEscape(userID))
 	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.endpoint, urlPath))
@@ -199,13 +220,22 @@ func (client *Client) checkPermissionCreateRequest(ctx context.Context, hub stri
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if permission == "" {
 		return nil, errors.New("parameter permission cannot be empty")
 	}
+	if string(permission) == "." || string(permission) == ".." {
+		return nil, errors.New("parameter permission cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{permission}", url.PathEscape(string(permission)))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodHead, runtime.JoinPaths(client.endpoint, urlPath))
@@ -247,6 +277,9 @@ func (client *Client) closeAllConnectionsCreateRequest(ctx context.Context, hub 
 	urlPath := "/api/hubs/{hub}/:closeConnections"
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
+	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -296,9 +329,15 @@ func (client *Client) closeConnectionCreateRequest(ctx context.Context, hub stri
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodDelete, runtime.JoinPaths(client.endpoint, urlPath))
@@ -343,9 +382,15 @@ func (client *Client) closeGroupConnectionsCreateRequest(ctx context.Context, hu
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if group == "" {
 		return nil, errors.New("parameter group cannot be empty")
+	}
+	if group == "." || group == ".." {
+		return nil, errors.New("parameter group cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{group}", url.PathEscape(group))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -395,9 +440,15 @@ func (client *Client) closeUserConnectionsCreateRequest(ctx context.Context, hub
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if userID == "" {
 		return nil, errors.New("parameter userID cannot be empty")
+	}
+	if userID == "." || userID == ".." {
+		return nil, errors.New("parameter userId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{userId}", url.PathEscape(userID))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -447,9 +498,15 @@ func (client *Client) connectionExistsCreateRequest(ctx context.Context, hub str
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodHead, runtime.JoinPaths(client.endpoint, urlPath))
@@ -489,6 +546,9 @@ func (client *Client) generateClientTokenCreateRequest(ctx context.Context, hub 
 	urlPath := "/api/hubs/{hub}/:generateToken"
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
+	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -556,13 +616,22 @@ func (client *Client) grantPermissionCreateRequest(ctx context.Context, hub stri
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if permission == "" {
 		return nil, errors.New("parameter permission cannot be empty")
 	}
+	if string(permission) == "." || string(permission) == ".." {
+		return nil, errors.New("parameter permission cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{permission}", url.PathEscape(string(permission)))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodPut, runtime.JoinPaths(client.endpoint, urlPath))
@@ -607,9 +676,15 @@ func (client *Client) groupExistsCreateRequest(ctx context.Context, hub string, 
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if group == "" {
 		return nil, errors.New("parameter group cannot be empty")
+	}
+	if group == "." || group == ".." {
+		return nil, errors.New("parameter group cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{group}", url.PathEscape(group))
 	req, err := runtime.NewRequest(ctx, http.MethodHead, runtime.JoinPaths(client.endpoint, urlPath))
@@ -651,9 +726,15 @@ func (client *Client) removeConnectionFromAllGroupsCreateRequest(ctx context.Con
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodDelete, runtime.JoinPaths(client.endpoint, urlPath))
@@ -697,13 +778,22 @@ func (client *Client) removeConnectionFromGroupCreateRequest(ctx context.Context
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if group == "" {
 		return nil, errors.New("parameter group cannot be empty")
 	}
+	if group == "." || group == ".." {
+		return nil, errors.New("parameter group cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{group}", url.PathEscape(group))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodDelete, runtime.JoinPaths(client.endpoint, urlPath))
@@ -745,6 +835,9 @@ func (client *Client) removeConnectionsFromGroupsCreateRequest(ctx context.Conte
 	urlPath := "/api/hubs/{hub}/:removeFromGroups"
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
+	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -790,9 +883,15 @@ func (client *Client) removeUserFromAllGroupsCreateRequest(ctx context.Context, 
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if userID == "" {
 		return nil, errors.New("parameter userID cannot be empty")
+	}
+	if userID == "." || userID == ".." {
+		return nil, errors.New("parameter userId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{userId}", url.PathEscape(userID))
 	req, err := runtime.NewRequest(ctx, http.MethodDelete, runtime.JoinPaths(client.endpoint, urlPath))
@@ -835,13 +934,22 @@ func (client *Client) removeUserFromGroupCreateRequest(ctx context.Context, hub 
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if group == "" {
 		return nil, errors.New("parameter group cannot be empty")
 	}
+	if group == "." || group == ".." {
+		return nil, errors.New("parameter group cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{group}", url.PathEscape(group))
 	if userID == "" {
 		return nil, errors.New("parameter userID cannot be empty")
+	}
+	if userID == "." || userID == ".." {
+		return nil, errors.New("parameter userId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{userId}", url.PathEscape(userID))
 	req, err := runtime.NewRequest(ctx, http.MethodDelete, runtime.JoinPaths(client.endpoint, urlPath))
@@ -884,13 +992,22 @@ func (client *Client) revokePermissionCreateRequest(ctx context.Context, hub str
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if permission == "" {
 		return nil, errors.New("parameter permission cannot be empty")
 	}
+	if string(permission) == "." || string(permission) == ".." {
+		return nil, errors.New("parameter permission cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{permission}", url.PathEscape(string(permission)))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodDelete, runtime.JoinPaths(client.endpoint, urlPath))
@@ -935,6 +1052,9 @@ func (client *Client) sendToAllCreateRequest(ctx context.Context, hub string, co
 	urlPath := "/api/hubs/{hub}/:send"
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
+	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -992,9 +1112,15 @@ func (client *Client) sendToConnectionCreateRequest(ctx context.Context, hub str
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if connectionID == "" {
 		return nil, errors.New("parameter connectionID cannot be empty")
+	}
+	if connectionID == "." || connectionID == ".." {
+		return nil, errors.New("parameter connectionId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{connectionId}", url.PathEscape(connectionID))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -1044,9 +1170,15 @@ func (client *Client) sendToGroupCreateRequest(ctx context.Context, hub string, 
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if group == "" {
 		return nil, errors.New("parameter group cannot be empty")
+	}
+	if group == "." || group == ".." {
+		return nil, errors.New("parameter group cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{group}", url.PathEscape(group))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -1104,9 +1236,15 @@ func (client *Client) sendToUserCreateRequest(ctx context.Context, hub string, u
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if userID == "" {
 		return nil, errors.New("parameter userID cannot be empty")
+	}
+	if userID == "." || userID == ".." {
+		return nil, errors.New("parameter userId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{userId}", url.PathEscape(userID))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
@@ -1157,9 +1295,15 @@ func (client *Client) userExistsCreateRequest(ctx context.Context, hub string, u
 	if hub == "" {
 		return nil, errors.New("parameter hub cannot be empty")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{hub}", url.PathEscape(hub))
 	if userID == "" {
 		return nil, errors.New("parameter userID cannot be empty")
+	}
+	if userID == "." || userID == ".." {
+		return nil, errors.New("parameter userId cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{userId}", url.PathEscape(userID))
 	req, err := runtime.NewRequest(ctx, http.MethodHead, runtime.JoinPaths(client.endpoint, urlPath))

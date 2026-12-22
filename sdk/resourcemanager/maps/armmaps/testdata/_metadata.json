@@ -1,6 +1,18 @@
 {
   "apiVersions": {
-    "Microsoft.Maps": "2025-10-01-preview"
+    "Microsoft.Maps": "2026-12-01"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Maps",
+      "apiVersion": "2025-10-01-preview",
+      "resourceTypes": [
+        "accounts",
+        "accounts/creators",
+        "accounts/privateEndpointConnections",
+        "accounts/privateLinkResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

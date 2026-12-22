@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupDelete.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupDelete.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -38,7 +38,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupDelete.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupDelete.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginDeleteByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -64,7 +64,170 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginDeleteByResourceG
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupGet.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedLockTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
+func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginLockTimeBasedImmutabilityByResourceGroup() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewLongTermRetentionManagedInstanceBackupsClient().BeginLockTimeBasedImmutabilityByResourceGroup(ctx, "testResourceGroup", "japaneast", "testInstance", "testDatabase", "55555555-6666-7777-8888-999999999999;131637960820000000;Archive", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.LongTermRetentionManagedInstanceBackupsClientLockTimeBasedImmutabilityByResourceGroupResponse{
+	// 	ManagedInstanceLongTermRetentionBackup: armsql.ManagedInstanceLongTermRetentionBackup{
+	// 		Name: to.Ptr("55555555-6666-7777-8888-999999999999;131637960820000000;Archive"),
+	// 		Type: to.Ptr("Microsoft.Sql/locations/longTermRetentionManagedInstances/longTermRetentionDatabases/longTermRetentionManagedInstanceBackups"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/testResourceGroup/providers/Microsoft.Sql/locations/japaneast/longTermRetentionManagedInstances/testInstance/longTermRetentionDatabases/testDatabase/longTermRetentionManagedInstanceBackups/55555555-6666-7777-8888-999999999999;131637960820000000;Archive"),
+	// 		Properties: &armsql.ManagedInstanceLongTermRetentionBackupProperties{
+	// 			BackupStorageAccessTier: to.Ptr(armsql.BackupStorageAccessTierArchive),
+	// 			BackupStorageRedundancy: to.Ptr(armsql.BackupStorageRedundancyGeo),
+	// 			BackupTime: to.Ptr(time.Date(2018, time.August, 23, 8, 0, 0, 0, time.UTC)),
+	// 			DatabaseName: to.Ptr("testDatabase"),
+	// 			IsBackupImmutable: to.Ptr(true),
+	// 			ManagedInstanceCreateTime: to.Ptr(time.Date(2017, time.September, 1, 8, 0, 0, 0, time.UTC)),
+	// 			ManagedInstanceName: to.Ptr("testInstance"),
+	// 			TimeBasedImmutability: to.Ptr(armsql.TimeBasedImmutabilityEnabled),
+	// 			TimeBasedImmutabilityMode: to.Ptr(armsql.TimeBasedImmutabilityModeLocked),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedRemoveLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
+func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginRemoveLegalHoldImmutabilityByResourceGroup() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewLongTermRetentionManagedInstanceBackupsClient().BeginRemoveLegalHoldImmutabilityByResourceGroup(ctx, "testResourceGroup", "japaneast", "testInstance", "testDatabase", "55555555-6666-7777-8888-999999999999;131637960820000000;Archive", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.LongTermRetentionManagedInstanceBackupsClientRemoveLegalHoldImmutabilityByResourceGroupResponse{
+	// 	ManagedInstanceLongTermRetentionBackup: armsql.ManagedInstanceLongTermRetentionBackup{
+	// 		Name: to.Ptr("55555555-6666-7777-8888-999999999999;131637960820000000;Archive"),
+	// 		Type: to.Ptr("Microsoft.Sql/locations/longTermRetentionManagedInstances/longTermRetentionDatabases/longTermRetentionManagedInstanceBackups"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/testResourceGroup/providers/Microsoft.Sql/locations/japaneast/longTermRetentionManagedInstances/testInstance/longTermRetentionDatabases/testDatabase/longTermRetentionManagedInstanceBackups/55555555-6666-7777-8888-999999999999;131637960820000000;Archive"),
+	// 		Properties: &armsql.ManagedInstanceLongTermRetentionBackupProperties{
+	// 			BackupStorageAccessTier: to.Ptr(armsql.BackupStorageAccessTierArchive),
+	// 			BackupStorageRedundancy: to.Ptr(armsql.BackupStorageRedundancyGeo),
+	// 			BackupTime: to.Ptr(time.Date(2018, time.August, 23, 8, 0, 0, 0, time.UTC)),
+	// 			DatabaseName: to.Ptr("testDatabase"),
+	// 			LegalHoldImmutability: to.Ptr(armsql.SetLegalHoldImmutabilityDisabled),
+	// 			ManagedInstanceCreateTime: to.Ptr(time.Date(2017, time.September, 1, 8, 0, 0, 0, time.UTC)),
+	// 			ManagedInstanceName: to.Ptr("testInstance"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedRemoveTimeBasedImmutabilityManagedInstanceLongTermRetentionBackup.json
+func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginRemoveTimeBasedImmutabilityByResourceGroup() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewLongTermRetentionManagedInstanceBackupsClient().BeginRemoveTimeBasedImmutabilityByResourceGroup(ctx, "testResourceGroup", "japaneast", "testInstance", "testDatabase", "55555555-6666-7777-8888-999999999999;131637960820000000;Archive", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.LongTermRetentionManagedInstanceBackupsClientRemoveTimeBasedImmutabilityByResourceGroupResponse{
+	// 	ManagedInstanceLongTermRetentionBackup: armsql.ManagedInstanceLongTermRetentionBackup{
+	// 		Name: to.Ptr("55555555-6666-7777-8888-999999999999;131637960820000000;Archive"),
+	// 		Type: to.Ptr("Microsoft.Sql/locations/longTermRetentionManagedInstances/longTermRetentionDatabases/longTermRetentionManagedInstanceBackups"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/testResourceGroup/providers/Microsoft.Sql/locations/japaneast/longTermRetentionManagedInstances/testInstance/longTermRetentionDatabases/testDatabase/longTermRetentionManagedInstanceBackups/55555555-6666-7777-8888-999999999999;131637960820000000;Archive"),
+	// 		Properties: &armsql.ManagedInstanceLongTermRetentionBackupProperties{
+	// 			BackupStorageAccessTier: to.Ptr(armsql.BackupStorageAccessTierArchive),
+	// 			BackupStorageRedundancy: to.Ptr(armsql.BackupStorageRedundancyGeo),
+	// 			BackupTime: to.Ptr(time.Date(2018, time.August, 23, 8, 0, 0, 0, time.UTC)),
+	// 			DatabaseName: to.Ptr("testDatabase"),
+	// 			ManagedInstanceCreateTime: to.Ptr(time.Date(2017, time.September, 1, 8, 0, 0, 0, time.UTC)),
+	// 			ManagedInstanceName: to.Ptr("testInstance"),
+	// 			TimeBasedImmutability: to.Ptr(armsql.TimeBasedImmutabilityDisabled),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedSetLegalHoldImmutabilityManagedInstanceLongTermRetentionBackup.json
+func ExampleLongTermRetentionManagedInstanceBackupsClient_BeginSetLegalHoldImmutabilityByResourceGroup() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armsql.NewClientFactory("00000000-1111-2222-3333-444444444444", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewLongTermRetentionManagedInstanceBackupsClient().BeginSetLegalHoldImmutabilityByResourceGroup(ctx, "testResourceGroup", "japaneast", "testInstance", "testDatabase", "55555555-6666-7777-8888-999999999999;131637960820000000;Archive", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armsql.LongTermRetentionManagedInstanceBackupsClientSetLegalHoldImmutabilityByResourceGroupResponse{
+	// 	ManagedInstanceLongTermRetentionBackup: armsql.ManagedInstanceLongTermRetentionBackup{
+	// 		Name: to.Ptr("55555555-6666-7777-8888-999999999999;131637960820000000;Archive"),
+	// 		Type: to.Ptr("Microsoft.Sql/locations/longTermRetentionManagedInstances/longTermRetentionDatabases/longTermRetentionManagedInstanceBackups"),
+	// 		ID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/testResourceGroup/providers/Microsoft.Sql/locations/japaneast/longTermRetentionManagedInstances/testInstance/longTermRetentionDatabases/testDatabase/longTermRetentionManagedInstanceBackups/55555555-6666-7777-8888-999999999999;131637960820000000;Archive"),
+	// 		Properties: &armsql.ManagedInstanceLongTermRetentionBackupProperties{
+	// 			BackupStorageAccessTier: to.Ptr(armsql.BackupStorageAccessTierArchive),
+	// 			BackupStorageRedundancy: to.Ptr(armsql.BackupStorageRedundancyGeo),
+	// 			BackupTime: to.Ptr(time.Date(2018, time.August, 23, 8, 0, 0, 0, time.UTC)),
+	// 			DatabaseName: to.Ptr("testDatabase"),
+	// 			IsBackupImmutable: to.Ptr(true),
+	// 			LegalHoldImmutability: to.Ptr(armsql.SetLegalHoldImmutabilityEnabled),
+	// 			ManagedInstanceCreateTime: to.Ptr(time.Date(2017, time.September, 1, 8, 0, 0, 0, time.UTC)),
+	// 			ManagedInstanceName: to.Ptr("testInstance"),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupGet.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -99,7 +262,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupGet.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupGet.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_GetByResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -134,7 +297,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_GetByResourceGroup() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupListByDatabase.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupListByDatabase.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByDatabasePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -205,7 +368,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByDatabasePager
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupListByInstance.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupListByInstance.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -275,7 +438,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByInstancePager
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupListByLocation.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupListByLocation.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByLocationPager_getAllLongTermRetentionBackupsUnderTheLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -345,7 +508,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByLocationPager
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceLongTermRetentionBackupListByLocationMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceLongTermRetentionBackupListByLocationMax.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByLocationPager_getAllLongTermRetentionBackupsUnderTheLocationWithMaximalParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -405,7 +568,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByLocationPager
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByDatabase.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByDatabase.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroupDatabasePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -476,7 +639,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroup
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByInstance.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByInstance.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroupInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -546,7 +709,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroup
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByLocation.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByLocation.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroupLocationPager_getAllLongTermRetentionBackupsUnderTheLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -616,7 +779,7 @@ func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroup
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByLocationMax.json
+// Generated from example definition: 2026-11-01-preview/ResourceGroupBasedManagedInstanceLongTermRetentionBackupListByLocationMax.json
 func ExampleLongTermRetentionManagedInstanceBackupsClient_NewListByResourceGroupLocationPager_getAllLongTermRetentionBackupsUnderTheLocationWithMaximalParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

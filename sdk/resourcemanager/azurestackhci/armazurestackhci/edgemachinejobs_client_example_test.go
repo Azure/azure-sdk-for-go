@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_CreateOrUpdate_CollectLog.json
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_CreateOrUpdate_CollectLog.json
 func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateCollectLog() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -68,8 +68,8 @@ func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_CreateOrUpdate_DownloadOs.json
-func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateDownloadOS() {
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_CreateOrUpdate_DownloadOs.json
+func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateDownloadOs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -193,8 +193,8 @@ func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_CreateOrUpdate_ProvisionOs.json
-func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateProvisionOS() {
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_CreateOrUpdate_ProvisionOs.json
+func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateProvisionOs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -424,7 +424,7 @@ func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_CreateOrUpdate_RemoteSupport.json
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_CreateOrUpdate_RemoteSupport.json
 func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateRemoteSupport() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -476,8 +476,8 @@ func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_CreateOrUpdate_UpdateOs.json
-func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateUpdateOS() {
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_CreateOrUpdate_UpdateOs.json
+func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpdateUpdateOs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -701,7 +701,7 @@ func ExampleEdgeMachineJobsClient_BeginCreateOrUpdate_edgeMachineJobsCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_Delete_MaximumSet_Gen.json
 func ExampleEdgeMachineJobsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -722,7 +722,7 @@ func ExampleEdgeMachineJobsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_Get_CollectLog.json
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_Get_CollectLog.json
 func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetCollectLog() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -768,8 +768,8 @@ func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetCollectLog() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_Get_ProvisionOs.json
-func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetProvisionOS() {
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_Get_ProvisionOs.json
+func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetProvisionOs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -914,7 +914,7 @@ func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetProvisionOS() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_Get_RemoteSupport.json
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_Get_RemoteSupport.json
 func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetRemoteSupport() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -955,7 +955,7 @@ func ExampleEdgeMachineJobsClient_Get_edgeMachineJobsGetRemoteSupport() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/EdgeMachineJobs_List_MaximumSet_Gen.json
+// Generated from example definition: 2027-01-01/EdgeMachineJobs_List_MaximumSet_Gen.json
 func ExampleEdgeMachineJobsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

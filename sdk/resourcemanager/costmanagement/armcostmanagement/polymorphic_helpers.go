@@ -14,8 +14,13 @@ func unmarshalBenefitRecommendationPropertiesClassification(rawMsg json.RawMessa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BenefitRecommendationPropertiesClassification
 	switch m["scope"] {
+	case string(ScopeManagementGroup):
+		b = &ManagementGroupScopeBenefitRecommendationProperties{}
 	case string(ScopeShared):
 		b = &SharedScopeBenefitRecommendationProperties{}
 	case string(ScopeSingle):
@@ -36,6 +41,9 @@ func unmarshalBenefitUtilizationSummaryClassification(rawMsg json.RawMessage) (B
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b BenefitUtilizationSummaryClassification
 	switch m["kind"] {
@@ -78,6 +86,9 @@ func unmarshalSettingClassification(rawMsg json.RawMessage) (SettingClassificati
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SettingClassification
 	switch m["kind"] {

@@ -447,7 +447,7 @@ All these breaking changes are caused by Go emitter or TypeSpec client generator
 
 **Changelog Pattern**:
 
-Removal of an embedded response model field and addition of a named pointer field with the same name on the response struct (for example, `armconsumption` in [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227)):
+Removal of an embedded response model field and addition of a named pointer field with the same name on the response struct:
 
 ```md
 - Field `CreditSummary` of struct `CreditsClientGetResponse` has been removed
@@ -460,7 +460,7 @@ Removal of an embedded response model field and addition of a named pointer fiel
 
 **Breaking**: Operations whose success responses include both a model body (e.g., `200`) and no body (e.g., `204`) replace the anonymously embedded model value (`CreditSummary`) with a named pointer field (`CreditSummary *CreditSummary`). Fields and methods of the model are no longer promoted onto the response struct.
 
-**Reason**: Updated in `@azure-tools/typespec-go@0.20.0` ([Azure/typespec-azure#6197](https://github.com/Azure/typespec-azure/pull/6197)). Using a pointer lets callers distinguish an absent body (`nil`) from a body with zero-valued fields.
+**Reason**: The Go emitter uses a pointer field so callers can distinguish an absent body (`nil`) from a body with zero-valued fields.
 
 **Impact**: This corrects the previous SDK behavior for operations that can return an empty success response.
 
@@ -498,7 +498,7 @@ if res.CreditSummary != nil && res.CreditSummary.Properties != nil {
 
 **Changelog Pattern**:
 
-Removal of `RepeatabilityFirstSent` and `RepeatabilityRequestID` fields from operation options structs (for example, `armquota` in [#28278](https://github.com/Azure/azure-sdk-for-go/pull/28278)):
+Removal of `RepeatabilityFirstSent` and `RepeatabilityRequestID` fields from operation options structs:
 
 ```md
 - Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `IncomingQuotaTransfersClientBeginApproveOptions` has been removed
@@ -508,7 +508,7 @@ Removal of `RepeatabilityFirstSent` and `RepeatabilityRequestID` fields from ope
 
 **Breaking**: Callers can no longer set `RepeatabilityFirstSent` or `RepeatabilityRequestID` on generated operation options structs.
 
-**Reason**: Updated in `@azure-tools/typespec-go@0.20.0` ([Azure/typespec-azure#6244](https://github.com/Azure/typespec-azure/pull/6244)). The generated client now sets `Repeatability-Request-ID` to a new UUID and `Repeatability-First-Sent` to the current time automatically.
+**Reason**: The Go emitter now sets `Repeatability-Request-ID` to a new UUID and `Repeatability-First-Sent` to the current time automatically instead of exposing them as method options.
 
 **Impact**: This corrects the previous SDK behavior so callers do not need to manage OASIS repeatability headers manually.
 
@@ -544,7 +544,7 @@ poller, err := clientFactory.NewIncomingQuotaTransfersClient("aaaaaaaa-bbbb-cccc
 
 **Changelog Pattern**:
 
-Renaming of template-derived models such as ARM `*ListResult` and `*TagsUpdate` structs, along with their response fields and method parameters (for example, `armappservice` in [#28278](https://github.com/Azure/azure-sdk-for-go/pull/28278), and `armazurestackhci` and `armdigitalassets` in [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227)):
+Renaming of template-derived models such as ARM `*ListResult` and `*TagsUpdate` structs, along with their response fields and method parameters:
 
 ```md
 - Function `*AIGatewaysClient.Patch` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, name string, properties AiGatewayTagsUpdate, options *AIGatewaysClientPatchOptions)` to `(ctx context.Context, resourceGroupName string, name string, properties AIGatewayTagsUpdate, options *AIGatewaysClientPatchOptions)`
@@ -560,7 +560,7 @@ Renaming of template-derived models such as ARM `*ListResult` and `*TagsUpdate` 
 
 **Breaking**: Template-derived models (such as `AiGatewayListResult` → `AIGatewayListResult`, `AiGatewayTagsUpdate` → `AIGatewayTagsUpdate`, `EdgeMachineGpuJobListResult` → `EdgeMachineGPUJobListResult`, and `ZkpRollupListResult` → `ZKPRollupListResult`) are renamed to match the source model's `@clientName`, breaking direct references to the old type names and embedded response fields.
 
-**Reason**: Updated in `@azure-tools/typespec-client-generator-core@0.75.0` ([Azure/typespec-azure#6069](https://github.com/Azure/typespec-azure/pull/6069)). Source-backed `@friendlyName` templates now resolve using the source type's scoped `@clientName` override instead of the uncustomized TypeSpec name.
+**Reason**: The TypeSpec client generator now resolves source-backed `@friendlyName` templates using the source type's scoped `@clientName` override instead of the uncustomized TypeSpec name.
 
 **Impact**: Low impact because derived list-result and tags-update models now match the resource's Go client name consistently.
 
@@ -594,7 +594,7 @@ res, err := clientFactory.NewAIGatewaysClient().Patch(ctx, "rg1", "myGateway", a
 
 **Changelog Pattern**:
 
-Type change of a constant literal array field from a pointer slice to a value slice (for example, `armdatabox` in [#27986](https://github.com/Azure/azure-sdk-for-go/pull/27986)):
+Type change of a constant literal array field from a pointer slice to a value slice:
 
 ```md
 - Type of `Preferences.StorageAccountAccessTierPreferences` has been changed from `[]*string` to `[]string`
@@ -602,7 +602,7 @@ Type change of a constant literal array field from a pointer slice to a value sl
 
 **Breaking**: A struct field representing an array of literal values changes from a slice of pointers (`[]*string`) to a slice of values (`[]string`), breaking callers that construct or read pointer elements.
 
-**Reason**: Updated in `@azure-tools/typespec-go@0.17.5` ([Azure/typespec-azure#5583](https://github.com/Azure/typespec-azure/pull/5583)). Arrays of literal values now use their underlying Go element type as constant value slices.
+**Reason**: The Go emitter now maps arrays of literal values to constant value slices of their underlying Go element type.
 
 **Impact**: This corrects the previous SDK behavior for literal array properties.
 
@@ -632,7 +632,7 @@ prefs := armdatabox.Preferences{
 
 **Changelog Pattern**:
 
-Removal of the `ContentType` field from a modeled response struct (for example, `armpeering` in [#27397](https://github.com/Azure/azure-sdk-for-go/pull/27397)):
+Removal of the `ContentType` field from a modeled response struct:
 
 ```md
 - Field `ContentType` of struct `ManagementClientCheckServiceProviderAvailabilityResponse` has been removed
@@ -640,7 +640,7 @@ Removal of the `ContentType` field from a modeled response struct (for example, 
 
 **Breaking**: The `ContentType *string` field is removed from response structs for modeled responses, breaking callers that read `res.ContentType`.
 
-**Reason**: Updated in `@azure-tools/typespec-go@0.14.0`. Literal `Content-Type` headers on modeled responses are wire-protocol metadata and are no longer emitted on response envelopes by default.
+**Reason**: Literal `Content-Type` headers on modeled responses are wire-protocol metadata, so the Go emitter no longer includes them on response envelopes by default.
 
 **Impact**: Low impact since callers rarely inspect literal `Content-Type` values on typed JSON responses.
 
@@ -676,7 +676,7 @@ contentType := rawResp.Header.Get("Content-Type")
 
 **Changelog Pattern**:
 
-Removal of a `New*Client` accessor method on an ARM client struct (for example, `armservicegroups` in [#26944](https://github.com/Azure/azure-sdk-for-go/pull/26944) and `armserialconsole` in [#27025](https://github.com/Azure/azure-sdk-for-go/pull/27025)):
+Removal of a `New*Client` accessor method on an ARM client struct:
 
 ```md
 - Function `*ManagementClient.NewClient` has been removed
@@ -684,7 +684,7 @@ Removal of a `New*Client` accessor method on an ARM client struct (for example, 
 
 **Breaking**: A sub-client accessor method on an ARM client is removed, breaking callers that created another client through that accessor instead of `ClientFactory` or the standalone constructor.
 
-**Reason**: Updated in `@azure-tools/typespec-go@0.13.0`. ARM packages expose clients through `ClientFactory` and package-level `New*Client` constructors, so the emitter stopped emitting unintended sub-client accessor methods on ARM clients.
+**Reason**: ARM packages expose clients through `ClientFactory` and package-level `New*Client` constructors, so the Go emitter stopped emitting unintended sub-client accessor methods on ARM clients.
 
 **Impact**: Low impact because ARM callers normally create clients from `ClientFactory` or package constructors.
 
@@ -718,7 +718,7 @@ client := clientFactory.NewClient()
 
 **Changelog Pattern**:
 
-Parameter-name-only changes on client methods where a parameter gains a `Param` suffix while its type and position stay unchanged (for example, `armdatafactory` and `armautomation` in [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227)):
+Parameter-name-only changes on client methods where a parameter gains a `Param` suffix while its type and position stay unchanged:
 
 ```md
 - Function `*FactoriesClient.GetDataPlaneAccess` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, factoryName string, policy UserAccessPolicy, options *FactoriesClientGetDataPlaneAccessOptions)` to `(ctx context.Context, resourceGroupName string, factoryName string, policyParam UserAccessPolicy, options *FactoriesClientGetDataPlaneAccessOptions)`
@@ -727,7 +727,7 @@ Parameter-name-only changes on client methods where a parameter gains a `Param` 
 
 **Breaking**: Reported under Breaking Changes by the changelog generator (`eng/tools/generator/changelog`), even though Go passes arguments positionally and does not break callers when only a parameter name changes.
 
-**Reason**: Updated in `@azure-tools/typespec-go@0.20.0` ([Azure/typespec-azure#6291](https://github.com/Azure/typespec-azure/pull/6291)). The emitter renames parameters that collide with imported package names or generated local variable names (such as `policy` or `moduleName`).
+**Reason**: The Go emitter renames parameters that collide with imported package names or generated local variable names (such as `policy` or `moduleName`).
 
 **Impact**: No impact on Go callers and does not require a new major version.
 

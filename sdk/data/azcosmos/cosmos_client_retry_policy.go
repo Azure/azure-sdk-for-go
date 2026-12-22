@@ -190,6 +190,14 @@ const (
 // Retry budgets and endpoint health are independent of an attempt timeout.
 type readRegionOffset int
 
+// Only azcore can decide whether the caller still has time for a fresh attempt.
+// On a read deadline, advance without marking the region unavailable to other reads.
+func (p *clientRetryPolicy) saveNextReadRegion(req *policy.Request, locationIndex int) {
+	if req.Raw().Context().Err() == context.DeadlineExceeded && p.gem.locationCache.enableCrossRegionRetries {
+		req.SetOperationValue(readRegionOffset(locationIndex + 1))
+	}
+}
+
 func (p *clientRetryPolicy) Do(req *policy.Request) (*http.Response, error) {
 	o := pipelineRequestOptions{}
 	if !req.OperationValue(&o) {
@@ -227,12 +235,7 @@ func (p *clientRetryPolicy) Do(req *policy.Request) (*http.Response, error) {
 			}
 			if ctxErr := req.Raw().Context().Err(); ctxErr != nil {
 				if !o.isWriteOperation {
-					// Only azcore can decide whether the caller still has time
-					// for a fresh attempt. If it retries, try the next region
-					// without marking the current one unavailable to other reads.
-					if ctxErr == context.DeadlineExceeded && p.gem.locationCache.enableCrossRegionRetries {
-						req.SetOperationValue(readRegionOffset(locationIndex + 1))
-					}
+					p.saveNextReadRegion(req, locationIndex)
 					return nil, err
 				}
 				return nil, errorinfo.NonRetriableError(fmt.Errorf("%w: underlying transport error: %v", ctxErr, err))
@@ -244,6 +247,11 @@ func (p *clientRetryPolicy) Do(req *policy.Request) (*http.Response, error) {
 					// The internal retry wait may have been interrupted by context expiry.
 					// Let azcore decide whether another read attempt is allowed.
 					if !o.isWriteOperation {
+						// A demoted endpoint already moved to the tail. In that
+						// case the next region is now at the head of the list.
+						if !retryContext.resolveFromHead {
+							p.saveNextReadRegion(req, locationIndex)
+						}
 						return nil, errRetry
 					}
 					return nil, errorinfo.NonRetriableError(errRetry)
@@ -293,6 +301,7 @@ func (p *clientRetryPolicy) Do(req *policy.Request) (*http.Response, error) {
 					// The HTTP 408 retry wait was interrupted by context expiry.
 					// Let azcore decide whether another read attempt is allowed.
 					if !o.isWriteOperation {
+						p.saveNextReadRegion(req, locationIndex)
 						return nil, err
 					}
 					return nil, errorinfo.NonRetriableError(err)

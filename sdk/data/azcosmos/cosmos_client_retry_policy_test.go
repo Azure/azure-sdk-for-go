@@ -2296,11 +2296,27 @@ func TestReadAttemptTimeoutOuterDelay(t *testing.T) {
 }
 
 func TestReadAttemptTimeoutAdvancesPreferredRegion(t *testing.T) {
-	for _, enabled := range []bool{true, false} {
-		t.Run(fmt.Sprintf("enabled=%t", enabled), func(t *testing.T) {
+	for _, tc := range []struct {
+		enabled bool
+		second  string
+	}{
+		{true, "timeout"},
+		{true, "408"},
+		{true, "EOF"},
+		{false, "timeout"},
+	} {
+		t.Run(fmt.Sprintf("enabled=%t/second=%s", tc.enabled, tc.second), func(t *testing.T) {
 			var hosts []string
 			transport := retryPolicyTransportFunc(func(req *http.Request) (*http.Response, error) {
 				hosts = append(hosts, req.URL.Hostname())
+				if len(hosts) == 2 {
+					switch tc.second {
+					case "408":
+						return readAttemptTimeoutResponse(req, http.StatusRequestTimeout), nil
+					case "EOF":
+						return nil, io.EOF
+					}
+				}
 				if len(hosts) <= 2 {
 					<-req.Context().Done()
 					return nil, req.Context().Err()
@@ -2311,7 +2327,7 @@ func TestReadAttemptTimeoutAdvancesPreferredRegion(t *testing.T) {
 				MaxRetries: 2, TryTimeout: 50 * time.Millisecond, RetryDelay: time.Millisecond,
 			})
 			regions := []string{"East US", "Central US", "West US"}
-			client.gem.locationCache = makeGEMWithRegions(t, false, regions, enabled).locationCache
+			client.gem.locationCache = makeGEMWithRegions(t, false, regions, tc.enabled).locationCache
 			container, err := client.NewContainer("db", "container")
 			require.NoError(t, err)
 			for range 2 {
@@ -2320,7 +2336,7 @@ func TestReadAttemptTimeoutAdvancesPreferredRegion(t *testing.T) {
 			}
 
 			require.Len(t, hosts, 4)
-			if enabled {
+			if tc.enabled {
 				assert.Equal(t, []string{"east-us.documents.azure.com", "central-us.documents.azure.com", "west-us.documents.azure.com", "east-us.documents.azure.com"}, hosts)
 			} else {
 				assert.Equal(t, []string{hosts[0], hosts[0], hosts[0], hosts[0]}, hosts)
@@ -2372,14 +2388,12 @@ func TestReadAttemptTimeoutCrossRegionWait(t *testing.T) {
 			require.NoError(t, err)
 			_, err = container.ReadItem(context.Background(), NewPartitionKeyString("pk"), "item", nil)
 			require.NoError(t, err)
-			lastHost := "region-a.test"
 			if notSent {
-				lastHost = "region-b.test"
 				assert.Len(t, lc.locationUnavailabilityInfoMap, 1, "the existing cache demotion must survive an outer retry")
 			} else {
 				assert.Empty(t, lc.locationUnavailabilityInfoMap)
 			}
-			assert.Equal(t, []string{"region-a.test", "region-a.test", "region-a.test", "region-a.test", lastHost}, routing.seenHosts)
+			assert.Equal(t, []string{"region-a.test", "region-a.test", "region-a.test", "region-a.test", "region-b.test"}, routing.seenHosts)
 			require.Len(t, verifier.requests, 2)
 			assert.Equal(t, retryContext{}, *verifier.requests[1].retryContext)
 		})

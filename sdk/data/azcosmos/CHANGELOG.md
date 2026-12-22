@@ -10,7 +10,7 @@
 
 ### Bugs Fixed
 
-* When a read attempt times out, start the next allowed retry in the next preferred region if cross-region retries are enabled.
+* When a read attempt times out, start the next allowed retry in the next preferred region if cross-region retries are enabled. See [PR 28283](https://github.com/Azure/azure-sdk-for-go/pull/28283).
 
 ### Other Changes
 

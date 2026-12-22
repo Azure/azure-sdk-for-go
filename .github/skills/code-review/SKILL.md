@@ -39,6 +39,8 @@ Before writing any comment, run through this gate. If any item applies, stay sil
    parameters** — `userId string` should be `userID string`. Parameters aren't public surface, but leaving
    them inconsistent looks sloppy and spreads.
 
+   **Generated example scenario suffixes are excluded.** Their casing follows the emitter and can change on regeneration (for example, `VM` to `Vm` or `IP` to `Ip`). Do not flag those names or suggest changing the emitter or spec to restore acronym casing; continue checking actual API identifiers.
+
    Before flagging acronym casing on generated code, apply the ordered checks in
    `.github/instructions/go-code.instructions.md` (Rule 7): preserve shipped names (including previews; treat
    an identifier added on a `+` line of a generated file as unshipped unless releases or the diff show it
@@ -176,6 +178,7 @@ Judge the changed behavior, not whether a particular helper name appears in the 
   spreads by copy-paste.
   This rule stops at the signature: **never flag function or method locals**, which customers never see,
   and it does **not** apply to string constant values.
+  It also excludes generated example function scenario suffixes, as described in Step 0.
   It's also the one naming rule that applies to generated code — see "Step 0" above for how to word the comment.
 - Every `.go` file starts with the copyright header (which may follow a `//go:build` directive):
 

@@ -441,7 +441,7 @@ See the [reorderParameters documentation](https://azure.github.io/typespec-azure
 
 ## Breaking Changes That Can Be Accepted
 
-All these breaking changes are caused by Go emitter or TypeSpec client generator updates rather than service specification changes. They will be released in a new major version for stable SDKs, except the last one about method parameter renaming (which is non-breaking in Go).
+All these breaking changes are caused by Go emitter or TypeSpec client generator updates rather than service specification changes. They will be released in a new major version for stable SDKs.
 
 ### 1. Optional Response Body Becomes a Named Pointer Field
 
@@ -671,64 +671,3 @@ if err != nil {
 }
 contentType := rawResp.Header.Get("Content-Type")
 ```
-
-### 6. Unintended Sub-Client Accessor Methods Removed from ARM Clients
-
-**Changelog Pattern**:
-
-Removal of a `New*Client` accessor method on an ARM client struct:
-
-```md
-- Function `*ManagementClient.NewClient` has been removed
-```
-
-**Breaking**: A sub-client accessor method on an ARM client is removed, breaking callers that created another client through that accessor instead of `ClientFactory` or the standalone constructor.
-
-**Reason**: ARM packages expose clients through `ClientFactory` and package-level `New*Client` constructors, so the Go emitter stopped emitting unintended sub-client accessor methods on ARM clients.
-
-**Impact**: Low impact because ARM callers normally create clients from `ClientFactory` or package constructors.
-
-**Resolution**: Accept these breaking changes.
-
-**Migration Guide**: Create the client from `ClientFactory` (or call its package-level constructor directly) instead of calling the removed accessor on another client.
-
-For example:
-
-Previous code:
-
-```go
-managementClient, err := armservicegroups.NewManagementClient(cred, nil)
-if err != nil {
-	log.Fatalf("failed to create client: %v", err)
-}
-client := managementClient.NewClient()
-```
-
-New code:
-
-```go
-clientFactory, err := armservicegroups.NewClientFactory(cred, nil)
-if err != nil {
-	log.Fatalf("failed to create client factory: %v", err)
-}
-client := clientFactory.NewClient()
-```
-
-### 7. Method Parameter Renamed to Avoid Local Variable Collision
-
-**Changelog Pattern**:
-
-Parameter-name-only changes on client methods where a parameter gains a `Param` suffix while its type and position stay unchanged:
-
-```md
-- Function `*FactoriesClient.GetDataPlaneAccess` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, factoryName string, policy UserAccessPolicy, options *FactoriesClientGetDataPlaneAccessOptions)` to `(ctx context.Context, resourceGroupName string, factoryName string, policyParam UserAccessPolicy, options *FactoriesClientGetDataPlaneAccessOptions)`
-- Function `*ActivityClient.Get` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, activityName string, options *ActivityClientGetOptions)` to `(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, activityName string, options *ActivityClientGetOptions)`
-```
-
-**Breaking**: Reported under Breaking Changes by the changelog generator (`eng/tools/generator/changelog`), even though Go passes arguments positionally and does not break callers when only a parameter name changes.
-
-**Reason**: The Go emitter renames parameters that collide with imported package names or generated local variable names (such as `policy` or `moduleName`).
-
-**Impact**: No impact on Go callers and does not require a new major version.
-
-**Resolution**: Accept these changelog entries; no caller code changes are required.

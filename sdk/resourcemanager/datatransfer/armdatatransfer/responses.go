@@ -79,7 +79,8 @@ type ConnectionsClientListResponse struct {
 
 // ConnectionsClientUpdateResponse contains the response from method ConnectionsClient.BeginUpdate.
 type ConnectionsClientUpdateResponse struct {
-	// placeholder for future response values
+	// The connection resource definition.
+	Connection
 }
 
 // FlowProfilesClientCreateOrUpdateResponse contains the response from method FlowProfilesClient.BeginCreateOrUpdate.
@@ -211,7 +212,61 @@ type FlowsClientSetSourceAddressesResponse struct {
 
 // FlowsClientUpdateResponse contains the response from method FlowsClient.BeginUpdate.
 type FlowsClientUpdateResponse struct {
+	// The flow resource definition.
+	Flow
+}
+
+// MessagingTransferFlowsClientCreateOrUpdateResponse contains the response from method MessagingTransferFlowsClient.BeginCreateOrUpdate.
+type MessagingTransferFlowsClientCreateOrUpdateResponse struct {
+	// The messaging transfer flow resource definition.
+	MessagingTransferFlow
+}
+
+// MessagingTransferFlowsClientDeleteResponse contains the response from method MessagingTransferFlowsClient.BeginDelete.
+type MessagingTransferFlowsClientDeleteResponse struct {
 	// placeholder for future response values
+}
+
+// MessagingTransferFlowsClientDisableTransferResponse contains the response from method MessagingTransferFlowsClient.BeginDisableTransfer.
+type MessagingTransferFlowsClientDisableTransferResponse struct {
+	// The messaging transfer flow resource definition.
+	MessagingTransferFlow
+}
+
+// MessagingTransferFlowsClientEnableTransferResponse contains the response from method MessagingTransferFlowsClient.BeginEnableTransfer.
+type MessagingTransferFlowsClientEnableTransferResponse struct {
+	// The messaging transfer flow resource definition.
+	MessagingTransferFlow
+}
+
+// MessagingTransferFlowsClientGetResponse contains the response from method MessagingTransferFlowsClient.Get.
+type MessagingTransferFlowsClientGetResponse struct {
+	// The messaging transfer flow resource definition.
+	MessagingTransferFlow
+}
+
+// MessagingTransferFlowsClientLinkRemoteFlowResponse contains the response from method MessagingTransferFlowsClient.BeginLinkRemoteFlow.
+type MessagingTransferFlowsClientLinkRemoteFlowResponse struct {
+	// The messaging transfer flow resource definition.
+	MessagingTransferFlow
+}
+
+// MessagingTransferFlowsClientListByResourceGroupResponse contains the response from method MessagingTransferFlowsClient.NewListByResourceGroupPager.
+type MessagingTransferFlowsClientListByResourceGroupResponse struct {
+	// The response of a MessagingTransferFlow list operation.
+	MessagingTransferFlowListResult
+}
+
+// MessagingTransferFlowsClientListBySubscriptionResponse contains the response from method MessagingTransferFlowsClient.NewListBySubscriptionPager.
+type MessagingTransferFlowsClientListBySubscriptionResponse struct {
+	// The response of a MessagingTransferFlow list operation.
+	MessagingTransferFlowListResult
+}
+
+// MessagingTransferFlowsClientUpdateResponse contains the response from method MessagingTransferFlowsClient.BeginUpdate.
+type MessagingTransferFlowsClientUpdateResponse struct {
+	// The messaging transfer flow resource definition.
+	MessagingTransferFlow
 }
 
 // OperationsClientListResponse contains the response from method OperationsClient.NewListPager.
@@ -224,6 +279,12 @@ type OperationsClientListResponse struct {
 type PipelinesClientApproveConnectionResponse struct {
 	// The connection resource definition.
 	Connection
+}
+
+// PipelinesClientApproveTransferFlowResponse contains the response from method PipelinesClient.BeginApproveTransferFlow.
+type PipelinesClientApproveTransferFlowResponse struct {
+	// The resource response body to reference.
+	TransferFlowResponseBody
 }
 
 // PipelinesClientCreateOrUpdateResponse contains the response from method PipelinesClient.BeginCreateOrUpdate.
@@ -277,13 +338,80 @@ type PipelinesClientListSchemasListResponse struct {
 	SchemasListResult
 }
 
+// PipelinesClientListTransferFlowsResponse contains the response from method PipelinesClient.NewListTransferFlowsPager.
+type PipelinesClientListTransferFlowsResponse struct {
+	// A page of transfer flow summaries associated with a pipeline.
+	ListTransferFlowsByPipelineResult
+}
+
 // PipelinesClientRejectConnectionResponse contains the response from method PipelinesClient.BeginRejectConnection.
 type PipelinesClientRejectConnectionResponse struct {
 	// The connection resource definition.
 	Connection
 }
 
+// PipelinesClientRejectTransferFlowResponse contains the response from method PipelinesClient.BeginRejectTransferFlow.
+type PipelinesClientRejectTransferFlowResponse struct {
+	// The resource response body to reference.
+	TransferFlowResponseBody
+}
+
 // PipelinesClientUpdateResponse contains the response from method PipelinesClient.BeginUpdate.
 type PipelinesClientUpdateResponse struct {
+	// The pipeline resource definition. A Pipeline defines the scope and identity under which data replication scenarios are
+	// managed.
+	Pipeline
+}
+
+// StorageTransferFlowsClientCreateOrUpdateResponse contains the response from method StorageTransferFlowsClient.BeginCreateOrUpdate.
+type StorageTransferFlowsClientCreateOrUpdateResponse struct {
+	// The storage flow resource definition.
+	StorageTransferFlow
+}
+
+// StorageTransferFlowsClientDeleteResponse contains the response from method StorageTransferFlowsClient.BeginDelete.
+type StorageTransferFlowsClientDeleteResponse struct {
 	// placeholder for future response values
+}
+
+// StorageTransferFlowsClientDisableTransferResponse contains the response from method StorageTransferFlowsClient.BeginDisableTransfer.
+type StorageTransferFlowsClientDisableTransferResponse struct {
+	// The storage flow resource definition.
+	StorageTransferFlow
+}
+
+// StorageTransferFlowsClientEnableTransferResponse contains the response from method StorageTransferFlowsClient.BeginEnableTransfer.
+type StorageTransferFlowsClientEnableTransferResponse struct {
+	// The storage flow resource definition.
+	StorageTransferFlow
+}
+
+// StorageTransferFlowsClientGetResponse contains the response from method StorageTransferFlowsClient.Get.
+type StorageTransferFlowsClientGetResponse struct {
+	// The storage flow resource definition.
+	StorageTransferFlow
+}
+
+// StorageTransferFlowsClientLinkRemoteFlowResponse contains the response from method StorageTransferFlowsClient.BeginLinkRemoteFlow.
+type StorageTransferFlowsClientLinkRemoteFlowResponse struct {
+	// The storage flow resource definition.
+	StorageTransferFlow
+}
+
+// StorageTransferFlowsClientListByResourceGroupResponse contains the response from method StorageTransferFlowsClient.NewListByResourceGroupPager.
+type StorageTransferFlowsClientListByResourceGroupResponse struct {
+	// The response of a StorageTransferFlow list operation.
+	StorageTransferFlowListResult
+}
+
+// StorageTransferFlowsClientListBySubscriptionResponse contains the response from method StorageTransferFlowsClient.NewListBySubscriptionPager.
+type StorageTransferFlowsClientListBySubscriptionResponse struct {
+	// The response of a StorageTransferFlow list operation.
+	StorageTransferFlowListResult
+}
+
+// StorageTransferFlowsClientUpdateResponse contains the response from method StorageTransferFlowsClient.BeginUpdate.
+type StorageTransferFlowsClientUpdateResponse struct {
+	// The storage flow resource definition.
+	StorageTransferFlow
 }

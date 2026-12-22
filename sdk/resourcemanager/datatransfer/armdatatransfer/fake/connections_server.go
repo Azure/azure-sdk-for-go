@@ -34,7 +34,7 @@ type ConnectionsServer struct {
 	BeginLink func(ctx context.Context, resourceGroupName string, connectionName string, connection armdatatransfer.ResourceBody, options *armdatatransfer.ConnectionsClientBeginLinkOptions) (resp azfake.PollerResponder[armdatatransfer.ConnectionsClientLinkResponse], errResp azfake.ErrorResponder)
 
 	// BeginUpdate is the fake for method ConnectionsClient.BeginUpdate
-	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginUpdate func(ctx context.Context, resourceGroupName string, connectionName string, connection armdatatransfer.ConnectionsPatch, options *armdatatransfer.ConnectionsClientBeginUpdateOptions) (resp azfake.PollerResponder[armdatatransfer.ConnectionsClientUpdateResponse], errResp azfake.ErrorResponder)
 
 	// Get is the fake for method ConnectionsClient.Get
@@ -321,9 +321,9 @@ func (c *ConnectionsServerTransport) dispatchBeginUpdate(req *http.Request) (*ht
 		return nil, err
 	}
 
-	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted, http.StatusNoContent}, resp.StatusCode) {
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted}, resp.StatusCode) {
 		c.beginUpdate.remove(req)
-		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted, http.StatusNoContent", resp.StatusCode)}
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted", resp.StatusCode)}
 	}
 	if !server.PollerResponderMore(beginUpdate) {
 		c.beginUpdate.remove(req)

@@ -37,7 +37,8 @@ func TestManagementNativeDatabasePagingAndThroughput(t *testing.T) {
 		w.Header().Set("x-ms-activity-id", "management-activity")
 		switch {
 		case r.URL.Path == "/dbs" && r.Method == http.MethodPost && r.Header.Get("x-ms-documentdb-isquery") == "":
-			require.Equal(t, "400", r.Header.Get("x-ms-offer-throughput"))
+			require.Empty(t, r.Header.Get("x-ms-offer-throughput"), "database creation must not provision shared throughput")
+			require.Empty(t, r.Header.Get("x-ms-cosmos-offer-autopilot-settings"))
 			w.WriteHeader(http.StatusCreated)
 			_, _ = io.WriteString(w, `{"id":"db","_rid":"db-rid"}`)
 		case r.URL.Path == "/dbs":
@@ -83,9 +84,9 @@ func TestManagementNativeDatabasePagingAndThroughput(t *testing.T) {
 	t.Cleanup(func() { require.NoError(t, client.Close()) })
 	ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
 	defer cancel()
+	// The database models an existing shared offer, such as one created through v1 or the portal.
 	_, err = client.CreateDatabase(ctx, DatabaseProperties{ID: "db"}, &CreateDatabaseOptions{
-		Operation:  OperationOptions{CustomHeaders: map[string]string{}},
-		Throughput: &ThroughputProperties{ManualThroughput: to(uint64(400))},
+		Operation: OperationOptions{CustomHeaders: map[string]string{}},
 	})
 	require.NoError(t, err)
 	pager := client.NewQueryDatabasesPager(NewQuery("SELECT * FROM c"), &ManagementQueryOptions{
@@ -422,7 +423,7 @@ func TestManagementNativeThroughputHeaderInheritance(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			var creates atomic.Int32
 			server := newMetadataServer(t, func(w http.ResponseWriter, r *http.Request) bool {
-				if r.Method != http.MethodPost || (r.URL.Path != "/dbs" && r.URL.Path != "/dbs/db/colls") {
+				if r.Method != http.MethodPost || r.URL.Path != "/dbs/db/colls" {
 					return false
 				}
 				creates.Add(1)
@@ -443,15 +444,11 @@ func TestManagementNativeThroughputHeaderInheritance(t *testing.T) {
 			throughput := &ThroughputProperties{ManualThroughput: to(uint64(400))}
 			database, err := client.NewDatabase("db")
 			require.NoError(t, err)
-			_, dbErr := client.CreateDatabase(t.Context(), DatabaseProperties{ID: "db"}, &CreateDatabaseOptions{
-				Operation: OperationOptions{CustomHeaders: tt.request}, Throughput: throughput,
-			})
 			_, containerErr := database.CreateContainer(t.Context(), ContainerProperties{
 				ID: "items", PartitionKeyDefinition: PartitionKeyDefinition{Paths: []string{"/pk"}},
 			}, &CreateContainerOptions{Operation: OperationOptions{CustomHeaders: tt.request}, Throughput: throughput})
-			require.NoError(t, dbErr)
 			require.NoError(t, containerErr)
-			require.Equal(t, int32(2), creates.Load())
+			require.Equal(t, int32(1), creates.Load())
 		})
 	}
 }

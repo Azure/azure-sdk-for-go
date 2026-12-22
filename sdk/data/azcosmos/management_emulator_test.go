@@ -225,8 +225,8 @@ func TestEmulatorManagementPaginationReplaceAndThroughput(t *testing.T) {
 	defer cancel()
 	databaseID := uniqueItemID(t) + "-management"
 	manual := ThroughputProperties{ManualThroughput: to(uint64(400))}
-	// The pinned Rust emulator only provisions container offers. Database/shared throughput
-	// is covered by the scripted native HTTP tests.
+	// The pinned Rust emulator only provisions container offers. Reading and replacing an existing
+	// shared database offer is covered by the scripted native HTTP tests.
 	_, err := client.CreateDatabase(ctx, DatabaseProperties{ID: databaseID}, nil)
 	require.NoError(t, err)
 	database, err := client.NewDatabase(databaseID)

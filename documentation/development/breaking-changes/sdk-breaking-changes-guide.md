@@ -454,17 +454,25 @@ The following changes can be accepted when a Go emitter update causes them witho
 
 **Breaking**: The response replaces the embedded `CreditSummary` value with a named `CreditSummary *CreditSummary` field. The model's fields and methods are no longer promoted to the response.
 
-**Reason**: The operation can succeed with a model body or with no body. The Go emitter uses a pointer to distinguish an absent body from a model with zero-valued fields. See the [optional response body change](https://github.com/Azure/typespec-azure/pull/6197) and the [regenerated SDK example](https://github.com/Azure/azure-sdk-for-go/pull/28227).
+**Reason**: The operation can succeed with a model body or with no body. The Go emitter uses a pointer to distinguish an absent body from a model with zero-valued fields. See the [optional response body change](https://github.com/Azure/typespec-azure/pull/6197).
+
+**Regeneration Example**: In [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227/files#diff-bcc6e0a80c0ff3486741f801b6346ecfa97a34d525bb2bbedcdc9917238c1a2a), `armconsumption.CreditsClient.Get` returns a `CreditSummary` body on HTTP 200 and no body on HTTP 204. Its response now uses the named pointer field.
 
 **Resolution**: Accept the change. Callers must check `resp.CreditSummary` for `nil` before accessing the model.
 
 ### 2. Repeatability Headers Are Removed from Operation Options
 
-**Changelog Pattern**: Fields for `Repeatability-Request-ID` and `Repeatability-First-Sent` are removed from the operation's options struct.
+**Changelog Pattern**:
+
+```md
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `IncomingQuotaTransfersClientBeginApproveOptions` has been removed
+```
 
 **Breaking**: Callers can no longer set these headers through generated operation options.
 
 **Reason**: The Go emitter now generates a new UUID and the current time for these OASIS repeatability headers. See the [repeatability header change](https://github.com/Azure/typespec-azure/pull/6244).
+
+**Regeneration Example**: The [ARM Quota diff in #28278](https://github.com/Azure/azure-sdk-for-go/pull/28278/files#diff-a1271bcab49bebc9ad1d99ddad5b39f17a19fe25cad43e6e21b5bc17d154157c) removes both fields from the options for `IncomingQuotaTransfersClient.BeginApprove`, `IncomingQuotaTransfersClient.Reject`, and `TransfersClient.Cancel`.
 
 **Resolution**: Accept the change. Remove assignments to these options fields and let the SDK set the headers.
 
@@ -479,6 +487,8 @@ The following changes can be accepted when a Go emitter update causes them witho
 
 **Breaking**: Callers that reference the old exported type name or its embedded field must use the corrected spelling.
 
-**Reason**: The Go emitter preserves acronym casing in generated names. Examples include `Gpu` to `GPU` in [regenerated list result types](https://github.com/Azure/azure-sdk-for-go/pull/28227) and `Bms` to `BMS` in [long-running operation response types](https://github.com/Azure/typespec-azure/pull/6027).
+**Reason**: The Go emitter preserves acronym casing in generated names.
+
+**Regeneration Example**: [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227/files#diff-34a3b2447d07e9a6ea1b245970e193a356aa9a9fbed459e181dc5221454f7ed0) renames `armazurestackhci.EdgeMachineGpuJobListResult` to `EdgeMachineGPUJobListResult`. The [same PR](https://github.com/Azure/azure-sdk-for-go/pull/28227/files#diff-af35832141bd454295f5b2f2a2e88a37f7a2ab589e56aa1b235e521dea28d9de) renames `armdigitalassets.ZkpRollupListResult` to `ZKPRollupListResult`.
 
 **Resolution**: Accept an intentional casing correction to a released name. If regeneration instead changes an already correct acronym, preserve the released name and fix the emitter regression.

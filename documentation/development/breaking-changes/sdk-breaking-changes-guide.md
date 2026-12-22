@@ -1,6 +1,6 @@
 # Azure Go SDK Breaking Changes Review and Resolution Guide
 
-The Azure Go SDK generally prohibits breaking changes. This guide covers changes from service TypeSpec updates and [specific Go emitter changes that can be accepted](#breaking-changes-that-can-be-accepted). For Swagger-to-TypeSpec migrations, see the [migration guide](sdk-breaking-changes-guide-migration.md).
+The Azure Go SDK generally prohibits breaking changes unless they result from service behavior modifications or [acceptable Go emitter updates](#breaking-changes-that-can-be-accepted). This guide helps you identify, review, and resolve breaking changes that may occur in new SDK versions due to service's TypeSpec specification update or emitter regeneration. For migration of service specifications from Swagger to TypeSpec, refer to this [doc](https://github.com/Azure/azure-sdk-for-go/blob/main/documentation/development/breaking-changes/sdk-breaking-changes-guide-migration.md).
 
 ## Resolve With Client Customizations
 
@@ -441,54 +441,294 @@ See the [reorderParameters documentation](https://azure.github.io/typespec-azure
 
 ## Breaking Changes That Can Be Accepted
 
-The following changes can be accepted when a Go emitter update causes them without a change to the relevant service specification. Confirm the cause by comparing generated output for the same specification before and after the update. Document each accepted break in the module changelog and release it in a new major version if it affects an already released stable API.
+All these breaking changes are caused by Go emitter or TypeSpec client generator updates rather than service specification changes. They will be released in a new major version for stable SDKs, except the last one about method parameter renaming (which is non-breaking in Go).
 
 ### 1. Optional Response Body Becomes a Named Pointer Field
 
 **Changelog Pattern**:
 
+Removal of an embedded response model field and addition of a named pointer field with the same name on the response struct (for example, `armconsumption` in [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227)):
+
 ```md
 - Field `CreditSummary` of struct `CreditsClientGetResponse` has been removed
+- Field `ReservationRecommendationDetailsModel` of struct `ReservationRecommendationDetailsClientGetResponse` has been removed
+- Field `TagsResult` of struct `TagsClientGetResponse` has been removed
 - New field `CreditSummary` in struct `CreditsClientGetResponse`
+- New field `ReservationRecommendationDetailsModel` in struct `ReservationRecommendationDetailsClientGetResponse`
+- New field `TagsResult` in struct `TagsClientGetResponse`
 ```
 
-**Breaking**: The response replaces the embedded `CreditSummary` value with a named `CreditSummary *CreditSummary` field. The model's fields and methods are no longer promoted to the response.
+**Breaking**: Operations whose success responses include both a model body (e.g., `200`) and no body (e.g., `204`) replace the anonymously embedded model value (`CreditSummary`) with a named pointer field (`CreditSummary *CreditSummary`). Fields and methods of the model are no longer promoted onto the response struct.
 
-**Reason**: The operation can succeed with a model body or with no body. The Go emitter uses a pointer to distinguish an absent body from a model with zero-valued fields. See the [optional response body change](https://github.com/Azure/typespec-azure/pull/6197).
+**Reason**: Updated in `@azure-tools/typespec-go@0.20.0` ([Azure/typespec-azure#6197](https://github.com/Azure/typespec-azure/pull/6197)). Using a pointer lets callers distinguish an absent body (`nil`) from a body with zero-valued fields.
 
-**Regeneration Example**: In [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227/files#diff-bcc6e0a80c0ff3486741f801b6346ecfa97a34d525bb2bbedcdc9917238c1a2a), `armconsumption.CreditsClient.Get` returns a `CreditSummary` body on HTTP 200 and no body on HTTP 204. Its response now uses the named pointer field.
+**Impact**: This corrects the previous SDK behavior for operations that can return an empty success response.
 
-**Resolution**: Accept the change. Callers must check `resp.CreditSummary` for `nil` before accessing the model.
+**Resolution**: Accept these breaking changes.
 
-### 2. Repeatability Headers Are Removed from Operation Options
+**Migration Guide**: Check the named pointer field for `nil` before reading fields on the response model.
+
+For example:
+
+Previous code:
+
+```go
+res, err := clientFactory.NewCreditsClient().Get(ctx, "1234:5678", "2468", nil)
+if err != nil {
+	log.Fatalf("failed to finish the request: %v", err)
+}
+if res.Properties != nil {
+	// ...
+}
+```
+
+New code:
+
+```go
+res, err := clientFactory.NewCreditsClient().Get(ctx, "1234:5678", "2468", nil)
+if err != nil {
+	log.Fatalf("failed to finish the request: %v", err)
+}
+if res.CreditSummary != nil && res.CreditSummary.Properties != nil {
+	// ...
+}
+```
+
+### 2. OASIS Repeatability Headers Removed from Operation Options
 
 **Changelog Pattern**:
+
+Removal of `RepeatabilityFirstSent` and `RepeatabilityRequestID` fields from operation options structs (for example, `armquota` in [#28278](https://github.com/Azure/azure-sdk-for-go/pull/28278)):
 
 ```md
 - Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `IncomingQuotaTransfersClientBeginApproveOptions` has been removed
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `IncomingQuotaTransfersClientRejectOptions` has been removed
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `TransfersClientCancelOptions` has been removed
 ```
 
-**Breaking**: Callers can no longer set these headers through generated operation options.
+**Breaking**: Callers can no longer set `RepeatabilityFirstSent` or `RepeatabilityRequestID` on generated operation options structs.
 
-**Reason**: The Go emitter now generates a new UUID and the current time for these OASIS repeatability headers. See the [repeatability header change](https://github.com/Azure/typespec-azure/pull/6244).
+**Reason**: Updated in `@azure-tools/typespec-go@0.20.0` ([Azure/typespec-azure#6244](https://github.com/Azure/typespec-azure/pull/6244)). The generated client now sets `Repeatability-Request-ID` to a new UUID and `Repeatability-First-Sent` to the current time automatically.
 
-**Regeneration Example**: The [ARM Quota diff in #28278](https://github.com/Azure/azure-sdk-for-go/pull/28278/files#diff-a1271bcab49bebc9ad1d99ddad5b39f17a19fe25cad43e6e21b5bc17d154157c) removes both fields from the options for `IncomingQuotaTransfersClient.BeginApprove`, `IncomingQuotaTransfersClient.Reject`, and `TransfersClient.Cancel`.
+**Impact**: This corrects the previous SDK behavior so callers do not need to manage OASIS repeatability headers manually.
 
-**Resolution**: Accept the change. Remove assignments to these options fields and let the SDK set the headers.
+**Resolution**: Accept these breaking changes.
 
-### 3. Generated Type Names Correct Acronym Casing
+**Migration Guide**: Remove `RepeatabilityFirstSent` and `RepeatabilityRequestID` assignments from the options struct and let the SDK set the headers automatically.
+
+For example:
+
+Previous code:
+
+```go
+poller, err := clientFactory.NewIncomingQuotaTransfersClient("aaaaaaaa-bbbb-cccc-dddd-000000000002").BeginApprove(ctx, "Microsoft.Compute", "eastus", "12345678-1234-1234-1234-1234567890ab", "abc123", &armquota.IncomingQuotaTransfersClientBeginApproveOptions{
+	RepeatabilityFirstSent: to.Ptr(time.Now().UTC()),
+	RepeatabilityRequestID: to.Ptr("11111111-2222-3333-4444-555555555555"),
+	Body: &armquota.IncomingQuotaTransferApproveRequest{
+		Comment: to.Ptr("Approved by capacity team."),
+	},
+})
+```
+
+New code:
+
+```go
+poller, err := clientFactory.NewIncomingQuotaTransfersClient("aaaaaaaa-bbbb-cccc-dddd-000000000002").BeginApprove(ctx, "Microsoft.Compute", "eastus", "12345678-1234-1234-1234-1234567890ab", "abc123", &armquota.IncomingQuotaTransfersClientBeginApproveOptions{
+	Body: &armquota.IncomingQuotaTransferApproveRequest{
+		Comment: to.Ptr("Approved by capacity team."),
+	},
+})
+```
+
+### 3. Friendly-Name Template Models Honor Source `@clientName`
 
 **Changelog Pattern**:
 
+Renaming of template-derived models such as ARM `*ListResult` and `*TagsUpdate` structs, along with their response fields and method parameters (for example, `armappservice` in [#28278](https://github.com/Azure/azure-sdk-for-go/pull/28278), and `armazurestackhci` and `armdigitalassets` in [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227)):
+
 ```md
-- Struct `EdgeMachineGpuJobListResult` has been removed
-- New struct `EdgeMachineGPUJobListResult`
+- Function `*AIGatewaysClient.Patch` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, name string, properties AiGatewayTagsUpdate, options *AIGatewaysClientPatchOptions)` to `(ctx context.Context, resourceGroupName string, name string, properties AIGatewayTagsUpdate, options *AIGatewaysClientPatchOptions)`
+- Struct `AiGatewayListResult` has been removed
+- Struct `AiGatewayTagsUpdate` has been removed
+- Field `AiGatewayListResult` of struct `AIGatewaysClientListByResourceGroupResponse` has been removed
+- Field `AiGatewayListResult` of struct `AIGatewaysClientListBySubscriptionResponse` has been removed
+- New struct `AIGatewayListResult`
+- New struct `AIGatewayTagsUpdate`
+- New anonymous field `AIGatewayListResult` in struct `AIGatewaysClientListByResourceGroupResponse`
+- New anonymous field `AIGatewayListResult` in struct `AIGatewaysClientListBySubscriptionResponse`
 ```
 
-**Breaking**: Callers that reference the old exported type name or its embedded field must use the corrected spelling.
+**Breaking**: Template-derived models (such as `AiGatewayListResult` → `AIGatewayListResult`, `AiGatewayTagsUpdate` → `AIGatewayTagsUpdate`, `EdgeMachineGpuJobListResult` → `EdgeMachineGPUJobListResult`, and `ZkpRollupListResult` → `ZKPRollupListResult`) are renamed to match the source model's `@clientName`, breaking direct references to the old type names and embedded response fields.
 
-**Reason**: The Go emitter preserves acronym casing in generated names.
+**Reason**: Updated in `@azure-tools/typespec-client-generator-core@0.75.0` ([Azure/typespec-azure#6069](https://github.com/Azure/typespec-azure/pull/6069)). Source-backed `@friendlyName` templates now resolve using the source type's scoped `@clientName` override instead of the uncustomized TypeSpec name.
 
-**Regeneration Example**: [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227/files#diff-34a3b2447d07e9a6ea1b245970e193a356aa9a9fbed459e181dc5221454f7ed0) renames `armazurestackhci.EdgeMachineGpuJobListResult` to `EdgeMachineGPUJobListResult`. The [same PR](https://github.com/Azure/azure-sdk-for-go/pull/28227/files#diff-af35832141bd454295f5b2f2a2e88a37f7a2ab589e56aa1b235e521dea28d9de) renames `armdigitalassets.ZkpRollupListResult` to `ZKPRollupListResult`.
+**Impact**: Low impact because derived list-result and tags-update models now match the resource's Go client name consistently.
 
-**Resolution**: Accept an intentional casing correction to a released name. If regeneration instead changes an already correct acronym, preserve the released name and fix the emitter regression.
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Update references to the renamed model structs and embedded list-result fields.
+
+For example:
+
+Previous code:
+
+```go
+res, err := clientFactory.NewAIGatewaysClient().Patch(ctx, "rg1", "myGateway", armappservice.AiGatewayTagsUpdate{
+	Tags: map[string]*string{
+		"env": to.Ptr("prod"),
+	},
+}, nil)
+```
+
+New code:
+
+```go
+res, err := clientFactory.NewAIGatewaysClient().Patch(ctx, "rg1", "myGateway", armappservice.AIGatewayTagsUpdate{
+	Tags: map[string]*string{
+		"env": to.Ptr("prod"),
+	},
+}, nil)
+```
+
+### 4. Literal Array Property Changed from Pointer Slice to Value Slice
+
+**Changelog Pattern**:
+
+Type change of a constant literal array field from a pointer slice to a value slice (for example, `armdatabox` in [#27986](https://github.com/Azure/azure-sdk-for-go/pull/27986)):
+
+```md
+- Type of `Preferences.StorageAccountAccessTierPreferences` has been changed from `[]*string` to `[]string`
+```
+
+**Breaking**: A struct field representing an array of literal values changes from a slice of pointers (`[]*string`) to a slice of values (`[]string`), breaking callers that construct or read pointer elements.
+
+**Reason**: Updated in `@azure-tools/typespec-go@0.17.5` ([Azure/typespec-azure#5583](https://github.com/Azure/typespec-azure/pull/5583)). Arrays of literal values now use their underlying Go element type as constant value slices.
+
+**Impact**: This corrects the previous SDK behavior for literal array properties.
+
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Pass and read plain values instead of pointers in the slice.
+
+For example:
+
+Previous code:
+
+```go
+prefs := armdatabox.Preferences{
+	StorageAccountAccessTierPreferences: []*string{to.Ptr("Archive")},
+}
+```
+
+New code:
+
+```go
+prefs := armdatabox.Preferences{
+	StorageAccountAccessTierPreferences: []string{"Archive"},
+}
+```
+
+### 5. Literal `Content-Type` Response Header Omitted from Modeled Responses
+
+**Changelog Pattern**:
+
+Removal of the `ContentType` field from a modeled response struct (for example, `armpeering` in [#27397](https://github.com/Azure/azure-sdk-for-go/pull/27397)):
+
+```md
+- Field `ContentType` of struct `ManagementClientCheckServiceProviderAvailabilityResponse` has been removed
+```
+
+**Breaking**: The `ContentType *string` field is removed from response structs for modeled responses, breaking callers that read `res.ContentType`.
+
+**Reason**: Updated in `@azure-tools/typespec-go@0.14.0`. Literal `Content-Type` headers on modeled responses are wire-protocol metadata and are no longer emitted on response envelopes by default.
+
+**Impact**: Low impact since callers rarely inspect literal `Content-Type` values on typed JSON responses.
+
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Remove unused references to `res.ContentType`, or capture the raw HTTP response with `policy.WithCaptureResponse` if you need the header value.
+
+For example:
+
+Previous code:
+
+```go
+res, err := clientFactory.NewManagementClient().CheckServiceProviderAvailability(ctx, input, nil)
+if err != nil {
+	log.Fatalf("failed to finish the request: %v", err)
+}
+contentType := res.ContentType
+```
+
+New code:
+
+```go
+var rawResp *http.Response
+ctx = policy.WithCaptureResponse(ctx, &rawResp)
+res, err := clientFactory.NewManagementClient().CheckServiceProviderAvailability(ctx, input, nil)
+if err != nil {
+	log.Fatalf("failed to finish the request: %v", err)
+}
+contentType := rawResp.Header.Get("Content-Type")
+```
+
+### 6. Unintended Sub-Client Accessor Methods Removed from ARM Clients
+
+**Changelog Pattern**:
+
+Removal of a `New*Client` accessor method on an ARM client struct (for example, `armservicegroups` in [#26944](https://github.com/Azure/azure-sdk-for-go/pull/26944) and `armserialconsole` in [#27025](https://github.com/Azure/azure-sdk-for-go/pull/27025)):
+
+```md
+- Function `*ManagementClient.NewClient` has been removed
+```
+
+**Breaking**: A sub-client accessor method on an ARM client is removed, breaking callers that created another client through that accessor instead of `ClientFactory` or the standalone constructor.
+
+**Reason**: Updated in `@azure-tools/typespec-go@0.13.0`. ARM packages expose clients through `ClientFactory` and package-level `New*Client` constructors, so the emitter stopped emitting unintended sub-client accessor methods on ARM clients.
+
+**Impact**: Low impact because ARM callers normally create clients from `ClientFactory` or package constructors.
+
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Create the client from `ClientFactory` (or call its package-level constructor directly) instead of calling the removed accessor on another client.
+
+For example:
+
+Previous code:
+
+```go
+managementClient, err := armservicegroups.NewManagementClient(cred, nil)
+if err != nil {
+	log.Fatalf("failed to create client: %v", err)
+}
+client := managementClient.NewClient()
+```
+
+New code:
+
+```go
+clientFactory, err := armservicegroups.NewClientFactory(cred, nil)
+if err != nil {
+	log.Fatalf("failed to create client factory: %v", err)
+}
+client := clientFactory.NewClient()
+```
+
+### 7. Method Parameter Renamed to Avoid Local Variable Collision
+
+**Changelog Pattern**:
+
+Parameter-name-only changes on client methods where a parameter gains a `Param` suffix while its type and position stay unchanged (for example, `armdatafactory` and `armautomation` in [#28227](https://github.com/Azure/azure-sdk-for-go/pull/28227)):
+
+```md
+- Function `*FactoriesClient.GetDataPlaneAccess` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, factoryName string, policy UserAccessPolicy, options *FactoriesClientGetDataPlaneAccessOptions)` to `(ctx context.Context, resourceGroupName string, factoryName string, policyParam UserAccessPolicy, options *FactoriesClientGetDataPlaneAccessOptions)`
+- Function `*ActivityClient.Get` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, activityName string, options *ActivityClientGetOptions)` to `(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, activityName string, options *ActivityClientGetOptions)`
+```
+
+**Breaking**: Reported under Breaking Changes by the changelog generator (`eng/tools/generator/changelog`), even though Go passes arguments positionally and does not break callers when only a parameter name changes.
+
+**Reason**: Updated in `@azure-tools/typespec-go@0.20.0` ([Azure/typespec-azure#6291](https://github.com/Azure/typespec-azure/pull/6291)). The emitter renames parameters that collide with imported package names or generated local variable names (such as `policy` or `moduleName`).
+
+**Impact**: No impact on Go callers and does not require a new major version.
+
+**Resolution**: Accept these changelog entries; no caller code changes are required.

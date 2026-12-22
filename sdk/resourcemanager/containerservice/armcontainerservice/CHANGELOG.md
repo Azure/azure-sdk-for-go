@@ -1,5 +1,20 @@
 # Release History
 
+## 10.0.0 (2026-12-22)
+### Breaking Changes
+
+- Field `RunCommandResult` of struct `ManagedClustersClientGetCommandResultResponse` has been removed
+
+### Features Added
+
+- Package API version: Microsoft.ContainerService to `2026-10-01`.
+- New value `OSSKUUbuntu2604` added to enum type `OSSKU`
+- New enum type `ControlPlaneScalingSize` with values `ControlPlaneScalingSizeDisabled`, `ControlPlaneScalingSizeH2`, `ControlPlaneScalingSizeH4`, `ControlPlaneScalingSizeH8`
+- New struct `ManagedClusterControlPlaneScalingProfile`
+- New field `ControlPlaneScalingProfile` in struct `ManagedClusterProperties`
+- New field `RunCommandResult` in struct `ManagedClustersClientGetCommandResultResponse`
+
+
 ## 9.9.0-beta.1 (2026-11-16)
 ### Features Added
 

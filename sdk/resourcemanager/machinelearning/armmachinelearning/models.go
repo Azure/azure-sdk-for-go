@@ -8097,11 +8097,11 @@ type RegistryPrivateEndpointConnectionProperties struct {
 	// The PE network resource that is linked to this PE connection.
 	PrivateEndpoint *PrivateEndpointResource
 
+	// One of null, "Succeeded", "Provisioning", "Failed". While not approved, it's null.
+	ProvisioningState *string
+
 	// The connection state.
 	RegistryPrivateLinkServiceConnectionState *RegistryPrivateLinkServiceConnectionState
-
-	// READ-ONLY; One of null, "Succeeded", "Provisioning", "Failed". While not approved, it's null.
-	ProvisioningState *RegistryPrivateEndpointConnectionProvisioningState
 }
 
 // RegistryPrivateLinkServiceConnectionState - The connection state.

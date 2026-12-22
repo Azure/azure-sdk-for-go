@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-11-01/CapabilityHost/createOrUpdate.json
+// Generated from example definition: 2026-09-01/CapabilityHost/createOrUpdate.json
 func ExampleCapabilityHostsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -93,7 +93,7 @@ func ExampleCapabilityHostsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/CapabilityHost/delete.json
+// Generated from example definition: 2026-09-01/CapabilityHost/delete.json
 func ExampleCapabilityHostsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -114,7 +114,7 @@ func ExampleCapabilityHostsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/CapabilityHost/get.json
+// Generated from example definition: 2026-09-01/CapabilityHost/get.json
 func ExampleCapabilityHostsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -175,7 +175,7 @@ func ExampleCapabilityHostsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/CapabilityHost/list.json
+// Generated from example definition: 2026-09-01/CapabilityHost/list.json
 func ExampleCapabilityHostsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

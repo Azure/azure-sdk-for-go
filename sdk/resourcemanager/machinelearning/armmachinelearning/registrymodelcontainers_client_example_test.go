@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-11-01/Registry/ModelContainer/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Registry/ModelContainer/createOrUpdate.json
 func ExampleRegistryModelContainersClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -66,7 +66,7 @@ func ExampleRegistryModelContainersClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Registry/ModelContainer/delete.json
+// Generated from example definition: 2026-09-01/Registry/ModelContainer/delete.json
 func ExampleRegistryModelContainersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -92,7 +92,7 @@ func ExampleRegistryModelContainersClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Registry/ModelContainer/get.json
+// Generated from example definition: 2026-09-01/Registry/ModelContainer/get.json
 func ExampleRegistryModelContainersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -134,7 +134,7 @@ func ExampleRegistryModelContainersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Registry/ModelContainer/list.json
+// Generated from example definition: 2026-09-01/Registry/ModelContainer/list.json
 func ExampleRegistryModelContainersClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -158,7 +158,7 @@ func ExampleRegistryModelContainersClient_NewListPager() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.RegistryModelContainersClientListResponse{
 		// 	ModelContainerResourceArmPaginatedResult: armmachinelearning.ModelContainerResourceArmPaginatedResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/registries/registries123/models?api-version=2026-11-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/registries/registries123/models?api-version=2026-09-01&$skip=2"),
 		// 		Value: []*armmachinelearning.ModelContainer{
 		// 			{
 		// 				Name: to.Ptr("testContainer"),

@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-11-01/Job/cancel.json
+// Generated from example definition: 2026-09-01/Job/cancel.json
 func ExampleJobsClient_BeginCancel() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -38,7 +38,7 @@ func ExampleJobsClient_BeginCancel() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/delete.json
+// Generated from example definition: 2026-09-01/Job/delete.json
 func ExampleJobsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -64,7 +64,7 @@ func ExampleJobsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/AutoMLJob/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Job/AutoMLJob/createOrUpdate.json
 func ExampleJobsClient_CreateOrUpdate_createOrUpdateAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -237,7 +237,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateAutoMLJob() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/CommandJob/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Job/CommandJob/createOrUpdate.json
 func ExampleJobsClient_CreateOrUpdate_createOrUpdateCommandJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -409,7 +409,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateCommandJob() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/PipelineJob/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Job/PipelineJob/createOrUpdate.json
 func ExampleJobsClient_CreateOrUpdate_createOrUpdatePipelineJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -527,7 +527,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdatePipelineJob() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/SweepJob/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Job/SweepJob/createOrUpdate.json
 func ExampleJobsClient_CreateOrUpdate_createOrUpdateSweepJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -697,7 +697,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateSweepJob() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/AutoMLJob/get.json
+// Generated from example definition: 2026-09-01/Job/AutoMLJob/get.json
 func ExampleJobsClient_Get_getAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -802,7 +802,7 @@ func ExampleJobsClient_Get_getAutoMLJob() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/CommandJob/get.json
+// Generated from example definition: 2026-09-01/Job/CommandJob/get.json
 func ExampleJobsClient_Get_getCommandJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -908,7 +908,7 @@ func ExampleJobsClient_Get_getCommandJob() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/PipelineJob/get.json
+// Generated from example definition: 2026-09-01/Job/PipelineJob/get.json
 func ExampleJobsClient_Get_getPipelineJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -986,7 +986,7 @@ func ExampleJobsClient_Get_getPipelineJob() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/SweepJob/get.json
+// Generated from example definition: 2026-09-01/Job/SweepJob/get.json
 func ExampleJobsClient_Get_getSweepJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1090,7 +1090,7 @@ func ExampleJobsClient_Get_getSweepJob() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Job/AutoMLJob/list.json
+// Generated from example definition: 2026-09-01/Job/AutoMLJob/list.json
 func ExampleJobsClient_NewListPager_listAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1204,7 +1204,7 @@ func ExampleJobsClient_NewListPager_listAutoMLJob() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/Job/CommandJob/list.json
+// Generated from example definition: 2026-09-01/Job/CommandJob/list.json
 func ExampleJobsClient_NewListPager_listCommandJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1230,7 +1230,7 @@ func ExampleJobsClient_NewListPager_listCommandJob() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.JobsClientListResponse{
 		// 	JobBaseResourceArmPaginatedResult: armmachinelearning.JobBaseResourceArmPaginatedResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/jobs?api-version=2026-11-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/jobs?api-version=2026-09-01&$skip=2"),
 		// 		Value: []*armmachinelearning.JobBase{
 		// 			{
 		// 				Name: to.Ptr("string"),
@@ -1322,7 +1322,7 @@ func ExampleJobsClient_NewListPager_listCommandJob() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/Job/PipelineJob/list.json
+// Generated from example definition: 2026-09-01/Job/PipelineJob/list.json
 func ExampleJobsClient_NewListPager_listPipelineJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1348,7 +1348,7 @@ func ExampleJobsClient_NewListPager_listPipelineJob() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.JobsClientListResponse{
 		// 	JobBaseResourceArmPaginatedResult: armmachinelearning.JobBaseResourceArmPaginatedResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/jobs?api-version=2026-11-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/jobs?api-version=2026-09-01&$skip=2"),
 		// 		Value: []*armmachinelearning.JobBase{
 		// 			{
 		// 				Name: to.Ptr("string"),
@@ -1412,7 +1412,7 @@ func ExampleJobsClient_NewListPager_listPipelineJob() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/Job/SweepJob/list.json
+// Generated from example definition: 2026-09-01/Job/SweepJob/list.json
 func ExampleJobsClient_NewListPager_listSweepJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1438,7 +1438,7 @@ func ExampleJobsClient_NewListPager_listSweepJob() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.JobsClientListResponse{
 		// 	JobBaseResourceArmPaginatedResult: armmachinelearning.JobBaseResourceArmPaginatedResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/jobs?api-version=2026-11-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/jobs?api-version=2026-09-01&$skip=2"),
 		// 		Value: []*armmachinelearning.JobBase{
 		// 			{
 		// 				Name: to.Ptr("string"),

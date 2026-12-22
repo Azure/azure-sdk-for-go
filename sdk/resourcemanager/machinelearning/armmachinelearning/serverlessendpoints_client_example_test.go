@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-11-01/Workspace/ServerlessEndpoint/createOrUpdate.json
+// Generated from example definition: 2026-09-01/Workspace/ServerlessEndpoint/createOrUpdate.json
 func ExampleServerlessEndpointsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -117,7 +117,7 @@ func ExampleServerlessEndpointsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Workspace/ServerlessEndpoint/delete.json
+// Generated from example definition: 2026-09-01/Workspace/ServerlessEndpoint/delete.json
 func ExampleServerlessEndpointsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -138,7 +138,7 @@ func ExampleServerlessEndpointsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/Workspace/ServerlessEndpoint/regenerateKeys.json
+// Generated from example definition: 2026-09-01/Workspace/ServerlessEndpoint/regenerateKeys.json
 func ExampleServerlessEndpointsClient_BeginRegenerateKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -171,7 +171,7 @@ func ExampleServerlessEndpointsClient_BeginRegenerateKeys() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Workspace/ServerlessEndpoint/update.json
+// Generated from example definition: 2026-09-01/Workspace/ServerlessEndpoint/update.json
 func ExampleServerlessEndpointsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -265,7 +265,7 @@ func ExampleServerlessEndpointsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Workspace/ServerlessEndpoint/get.json
+// Generated from example definition: 2026-09-01/Workspace/ServerlessEndpoint/get.json
 func ExampleServerlessEndpointsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -340,7 +340,7 @@ func ExampleServerlessEndpointsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Workspace/ServerlessEndpoint/listKeys.json
+// Generated from example definition: 2026-09-01/Workspace/ServerlessEndpoint/listKeys.json
 func ExampleServerlessEndpointsClient_ListKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -366,7 +366,7 @@ func ExampleServerlessEndpointsClient_ListKeys() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Workspace/ServerlessEndpoint/list.json
+// Generated from example definition: 2026-09-01/Workspace/ServerlessEndpoint/list.json
 func ExampleServerlessEndpointsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -390,7 +390,7 @@ func ExampleServerlessEndpointsClient_NewListPager() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.ServerlessEndpointsClientListResponse{
 		// 	ServerlessEndpointTrackedResourceArmPaginatedResult: armmachinelearning.ServerlessEndpointTrackedResourceArmPaginatedResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/serverlessEndpoints?api-version=2026-11-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/my-aml-workspace/serverlessEndpoints?api-version=2026-09-01&$skip=2"),
 		// 		Value: []*armmachinelearning.ServerlessEndpoint{
 		// 			{
 		// 				Name: to.Ptr("string"),

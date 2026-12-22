@@ -9,11 +9,11 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/AKSCompute.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/AKSCompute.json
 func ExampleComputeClient_BeginCreateOrUpdate_updateAnAKSCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -64,7 +64,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_updateAnAKSCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/AmlCompute.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/AmlCompute.json
 func ExampleComputeClient_BeginCreateOrUpdate_updateAAMLCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -146,7 +146,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_updateAAMLCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/BasicAKSCompute.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/BasicAKSCompute.json
 func ExampleComputeClient_BeginCreateOrUpdate_createAnAKSCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -187,7 +187,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_createAnAKSCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/BasicAmlCompute.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/BasicAmlCompute.json
 func ExampleComputeClient_BeginCreateOrUpdate_createAAMLCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -244,7 +244,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_createAAMLCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/BasicDataFactoryCompute.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/BasicDataFactoryCompute.json
 func ExampleComputeClient_BeginCreateOrUpdate_createADataFactoryCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -285,7 +285,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_createADataFactoryCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/ComputeInstance.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/ComputeInstance.json
 func ExampleComputeClient_BeginCreateOrUpdate_createAnComputeInstanceCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -388,7 +388,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_createAnComputeInstanceCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/ComputeInstanceMinimal.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/ComputeInstanceMinimal.json
 func ExampleComputeClient_BeginCreateOrUpdate_createAnComputeInstanceComputeWithMinimalInputs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -432,7 +432,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_createAnComputeInstanceComputeWith
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/ComputeInstanceWithSchedules.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/ComputeInstanceWithSchedules.json
 func ExampleComputeClient_BeginCreateOrUpdate_createAnComputeInstanceComputeWithSchedules() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -501,7 +501,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_createAnComputeInstanceComputeWith
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/createOrUpdate/KubernetesCompute.json
+// Generated from example definition: 2026-09-01/Compute/createOrUpdate/KubernetesCompute.json
 func ExampleComputeClient_BeginCreateOrUpdate_attachAKubernetesCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -588,7 +588,7 @@ func ExampleComputeClient_BeginCreateOrUpdate_attachAKubernetesCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/delete.json
+// Generated from example definition: 2026-09-01/Compute/delete.json
 func ExampleComputeClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -614,7 +614,7 @@ func ExampleComputeClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/restart.json
+// Generated from example definition: 2026-09-01/Compute/restart.json
 func ExampleComputeClient_BeginRestart() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -635,7 +635,7 @@ func ExampleComputeClient_BeginRestart() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/Compute/start.json
+// Generated from example definition: 2026-09-01/Compute/start.json
 func ExampleComputeClient_BeginStart() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -656,7 +656,7 @@ func ExampleComputeClient_BeginStart() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/Compute/stop.json
+// Generated from example definition: 2026-09-01/Compute/stop.json
 func ExampleComputeClient_BeginStop() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -677,7 +677,7 @@ func ExampleComputeClient_BeginStop() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/Compute/patch.json
+// Generated from example definition: 2026-09-01/Compute/patch.json
 func ExampleComputeClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -724,7 +724,7 @@ func ExampleComputeClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/get/AKSCompute.json
+// Generated from example definition: 2026-09-01/Compute/get/AKSCompute.json
 func ExampleComputeClient_Get_getAAKSCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -760,7 +760,7 @@ func ExampleComputeClient_Get_getAAKSCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/get/AmlCompute.json
+// Generated from example definition: 2026-09-01/Compute/get/AmlCompute.json
 func ExampleComputeClient_Get_getAAMLCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -825,7 +825,7 @@ func ExampleComputeClient_Get_getAAMLCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/get/ComputeInstance.json
+// Generated from example definition: 2026-09-01/Compute/get/ComputeInstance.json
 func ExampleComputeClient_Get_getAnComputeInstance() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -948,7 +948,7 @@ func ExampleComputeClient_Get_getAnComputeInstance() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/get/KubernetesCompute.json
+// Generated from example definition: 2026-09-01/Compute/get/KubernetesCompute.json
 func ExampleComputeClient_Get_getAKubernetesCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1008,7 +1008,7 @@ func ExampleComputeClient_Get_getAKubernetesCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/listKeys.json
+// Generated from example definition: 2026-09-01/Compute/listKeys.json
 func ExampleComputeClient_ListKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1036,7 +1036,7 @@ func ExampleComputeClient_ListKeys() {
 	// }
 }
 
-// Generated from example definition: 2026-11-01/Compute/listNodes.json
+// Generated from example definition: 2026-09-01/Compute/listNodes.json
 func ExampleComputeClient_NewListNodesPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1060,7 +1060,7 @@ func ExampleComputeClient_NewListNodesPager() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.ComputeClientListNodesResponse{
 		// 	AmlComputeNodesInformation: armmachinelearning.AmlComputeNodesInformation{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/workspaces123/computes/compute123/listNodes?api-version=2026-11-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/workspaces123/computes/compute123/listNodes?api-version=2026-09-01&$skip=2"),
 		// 		Nodes: []*armmachinelearning.AmlComputeNodeInformation{
 		// 			{
 		// 				NodeID: to.Ptr("tvm-3601533753_1-20170719t162906z"),
@@ -1083,7 +1083,7 @@ func ExampleComputeClient_NewListNodesPager() {
 	}
 }
 
-// Generated from example definition: 2026-11-01/Compute/list.json
+// Generated from example definition: 2026-09-01/Compute/list.json
 func ExampleComputeClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1107,7 +1107,7 @@ func ExampleComputeClient_NewListPager() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.ComputeClientListResponse{
 		// 	PaginatedComputeResourcesList: armmachinelearning.PaginatedComputeResourcesList{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/workspaces123/computes?api-version=2026-11-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/workspaces/workspaces123/computes?api-version=2026-09-01&$skip=2"),
 		// 		Value: []*armmachinelearning.ComputeResource{
 		// 			{
 		// 				Name: to.Ptr("compute123"),

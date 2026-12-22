@@ -51,7 +51,7 @@ type PipelinesServer struct {
 	BeginRejectTransferFlow func(ctx context.Context, resourceGroupName string, pipelineName string, body armdatatransfer.TransferFlowRequestBody, options *armdatatransfer.PipelinesClientBeginRejectTransferFlowOptions) (resp azfake.PollerResponder[armdatatransfer.PipelinesClientRejectTransferFlowResponse], errResp azfake.ErrorResponder)
 
 	// BeginUpdate is the fake for method PipelinesClient.BeginUpdate
-	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginUpdate func(ctx context.Context, resourceGroupName string, pipelineName string, pipeline armdatatransfer.PipelinesPatch, options *armdatatransfer.PipelinesClientBeginUpdateOptions) (resp azfake.PollerResponder[armdatatransfer.PipelinesClientUpdateResponse], errResp azfake.ErrorResponder)
 
 	// Get is the fake for method PipelinesClient.Get
@@ -550,9 +550,9 @@ func (p *PipelinesServerTransport) dispatchBeginUpdate(req *http.Request) (*http
 		return nil, err
 	}
 
-	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted, http.StatusNoContent}, resp.StatusCode) {
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted}, resp.StatusCode) {
 		p.beginUpdate.remove(req)
-		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted, http.StatusNoContent", resp.StatusCode)}
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted", resp.StatusCode)}
 	}
 	if !server.PollerResponderMore(beginUpdate) {
 		p.beginUpdate.remove(req)

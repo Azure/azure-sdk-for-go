@@ -295,6 +295,17 @@ func ExamplePipelinesClient_BeginUpdate() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armdatatransfer.PipelinesClientUpdateResponse{
+	// 	Pipeline: armdatatransfer.Pipeline{
+	// 		Type: to.Ptr("Microsoft.AzureDataTransfer/pipelines"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testRG/providers/Microsoft.AzureDataTransfer/pipelines/testPipeline"),
+	// 		Location: to.Ptr("East US"),
+	// 		Properties: &armdatatransfer.PipelineProperties{
+	// 			RemoteCloud: to.Ptr("testdc"),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"tag": to.Ptr("value"),
+	// 		},
+	// 	},
 	// }
 }
 

@@ -370,6 +370,29 @@ func ExampleFlowsClient_BeginUpdate() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armdatatransfer.FlowsClientUpdateResponse{
+	// 	Flow: armdatatransfer.Flow{
+	// 		Type: to.Ptr("Microsoft.AzureDataTransfer/connections/flows"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testRG/providers/Microsoft.AzureDataTransfer/connections/testConnection/flows/testFlow"),
+	// 		Location: to.Ptr("East US"),
+	// 		Properties: &armdatatransfer.FlowProperties{
+	// 			Connection: &armdatatransfer.SelectedResource{
+	// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testRG/providers/Microsoft.AzureDataTransfer/connections/testFlow"),
+	// 			},
+	// 			FlowProfile: &armdatatransfer.FlowProfileMetadata{
+	// 				Pipeline: to.Ptr("testPipeline"),
+	// 				Name: to.Ptr("flowProfileName"),
+	// 				FlowProfileID: to.Ptr("25f2c41a-6e29-4c40-a033-b4de81d4a681"),
+	// 				ReplicationScenario: to.Ptr(armdatatransfer.DataClassTypeFiles),
+	// 				Status: to.Ptr(armdatatransfer.FlowProfileStatusEnabled),
+	// 				Description: to.Ptr("Testing 123"),
+	// 			},
+	// 			StorageAccountName: to.Ptr("testsa"),
+	// 			StorageContainerName: to.Ptr("testcontainer"),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"tag": to.Ptr("value"),
+	// 		},
+	// 	},
 	// }
 }
 

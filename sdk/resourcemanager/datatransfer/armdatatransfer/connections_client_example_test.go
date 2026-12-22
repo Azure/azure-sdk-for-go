@@ -150,6 +150,19 @@ func ExampleConnectionsClient_BeginUpdate() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armdatatransfer.ConnectionsClientUpdateResponse{
+	// 	Connection: armdatatransfer.Connection{
+	// 		Type: to.Ptr("Microsoft.AzureDataTransfer/connections"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testRG/providers/Microsoft.AzureDataTransfer/connections/testConnection"),
+	// 		Location: to.Ptr("East US"),
+	// 		Properties: &armdatatransfer.ConnectionProperties{
+	// 			Justification: to.Ptr("justification"),
+	// 			Pipeline: to.Ptr("testdc"),
+	// 			RequirementID: to.Ptr("id"),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"tag": to.Ptr("value"),
+	// 		},
+	// 	},
 	// }
 }
 

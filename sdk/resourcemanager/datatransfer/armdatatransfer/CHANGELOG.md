@@ -1,6 +1,6 @@
 # Release History
 
-## 0.2.0 (2026-11-09)
+## 0.2.0 (2026-12-22)
 ### Features Added
 
 - New value `TargetTypeMessagingTransferFlow`, `TargetTypeStorageTransferFlow` added to enum type `TargetType`
@@ -48,7 +48,10 @@
 - New struct `TransferFlowRequestBody`
 - New struct `TransferFlowResponseBody`
 - New struct `TransferFlowSummary`
+- New anonymous field `Connection` in struct `ConnectionsClientUpdateResponse`
 - New field `MessagingLocationMappings`, `StorageLocationMappings` in struct `DirectionSettings`
+- New anonymous field `Flow` in struct `FlowsClientUpdateResponse`
+- New anonymous field `Pipeline` in struct `PipelinesClientUpdateResponse`
 
 
 ## 0.1.0 (2026-10-15)

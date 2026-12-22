@@ -79,7 +79,8 @@ type ConnectionsClientListResponse struct {
 
 // ConnectionsClientUpdateResponse contains the response from method ConnectionsClient.BeginUpdate.
 type ConnectionsClientUpdateResponse struct {
-	// placeholder for future response values
+	// The connection resource definition.
+	Connection
 }
 
 // FlowProfilesClientCreateOrUpdateResponse contains the response from method FlowProfilesClient.BeginCreateOrUpdate.
@@ -211,7 +212,8 @@ type FlowsClientSetSourceAddressesResponse struct {
 
 // FlowsClientUpdateResponse contains the response from method FlowsClient.BeginUpdate.
 type FlowsClientUpdateResponse struct {
-	// placeholder for future response values
+	// The flow resource definition.
+	Flow
 }
 
 // MessagingTransferFlowsClientCreateOrUpdateResponse contains the response from method MessagingTransferFlowsClient.BeginCreateOrUpdate.
@@ -356,7 +358,9 @@ type PipelinesClientRejectTransferFlowResponse struct {
 
 // PipelinesClientUpdateResponse contains the response from method PipelinesClient.BeginUpdate.
 type PipelinesClientUpdateResponse struct {
-	// placeholder for future response values
+	// The pipeline resource definition. A Pipeline defines the scope and identity under which data replication scenarios are
+	// managed.
+	Pipeline
 }
 
 // StorageTransferFlowsClientCreateOrUpdateResponse contains the response from method StorageTransferFlowsClient.BeginCreateOrUpdate.

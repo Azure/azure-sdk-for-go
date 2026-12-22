@@ -1,5 +1,16 @@
 # Release History
 
+## 6.0.0 (2026-12-22)
+### Breaking Changes
+
+- Type of `RegistryPrivateEndpointConnectionProperties.ProvisioningState` has been changed from `*string` to `*RegistryPrivateEndpointConnectionProvisioningState`
+
+### Features Added
+
+- Package API version: Microsoft.MachineLearningServices to `2026-11-01`.
+- New enum type `RegistryPrivateEndpointConnectionProvisioningState` with values `RegistryPrivateEndpointConnectionProvisioningStateCanceled`, `RegistryPrivateEndpointConnectionProvisioningStateFailed`, `RegistryPrivateEndpointConnectionProvisioningStateProvisioning`, `RegistryPrivateEndpointConnectionProvisioningStateSucceeded`
+
+
 ## 5.0.0 (2026-12-07)
 ### Breaking Changes
 

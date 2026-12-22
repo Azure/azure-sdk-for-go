@@ -7,11 +7,11 @@ package armmachinelearning_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01/VirtualMachineSize/list.json
+// Generated from example definition: 2026-11-01/VirtualMachineSize/list.json
 func ExampleVirtualMachineSizesClient_List() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

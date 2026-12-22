@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01/DataReference/getBlobReferenceSAS.json
+// Generated from example definition: 2026-11-01/DataReference/getBlobReferenceSAS.json
 func ExampleRegistryDataReferencesClient_GetBlobReferenceSAS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -23,9 +23,9 @@ func ExampleRegistryDataReferencesClient_GetBlobReferenceSAS() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewRegistryDataReferencesClient().GetBlobReferenceSAS(ctx, "test-rg", "registryName", "string", "string", armmachinelearning.GetBlobReferenceSASRequestDto{
-		AssetID: to.Ptr("string"),
-		BlobURI: to.Ptr("https://www.contoso.com/example"),
+	res, err := clientFactory.NewRegistryDataReferencesClient().GetBlobReferenceSAS(ctx, "test-rg", "registryName", "sample-data-reference", "1", armmachinelearning.GetBlobReferenceSASRequestDto{
+		AssetID: to.Ptr("azureml://registries/registryName/data/sample-data/versions/1"),
+		BlobURI: to.Ptr("https://examplestorage.blob.core.windows.net/datasets/sample.csv"),
 	}, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
@@ -36,11 +36,11 @@ func ExampleRegistryDataReferencesClient_GetBlobReferenceSAS() {
 	// res = armmachinelearning.RegistryDataReferencesClientGetBlobReferenceSASResponse{
 	// 	GetBlobReferenceSASResponseDto: armmachinelearning.GetBlobReferenceSASResponseDto{
 	// 		BlobReferenceForConsumption: &armmachinelearning.GetBlobReferenceForConsumptionDto{
-	// 			BlobURI: to.Ptr("https://www.contoso.com/example"),
+	// 			BlobURI: to.Ptr("https://examplestorage.blob.core.windows.net/datasets/sample.csv"),
 	// 			Credential: &armmachinelearning.AnonymousAccessCredential{
 	// 				CredentialType: to.Ptr(armmachinelearning.DataReferenceCredentialTypeNoCredentials),
 	// 			},
-	// 			StorageAccountArmID: to.Ptr("string"),
+	// 			StorageAccountArmID: to.Ptr("/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/test-rg/providers/Microsoft.Storage/storageAccounts/examplestorage"),
 	// 		},
 	// 	},
 	// }

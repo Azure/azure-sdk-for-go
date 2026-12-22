@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01/Registries/createOrUpdate.json
+// Generated from example definition: 2026-11-01/Registries/createOrUpdate.json
 func ExampleRegistriesClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -80,7 +80,6 @@ func ExampleRegistriesClient_BeginCreateOrUpdate() {
 						PrivateEndpoint: &armmachinelearning.PrivateEndpointResource{
 							SubnetArmID: to.Ptr("string"),
 						},
-						ProvisioningState: to.Ptr("string"),
 						RegistryPrivateLinkServiceConnectionState: &armmachinelearning.RegistryPrivateLinkServiceConnectionState{
 							Description:     to.Ptr("string"),
 							ActionsRequired: to.Ptr("string"),
@@ -176,7 +175,7 @@ func ExampleRegistriesClient_BeginCreateOrUpdate() {
 	// 							ID: to.Ptr("string"),
 	// 							SubnetArmID: to.Ptr("string"),
 	// 						},
-	// 						ProvisioningState: to.Ptr("string"),
+	// 						ProvisioningState: to.Ptr(armmachinelearning.RegistryPrivateEndpointConnectionProvisioningState("string")),
 	// 						RegistryPrivateLinkServiceConnectionState: &armmachinelearning.RegistryPrivateLinkServiceConnectionState{
 	// 							Description: to.Ptr("string"),
 	// 							ActionsRequired: to.Ptr("string"),
@@ -207,7 +206,7 @@ func ExampleRegistriesClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/Registries/delete.json
+// Generated from example definition: 2026-11-01/Registries/delete.json
 func ExampleRegistriesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -233,7 +232,7 @@ func ExampleRegistriesClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/Registries/removeRegions.json
+// Generated from example definition: 2026-11-01/Registries/removeRegions.json
 func ExampleRegistriesClient_BeginRemoveRegions() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -301,7 +300,6 @@ func ExampleRegistriesClient_BeginRemoveRegions() {
 						PrivateEndpoint: &armmachinelearning.PrivateEndpointResource{
 							SubnetArmID: to.Ptr("string"),
 						},
-						ProvisioningState: to.Ptr("string"),
 						RegistryPrivateLinkServiceConnectionState: &armmachinelearning.RegistryPrivateLinkServiceConnectionState{
 							Description:     to.Ptr("string"),
 							ActionsRequired: to.Ptr("string"),
@@ -397,7 +395,7 @@ func ExampleRegistriesClient_BeginRemoveRegions() {
 	// 							ID: to.Ptr("string"),
 	// 							SubnetArmID: to.Ptr("string"),
 	// 						},
-	// 						ProvisioningState: to.Ptr("string"),
+	// 						ProvisioningState: to.Ptr(armmachinelearning.RegistryPrivateEndpointConnectionProvisioningState("string")),
 	// 						RegistryPrivateLinkServiceConnectionState: &armmachinelearning.RegistryPrivateLinkServiceConnectionState{
 	// 							Description: to.Ptr("string"),
 	// 							ActionsRequired: to.Ptr("string"),
@@ -428,7 +426,7 @@ func ExampleRegistriesClient_BeginRemoveRegions() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/Registries/get.json
+// Generated from example definition: 2026-11-01/Registries/get.json
 func ExampleRegistriesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -513,7 +511,7 @@ func ExampleRegistriesClient_Get() {
 	// 							ID: to.Ptr("string"),
 	// 							SubnetArmID: to.Ptr("string"),
 	// 						},
-	// 						ProvisioningState: to.Ptr("string"),
+	// 						ProvisioningState: to.Ptr(armmachinelearning.RegistryPrivateEndpointConnectionProvisioningState("string")),
 	// 						RegistryPrivateLinkServiceConnectionState: &armmachinelearning.RegistryPrivateLinkServiceConnectionState{
 	// 							Description: to.Ptr("string"),
 	// 							ActionsRequired: to.Ptr("string"),
@@ -544,7 +542,7 @@ func ExampleRegistriesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/Registries/listBySubscription.json
+// Generated from example definition: 2026-11-01/Registries/listBySubscription.json
 func ExampleRegistriesClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -568,7 +566,7 @@ func ExampleRegistriesClient_NewListBySubscriptionPager() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.RegistriesClientListBySubscriptionResponse{
 		// 	RegistryTrackedResourceArmPaginatedResult: armmachinelearning.RegistryTrackedResourceArmPaginatedResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/00000000-1111-2222-3333-444444444444/providers/Microsoft.MachineLearningServices/registries?api-version=2026-09-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/00000000-1111-2222-3333-444444444444/providers/Microsoft.MachineLearningServices/registries?api-version=2026-11-01&$skip=2"),
 		// 		Value: []*armmachinelearning.Registry{
 		// 			{
 		// 				Name: to.Ptr("string"),
@@ -636,7 +634,7 @@ func ExampleRegistriesClient_NewListBySubscriptionPager() {
 		// 									ID: to.Ptr("string"),
 		// 									SubnetArmID: to.Ptr("string"),
 		// 								},
-		// 								ProvisioningState: to.Ptr("string"),
+		// 								ProvisioningState: to.Ptr(armmachinelearning.RegistryPrivateEndpointConnectionProvisioningState("string")),
 		// 								RegistryPrivateLinkServiceConnectionState: &armmachinelearning.RegistryPrivateLinkServiceConnectionState{
 		// 									Description: to.Ptr("string"),
 		// 									ActionsRequired: to.Ptr("string"),
@@ -670,7 +668,7 @@ func ExampleRegistriesClient_NewListBySubscriptionPager() {
 	}
 }
 
-// Generated from example definition: 2026-09-01/Registries/list.json
+// Generated from example definition: 2026-11-01/Registries/list.json
 func ExampleRegistriesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -694,7 +692,7 @@ func ExampleRegistriesClient_NewListPager() {
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armmachinelearning.RegistriesClientListResponse{
 		// 	RegistryTrackedResourceArmPaginatedResult: armmachinelearning.RegistryTrackedResourceArmPaginatedResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/registries?api-version=2026-09-01&$skip=2"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/34adfa4f-cedf-4dc0-ba29-b6d1a69ab345/resourceGroups/testrg123/providers/Microsoft.MachineLearningServices/registries?api-version=2026-11-01&$skip=2"),
 		// 		Value: []*armmachinelearning.Registry{
 		// 			{
 		// 				Name: to.Ptr("string"),
@@ -762,7 +760,7 @@ func ExampleRegistriesClient_NewListPager() {
 		// 									ID: to.Ptr("string"),
 		// 									SubnetArmID: to.Ptr("string"),
 		// 								},
-		// 								ProvisioningState: to.Ptr("string"),
+		// 								ProvisioningState: to.Ptr(armmachinelearning.RegistryPrivateEndpointConnectionProvisioningState("string")),
 		// 								RegistryPrivateLinkServiceConnectionState: &armmachinelearning.RegistryPrivateLinkServiceConnectionState{
 		// 									Description: to.Ptr("string"),
 		// 									ActionsRequired: to.Ptr("string"),
@@ -796,7 +794,7 @@ func ExampleRegistriesClient_NewListPager() {
 	}
 }
 
-// Generated from example definition: 2026-09-01/Registries/update.json
+// Generated from example definition: 2026-11-01/Registries/update.json
 func ExampleRegistriesClient_Update() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -896,7 +894,7 @@ func ExampleRegistriesClient_Update() {
 	// 							ID: to.Ptr("string"),
 	// 							SubnetArmID: to.Ptr("string"),
 	// 						},
-	// 						ProvisioningState: to.Ptr("string"),
+	// 						ProvisioningState: to.Ptr(armmachinelearning.RegistryPrivateEndpointConnectionProvisioningState("string")),
 	// 						RegistryPrivateLinkServiceConnectionState: &armmachinelearning.RegistryPrivateLinkServiceConnectionState{
 	// 							Description: to.Ptr("string"),
 	// 							ActionsRequired: to.Ptr("string"),

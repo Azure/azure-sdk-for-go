@@ -8,12 +8,12 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v5"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/machinelearning/armmachinelearning/v6"
 	"log"
 	"time"
 )
 
-// Generated from example definition: 2026-09-01/WorkspaceConnection/create.json
+// Generated from example definition: 2026-11-01/WorkspaceConnection/create.json
 func ExampleWorkspaceConnectionsClient_Create() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -53,7 +53,7 @@ func ExampleWorkspaceConnectionsClient_Create() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/WorkspaceConnection/delete.json
+// Generated from example definition: 2026-11-01/WorkspaceConnection/delete.json
 func ExampleWorkspaceConnectionsClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -75,7 +75,7 @@ func ExampleWorkspaceConnectionsClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/WorkspaceConnection/get.json
+// Generated from example definition: 2026-11-01/WorkspaceConnection/get.json
 func ExampleWorkspaceConnectionsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -108,7 +108,7 @@ func ExampleWorkspaceConnectionsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/WorkspaceConnection/listSecrets.json
+// Generated from example definition: 2026-11-01/WorkspaceConnection/listSecrets.json
 func ExampleWorkspaceConnectionsClient_ListSecrets() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -155,7 +155,7 @@ func ExampleWorkspaceConnectionsClient_ListSecrets() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01/WorkspaceConnection/list.json
+// Generated from example definition: 2026-11-01/WorkspaceConnection/list.json
 func ExampleWorkspaceConnectionsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -209,7 +209,7 @@ func ExampleWorkspaceConnectionsClient_NewListPager() {
 	}
 }
 
-// Generated from example definition: 2026-09-01/WorkspaceConnection/update.json
+// Generated from example definition: 2026-11-01/WorkspaceConnection/update.json
 func ExampleWorkspaceConnectionsClient_Update() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

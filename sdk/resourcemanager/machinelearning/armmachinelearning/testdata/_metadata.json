@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "Microsoft.MachineLearningServices": "2026-09-01"
+    "Microsoft.MachineLearningServices": "2026-11-01"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.MachineLearningServices",
-      "apiVersion": "2026-09-01",
+      "apiVersion": "2026-11-01",
       "resourceTypes": [
         "registries",
         "registries/codes",

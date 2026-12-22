@@ -1,4 +1,4 @@
 directory: specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices
-commit: 8e8e976d905118afc4132737d6ffcadf000a1b3f
+commit: 72c5d4e44c8c11b579fc6e952d63beb2b575ec91
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 

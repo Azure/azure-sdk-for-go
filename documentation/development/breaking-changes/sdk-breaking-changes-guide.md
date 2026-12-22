@@ -1,6 +1,6 @@
 # Azure Go SDK Breaking Changes Review and Resolution Guide
 
-The Azure Go SDK generally prohibits breaking changes unless they result from service behavior modifications. This guide helps you identify, review, and resolve breaking changes that may occur in new SDK versions due to service's TypeSpec specification update. For migration of service specifications from Swagger to TypeSpec, refer to this [doc](https://github.com/Azure/azure-sdk-for-go/blob/main/documentation/development/breaking-changes/sdk-breaking-changes-guide-migration.md).
+The Azure Go SDK generally prohibits breaking changes. This guide covers changes from service TypeSpec updates and [specific Go emitter changes that can be accepted](#breaking-changes-that-can-be-accepted). For Swagger-to-TypeSpec migrations, see the [migration guide](sdk-breaking-changes-guide-migration.md).
 
 ## Resolve With Client Customizations
 
@@ -438,3 +438,47 @@ Use client customization to restore the original parameter order with `@@overrid
 ```
 
 See the [reorderParameters documentation](https://azure.github.io/typespec-azure/docs/howtos/generate-client-libraries/04method/#reorderparameters) for details.
+
+## Breaking Changes That Can Be Accepted
+
+The following changes can be accepted when a Go emitter update causes them without a change to the relevant service specification. Confirm the cause by comparing generated output for the same specification before and after the update. Document each accepted break in the module changelog and release it in a new major version if it affects an already released stable API.
+
+### 1. Optional Response Body Becomes a Named Pointer Field
+
+**Changelog Pattern**:
+
+```md
+- Field `CreditSummary` of struct `CreditsClientGetResponse` has been removed
+- New field `CreditSummary` in struct `CreditsClientGetResponse`
+```
+
+**Breaking**: The response replaces the embedded `CreditSummary` value with a named `CreditSummary *CreditSummary` field. The model's fields and methods are no longer promoted to the response.
+
+**Reason**: The operation can succeed with a model body or with no body. The Go emitter uses a pointer to distinguish an absent body from a model with zero-valued fields. See the [optional response body change](https://github.com/Azure/typespec-azure/pull/6197) and the [regenerated SDK example](https://github.com/Azure/azure-sdk-for-go/pull/28227).
+
+**Resolution**: Accept the change. Callers must check `resp.CreditSummary` for `nil` before accessing the model.
+
+### 2. Repeatability Headers Are Removed from Operation Options
+
+**Changelog Pattern**: Fields for `Repeatability-Request-ID` and `Repeatability-First-Sent` are removed from the operation's options struct.
+
+**Breaking**: Callers can no longer set these headers through generated operation options.
+
+**Reason**: The Go emitter now generates a new UUID and the current time for these OASIS repeatability headers. See the [repeatability header change](https://github.com/Azure/typespec-azure/pull/6244).
+
+**Resolution**: Accept the change. Remove assignments to these options fields and let the SDK set the headers.
+
+### 3. Generated Type Names Correct Acronym Casing
+
+**Changelog Pattern**:
+
+```md
+- Struct `EdgeMachineGpuJobListResult` has been removed
+- New struct `EdgeMachineGPUJobListResult`
+```
+
+**Breaking**: Callers that reference the old exported type name or its embedded field must use the corrected spelling.
+
+**Reason**: The Go emitter preserves acronym casing in generated names. Examples include `Gpu` to `GPU` in [regenerated list result types](https://github.com/Azure/azure-sdk-for-go/pull/28227) and `Bms` to `BMS` in [long-running operation response types](https://github.com/Azure/typespec-azure/pull/6027).
+
+**Resolution**: Accept an intentional casing correction to a released name. If regeneration instead changes an already correct acronym, preserve the released name and fix the emitter regression.

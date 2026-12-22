@@ -433,8 +433,13 @@ replacement to retain immutable and unknown service configuration. `ReplaceConta
 can protect a read-modify-replace operation. There is no database replacement or implicit
 create-if-not-exists operation.
 
-Set `CreateDatabaseOptions.Throughput` for database-shared throughput or
-`CreateContainerOptions.Throughput` for dedicated throughput. Select exactly one of
+Set `CreateContainerOptions.Throughput` to provision dedicated container throughput, which is
+recommended for most workloads: each container gets predictable, isolated RU/s and can be scaled
+independently. Database-shared throughput lets containers share one offer, which can lower cost
+for many small or lightly used containers, but they compete for the same RU/s and a busy
+container can throttle the others. `CreateDatabaseOptions` does not provision shared throughput;
+use `DatabaseClient.ReadThroughput` and `DatabaseClient.BeginReplaceThroughput` to manage an
+existing shared database offer. Select exactly one of
 `ThroughputProperties.ManualThroughput` (RU/s) and `ThroughputProperties.Autoscale`
 (maximum RU/s and optional auto-upgrade policy). Service constraints, account capabilities and
 immutable-property restrictions are validated by the native driver and service.
@@ -486,7 +491,8 @@ container reads. The pinned v0.4.0 ABI supports management operations and typed 
 throughput with inherited headers. Emulator tests cover lifecycle,
 replacement, pagination, missing offers and dedicated-container manual throughput. The pinned Rust
 emulator does not provision shared database throughput. Deterministic native HTTP tests cover
-database throughput, shared-container missing offers, autoscale headers, pending polling, errors
+reading and replacing existing database throughput, shared-container missing offers, autoscale
+headers, pending polling, errors
 and RU accounting. Real autoscale/live completion depends on account capabilities; the existing
 Entra-only live fixtures cannot authorize offers.
 

@@ -350,9 +350,7 @@ func ExampleClient_CreateDatabase() {
 
 	databaseResponse, err := client.CreateDatabase(context.TODO(), azcosmos.DatabaseProperties{
 		ID: "catalog",
-	}, &azcosmos.CreateDatabaseOptions{
-		Throughput: &azcosmos.ThroughputProperties{ManualThroughput: to.Ptr(uint64(400))},
-	})
+	}, nil)
 	if err != nil {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)
@@ -368,7 +366,9 @@ func ExampleClient_CreateDatabase() {
 		PartitionKeyDefinition: azcosmos.PartitionKeyDefinition{
 			Paths: []string{"/category"},
 		},
-	}, nil)
+	}, &azcosmos.CreateContainerOptions{
+		Throughput: &azcosmos.ThroughputProperties{ManualThroughput: to.Ptr(uint64(400))},
+	})
 	if err != nil {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)
@@ -403,7 +403,7 @@ func ExampleClient_CreateDatabase() {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)
 	}
-	poller, err := database.BeginReplaceThroughput(context.TODO(), azcosmos.ThroughputProperties{
+	poller, err := container.BeginReplaceThroughput(context.TODO(), azcosmos.ThroughputProperties{
 		ManualThroughput: to.Ptr(uint64(600)),
 	}, nil)
 	if err != nil {
@@ -415,7 +415,7 @@ func ExampleClient_CreateDatabase() {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)
 	}
-	log.Printf("updated shared throughput to %d RU/s", *changed.ThroughputProperties.ManualThroughput)
+	log.Printf("updated container throughput to %d RU/s", *changed.ThroughputProperties.ManualThroughput)
 	if _, err := container.Delete(context.TODO(), nil); err != nil {
 		// TODO: Update the following line with your application specific error handling logic
 		log.Fatalf("ERROR: %s", err)

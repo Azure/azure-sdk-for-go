@@ -154,6 +154,10 @@
   so v1 code that unmarshalled each raw item directly into a model must read `Current` instead.
   Empty delete images (`"current":{}`) decode as nil; `ChangeFeedMetadata` adds `ID` and
   `PartitionKey` to identify deleted items.
+* Removed `CreateDatabaseOptions.Throughput`, matching the Rust SDK. New databases no longer
+  provision shared throughput; set `CreateContainerOptions.Throughput` for dedicated container
+  throughput, which is recommended for most workloads. `DatabaseClient.ReadThroughput` and
+  `DatabaseClient.BeginReplaceThroughput` still manage existing shared database offers.
 * Replaced the eager `Diagnostics.JSON` string field with the lazy `Diagnostics.JSON() (string,
   error)` method. The method renders only fields exposed by the current native ABI and copied into
   the Go-owned snapshot; it does not reproduce the native driver's full diagnostics JSON schema.

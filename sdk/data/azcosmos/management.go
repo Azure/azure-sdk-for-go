@@ -36,8 +36,6 @@ type CreateDatabaseOptions struct {
 	// Operation holds the settings every operation accepts. CreateDatabase always requests the
 	// response body, so Operation.EnableContentResponseOnWrite is ignored.
 	Operation OperationOptions
-	// Throughput provisions shared database throughput. Nil uses the service default.
-	Throughput *ThroughputProperties
 }
 
 // ReadDatabaseOptions configures [DatabaseClient.Read]. A nil *ReadDatabaseOptions selects the
@@ -96,14 +94,8 @@ func (c *Client) createDatabase(ctx context.Context, properties DatabaseProperti
 		return DatabaseResponse{}, errors.New("azcosmos: DatabaseProperties.ID must not be empty")
 	}
 	operation := OperationOptions{}
-	var throughput *ThroughputProperties
 	if options != nil {
-		var err error
-		operation, err = managementCreateOptions(options.Operation, options.Throughput)
-		if err != nil {
-			return DatabaseResponse{}, err
-		}
-		throughput = options.Throughput
+		operation = options.Operation
 	}
 	if err := validateManagementContext(ctx, operation); err != nil {
 		return DatabaseResponse{}, err
@@ -134,7 +126,7 @@ func (c *Client) createDatabase(ctx context.Context, properties DatabaseProperti
 	forceContentResponseOnWrite(&operation)
 
 	result, err := c.executeManagementRequest(ctx, managementRequest{
-		kind: operationKindCreateDatabase, body: body, operation: operation, throughput: throughput,
+		kind: operationKindCreateDatabase, body: body, operation: operation,
 	})
 	if err != nil {
 		return DatabaseResponse{}, err

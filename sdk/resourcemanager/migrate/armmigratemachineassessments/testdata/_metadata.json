@@ -1,0 +1,19 @@
+{
+  "apiVersions": {
+    "Microsoft.Migrate": "2024-03-03-preview"
+  },
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Migrate",
+      "apiVersion": "2024-03-03-preview",
+      "resourceTypes": [
+        "assessmentProjects",
+        "assessmentProjects/assessmentOptions",
+        "assessmentProjects/assessments",
+        "assessmentProjects/assessments/assessedMachines",
+        "assessmentProjects/assessments/summaries"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
+}

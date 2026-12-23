@@ -573,6 +573,38 @@ func TestUnit_Processor_addPartitionClient(t *testing.T) {
 		require.Nil(t, pc)
 	})
 
+	t.Run("CloseAfterReplacement", func(t *testing.T) {
+		processor.nextClients = make(chan *ProcessorPartitionClient, 1)
+		consumers := &sync.Map{}
+		ownership := Ownership{PartitionID: "0"}
+		opened := 0
+		open := func(context.Context, string, StartPosition) (*PartitionClient, error) {
+			opened++
+			return &PartitionClient{}, nil
+		}
+		add := func() {
+			t.Helper()
+			require.NoError(t, processor.addPartitionClient(t.Context(), ownership, getCheckpoints, open, consumers))
+		}
+
+		add()
+		require.Len(t, processor.nextClients, 1)
+		first := <-processor.nextClients
+		require.NoError(t, first.Close(t.Context()))
+
+		add()
+		require.Len(t, processor.nextClients, 1)
+		replacement := <-processor.nextClients
+
+		require.NoError(t, first.Close(t.Context()))
+		add()
+		require.Equal(t, 2, opened)
+		require.Empty(t, processor.nextClients)
+		current, ok := consumers.Load(ownership.PartitionID)
+		require.True(t, ok)
+		require.Same(t, replacement, current)
+	})
+
 	t.Run("getStartPositionFailure", func(t *testing.T) {
 		// A bad checkpoint (no Offset or SequenceNumber) causes getStartPosition()
 		// to fail. Without the fix from #24983, the stale consumer entry in the

@@ -52,7 +52,7 @@ Handle the returned error and adapt uses of `response` to the new response and r
 
 The replacement does not expose direct counterparts for `Client.BeginCreateResource`, `ApplicationsClient.NewListPager`, or `SubscriptionLevelClient.BeginMoveResources`. The old `OperationClient.BeginGet` polls an operation-results endpoint; the new `SaasOperationStatusesClient` exposes separate tenant and subscription operation-status endpoints, so review their behavior rather than treating them as a direct rename. Check that the replacement supports all required scenarios before migrating.
 
-See the [replacement module README](README.md) and its client examples for more details.
+See the [replacement module README](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/resourcemanager/marketplace/armmarketplacesaas/README.md) and its client examples for more details.
 
 ## Deprecation and support
 

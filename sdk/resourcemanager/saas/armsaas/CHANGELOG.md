@@ -1,6 +1,6 @@
 # Release History
 
-## 0.7.1 (Unreleased)
+## 0.7.1 (2026-12-23)
 
 ### Other Changes
 

@@ -22,6 +22,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob"
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blob"
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blockblob"
+	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/shared"
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/service"
 	"github.com/stretchr/testify/require"
 )
@@ -60,6 +61,8 @@ type recordedOp struct {
 	// container is the first path segment of the request URL.
 	container string
 	body      []byte
+	// structuredBody is the request's x-ms-structured-body header, if any.
+	structuredBody string
 }
 
 // sessionAPITransport serves CreateSession and the blob operations under test, recording the
@@ -76,6 +79,10 @@ type sessionAPITransport struct {
 
 	// rejected tracks the bodies of the 401 responses, so tests can check they were closed.
 	rejected []*closeTrackingBody
+
+	// corruptStructuredBody, when set, flips a payload byte of every structured message
+	// response, so its CRC64 no longer matches.
+	corruptStructuredBody bool
 }
 
 func (tr *sessionAPITransport) Do(req *http.Request) (*http.Response, error) {
@@ -106,6 +113,7 @@ func (tr *sessionAPITransport) Do(req *http.Request) (*http.Response, error) {
 		op.token, _, _ = strings.Cut(credential, ":")
 	}
 	op.container, _, _ = strings.Cut(strings.TrimPrefix(req.URL.Path, "/"), "/")
+	op.structuredBody = shared.HeaderValue(req.Header, "x-ms-structured-body")
 	if req.Body != nil {
 		op.body, _ = io.ReadAll(req.Body)
 	}
@@ -125,18 +133,27 @@ func (tr *sessionAPITransport) Do(req *http.Request) (*http.Response, error) {
 		return resp, nil
 	}
 
-	return sessionTestSuccessResponse(req, op)
+	return sessionTestSuccessResponse(req, op, tr.corruptStructuredBody)
 }
 
 // sessionTestSuccessResponse returns the response shape the generated client expects for op.
-func sessionTestSuccessResponse(req *http.Request, op recordedOp) (*http.Response, error) {
+func sessionTestSuccessResponse(req *http.Request, op recordedOp, corruptStructuredBody bool) (*http.Response, error) {
 	header := http.Header{}
 	header.Set("ETag", `"session-test-etag"`)
 
 	switch {
 	case op.method == http.MethodGet && op.comp == "":
-		// Get Blob
+		// Get Blob, as a structured message when the request asked for one
 		data := []byte("blob contents")
+		if op.structuredBody != "" {
+			header.Set("X-Ms-Structured-Body", op.structuredBody)
+			header.Set("X-Ms-Structured-Content-Length", fmt.Sprintf("%d", len(data)))
+			data = shared.SMEncode(data, 0).EncodedData
+			if corruptStructuredBody {
+				// the first payload byte follows the message and segment headers
+				data[shared.SMHeaderSize+shared.SMSegmentHeaderSize] ^= 0xFF
+			}
+		}
 		header.Set("Content-Length", fmt.Sprintf("%d", len(data)))
 		return newSessionTestResponse(req, http.StatusOK, header, data), nil
 	case op.method == http.MethodHead && op.comp == "":
@@ -223,6 +240,102 @@ func TestSessionAuthUsedForGetBlob(t *testing.T) {
 	require.Len(t, ops, 1)
 	require.Equal(t, http.MethodGet, ops[0].method)
 	require.Equal(t, "Session", ops[0].scheme)
+}
+
+// A Get Blob that asks for a structured message (CRC64 download validation) is signed with a
+// session like any other Get Blob, and its response is still decoded and validated.
+func TestSessionAuthUsedForGetBlobWithStructuredMessage(t *testing.T) {
+	tr := &sessionAPITransport{}
+	blobClient, _ := newSessionTestClients(t, tr)
+
+	resp, err := blobClient.DownloadStream(context.Background(), &blob.DownloadStreamOptions{
+		TransactionalValidation: blob.TransferValidationTypeComputeStructuredMessageCRC64(0),
+	})
+	require.NoError(t, err)
+	data, err := io.ReadAll(resp.Body)
+	require.NoError(t, err)
+	require.NoError(t, resp.Body.Close())
+	require.Equal(t, "blob contents", string(data))
+
+	ops := tr.recorded()
+	require.Len(t, ops, 1)
+	require.Equal(t, http.MethodGet, ops[0].method)
+	require.Equal(t, shared.SMHeaderValue, ops[0].structuredBody, "the request asks for a structured message")
+	require.Equal(t, "Session", ops[0].scheme, "a structured message Get Blob must use the session")
+	_, _, createSessions := tr.counts()
+	require.Equal(t, 1, createSessions)
+}
+
+// CRC64 validation still applies to a session-authenticated structured message download: a
+// corrupted payload fails the read.
+func TestSessionAuthStructuredMessageCorruptionFailsValidation(t *testing.T) {
+	tr := &sessionAPITransport{corruptStructuredBody: true}
+	blobClient, _ := newSessionTestClients(t, tr)
+
+	resp, err := blobClient.DownloadStream(context.Background(), &blob.DownloadStreamOptions{
+		TransactionalValidation: blob.TransferValidationTypeComputeStructuredMessageCRC64(0),
+	})
+	require.NoError(t, err)
+	_, err = io.ReadAll(resp.Body)
+	require.Error(t, err, "a corrupted structured message must fail CRC64 validation")
+	require.Contains(t, strings.ToLower(err.Error()), "crc64")
+	require.NoError(t, resp.Body.Close())
+
+	ops := tr.recorded()
+	require.Len(t, ops, 1)
+	require.Equal(t, "Session", ops[0].scheme)
+}
+
+// When the service rejects the session, the structured message Get Blob is resent with the bearer
+// token, still asking for a structured message, and the response is still decoded.
+func TestSessionAuthStructuredMessageFallbackKeepsStructuredBody(t *testing.T) {
+	tr := &sessionAPITransport{rejectSession: rejectFirstSessionRequest()}
+	blobClient, _ := newSessionTestClients(t, tr)
+
+	resp, err := blobClient.DownloadStream(context.Background(), &blob.DownloadStreamOptions{
+		TransactionalValidation: blob.TransferValidationTypeComputeStructuredMessageCRC64(0),
+	})
+	require.NoError(t, err)
+	data, err := io.ReadAll(resp.Body)
+	require.NoError(t, err)
+	require.NoError(t, resp.Body.Close())
+	require.Equal(t, "blob contents", string(data))
+
+	ops := tr.recorded()
+	require.Len(t, ops, 2, "one rejected session attempt and one bearer attempt")
+	require.Equal(t, "Session", ops[0].scheme)
+	require.Equal(t, "Bearer", ops[1].scheme)
+	for i, op := range ops {
+		require.Equal(t, shared.SMHeaderValue, op.structuredBody, "attempt %d must ask for a structured message", i)
+	}
+}
+
+// With sessions disabled, a structured message download keeps using the bearer token.
+func TestStructuredMessageWithoutSessionUsesBearer(t *testing.T) {
+	tr := &sessionAPITransport{}
+	opts := &service.ClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: tr, Retry: policy.RetryOptions{MaxRetries: -1}},
+		Session:       azblob.SessionOptions{Enabled: to.Ptr(false), AccountName: sessionTestAccount},
+	}
+	svcClient, err := service.NewClient(sessionTestServiceURL, sessionTestTokenCredential{}, opts)
+	require.NoError(t, err)
+	blobClient := svcClient.NewContainerClient(sessionTestContainer).NewBlobClient(sessionTestBlob)
+
+	resp, err := blobClient.DownloadStream(context.Background(), &blob.DownloadStreamOptions{
+		TransactionalValidation: blob.TransferValidationTypeComputeStructuredMessageCRC64(0),
+	})
+	require.NoError(t, err)
+	data, err := io.ReadAll(resp.Body)
+	require.NoError(t, err)
+	require.NoError(t, resp.Body.Close())
+	require.Equal(t, "blob contents", string(data))
+
+	ops := tr.recorded()
+	require.Len(t, ops, 1)
+	require.Equal(t, "Bearer", ops[0].scheme)
+	require.Equal(t, shared.SMHeaderValue, ops[0].structuredBody)
+	_, _, createSessions := tr.counts()
+	require.Zero(t, createSessions)
 }
 
 // The private drop also signed Get Blob Properties, Put Blob, Put Block and Put Block List with a

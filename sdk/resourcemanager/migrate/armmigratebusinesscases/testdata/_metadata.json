@@ -1,0 +1,24 @@
+{
+  "apiVersions": {
+    "Microsoft.Migrate": "2024-03-03-preview"
+  },
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Migrate",
+      "apiVersion": "2024-03-03-preview",
+      "resourceTypes": [
+        "assessmentProjects",
+        "assessmentProjects/businessCases",
+        "assessmentProjects/businessCases/avsSummaries",
+        "assessmentProjects/businessCases/evaluatedAvsMachines",
+        "assessmentProjects/businessCases/evaluatedMachines",
+        "assessmentProjects/businessCases/evaluatedSqlEntities",
+        "assessmentProjects/businessCases/evaluatedWebApps",
+        "assessmentProjects/businessCases/iaasSummaries",
+        "assessmentProjects/businessCases/overviewSummaries",
+        "assessmentProjects/businessCases/paasSummaries"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
+}

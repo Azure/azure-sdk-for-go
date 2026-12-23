@@ -1,0 +1,18 @@
+{
+  "apiVersions": {
+    "Microsoft.Migrate": "2024-03-03-preview"
+  },
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Migrate",
+      "apiVersion": "2024-03-03-preview",
+      "resourceTypes": [
+        "assessmentProjects",
+        "assessmentProjects/privateEndpointConnections",
+        "assessmentProjects/privateLinkResources",
+        "assessmentProjects/projectSummary"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
+}

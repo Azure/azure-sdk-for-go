@@ -59,15 +59,18 @@ func getDirectoryDepth(path string) string {
 // formatSignedRequestHeaders builds both the comma-separated header names for the srh query parameter
 // and the canonicalized string for the stringToSign from a map of header name to header value.
 // Canonicalized format: headerName_1:headerValue_1\nheaderName_2:headerValue_2\n (trailing \n on each pair)
-func formatSignedRequestHeaders(headers map[string]string) (names string, canonicalized string) {
+func formatSignedRequestHeaders(headers map[string]string) (names string, canonicalized string, err error) {
 	if len(headers) == 0 {
-		return "", ""
+		return "", "", nil
 	}
 
 	keys := make([]string, 0, len(headers))
 	var sb strings.Builder
 
 	for key, value := range headers {
+		if strings.Contains(key, "\n") || strings.Contains(value, "\n") {
+			return "", "", errNewlineInSigningField
+		}
 		keys = append(keys, key)
 		sb.WriteString(key)
 		sb.WriteByte(':')
@@ -75,21 +78,24 @@ func formatSignedRequestHeaders(headers map[string]string) (names string, canoni
 		sb.WriteByte('\n')
 	}
 
-	return strings.Join(keys, ","), sb.String()
+	return strings.Join(keys, ","), sb.String(), nil
 }
 
 // formatSignedRequestQueryParameters builds both the comma-separated query parameter names for the srq query parameter
 // and the canonicalized string for the stringToSign from a map of query parameter name to value.
 // Canonicalized format: \nqueryParam_1:queryParamValue_1\nqueryParam_2:queryParamValue_2 (prefix \n on each pair)
-func formatSignedRequestQueryParameters(params map[string]string) (names string, canonicalized string) {
+func formatSignedRequestQueryParameters(params map[string]string) (names string, canonicalized string, err error) {
 	if len(params) == 0 {
-		return "", ""
+		return "", "", nil
 	}
 
 	keys := make([]string, 0, len(params))
 	var sb strings.Builder
 
 	for key, value := range params {
+		if strings.Contains(key, "\n") || strings.Contains(value, "\n") {
+			return "", "", errNewlineInSigningField
+		}
 		keys = append(keys, key)
 		sb.WriteByte('\n')
 		sb.WriteString(key)
@@ -97,7 +103,7 @@ func formatSignedRequestQueryParameters(params map[string]string) (names string,
 		sb.WriteString(value)
 	}
 
-	return strings.Join(keys, ","), sb.String()
+	return strings.Join(keys, ","), sb.String(), nil
 }
 
 // SignWithSharedKey uses an account's SharedKeyCredential to sign this signature values to produce the proper SAS query parameters.
@@ -151,7 +157,7 @@ func (v BlobSignatureValues) SignWithSharedKey(sharedKeyCredential *SharedKeyCre
 	signedIdentifier := v.Identifier
 
 	// String to sign: http://msdn.microsoft.com/en-us/library/azure/dn140255.aspx
-	stringToSign := strings.Join([]string{
+	stringToSign, err := joinSigningFields(
 		v.Permissions,
 		startTime,
 		expiryTime,
@@ -167,8 +173,10 @@ func (v BlobSignatureValues) SignWithSharedKey(sharedKeyCredential *SharedKeyCre
 		v.ContentDisposition, // rscd
 		v.ContentEncoding,    // rsce
 		v.ContentLanguage,    // rscl
-		v.ContentType},       // rsct
-		"\n")
+		v.ContentType)        // rsct
+	if err != nil {
+		return QueryParameters{}, err
+	}
 
 	signature, err := exported.ComputeHMACSHA256(sharedKeyCredential, stringToSign)
 	if err != nil {
@@ -264,10 +272,16 @@ func (v BlobSignatureValues) SignWithUserDelegation(userDelegationCredential *Us
 		signedDelegatedUserTenantID = *udk.SignedDelegatedUserTenantID
 	}
 
-	srhNames, srhCanonicalized := formatSignedRequestHeaders(v.SignedRequestHeaders)
-	srqNames, srqCanonicalized := formatSignedRequestQueryParameters(v.SignedRequestQueryParameters)
+	srhNames, srhCanonicalized, err := formatSignedRequestHeaders(v.SignedRequestHeaders)
+	if err != nil {
+		return QueryParameters{}, err
+	}
+	srqNames, srqCanonicalized, err := formatSignedRequestQueryParameters(v.SignedRequestQueryParameters)
+	if err != nil {
+		return QueryParameters{}, err
+	}
 
-	stringToSign := strings.Join([]string{
+	signingFields, err := joinSigningFields(
 		v.Permissions,
 		startTime,
 		expiryTime,
@@ -288,15 +302,23 @@ func (v BlobSignatureValues) SignWithUserDelegation(userDelegationCredential *Us
 		v.Version,
 		resource,
 		snapshotTime, // signed timestamp
-		v.EncryptionScope,
-		srhCanonicalized,
-		srqCanonicalized,
+		v.EncryptionScope)
+	if err != nil {
+		return QueryParameters{}, err
+	}
+
+	responseHeaders, err := joinSigningFields(
 		v.CacheControl,       // rscc
 		v.ContentDisposition, // rscd
 		v.ContentEncoding,    // rsce
 		v.ContentLanguage,    // rscl
-		v.ContentType},       // rsct
-		"\n")
+		v.ContentType)        // rsct
+	if err != nil {
+		return QueryParameters{}, err
+	}
+
+	// The canonicalized request headers and query parameters contain newlines by design
+	stringToSign := strings.Join([]string{signingFields, srhCanonicalized, srqCanonicalized, responseHeaders}, "\n")
 
 	signature, err := exported.ComputeUDCHMACSHA256(userDelegationCredential, stringToSign)
 	if err != nil {

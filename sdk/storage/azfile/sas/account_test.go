@@ -151,3 +151,16 @@ func TestAccountSignatureValues_SignWithSharedKeyNonUTCTimes(t *testing.T) {
 		})
 	}
 }
+
+func TestAccountSignatureValues_SignWithSharedKeyNewline(t *testing.T) {
+	cred, err := exported.NewSharedKeyCredential("fakeaccountname", "AKIAIOSFODNN7EXAMPLE")
+	require.NoError(t, err)
+
+	_, err = AccountSignatureValues{
+		Version:       "2020-10-02\n",
+		ExpiryTime:    time.Date(2026, 10, 15, 11, 0, 0, 0, time.UTC),
+		Permissions:   "r",
+		ResourceTypes: "o",
+	}.SignWithSharedKey(cred)
+	require.ErrorIs(t, err, errNewlineInSigningField)
+}

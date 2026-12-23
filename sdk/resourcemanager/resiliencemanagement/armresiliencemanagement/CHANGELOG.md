@@ -1,5 +1,24 @@
 # Release History
 
+## 1.1.0-beta.2 (2026-12-23)
+### Features Added
+
+- Package API version: Microsoft.AzureResilienceManagement to `2026-12-30-preview`.
+- New value `ResourceInclusionDisabledReasonNotRecoverableInTargetLocations` added to enum type `ResourceInclusionDisabledReason`
+- New value `ResourceProtectionSolutionTypeAzureBackupDataProtection`, `ResourceProtectionSolutionTypeAzureBackupRecoveryServices` added to enum type `ResourceProtectionSolutionType`
+- New enum type `RestoreFilterType` with values `RestoreFilterTypeExclude`, `RestoreFilterTypeInclude`
+- New function `*RecoveryPlanActionsClient.BeginFetchRecoveryPoints(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions) (*runtime.Poller[RecoveryPlanActionsClientFetchRecoveryPointsResponse], error)`
+- New function `*RecoveryPlanActionsClient.BeginRestore(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginRestoreOptions) (*runtime.Poller[RecoveryPlanActionsClientRestoreResponse], error)`
+- New function `*RecoveryPlanActionsClient.BeginValidateForRestore(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginValidateForRestoreOptions) (*runtime.Poller[RecoveryPlanActionsClientValidateForRestoreResponse], error)`
+- New struct `FetchRecoveryPointsRequest`
+- New struct `RecoveryGroupsInput`
+- New struct `RecoveryPlanRestoreContent`
+- New struct `RecoveryResourcePolicySet`
+- New struct `RecoveryResourcesInput`
+- New struct `RestoreResourceFilter`
+- New field `AdditionalErrorDetails` in struct `JobErrorInfo`
+
+
 ## 1.1.0-beta.1 (2026-11-11)
 ### Features Added
 

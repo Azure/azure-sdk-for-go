@@ -19,7 +19,7 @@ import (
 // RecoveryConfigProfilesClient - Operations for managing recovery configuration profiles.
 // Don't use this type directly, use NewRecoveryConfigProfilesClient() instead.
 //
-// Generated from API version 2026-11-30-preview
+// Generated from API version 2026-12-30-preview
 type RecoveryConfigProfilesClient struct {
 	internal *arm.Client
 }
@@ -106,7 +106,7 @@ func (client *RecoveryConfigProfilesClient) createOrUpdateCreateRequest(ctx cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261230Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -183,7 +183,7 @@ func (client *RecoveryConfigProfilesClient) deleteCreateRequest(ctx context.Cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261230Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -256,7 +256,7 @@ func (client *RecoveryConfigProfilesClient) updateCreateRequest(ctx context.Cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261230Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -311,7 +311,7 @@ func (client *RecoveryConfigProfilesClient) getCreateRequest(ctx context.Context
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261230Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -383,7 +383,7 @@ func (client *RecoveryConfigProfilesClient) listCreateRequest(ctx context.Contex
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20261130Preview)
+		reqQP.Set("api-version", version20261230Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

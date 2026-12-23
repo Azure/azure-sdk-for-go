@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlans_CreateOrUpdate_CyberRecovery.json
+// Generated from example definition: 2026-12-30-preview/RecoveryPlans_CreateOrUpdate_CyberRecovery.json
 func ExampleRecoveryPlansClient_BeginCreateOrUpdate_recoveryPlansCreateOrUpdateCyberRecovery() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -161,7 +161,7 @@ func ExampleRecoveryPlansClient_BeginCreateOrUpdate_recoveryPlansCreateOrUpdateC
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlans_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryPlans_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleRecoveryPlansClient_BeginCreateOrUpdate_recoveryPlansCreateOrUpdateMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1448,7 +1448,7 @@ func ExampleRecoveryPlansClient_BeginCreateOrUpdate_recoveryPlansCreateOrUpdateM
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlans_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryPlans_Delete_MaximumSet_Gen.json
 func ExampleRecoveryPlansClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1469,7 +1469,7 @@ func ExampleRecoveryPlansClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlans_Update_CyberRecovery.json
+// Generated from example definition: 2026-12-30-preview/RecoveryPlans_Update_CyberRecovery.json
 func ExampleRecoveryPlansClient_BeginUpdate_recoveryPlansUpdateCyberRecovery() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1584,7 +1584,7 @@ func ExampleRecoveryPlansClient_BeginUpdate_recoveryPlansUpdateCyberRecovery() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlans_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryPlans_Update_MaximumSet_Gen.json
 func ExampleRecoveryPlansClient_BeginUpdate_recoveryPlansUpdateMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -4092,7 +4092,7 @@ func ExampleRecoveryPlansClient_BeginUpdate_recoveryPlansUpdateMaximumSet() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlans_Get_CyberRecovery.json
+// Generated from example definition: 2026-12-30-preview/RecoveryPlans_Get_CyberRecovery.json
 func ExampleRecoveryPlansClient_Get_recoveryPlansGetCyberRecovery() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -4188,7 +4188,7 @@ func ExampleRecoveryPlansClient_Get_recoveryPlansGetCyberRecovery() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlans_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryPlans_Get_MaximumSet_Gen.json
 func ExampleRecoveryPlansClient_Get_recoveryPlansGetMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -4890,7 +4890,7 @@ func ExampleRecoveryPlansClient_Get_recoveryPlansGetMaximumSet() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlans_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryPlans_List_MaximumSet_Gen.json
 func ExampleRecoveryPlansClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -5598,7 +5598,7 @@ func ExampleRecoveryPlansClient_NewListPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans?api-version=2026-12-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}

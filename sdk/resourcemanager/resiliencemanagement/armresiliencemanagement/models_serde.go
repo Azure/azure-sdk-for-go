@@ -1964,6 +1964,41 @@ func (f *FaultProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type FetchRecoveryPointsRequest.
+func (f FetchRecoveryPointsRequest) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "recoveryGroups", f.RecoveryGroups)
+	populate(objectMap, "recoveryPointPolicy", f.RecoveryPointPolicy)
+	populate(objectMap, "recoveryResources", f.RecoveryResources)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type FetchRecoveryPointsRequest.
+func (f *FetchRecoveryPointsRequest) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", f, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "recoveryGroups":
+			err = unpopulate(val, "RecoveryGroups", &f.RecoveryGroups)
+			delete(rawMsg, key)
+		case "recoveryPointPolicy":
+			err = unpopulate(val, "RecoveryPointPolicy", &f.RecoveryPointPolicy)
+			delete(rawMsg, key)
+		case "recoveryResources":
+			err = unpopulate(val, "RecoveryResources", &f.RecoveryResources)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", f, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type FileShareRecoveryConfig.
 func (f FileShareRecoveryConfig) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -2457,6 +2492,7 @@ func (i *InfrastructureResiliencyResourceProperties) UnmarshalJSON(data []byte) 
 // MarshalJSON implements the json.Marshaller interface for type JobErrorInfo.
 func (j JobErrorInfo) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "additionalErrorDetails", j.AdditionalErrorDetails)
 	populate(objectMap, "errorCode", j.ErrorCode)
 	populate(objectMap, "errorMessage", j.ErrorMessage)
 	populate(objectMap, "recommendations", j.Recommendations)
@@ -2472,6 +2508,9 @@ func (j *JobErrorInfo) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "additionalErrorDetails":
+			err = unpopulate(val, "AdditionalErrorDetails", &j.AdditionalErrorDetails)
+			delete(rawMsg, key)
 		case "errorCode":
 			err = unpopulate(val, "ErrorCode", &j.ErrorCode)
 			delete(rawMsg, key)
@@ -3798,6 +3837,37 @@ func (r *RecoveryGroupResiliencyProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type RecoveryGroupsInput.
+func (r RecoveryGroupsInput) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "recoveryGroupId", r.RecoveryGroupID)
+	populate(objectMap, "recoveryPointPolicy", r.RecoveryPointPolicy)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type RecoveryGroupsInput.
+func (r *RecoveryGroupsInput) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "recoveryGroupId":
+			err = unpopulate(val, "RecoveryGroupID", &r.RecoveryGroupID)
+			delete(rawMsg, key)
+		case "recoveryPointPolicy":
+			err = unpopulate(val, "RecoveryPointPolicy", &r.RecoveryPointPolicy)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type RecoveryGroupsSetting.
 func (r RecoveryGroupsSetting) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -4447,6 +4517,37 @@ func (r *RecoveryPlanResiliencyProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type RecoveryPlanRestoreContent.
+func (r RecoveryPlanRestoreContent) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "recoveryPointPolicy", r.RecoveryPointPolicy)
+	populate(objectMap, "resourceFilter", r.ResourceFilter)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type RecoveryPlanRestoreContent.
+func (r *RecoveryPlanRestoreContent) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "recoveryPointPolicy":
+			err = unpopulate(val, "RecoveryPointPolicy", &r.RecoveryPointPolicy)
+			delete(rawMsg, key)
+		case "resourceFilter":
+			err = unpopulate(val, "ResourceFilter", &r.ResourceFilter)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type RecoveryPointPolicy.
 func (r RecoveryPointPolicy) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -4559,6 +4660,37 @@ func (r *RecoveryResourceListResult) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "value":
 			err = unpopulate(val, "Value", &r.Value)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type RecoveryResourcePolicySet.
+func (r RecoveryResourcePolicySet) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "recoveryPointPolicy", r.RecoveryPointPolicy)
+	populate(objectMap, "recoveryResourceIds", r.RecoveryResourceIDs)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type RecoveryResourcePolicySet.
+func (r *RecoveryResourcePolicySet) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "recoveryPointPolicy":
+			err = unpopulate(val, "RecoveryPointPolicy", &r.RecoveryPointPolicy)
+			delete(rawMsg, key)
+		case "recoveryResourceIds":
+			err = unpopulate(val, "RecoveryResourceIDs", &r.RecoveryResourceIDs)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -4708,6 +4840,41 @@ func (r *RecoveryResourceResiliencyProperties) UnmarshalJSON(data []byte) error 
 		switch key {
 		case "resiliencyType":
 			err = unpopulate(val, "ResiliencyType", &r.ResiliencyType)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type RecoveryResourcesInput.
+func (r RecoveryResourcesInput) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populateTime[datetime.RFC3339](objectMap, "pointInTime", r.PointInTime, true)
+	populate(objectMap, "recoveryPointId", r.RecoveryPointID)
+	populate(objectMap, "recoveryResourceId", r.RecoveryResourceID)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type RecoveryResourcesInput.
+func (r *RecoveryResourcesInput) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "pointInTime":
+			err = unpopulateTime[datetime.RFC3339](val, "PointInTime", &r.PointInTime)
+			delete(rawMsg, key)
+		case "recoveryPointId":
+			err = unpopulate(val, "RecoveryPointID", &r.RecoveryPointID)
+			delete(rawMsg, key)
+		case "recoveryResourceId":
+			err = unpopulate(val, "RecoveryResourceID", &r.RecoveryResourceID)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -5672,6 +5839,45 @@ func (r *ResourceStorageAccountProtectionSetting) UnmarshalJSON(data []byte) err
 		switch key {
 		case "protectionSolutionType":
 			err = unpopulate(val, "ProtectionSolutionType", &r.ProtectionSolutionType)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type RestoreResourceFilter.
+func (r RestoreResourceFilter) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "filterType", r.FilterType)
+	populate(objectMap, "recoveryGroups", r.RecoveryGroups)
+	populate(objectMap, "recoveryResources", r.RecoveryResources)
+	populate(objectMap, "workloadTypes", r.WorkloadTypes)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type RestoreResourceFilter.
+func (r *RestoreResourceFilter) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", r, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "filterType":
+			err = unpopulate(val, "FilterType", &r.FilterType)
+			delete(rawMsg, key)
+		case "recoveryGroups":
+			err = unpopulate(val, "RecoveryGroups", &r.RecoveryGroups)
+			delete(rawMsg, key)
+		case "recoveryResources":
+			err = unpopulate(val, "RecoveryResources", &r.RecoveryResources)
+			delete(rawMsg, key)
+		case "workloadTypes":
+			err = unpopulate(val, "WorkloadTypes", &r.WorkloadTypes)
 			delete(rawMsg, key)
 		}
 		if err != nil {

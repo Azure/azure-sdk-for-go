@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/OperationStatus_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/OperationStatus_Get_MaximumSet_Gen.json
 func ExampleOperationStatusClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

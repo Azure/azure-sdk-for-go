@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/GoalResources_Get_Complete_Example.json
+// Generated from example definition: 2026-12-30-preview/GoalResources_Get_Complete_Example.json
 func ExampleGoalResourcesClient_Get_goalResourcesGetCompleteExample() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -66,7 +66,7 @@ func ExampleGoalResourcesClient_Get_goalResourcesGetCompleteExample() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalResources_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalResources_Get_MaximumSet_Gen.json
 func ExampleGoalResourcesClient_Get_goalResourcesGetMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -127,7 +127,7 @@ func ExampleGoalResourcesClient_Get_goalResourcesGetMaximumSet() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalResources_Get_MinimumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalResources_Get_MinimumSet_Gen.json
 func ExampleGoalResourcesClient_Get_goalResourcesGetMinimumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -170,7 +170,7 @@ func ExampleGoalResourcesClient_Get_goalResourcesGetMinimumSet() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalResources_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalResources_List_MaximumSet_Gen.json
 func ExampleGoalResourcesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -237,7 +237,7 @@ func ExampleGoalResourcesClient_NewListPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sg1/providers/Microsoft.AzureResilienceManagement/goalAssignments/ga1/goalResources?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sg1/providers/Microsoft.AzureResilienceManagement/goalAssignments/ga1/goalResources?api-version=2026-12-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}

@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-11-30-preview/RecoveryConfigProfiles_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryConfigProfiles_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleRecoveryConfigProfilesClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -127,7 +127,7 @@ func ExampleRecoveryConfigProfilesClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryConfigProfiles_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryConfigProfiles_Delete_MaximumSet_Gen.json
 func ExampleRecoveryConfigProfilesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -148,7 +148,7 @@ func ExampleRecoveryConfigProfilesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryConfigProfiles_Update.json
+// Generated from example definition: 2026-12-30-preview/RecoveryConfigProfiles_Update.json
 func ExampleRecoveryConfigProfilesClient_BeginUpdate_recoveryConfigProfilesUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -239,7 +239,7 @@ func ExampleRecoveryConfigProfilesClient_BeginUpdate_recoveryConfigProfilesUpdat
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryConfigProfiles_Update_SqlDatabase.json
+// Generated from example definition: 2026-12-30-preview/RecoveryConfigProfiles_Update_SqlDatabase.json
 func ExampleRecoveryConfigProfilesClient_BeginUpdate_recoveryConfigProfilesUpdateSqlDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -305,7 +305,7 @@ func ExampleRecoveryConfigProfilesClient_BeginUpdate_recoveryConfigProfilesUpdat
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryConfigProfiles_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryConfigProfiles_Get_MaximumSet_Gen.json
 func ExampleRecoveryConfigProfilesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -402,7 +402,7 @@ func ExampleRecoveryConfigProfilesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryConfigProfiles_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryConfigProfiles_List_MaximumSet_Gen.json
 func ExampleRecoveryConfigProfilesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -468,7 +468,7 @@ func ExampleRecoveryConfigProfilesClient_NewListPager() {
 		// 				Type: to.Ptr("Microsoft.AzureResilienceManagement/recoveryPlans/recoveryConfigProfiles"),
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/contoso-service-group/providers/Microsoft.AzureResilienceManagement/recoveryPlans/cyber-plan/recoveryConfigProfiles?api-version=2026-11-30-preview&$skipToken=next"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/contoso-service-group/providers/Microsoft.AzureResilienceManagement/recoveryPlans/cyber-plan/recoveryConfigProfiles?api-version=2026-12-30-preview&$skipToken=next"),
 		// 	},
 		// }
 	}

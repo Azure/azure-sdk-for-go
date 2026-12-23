@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/RecoveryJobs_Cancel_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryJobs_Cancel_MaximumSet_Gen.json
 func ExampleRecoveryJobsClient_BeginCancel() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -35,7 +35,7 @@ func ExampleRecoveryJobsClient_BeginCancel() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryJobs_Resume_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryJobs_Resume_MaximumSet_Gen.json
 func ExampleRecoveryJobsClient_BeginResume() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -58,7 +58,7 @@ func ExampleRecoveryJobsClient_BeginResume() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryJobs_Retry_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryJobs_Retry_MaximumSet_Gen.json
 func ExampleRecoveryJobsClient_BeginRetry() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -79,8 +79,8 @@ func ExampleRecoveryJobsClient_BeginRetry() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryJobs_Get_MaximumSet_Gen.json
-func ExampleRecoveryJobsClient_Get() {
+// Generated from example definition: 2026-12-30-preview/RecoveryJobs_Get_MaximumSet_Gen.json
+func ExampleRecoveryJobsClient_Get_recoveryJobsGetMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -224,7 +224,92 @@ func ExampleRecoveryJobsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryJobs_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryJobs_Get_RestoreReadinessFailures.json
+func ExampleRecoveryJobsClient_Get_getRestoreValidationJobAndTaskFailuresWithNestedBackendErrors() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armresiliencemanagement.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewRecoveryJobsClient().Get(ctx, "sampleServiceGroupName", "samplePlanName", "c56888ef-9ced-4001-a6d4-7145a0309bdb", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armresiliencemanagement.RecoveryJobsClientGetResponse{
+	// 	RecoveryJob: armresiliencemanagement.RecoveryJob{
+	// 		ID: to.Ptr("/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/samplePlanName/recoveryJobs/c56888ef-9ced-4001-a6d4-7145a0309bdb"),
+	// 		Name: to.Ptr("c56888ef-9ced-4001-a6d4-7145a0309bdb"),
+	// 		Type: to.Ptr("Microsoft.AzureResilienceManagement/recoveryPlans/recoveryJobs"),
+	// 		Properties: &armresiliencemanagement.RecoveryJobProperties{
+	// 			JobType: to.Ptr(armresiliencemanagement.JobTypeRecoveryPlan),
+	// 			ProvisioningState: to.Ptr(armresiliencemanagement.ProvisioningStateSucceeded),
+	// 			ResourceID: to.Ptr("/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/samplePlanName"),
+	// 			Operation: to.Ptr("ValidateForRestore"),
+	// 			TriggeredBy: to.Ptr(armresiliencemanagement.JobTriggeredByUser),
+	// 			Status: to.Ptr(armresiliencemanagement.JobStatusFailed),
+	// 			StartTime: to.Ptr(time.Date(2026, time.December, 30, 10, 0, 0, 0, time.UTC)),
+	// 			EndTime: to.Ptr(time.Date(2026, time.December, 30, 10, 1, 0, 0, time.UTC)),
+	// 			Duration: to.Ptr("PT1M"),
+	// 			ErrorDetails: &armresiliencemanagement.JobErrorInfo{
+	// 				ErrorCode: to.Ptr("RestoreReadinessValidationFailed"),
+	// 				ErrorMessage: to.Ptr("Restore readiness validation failed for one or more resources."),
+	// 				Recommendations: []*string{
+	// 					to.Ptr("Resolve the resource validation errors and run validation again."),
+	// 				},
+	// 				AdditionalErrorDetails: []*armresiliencemanagement.JobErrorInfo{
+	// 					{
+	// 						ErrorCode: to.Ptr("BMSUserErrorRecoveryPointNotFound"),
+	// 						ErrorMessage: to.Ptr("No eligible recovery point was found."),
+	// 						Recommendations: []*string{
+	// 							to.Ptr("Select another recovery point or adjust the recovery point policy."),
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 			JobExtendedInfo: &armresiliencemanagement.JobExtendedInfo{
+	// 				TasksList: []*armresiliencemanagement.JobTaskDetail{
+	// 					{
+	// 						TaskID: to.Ptr("validate-restore-readiness"),
+	// 						TaskName: to.Ptr("Validate restore readiness"),
+	// 						Status: to.Ptr(armresiliencemanagement.JobStatusFailed),
+	// 						StartTime: to.Ptr(time.Date(2026, time.December, 30, 10, 0, 0, 0, time.UTC)),
+	// 						EndTime: to.Ptr(time.Date(2026, time.December, 30, 10, 1, 0, 0, time.UTC)),
+	// 						Duration: to.Ptr("PT1M"),
+	// 						ErrorDetails: &armresiliencemanagement.JobErrorInfo{
+	// 							ErrorCode: to.Ptr("RestoreReadinessValidationFailed"),
+	// 							ErrorMessage: to.Ptr("The selected resource failed restore validation."),
+	// 							AdditionalErrorDetails: []*armresiliencemanagement.JobErrorInfo{
+	// 								{
+	// 									ErrorCode: to.Ptr("TargetResourceNotFound"),
+	// 									ErrorMessage: to.Ptr("A required restore target is unavailable."),
+	// 									AdditionalErrorDetails: []*armresiliencemanagement.JobErrorInfo{
+	// 										{
+	// 											ErrorCode: to.Ptr("UserErrorBCMRestoreStorageAccountNotFound"),
+	// 											ErrorMessage: to.Ptr("The target storage account does not exist."),
+	// 											Recommendations: []*string{
+	// 												to.Ptr("Create the target storage account or update the recovery configuration profile."),
+	// 											},
+	// 										},
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 			},
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-30-preview/RecoveryJobs_List_MaximumSet_Gen.json
 func ExampleRecoveryJobsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -373,7 +458,7 @@ func ExampleRecoveryJobsClient_NewListPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/samplePlanName/recoveryJobs?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/samplePlanName/recoveryJobs?api-version=2026-12-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}

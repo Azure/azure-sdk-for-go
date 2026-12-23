@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_AddNotes_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_AddNotes_MaximumSet_Gen.json
 func ExampleDrillRunsClient_BeginAddNotes() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -40,7 +40,7 @@ func ExampleDrillRunsClient_BeginAddNotes() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_FailOver_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_FailOver_MaximumSet_Gen.json
 func ExampleDrillRunsClient_BeginFailOver() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -77,7 +77,7 @@ func ExampleDrillRunsClient_BeginFailOver() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_GenerateReport_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_GenerateReport_MaximumSet_Gen.json
 func ExampleDrillRunsClient_BeginGenerateReport() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -119,7 +119,7 @@ func ExampleDrillRunsClient_BeginGenerateReport() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_ListReportDownloadUrl_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_ListReportDownloadUrl_MaximumSet_Gen.json
 func ExampleDrillRunsClient_BeginListReportDownloadURL() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -152,7 +152,7 @@ func ExampleDrillRunsClient_BeginListReportDownloadURL() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_MarkAsComplete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_MarkAsComplete_MaximumSet_Gen.json
 func ExampleDrillRunsClient_BeginMarkAsComplete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -180,7 +180,7 @@ func ExampleDrillRunsClient_BeginMarkAsComplete() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_Reprotect_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_Reprotect_MaximumSet_Gen.json
 func ExampleDrillRunsClient_BeginReprotect() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -206,7 +206,7 @@ func ExampleDrillRunsClient_BeginReprotect() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_Resume_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_Resume_MaximumSet_Gen.json
 func ExampleDrillRunsClient_BeginResume() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -232,7 +232,7 @@ func ExampleDrillRunsClient_BeginResume() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_Get_MaximumSet_Gen.json
 func ExampleDrillRunsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -411,7 +411,7 @@ func ExampleDrillRunsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillRuns_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillRuns_List_MaximumSet_Gen.json
 func ExampleDrillRunsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -571,7 +571,7 @@ func ExampleDrillRunsClient_NewListPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/drills/drill1/drillRuns?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/drills/drill1/drillRuns?api-version=2026-12-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}

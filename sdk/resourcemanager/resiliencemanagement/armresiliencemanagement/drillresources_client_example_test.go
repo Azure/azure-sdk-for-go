@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/DrillResources_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillResources_Get_MaximumSet_Gen.json
 func ExampleDrillResourcesClient_Get_drillResourcesGetMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -114,7 +114,7 @@ func ExampleDrillResourcesClient_Get_drillResourcesGetMaximumSet() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillResources_Get_Regional.json
+// Generated from example definition: 2026-12-30-preview/DrillResources_Get_Regional.json
 func ExampleDrillResourcesClient_Get_drillResourcesGetRegional() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -160,7 +160,7 @@ func ExampleDrillResourcesClient_Get_drillResourcesGetRegional() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillResources_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/DrillResources_List_MaximumSet_Gen.json
 func ExampleDrillResourcesClient_NewListPager_drillResourcesListMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -348,13 +348,13 @@ func ExampleDrillResourcesClient_NewListPager_drillResourcesListMaximumSet() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/drills/drill1/drillResources?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/drills/drill1/drillResources?api-version=2026-12-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/DrillResources_List_Regional.json
+// Generated from example definition: 2026-12-30-preview/DrillResources_List_Regional.json
 func ExampleDrillResourcesClient_NewListPager_drillResourcesListRegional() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

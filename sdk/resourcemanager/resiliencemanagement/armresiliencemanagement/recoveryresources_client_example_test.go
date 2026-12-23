@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/RecoveryResources_Get_CrossZoneVMRecovery.json
+// Generated from example definition: 2026-12-30-preview/RecoveryResources_Get_CrossZoneVMRecovery.json
 func ExampleRecoveryResourcesClient_Get_recoveryResourcesGetCrossZoneVMRecovery() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -88,7 +88,7 @@ func ExampleRecoveryResourcesClient_Get_recoveryResourcesGetCrossZoneVMRecovery(
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryResources_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryResources_Get_MaximumSet_Gen.json
 func ExampleRecoveryResourcesClient_Get_recoveryResourcesGetMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -228,7 +228,7 @@ func ExampleRecoveryResourcesClient_Get_recoveryResourcesGetMaximumSet() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryResources_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/RecoveryResources_List_MaximumSet_Gen.json
 func ExampleRecoveryResourcesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -552,7 +552,7 @@ func ExampleRecoveryResourcesClient_NewListPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/plan1/recoveryResources?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/plan1/recoveryResources?api-version=2026-12-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}

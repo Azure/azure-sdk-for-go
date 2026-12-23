@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleGoalAssignmentsClient_BeginCreateOrUpdate_goalAssignmentsCreateOrUpdateMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -52,7 +52,7 @@ func ExampleGoalAssignmentsClient_BeginCreateOrUpdate_goalAssignmentsCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_CreateOrUpdate_MinimumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_CreateOrUpdate_MinimumSet_Gen.json
 func ExampleGoalAssignmentsClient_BeginCreateOrUpdate_goalAssignmentsCreateOrUpdateMinimumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -82,7 +82,7 @@ func ExampleGoalAssignmentsClient_BeginCreateOrUpdate_goalAssignmentsCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_Delete_MaximumSet_Gen.json
 func ExampleGoalAssignmentsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -103,7 +103,7 @@ func ExampleGoalAssignmentsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_RecommendCapacity_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_RecommendCapacity_MaximumSet_Gen.json
 func ExampleGoalAssignmentsClient_BeginRecommendCapacity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -134,7 +134,7 @@ func ExampleGoalAssignmentsClient_BeginRecommendCapacity() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_RefreshGoalResources_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_RefreshGoalResources_MaximumSet_Gen.json
 func ExampleGoalAssignmentsClient_BeginRefreshGoalResources() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -160,7 +160,7 @@ func ExampleGoalAssignmentsClient_BeginRefreshGoalResources() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_Update_MaximumSet_Gen.json
 func ExampleGoalAssignmentsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -200,7 +200,7 @@ func ExampleGoalAssignmentsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_UpdateGoalResources_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_UpdateGoalResources_MaximumSet_Gen.json
 func ExampleGoalAssignmentsClient_BeginUpdateGoalResources() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -255,7 +255,7 @@ func ExampleGoalAssignmentsClient_BeginUpdateGoalResources() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_Get_MaximumSet_Gen.json
 func ExampleGoalAssignmentsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -304,7 +304,7 @@ func ExampleGoalAssignmentsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_List_MaximumSet_Gen.json
 func ExampleGoalAssignmentsClient_NewListPager_goalAssignmentsListMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -359,13 +359,13 @@ func ExampleGoalAssignmentsClient_NewListPager_goalAssignmentsListMaximumSet() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/zldmpkvqzifygkqau/providers/Microsoft.AzureResilienceManagement/goalAssignments?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/zldmpkvqzifygkqau/providers/Microsoft.AzureResilienceManagement/goalAssignments?api-version=2026-12-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/GoalAssignments_List_MinimumSet_Gen.json
+// Generated from example definition: 2026-12-30-preview/GoalAssignments_List_MinimumSet_Gen.json
 func ExampleGoalAssignmentsClient_NewListPager_goalAssignmentsListMinimumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

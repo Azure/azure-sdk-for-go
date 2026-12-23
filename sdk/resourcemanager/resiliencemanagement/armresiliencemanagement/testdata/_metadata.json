@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "Microsoft.AzureResilienceManagement": "2026-11-30-preview"
+    "Microsoft.AzureResilienceManagement": "2026-12-30-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.AzureResilienceManagement",
-      "apiVersion": "2026-11-30-preview",
+      "apiVersion": "2026-12-30-preview",
       "resourceTypes": [
         "drills",
         "drills/drillResources",

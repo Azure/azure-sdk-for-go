@@ -1,5 +1,21 @@
 # Release History
 
+## 13.0.0 (2026-12-23)
+### Breaking Changes
+
+- Operation `*SecurityPerimetersClient.CreateOrUpdate` has been changed to LRO, use `*SecurityPerimetersClient.BeginCreateOrUpdate` instead.
+
+### Features Added
+
+- Package API version: Microsoft.Network to `2026-07-01`.
+- New enum type `NspCreateMode` with values `NspCreateModeDefault`, `NspCreateModeGeoLinkedPerimeter`
+- New field `PickServerNameIndicationFromBackendAddress`, `ValidateCertChainAndExpiry`, `ValidateSNI` in struct `ApplicationGatewayBackendSettingsPropertiesFormat`
+- New field `PickServerNameIndicationFromBackendSettings`, `ServerNameIndication` in struct `ApplicationGatewayOnDemandProbe`
+- New field `PickServerNameIndicationFromBackendSettings`, `ServerNameIndication` in struct `ApplicationGatewayProbePropertiesFormat`
+- New field `PrivateIPv6Address`, `PublicIPv6S` in struct `HubIPAddresses`
+- New field `CreateMode`, `RemotePerimeterID` in struct `SecurityPerimeterProperties`
+
+
 ## 12.2.0 (2026-11-18)
 ### Features Added
 

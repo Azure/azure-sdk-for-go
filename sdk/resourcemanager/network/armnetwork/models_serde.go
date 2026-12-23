@@ -2021,12 +2021,15 @@ func (a ApplicationGatewayBackendSettingsPropertiesFormat) MarshalJSON() ([]byte
 	populate(objectMap, "enableL4ClientIpPreservation", a.EnableL4ClientIPPreservation)
 	populate(objectMap, "hostName", a.HostName)
 	populate(objectMap, "pickHostNameFromBackendAddress", a.PickHostNameFromBackendAddress)
+	populate(objectMap, "pickServerNameIndicationFromBackendAddress", a.PickServerNameIndicationFromBackendAddress)
 	populate(objectMap, "port", a.Port)
 	populate(objectMap, "probe", a.Probe)
 	populate(objectMap, "protocol", a.Protocol)
 	populate(objectMap, "provisioningState", a.ProvisioningState)
 	populate(objectMap, "timeout", a.Timeout)
 	populate(objectMap, "trustedRootCertificates", a.TrustedRootCertificates)
+	populate(objectMap, "validateCertChainAndExpiry", a.ValidateCertChainAndExpiry)
+	populate(objectMap, "validateSNI", a.ValidateSNI)
 	return json.Marshal(objectMap)
 }
 
@@ -2048,6 +2051,9 @@ func (a *ApplicationGatewayBackendSettingsPropertiesFormat) UnmarshalJSON(data [
 		case "pickHostNameFromBackendAddress":
 			err = unpopulate(val, "PickHostNameFromBackendAddress", &a.PickHostNameFromBackendAddress)
 			delete(rawMsg, key)
+		case "pickServerNameIndicationFromBackendAddress":
+			err = unpopulate(val, "PickServerNameIndicationFromBackendAddress", &a.PickServerNameIndicationFromBackendAddress)
+			delete(rawMsg, key)
 		case "port":
 			err = unpopulate(val, "Port", &a.Port)
 			delete(rawMsg, key)
@@ -2065,6 +2071,12 @@ func (a *ApplicationGatewayBackendSettingsPropertiesFormat) UnmarshalJSON(data [
 			delete(rawMsg, key)
 		case "trustedRootCertificates":
 			err = unpopulate(val, "TrustedRootCertificates", &a.TrustedRootCertificates)
+			delete(rawMsg, key)
+		case "validateCertChainAndExpiry":
+			err = unpopulate(val, "ValidateCertChainAndExpiry", &a.ValidateCertChainAndExpiry)
+			delete(rawMsg, key)
+		case "validateSNI":
+			err = unpopulate(val, "ValidateSNI", &a.ValidateSNI)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -3309,7 +3321,9 @@ func (a ApplicationGatewayOnDemandProbe) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "match", a.Match)
 	populate(objectMap, "path", a.Path)
 	populate(objectMap, "pickHostNameFromBackendHttpSettings", a.PickHostNameFromBackendHTTPSettings)
+	populate(objectMap, "pickServerNameIndicationFromBackendSettings", a.PickServerNameIndicationFromBackendSettings)
 	populate(objectMap, "protocol", a.Protocol)
+	populate(objectMap, "serverNameIndication", a.ServerNameIndication)
 	populate(objectMap, "timeout", a.Timeout)
 	return json.Marshal(objectMap)
 }
@@ -3344,8 +3358,14 @@ func (a *ApplicationGatewayOnDemandProbe) UnmarshalJSON(data []byte) error {
 		case "pickHostNameFromBackendHttpSettings":
 			err = unpopulate(val, "PickHostNameFromBackendHTTPSettings", &a.PickHostNameFromBackendHTTPSettings)
 			delete(rawMsg, key)
+		case "pickServerNameIndicationFromBackendSettings":
+			err = unpopulate(val, "PickServerNameIndicationFromBackendSettings", &a.PickServerNameIndicationFromBackendSettings)
+			delete(rawMsg, key)
 		case "protocol":
 			err = unpopulate(val, "Protocol", &a.Protocol)
+			delete(rawMsg, key)
+		case "serverNameIndication":
+			err = unpopulate(val, "ServerNameIndication", &a.ServerNameIndication)
 			delete(rawMsg, key)
 		case "timeout":
 			err = unpopulate(val, "Timeout", &a.Timeout)
@@ -3923,9 +3943,11 @@ func (a ApplicationGatewayProbePropertiesFormat) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "path", a.Path)
 	populate(objectMap, "pickHostNameFromBackendHttpSettings", a.PickHostNameFromBackendHTTPSettings)
 	populate(objectMap, "pickHostNameFromBackendSettings", a.PickHostNameFromBackendSettings)
+	populate(objectMap, "pickServerNameIndicationFromBackendSettings", a.PickServerNameIndicationFromBackendSettings)
 	populate(objectMap, "port", a.Port)
 	populate(objectMap, "protocol", a.Protocol)
 	populate(objectMap, "provisioningState", a.ProvisioningState)
+	populate(objectMap, "serverNameIndication", a.ServerNameIndication)
 	populate(objectMap, "timeout", a.Timeout)
 	populate(objectMap, "unhealthyThreshold", a.UnhealthyThreshold)
 	return json.Marshal(objectMap)
@@ -3964,6 +3986,9 @@ func (a *ApplicationGatewayProbePropertiesFormat) UnmarshalJSON(data []byte) err
 		case "pickHostNameFromBackendSettings":
 			err = unpopulate(val, "PickHostNameFromBackendSettings", &a.PickHostNameFromBackendSettings)
 			delete(rawMsg, key)
+		case "pickServerNameIndicationFromBackendSettings":
+			err = unpopulate(val, "PickServerNameIndicationFromBackendSettings", &a.PickServerNameIndicationFromBackendSettings)
+			delete(rawMsg, key)
 		case "port":
 			err = unpopulate(val, "Port", &a.Port)
 			delete(rawMsg, key)
@@ -3972,6 +3997,9 @@ func (a *ApplicationGatewayProbePropertiesFormat) UnmarshalJSON(data []byte) err
 			delete(rawMsg, key)
 		case "provisioningState":
 			err = unpopulate(val, "ProvisioningState", &a.ProvisioningState)
+			delete(rawMsg, key)
+		case "serverNameIndication":
+			err = unpopulate(val, "ServerNameIndication", &a.ServerNameIndication)
 			delete(rawMsg, key)
 		case "timeout":
 			err = unpopulate(val, "Timeout", &a.Timeout)
@@ -20682,7 +20710,9 @@ func (h *Hub) UnmarshalJSON(data []byte) error {
 func (h HubIPAddresses) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "privateIPAddress", h.PrivateIPAddress)
+	populate(objectMap, "privateIPv6Address", h.PrivateIPv6Address)
 	populate(objectMap, "publicIPs", h.PublicIPs)
+	populate(objectMap, "publicIPv6s", h.PublicIPv6S)
 	return json.Marshal(objectMap)
 }
 
@@ -20698,8 +20728,14 @@ func (h *HubIPAddresses) UnmarshalJSON(data []byte) error {
 		case "privateIPAddress":
 			err = unpopulate(val, "PrivateIPAddress", &h.PrivateIPAddress)
 			delete(rawMsg, key)
+		case "privateIPv6Address":
+			err = unpopulate(val, "PrivateIPv6Address", &h.PrivateIPv6Address)
+			delete(rawMsg, key)
 		case "publicIPs":
 			err = unpopulate(val, "PublicIPs", &h.PublicIPs)
+			delete(rawMsg, key)
+		case "publicIPv6s":
+			err = unpopulate(val, "PublicIPv6S", &h.PublicIPv6S)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -34515,8 +34551,10 @@ func (s *SecurityPerimeterListResult) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type SecurityPerimeterProperties.
 func (s SecurityPerimeterProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "createMode", s.CreateMode)
 	populate(objectMap, "perimeterGuid", s.PerimeterGUID)
 	populate(objectMap, "provisioningState", s.ProvisioningState)
+	populate(objectMap, "remotePerimeterId", s.RemotePerimeterID)
 	return json.Marshal(objectMap)
 }
 
@@ -34529,11 +34567,17 @@ func (s *SecurityPerimeterProperties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "createMode":
+			err = unpopulate(val, "CreateMode", &s.CreateMode)
+			delete(rawMsg, key)
 		case "perimeterGuid":
 			err = unpopulate(val, "PerimeterGUID", &s.PerimeterGUID)
 			delete(rawMsg, key)
 		case "provisioningState":
 			err = unpopulate(val, "ProvisioningState", &s.ProvisioningState)
+			delete(rawMsg, key)
+		case "remotePerimeterId":
+			err = unpopulate(val, "RemotePerimeterID", &s.RemotePerimeterID)
 			delete(rawMsg, key)
 		}
 		if err != nil {

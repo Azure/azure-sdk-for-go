@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/AzureFirewallPut.json
+// Generated from example definition: 2026-07-01/AzureFirewallPut.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewall() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -367,7 +367,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewall() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPutInHub.json
+// Generated from example definition: 2026-07-01/AzureFirewallPutInHub.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallInVirtualHub() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -457,7 +457,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallInVirtua
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPutWithAdditionalProperties.json
+// Generated from example definition: 2026-07-01/AzureFirewallPutWithAdditionalProperties.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAdditionalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -814,7 +814,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAddi
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPutWithAfcConfiguration.json
+// Generated from example definition: 2026-07-01/AzureFirewallPutWithAfcConfiguration.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAFCControlPlane() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -907,7 +907,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAFCC
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPutWithAiSecurityAddOn.json
+// Generated from example definition: 2026-07-01/AzureFirewallPutWithAiSecurityAddOn.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAISecurityAddOn() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -998,7 +998,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithAISe
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPutWithIpGroups.json
+// Generated from example definition: 2026-07-01/AzureFirewallPutWithIpGroups.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithIpGroups() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1349,7 +1349,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithIpGr
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPutWithMgmtSubnet.json
+// Generated from example definition: 2026-07-01/AzureFirewallPutWithMgmtSubnet.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithManagementSubnet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1711,7 +1711,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithMana
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPutWithTcpIdleTimeout.json
+// Generated from example definition: 2026-07-01/AzureFirewallPutWithTcpIdleTimeout.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithTCPIdleTimeout() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1799,7 +1799,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithTCPI
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPutWithZones.json
+// Generated from example definition: 2026-07-01/AzureFirewallPutWithZones.json
 func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithZones() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2159,7 +2159,7 @@ func ExampleAzureFirewallsClient_BeginCreateOrUpdate_createAzureFirewallWithZone
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallDelete.json
+// Generated from example definition: 2026-07-01/AzureFirewallDelete.json
 func ExampleAzureFirewallsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2185,7 +2185,7 @@ func ExampleAzureFirewallsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallListLearnedIPPrefixes.json
+// Generated from example definition: 2026-07-01/AzureFirewallListLearnedIPPrefixes.json
 func ExampleAzureFirewallsClient_BeginListLearnedPrefixes() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2217,7 +2217,7 @@ func ExampleAzureFirewallsClient_BeginListLearnedPrefixes() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPacketCapture.json
+// Generated from example definition: 2026-07-01/AzureFirewallPacketCapture.json
 func ExampleAzureFirewallsClient_BeginPacketCapture() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2278,7 +2278,7 @@ func ExampleAzureFirewallsClient_BeginPacketCapture() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallPacketCaptureOperation.json
+// Generated from example definition: 2026-07-01/AzureFirewallPacketCaptureOperation.json
 func ExampleAzureFirewallsClient_BeginPacketCaptureOperation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2349,7 +2349,7 @@ func ExampleAzureFirewallsClient_BeginPacketCaptureOperation() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallUpdateTags.json
+// Generated from example definition: 2026-07-01/AzureFirewallUpdateTags.json
 func ExampleAzureFirewallsClient_BeginUpdateTags() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2394,7 +2394,7 @@ func ExampleAzureFirewallsClient_BeginUpdateTags() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallGet.json
+// Generated from example definition: 2026-07-01/AzureFirewallGet.json
 func ExampleAzureFirewallsClient_Get_getAzureFirewall() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2592,7 +2592,7 @@ func ExampleAzureFirewallsClient_Get_getAzureFirewall() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallGetWithAdditionalProperties.json
+// Generated from example definition: 2026-07-01/AzureFirewallGetWithAdditionalProperties.json
 func ExampleAzureFirewallsClient_Get_getAzureFirewallWithAdditionalProperties() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2785,7 +2785,7 @@ func ExampleAzureFirewallsClient_Get_getAzureFirewallWithAdditionalProperties() 
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallGetWithAfcConfiguration.json
+// Generated from example definition: 2026-07-01/AzureFirewallGetWithAfcConfiguration.json
 func ExampleAzureFirewallsClient_Get_getAzureFirewallWithAFCControlPlane() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2847,7 +2847,7 @@ func ExampleAzureFirewallsClient_Get_getAzureFirewallWithAFCControlPlane() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallGetWithIpGroups.json
+// Generated from example definition: 2026-07-01/AzureFirewallGetWithIpGroups.json
 func ExampleAzureFirewallsClient_Get_getAzureFirewallWithIpGroups() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -3051,7 +3051,7 @@ func ExampleAzureFirewallsClient_Get_getAzureFirewallWithIpGroups() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallGetWithMgmtSubnet.json
+// Generated from example definition: 2026-07-01/AzureFirewallGetWithMgmtSubnet.json
 func ExampleAzureFirewallsClient_Get_getAzureFirewallWithManagementSubnet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -3256,7 +3256,7 @@ func ExampleAzureFirewallsClient_Get_getAzureFirewallWithManagementSubnet() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallGetWithZones.json
+// Generated from example definition: 2026-07-01/AzureFirewallGetWithZones.json
 func ExampleAzureFirewallsClient_Get_getAzureFirewallWithZones() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -3452,7 +3452,7 @@ func ExampleAzureFirewallsClient_Get_getAzureFirewallWithZones() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallListBySubscription.json
+// Generated from example definition: 2026-07-01/AzureFirewallListBySubscription.json
 func ExampleAzureFirewallsClient_NewListAllPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -3666,7 +3666,7 @@ func ExampleAzureFirewallsClient_NewListAllPager() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/AzureFirewallListByResourceGroup.json
+// Generated from example definition: 2026-07-01/AzureFirewallListByResourceGroup.json
 func ExampleAzureFirewallsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -7,11 +7,11 @@ package armnetwork_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/ExpressRoutePortsLocationGet.json
+// Generated from example definition: 2026-07-01/ExpressRoutePortsLocationGet.json
 func ExampleExpressRoutePortsLocationsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -50,7 +50,7 @@ func ExampleExpressRoutePortsLocationsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/ExpressRoutePortsLocationList.json
+// Generated from example definition: 2026-07-01/ExpressRoutePortsLocationList.json
 func ExampleExpressRoutePortsLocationsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

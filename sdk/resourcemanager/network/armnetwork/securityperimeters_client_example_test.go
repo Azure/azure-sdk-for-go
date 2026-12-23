@@ -8,11 +8,110 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/NetworkSecurityPerimeterDelete.json
+// Generated from example definition: 2026-07-01/NetworkSecurityPerimeterPut.json
+func ExampleSecurityPerimetersClient_BeginCreateOrUpdate_putNetworkSecurityPerimeter() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armnetwork.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSecurityPerimetersClient().BeginCreateOrUpdate(ctx, "rg1", "nsp1", armnetwork.SecurityPerimeter{
+		Location: to.Ptr("location1"),
+		Properties: &armnetwork.SecurityPerimeterProperties{
+			CreateMode: to.Ptr(armnetwork.NspCreateModeDefault),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armnetwork.SecurityPerimetersClientCreateOrUpdateResponse{
+	// 	SecurityPerimeter: armnetwork.SecurityPerimeter{
+	// 		Name: to.Ptr("TestNetworkSecurityPerimeter"),
+	// 		Type: to.Ptr("Microsoft.Network/networkSecurityPerimeters"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/TestNetworkSecurityPerimeter"),
+	// 		Location: to.Ptr("East US 2 EUAP"),
+	// 		Properties: &armnetwork.SecurityPerimeterProperties{
+	// 			PerimeterGUID: to.Ptr("guid"),
+	// 			ProvisioningState: to.Ptr(armnetwork.NspProvisioningStateSucceeded),
+	// 			CreateMode: to.Ptr(armnetwork.NspCreateModeDefault),
+	// 			RemotePerimeterID: to.Ptr(""),
+	// 		},
+	// 		SystemData: &armnetwork.SystemData{
+	// 			CreatedAt: to.Ptr(time.Date(2026, time.July, 1, 18, 7, 36, 344671300, time.UTC)),
+	// 			CreatedBy: to.Ptr("user"),
+	// 			CreatedByType: to.Ptr(armnetwork.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2026, time.July, 1, 18, 7, 36, 344671300, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user"),
+	// 			LastModifiedByType: to.Ptr(armnetwork.CreatedByTypeUser),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-01/NetworkSecurityPerimeterPutGeoLinked.json
+func ExampleSecurityPerimetersClient_BeginCreateOrUpdate_createAGeoLinkedNetworkSecurityPerimeter() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armnetwork.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewSecurityPerimetersClient().BeginCreateOrUpdate(ctx, "rg1", "nsp2", armnetwork.SecurityPerimeter{
+		Location: to.Ptr("westus2"),
+		Properties: &armnetwork.SecurityPerimeterProperties{
+			CreateMode:        to.Ptr(armnetwork.NspCreateModeGeoLinkedPerimeter),
+			RemotePerimeterID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armnetwork.SecurityPerimetersClientCreateOrUpdateResponse{
+	// 	SecurityPerimeter: armnetwork.SecurityPerimeter{
+	// 		Name: to.Ptr("nsp2"),
+	// 		Type: to.Ptr("Microsoft.Network/networkSecurityPerimeters"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp2"),
+	// 		Location: to.Ptr("westus2"),
+	// 		Properties: &armnetwork.SecurityPerimeterProperties{
+	// 			PerimeterGUID: to.Ptr("00000000-0000-0000-0000-000000000004"),
+	// 			ProvisioningState: to.Ptr(armnetwork.NspProvisioningStateSucceeded),
+	// 			CreateMode: to.Ptr(armnetwork.NspCreateModeGeoLinkedPerimeter),
+	// 			RemotePerimeterID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1"),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-01/NetworkSecurityPerimeterDelete.json
 func ExampleSecurityPerimetersClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -38,53 +137,8 @@ func ExampleSecurityPerimetersClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkSecurityPerimeterPut.json
-func ExampleSecurityPerimetersClient_CreateOrUpdate() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armnetwork.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewSecurityPerimetersClient().CreateOrUpdate(ctx, "rg1", "nsp1", armnetwork.SecurityPerimeter{
-		Location:   to.Ptr("location1"),
-		Properties: &armnetwork.SecurityPerimeterProperties{},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armnetwork.SecurityPerimetersClientCreateOrUpdateResponse{
-	// 	SecurityPerimeter: armnetwork.SecurityPerimeter{
-	// 		Name: to.Ptr("TestNetworkSecurityPerimeter"),
-	// 		Type: to.Ptr("Microsoft.Network/networkSecurityPerimeters"),
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/TestNetworkSecurityPerimeter"),
-	// 		Location: to.Ptr("East US 2 EUAP"),
-	// 		Properties: &armnetwork.SecurityPerimeterProperties{
-	// 			PerimeterGUID: to.Ptr("guid"),
-	// 			ProvisioningState: to.Ptr(armnetwork.NspProvisioningStateSucceeded),
-	// 		},
-	// 		SystemData: &armnetwork.SystemData{
-	// 			CreatedAt: to.Ptr(time.Date(2024, time.February, 7, 18, 7, 36, 344671300, time.UTC)),
-	// 			CreatedBy: to.Ptr("user"),
-	// 			CreatedByType: to.Ptr(armnetwork.CreatedByTypeUser),
-	// 			LastModifiedAt: to.Ptr(time.Date(2024, time.February, 7, 18, 7, 36, 344671300, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("user"),
-	// 			LastModifiedByType: to.Ptr(armnetwork.CreatedByTypeUser),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2026-05-01/NetworkSecurityPerimeterGet.json
-func ExampleSecurityPerimetersClient_Get() {
+// Generated from example definition: 2026-07-01/NetworkSecurityPerimeterGet.json
+func ExampleSecurityPerimetersClient_Get_networkSecurityPerimeterGet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -110,12 +164,14 @@ func ExampleSecurityPerimetersClient_Get() {
 	// 		Properties: &armnetwork.SecurityPerimeterProperties{
 	// 			PerimeterGUID: to.Ptr("guid"),
 	// 			ProvisioningState: to.Ptr(armnetwork.NspProvisioningStateSucceeded),
+	// 			CreateMode: to.Ptr(armnetwork.NspCreateModeDefault),
+	// 			RemotePerimeterID: to.Ptr(""),
 	// 		},
 	// 		SystemData: &armnetwork.SystemData{
-	// 			CreatedAt: to.Ptr(time.Date(2024, time.February, 7, 18, 7, 36, 344671300, time.UTC)),
+	// 			CreatedAt: to.Ptr(time.Date(2026, time.July, 1, 18, 7, 36, 344671300, time.UTC)),
 	// 			CreatedBy: to.Ptr("user"),
 	// 			CreatedByType: to.Ptr(armnetwork.CreatedByTypeUser),
-	// 			LastModifiedAt: to.Ptr(time.Date(2024, time.February, 7, 18, 7, 36, 344671300, time.UTC)),
+	// 			LastModifiedAt: to.Ptr(time.Date(2026, time.July, 1, 18, 7, 36, 344671300, time.UTC)),
 	// 			LastModifiedBy: to.Ptr("user"),
 	// 			LastModifiedByType: to.Ptr(armnetwork.CreatedByTypeUser),
 	// 		},
@@ -125,7 +181,51 @@ func ExampleSecurityPerimetersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkSecurityPerimeterListAll.json
+// Generated from example definition: 2026-07-01/NetworkSecurityPerimeterGetGeoLinked.json
+func ExampleSecurityPerimetersClient_Get_getAGeoLinkedNetworkSecurityPerimeter() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armnetwork.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := clientFactory.NewSecurityPerimetersClient().Get(ctx, "rg1", "nsp2", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armnetwork.SecurityPerimetersClientGetResponse{
+	// 	SecurityPerimeter: armnetwork.SecurityPerimeter{
+	// 		Name: to.Ptr("nsp2"),
+	// 		Type: to.Ptr("Microsoft.Network/networkSecurityPerimeters"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp2"),
+	// 		Location: to.Ptr("westus2"),
+	// 		Properties: &armnetwork.SecurityPerimeterProperties{
+	// 			PerimeterGUID: to.Ptr("00000000-0000-0000-0000-000000000004"),
+	// 			ProvisioningState: to.Ptr(armnetwork.NspProvisioningStateSucceeded),
+	// 			CreateMode: to.Ptr(armnetwork.NspCreateModeGeoLinkedPerimeter),
+	// 			RemotePerimeterID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/nsp1"),
+	// 		},
+	// 		SystemData: &armnetwork.SystemData{
+	// 			CreatedAt: to.Ptr(time.Date(2026, time.July, 1, 18, 7, 36, 344671300, time.UTC)),
+	// 			CreatedBy: to.Ptr("user"),
+	// 			CreatedByType: to.Ptr(armnetwork.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2026, time.July, 1, 18, 7, 36, 344671300, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("user"),
+	// 			LastModifiedByType: to.Ptr(armnetwork.CreatedByTypeUser),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-07-01/NetworkSecurityPerimeterListAll.json
 func ExampleSecurityPerimetersClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -197,7 +297,7 @@ func ExampleSecurityPerimetersClient_NewListBySubscriptionPager() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/NetworkSecurityPerimeterList.json
+// Generated from example definition: 2026-07-01/NetworkSecurityPerimeterList.json
 func ExampleSecurityPerimetersClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -231,6 +331,8 @@ func ExampleSecurityPerimetersClient_NewListPager() {
 		// 				Properties: &armnetwork.SecurityPerimeterProperties{
 		// 					PerimeterGUID: to.Ptr("guid"),
 		// 					ProvisioningState: to.Ptr(armnetwork.NspProvisioningStateSucceeded),
+		// 					CreateMode: to.Ptr(armnetwork.NspCreateModeDefault),
+		// 					RemotePerimeterID: to.Ptr(""),
 		// 				},
 		// 				SystemData: &armnetwork.SystemData{
 		// 					CreatedAt: to.Ptr(time.Date(2024, time.February, 7, 18, 7, 36, 344671300, time.UTC)),
@@ -251,6 +353,8 @@ func ExampleSecurityPerimetersClient_NewListPager() {
 		// 				Properties: &armnetwork.SecurityPerimeterProperties{
 		// 					PerimeterGUID: to.Ptr("guid"),
 		// 					ProvisioningState: to.Ptr(armnetwork.NspProvisioningStateSucceeded),
+		// 					CreateMode: to.Ptr(armnetwork.NspCreateModeDefault),
+		// 					RemotePerimeterID: to.Ptr(""),
 		// 				},
 		// 				SystemData: &armnetwork.SystemData{
 		// 					CreatedAt: to.Ptr(time.Date(2024, time.February, 7, 18, 7, 36, 344671300, time.UTC)),
@@ -263,13 +367,35 @@ func ExampleSecurityPerimetersClient_NewListPager() {
 		// 				Tags: map[string]*string{
 		// 				},
 		// 			},
+		// 			{
+		// 				Name: to.Ptr("testNSP3"),
+		// 				Type: to.Ptr("Microsoft.Network/networkSecurityPerimeters"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/testNSP3"),
+		// 				Location: to.Ptr("West US 2"),
+		// 				Properties: &armnetwork.SecurityPerimeterProperties{
+		// 					PerimeterGUID: to.Ptr("guid"),
+		// 					ProvisioningState: to.Ptr(armnetwork.NspProvisioningStateSucceeded),
+		// 					CreateMode: to.Ptr(armnetwork.NspCreateModeGeoLinkedPerimeter),
+		// 					RemotePerimeterID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg1/providers/Microsoft.Network/networkSecurityPerimeters/testNSP1"),
+		// 				},
+		// 				SystemData: &armnetwork.SystemData{
+		// 					CreatedAt: to.Ptr(time.Date(2026, time.July, 1, 18, 7, 36, 344671300, time.UTC)),
+		// 					CreatedBy: to.Ptr("user"),
+		// 					CreatedByType: to.Ptr(armnetwork.CreatedByTypeUser),
+		// 					LastModifiedAt: to.Ptr(time.Date(2026, time.July, 1, 18, 7, 36, 344671300, time.UTC)),
+		// 					LastModifiedBy: to.Ptr("user"),
+		// 					LastModifiedByType: to.Ptr(armnetwork.CreatedByTypeUser),
+		// 				},
+		// 				Tags: map[string]*string{
+		// 				},
+		// 			},
 		// 		},
 		// 	},
 		// }
 	}
 }
 
-// Generated from example definition: 2026-05-01/NetworkSecurityPerimeterPatch.json
+// Generated from example definition: 2026-07-01/NetworkSecurityPerimeterPatch.json
 func ExampleSecurityPerimetersClient_Patch() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

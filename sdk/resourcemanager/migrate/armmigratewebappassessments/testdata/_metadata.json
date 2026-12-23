@@ -1,0 +1,20 @@
+{
+  "apiVersions": {
+    "Microsoft.Migrate": "2024-03-03-preview"
+  },
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Migrate",
+      "apiVersion": "2024-03-03-preview",
+      "resourceTypes": [
+        "assessmentProjects",
+        "assessmentProjects/webAppAssessmentOptions",
+        "assessmentProjects/webAppAssessments",
+        "assessmentProjects/webAppAssessments/assessedWebApps",
+        "assessmentProjects/webAppAssessments/summaries",
+        "assessmentProjects/webAppAssessments/webAppServicePlans"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
+}

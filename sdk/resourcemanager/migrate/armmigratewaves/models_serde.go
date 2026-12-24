@@ -13,15 +13,15 @@ import (
 	"time"
 )
 
-// MarshalJSON implements the json.Marshaller interface for type Arg.
-func (a Arg) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type ARG.
+func (a ARG) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "query", a.Query)
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type Arg.
-func (a *Arg) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type ARG.
+func (a *ARG) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
@@ -268,7 +268,7 @@ func (a *ArtifactUploadURLResponse) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type CreateWavesFromPlanRequest.
 func (c CreateWavesFromPlanRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "assessmentArmId", c.AssessmentArmID)
+	populate(objectMap, "assessmentArmId", c.AssessmentARMID)
 	populate(objectMap, "migrationPath", c.MigrationPath)
 	populate(objectMap, "waveSelection", c.WaveSelection)
 	return json.Marshal(objectMap)
@@ -284,7 +284,7 @@ func (c *CreateWavesFromPlanRequest) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "assessmentArmId":
-			err = unpopulate(val, "AssessmentArmID", &c.AssessmentArmID)
+			err = unpopulate(val, "AssessmentARMID", &c.AssessmentARMID)
 			delete(rawMsg, key)
 		case "migrationPath":
 			err = unpopulate(val, "MigrationPath", &c.MigrationPath)
@@ -305,7 +305,7 @@ func (c CreateWavesFromPlanResponse) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populateTime[datetime.RFC3339](objectMap, "expirationTime", c.ExpirationTime, true)
 	populate(objectMap, "failedWaves", c.FailedWaves)
-	populate(objectMap, "sasUri", c.SasURI)
+	populate(objectMap, "sasUri", c.SASURI)
 	populate(objectMap, "skippedWaves", c.SkippedWaves)
 	populate(objectMap, "succeededWaves", c.SucceededWaves)
 	populate(objectMap, "totalWaves", c.TotalWaves)
@@ -328,7 +328,7 @@ func (c *CreateWavesFromPlanResponse) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "FailedWaves", &c.FailedWaves)
 			delete(rawMsg, key)
 		case "sasUri":
-			err = unpopulate(val, "SasURI", &c.SasURI)
+			err = unpopulate(val, "SASURI", &c.SASURI)
 			delete(rawMsg, key)
 		case "skippedWaves":
 			err = unpopulate(val, "SkippedWaves", &c.SkippedWaves)
@@ -347,17 +347,17 @@ func (c *CreateWavesFromPlanResponse) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type FetchSasURIRequest.
-func (f FetchSasURIRequest) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type FetchSASURIRequest.
+func (f FetchSASURIRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "assessmentArmId", f.AssessmentArmID)
+	populate(objectMap, "assessmentArmId", f.AssessmentARMID)
 	populate(objectMap, "migrationPath", f.MigrationPath)
-	populate(objectMap, "sasVersionId", f.SasVersionID)
+	populate(objectMap, "sasVersionId", f.SASVersionID)
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type FetchSasURIRequest.
-func (f *FetchSasURIRequest) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type FetchSASURIRequest.
+func (f *FetchSASURIRequest) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", f, err.Error())
@@ -366,13 +366,13 @@ func (f *FetchSasURIRequest) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "assessmentArmId":
-			err = unpopulate(val, "AssessmentArmID", &f.AssessmentArmID)
+			err = unpopulate(val, "AssessmentARMID", &f.AssessmentARMID)
 			delete(rawMsg, key)
 		case "migrationPath":
 			err = unpopulate(val, "MigrationPath", &f.MigrationPath)
 			delete(rawMsg, key)
 		case "sasVersionId":
-			err = unpopulate(val, "SasVersionID", &f.SasVersionID)
+			err = unpopulate(val, "SASVersionID", &f.SASVersionID)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -382,16 +382,16 @@ func (f *FetchSasURIRequest) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type FetchSasURIResponse.
-func (f FetchSasURIResponse) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type FetchSASURIResponse.
+func (f FetchSASURIResponse) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populateTime[datetime.RFC3339](objectMap, "expirationTime", f.ExpirationTime, true)
-	populate(objectMap, "sasUri", f.SasURI)
+	populate(objectMap, "sasUri", f.SASURI)
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type FetchSasURIResponse.
-func (f *FetchSasURIResponse) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type FetchSASURIResponse.
+func (f *FetchSASURIResponse) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", f, err.Error())
@@ -403,7 +403,7 @@ func (f *FetchSasURIResponse) UnmarshalJSON(data []byte) error {
 			err = unpopulateTime[datetime.RFC3339](val, "ExpirationTime", &f.ExpirationTime)
 			delete(rawMsg, key)
 		case "sasUri":
-			err = unpopulate(val, "SasURI", &f.SasURI)
+			err = unpopulate(val, "SASURI", &f.SASURI)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -416,7 +416,7 @@ func (f *FetchSasURIResponse) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type GenerateWavePlanRequest.
 func (g GenerateWavePlanRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "assessmentArmId", g.AssessmentArmID)
+	populate(objectMap, "assessmentArmId", g.AssessmentARMID)
 	populate(objectMap, "migrationPath", g.MigrationPath)
 	return json.Marshal(objectMap)
 }
@@ -431,7 +431,7 @@ func (g *GenerateWavePlanRequest) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "assessmentArmId":
-			err = unpopulate(val, "AssessmentArmID", &g.AssessmentArmID)
+			err = unpopulate(val, "AssessmentARMID", &g.AssessmentARMID)
 			delete(rawMsg, key)
 		case "migrationPath":
 			err = unpopulate(val, "MigrationPath", &g.MigrationPath)
@@ -448,7 +448,7 @@ func (g *GenerateWavePlanRequest) UnmarshalJSON(data []byte) error {
 func (g GenerateWavePlanResponse) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "artifactProperties", g.ArtifactProperties)
-	populate(objectMap, "assessmentArmId", g.AssessmentArmID)
+	populate(objectMap, "assessmentArmId", g.AssessmentARMID)
 	populate(objectMap, "migrationPath", g.MigrationPath)
 	populate(objectMap, "planSource", g.PlanSource)
 	populate(objectMap, "provisioningState", g.ProvisioningState)
@@ -470,7 +470,7 @@ func (g *GenerateWavePlanResponse) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "ArtifactProperties", &g.ArtifactProperties)
 			delete(rawMsg, key)
 		case "assessmentArmId":
-			err = unpopulate(val, "AssessmentArmID", &g.AssessmentArmID)
+			err = unpopulate(val, "AssessmentARMID", &g.AssessmentARMID)
 			delete(rawMsg, key)
 		case "migrationPath":
 			err = unpopulate(val, "MigrationPath", &g.MigrationPath)
@@ -498,7 +498,7 @@ func (g *GenerateWavePlanResponse) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type GetWavePlansRequest.
 func (g GetWavePlansRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "assessmentArmId", g.AssessmentArmID)
+	populate(objectMap, "assessmentArmId", g.AssessmentARMID)
 	populate(objectMap, "migrationPath", g.MigrationPath)
 	return json.Marshal(objectMap)
 }
@@ -513,7 +513,7 @@ func (g *GetWavePlansRequest) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "assessmentArmId":
-			err = unpopulate(val, "AssessmentArmID", &g.AssessmentArmID)
+			err = unpopulate(val, "AssessmentARMID", &g.AssessmentARMID)
 			delete(rawMsg, key)
 		case "migrationPath":
 			err = unpopulate(val, "MigrationPath", &g.MigrationPath)
@@ -556,9 +556,9 @@ func (g *GetWavePlansResponse) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type ImportWavePlanRequest.
 func (i ImportWavePlanRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "assessmentArmId", i.AssessmentArmID)
+	populate(objectMap, "assessmentArmId", i.AssessmentARMID)
 	populate(objectMap, "migrationPath", i.MigrationPath)
-	populate(objectMap, "sasVersionId", i.SasVersionID)
+	populate(objectMap, "sasVersionId", i.SASVersionID)
 	return json.Marshal(objectMap)
 }
 
@@ -572,13 +572,13 @@ func (i *ImportWavePlanRequest) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "assessmentArmId":
-			err = unpopulate(val, "AssessmentArmID", &i.AssessmentArmID)
+			err = unpopulate(val, "AssessmentARMID", &i.AssessmentARMID)
 			delete(rawMsg, key)
 		case "migrationPath":
 			err = unpopulate(val, "MigrationPath", &i.MigrationPath)
 			delete(rawMsg, key)
 		case "sasVersionId":
-			err = unpopulate(val, "SasVersionID", &i.SasVersionID)
+			err = unpopulate(val, "SASVersionID", &i.SASVersionID)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -592,7 +592,7 @@ func (i *ImportWavePlanRequest) UnmarshalJSON(data []byte) error {
 func (i ImportWavePlanResponse) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "artifactProperties", i.ArtifactProperties)
-	populate(objectMap, "assessmentArmId", i.AssessmentArmID)
+	populate(objectMap, "assessmentArmId", i.AssessmentARMID)
 	populate(objectMap, "migrationPath", i.MigrationPath)
 	populate(objectMap, "planSource", i.PlanSource)
 	populate(objectMap, "provisioningState", i.ProvisioningState)
@@ -613,7 +613,7 @@ func (i *ImportWavePlanResponse) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "ArtifactProperties", &i.ArtifactProperties)
 			delete(rawMsg, key)
 		case "assessmentArmId":
-			err = unpopulate(val, "AssessmentArmID", &i.AssessmentArmID)
+			err = unpopulate(val, "AssessmentARMID", &i.AssessmentARMID)
 			delete(rawMsg, key)
 		case "migrationPath":
 			err = unpopulate(val, "MigrationPath", &i.MigrationPath)
@@ -911,7 +911,7 @@ func (m *MigrationEntityPatchProperties) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type MigrationEntityProperties.
 func (m MigrationEntityProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "assessedEntityArmId", m.AssessedEntityArmID)
+	populate(objectMap, "assessedEntityArmId", m.AssessedEntityARMID)
 	populate(objectMap, "associatedAssessmentId", m.AssociatedAssessmentID)
 	populate(objectMap, "associatedInventoryResourceId", m.AssociatedInventoryResourceID)
 	populate(objectMap, "associatedMigrationEntityGroupIds", m.AssociatedMigrationEntityGroupIDs)
@@ -925,10 +925,10 @@ func (m MigrationEntityProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "migrationSpecificProperties", m.MigrationSpecificProperties)
 	populate(objectMap, "migrationStrategy", m.MigrationStrategy)
 	populate(objectMap, "migrationTool", m.MigrationTool)
-	populate(objectMap, "partnerResourceArmId", m.PartnerResourceArmID)
+	populate(objectMap, "partnerResourceArmId", m.PartnerResourceARMID)
 	populate(objectMap, "provisioningState", m.ProvisioningState)
 	populate(objectMap, "target", m.Target)
-	populate(objectMap, "targetAzureResourceArmId", m.TargetAzureResourceArmID)
+	populate(objectMap, "targetAzureResourceArmId", m.TargetAzureResourceARMID)
 	populate(objectMap, "toolReportedMigrationStatus", m.ToolReportedMigrationStatus)
 	return json.Marshal(objectMap)
 }
@@ -943,7 +943,7 @@ func (m *MigrationEntityProperties) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "assessedEntityArmId":
-			err = unpopulate(val, "AssessedEntityArmID", &m.AssessedEntityArmID)
+			err = unpopulate(val, "AssessedEntityARMID", &m.AssessedEntityARMID)
 			delete(rawMsg, key)
 		case "associatedAssessmentId":
 			err = unpopulate(val, "AssociatedAssessmentID", &m.AssociatedAssessmentID)
@@ -985,7 +985,7 @@ func (m *MigrationEntityProperties) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "MigrationTool", &m.MigrationTool)
 			delete(rawMsg, key)
 		case "partnerResourceArmId":
-			err = unpopulate(val, "PartnerResourceArmID", &m.PartnerResourceArmID)
+			err = unpopulate(val, "PartnerResourceARMID", &m.PartnerResourceARMID)
 			delete(rawMsg, key)
 		case "provisioningState":
 			err = unpopulate(val, "ProvisioningState", &m.ProvisioningState)
@@ -994,7 +994,7 @@ func (m *MigrationEntityProperties) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "Target", &m.Target)
 			delete(rawMsg, key)
 		case "targetAzureResourceArmId":
-			err = unpopulate(val, "TargetAzureResourceArmID", &m.TargetAzureResourceArmID)
+			err = unpopulate(val, "TargetAzureResourceARMID", &m.TargetAzureResourceARMID)
 			delete(rawMsg, key)
 		case "toolReportedMigrationStatus":
 			err = unpopulate(val, "ToolReportedMigrationStatus", &m.ToolReportedMigrationStatus)
@@ -2452,7 +2452,7 @@ func (w *WaveListResult) UnmarshalJSON(data []byte) error {
 func (w WavePlanListItem) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "artifactProperties", w.ArtifactProperties)
-	populate(objectMap, "assessmentArmId", w.AssessmentArmID)
+	populate(objectMap, "assessmentArmId", w.AssessmentARMID)
 	populate(objectMap, "migrationPath", w.MigrationPath)
 	populate(objectMap, "planSource", w.PlanSource)
 	populate(objectMap, "provisioningState", w.ProvisioningState)
@@ -2474,7 +2474,7 @@ func (w *WavePlanListItem) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "ArtifactProperties", &w.ArtifactProperties)
 			delete(rawMsg, key)
 		case "assessmentArmId":
-			err = unpopulate(val, "AssessmentArmID", &w.AssessmentArmID)
+			err = unpopulate(val, "AssessmentARMID", &w.AssessmentARMID)
 			delete(rawMsg, key)
 		case "migrationPath":
 			err = unpopulate(val, "MigrationPath", &w.MigrationPath)
@@ -2537,8 +2537,8 @@ func (w *WavePlanSummary) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type WaveProperties.
 func (w WaveProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "arg", w.ARG)
 	populateTime[datetime.RFC3339](objectMap, "actualStartDate", w.ActualStartDate, true)
-	populate(objectMap, "arg", w.Arg)
 	populate(objectMap, "description", w.Description)
 	populate(objectMap, "displayName", w.DisplayName)
 	populateTime[datetime.RFC3339](objectMap, "plannedCompletionDate", w.PlannedCompletionDate, true)
@@ -2558,11 +2558,11 @@ func (w *WaveProperties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "arg":
+			err = unpopulate(val, "ARG", &w.ARG)
+			delete(rawMsg, key)
 		case "actualStartDate":
 			err = unpopulateTime[datetime.RFC3339](val, "ActualStartDate", &w.ActualStartDate)
-			delete(rawMsg, key)
-		case "arg":
-			err = unpopulate(val, "Arg", &w.Arg)
 			delete(rawMsg, key)
 		case "description":
 			err = unpopulate(val, "Description", &w.Description)

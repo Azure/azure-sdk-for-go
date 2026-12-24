@@ -10,10 +10,10 @@ type MigrateProjectsClientCreateWavesFromPlanResponse struct {
 	CreateWavesFromPlanResponse
 }
 
-// MigrateProjectsClientFetchSasURIResponse contains the response from method MigrateProjectsClient.FetchSasURI.
-type MigrateProjectsClientFetchSasURIResponse struct {
+// MigrateProjectsClientFetchSASURIResponse contains the response from method MigrateProjectsClient.FetchSASURI.
+type MigrateProjectsClientFetchSASURIResponse struct {
 	// Response payload for the fetchSASUri action.
-	FetchSasURIResponse
+	FetchSASURIResponse
 }
 
 // MigrateProjectsClientGenerateWavePlanResponse contains the response from method MigrateProjectsClient.BeginGenerateWavePlan.

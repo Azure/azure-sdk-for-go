@@ -24,7 +24,7 @@ func ExampleMigrateProjectsClient_BeginCreateWavesFromPlan() {
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewMigrateProjectsClient().BeginCreateWavesFromPlan(ctx, "rgwaves", "myProjectName", armmigratewaves.CreateWavesFromPlanRequest{
-		AssessmentArmID: to.Ptr("xcuuprxy"),
+		AssessmentARMID: to.Ptr("xcuuprxy"),
 		MigrationPath:   to.Ptr("timhgrpcfekqm"),
 		WaveSelection: []*armmigratewaves.WaveSelectionItem{
 			{
@@ -49,7 +49,7 @@ func ExampleMigrateProjectsClient_BeginCreateWavesFromPlan() {
 	// 		SucceededWaves: to.Ptr[int32](28),
 	// 		FailedWaves: to.Ptr[int32](12),
 	// 		SkippedWaves: to.Ptr[int32](30),
-	// 		SasURI: to.Ptr("https://migratestorage.blob.core.windows.net/waveplans/error-report.csv?sv=2023-11-03&sr=b&sp=r&se=2026-07-21T06%3A45%3A46.306Z&sig=example-signature"),
+	// 		SASURI: to.Ptr("https://migratestorage.blob.core.windows.net/waveplans/error-report.csv?sv=2023-11-03&sr=b&sp=r&se=2026-07-21T06%3A45%3A46.306Z&sig=example-signature"),
 	// 		ExpirationTime: to.Ptr(time.Date(2026, time.July, 21, 6, 45, 46, 306000000, time.UTC)),
 	// 	},
 	// }
@@ -67,7 +67,7 @@ func ExampleMigrateProjectsClient_BeginGenerateWavePlan() {
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewMigrateProjectsClient().BeginGenerateWavePlan(ctx, "rgwaves", "project1", armmigratewaves.GenerateWavePlanRequest{
-		AssessmentArmID: to.Ptr("rwwoftf"),
+		AssessmentARMID: to.Ptr("rwwoftf"),
 		MigrationPath:   to.Ptr("waehojas"),
 	}, nil)
 	if err != nil {
@@ -85,7 +85,7 @@ func ExampleMigrateProjectsClient_BeginGenerateWavePlan() {
 	// 		WavePlanName: to.Ptr("WavePlan_assessment1_PaaSPreferred"),
 	// 		ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
 	// 		PlanSource: to.Ptr(armmigratewaves.PlanSourceSystemGenerated),
-	// 		AssessmentArmID: to.Ptr("rwwoftf"),
+	// 		AssessmentARMID: to.Ptr("rwwoftf"),
 	// 		MigrationPath: to.Ptr("PaaSPreferred"),
 	// 		ArtifactProperties: &armmigratewaves.ArtifactProperties{
 	// 			ArtifactID: to.Ptr("/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/artifactStores/store1/artifacts/artifact1"),
@@ -112,9 +112,9 @@ func ExampleMigrateProjectsClient_BeginImportWavePlan() {
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewMigrateProjectsClient().BeginImportWavePlan(ctx, "rgwaves", "myProjectName", armmigratewaves.ImportWavePlanRequest{
-		AssessmentArmID: to.Ptr("fhdwyibrc"),
+		AssessmentARMID: to.Ptr("fhdwyibrc"),
 		MigrationPath:   to.Ptr("aywdxwnkl"),
-		SasVersionID:    to.Ptr("pcjubmrrvrhahgyuztztftzwfjbg"),
+		SASVersionID:    to.Ptr("pcjubmrrvrhahgyuztztftzwfjbg"),
 	}, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
@@ -129,7 +129,7 @@ func ExampleMigrateProjectsClient_BeginImportWavePlan() {
 	// res = armmigratewaves.MigrateProjectsClientImportWavePlanResponse{
 	// 	ImportWavePlanResponse: armmigratewaves.ImportWavePlanResponse{
 	// 		WavePlanName: to.Ptr("vqizfliblypylc"),
-	// 		AssessmentArmID: to.Ptr("phpbzrdtwethwsuqvoqkusbwxijus"),
+	// 		AssessmentARMID: to.Ptr("phpbzrdtwethwsuqvoqkusbwxijus"),
 	// 		MigrationPath: to.Ptr("fq"),
 	// 		ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
 	// 		PlanSource: to.Ptr(armmigratewaves.PlanSourceSystemGenerated),
@@ -183,7 +183,7 @@ func ExampleMigrateProjectsClient_BeginRefreshEntities() {
 }
 
 // Generated from example definition: 2026-08-01-preview/MigrateProjects_FetchSasUri_MaximumSet_Gen.json
-func ExampleMigrateProjectsClient_FetchSasURI() {
+func ExampleMigrateProjectsClient_FetchSASURI() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -193,10 +193,10 @@ func ExampleMigrateProjectsClient_FetchSasURI() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewMigrateProjectsClient().FetchSasURI(ctx, "rgwaves", "myProjectName", armmigratewaves.FetchSasURIRequest{
-		AssessmentArmID: to.Ptr("awcgjhekflopkk"),
+	res, err := clientFactory.NewMigrateProjectsClient().FetchSASURI(ctx, "rgwaves", "myProjectName", armmigratewaves.FetchSASURIRequest{
+		AssessmentARMID: to.Ptr("awcgjhekflopkk"),
 		MigrationPath:   to.Ptr("jybxmlxnnkpywxdqnijfpeso"),
-		SasVersionID:    to.Ptr("bjkxgpuhgsgqkayuaw"),
+		SASVersionID:    to.Ptr("bjkxgpuhgsgqkayuaw"),
 	}, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
@@ -204,9 +204,9 @@ func ExampleMigrateProjectsClient_FetchSasURI() {
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armmigratewaves.MigrateProjectsClientFetchSasURIResponse{
-	// 	FetchSasURIResponse: armmigratewaves.FetchSasURIResponse{
-	// 		SasURI: to.Ptr("https://migratestorage.blob.core.windows.net/waveplans/upload.csv?sv=2023-11-03&sr=b&sp=w&se=2026-07-21T06%3A45%3A46.445Z&sig=example-signature"),
+	// res = armmigratewaves.MigrateProjectsClientFetchSASURIResponse{
+	// 	FetchSASURIResponse: armmigratewaves.FetchSASURIResponse{
+	// 		SASURI: to.Ptr("https://migratestorage.blob.core.windows.net/waveplans/upload.csv?sv=2023-11-03&sr=b&sp=w&se=2026-07-21T06%3A45%3A46.445Z&sig=example-signature"),
 	// 		ExpirationTime: to.Ptr(time.Date(2026, time.July, 21, 6, 45, 46, 445000000, time.UTC)),
 	// 	},
 	// }
@@ -224,7 +224,7 @@ func ExampleMigrateProjectsClient_GetWavePlans() {
 		log.Fatalf("failed to create client: %v", err)
 	}
 	res, err := clientFactory.NewMigrateProjectsClient().GetWavePlans(ctx, "rgwaves", "myProjectName", armmigratewaves.GetWavePlansRequest{
-		AssessmentArmID: to.Ptr("vcpel"),
+		AssessmentARMID: to.Ptr("vcpel"),
 		MigrationPath:   to.Ptr("tckqdpgx"),
 	}, nil)
 	if err != nil {
@@ -238,7 +238,7 @@ func ExampleMigrateProjectsClient_GetWavePlans() {
 	// 		Value: []*armmigratewaves.WavePlanListItem{
 	// 			{
 	// 				WavePlanName: to.Ptr("vqizfliblypylc"),
-	// 				AssessmentArmID: to.Ptr("phpbzrdtwethwsuqvoqkusbwxijus"),
+	// 				AssessmentARMID: to.Ptr("phpbzrdtwethwsuqvoqkusbwxijus"),
 	// 				MigrationPath: to.Ptr("fq"),
 	// 				ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
 	// 				PlanSource: to.Ptr(armmigratewaves.PlanSourceSystemGenerated),

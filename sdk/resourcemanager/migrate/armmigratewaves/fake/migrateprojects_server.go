@@ -36,9 +36,9 @@ type MigrateProjectsServer struct {
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginRefreshEntities func(ctx context.Context, resourceGroupName string, projectName string, body armmigratewaves.RefreshEntitiesRequest, options *armmigratewaves.MigrateProjectsClientBeginRefreshEntitiesOptions) (resp azfake.PollerResponder[armmigratewaves.MigrateProjectsClientRefreshEntitiesResponse], errResp azfake.ErrorResponder)
 
-	// FetchSasURI is the fake for method MigrateProjectsClient.FetchSasURI
+	// FetchSASURI is the fake for method MigrateProjectsClient.FetchSASURI
 	// HTTP status codes to indicate success: http.StatusOK
-	FetchSasURI func(ctx context.Context, resourceGroupName string, projectName string, body armmigratewaves.FetchSasURIRequest, options *armmigratewaves.MigrateProjectsClientFetchSasURIOptions) (resp azfake.Responder[armmigratewaves.MigrateProjectsClientFetchSasURIResponse], errResp azfake.ErrorResponder)
+	FetchSASURI func(ctx context.Context, resourceGroupName string, projectName string, body armmigratewaves.FetchSASURIRequest, options *armmigratewaves.MigrateProjectsClientFetchSASURIOptions) (resp azfake.Responder[armmigratewaves.MigrateProjectsClientFetchSASURIResponse], errResp azfake.ErrorResponder)
 
 	// GetWavePlans is the fake for method MigrateProjectsClient.GetWavePlans
 	// HTTP status codes to indicate success: http.StatusOK
@@ -97,8 +97,8 @@ func (m *MigrateProjectsServerTransport) dispatchToMethodFake(req *http.Request,
 				res.resp, res.err = m.dispatchBeginImportWavePlan(req)
 			case "MigrateProjectsClient.BeginRefreshEntities":
 				res.resp, res.err = m.dispatchBeginRefreshEntities(req)
-			case "MigrateProjectsClient.FetchSasURI":
-				res.resp, res.err = m.dispatchFetchSasURI(req)
+			case "MigrateProjectsClient.FetchSASURI":
+				res.resp, res.err = m.dispatchFetchSASURI(req)
 			case "MigrateProjectsClient.GetWavePlans":
 				res.resp, res.err = m.dispatchGetWavePlans(req)
 			default:
@@ -309,9 +309,9 @@ func (m *MigrateProjectsServerTransport) dispatchBeginRefreshEntities(req *http.
 	return resp, nil
 }
 
-func (m *MigrateProjectsServerTransport) dispatchFetchSasURI(req *http.Request) (*http.Response, error) {
-	if m.srv.FetchSasURI == nil {
-		return nil, &nonRetriableError{errors.New("fake for method FetchSasURI not implemented")}
+func (m *MigrateProjectsServerTransport) dispatchFetchSASURI(req *http.Request) (*http.Response, error) {
+	if m.srv.FetchSASURI == nil {
+		return nil, &nonRetriableError{errors.New("fake for method FetchSASURI not implemented")}
 	}
 	const regexStr = `/subscriptions/(?P<subscriptionId>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/resourceGroups/(?P<resourceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.Migrate/migrateProjects/(?P<projectName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/fetchSASUri`
 	regex := regexp.MustCompile(regexStr)
@@ -319,7 +319,7 @@ func (m *MigrateProjectsServerTransport) dispatchFetchSasURI(req *http.Request) 
 	if len(matches) < 4 {
 		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 	}
-	body, err := server.UnmarshalRequestAsJSON[armmigratewaves.FetchSasURIRequest](req)
+	body, err := server.UnmarshalRequestAsJSON[armmigratewaves.FetchSASURIRequest](req)
 	if err != nil {
 		return nil, err
 	}
@@ -331,7 +331,7 @@ func (m *MigrateProjectsServerTransport) dispatchFetchSasURI(req *http.Request) 
 	if err != nil {
 		return nil, err
 	}
-	respr, errRespr := m.srv.FetchSasURI(req.Context(), resourceGroupNameParam, projectNameParam, body, nil)
+	respr, errRespr := m.srv.FetchSASURI(req.Context(), resourceGroupNameParam, projectNameParam, body, nil)
 	if respErr := server.GetError(errRespr, req); respErr != nil {
 		return nil, respErr
 	}
@@ -339,7 +339,7 @@ func (m *MigrateProjectsServerTransport) dispatchFetchSasURI(req *http.Request) 
 	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
 		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
 	}
-	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).FetchSasURIResponse, req)
+	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).FetchSASURIResponse, req)
 	if err != nil {
 		return nil, err
 	}

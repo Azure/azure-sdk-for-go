@@ -25,8 +25,8 @@ func ExampleMigrationEntitiesClient_BeginCreate() {
 	}
 	poller, err := clientFactory.NewMigrationEntitiesClient().BeginCreate(ctx, "rgwaves", "project1", "entity1", armmigratewaves.MigrationEntity{
 		Properties: &armmigratewaves.MigrationEntityProperties{
-			PartnerResourceArmID:          to.Ptr("a"),
-			TargetAzureResourceArmID:      to.Ptr("veaa"),
+			PartnerResourceARMID:          to.Ptr("a"),
+			TargetAzureResourceARMID:      to.Ptr("veaa"),
 			AssociatedInventoryResourceID: to.Ptr("z"),
 			InventoryDisplayName:          to.Ptr("aje"),
 			AssociatedAssessmentID:        to.Ptr("/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/assessmentprojects/myAssessmentProject/assessments/myAssessment"),
@@ -43,7 +43,7 @@ func ExampleMigrationEntitiesClient_BeginCreate() {
 			},
 			MigrationTool:               to.Ptr("qqintxdthhddwkdhygom"),
 			MigrationPath:               to.Ptr("qyurpnfpqtukcrnfihrmqf"),
-			AssessedEntityArmID:         to.Ptr("k"),
+			AssessedEntityARMID:         to.Ptr("k"),
 			ToolReportedMigrationStatus: to.Ptr("ReplicationCompleted"),
 		},
 	}, nil)
@@ -61,8 +61,8 @@ func ExampleMigrationEntitiesClient_BeginCreate() {
 	// 	MigrationEntity: armmigratewaves.MigrationEntity{
 	// 		Properties: &armmigratewaves.MigrationEntityProperties{
 	// 			ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
-	// 			PartnerResourceArmID: to.Ptr("a"),
-	// 			TargetAzureResourceArmID: to.Ptr("veaa"),
+	// 			PartnerResourceARMID: to.Ptr("a"),
+	// 			TargetAzureResourceARMID: to.Ptr("veaa"),
 	// 			AssociatedInventoryResourceID: to.Ptr("z"),
 	// 			InventoryDisplayName: to.Ptr("aje"),
 	// 			AssociatedAssessmentID: to.Ptr("/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/assessmentprojects/myAssessmentProject/assessments/myAssessment"),
@@ -81,7 +81,7 @@ func ExampleMigrationEntitiesClient_BeginCreate() {
 	// 			},
 	// 			MigrationTool: to.Ptr("qqintxdthhddwkdhygom"),
 	// 			MigrationPath: to.Ptr("qyurpnfpqtukcrnfihrmqf"),
-	// 			AssessedEntityArmID: to.Ptr("k"),
+	// 			AssessedEntityARMID: to.Ptr("k"),
 	// 			ToolReportedMigrationStatus: to.Ptr("ReplicationCompleted"),
 	// 		},
 	// 		ETag: to.Ptr("zdjjdovl"),
@@ -153,8 +153,8 @@ func ExampleMigrationEntitiesClient_BeginUpdate() {
 	// 	MigrationEntity: armmigratewaves.MigrationEntity{
 	// 		Properties: &armmigratewaves.MigrationEntityProperties{
 	// 			ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
-	// 			PartnerResourceArmID: to.Ptr("a"),
-	// 			TargetAzureResourceArmID: to.Ptr("veaa"),
+	// 			PartnerResourceARMID: to.Ptr("a"),
+	// 			TargetAzureResourceARMID: to.Ptr("veaa"),
 	// 			AssociatedInventoryResourceID: to.Ptr("z"),
 	// 			InventoryDisplayName: to.Ptr("aje"),
 	// 			AssociatedAssessmentID: to.Ptr("/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/assessmentprojects/myAssessmentProject/assessments/myAssessment"),
@@ -173,7 +173,7 @@ func ExampleMigrationEntitiesClient_BeginUpdate() {
 	// 			},
 	// 			MigrationTool: to.Ptr("qqintxdthhddwkdhygom"),
 	// 			MigrationPath: to.Ptr("qyurpnfpqtukcrnfihrmqf"),
-	// 			AssessedEntityArmID: to.Ptr("k"),
+	// 			AssessedEntityARMID: to.Ptr("k"),
 	// 			ToolReportedMigrationStatus: to.Ptr("ReplicationCompleted"),
 	// 		},
 	// 		ETag: to.Ptr("W/\"2026-08-01T12:00:00Z\""),
@@ -214,8 +214,8 @@ func ExampleMigrationEntitiesClient_Get() {
 	// 	MigrationEntity: armmigratewaves.MigrationEntity{
 	// 		Properties: &armmigratewaves.MigrationEntityProperties{
 	// 			ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
-	// 			PartnerResourceArmID: to.Ptr("a"),
-	// 			TargetAzureResourceArmID: to.Ptr("veaa"),
+	// 			PartnerResourceARMID: to.Ptr("a"),
+	// 			TargetAzureResourceARMID: to.Ptr("veaa"),
 	// 			AssociatedInventoryResourceID: to.Ptr("z"),
 	// 			InventoryDisplayName: to.Ptr("aje"),
 	// 			AssociatedAssessmentID: to.Ptr("/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/assessmentprojects/myAssessmentProject/assessments/myAssessment"),
@@ -234,7 +234,7 @@ func ExampleMigrationEntitiesClient_Get() {
 	// 			},
 	// 			MigrationTool: to.Ptr("qqintxdthhddwkdhygom"),
 	// 			MigrationPath: to.Ptr("qyurpnfpqtukcrnfihrmqf"),
-	// 			AssessedEntityArmID: to.Ptr("k"),
+	// 			AssessedEntityARMID: to.Ptr("k"),
 	// 			ToolReportedMigrationStatus: to.Ptr("ReplicationCompleted"),
 	// 		},
 	// 		ETag: to.Ptr("zdjjdovl"),
@@ -281,8 +281,8 @@ func ExampleMigrationEntitiesClient_NewListByParentPager() {
 		// 			{
 		// 				Properties: &armmigratewaves.MigrationEntityProperties{
 		// 					ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
-		// 					PartnerResourceArmID: to.Ptr("a"),
-		// 					TargetAzureResourceArmID: to.Ptr("veaa"),
+		// 					PartnerResourceARMID: to.Ptr("a"),
+		// 					TargetAzureResourceARMID: to.Ptr("veaa"),
 		// 					AssociatedInventoryResourceID: to.Ptr("z"),
 		// 					InventoryDisplayName: to.Ptr("aje"),
 		// 					AssociatedAssessmentID: to.Ptr("/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/MyResourceGroup/providers/Microsoft.Migrate/assessmentprojects/myAssessmentProject/assessments/myAssessment"),
@@ -301,7 +301,7 @@ func ExampleMigrationEntitiesClient_NewListByParentPager() {
 		// 					},
 		// 					MigrationTool: to.Ptr("qqintxdthhddwkdhygom"),
 		// 					MigrationPath: to.Ptr("qyurpnfpqtukcrnfihrmqf"),
-		// 					AssessedEntityArmID: to.Ptr("k"),
+		// 					AssessedEntityARMID: to.Ptr("k"),
 		// 					ToolReportedMigrationStatus: to.Ptr("ReplicationCompleted"),
 		// 				},
 		// 				ETag: to.Ptr("zdjjdovl"),

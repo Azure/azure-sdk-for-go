@@ -28,7 +28,7 @@ func ExampleWavesClient_BeginCreate() {
 		Properties: &armmigratewaves.WaveProperties{
 			Description: to.Ptr("xajbtsvcadsmuttrdphivryx"),
 			DisplayName: to.Ptr("gbrjctlozlwfftuzxov"),
-			Arg: &armmigratewaves.Arg{
+			ARG: &armmigratewaves.ARG{
 				Query: to.Ptr("wivfwbmo"),
 			},
 			PlannedStartDate:      to.Ptr(time.Date(2026, time.February, 12, 12, 54, 26, 848000000, time.UTC)),
@@ -51,7 +51,7 @@ func ExampleWavesClient_BeginCreate() {
 	// 			ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
 	// 			Description: to.Ptr("xajbtsvcadsmuttrdphivryx"),
 	// 			DisplayName: to.Ptr("gbrjctlozlwfftuzxov"),
-	// 			Arg: &armmigratewaves.Arg{
+	// 			ARG: &armmigratewaves.ARG{
 	// 				Query: to.Ptr("wivfwbmo"),
 	// 			},
 	// 			Status: to.Ptr("mjsvntcpmyywzkn"),
@@ -121,7 +121,7 @@ func ExampleWavesClient_Get() {
 	// 			ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
 	// 			Description: to.Ptr("xajbtsvcadsmuttrdphivryx"),
 	// 			DisplayName: to.Ptr("gbrjctlozlwfftuzxov"),
-	// 			Arg: &armmigratewaves.Arg{
+	// 			ARG: &armmigratewaves.ARG{
 	// 				Query: to.Ptr("wivfwbmo"),
 	// 			},
 	// 			Status: to.Ptr("mjsvntcpmyywzkn"),
@@ -176,7 +176,7 @@ func ExampleWavesClient_NewListByParentPager() {
 		// 					ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
 		// 					Description: to.Ptr("xajbtsvcadsmuttrdphivryx"),
 		// 					DisplayName: to.Ptr("gbrjctlozlwfftuzxov"),
-		// 					Arg: &armmigratewaves.Arg{
+		// 					ARG: &armmigratewaves.ARG{
 		// 						Query: to.Ptr("wivfwbmo"),
 		// 					},
 		// 					Status: to.Ptr("mjsvntcpmyywzkn"),
@@ -228,7 +228,7 @@ func ExampleWavesClient_Refresh() {
 	// 		ProvisioningState: to.Ptr(armmigratewaves.ProvisioningStateSucceeded),
 	// 		Description: to.Ptr("xajbtsvcadsmuttrdphivryx"),
 	// 		DisplayName: to.Ptr("gbrjctlozlwfftuzxov"),
-	// 		Arg: &armmigratewaves.Arg{
+	// 		ARG: &armmigratewaves.ARG{
 	// 			Query: to.Ptr("wivfwbmo"),
 	// 		},
 	// 		Status: to.Ptr("mjsvntcpmyywzkn"),

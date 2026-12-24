@@ -360,33 +360,33 @@ func (client *MigrateProjectsClient) refreshEntitiesCreateRequest(ctx context.Co
 	return req, nil
 }
 
-// FetchSasURI - Mint a write-only SAS URI for customer CSV uploads, later consumed by importWavePlan.
+// FetchSASURI - Mint a write-only SAS URI for customer CSV uploads, later consumed by importWavePlan.
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - projectName - Migrate Project Name
 //   - body - The content of the action request
-//   - options - MigrateProjectsClientFetchSasURIOptions contains the optional parameters for the MigrateProjectsClient.FetchSasURI
+//   - options - MigrateProjectsClientFetchSASURIOptions contains the optional parameters for the MigrateProjectsClient.FetchSASURI
 //     method.
-func (client *MigrateProjectsClient) FetchSasURI(ctx context.Context, resourceGroupName string, projectName string, body FetchSasURIRequest, options *MigrateProjectsClientFetchSasURIOptions) (MigrateProjectsClientFetchSasURIResponse, error) {
+func (client *MigrateProjectsClient) FetchSASURI(ctx context.Context, resourceGroupName string, projectName string, body FetchSASURIRequest, options *MigrateProjectsClientFetchSASURIOptions) (MigrateProjectsClientFetchSASURIResponse, error) {
 	var err error
-	const operationName = "MigrateProjectsClient.FetchSasURI"
+	const operationName = "MigrateProjectsClient.FetchSASURI"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
-	req, err := client.fetchSasURICreateRequest(ctx, resourceGroupName, projectName, body, options)
+	req, err := client.fetchSASURICreateRequest(ctx, resourceGroupName, projectName, body, options)
 	if err != nil {
-		return MigrateProjectsClientFetchSasURIResponse{}, err
+		return MigrateProjectsClientFetchSASURIResponse{}, err
 	}
 	httpResp, err := client.internal.Pipeline().Do(req)
 	if err != nil {
-		return MigrateProjectsClientFetchSasURIResponse{}, err
+		return MigrateProjectsClientFetchSASURIResponse{}, err
 	}
-	resp, err := client.fetchSasURIHandleResponse(httpResp, http.StatusOK)
+	resp, err := client.fetchSASURIHandleResponse(httpResp, http.StatusOK)
 	return resp, err
 }
 
-// fetchSasURICreateRequest creates the FetchSasURI request.
-func (client *MigrateProjectsClient) fetchSasURICreateRequest(ctx context.Context, resourceGroupName string, projectName string, body FetchSasURIRequest, _ *MigrateProjectsClientFetchSasURIOptions) (*policy.Request, error) {
+// fetchSASURICreateRequest creates the FetchSASURI request.
+func (client *MigrateProjectsClient) fetchSASURICreateRequest(ctx context.Context, resourceGroupName string, projectName string, body FetchSASURIRequest, _ *MigrateProjectsClientFetchSASURIOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Migrate/migrateProjects/{projectName}/fetchSASUri"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -415,14 +415,14 @@ func (client *MigrateProjectsClient) fetchSasURICreateRequest(ctx context.Contex
 	return req, nil
 }
 
-// fetchSasURIHandleResponse handles the FetchSasURI response.
-func (client *MigrateProjectsClient) fetchSasURIHandleResponse(resp *http.Response, successCodes ...int) (MigrateProjectsClientFetchSasURIResponse, error) {
-	result := MigrateProjectsClientFetchSasURIResponse{}
+// fetchSASURIHandleResponse handles the FetchSASURI response.
+func (client *MigrateProjectsClient) fetchSASURIHandleResponse(resp *http.Response, successCodes ...int) (MigrateProjectsClientFetchSASURIResponse, error) {
+	result := MigrateProjectsClientFetchSASURIResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.FetchSasURIResponse); err != nil {
-		return MigrateProjectsClientFetchSasURIResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.FetchSASURIResponse); err != nil {
+		return MigrateProjectsClientFetchSASURIResponse{}, err
 	}
 	return result, nil
 }

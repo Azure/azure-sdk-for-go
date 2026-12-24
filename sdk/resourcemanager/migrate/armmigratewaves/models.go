@@ -6,8 +6,8 @@ package armmigratewaves
 
 import "time"
 
-// Arg - ARG query and other details to create workloads within a wave.
-type Arg struct {
+// ARG query and other details to create workloads within a wave.
+type ARG struct {
 	// REQUIRED; The query to create workloads within the wave.
 	Query *string
 }
@@ -106,7 +106,7 @@ type ArtifactUploadURLResponse struct {
 // CreateWavesFromPlanRequest - Request body for creating waves from a wave plan.
 type CreateWavesFromPlanRequest struct {
 	// REQUIRED; The assessment ARM ID to capture migration preference, saving and scope.
-	AssessmentArmID *string
+	AssessmentARMID *string
 
 	// REQUIRED; The migration path preference.
 	MigrationPath *string
@@ -133,35 +133,35 @@ type CreateWavesFromPlanResponse struct {
 	ExpirationTime *time.Time
 
 	// READ-ONLY; The read-only SAS URI for the exported error CSV.
-	SasURI *string
+	SASURI *string
 }
 
-// FetchSasURIRequest - Request body for the fetchSASUri action.
-type FetchSasURIRequest struct {
+// FetchSASURIRequest - Request body for the fetchSASUri action.
+type FetchSASURIRequest struct {
 	// REQUIRED; The assessment ARM ID identifying the wave plan to amend.
-	AssessmentArmID *string
+	AssessmentARMID *string
 
 	// REQUIRED; The migration path identifying the wave plan to amend.
 	MigrationPath *string
 
 	// An optional caller-supplied SAS version ID folded into the deterministic staging blob name so concurrent upload sessions
 	// stage to distinct blobs.
-	SasVersionID *string
+	SASVersionID *string
 }
 
-// FetchSasURIResponse - Response payload for the fetchSASUri action.
-type FetchSasURIResponse struct {
+// FetchSASURIResponse - Response payload for the fetchSASUri action.
+type FetchSASURIResponse struct {
 	// READ-ONLY; The UTC expiration timestamp of the returned SAS URI.
 	ExpirationTime *time.Time
 
 	// READ-ONLY; The write-targeted SAS URI to which the caller should PUT the CSV payload.
-	SasURI *string
+	SASURI *string
 }
 
 // GenerateWavePlanRequest - Data model of Download URL for wave recommendation report.
 type GenerateWavePlanRequest struct {
 	// ARM Id of the assessment for which the wave plan report is to be generated.
-	AssessmentArmID *string
+	AssessmentARMID *string
 
 	// Optional. Specify the migration path for which the wave plan report is to be generated. If not specified, the default will
 	// be used
@@ -175,7 +175,7 @@ type GenerateWavePlanResponse struct {
 	ArtifactProperties *ArtifactProperties
 
 	// READ-ONLY; The assessment ARM ID this plan was generated for.
-	AssessmentArmID *string
+	AssessmentARMID *string
 
 	// READ-ONLY; The canonical migration-path string this plan was generated for.
 	MigrationPath *string
@@ -196,7 +196,7 @@ type GenerateWavePlanResponse struct {
 // GetWavePlansRequest - Request body for the getWavePlans listing action.
 type GetWavePlansRequest struct {
 	// REQUIRED; The assessment ARM ID to scope the listing to.
-	AssessmentArmID *string
+	AssessmentARMID *string
 
 	// The optional migration path filter. When omitted, plans across all migration paths are returned.
 	MigrationPath *string
@@ -211,13 +211,13 @@ type GetWavePlansResponse struct {
 // ImportWavePlanRequest - Request body for the importWavePlan action.
 type ImportWavePlanRequest struct {
 	// REQUIRED; The assessment ARM ID to scope the import to.
-	AssessmentArmID *string
+	AssessmentARMID *string
 
 	// REQUIRED; The migration path identifying the existing wave plan being amended.
 	MigrationPath *string
 
 	// An optional caller-supplied SAS version ID. Must match the value passed to fetchSASUri when the CSV was staged.
-	SasVersionID *string
+	SASVersionID *string
 }
 
 // ImportWavePlanResponse - Response payload for the importWavePlan action.
@@ -227,7 +227,7 @@ type ImportWavePlanResponse struct {
 	ArtifactProperties *ArtifactProperties
 
 	// READ-ONLY; The assessment ARM identifier the plan belongs to.
-	AssessmentArmID *string
+	AssessmentARMID *string
 
 	// READ-ONLY; The migration path the plan was generated for.
 	MigrationPath *string
@@ -362,7 +362,7 @@ type MigrationEntityProperties struct {
 	InventoryDisplayName *string
 
 	// Assessed Entity Azure resource Id
-	AssessedEntityArmID *string
+	AssessedEntityARMID *string
 
 	// Associated Assessment Id
 	AssociatedAssessmentID *string
@@ -389,13 +389,13 @@ type MigrationEntityProperties struct {
 	MigrationTool *string
 
 	// ARM Resource Identifier for the partner resource.
-	PartnerResourceArmID *string
+	PartnerResourceARMID *string
 
 	// Target of the Migration Entity.
 	Target *string
 
 	// target Azure Resource ARM Id.
-	TargetAzureResourceArmID *string
+	TargetAzureResourceARMID *string
 
 	// Migration status reported by the migration tool.
 	ToolReportedMigrationStatus *string
@@ -1030,7 +1030,7 @@ type WavePlanListItem struct {
 	ArtifactProperties *ArtifactProperties
 
 	// READ-ONLY; The assessment ARM identifier the plan belongs to.
-	AssessmentArmID *string
+	AssessmentARMID *string
 
 	// READ-ONLY; The migration path the plan was generated for.
 	MigrationPath *string
@@ -1063,7 +1063,7 @@ type WavePlanSummary struct {
 // WaveProperties - Migration Wave Properties class.
 type WaveProperties struct {
 	// REQUIRED; ARG query and other details to create workloads within a wave
-	Arg *Arg
+	ARG *ARG
 
 	// REQUIRED; Display Name of the wave.
 	DisplayName *string

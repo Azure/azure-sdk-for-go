@@ -32,8 +32,8 @@ type MigrateProjectsClientBeginRefreshEntitiesOptions struct {
 	ResumeToken string
 }
 
-// MigrateProjectsClientFetchSasURIOptions contains the optional parameters for the MigrateProjectsClient.FetchSasURI method.
-type MigrateProjectsClientFetchSasURIOptions struct {
+// MigrateProjectsClientFetchSASURIOptions contains the optional parameters for the MigrateProjectsClient.FetchSASURI method.
+type MigrateProjectsClientFetchSASURIOptions struct {
 	// placeholder for future optional parameters
 }
 

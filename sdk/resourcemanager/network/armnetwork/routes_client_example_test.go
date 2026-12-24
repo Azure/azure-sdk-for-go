@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/RouteTableRouteCreate.json
+// Generated from example definition: 2026-07-01/RouteTableRouteCreate.json
 func ExampleRoutesClient_BeginCreateOrUpdate_createRoute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -52,7 +52,7 @@ func ExampleRoutesClient_BeginCreateOrUpdate_createRoute() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/RouteTableRouteCreateEcmp.json
+// Generated from example definition: 2026-07-01/RouteTableRouteCreateEcmp.json
 func ExampleRoutesClient_BeginCreateOrUpdate_createECMPRoute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -106,7 +106,7 @@ func ExampleRoutesClient_BeginCreateOrUpdate_createECMPRoute() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/RouteTableRouteDelete.json
+// Generated from example definition: 2026-07-01/RouteTableRouteDelete.json
 func ExampleRoutesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -132,7 +132,7 @@ func ExampleRoutesClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/RouteTableRouteGet.json
+// Generated from example definition: 2026-07-01/RouteTableRouteGet.json
 func ExampleRoutesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -163,7 +163,7 @@ func ExampleRoutesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/RouteTableRouteList.json
+// Generated from example definition: 2026-07-01/RouteTableRouteList.json
 func ExampleRoutesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

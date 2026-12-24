@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/FirewallPolicyNatRuleCollectionGroupPut.json
+// Generated from example definition: 2026-07-01/FirewallPolicyNatRuleCollectionGroupPut.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createFirewallPolicyNatRuleCollectionGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -116,7 +116,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createF
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupPut.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupPut.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createFirewallPolicyRuleCollectionGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -226,7 +226,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createF
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupWithHttpHeadersToInsert.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupWithHttpHeadersToInsert.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createFirewallPolicyRuleCollectionGroupWithHttpHeaderToInsert() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -335,7 +335,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createF
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupWithIpGroupsPut.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupWithIpGroupsPut.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createFirewallPolicyRuleCollectionGroupWithIPGroups() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -428,7 +428,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createF
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupWithWebCategoriesPut.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupWithWebCategoriesPut.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createFirewallPolicyRuleCollectionGroupWithWebCategories() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -525,7 +525,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginCreateOrUpdate_createF
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupDelete.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupDelete.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -551,7 +551,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyNatRuleCollectionGroupGet.json
+// Generated from example definition: 2026-07-01/FirewallPolicyNatRuleCollectionGroupGet.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_Get_getFirewallPolicyNatRuleCollectionGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -615,7 +615,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_Get_getFirewallPolicyNatRul
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupGet.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupGet.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_Get_getFirewallPolicyRuleCollectionGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -682,7 +682,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_Get_getFirewallPolicyRuleCo
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupWithIpGroupsGet.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupWithIpGroupsGet.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_Get_getFirewallPolicyRuleCollectionGroupWithIpGroups() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -741,7 +741,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_Get_getFirewallPolicyRuleCo
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupWithWebCategoriesGet.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupWithWebCategoriesGet.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_Get_getFirewallPolicyRuleCollectionGroupWithWebCategories() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -802,7 +802,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_Get_getFirewallPolicyRuleCo
 	// }
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupList.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupList.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_NewListPager_listAllFirewallPolicyRuleCollectionGroupsForAGivenFirewallPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -878,7 +878,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_NewListPager_listAllFirewal
 	}
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupWithIpGroupsList.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupWithIpGroupsList.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_NewListPager_listAllFirewallPolicyRuleCollectionGroupsWithIpGroupsForAGivenFirewallPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -947,7 +947,7 @@ func ExampleFirewallPolicyRuleCollectionGroupsClient_NewListPager_listAllFirewal
 	}
 }
 
-// Generated from example definition: 2026-05-01/FirewallPolicyRuleCollectionGroupWithWebCategoriesList.json
+// Generated from example definition: 2026-07-01/FirewallPolicyRuleCollectionGroupWithWebCategoriesList.json
 func ExampleFirewallPolicyRuleCollectionGroupsClient_NewListPager_listAllFirewallPolicyRuleCollectionGroupWithWebCategories() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

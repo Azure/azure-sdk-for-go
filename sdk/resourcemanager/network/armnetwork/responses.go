@@ -3269,7 +3269,7 @@ type SecurityPerimeterServiceTagsClientListResponse struct {
 	NspServiceTagsListResult
 }
 
-// SecurityPerimetersClientCreateOrUpdateResponse contains the response from method SecurityPerimetersClient.CreateOrUpdate.
+// SecurityPerimetersClientCreateOrUpdateResponse contains the response from method SecurityPerimetersClient.BeginCreateOrUpdate.
 type SecurityPerimetersClientCreateOrUpdateResponse struct {
 	// The Network Security Perimeter resource
 	SecurityPerimeter

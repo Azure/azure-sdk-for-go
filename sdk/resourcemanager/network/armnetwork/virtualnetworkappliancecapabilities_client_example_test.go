@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate.json
+// Generated from example definition: 2026-07-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLGatewayFastpathCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -54,7 +54,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 	// }
 }
 
-// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_NAT64.json
+// Generated from example definition: 2026-07-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_NAT64.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkApplianceNAT64Capability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -93,7 +93,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 	// }
 }
 
-// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLGateway.json
+// Generated from example definition: 2026-07-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLGateway.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLGatewayCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -135,7 +135,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 	// }
 }
 
-// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLIPForwarders.json
+// Generated from example definition: 2026-07-01/VirtualNetworkApplianceCapabilities_CreateOrUpdate_PLIPForwarders.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_createVirtualNetworkAppliancePLIPForwardersCapability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -177,7 +177,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginCreateOrUpdate_create
 	// }
 }
 
-// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_Delete.json
+// Generated from example definition: 2026-07-01/VirtualNetworkApplianceCapabilities_Delete.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -198,7 +198,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_Get.json
+// Generated from example definition: 2026-07-01/VirtualNetworkApplianceCapabilities_Get.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -231,7 +231,7 @@ func ExampleVirtualNetworkApplianceCapabilitiesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/VirtualNetworkApplianceCapabilities_List.json
+// Generated from example definition: 2026-07-01/VirtualNetworkApplianceCapabilities_List.json
 func ExampleVirtualNetworkApplianceCapabilitiesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

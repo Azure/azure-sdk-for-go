@@ -19,7 +19,7 @@ import (
 // ExpressRouteServiceProvidersClient contains the methods for the ExpressRouteServiceProviders group.
 // Don't use this type directly, use NewExpressRouteServiceProvidersClient() instead.
 //
-// Generated from API version 2026-05-01
+// Generated from API version 2026-07-01
 type ExpressRouteServiceProvidersClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -92,7 +92,7 @@ func (client *ExpressRouteServiceProvidersClient) listCreateRequest(ctx context.
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260501)
+		reqQP.Set("api-version", version20260701)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

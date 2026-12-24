@@ -3581,6 +3581,13 @@ type SecurityPerimeterServiceTagsClientListOptions struct {
 	// placeholder for future optional parameters
 }
 
+// SecurityPerimetersClientBeginCreateOrUpdateOptions contains the optional parameters for the SecurityPerimetersClient.BeginCreateOrUpdate
+// method.
+type SecurityPerimetersClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
 // SecurityPerimetersClientBeginDeleteOptions contains the optional parameters for the SecurityPerimetersClient.BeginDelete
 // method.
 type SecurityPerimetersClientBeginDeleteOptions struct {
@@ -3589,12 +3596,6 @@ type SecurityPerimetersClientBeginDeleteOptions struct {
 
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
-}
-
-// SecurityPerimetersClientCreateOrUpdateOptions contains the optional parameters for the SecurityPerimetersClient.CreateOrUpdate
-// method.
-type SecurityPerimetersClientCreateOrUpdateOptions struct {
-	// placeholder for future optional parameters
 }
 
 // SecurityPerimetersClientGetOptions contains the optional parameters for the SecurityPerimetersClient.Get method.

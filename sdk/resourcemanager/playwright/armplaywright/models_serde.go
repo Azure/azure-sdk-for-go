@@ -110,6 +110,37 @@ func (f *FreeTrialProperties) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type ManagedIdentity.
+func (m ManagedIdentity) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "resourceId", m.ResourceID)
+	populate(objectMap, "type", m.Type)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type ManagedIdentity.
+func (m *ManagedIdentity) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "resourceId":
+			err = unpopulate(val, "ResourceID", &m.ResourceID)
+			delete(rawMsg, key)
+		case "type":
+			err = unpopulate(val, "Type", &m.Type)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type ManagedServiceIdentity.
 func (m ManagedServiceIdentity) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -445,6 +476,72 @@ func (u *UserAssignedIdentity) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type WebBotAuthSettings.
+func (w WebBotAuthSettings) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "publicKeyDirectoryUri", w.PublicKeyDirectoryURI)
+	populate(objectMap, "signingKey", w.SigningKey)
+	populate(objectMap, "status", w.Status)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type WebBotAuthSettings.
+func (w *WebBotAuthSettings) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", w, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "publicKeyDirectoryUri":
+			err = unpopulate(val, "PublicKeyDirectoryURI", &w.PublicKeyDirectoryURI)
+			delete(rawMsg, key)
+		case "signingKey":
+			err = unpopulate(val, "SigningKey", &w.SigningKey)
+			delete(rawMsg, key)
+		case "status":
+			err = unpopulate(val, "Status", &w.Status)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", w, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type WebBotAuthSettingsUpdate.
+func (w WebBotAuthSettingsUpdate) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "signingKey", w.SigningKey)
+	populate(objectMap, "status", w.Status)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type WebBotAuthSettingsUpdate.
+func (w *WebBotAuthSettingsUpdate) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", w, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "signingKey":
+			err = unpopulate(val, "SigningKey", &w.SigningKey)
+			delete(rawMsg, key)
+		case "status":
+			err = unpopulate(val, "Status", &w.Status)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", w, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type Workspace.
 func (w Workspace) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -577,12 +674,18 @@ func (w *WorkspaceListResult) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type WorkspaceProperties.
 func (w WorkspaceProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "browserProfile", w.BrowserProfile)
+	populate(objectMap, "browserProxy", w.BrowserProxy)
 	populate(objectMap, "dataplaneUri", w.DataplaneURI)
 	populate(objectMap, "localAuth", w.LocalAuth)
 	populate(objectMap, "provisioningState", w.ProvisioningState)
 	populate(objectMap, "regionalAffinity", w.RegionalAffinity)
 	populate(objectMap, "reporting", w.Reporting)
+	populate(objectMap, "sessionArtifacts", w.SessionArtifacts)
+	populate(objectMap, "storageIdentity", w.StorageIdentity)
 	populate(objectMap, "storageUri", w.StorageURI)
+	populate(objectMap, "subnetId", w.SubnetID)
+	populate(objectMap, "webBotAuth", w.WebBotAuth)
 	populate(objectMap, "workspaceId", w.WorkspaceID)
 	return json.Marshal(objectMap)
 }
@@ -596,6 +699,12 @@ func (w *WorkspaceProperties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "browserProfile":
+			err = unpopulate(val, "BrowserProfile", &w.BrowserProfile)
+			delete(rawMsg, key)
+		case "browserProxy":
+			err = unpopulate(val, "BrowserProxy", &w.BrowserProxy)
+			delete(rawMsg, key)
 		case "dataplaneUri":
 			err = unpopulate(val, "DataplaneURI", &w.DataplaneURI)
 			delete(rawMsg, key)
@@ -611,8 +720,20 @@ func (w *WorkspaceProperties) UnmarshalJSON(data []byte) error {
 		case "reporting":
 			err = unpopulate(val, "Reporting", &w.Reporting)
 			delete(rawMsg, key)
+		case "sessionArtifacts":
+			err = unpopulate(val, "SessionArtifacts", &w.SessionArtifacts)
+			delete(rawMsg, key)
+		case "storageIdentity":
+			err = unpopulate(val, "StorageIdentity", &w.StorageIdentity)
+			delete(rawMsg, key)
 		case "storageUri":
 			err = unpopulate(val, "StorageURI", &w.StorageURI)
+			delete(rawMsg, key)
+		case "subnetId":
+			err = unpopulate(val, "SubnetID", &w.SubnetID)
+			delete(rawMsg, key)
+		case "webBotAuth":
+			err = unpopulate(val, "WebBotAuth", &w.WebBotAuth)
 			delete(rawMsg, key)
 		case "workspaceId":
 			err = unpopulate(val, "WorkspaceID", &w.WorkspaceID)
@@ -768,10 +889,16 @@ func (w *WorkspaceUpdate) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type WorkspaceUpdateProperties.
 func (w WorkspaceUpdateProperties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "browserProfile", w.BrowserProfile)
+	populate(objectMap, "browserProxy", w.BrowserProxy)
 	populate(objectMap, "localAuth", w.LocalAuth)
 	populate(objectMap, "regionalAffinity", w.RegionalAffinity)
 	populate(objectMap, "reporting", w.Reporting)
+	populate(objectMap, "sessionArtifacts", w.SessionArtifacts)
+	populate(objectMap, "storageIdentity", w.StorageIdentity)
 	populate(objectMap, "storageUri", w.StorageURI)
+	populate(objectMap, "subnetId", w.SubnetID)
+	populate(objectMap, "webBotAuth", w.WebBotAuth)
 	return json.Marshal(objectMap)
 }
 
@@ -784,6 +911,12 @@ func (w *WorkspaceUpdateProperties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "browserProfile":
+			err = unpopulate(val, "BrowserProfile", &w.BrowserProfile)
+			delete(rawMsg, key)
+		case "browserProxy":
+			err = unpopulate(val, "BrowserProxy", &w.BrowserProxy)
+			delete(rawMsg, key)
 		case "localAuth":
 			err = unpopulate(val, "LocalAuth", &w.LocalAuth)
 			delete(rawMsg, key)
@@ -793,8 +926,20 @@ func (w *WorkspaceUpdateProperties) UnmarshalJSON(data []byte) error {
 		case "reporting":
 			err = unpopulate(val, "Reporting", &w.Reporting)
 			delete(rawMsg, key)
+		case "sessionArtifacts":
+			err = unpopulate(val, "SessionArtifacts", &w.SessionArtifacts)
+			delete(rawMsg, key)
+		case "storageIdentity":
+			err = unpopulate(val, "StorageIdentity", &w.StorageIdentity)
+			delete(rawMsg, key)
 		case "storageUri":
 			err = unpopulate(val, "StorageURI", &w.StorageURI)
+			delete(rawMsg, key)
+		case "subnetId":
+			err = unpopulate(val, "SubnetID", &w.SubnetID)
+			delete(rawMsg, key)
+		case "webBotAuth":
+			err = unpopulate(val, "WebBotAuth", &w.WebBotAuth)
 			delete(rawMsg, key)
 		}
 		if err != nil {

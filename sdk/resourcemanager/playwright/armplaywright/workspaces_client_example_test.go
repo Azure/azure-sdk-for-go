@@ -6,14 +6,15 @@ package armplaywright_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright/v2"
 	"log"
 )
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaces_CreateOrUpdate.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate() {
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_CreateOrUpdate.json
+func ExampleWorkspacesClient_BeginCreateOrUpdate_playwrightWorkspacesCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -23,16 +24,26 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewWorkspacesClient().BeginCreateOrUpdate(ctx, "dummyrg", "myWorkspace", armplaywright.Workspace{
+	poller, err := clientFactory.NewWorkspacesClient().BeginCreateOrUpdate(ctx, "rgplaywright", "myWorkspace", armplaywright.Workspace{
 		Location: to.Ptr("westus3"),
-		Tags: map[string]*string{
-			"Team": to.Ptr("Dev Exp"),
-		},
+		Tags:     map[string]*string{},
 		Properties: &armplaywright.WorkspaceProperties{
-			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusEnabled),
+			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
 			LocalAuth:        to.Ptr(armplaywright.EnablementStatusEnabled),
 			Reporting:        to.Ptr(armplaywright.EnablementStatusEnabled),
 			StorageURI:       to.Ptr("https://examplestorageaccount.blob.core.windows.net"),
+			SubnetID:         to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.Network/virtualNetworks/myVnet/subnets/mySubnet"),
+			WebBotAuth: &armplaywright.WebBotAuthSettings{
+				Status: to.Ptr(armplaywright.EnablementStatusEnabled),
+			},
+			BrowserProxy:   to.Ptr(armplaywright.EnablementStatusEnabled),
+			BrowserProfile: to.Ptr(armplaywright.EnablementStatusEnabled),
+		},
+		Identity: &armplaywright.ManagedServiceIdentity{
+			Type: to.Ptr(armplaywright.ManagedServiceIdentityTypeUserAssigned),
+			UserAssignedIdentities: map[string]*armplaywright.UserAssignedIdentity{
+				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity": {},
+			},
 		},
 	}, nil)
 	if err != nil {
@@ -48,21 +59,38 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate() {
 	// res = armplaywright.WorkspacesClientCreateOrUpdateResponse{
 	// 	Workspace: armplaywright.Workspace{
 	// 		Location: to.Ptr("westus3"),
+	// 		Tags: map[string]*string{
+	// 		},
 	// 		Properties: &armplaywright.WorkspaceProperties{
-	// 			DataplaneURI: to.Ptr("https://api.dataplane.00000000-0000-0000-0000-000000000000.domain.com"),
-	// 			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
 	// 			LocalAuth: to.Ptr(armplaywright.EnablementStatusEnabled),
 	// 			Reporting: to.Ptr(armplaywright.EnablementStatusEnabled),
-	// 			WorkspaceID: to.Ptr("00000000-0000-0000-0000-000000000000"),
 	// 			StorageURI: to.Ptr("https://examplestorageaccount.blob.core.windows.net"),
+	// 			SubnetID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.Network/virtualNetworks/myVnet/subnets/mySubnet"),
 	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+	// 			DataplaneURI: to.Ptr("https://api.dataplane.00000000-0000-0000-0000-000000000000.domain.com"),
+	// 			WorkspaceID: to.Ptr("00000000-0000-0000-0000-000000000000"),
+	// 			WebBotAuth: &armplaywright.WebBotAuthSettings{
+	// 				Status: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 				SigningKey: to.Ptr(armplaywright.WebBotAuthSigningKeyMicrosoft),
+	// 			},
+	// 			BrowserProxy: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 			BrowserProfile: to.Ptr(armplaywright.EnablementStatusEnabled),
 	// 		},
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/dummyrg/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
+	// 		Identity: &armplaywright.ManagedServiceIdentity{
+	// 			PrincipalID: to.Ptr("11111111-1111-1111-1111-111111111111"),
+	// 			TenantID: to.Ptr("22222222-2222-2222-2222-222222222222"),
+	// 			Type: to.Ptr(armplaywright.ManagedServiceIdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armplaywright.UserAssignedIdentity{
+	// 				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity": &armplaywright.UserAssignedIdentity{
+	// 					PrincipalID: to.Ptr("33333333-3333-3333-3333-333333333333"),
+	// 					ClientID: to.Ptr("44444444-4444-4444-4444-444444444444"),
+	// 				},
+	// 			},
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
 	// 		Name: to.Ptr("myWorkspace"),
 	// 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
-	// 		Tags: map[string]*string{
-	// 			"Team": to.Ptr("Dev Exp"),
-	// 		},
 	// 		SystemData: &armplaywright.SystemData{
 	// 			CreatedBy: to.Ptr("userId1001"),
 	// 			CreatedByType: to.Ptr(armplaywright.CreatedByTypeUser),
@@ -75,7 +103,44 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaces_Delete.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_CreateOrUpdate_MinimumSet.json
+func ExampleWorkspacesClient_BeginCreateOrUpdate_playwrightWorkspacesCreateOrUpdateMinimumSet() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armplaywright.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewWorkspacesClient().BeginCreateOrUpdate(ctx, "rgplaywright", "myWorkspace", armplaywright.Workspace{
+		Location: to.Ptr("westus3"),
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armplaywright.WorkspacesClientCreateOrUpdateResponse{
+	// 	Workspace: armplaywright.Workspace{
+	// 		Location: to.Ptr("westus3"),
+	// 		Properties: &armplaywright.WorkspaceProperties{
+	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
+	// 		Name: to.Ptr("myWorkspace"),
+	// 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_Delete.json
 func ExampleWorkspacesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -86,7 +151,7 @@ func ExampleWorkspacesClient_BeginDelete() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewWorkspacesClient().BeginDelete(ctx, "dummyrg", "myWorkspace", nil)
+	poller, err := clientFactory.NewWorkspacesClient().BeginDelete(ctx, "rgplaywright", "myWorkspace", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
@@ -96,7 +161,179 @@ func ExampleWorkspacesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaces_CheckNameAvailability.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_Update.json
+func ExampleWorkspacesClient_BeginUpdate_playwrightWorkspacesUpdate() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armplaywright.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewWorkspacesClient().BeginUpdate(ctx, "rgplaywright", "myWorkspace", armplaywright.WorkspaceUpdate{
+		Tags: map[string]*string{},
+		Properties: &armplaywright.WorkspaceUpdateProperties{
+			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
+			Reporting:        to.Ptr(armplaywright.EnablementStatusDisabled),
+			LocalAuth:        to.Ptr(armplaywright.EnablementStatusEnabled),
+			StorageURI:       to.Ptr("https://examplestorageaccount.blob.core.windows.net"),
+			SubnetID:         to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.Network/virtualNetworks/myVnet/subnets/mySubnet"),
+			WebBotAuth: &armplaywright.WebBotAuthSettingsUpdate{
+				Status:     to.Ptr(armplaywright.EnablementStatusDisabled),
+				SigningKey: to.Ptr(armplaywright.WebBotAuthSigningKeyWorkspace),
+			},
+			BrowserProxy:   to.Ptr(armplaywright.EnablementStatusEnabled),
+			BrowserProfile: to.Ptr(armplaywright.EnablementStatusEnabled),
+		},
+		Identity: &armplaywright.ManagedServiceIdentity{
+			Type: to.Ptr(armplaywright.ManagedServiceIdentityTypeUserAssigned),
+			UserAssignedIdentities: map[string]*armplaywright.UserAssignedIdentity{
+				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity": {},
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armplaywright.WorkspacesClientUpdateResponse{
+	// 	Workspace: armplaywright.Workspace{
+	// 		Location: to.Ptr("westus3"),
+	// 		Tags: map[string]*string{
+	// 		},
+	// 		Properties: &armplaywright.WorkspaceProperties{
+	// 			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
+	// 			Reporting: to.Ptr(armplaywright.EnablementStatusDisabled),
+	// 			LocalAuth: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 			StorageURI: to.Ptr("https://examplestorageaccount.blob.core.windows.net"),
+	// 			SubnetID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.Network/virtualNetworks/myVnet/subnets/mySubnet"),
+	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+	// 			DataplaneURI: to.Ptr("https://api.dataplane.00000000-0000-0000-0000-000000000000.domain.com"),
+	// 			WorkspaceID: to.Ptr("00000000-0000-0000-0000-000000000000"),
+	// 			WebBotAuth: &armplaywright.WebBotAuthSettings{
+	// 				Status: to.Ptr(armplaywright.EnablementStatusDisabled),
+	// 				SigningKey: to.Ptr(armplaywright.WebBotAuthSigningKeyWorkspace),
+	// 				PublicKeyDirectoryURI: to.Ptr("https://00000000-0000-0000-0000-000000000000.000000000000.wbadirectory.playwright-int.io/.well-known/http-message-signatures-directory"),
+	// 			},
+	// 			BrowserProxy: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 			BrowserProfile: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 		},
+	// 		Identity: &armplaywright.ManagedServiceIdentity{
+	// 			PrincipalID: to.Ptr("11111111-1111-1111-1111-111111111111"),
+	// 			TenantID: to.Ptr("22222222-2222-2222-2222-222222222222"),
+	// 			Type: to.Ptr(armplaywright.ManagedServiceIdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armplaywright.UserAssignedIdentity{
+	// 				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity": &armplaywright.UserAssignedIdentity{
+	// 					PrincipalID: to.Ptr("33333333-3333-3333-3333-333333333333"),
+	// 					ClientID: to.Ptr("44444444-4444-4444-4444-444444444444"),
+	// 				},
+	// 			},
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
+	// 		Name: to.Ptr("myWorkspace"),
+	// 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
+	// 		SystemData: &armplaywright.SystemData{
+	// 			CreatedBy: to.Ptr("userId1001"),
+	// 			CreatedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("userId1001"),
+	// 			LastModifiedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_Update_ClearSubnet.json
+func ExampleWorkspacesClient_BeginUpdate_playwrightWorkspacesUpdateClearSubnet() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armplaywright.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewWorkspacesClient().BeginUpdate(ctx, "rgplaywright", "myWorkspace", armplaywright.WorkspaceUpdate{
+		Properties: &armplaywright.WorkspaceUpdateProperties{
+			SubnetID: azcore.NullValue[*string](),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armplaywright.WorkspacesClientUpdateResponse{
+	// 	Workspace: armplaywright.Workspace{
+	// 		Location: to.Ptr("westus3"),
+	// 		Properties: &armplaywright.WorkspaceProperties{
+	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
+	// 		Name: to.Ptr("myWorkspace"),
+	// 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_Update_MinimumSet.json
+func ExampleWorkspacesClient_BeginUpdate_playwrightWorkspacesUpdateMinimumSet() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armplaywright.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewWorkspacesClient().BeginUpdate(ctx, "rgplaywright", "myWorkspace", armplaywright.WorkspaceUpdate{
+		Tags: map[string]*string{
+			"environment": to.Ptr("test"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armplaywright.WorkspacesClientUpdateResponse{
+	// 	Workspace: armplaywright.Workspace{
+	// 		Location: to.Ptr("westus3"),
+	// 		Tags: map[string]*string{
+	// 			"environment": to.Ptr("test"),
+	// 		},
+	// 		Properties: &armplaywright.WorkspaceProperties{
+	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
+	// 		Name: to.Ptr("myWorkspace"),
+	// 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_CheckNameAvailability.json
 func ExampleWorkspacesClient_CheckNameAvailability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -108,7 +345,7 @@ func ExampleWorkspacesClient_CheckNameAvailability() {
 		log.Fatalf("failed to create client: %v", err)
 	}
 	res, err := clientFactory.NewWorkspacesClient().CheckNameAvailability(ctx, armplaywright.CheckNameAvailabilityRequest{
-		Name: to.Ptr("dummyName"),
+		Name: to.Ptr("myWorkspace"),
 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
 	}, nil)
 	if err != nil {
@@ -120,12 +357,11 @@ func ExampleWorkspacesClient_CheckNameAvailability() {
 	// res = armplaywright.WorkspacesClientCheckNameAvailabilityResponse{
 	// 	CheckNameAvailabilityResponse: armplaywright.CheckNameAvailabilityResponse{
 	// 		NameAvailable: to.Ptr(true),
-	// 		Message: to.Ptr("Test message."),
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaces_Get.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_Get.json
 func ExampleWorkspacesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -136,7 +372,7 @@ func ExampleWorkspacesClient_Get() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewWorkspacesClient().Get(ctx, "dummyrg", "myWorkspace", nil)
+	res, err := clientFactory.NewWorkspacesClient().Get(ctx, "rgplaywright", "myWorkspace", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
@@ -146,21 +382,38 @@ func ExampleWorkspacesClient_Get() {
 	// res = armplaywright.WorkspacesClientGetResponse{
 	// 	Workspace: armplaywright.Workspace{
 	// 		Location: to.Ptr("westus3"),
+	// 		Tags: map[string]*string{
+	// 		},
 	// 		Properties: &armplaywright.WorkspaceProperties{
-	// 			DataplaneURI: to.Ptr("https://api.dataplane.00000000-0000-0000-0000-000000000000.domain.com"),
-	// 			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
 	// 			LocalAuth: to.Ptr(armplaywright.EnablementStatusEnabled),
 	// 			Reporting: to.Ptr(armplaywright.EnablementStatusEnabled),
-	// 			WorkspaceID: to.Ptr("00000000-0000-0000-0000-000000000000"),
 	// 			StorageURI: to.Ptr("https://examplestorageaccount.blob.core.windows.net"),
+	// 			SubnetID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.Network/virtualNetworks/myVnet/subnets/mySubnet"),
 	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+	// 			DataplaneURI: to.Ptr("https://api.dataplane.00000000-0000-0000-0000-000000000000.domain.com"),
+	// 			WorkspaceID: to.Ptr("00000000-0000-0000-0000-000000000000"),
+	// 			WebBotAuth: &armplaywright.WebBotAuthSettings{
+	// 				Status: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 				SigningKey: to.Ptr(armplaywright.WebBotAuthSigningKeyMicrosoft),
+	// 			},
+	// 			BrowserProxy: to.Ptr(armplaywright.EnablementStatusEnabled),
+	// 			BrowserProfile: to.Ptr(armplaywright.EnablementStatusEnabled),
 	// 		},
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/dummyrg/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
+	// 		Identity: &armplaywright.ManagedServiceIdentity{
+	// 			PrincipalID: to.Ptr("11111111-1111-1111-1111-111111111111"),
+	// 			TenantID: to.Ptr("22222222-2222-2222-2222-222222222222"),
+	// 			Type: to.Ptr(armplaywright.ManagedServiceIdentityTypeUserAssigned),
+	// 			UserAssignedIdentities: map[string]*armplaywright.UserAssignedIdentity{
+	// 				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity": &armplaywright.UserAssignedIdentity{
+	// 					PrincipalID: to.Ptr("33333333-3333-3333-3333-333333333333"),
+	// 					ClientID: to.Ptr("44444444-4444-4444-4444-444444444444"),
+	// 				},
+	// 			},
+	// 		},
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
 	// 		Name: to.Ptr("myWorkspace"),
 	// 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
-	// 		Tags: map[string]*string{
-	// 			"Team": to.Ptr("Dev Exp"),
-	// 		},
 	// 		SystemData: &armplaywright.SystemData{
 	// 			CreatedBy: to.Ptr("userId1001"),
 	// 			CreatedByType: to.Ptr(armplaywright.CreatedByTypeUser),
@@ -173,7 +426,7 @@ func ExampleWorkspacesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaces_ListByResourceGroup.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_ListByResourceGroup.json
 func ExampleWorkspacesClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -184,7 +437,7 @@ func ExampleWorkspacesClient_NewListByResourceGroupPager() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	pager := clientFactory.NewWorkspacesClient().NewListByResourceGroupPager("dummyrg", nil)
+	pager := clientFactory.NewWorkspacesClient().NewListByResourceGroupPager("rgplaywright", nil)
 	for pager.More() {
 		page, err := pager.NextPage(ctx)
 		if err != nil {
@@ -202,18 +455,24 @@ func ExampleWorkspacesClient_NewListByResourceGroupPager() {
 		// 				Location: to.Ptr("westus3"),
 		// 				Properties: &armplaywright.WorkspaceProperties{
 		// 					DataplaneURI: to.Ptr("https://api.dataplane.00000000-0000-0000-0000-000000000000.domain.com"),
-		// 					RegionalAffinity: to.Ptr(armplaywright.EnablementStatusEnabled),
+		// 					RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
 		// 					LocalAuth: to.Ptr(armplaywright.EnablementStatusEnabled),
 		// 					Reporting: to.Ptr(armplaywright.EnablementStatusEnabled),
 		// 					WorkspaceID: to.Ptr("00000000-0000-0000-0000-000000000000"),
 		// 					StorageURI: to.Ptr("https://examplestorageaccount.blob.core.windows.net"),
 		// 					ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+		// 					SubnetID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.Network/virtualNetworks/myVnet/subnets/mySubnet"),
+		// 					WebBotAuth: &armplaywright.WebBotAuthSettings{
+		// 						Status: to.Ptr(armplaywright.EnablementStatusEnabled),
+		// 						SigningKey: to.Ptr(armplaywright.WebBotAuthSigningKeyMicrosoft),
+		// 					},
+		// 					BrowserProxy: to.Ptr(armplaywright.EnablementStatusEnabled),
+		// 					BrowserProfile: to.Ptr(armplaywright.EnablementStatusEnabled),
 		// 				},
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/dummyrg/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
 		// 				Name: to.Ptr("myWorkspace"),
 		// 				Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
 		// 				Tags: map[string]*string{
-		// 					"Team": to.Ptr("Dev Exp"),
 		// 				},
 		// 				SystemData: &armplaywright.SystemData{
 		// 					CreatedBy: to.Ptr("userId1001"),
@@ -223,6 +482,17 @@ func ExampleWorkspacesClient_NewListByResourceGroupPager() {
 		// 					LastModifiedByType: to.Ptr(armplaywright.CreatedByTypeUser),
 		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
 		// 				},
+		// 				Identity: &armplaywright.ManagedServiceIdentity{
+		// 					PrincipalID: to.Ptr("11111111-1111-1111-1111-111111111111"),
+		// 					TenantID: to.Ptr("22222222-2222-2222-2222-222222222222"),
+		// 					Type: to.Ptr(armplaywright.ManagedServiceIdentityTypeUserAssigned),
+		// 					UserAssignedIdentities: map[string]*armplaywright.UserAssignedIdentity{
+		// 						"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity": &armplaywright.UserAssignedIdentity{
+		// 							PrincipalID: to.Ptr("33333333-3333-3333-3333-333333333333"),
+		// 							ClientID: to.Ptr("44444444-4444-4444-4444-444444444444"),
+		// 						},
+		// 					},
+		// 				},
 		// 			},
 		// 		},
 		// 	},
@@ -230,7 +500,7 @@ func ExampleWorkspacesClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaces_ListBySubscription.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaces_ListBySubscription.json
 func ExampleWorkspacesClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -259,18 +529,24 @@ func ExampleWorkspacesClient_NewListBySubscriptionPager() {
 		// 				Location: to.Ptr("westus3"),
 		// 				Properties: &armplaywright.WorkspaceProperties{
 		// 					DataplaneURI: to.Ptr("https://api.dataplane.00000000-0000-0000-0000-000000000000.domain.com"),
-		// 					RegionalAffinity: to.Ptr(armplaywright.EnablementStatusEnabled),
+		// 					RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
 		// 					LocalAuth: to.Ptr(armplaywright.EnablementStatusEnabled),
 		// 					Reporting: to.Ptr(armplaywright.EnablementStatusEnabled),
 		// 					WorkspaceID: to.Ptr("00000000-0000-0000-0000-000000000000"),
 		// 					StorageURI: to.Ptr("https://examplestorageaccount.blob.core.windows.net"),
 		// 					ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+		// 					SubnetID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.Network/virtualNetworks/myVnet/subnets/mySubnet"),
+		// 					WebBotAuth: &armplaywright.WebBotAuthSettings{
+		// 						Status: to.Ptr(armplaywright.EnablementStatusEnabled),
+		// 						SigningKey: to.Ptr(armplaywright.WebBotAuthSigningKeyMicrosoft),
+		// 					},
+		// 					BrowserProxy: to.Ptr(armplaywright.EnablementStatusEnabled),
+		// 					BrowserProfile: to.Ptr(armplaywright.EnablementStatusEnabled),
 		// 				},
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/dummyrg/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
 		// 				Name: to.Ptr("myWorkspace"),
 		// 				Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
 		// 				Tags: map[string]*string{
-		// 					"Team": to.Ptr("Dev Exp"),
 		// 				},
 		// 				SystemData: &armplaywright.SystemData{
 		// 					CreatedBy: to.Ptr("userId1001"),
@@ -280,67 +556,20 @@ func ExampleWorkspacesClient_NewListBySubscriptionPager() {
 		// 					LastModifiedByType: to.Ptr(armplaywright.CreatedByTypeUser),
 		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
 		// 				},
+		// 				Identity: &armplaywright.ManagedServiceIdentity{
+		// 					PrincipalID: to.Ptr("11111111-1111-1111-1111-111111111111"),
+		// 					TenantID: to.Ptr("22222222-2222-2222-2222-222222222222"),
+		// 					Type: to.Ptr(armplaywright.ManagedServiceIdentityTypeUserAssigned),
+		// 					UserAssignedIdentities: map[string]*armplaywright.UserAssignedIdentity{
+		// 						"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myIdentity": &armplaywright.UserAssignedIdentity{
+		// 							PrincipalID: to.Ptr("33333333-3333-3333-3333-333333333333"),
+		// 							ClientID: to.Ptr("44444444-4444-4444-4444-444444444444"),
+		// 						},
+		// 					},
+		// 				},
 		// 			},
 		// 		},
 		// 	},
 		// }
 	}
-}
-
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaces_Update.json
-func ExampleWorkspacesClient_Update() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armplaywright.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewWorkspacesClient().Update(ctx, "dummyrg", "myWorkspace", armplaywright.WorkspaceUpdate{
-		Tags: map[string]*string{
-			"Team":     to.Ptr("Dev Exp"),
-			"Division": to.Ptr("LT"),
-		},
-		Properties: &armplaywright.WorkspaceUpdateProperties{
-			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
-			Reporting:        to.Ptr(armplaywright.EnablementStatusDisabled),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armplaywright.WorkspacesClientUpdateResponse{
-	// 	Workspace: armplaywright.Workspace{
-	// 		Location: to.Ptr("westus3"),
-	// 		Properties: &armplaywright.WorkspaceProperties{
-	// 			DataplaneURI: to.Ptr("https://api.dataplane.00000000-0000-0000-0000-000000000000.domain.com"),
-	// 			RegionalAffinity: to.Ptr(armplaywright.EnablementStatusDisabled),
-	// 			LocalAuth: to.Ptr(armplaywright.EnablementStatusEnabled),
-	// 			Reporting: to.Ptr(armplaywright.EnablementStatusDisabled),
-	// 			WorkspaceID: to.Ptr("00000000-0000-0000-0000-000000000000"),
-	// 			StorageURI: to.Ptr("https://examplestorageaccount.blob.core.windows.net"),
-	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
-	// 		},
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/dummyrg/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace"),
-	// 		Name: to.Ptr("myWorkspace"),
-	// 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces"),
-	// 		Tags: map[string]*string{
-	// 			"Team": to.Ptr("Dev Exp"),
-	// 			"Division": to.Ptr("LT"),
-	// 		},
-	// 		SystemData: &armplaywright.SystemData{
-	// 			CreatedBy: to.Ptr("userId1001"),
-	// 			CreatedByType: to.Ptr(armplaywright.CreatedByTypeUser),
-	// 			CreatedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("userId1001"),
-	// 			LastModifiedByType: to.Ptr(armplaywright.CreatedByTypeUser),
-	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
-	// 		},
-	// 	},
-	// }
 }

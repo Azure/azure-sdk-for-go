@@ -12,7 +12,7 @@ type ComputePlacementScoresClientGetResponse struct {
 
 // ComputePlacementScoresClientPostResponse contains the response from method ComputePlacementScoresClient.Post.
 type ComputePlacementScoresClientPostResponse struct {
-	// ComputePlacementScores API response.
+	// The results of scoring placement for regular virtual machines.
 	ComputePlacementScoresResponse
 }
 
@@ -20,18 +20,6 @@ type ComputePlacementScoresClientPostResponse struct {
 type OperationsClientListResponse struct {
 	// A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.
 	OperationListResult
-}
-
-// SKUMixPlacementScoresClientGetResponse contains the response from method SKUMixPlacementScoresClient.Get.
-type SKUMixPlacementScoresClientGetResponse struct {
-	// Contains metadata of the SkuMixPlacement scoring resource
-	SKUMixPlacementBase
-}
-
-// SKUMixPlacementScoresClientPostResponse contains the response from method SKUMixPlacementScoresClient.Post.
-type SKUMixPlacementScoresClientPostResponse struct {
-	// Sku Mix Placement API response.
-	SKUMixPlacementResponse
 }
 
 // SpotPlacementScoresClientGetResponse contains the response from method SpotPlacementScoresClient.Get.

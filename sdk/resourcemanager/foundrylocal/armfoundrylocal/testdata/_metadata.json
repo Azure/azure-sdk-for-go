@@ -1,0 +1,16 @@
+{
+  "apiVersions": {
+    "Microsoft.FoundryLocal": "2026-12-01-preview"
+  },
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.FoundryLocal",
+      "apiVersion": "2026-12-01-preview",
+      "resourceTypes": [
+        "modelsServices",
+        "modelsServices/modelDeployments"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
+}

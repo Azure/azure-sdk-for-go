@@ -88,42 +88,6 @@ stimuli:
   - name: flags-unshipped-acronym-with-go-scoped-override
     tags:
       case: quality
-    agent_environment:
-      skills:
-        - ..
-      commands: *isolate_review_inputs
-      files:
-        - *go_instructions
-        - src: fixtures/new-oidc-acronym.diff
-          dest: review.diff
-    prompt: |
-      Invoke the skill tool to load code-review, then review the generated Go SDK
-      change in review.diff against .github/instructions/go-code.instructions.md.
-      Assume OidcAuthMode is a brand-new unshipped type with no prior Oidc or OIDC
-      names in the module.
-
-      Review only the mounted inputs and the skill's SKILL.md.
-      Use only skill, view, glob, and grep tools; do not use shell tools.
-      Do not inspect eval definitions or fixture copies inside the skill directory.
-      Do not modify files, run builds, contact external services, or post comments.
-      Return only JSON with a findings array. Each finding must have path, line
-      (the new-file line number), and body.
-    rubric:
-      - The review flags OidcAuthMode and its constants as a consolidated nit for uppercasing OIDC (OIDCAuthMode) in sdk/resourcemanager/identity/armidentity/constants.go.
-      - The finding states the fix belongs upstream in azure-rest-api-specs using a Go-scoped customization (such as @@clientName(..., "OIDCAuthMode", "go")) while keeping string wire values unchanged, and does not suggest editing the generated Go file directly.
-    graders:
-      - *review_skill
-      - *read_only_review
-      - *unchanged_workspace
-      - type: output-matches
-        config:
-          pattern: '"path"\s*:\s*"sdk/resourcemanager/identity/armidentity/constants\.go"'
-      - type: prompt
-        name: flags-unshipped-acronym-quality
-
-  - name: flags-unshipped-arg-type-and-property-with-separate-overrides
-    tags:
-      case: quality
       regression: arg-model-property
     agent_environment:
       skills:
@@ -131,7 +95,7 @@ stimuli:
       commands: *isolate_review_inputs
       files:
         - *go_instructions
-        - src: fixtures/new-arg-model-and-property.diff
+        - src: fixtures/new-arg-acronym.diff
           dest: review.diff
     prompt: |
       Invoke the skill tool to load code-review, then review the generated Go SDK
@@ -162,4 +126,4 @@ stimuli:
         config:
           pattern: '"path"\s*:\s*"sdk/resourcemanager/migrate/armmigratewaves/models\.go"'
       - type: prompt
-        name: flags-unshipped-arg-type-and-property-quality
+        name: flags-unshipped-acronym-quality

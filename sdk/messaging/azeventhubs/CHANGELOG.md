@@ -2,6 +2,10 @@
 
 ## 2.0.3 (Unreleased)
 
+### Features Added
+
+- Added `PartitionClient.GetPartitionProperties()`, which retrieves the properties of the partition the client is attached to, using the parent `ConsumerClient`'s management connection. This removes the need to pass the `ConsumerClient` around just to read partition properties. (#25038)
+
 ### Bugs Fixed
 
 - Fixed missing `consumers.Delete()` call when checkpoint initialization fails, which could block future consumer creation for the affected partition. (#24983)

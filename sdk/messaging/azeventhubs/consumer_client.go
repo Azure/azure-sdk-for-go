@@ -140,6 +140,7 @@ func (cc *ConsumerClient) NewPartitionClient(partitionID string, options *Partit
 		instanceID:    cc.instanceID,
 		consumerGroup: cc.consumerGroup,
 		retryOptions:  cc.retryOptions,
+		parent:        cc,
 	}, options)
 }
 

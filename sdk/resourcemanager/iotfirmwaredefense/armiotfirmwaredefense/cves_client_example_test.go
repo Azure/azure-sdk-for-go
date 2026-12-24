@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-06-01-preview/Cves_ListByFirmware_MaximumSet_Gen.json
+// Generated from example definition: 2026-10-01-preview/Cves_ListByFirmware_MaximumSet_Gen.json
 func ExampleCvesClient_NewListByFirmwarePager_cvesListByFirmwareMaximumSetGenGeneratedByMaximumSetRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -99,6 +99,7 @@ func ExampleCvesClient_NewListByFirmwarePager_cvesListByFirmwareMaximumSetGenGen
 		// 						RemediationDueDate: to.Ptr(time.Date(2026, time.January, 1, 0, 0, 0, 0, time.UTC)),
 		// 						RequiredAction: to.Ptr("If at all possible, use library calls rather than external processes to recreate the desired functionality."),
 		// 					},
+		// 					PublishedDate: to.Ptr(time.Date(2025, time.October, 15, 0, 0, 0, 0, time.UTC)),
 		// 				},
 		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/ResourceGroupName/providers/Microsoft.IoTFirmwareDefense/workspaces/WorkspaceName/firmwares/00000000-0000-0000-0000-000000000000/cves/00000000-0000-0000-0000-000000000000"),
 		// 				Name: to.Ptr("00000000-0000-0000-0000-000000000000"),
@@ -119,7 +120,7 @@ func ExampleCvesClient_NewListByFirmwarePager_cvesListByFirmwareMaximumSetGenGen
 	}
 }
 
-// Generated from example definition: 2026-06-01-preview/Cves_ListByFirmware_MinimumSet_Gen.json
+// Generated from example definition: 2026-10-01-preview/Cves_ListByFirmware_MinimumSet_Gen.json
 func ExampleCvesClient_NewListByFirmwarePager_cvesListByFirmwareMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

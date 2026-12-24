@@ -31,6 +31,8 @@ func unmarshalSummaryResourcePropertiesClassification(rawMsg json.RawMessage) (S
 		b = &CveSummaryResource{}
 	case string(SummaryTypeFirmware):
 		b = &FirmwareSummary{}
+	case string(SummaryTypeLatestCve):
+		b = &LatestCveSummaryResource{}
 	case string(SummaryTypePasswordHash):
 		b = &PasswordHashSummaryResource{}
 	case string(SummaryTypeSbom):

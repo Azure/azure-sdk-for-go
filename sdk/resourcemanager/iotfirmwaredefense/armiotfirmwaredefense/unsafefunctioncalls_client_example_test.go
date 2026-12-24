@@ -11,7 +11,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-06-01-preview/UnsafeFunctionCalls_ListByFirmware_MaximumSet_Gen.json
+// Generated from example definition: 2026-10-01-preview/UnsafeFunctionCalls_ListByFirmware_MaximumSet_Gen.json
 func ExampleUnsafeFunctionCallsClient_NewListByFirmwarePager_unsafeFunctionCallsListByFirmwareMaximumSetGenGeneratedByMaximumSetRule() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -96,7 +96,7 @@ func ExampleUnsafeFunctionCallsClient_NewListByFirmwarePager_unsafeFunctionCalls
 	}
 }
 
-// Generated from example definition: 2026-06-01-preview/UnsafeFunctionCalls_ListByFirmware_MinimumSet_Gen.json
+// Generated from example definition: 2026-10-01-preview/UnsafeFunctionCalls_ListByFirmware_MinimumSet_Gen.json
 func ExampleUnsafeFunctionCallsClient_NewListByFirmwarePager_unsafeFunctionCallsListByFirmwareMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

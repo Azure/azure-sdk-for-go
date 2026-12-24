@@ -373,6 +373,15 @@ type CveLink struct {
 	Label *string
 }
 
+// CveModification - Describes a single field that changed value between this rescan and the prior CVE analysis.
+type CveModification struct {
+	// REQUIRED; The name of the field that changed. Always the swagger field name.
+	FieldName *string
+
+	// REQUIRED; The risk trend resulting from the change to this field.
+	RiskTrend *RiskTrend
+}
+
 // CveResource - The object representing a firmware analysis CVE result resource
 type CveResource struct {
 	// The resource-specific properties for this resource.
@@ -462,6 +471,9 @@ type CveResult struct {
 	// KEV (Known Exploited Vulnerabilities) information related to this CVE.
 	Kev *KevProperties
 
+	// The date the CVE was published.
+	PublishedDate *time.Time
+
 	// Severity of the CVE.
 	Severity *string
 
@@ -508,6 +520,9 @@ func (c *CveSummary) GetSummaryResourceProperties() *SummaryResourceProperties {
 type CveSummaryResource struct {
 	// REQUIRED; Describes the type of summary object.
 	SummaryType *SummaryType
+
+	// Total number of CVEs found in the CISA KEV (Known Exploited Vulnerabilities) catalog.
+	CisaKevCount *int64
 
 	// The total number of critical severity CVEs detected
 	CriticalCveCount *int64
@@ -708,6 +723,180 @@ type KevProperties struct {
 
 	// The required action to address the vulnerability.
 	RequiredAction *string
+}
+
+// LatestCveResource - The object representing a firmware analysis CVE rescan result resource.
+type LatestCveResource struct {
+	// The resource-specific properties for this resource.
+	Properties *LatestCveResult
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// LatestCveResourceListResult - The response of a LatestCveResource list operation.
+type LatestCveResourceListResult struct {
+	// REQUIRED; The LatestCveResource items on this page
+	Value []*LatestCveResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// LatestCveResult - Details of a CVE rescan result, including how it changed relative to the prior CVE analysis.
+type LatestCveResult struct {
+	// Describes how this CVE changed relative to the prior CVE analysis.
+	ChangeStatus *ChangeStatus
+
+	// Legacy property for what is now componentName
+	Component *CveComponent
+
+	// ID of the affected SBOM component.
+	ComponentID *string
+
+	// Name of the affected SBOM component.
+	ComponentName *string
+
+	// Version of the affected SBOM component.
+	ComponentVersion *string
+
+	// ID of the CVE result.
+	CveID *string
+
+	// Name of the CVE.
+	CveName *string
+
+	// Legacy property for the effective CVE score (deprecated).
+	CvssScore *string
+
+	// All known CVSS scores for the CVE.
+	CvssScores []*CvssScore
+
+	// Legacy property for the CVE CVSS version 2 score, if one existed. (deprecated)
+	CvssV2Score *string
+
+	// Legacy property for the CVE CVSS version 3 score, if one existed. (deprecated)
+	CvssV3Score *string
+
+	// Legacy property for the what CVSS version score was stored in the cvssScore property (deprecated).
+	CvssVersion *string
+
+	// CWE (Common Weakness Enumeration) information related to this CVE.
+	Cwes []*CweProperties
+
+	// The CVE description.
+	Description *string
+
+	// The most recent CVSS score of the CVE.
+	EffectiveCvssScore *float32
+
+	// The version of the effectiveCvssScore property.
+	EffectiveCvssVersion *int32
+
+	// The CVSS exploit maturity value for the effectiveCvssVersion.
+	EffectiveExploitMaturity *ExploitMaturityLevel
+
+	// The CVSS vector string for the effectiveCvssVersion.
+	EffectiveVectorString *string
+
+	// EPSS (Exploit Prediction Scoring System) information related to this CVE.
+	Epss *EpssProperties
+
+	// The component versions in which this weakness was fixed, if any.
+	FixedInVersions []*string
+
+	// KEV (Known Exploited Vulnerabilities) information related to this CVE.
+	Kev *KevProperties
+
+	// The fields that changed relative to the prior CVE analysis.
+	Modifications []*CveModification
+
+	// The date the CVE was published.
+	PublishedDate *time.Time
+
+	// Severity of the CVE.
+	Severity *string
+
+	// READ-ONLY; The list of reference links for the CVE.
+	Links []*CveLink
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+}
+
+// LatestCveSummaryResource - Properties for a CVE rescan analysis summary, describing the difference between this rescan
+// and the prior CVE analysis.
+type LatestCveSummaryResource struct {
+	// REQUIRED; Describes the type of summary object.
+	SummaryType *SummaryType
+
+	// Total number of CVEs found in the CISA KEV (Known Exploited Vulnerabilities) catalog.
+	CisaKevCount *int64
+
+	// The total number of critical severity CVEs detected
+	CriticalCveCount *int64
+
+	// The change in the number of CVEs found in the CISA KEV (Known Exploited Vulnerabilities) catalog since the prior CVE analysis.
+	DiffCisaKevCount *int64
+
+	// The change in the number of critical severity CVEs detected since the prior CVE analysis.
+	DiffCriticalCveCount *int64
+
+	// The change in the number of high severity CVEs detected since the prior CVE analysis.
+	DiffHighCveCount *int64
+
+	// The change in the number of low severity CVEs detected since the prior CVE analysis.
+	DiffLowCveCount *int64
+
+	// The change in the number of medium severity CVEs detected since the prior CVE analysis.
+	DiffMediumCveCount *int64
+
+	// The change in the number of unknown severity CVEs detected since the prior CVE analysis.
+	DiffUnknownCveCount *int64
+
+	// The total number of high severity CVEs detected
+	HighCveCount *int64
+
+	// The timestamp of the last update to the CVE database used for this rescan.
+	LastCveDatabaseUpdate *time.Time
+
+	// The total number of low severity CVEs detected
+	LowCveCount *int64
+
+	// The total number of medium severity CVEs detected
+	MediumCveCount *int64
+
+	// The status of the CVE rescan.
+	RescanStatus *RescanStatus
+
+	// Schema version of the CVE data for this firmware.
+	SchemaVersion *string
+
+	// Total number of CVEs found.
+	TotalCveCount *int64
+
+	// The total number of unknown severity CVEs detected
+	UnknownCveCount *int64
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+}
+
+// GetSummaryResourceProperties implements the SummaryResourcePropertiesClassification interface for type LatestCveSummaryResource.
+func (l *LatestCveSummaryResource) GetSummaryResourceProperties() *SummaryResourceProperties {
+	return &SummaryResourceProperties{
+		ProvisioningState: l.ProvisioningState,
+		SummaryType:       l.SummaryType,
+	}
 }
 
 // Operation - REST API Operation

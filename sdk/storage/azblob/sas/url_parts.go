@@ -87,9 +87,9 @@ func ParseURL(u string) (URLParts, error) {
 	up.VersionID = "" // Assume no versionID
 	if versionIDs, ok := caseInsensitiveValues(paramsMap).Get(versionId); ok {
 		up.VersionID = versionIDs[0]
-		// If we recognized the query parameter, remove it from the map
-		delete(paramsMap, versionId)   // delete "versionid" from paramsMap
-		delete(paramsMap, "versionId") // delete "versionId" from paramsMap
+		// If we recognized the query parameter, remove it from the map. The key is matched case-insensitively,
+		// so remove every spelling of it (e.g. "VersionId") to avoid emitting it twice from String().
+		caseInsensitiveValues(paramsMap).Delete(versionId)
 	}
 
 	up.SAS = NewQueryParameters(paramsMap, true)
@@ -160,4 +160,14 @@ func (values caseInsensitiveValues) Get(key string) ([]string, bool) {
 		}
 	}
 	return []string{}, false
+}
+
+// Delete removes every key that matches the given key case-insensitively.
+func (values caseInsensitiveValues) Delete(key string) {
+	key = strings.ToLower(key)
+	for k := range values {
+		if strings.ToLower(k) == key {
+			delete(values, k)
+		}
+	}
 }

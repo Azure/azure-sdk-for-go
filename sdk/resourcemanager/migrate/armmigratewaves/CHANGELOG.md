@@ -1,6 +1,6 @@
 # Release History
 
-## 0.1.0 (2026-12-23)
+## 0.1.0 (2026-12-24)
 ### Features Added
 
 - Package API version: Microsoft.Migrate to `2026-08-01-preview`.

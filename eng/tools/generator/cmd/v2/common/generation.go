@@ -389,7 +389,7 @@ func (t *SwaggerUpdateGenerator) AfterGenerate(generateParam *GenerateParam) (*G
 	}
 
 	log.Printf("Add changelog to file...")
-	changelogMd, err := changelog.AddChangelogToFileWithReplacement(t.ChangelogResult.ChangelogData, newVersion, t.PackagePath)
+	changelogMd, err := changelog.AddChangelogToFileWithReplacement(t.ChangelogResult.ChangelogData, newVersion, t.PackagePath, *t.SDKRepo)
 	if err != nil {
 		return nil, err
 	}
@@ -692,7 +692,7 @@ func (t *TypeSpecUpdateGenerator) AfterGenerate(generateParam *GenerateParam) (*
 	}
 
 	log.Printf("Add changelog to file...")
-	changelogMd, err := changelog.AddChangelogToFileWithReplacement(t.ChangelogResult.ChangelogData, newVersion, t.ModulePath)
+	changelogMd, err := changelog.AddChangelogToFileWithReplacement(t.ChangelogResult.ChangelogData, newVersion, t.ModulePath, *t.SDKRepo)
 	if err != nil {
 		return nil, err
 	}

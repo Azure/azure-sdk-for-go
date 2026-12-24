@@ -235,7 +235,7 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 			}
 		} else if changelogData != nil {
 			// Version was calculated - add/update changelog with generated content
-			_, err = changelog.AddChangelogToFileWithReplacement(changelogData, newVersion, packagePath)
+			_, err = changelog.AddChangelogToFileWithReplacement(changelogData, newVersion, packagePath, sdkRepo)
 			if err != nil {
 				result.Success = false
 				result.Message = fmt.Sprintf("Failed to update CHANGELOG.md: %v", err)

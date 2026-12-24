@@ -16,12 +16,43 @@ This script bumps up package versions following conventions defined at https://g
 Param (
   [Parameter(Mandatory=$True)]
   [string] $ModulePath,
-  [string] $NewVersionString
+  [string] $NewVersionString,
+  [string] $RepoId = "Azure/azure-sdk-for-go"
 )
 
 . (Join-Path $PSScriptRoot ".." common scripts common.ps1)
 
 $CHANGELOG_CURRENT_STATUS = "(Current)"
+
+function Get-ReleasePublishDate {
+  param (
+    [Parameter(Mandatory = $true)]
+    [string] $RepoId,
+    [Parameter(Mandatory = $true)]
+    [string] $ReleaseTag
+  )
+
+  $uri = "https://api.github.com/repos/$RepoId/releases/tags/$ReleaseTag"
+  $headers = @{
+    "Accept" = "application/vnd.github+json"
+  }
+  if ($env:GH_TOKEN) {
+    $headers["Authorization"] = "Bearer $($env:GH_TOKEN)"
+  }
+
+  try {
+    $release = Invoke-RestMethod -Method GET -Uri $uri -Headers $headers -MaximumRetryCount 3 -RetryIntervalSec 5
+    if ($release -and $release.published_at) {
+      return ([DateTimeOffset]$release.published_at).ToUniversalTime().ToString($CHANGELOG_DATE_FORMAT, [System.Globalization.CultureInfo]::InvariantCulture)
+    }
+    LogWarning "GitHub Release for tag '$ReleaseTag' in '$RepoId' did not include 'published_at'; falling back to current UTC date."
+  }
+  catch {
+    LogWarning "Failed to read GitHub Release 'published_at' for tag '$ReleaseTag' in '$RepoId': $($_.Exception.Message). Falling back to current UTC date."
+  }
+
+  return (Get-Date).ToUniversalTime().ToString($CHANGELOG_DATE_FORMAT, [System.Globalization.CultureInfo]::InvariantCulture)
+}
 
 function New-CurrentChangeLogEntry {
   param (
@@ -88,9 +119,10 @@ if (!$changeLogEntries) {
 }
 
 if ($incrementVersion) {
-  # Stamp the released entry's (Current) status with the actual publish date.
-  $publishDate = Get-Date -Format $CHANGELOG_DATE_FORMAT
+  # Stamp the released entry's (Current) status with the GitHub Release published_at date.
   if ($changeLogEntries.Contains($releasedVersion) -and ($changeLogEntries[$releasedVersion].ReleaseStatus -ieq $CHANGELOG_CURRENT_STATUS)) {
+    $releaseTag = "$($moduleProperties.Name)/v$releasedVersion"
+    $publishDate = Get-ReleasePublishDate -RepoId $RepoId -ReleaseTag $releaseTag
     $changeLogEntries[$releasedVersion].ReleaseStatus = "($publishDate)"
     $changeLogEntries[$releasedVersion].ReleaseTitle = "$($changeLogEntries.InitialAtxHeader)# $releasedVersion ($publishDate)"
   }

@@ -223,9 +223,12 @@ stages:
 
         steps:
           - checkout: self
+          - template: /eng/common/pipelines/templates/steps/login-to-github.yml
           - pwsh: |
               eng/scripts/Update-ModuleVersion.ps1 -ModulePath 'sdk/${{parameters.ServiceDirectory}}'
             displayName: Increment package version
+            env:
+              GH_TOKEN: $(GH_TOKEN)
           - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
             parameters:
               PRBranchName: increment-package-version-${{ parameters.ServiceDirectory }}-$(Build.BuildId)

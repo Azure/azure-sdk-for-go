@@ -5,6 +5,7 @@ package changelog
 
 import (
 	"archive/zip"
+	"encoding/json"
 	"fmt"
 	"io"
 	"log"
@@ -14,6 +15,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/repo"
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/utils"
@@ -442,6 +444,8 @@ const (
 
 var changelogHeaderRegex = regexp.MustCompile(`^##\s+(\S+)\s+\(([^)]+)\)\s*$`)
 
+var fetchGitHubReleaseDate = fetchGitHubReleaseDateFromAPI
+
 func parseChangelogHeader(line string) (ver, status string, ok bool) {
 	matches := changelogHeaderRegex.FindStringSubmatch(strings.TrimSpace(line))
 	if len(matches) != 3 {
@@ -450,13 +454,120 @@ func parseChangelogHeader(line string) (ver, status string, ok bool) {
 	return matches[1], matches[2], true
 }
 
-func isCurrentChangelogEntry(line string) bool {
-	_, status, ok := parseChangelogHeader(line)
-	return ok && strings.EqualFold(status, CurrentReleaseStatus)
+func parseCurrentChangelogEntry(line string) (string, bool) {
+	ver, status, ok := parseChangelogHeader(line)
+	if !ok || !strings.EqualFold(status, CurrentReleaseStatus) {
+		return "", false
+	}
+	return ver, true
 }
 
-// AddChangelogToFileWithReplacement writes the generated changelog as the (Current) entry, replacing an existing (Current) entry if one exists.
-func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Version, modulePath string) (string, error) {
+func isCurrentChangelogEntry(line string) bool {
+	_, ok := parseCurrentChangelogEntry(line)
+	return ok
+}
+
+func fetchGitHubReleaseDateFromAPI(tagName string) (string, error) {
+	url := fmt.Sprintf("https://api.github.com/repos/Azure/azure-sdk-for-go/releases/tags/%s", tagName)
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return "", err
+	}
+	req.Header.Set("Accept", "application/vnd.github+json")
+	if token := os.Getenv("GH_TOKEN"); token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	} else if token := os.Getenv("GITHUB_TOKEN"); token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
+
+	client := &http.Client{Timeout: 10 * time.Second}
+	resp, err := client.Do(req)
+	if err != nil {
+		return "", err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("GitHub release API returned HTTP %d for tag %s", resp.StatusCode, tagName)
+	}
+
+	var release struct {
+		PublishedAt string `json:"published_at"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&release); err != nil {
+		return "", err
+	}
+	if release.PublishedAt == "" {
+		return "", fmt.Errorf("empty published_at for tag %s", tagName)
+	}
+	publishedAt, err := time.Parse(time.RFC3339, release.PublishedAt)
+	if err != nil {
+		return "", err
+	}
+	return publishedAt.UTC().Format("2006-01-02"), nil
+}
+
+func getLocalTagDate(repoRoot string, hash plumbing.Hash) (string, error) {
+	r, err := git.PlainOpenWithOptions(repoRoot, &git.PlainOpenOptions{
+		DetectDotGit: true,
+	})
+	if err != nil {
+		return "", err
+	}
+	if tagObj, err := r.TagObject(hash); err == nil {
+		return tagObj.Tagger.When.UTC().Format("2006-01-02"), nil
+	}
+	commitObj, err := r.CommitObject(hash)
+	if err != nil {
+		return "", err
+	}
+	return commitObj.Committer.When.UTC().Format("2006-01-02"), nil
+}
+
+func resolvePublishedTagDate(modulePath, ver string, sdkRepo repo.SDKRepository) (string, bool, error) {
+	if sdkRepo == nil {
+		return "", false, nil
+	}
+	moduleRelativePath, err := utils.GetRelativePath(modulePath, sdkRepo)
+	if err != nil {
+		return "", false, err
+	}
+	tagName := fmt.Sprintf("%s/v%s", moduleRelativePath, ver)
+	tagRefName := "refs/tags/" + tagName
+
+	tags, err := sdkRepo.Tags()
+	if err != nil {
+		return "", false, fmt.Errorf("failed to get tags: %v", err)
+	}
+	var matchedHash plumbing.Hash
+	found := false
+	err = tags.ForEach(func(ref *plumbing.Reference) error {
+		if ref.Name().String() == tagRefName {
+			matchedHash = ref.Hash()
+			found = true
+		}
+		return nil
+	})
+	if err != nil {
+		return "", false, fmt.Errorf("failed to inspect tags: %v", err)
+	}
+	if !found {
+		return "", false, nil
+	}
+
+	if date, err := fetchGitHubReleaseDate(tagName); err == nil && date != "" {
+		return date, true, nil
+	}
+	if date, err := getLocalTagDate(sdkRepo.Root(), matchedHash); err == nil && date != "" {
+		return date, true, nil
+	}
+	return time.Now().UTC().Format("2006-01-02"), true, nil
+}
+
+// AddChangelogToFileWithReplacement writes the generated changelog as the (Current) entry.
+// If an existing (Current) entry already has a release tag (e.g. while a post-release PR is pending),
+// that entry is preserved and stamped with its release date rather than deleted.
+func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Version, modulePath string, sdkRepo repo.SDKRepository) (string, error) {
 	path := filepath.Join(modulePath, utils.ChangelogFileName)
 	b, err := os.ReadFile(path)
 	if err != nil {
@@ -494,13 +605,23 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 	for ; i < len(lines); i++ {
 		line := lines[i]
 
-		// Replace an existing (Current) entry; preserve all dated historical entries.
-		if isCurrentChangelogEntry(line) {
+		// Handle an existing (Current) entry: preserve and date it if already tagged,
+		// otherwise replace it.
+		if ver, ok := parseCurrentChangelogEntry(line); ok {
+			publishDate, tagged, err := resolvePublishedTagDate(modulePath, ver, sdkRepo)
+			if err != nil {
+				return "", err
+			}
+			if tagged && ver != versionString {
+				skipLines = false
+				newLines = append(newLines, fmt.Sprintf("## %s (%s)", ver, publishDate))
+				continue
+			}
 			skipLines = true
 			continue
 		}
 
-		// If we're skipping lines (inside the (Current) entry being replaced)
+		// If we're skipping lines (inside an unreleased (Current) entry being replaced)
 		if skipLines {
 			// Stop skipping when we hit the next version header
 			if strings.HasPrefix(strings.TrimSpace(line), "## ") {

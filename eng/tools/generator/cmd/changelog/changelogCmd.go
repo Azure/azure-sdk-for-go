@@ -253,7 +253,7 @@ func handleExistingPackage(modulePath string, sdkRepo repo.SDKRepository, result
 	result.Version = newVersion.String()
 
 	// Update changelog file
-	changes, err := changelog.AddChangelogToFileWithReplacement(changelogResult.ChangelogData, newVersion, modulePath)
+	changes, err := changelog.AddChangelogToFileWithReplacement(changelogResult.ChangelogData, newVersion, modulePath, sdkRepo)
 	if err != nil {
 		return fmt.Errorf("failed to update changelog file: %v", err)
 	}

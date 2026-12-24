@@ -9,12 +9,14 @@ import (
 	"path/filepath"
 	"sort"
 	"testing"
+	"time"
 
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/repo"
 	"github.com/Azure/azure-sdk-for-go/eng/tools/internal/exports"
 	internalutils "github.com/Azure/azure-sdk-for-go/eng/tools/internal/utils"
 	"github.com/Masterminds/semver"
 	"github.com/go-git/go-git/v6"
+	"github.com/go-git/go-git/v6/plumbing/object"
 	"github.com/stretchr/testify/require"
 )
 
@@ -424,10 +426,13 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 	}
 
 	testCases := []struct {
-		name            string
-		initialContent  string
-		version         string
-		expectedContent string
+		name              string
+		initialContent    string
+		version           string
+		taggedVersion     string
+		tagCommitTime     time.Time
+		githubReleaseDate string
+		expectedContent   string
 	}{
 		{
 			name: "replaces existing Current entry with different version",
@@ -523,18 +528,139 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 - Initial beta
 `,
 		},
+		{
+			name: "preserves and dates published Current entry when post-release PR is pending (GitHub Release date)",
+			initialContent: `# Release History
+
+## 1.2.0 (Current)
+
+### Features Added
+
+- Published feature in 1.2.0
+
+## 1.1.0 (2026-11-01)
+
+### Features Added
+
+- Earlier release
+`,
+			version:           "1.3.0",
+			taggedVersion:     "1.2.0",
+			tagCommitTime:     time.Date(2026, 12, 8, 12, 0, 0, 0, time.UTC),
+			githubReleaseDate: "2026-12-09",
+			expectedContent: `# Release History
+
+## 1.3.0 (Current)
+### Features Added
+
+- Package API version: Compute to ` + "`2026-03-01`" + `.
+
+
+## 1.2.0 (2026-12-09)
+
+### Features Added
+
+- Published feature in 1.2.0
+
+## 1.1.0 (2026-11-01)
+
+### Features Added
+
+- Earlier release
+`,
+		},
+		{
+			name: "preserves and dates published Current entry using local tag date fallback",
+			initialContent: `# Release History
+
+## 1.2.0 (Current)
+
+### Features Added
+
+- Published feature in 1.2.0
+
+## 1.1.0 (2026-11-01)
+
+### Features Added
+
+- Earlier release
+`,
+			version:       "1.3.0",
+			taggedVersion: "1.2.0",
+			tagCommitTime: time.Date(2026, 12, 9, 15, 30, 0, 0, time.UTC),
+			expectedContent: `# Release History
+
+## 1.3.0 (Current)
+### Features Added
+
+- Package API version: Compute to ` + "`2026-03-01`" + `.
+
+
+## 1.2.0 (2026-12-09)
+
+### Features Added
+
+- Published feature in 1.2.0
+
+## 1.1.0 (2026-11-01)
+
+### Features Added
+
+- Earlier release
+`,
+		},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			tempDir := t.TempDir()
-			changelogPath := filepath.Join(tempDir, "CHANGELOG.md")
+			origFetch := fetchGitHubReleaseDate
+			t.Cleanup(func() { fetchGitHubReleaseDate = origFetch })
+			fetchGitHubReleaseDate = func(tagName string) (string, error) {
+				if tc.githubReleaseDate != "" {
+					return tc.githubReleaseDate, nil
+				}
+				return "", os.ErrNotExist
+			}
+
+			rootDir := t.TempDir()
+			gitRepo, err := git.PlainInit(rootDir, false)
+			require.NoError(t, err)
+
+			modulePath := filepath.Join(rootDir, "sdk", "resourcemanager", "foo", "armfoo")
+			require.NoError(t, os.MkdirAll(modulePath, 0755))
+
+			changelogPath := filepath.Join(modulePath, "CHANGELOG.md")
 			require.NoError(t, os.WriteFile(changelogPath, []byte(tc.initialContent), 0644))
+
+			if tc.taggedVersion != "" {
+				wt, err := gitRepo.Worktree()
+				require.NoError(t, err)
+				_, err = wt.Add(filepath.ToSlash(filepath.Join("sdk", "resourcemanager", "foo", "armfoo", "CHANGELOG.md")))
+				require.NoError(t, err)
+				commitHash, err := wt.Commit("release "+tc.taggedVersion, &git.CommitOptions{
+					Author: &object.Signature{
+						Name:  "Test",
+						Email: "test@example.com",
+						When:  tc.tagCommitTime,
+					},
+					Committer: &object.Signature{
+						Name:  "Test",
+						Email: "test@example.com",
+						When:  tc.tagCommitTime,
+					},
+				})
+				require.NoError(t, err)
+				_, err = gitRepo.CreateTag("sdk/resourcemanager/foo/armfoo/v"+tc.taggedVersion, commitHash, nil)
+				require.NoError(t, err)
+			}
+
+			sdkRepo, err := repo.OpenSDKRepository(rootDir)
+			require.NoError(t, err)
 
 			ver, err := semver.NewVersion(tc.version)
 			require.NoError(t, err)
 
-			_, err = AddChangelogToFileWithReplacement(cl, ver, tempDir)
+			_, err = AddChangelogToFileWithReplacement(cl, ver, modulePath, sdkRepo)
 			require.NoError(t, err)
 
 			actual, err := os.ReadFile(changelogPath)

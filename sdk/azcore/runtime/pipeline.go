@@ -4,11 +4,14 @@
 package runtime
 
 import (
+	"net/http"
+
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/sanitizer"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
-	azt "github.com/Azure/azure-sdk-for-go/sdk/internal/transport"
 )
+
+var defaultHTTPClient = &http.Client{Transport: NewTokenBindingTransport(nil)}
 
 // PipelineOptions contains Pipeline options for SDK developers
 type PipelineOptions struct {
@@ -91,7 +94,7 @@ func NewPipeline(module, version string, plOpts PipelineOptions, options *policy
 	policies = append(policies, exported.PolicyFunc(bodyDownloadPolicy))
 	transport := cp.Transport
 	if transport == nil {
-		transport = azt.DefaultHTTPClient
+		transport = defaultHTTPClient
 	}
 	return exported.NewPipeline(sanitizer, transport, policies...)
 }

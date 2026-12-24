@@ -106,7 +106,8 @@ steps:
             -DefaultBranch '$(DefaultBranch)' `
             -ConfigFileDir '$(Build.ArtifactStagingDirectory)/PackageInfo' `
             -BuildId $(Build.BuildId) `
-            -RepoName '$(Build.Repository.Name)'
+            -RepoName '$(Build.Repository.Name)' `
+            -DeferApprovalToRelease $true
         pwsh: true
         workingDirectory: $(Pipeline.Workspace)
       displayName: Create API review for Go

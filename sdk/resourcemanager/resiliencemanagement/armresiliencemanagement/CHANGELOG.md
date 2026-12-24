@@ -1,5 +1,35 @@
 # Release History
 
+## 2.0.0-beta.1 (2026-12-24)
+### Breaking Changes
+
+- `BackupTypeLog`, `BackupTypeStreaming` from enum `BackupType` has been removed
+
+### Features Added
+
+- Package API version: Microsoft.AzureResilienceManagement to `2026-12-31-preview`.
+- New value `BackupTypeFullDifferential`, `BackupTypeFullDifferentialAndLog`, `BackupTypeSnapshotAndLog` added to enum type `BackupType`
+- New value `RecoveryResourceInclusionEligibilityUnsupported` added to enum type `RecoveryResourceInclusionEligibility`
+- New value `ResourceInclusionDisabledReasonNotRecoverableInTargetLocations` added to enum type `ResourceInclusionDisabledReason`
+- New value `ResourceProtectionSolutionTypeAzureBackupDataProtection`, `ResourceProtectionSolutionTypeAzureBackupRecoveryServices` added to enum type `ResourceProtectionSolutionType`
+- New enum type `RestoreFilterType` with values `RestoreFilterTypeExclude`, `RestoreFilterTypeInclude`
+- New function `*RecoveryPlanActionsClient.BeginFetchRecoveryPoints(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions) (*runtime.Poller[RecoveryPlanActionsClientFetchRecoveryPointsResponse], error)`
+- New function `*RecoveryPlanActionsClient.BeginRestore(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginRestoreOptions) (*runtime.Poller[RecoveryPlanActionsClientRestoreResponse], error)`
+- New function `*RecoveryPlanActionsClient.BeginValidateForRestore(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginValidateForRestoreOptions) (*runtime.Poller[RecoveryPlanActionsClientValidateForRestoreResponse], error)`
+- New struct `CyberRecoveryRestoreReadinessStatus`
+- New struct `FetchRecoveryPointsRequest`
+- New struct `JobAdditionalDetail`
+- New struct `RecoveryGroupsInput`
+- New struct `RecoveryPlanRestoreContent`
+- New struct `RecoveryResourcePolicySet`
+- New struct `RecoveryResourcesInput`
+- New struct `RestoreResourceFilter`
+- New field `LatestRestoreReadinessStatus` in struct `CyberResiliencyPlanProperties`
+- New field `AdditionalErrorDetails` in struct `JobErrorInfo`
+- New field `AdditionalDetails` in struct `JobExtendedInfo`
+- New field `RecoveryGroupID` in struct `RecoveryJobResourceProperties`
+
+
 ## 1.1.0-beta.1 (2026-11-11)
 ### Features Added
 

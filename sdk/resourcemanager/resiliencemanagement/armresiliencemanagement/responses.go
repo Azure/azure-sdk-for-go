@@ -308,6 +308,11 @@ type RecoveryPlanActionsClientFailoverResponse struct {
 	RecoveryPlanActionBaseResponse
 }
 
+// RecoveryPlanActionsClientFetchRecoveryPointsResponse contains the response from method RecoveryPlanActionsClient.BeginFetchRecoveryPoints.
+type RecoveryPlanActionsClientFetchRecoveryPointsResponse struct {
+	// placeholder for future response values
+}
+
 // RecoveryPlanActionsClientFinalizeResponse contains the response from method RecoveryPlanActionsClient.BeginFinalize.
 type RecoveryPlanActionsClientFinalizeResponse struct {
 	// Azure operation completed successfully.
@@ -318,6 +323,11 @@ type RecoveryPlanActionsClientFinalizeResponse struct {
 type RecoveryPlanActionsClientReprotectResponse struct {
 	// Recovery Orchestration Plan post action response.
 	RecoveryPlanActionBaseResponse
+}
+
+// RecoveryPlanActionsClientRestoreResponse contains the response from method RecoveryPlanActionsClient.BeginRestore.
+type RecoveryPlanActionsClientRestoreResponse struct {
+	// placeholder for future response values
 }
 
 // RecoveryPlanActionsClientTestFailoverCleanupResponse contains the response from method RecoveryPlanActionsClient.BeginTestFailoverCleanup.
@@ -360,6 +370,11 @@ type RecoveryPlanActionsClientValidateForOperationResponse struct {
 type RecoveryPlanActionsClientValidateForReprotectResponse struct {
 	// ValidateForRecoveryOperation post action response.
 	ValidateForRecoveryOperationBaseResponse
+}
+
+// RecoveryPlanActionsClientValidateForRestoreResponse contains the response from method RecoveryPlanActionsClient.BeginValidateForRestore.
+type RecoveryPlanActionsClientValidateForRestoreResponse struct {
+	// placeholder for future response values
 }
 
 // RecoveryPlanActionsClientValidateForTestFailoverCleanupResponse contains the response from method RecoveryPlanActionsClient.BeginValidateForTestFailoverCleanup.

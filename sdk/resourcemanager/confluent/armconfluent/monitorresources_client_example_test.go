@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-21-preview/MonitorResources_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorResources_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleMonitorResourcesClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -84,7 +84,7 @@ func ExampleMonitorResourcesClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-21-preview/MonitorResources_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorResources_Delete_MaximumSet_Gen.json
 func ExampleMonitorResourcesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -105,7 +105,7 @@ func ExampleMonitorResourcesClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-21-preview/MonitorResources_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorResources_Update_MaximumSet_Gen.json
 func ExampleMonitorResourcesClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -161,7 +161,7 @@ func ExampleMonitorResourcesClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-21-preview/MonitorResources_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorResources_Get_MaximumSet_Gen.json
 func ExampleMonitorResourcesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -209,7 +209,7 @@ func ExampleMonitorResourcesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-21-preview/MonitorResources_ListByOrganization_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorResources_ListByOrganization_MaximumSet_Gen.json
 func ExampleMonitorResourcesClient_NewListByOrganizationPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -261,7 +261,7 @@ func ExampleMonitorResourcesClient_NewListByOrganizationPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/DC34558A-05D3-4370-AED8-75E60B381F94/resourceGroups/rgconfluent/providers/Microsoft.Confluent/organizations/myOrganization/monitors?api-version=2026-10-21-preview&$skipToken=token123"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/DC34558A-05D3-4370-AED8-75E60B381F94/resourceGroups/rgconfluent/providers/Microsoft.Confluent/organizations/myOrganization/monitors?api-version=2026-12-10-preview&$skipToken=token123"),
 		// 	},
 		// }
 	}

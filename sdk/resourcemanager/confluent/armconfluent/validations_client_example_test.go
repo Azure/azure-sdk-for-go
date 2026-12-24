@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-21-preview/Validations_ValidateOrganization_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/Validations_ValidateOrganization_MaximumSet_Gen.json
 func ExampleValidationsClient_ValidateOrganization() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -78,6 +78,7 @@ func ExampleValidationsClient_ValidateOrganization() {
 	// 					to.Ptr("nrbzkbcpvsakewlgubfmej"),
 	// 				},
 	// 				Status: to.Ptr(armconfluent.SaaSOfferStatusStarted),
+	// 				SaaSResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.SaaS/resources/mySaaSResource"),
 	// 			},
 	// 			UserDetail: &armconfluent.UserDetail{
 	// 				FirstName: to.Ptr("gqxqhtniapwvnsliaifhvmbtvvrciebktpeadanapfcqzflomz"),
@@ -108,7 +109,7 @@ func ExampleValidationsClient_ValidateOrganization() {
 	// }
 }
 
-// Generated from example definition: 2026-10-21-preview/Validations_ValidateOrganizationV2_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/Validations_ValidateOrganizationV2_MaximumSet_Gen.json
 func ExampleValidationsClient_ValidateOrganizationV2() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

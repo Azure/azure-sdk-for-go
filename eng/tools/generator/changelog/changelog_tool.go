@@ -454,19 +454,6 @@ func parseChangelogHeader(line string) (ver, status string, ok bool) {
 	return matches[1], matches[2], true
 }
 
-func parseCurrentChangelogEntry(line string) (string, bool) {
-	ver, status, ok := parseChangelogHeader(line)
-	if !ok || !strings.EqualFold(status, CurrentReleaseStatus) {
-		return "", false
-	}
-	return ver, true
-}
-
-func isCurrentChangelogEntry(line string) bool {
-	_, ok := parseCurrentChangelogEntry(line)
-	return ok
-}
-
 func fetchGitHubReleaseDateFromAPI(tagName string) (string, error) {
 	url := fmt.Sprintf("https://api.github.com/repos/Azure/azure-sdk-for-go/releases/tags/%s", tagName)
 	req, err := http.NewRequest(http.MethodGet, url, nil)
@@ -617,7 +604,10 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 				if err != nil {
 					return "", err
 				}
-				if tagged && ver != versionString {
+				if tagged {
+					if ver == versionString {
+						return "", fmt.Errorf("version %s is already tagged in changelog", versionString)
+					}
 					skipLines = false
 					newLines = append(newLines, fmt.Sprintf("## %s (%s)", ver, publishDate))
 					continue
@@ -631,10 +621,11 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 				if err != nil {
 					return "", err
 				}
-				if !tagged {
-					skipLines = true
-					continue
+				if tagged {
+					return "", fmt.Errorf("version %s is already tagged in changelog", versionString)
 				}
+				skipLines = true
+				continue
 			}
 		}
 
@@ -662,10 +653,14 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 	return additionalChangelog, nil
 }
 
-// UpdateLatestChangelogVersion updates the version of the (Current) changelog entry,
-// keeping its content. If the changelog has only dated historical entries and no (Current)
-// entry, it prepends a new (Current) entry without modifying historical entries.
-func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version) error {
+// UpdateLatestChangelogVersion updates the latest changelog entry to newVersion with (Current) status.
+// It checks whether the latest entry's version has a release tag in sdkRepo:
+//   - If not tagged, the latest entry's header is updated in-place to "## <newVersion> (Current)".
+//   - If tagged, the published entry is preserved (and stamped with its release date if still marked
+//     "(Current)") and a new "## <newVersion> (Current)" entry is prepended above it.
+//
+// In both cases, it returns an error if newVersion already exists in another (or tagged) changelog entry.
+func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version, sdkRepo repo.SDKRepository) error {
 	changelogPath := filepath.Join(modulePath, utils.ChangelogFileName)
 	b, err := os.ReadFile(changelogPath)
 	if err != nil {
@@ -673,19 +668,30 @@ func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version)
 	}
 
 	lines := strings.Split(string(b), "\n")
-	newHeader := fmt.Sprintf("## %s (%s)", newVersion.String(), CurrentReleaseStatus)
+	newVersionStr := newVersion.String()
+	newHeader := fmt.Sprintf("## %s (%s)", newVersionStr, CurrentReleaseStatus)
 
 	firstVersionIdx := -1
+	var latestVer, latestStatus string
+	existingVersions := make(map[string]int)
+
 	for i, line := range lines {
-		if isCurrentChangelogEntry(line) {
-			lines[i] = newHeader
-			if err = os.WriteFile(changelogPath, []byte(strings.Join(lines, "\n")), 0644); err != nil {
-				return fmt.Errorf("failed to write changelog: %v", err)
+		if ver, status, ok := parseChangelogHeader(line); ok {
+			if firstVersionIdx == -1 {
+				firstVersionIdx = i
+				latestVer = ver
+				latestStatus = status
 			}
-			return nil
-		}
-		if firstVersionIdx == -1 && strings.HasPrefix(strings.TrimSpace(line), "## ") {
+			if _, exists := existingVersions[ver]; !exists {
+				existingVersions[ver] = i
+			}
+		} else if firstVersionIdx == -1 && strings.HasPrefix(strings.TrimSpace(line), "## ") {
 			firstVersionIdx = i
+			fields := strings.Fields(strings.TrimPrefix(strings.TrimSpace(line), "## "))
+			if len(fields) > 0 {
+				latestVer = fields[0]
+				existingVersions[latestVer] = i
+			}
 		}
 	}
 
@@ -693,12 +699,41 @@ func UpdateLatestChangelogVersion(modulePath string, newVersion *semver.Version)
 		return fmt.Errorf("no version entry found in changelog")
 	}
 
-	updatedLines := make([]string, 0, len(lines)+2)
-	updatedLines = append(updatedLines, lines[:firstVersionIdx]...)
-	updatedLines = append(updatedLines, newHeader, "")
-	updatedLines = append(updatedLines, lines[firstVersionIdx:]...)
+	_, _, latestTagged, err := findLocalTag(modulePath, latestVer, sdkRepo)
+	if err != nil {
+		return err
+	}
 
-	if err = os.WriteFile(changelogPath, []byte(strings.Join(updatedLines, "\n")), 0644); err != nil {
+	if latestTagged {
+		if _, exists := existingVersions[newVersionStr]; exists {
+			return fmt.Errorf("version %s already exists in changelog", newVersionStr)
+		}
+
+		if strings.EqualFold(latestStatus, CurrentReleaseStatus) {
+			publishDate, _, err := resolvePublishedTagDate(modulePath, latestVer, sdkRepo)
+			if err != nil {
+				return err
+			}
+			lines[firstVersionIdx] = fmt.Sprintf("## %s (%s)", latestVer, publishDate)
+		}
+
+		updatedLines := make([]string, 0, len(lines)+2)
+		updatedLines = append(updatedLines, lines[:firstVersionIdx]...)
+		updatedLines = append(updatedLines, newHeader, "")
+		updatedLines = append(updatedLines, lines[firstVersionIdx:]...)
+
+		if err = os.WriteFile(changelogPath, []byte(strings.Join(updatedLines, "\n")), 0644); err != nil {
+			return fmt.Errorf("failed to write changelog: %v", err)
+		}
+		return nil
+	}
+
+	if idx, exists := existingVersions[newVersionStr]; exists && idx != firstVersionIdx {
+		return fmt.Errorf("version %s already exists in changelog", newVersionStr)
+	}
+
+	lines[firstVersionIdx] = newHeader
+	if err = os.WriteFile(changelogPath, []byte(strings.Join(lines, "\n")), 0644); err != nil {
 		return fmt.Errorf("failed to write changelog: %v", err)
 	}
 

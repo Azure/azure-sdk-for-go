@@ -220,22 +220,18 @@ func TestSemverSortOrder(t *testing.T) {
 }
 
 func TestUpdateLatestChangelogVersion(t *testing.T) {
-	// Create a temporary directory for testing
-	tempDir, err := os.MkdirTemp("", "test-update-changelog")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer os.RemoveAll(tempDir)
-
 	testCases := []struct {
-		name            string
-		initialContent  string
-		newVersion      string
-		expectedContent string
-		expectError     bool
+		name              string
+		initialContent    string
+		newVersion        string
+		taggedVersion     string
+		tagCommitTime     time.Time
+		githubReleaseDate string
+		expectedContent   string
+		expectError       bool
 	}{
 		{
-			name: "Update Current version",
+			name: "Update untagged Current version",
 			initialContent: `# Release History
 
 ## 1.0.0-beta.1 (Current)
@@ -270,31 +266,31 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 			expectError: false,
 		},
 		{
-			name: "Update with same version keeps Current",
+			name: "Update untagged dated entry in-place to Current with same version",
 			initialContent: `# Release History
 
-## 0.5.0 (Current)
+## 1.2.0 (2026-12-20)
 
 ### Bugs Fixed
 
 - Fixed bug A
 
-## 0.4.0 (2025-12-01)
+## 1.1.0 (2025-12-01)
 
 ### Features Added
 
 - Feature B
 `,
-			newVersion: "0.5.0",
+			newVersion: "1.2.0",
 			expectedContent: `# Release History
 
-## 0.5.0 (Current)
+## 1.2.0 (Current)
 
 ### Bugs Fixed
 
 - Fixed bug A
 
-## 0.4.0 (2025-12-01)
+## 1.1.0 (2025-12-01)
 
 ### Features Added
 
@@ -303,7 +299,7 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 			expectError: false,
 		},
 		{
-			name: "Prepends Current entry when only dated historical entries exist",
+			name: "Prepends new Current entry when latest version is tagged",
 			initialContent: `# Release History
 
 ## 1.2.0 (2026-12-09)
@@ -312,7 +308,9 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 
 - Previous feature
 `,
-			newVersion: "1.3.0",
+			newVersion:    "1.3.0",
+			taggedVersion: "1.2.0",
+			tagCommitTime: time.Date(2026, 12, 9, 12, 0, 0, 0, time.UTC),
 			expectedContent: `# Release History
 
 ## 1.3.0 (Current)
@@ -324,6 +322,66 @@ func TestUpdateLatestChangelogVersion(t *testing.T) {
 - Previous feature
 `,
 			expectError: false,
+		},
+		{
+			name: "Dates tagged Current entry and prepends new Current entry",
+			initialContent: `# Release History
+
+## 1.2.0 (Current)
+
+### Features Added
+
+- Published feature
+`,
+			newVersion:        "1.3.0",
+			taggedVersion:     "1.2.0",
+			tagCommitTime:     time.Date(2026, 12, 8, 12, 0, 0, 0, time.UTC),
+			githubReleaseDate: "2026-12-09",
+			expectedContent: `# Release History
+
+## 1.3.0 (Current)
+
+## 1.2.0 (2026-12-09)
+
+### Features Added
+
+- Published feature
+`,
+			expectError: false,
+		},
+		{
+			name: "Rejects duplicate version already present in tagged history",
+			initialContent: `# Release History
+
+## 1.2.0 (2026-12-09)
+
+### Features Added
+
+- Previous feature
+`,
+			newVersion:    "1.2.0",
+			taggedVersion: "1.2.0",
+			tagCommitTime: time.Date(2026, 12, 9, 12, 0, 0, 0, time.UTC),
+			expectError:   true,
+		},
+		{
+			name: "Rejects version duplicating an older historical entry",
+			initialContent: `# Release History
+
+## 1.3.0 (Current)
+
+### Features Added
+
+- New feature
+
+## 1.2.0 (2026-12-09)
+
+### Features Added
+
+- Previous feature
+`,
+			newVersion:  "1.2.0",
+			expectError: true,
 		},
 		{
 			name: "No version entry",
@@ -338,31 +396,62 @@ No versions yet.
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			// Create a temporary file with the initial content
-			changelogPath := filepath.Join(tempDir, "CHANGELOG.md")
-			err := os.WriteFile(changelogPath, []byte(tc.initialContent), 0644)
-			if err != nil {
-				t.Fatal(err)
+			origFetch := fetchGitHubReleaseDate
+			t.Cleanup(func() { fetchGitHubReleaseDate = origFetch })
+			fetchGitHubReleaseDate = func(tagName string) (string, error) {
+				if tc.githubReleaseDate != "" {
+					return tc.githubReleaseDate, nil
+				}
+				return "", os.ErrNotExist
 			}
 
-			// Call the function
+			rootDir := t.TempDir()
+			gitRepo, err := git.PlainInit(rootDir, false)
+			require.NoError(t, err)
+
+			modulePath := filepath.Join(rootDir, "sdk", "resourcemanager", "foo", "armfoo")
+			require.NoError(t, os.MkdirAll(modulePath, 0755))
+
+			changelogPath := filepath.Join(modulePath, "CHANGELOG.md")
+			require.NoError(t, os.WriteFile(changelogPath, []byte(tc.initialContent), 0644))
+
+			if tc.taggedVersion != "" {
+				wt, err := gitRepo.Worktree()
+				require.NoError(t, err)
+				_, err = wt.Add(filepath.ToSlash(filepath.Join("sdk", "resourcemanager", "foo", "armfoo", "CHANGELOG.md")))
+				require.NoError(t, err)
+				commitHash, err := wt.Commit("release "+tc.taggedVersion, &git.CommitOptions{
+					Author: &object.Signature{
+						Name:  "Test",
+						Email: "test@example.com",
+						When:  tc.tagCommitTime,
+					},
+					Committer: &object.Signature{
+						Name:  "Test",
+						Email: "test@example.com",
+						When:  tc.tagCommitTime,
+					},
+				})
+				require.NoError(t, err)
+				_, err = gitRepo.CreateTag("sdk/resourcemanager/foo/armfoo/v"+tc.taggedVersion, commitHash, nil)
+				require.NoError(t, err)
+			}
+
+			sdkRepo, err := repo.OpenSDKRepository(rootDir)
+			require.NoError(t, err)
+
 			version, err := semver.NewVersion(tc.newVersion)
-			if err != nil {
-				t.Fatal(err)
-			}
+			require.NoError(t, err)
 
-			err = UpdateLatestChangelogVersion(tempDir, version)
+			err = UpdateLatestChangelogVersion(modulePath, version, sdkRepo)
 
 			if tc.expectError {
 				require.Error(t, err)
 			} else {
 				require.NoError(t, err)
 
-				// Read the updated content
 				updatedContent, err := os.ReadFile(changelogPath)
-				if err != nil {
-					t.Fatal(err)
-				}
+				require.NoError(t, err)
 
 				require.Equal(t, tc.expectedContent, string(updatedContent))
 			}
@@ -433,6 +522,7 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 		tagCommitTime     time.Time
 		githubReleaseDate string
 		expectedContent   string
+		expectError       bool
 	}{
 		{
 			name: "replaces existing Current entry with different version",
@@ -641,6 +731,21 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 - Earlier release
 `,
 		},
+		{
+			name: "rejects reusing an already-tagged version",
+			initialContent: `# Release History
+
+## 1.2.0 (2026-12-09)
+
+### Features Added
+
+- Published feature in 1.2.0
+`,
+			version:       "1.2.0",
+			taggedVersion: "1.2.0",
+			tagCommitTime: time.Date(2026, 12, 9, 15, 30, 0, 0, time.UTC),
+			expectError:   true,
+		},
 	}
 
 	for _, tc := range testCases {
@@ -693,6 +798,10 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 			require.NoError(t, err)
 
 			_, err = AddChangelogToFileWithReplacement(cl, ver, modulePath, sdkRepo)
+			if tc.expectError {
+				require.Error(t, err)
+				return
+			}
 			require.NoError(t, err)
 
 			actual, err := os.ReadFile(changelogPath)

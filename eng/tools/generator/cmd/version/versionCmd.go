@@ -227,8 +227,14 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 		}
 
 		if sdkVersion != "" {
-			// Version was specified - just update the version in the latest changelog entry
-			if err := changelog.UpdateLatestChangelogVersion(packagePath, newVersion); err != nil {
+			// Ensure remote release tags are available locally when checking if the latest entry is already tagged.
+			if moduleRelativePath, relErr := utils.GetRelativePath(packagePath, sdkRepo); relErr == nil {
+				if _, tagErr := changelog.GetAllVersionTags(moduleRelativePath, sdkRepo); tagErr != nil && verbose {
+					log.Printf("Warning: failed to fetch remote tags, falling back to local tags: %v", tagErr)
+				}
+			}
+			// Version was specified - update or prepend the (Current) changelog entry based on tag status
+			if err := changelog.UpdateLatestChangelogVersion(packagePath, newVersion, sdkRepo); err != nil {
 				result.Success = false
 				result.Message = fmt.Sprintf("Failed to update CHANGELOG.md version: %v", err)
 				return result, nil

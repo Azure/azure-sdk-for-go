@@ -12,13 +12,12 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"net/http"
 	"net/url"
 	"reflect"
 	"regexp"
 	"slices"
-	"time"
 )
 
 // IncomingQuotaTransfersServer is a fake server for instances of the armquota.IncomingQuotaTransfersClient type.
@@ -140,17 +139,10 @@ func (i *IncomingQuotaTransfersServerTransport) dispatchBeginApprove(req *http.R
 		if err != nil {
 			return nil, err
 		}
-		repeatabilityRequestIDParam := getOptional(getHeaderValue(req.Header, "Repeatability-Request-ID"))
-		repeatabilityFirstSentParam, err := parseOptional(getHeaderValue(req.Header, "Repeatability-First-Sent"), func(v string) (time.Time, error) { return time.Parse(time.RFC1123, v) })
-		if err != nil {
-			return nil, err
-		}
 		var options *armquota.IncomingQuotaTransfersClientBeginApproveOptions
-		if repeatabilityRequestIDParam != nil || repeatabilityFirstSentParam != nil || !reflect.ValueOf(body).IsZero() {
+		if !reflect.ValueOf(body).IsZero() {
 			options = &armquota.IncomingQuotaTransfersClientBeginApproveOptions{
-				RepeatabilityRequestID: repeatabilityRequestIDParam,
-				RepeatabilityFirstSent: repeatabilityFirstSentParam,
-				Body:                   &body,
+				Body: &body,
 			}
 		}
 		respr, errRespr := i.srv.BeginApprove(req.Context(), targetProviderParam, regionParam, transferIDParam, getHeaderValue(req.Header, "If-Match"), options)
@@ -314,17 +306,10 @@ func (i *IncomingQuotaTransfersServerTransport) dispatchReject(req *http.Request
 	if err != nil {
 		return nil, err
 	}
-	repeatabilityRequestIDParam := getOptional(getHeaderValue(req.Header, "Repeatability-Request-ID"))
-	repeatabilityFirstSentParam, err := parseOptional(getHeaderValue(req.Header, "Repeatability-First-Sent"), func(v string) (time.Time, error) { return time.Parse(time.RFC1123, v) })
-	if err != nil {
-		return nil, err
-	}
 	var options *armquota.IncomingQuotaTransfersClientRejectOptions
-	if repeatabilityRequestIDParam != nil || repeatabilityFirstSentParam != nil || !reflect.ValueOf(body).IsZero() {
+	if !reflect.ValueOf(body).IsZero() {
 		options = &armquota.IncomingQuotaTransfersClientRejectOptions{
-			RepeatabilityRequestID: repeatabilityRequestIDParam,
-			RepeatabilityFirstSent: repeatabilityFirstSentParam,
-			Body:                   &body,
+			Body: &body,
 		}
 	}
 	respr, errRespr := i.srv.Reject(req.Context(), targetProviderParam, regionParam, transferIDParam, getHeaderValue(req.Header, "If-Match"), options)

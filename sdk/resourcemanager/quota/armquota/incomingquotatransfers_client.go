@@ -15,12 +15,13 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 )
 
 // IncomingQuotaTransfersClient - Recipient-side incoming quota transfer operations.
 // Don't use this type directly, use NewIncomingQuotaTransfersClient() instead.
 //
-// Generated from API version 2026-09-01-preview
+// Generated from API version 2026-12-01-preview
 type IncomingQuotaTransfersClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -123,15 +124,15 @@ func (client *IncomingQuotaTransfersClient) approveCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["If-Match"] = []string{ifMatch}
-	if options != nil && options.RepeatabilityFirstSent != nil {
-		req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(*options.RepeatabilityFirstSent).String()}
-	}
-	if options != nil && options.RepeatabilityRequestID != nil {
-		req.Raw().Header["Repeatability-Request-ID"] = []string{*options.RepeatabilityRequestID}
+	req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(time.Now()).String()}
+	if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {
+		return nil, uuidErr
+	} else {
+		req.Raw().Header["Repeatability-Request-ID"] = []string{uuidV}
 	}
 	if options != nil && options.Body != nil {
 		req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -193,7 +194,7 @@ func (client *IncomingQuotaTransfersClient) getCreateRequest(ctx context.Context
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -260,7 +261,7 @@ func (client *IncomingQuotaTransfersClient) listBySubscriptionCreateRequest(ctx 
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260901Preview)
+		reqQP.Set("api-version", version20261201Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -338,7 +339,7 @@ func (client *IncomingQuotaTransfersClient) listCreateRequest(ctx context.Contex
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260901Preview)
+		reqQP.Set("api-version", version20261201Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -410,15 +411,15 @@ func (client *IncomingQuotaTransfersClient) rejectCreateRequest(ctx context.Cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["If-Match"] = []string{ifMatch}
-	if options != nil && options.RepeatabilityFirstSent != nil {
-		req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(*options.RepeatabilityFirstSent).String()}
-	}
-	if options != nil && options.RepeatabilityRequestID != nil {
-		req.Raw().Header["Repeatability-Request-ID"] = []string{*options.RepeatabilityRequestID}
+	req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(time.Now()).String()}
+	if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {
+		return nil, uuidErr
+	} else {
+		req.Raw().Header["Repeatability-Request-ID"] = []string{uuidV}
 	}
 	if options != nil && options.Body != nil {
 		req.Raw().Header["Content-Type"] = []string{"application/json"}

@@ -19,7 +19,7 @@ import (
 // GroupQuotaLocationSettingsClient contains the methods for the GroupQuotaLocationSettings group.
 // Don't use this type directly, use NewGroupQuotaLocationSettingsClient() instead.
 //
-// Generated from API version 2026-09-01-preview
+// Generated from API version 2026-12-01-preview
 type GroupQuotaLocationSettingsClient struct {
 	internal *arm.Client
 }
@@ -132,7 +132,7 @@ func (client *GroupQuotaLocationSettingsClient) createOrUpdateCreateRequest(ctx 
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -236,7 +236,7 @@ func (client *GroupQuotaLocationSettingsClient) updateCreateRequest(ctx context.
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -298,7 +298,7 @@ func (client *GroupQuotaLocationSettingsClient) getCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil

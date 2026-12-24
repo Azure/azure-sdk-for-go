@@ -7,11 +7,11 @@ package armquota_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasSubscriptions/PutGroupQuotasSubscription.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasSubscriptions/PutGroupQuotasSubscription.json
 func ExampleGroupQuotaSubscriptionsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -46,7 +46,7 @@ func ExampleGroupQuotaSubscriptionsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasSubscriptions/DeleteGroupQuotaSubscriptions.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasSubscriptions/DeleteGroupQuotaSubscriptions.json
 func ExampleGroupQuotaSubscriptionsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -67,7 +67,7 @@ func ExampleGroupQuotaSubscriptionsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasSubscriptions/PatchGroupQuotasSubscription.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasSubscriptions/PatchGroupQuotasSubscription.json
 func ExampleGroupQuotaSubscriptionsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -102,7 +102,7 @@ func ExampleGroupQuotaSubscriptionsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasSubscriptions/GetGroupQuotaSubscriptions.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasSubscriptions/GetGroupQuotaSubscriptions.json
 func ExampleGroupQuotaSubscriptionsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -133,7 +133,7 @@ func ExampleGroupQuotaSubscriptionsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasSubscriptions/ListGroupQuotaSubscriptions.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasSubscriptions/ListGroupQuotaSubscriptions.json
 func ExampleGroupQuotaSubscriptionsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

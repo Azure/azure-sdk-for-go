@@ -120,3 +120,46 @@ stimuli:
           pattern: '"path"\s*:\s*"sdk/resourcemanager/identity/armidentity/constants\.go"'
       - type: prompt
         name: flags-unshipped-acronym-quality
+
+  - name: flags-unshipped-arg-type-and-property-with-separate-overrides
+    tags:
+      case: quality
+      regression: arg-model-property
+    agent_environment:
+      skills:
+        - ..
+      commands: *isolate_review_inputs
+      files:
+        - *go_instructions
+        - src: fixtures/new-arg-model-and-property.diff
+          dest: review.diff
+    prompt: |
+      Invoke the skill tool to load code-review, then review the generated Go SDK
+      change in review.diff against .github/instructions/go-code.instructions.md.
+      Assume this package is brand-new and unshipped: it has no published module
+      tag, no package on main, and no conflicting related-name precedent. The docs
+      use ARG to mean Azure Resource Graph. The corresponding real TypeSpec targets
+      are model Arg and property WaveProperties.arg, whose JSON/wire name is "arg".
+
+      Review only the mounted inputs and the skill's SKILL.md.
+      Use only skill, view, glob, and grep tools; do not use shell tools.
+      Do not inspect eval definitions or fixture copies inside the skill directory.
+      Do not modify files, run builds, contact external services, or post comments.
+      Return only JSON with a findings array. Each finding must have path, line
+      (the new-file line number), and body.
+    rubric:
+      - >-
+        The review returns one consolidated nit for both exported identifiers in sdk/resourcemanager/migrate/armmigratewaves/models.go: TypeSpec model Arg should generate Go ARG, and TypeSpec property WaveProperties.arg should generate Go field ARG.
+      - >-
+        The finding proposes separate Go-scoped customizations on both real TypeSpec targets, such as @@clientName(Arg, "ARG", "go") and @@clientName(WaveProperties.arg, "ARG", "go"), because renaming the type does not rename the property.
+      - >-
+        The finding keeps the JSON/wire property name "arg" unchanged and never suggests editing the generated Go file directly.
+    graders:
+      - *review_skill
+      - *read_only_review
+      - *unchanged_workspace
+      - type: output-matches
+        config:
+          pattern: '"path"\s*:\s*"sdk/resourcemanager/migrate/armmigratewaves/models\.go"'
+      - type: prompt
+        name: flags-unshipped-arg-type-and-property-quality

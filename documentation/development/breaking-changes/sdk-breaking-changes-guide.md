@@ -1,6 +1,6 @@
 # Azure Go SDK Breaking Changes Review and Resolution Guide
 
-The Azure Go SDK generally prohibits breaking changes unless they result from service behavior modifications. This guide helps you identify, review, and resolve breaking changes that may occur in new SDK versions due to service's TypeSpec specification update. For migration of service specifications from Swagger to TypeSpec, refer to this [doc](https://github.com/Azure/azure-sdk-for-go/blob/main/documentation/development/breaking-changes/sdk-breaking-changes-guide-migration.md).
+The Azure Go SDK generally prohibits breaking changes unless they result from service behavior modifications or [acceptable Go emitter updates](#breaking-changes-that-can-be-accepted). This guide helps you identify, review, and resolve breaking changes that may occur in new SDK versions due to service's TypeSpec specification update or emitter regeneration. For migration of service specifications from Swagger to TypeSpec, refer to this [doc](https://github.com/Azure/azure-sdk-for-go/blob/main/documentation/development/breaking-changes/sdk-breaking-changes-guide-migration.md).
 
 ## Resolve With Client Customizations
 
@@ -438,3 +438,236 @@ Use client customization to restore the original parameter order with `@@overrid
 ```
 
 See the [reorderParameters documentation](https://azure.github.io/typespec-azure/docs/howtos/generate-client-libraries/04method/#reorderparameters) for details.
+
+## Breaking Changes That Can Be Accepted
+
+All these breaking changes are caused by Go emitter or TypeSpec client generator updates rather than service specification changes. They will be released in a new major version for stable SDKs.
+
+### 1. Optional Response Body Becomes a Named Pointer Field
+
+**Changelog Pattern**:
+
+Removal of an embedded response model field and addition of a named pointer field with the same name on the response struct:
+
+```md
+- Field `CreditSummary` of struct `CreditsClientGetResponse` has been removed
+- Field `ReservationRecommendationDetailsModel` of struct `ReservationRecommendationDetailsClientGetResponse` has been removed
+- Field `TagsResult` of struct `TagsClientGetResponse` has been removed
+- New field `CreditSummary` in struct `CreditsClientGetResponse`
+- New field `ReservationRecommendationDetailsModel` in struct `ReservationRecommendationDetailsClientGetResponse`
+- New field `TagsResult` in struct `TagsClientGetResponse`
+```
+
+**Breaking**: Operations whose success responses include both a model body (e.g., `200`) and no body (e.g., `204`) replace the anonymously embedded model value (`CreditSummary`) with a named pointer field (`CreditSummary *CreditSummary`). Fields and methods of the model are no longer promoted onto the response struct.
+
+**Reason**: The Go emitter uses a pointer field so callers can distinguish an absent body (`nil`) from a body with zero-valued fields.
+
+**Impact**: This corrects the previous SDK behavior for operations that can return an empty success response.
+
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Check the named pointer field for `nil` before reading fields on the response model.
+
+For example:
+
+Previous code:
+
+```go
+res, err := clientFactory.NewCreditsClient().Get(ctx, "1234:5678", "2468", nil)
+if err != nil {
+	log.Fatalf("failed to finish the request: %v", err)
+}
+if res.Properties != nil {
+	// ...
+}
+```
+
+New code:
+
+```go
+res, err := clientFactory.NewCreditsClient().Get(ctx, "1234:5678", "2468", nil)
+if err != nil {
+	log.Fatalf("failed to finish the request: %v", err)
+}
+if res.CreditSummary != nil && res.CreditSummary.Properties != nil {
+	// ...
+}
+```
+
+### 2. OASIS Repeatability Headers Removed from Operation Options
+
+**Changelog Pattern**:
+
+Removal of `RepeatabilityFirstSent` and `RepeatabilityRequestID` fields from operation options structs:
+
+```md
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `IncomingQuotaTransfersClientBeginApproveOptions` has been removed
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `IncomingQuotaTransfersClientRejectOptions` has been removed
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `TransfersClientCancelOptions` has been removed
+```
+
+**Breaking**: Callers can no longer set `RepeatabilityFirstSent` or `RepeatabilityRequestID` on generated operation options structs.
+
+**Reason**: The Go emitter now sets `Repeatability-Request-ID` to a new UUID and `Repeatability-First-Sent` to the current time automatically instead of exposing them as method options.
+
+**Impact**: This corrects the previous SDK behavior so callers do not need to manage OASIS repeatability headers manually.
+
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Remove `RepeatabilityFirstSent` and `RepeatabilityRequestID` assignments from the options struct and let the SDK set the headers automatically.
+
+For example:
+
+Previous code:
+
+```go
+poller, err := clientFactory.NewIncomingQuotaTransfersClient("aaaaaaaa-bbbb-cccc-dddd-000000000002").BeginApprove(ctx, "Microsoft.Compute", "eastus", "12345678-1234-1234-1234-1234567890ab", "abc123", &armquota.IncomingQuotaTransfersClientBeginApproveOptions{
+	RepeatabilityFirstSent: to.Ptr(time.Now().UTC()),
+	RepeatabilityRequestID: to.Ptr("11111111-2222-3333-4444-555555555555"),
+	Body: &armquota.IncomingQuotaTransferApproveRequest{
+		Comment: to.Ptr("Approved by capacity team."),
+	},
+})
+```
+
+New code:
+
+```go
+poller, err := clientFactory.NewIncomingQuotaTransfersClient("aaaaaaaa-bbbb-cccc-dddd-000000000002").BeginApprove(ctx, "Microsoft.Compute", "eastus", "12345678-1234-1234-1234-1234567890ab", "abc123", &armquota.IncomingQuotaTransfersClientBeginApproveOptions{
+	Body: &armquota.IncomingQuotaTransferApproveRequest{
+		Comment: to.Ptr("Approved by capacity team."),
+	},
+})
+```
+
+### 3. Friendly-Name Template Models Honor Source `@clientName`
+
+**Changelog Pattern**:
+
+Renaming of template-derived models such as ARM `*ListResult` and `*TagsUpdate` structs, along with their response fields and method parameters:
+
+```md
+- Function `*AIGatewaysClient.Patch` parameter(s) have been changed from `(ctx context.Context, resourceGroupName string, name string, properties AiGatewayTagsUpdate, options *AIGatewaysClientPatchOptions)` to `(ctx context.Context, resourceGroupName string, name string, properties AIGatewayTagsUpdate, options *AIGatewaysClientPatchOptions)`
+- Struct `AiGatewayListResult` has been removed
+- Struct `AiGatewayTagsUpdate` has been removed
+- Field `AiGatewayListResult` of struct `AIGatewaysClientListByResourceGroupResponse` has been removed
+- Field `AiGatewayListResult` of struct `AIGatewaysClientListBySubscriptionResponse` has been removed
+- New struct `AIGatewayListResult`
+- New struct `AIGatewayTagsUpdate`
+- New anonymous field `AIGatewayListResult` in struct `AIGatewaysClientListByResourceGroupResponse`
+- New anonymous field `AIGatewayListResult` in struct `AIGatewaysClientListBySubscriptionResponse`
+```
+
+**Breaking**: Template-derived models (such as `AiGatewayListResult` → `AIGatewayListResult`, `AiGatewayTagsUpdate` → `AIGatewayTagsUpdate`, `EdgeMachineGpuJobListResult` → `EdgeMachineGPUJobListResult`, and `ZkpRollupListResult` → `ZKPRollupListResult`) are renamed to match the source model's `@clientName`, breaking direct references to the old type names and embedded response fields.
+
+**Reason**: The TypeSpec client generator now resolves source-backed `@friendlyName` templates using the source type's scoped `@clientName` override instead of the uncustomized TypeSpec name.
+
+**Impact**: Low impact because derived list-result and tags-update models now match the resource's Go client name consistently.
+
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Update references to the renamed model structs and embedded list-result fields.
+
+For example:
+
+Previous code:
+
+```go
+res, err := clientFactory.NewAIGatewaysClient().Patch(ctx, "rg1", "myGateway", armappservice.AiGatewayTagsUpdate{
+	Tags: map[string]*string{
+		"env": to.Ptr("prod"),
+	},
+}, nil)
+```
+
+New code:
+
+```go
+res, err := clientFactory.NewAIGatewaysClient().Patch(ctx, "rg1", "myGateway", armappservice.AIGatewayTagsUpdate{
+	Tags: map[string]*string{
+		"env": to.Ptr("prod"),
+	},
+}, nil)
+```
+
+### 4. Literal Array Property Changed from Pointer Slice to Value Slice
+
+**Changelog Pattern**:
+
+Type change of a constant literal array field from a pointer slice to a value slice:
+
+```md
+- Type of `Preferences.StorageAccountAccessTierPreferences` has been changed from `[]*string` to `[]string`
+```
+
+**Breaking**: A struct field representing an array of literal values changes from a slice of pointers (`[]*string`) to a slice of values (`[]string`), breaking callers that construct or read pointer elements.
+
+**Reason**: The Go emitter now maps arrays of literal values to constant value slices of their underlying Go element type.
+
+**Impact**: This corrects the previous SDK behavior for literal array properties.
+
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Pass and read plain values instead of pointers in the slice.
+
+For example:
+
+Previous code:
+
+```go
+prefs := armdatabox.Preferences{
+	StorageAccountAccessTierPreferences: []*string{to.Ptr("Archive")},
+}
+```
+
+New code:
+
+```go
+prefs := armdatabox.Preferences{
+	StorageAccountAccessTierPreferences: []string{"Archive"},
+}
+```
+
+### 5. Literal `Content-Type` Response Header Omitted from Modeled Responses
+
+**Changelog Pattern**:
+
+Removal of the `ContentType` field from a modeled response struct:
+
+```md
+- Field `ContentType` of struct `ManagementClientCheckServiceProviderAvailabilityResponse` has been removed
+```
+
+**Breaking**: The `ContentType *string` field is removed from response structs for modeled responses, breaking callers that read `res.ContentType`.
+
+**Reason**: Literal `Content-Type` headers on modeled responses are wire-protocol metadata, so the Go emitter no longer includes them on response envelopes by default.
+
+**Impact**: Low impact since callers rarely inspect literal `Content-Type` values on typed JSON responses.
+
+**Resolution**: Accept these breaking changes.
+
+**Migration Guide**: Remove unused references to `res.ContentType`, or capture the raw HTTP response with `policy.WithCaptureResponse` if you need the header value.
+
+For example:
+
+Previous code:
+
+```go
+res, err := clientFactory.NewManagementClient().CheckServiceProviderAvailability(ctx, input, nil)
+if err != nil {
+	log.Fatalf("failed to finish the request: %v", err)
+}
+contentType := res.ContentType
+```
+
+New code:
+
+```go
+var rawResp *http.Response
+ctx = policy.WithCaptureResponse(ctx, &rawResp)
+res, err := clientFactory.NewManagementClient().CheckServiceProviderAvailability(ctx, input, nil)
+if err != nil {
+	log.Fatalf("failed to finish the request: %v", err)
+}
+contentType := rawResp.Header.Get("Content-Type")
+```

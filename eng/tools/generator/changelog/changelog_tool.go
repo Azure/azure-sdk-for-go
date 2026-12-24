@@ -524,20 +524,20 @@ func getLocalTagDate(repoRoot string, hash plumbing.Hash) (string, error) {
 	return commitObj.Committer.When.UTC().Format("2006-01-02"), nil
 }
 
-func resolvePublishedTagDate(modulePath, ver string, sdkRepo repo.SDKRepository) (string, bool, error) {
+func findLocalTag(modulePath, ver string, sdkRepo repo.SDKRepository) (string, plumbing.Hash, bool, error) {
 	if sdkRepo == nil {
-		return "", false, nil
+		return "", plumbing.ZeroHash, false, nil
 	}
 	moduleRelativePath, err := utils.GetRelativePath(modulePath, sdkRepo)
 	if err != nil {
-		return "", false, err
+		return "", plumbing.ZeroHash, false, err
 	}
 	tagName := fmt.Sprintf("%s/v%s", moduleRelativePath, ver)
 	tagRefName := "refs/tags/" + tagName
 
 	tags, err := sdkRepo.Tags()
 	if err != nil {
-		return "", false, fmt.Errorf("failed to get tags: %v", err)
+		return "", plumbing.ZeroHash, false, fmt.Errorf("failed to get tags: %v", err)
 	}
 	var matchedHash plumbing.Hash
 	found := false
@@ -549,10 +549,15 @@ func resolvePublishedTagDate(modulePath, ver string, sdkRepo repo.SDKRepository)
 		return nil
 	})
 	if err != nil {
-		return "", false, fmt.Errorf("failed to inspect tags: %v", err)
+		return "", plumbing.ZeroHash, false, fmt.Errorf("failed to inspect tags: %v", err)
 	}
-	if !found {
-		return "", false, nil
+	return tagName, matchedHash, found, nil
+}
+
+func resolvePublishedTagDate(modulePath, ver string, sdkRepo repo.SDKRepository) (string, bool, error) {
+	tagName, matchedHash, found, err := findLocalTag(modulePath, ver, sdkRepo)
+	if err != nil || !found {
+		return "", false, err
 	}
 
 	if date, err := fetchGitHubReleaseDate(tagName); err == nil && date != "" {
@@ -565,8 +570,9 @@ func resolvePublishedTagDate(modulePath, ver string, sdkRepo repo.SDKRepository)
 }
 
 // AddChangelogToFileWithReplacement writes the generated changelog as the (Current) entry.
-// If an existing (Current) entry already has a release tag (e.g. while a post-release PR is pending),
-// that entry is preserved and stamped with its release date rather than deleted.
+// Any untagged entry matching version (regardless of its status marker) or untagged (Current) entry
+// is replaced. If an existing (Current) entry already has a release tag (e.g. while a post-release PR
+// is pending), that entry is preserved and stamped with its release date rather than deleted.
 func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Version, modulePath string, sdkRepo repo.SDKRepository) (string, error) {
 	path := filepath.Join(modulePath, utils.ChangelogFileName)
 	b, err := os.ReadFile(path)
@@ -605,23 +611,34 @@ func AddChangelogToFileWithReplacement(changelog *Changelog, version *semver.Ver
 	for ; i < len(lines); i++ {
 		line := lines[i]
 
-		// Handle an existing (Current) entry: preserve and date it if already tagged,
-		// otherwise replace it.
-		if ver, ok := parseCurrentChangelogEntry(line); ok {
-			publishDate, tagged, err := resolvePublishedTagDate(modulePath, ver, sdkRepo)
-			if err != nil {
-				return "", err
-			}
-			if tagged && ver != versionString {
-				skipLines = false
-				newLines = append(newLines, fmt.Sprintf("## %s (%s)", ver, publishDate))
+		if ver, status, ok := parseChangelogHeader(line); ok {
+			if strings.EqualFold(status, CurrentReleaseStatus) {
+				publishDate, tagged, err := resolvePublishedTagDate(modulePath, ver, sdkRepo)
+				if err != nil {
+					return "", err
+				}
+				if tagged && ver != versionString {
+					skipLines = false
+					newLines = append(newLines, fmt.Sprintf("## %s (%s)", ver, publishDate))
+					continue
+				}
+				skipLines = true
 				continue
 			}
-			skipLines = true
-			continue
+
+			if ver == versionString {
+				_, _, tagged, err := findLocalTag(modulePath, ver, sdkRepo)
+				if err != nil {
+					return "", err
+				}
+				if !tagged {
+					skipLines = true
+					continue
+				}
+			}
 		}
 
-		// If we're skipping lines (inside an unreleased (Current) entry being replaced)
+		// If we're skipping lines (inside an entry being replaced)
 		if skipLines {
 			// Stop skipping when we hit the next version header
 			if strings.HasPrefix(strings.TrimSpace(line), "## ") {

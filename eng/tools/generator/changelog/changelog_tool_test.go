@@ -570,6 +570,38 @@ func TestAddChangelogToFileWithReplacement(t *testing.T) {
 `,
 		},
 		{
+			name: "replaces untagged dated entry for the same version when regenerating an existing AutoPR",
+			initialContent: `# Release History
+
+## 1.3.0 (2026-12-20)
+
+### Features Added
+
+- Stale AutoPR notes
+
+## 1.2.0 (2026-11-01)
+
+### Features Added
+
+- Earlier release
+`,
+			version: "1.3.0",
+			expectedContent: `# Release History
+
+## 1.3.0 (Current)
+### Features Added
+
+- Package API version: Compute to ` + "`2026-03-01`" + `.
+
+
+## 1.2.0 (2026-11-01)
+
+### Features Added
+
+- Earlier release
+`,
+		},
+		{
 			name: "preserves and dates published Current entry using local tag date fallback",
 			initialContent: `# Release History
 

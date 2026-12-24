@@ -20,7 +20,6 @@ import (
 
 	azlog "github.com/Azure/azure-sdk-for-go/sdk/azcore/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
-	azruntime "github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/log"
 )
@@ -265,15 +264,15 @@ func (p *clientRetryPolicy) Do(req *policy.Request) (*http.Response, error) {
 					return nil, err
 				}
 				if !shouldRetry {
-					return nil, errorinfo.NonRetriableError(azruntime.NewResponseErrorWithErrorCode(response, response.Status))
+					return nil, errorinfo.NonRetriableError(newCosmosResponseError(response))
 				}
 			case http.StatusNotFound:
 				if !p.attemptRetryOnSessionUnavailable(o.isWriteOperation, &retryContext) {
-					return nil, errorinfo.NonRetriableError(azruntime.NewResponseErrorWithErrorCode(response, response.Status))
+					return nil, errorinfo.NonRetriableError(newCosmosResponseError(response))
 				}
 			case http.StatusServiceUnavailable:
 				if !p.attemptRetryOnServiceUnavailable(o.isWriteOperation, &retryContext) {
-					return nil, errorinfo.NonRetriableError(azruntime.NewResponseErrorWithErrorCode(response, response.Status))
+					return nil, errorinfo.NonRetriableError(newCosmosResponseError(response))
 				}
 			case http.StatusRequestTimeout:
 				shouldRetry, err := p.attemptRetryOnRequestTimeout(req, o.isWriteOperation, &retryContext)
@@ -286,12 +285,12 @@ func (p *clientRetryPolicy) Do(req *policy.Request) (*http.Response, error) {
 					return nil, errorinfo.NonRetriableError(err)
 				}
 				if !shouldRetry {
-					return nil, errorinfo.NonRetriableError(azruntime.NewResponseErrorWithErrorCode(response, response.Status))
+					return nil, errorinfo.NonRetriableError(newCosmosResponseError(response))
 				}
 			case http.StatusInternalServerError, http.StatusBadGateway, http.StatusGatewayTimeout:
 				shouldRetry, inRegion := p.attemptRetryOnServerError(o.isWriteOperation, &retryContext)
 				if !shouldRetry {
-					return nil, errorinfo.NonRetriableError(azruntime.NewResponseErrorWithErrorCode(response, response.Status))
+					return nil, errorinfo.NonRetriableError(newCosmosResponseError(response))
 				}
 				// The in-region retry targets the same endpoint, so do not
 				// advance retryCount. The cross-region retry advances the

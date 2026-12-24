@@ -80,7 +80,7 @@ func TestNewClientFromConnStrSuccess(t *testing.T) {
 }
 
 func TestEnsureErrorIsGeneratedOnResponse(t *testing.T) {
-	someError := map[string]string{"Code": "SomeCode"}
+	someError := map[string]string{"code": "SomeCode"}
 
 	jsonString, err := json.Marshal(someError)
 	if err != nil {
@@ -106,8 +106,8 @@ func TestEnsureErrorIsGeneratedOnResponse(t *testing.T) {
 	}
 
 	asError := err.(*azcore.ResponseError)
-	if asError.ErrorCode != "404 Not Found" {
-		t.Errorf("Expected %v, but got %v", "404 Not Found", asError.ErrorCode)
+	if asError.ErrorCode != "SomeCode" {
+		t.Errorf("Expected %v, but got %v", "SomeCode", asError.ErrorCode)
 	}
 
 	// Verify error body

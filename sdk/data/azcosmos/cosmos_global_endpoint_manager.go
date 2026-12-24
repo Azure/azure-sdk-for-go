@@ -439,7 +439,7 @@ func (gem *globalEndpointManager) GetAccountProperties(ctx context.Context) (acc
 		return properties, nil
 	}
 
-	return accountProperties{}, azruntime.NewResponseErrorWithErrorCode(azResponse, azResponse.Status)
+	return accountProperties{}, newCosmosResponseError(azResponse)
 }
 
 func newAccountProperties(azResponse *http.Response) (accountProperties, error) {

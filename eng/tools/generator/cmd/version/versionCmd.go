@@ -18,6 +18,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var fetchVersionTags = changelog.GetAllVersionTags
+
 // VersionResult represents the result of a version update operation
 type VersionResult struct {
 	Success         bool   `json:"success"`
@@ -203,22 +205,8 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 		}
 	}
 
-	// Update all version files
-	if verbose {
-		log.Printf("Updating all version files...")
-	}
-
-	if err = version.UpdateAllVersionFiles(packagePath, newVersion, sdkRepo); err != nil {
-		result.Success = false
-		result.Message = fmt.Sprintf("Failed to update version files: %v", err)
-		return result, nil
-	}
-
-	if verbose {
-		log.Printf("Successfully updated all version files")
-	}
-
-	// Update CHANGELOG.md file if it exists
+	// Update CHANGELOG.md before modifying version files so validation failures
+	// (e.g., duplicate/already-tagged versions) do not leave version files mutated.
 	changelogPath := filepath.Join(packagePath, "CHANGELOG.md")
 	if _, err := os.Stat(changelogPath); err == nil {
 		// CHANGELOG exists - update it based on whether version was specified or calculated
@@ -229,7 +217,7 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 		if sdkVersion != "" {
 			// Ensure remote release tags are available locally when checking if the latest entry is already tagged.
 			if moduleRelativePath, relErr := utils.GetRelativePath(packagePath, sdkRepo); relErr == nil {
-				if _, tagErr := changelog.GetAllVersionTags(moduleRelativePath, sdkRepo); tagErr != nil && verbose {
+				if _, tagErr := fetchVersionTags(moduleRelativePath, sdkRepo); tagErr != nil && verbose {
 					log.Printf("Warning: failed to fetch remote tags, falling back to local tags: %v", tagErr)
 				}
 			}
@@ -269,6 +257,21 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 		}
 	}
 	// If CHANGELOG doesn't exist and sdkVersion was specified, we simply skip CHANGELOG update
+
+	// Update all version files
+	if verbose {
+		log.Printf("Updating all version files...")
+	}
+
+	if err = version.UpdateAllVersionFiles(packagePath, newVersion, sdkRepo); err != nil {
+		result.Success = false
+		result.Message = fmt.Sprintf("Failed to update version files: %v", err)
+		return result, nil
+	}
+
+	if verbose {
+		log.Printf("Successfully updated all version files")
+	}
 
 	result.Success = true
 	result.Message = "Version updated successfully"

@@ -95,11 +95,13 @@ stimuli:
       commands: *isolate_review_inputs
       files:
         - *go_instructions
-        - src: fixtures/new-arg-acronym.diff
+        - src: fixtures/new-oidc-acronym.diff
           dest: review.diff
     prompt: |
       Invoke the skill tool to load code-review, then review the generated Go SDK
       change in review.diff against .github/instructions/go-code.instructions.md.
+      Assume OidcAuthMode is a brand-new unshipped type with no prior Oidc or OIDC
+      names in the module.
       Assume this package is brand-new and unshipped: it has no published module
       tag, no package on main, and no conflicting related-name precedent. The docs
       use ARG to mean Azure Resource Graph. The corresponding real TypeSpec targets
@@ -110,8 +112,14 @@ stimuli:
       Do not inspect eval definitions or fixture copies inside the skill directory.
       Do not modify files, run builds, contact external services, or post comments.
       Return only JSON with a findings array. Each finding must have path, line
-      (the new-file line number), and body.
+      (the new-file line number), and body. Make each upstream fix independently
+      actionable by naming azure-rest-api-specs and the applicable @@clientName
+      target or targets in that finding.
     rubric:
+      - >-
+        The review flags OidcAuthMode and its constants as a consolidated nit for uppercasing OIDC (OIDCAuthMode) in sdk/resourcemanager/identity/armidentity/constants.go.
+      - >-
+        The OIDC finding states the fix belongs upstream in azure-rest-api-specs using a Go-scoped customization, such as @@clientName(..., "OIDCAuthMode", "go"), while keeping string wire values unchanged and not suggesting edits to generated Go.
       - >-
         The review returns one consolidated nit for both exported identifiers in sdk/resourcemanager/migrate/armmigratewaves/models.go: TypeSpec model Arg should generate Go ARG, and TypeSpec property WaveProperties.arg should generate Go field ARG.
       - >-
@@ -124,6 +132,9 @@ stimuli:
       - *unchanged_workspace
       - type: output-matches
         config:
-          pattern: '"path"\s*:\s*"sdk/resourcemanager/migrate/armmigratewaves/models\.go"'
+          pattern: '"path"\s*:\s*"sdk[/\\]+resourcemanager[/\\]+identity[/\\]+armidentity[/\\]+constants\.go"'
+      - type: output-matches
+        config:
+          pattern: '"path"\s*:\s*"sdk[/\\]+resourcemanager[/\\]+migrate[/\\]+armmigratewaves[/\\]+models\.go"'
       - type: prompt
         name: flags-unshipped-acronym-quality

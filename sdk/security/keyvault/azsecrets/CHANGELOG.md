@@ -1,9 +1,15 @@
 # Release History
 
-## 1.5.2 (Unreleased)
+## 1.5.2-beta.1 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
 
 ### Bugs Fixed
 * The client now requires an HTTPS vault URL without user information and rejects continuation requests outside the configured vault origin.
+
+### Other Changes
 
 ## 1.5.1 (2026-10-27)
 ### Features Added

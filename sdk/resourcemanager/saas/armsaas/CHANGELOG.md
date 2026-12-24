@@ -1,5 +1,11 @@
 # Release History
 
+## 0.7.1 (2026-12-23)
+
+### Other Changes
+
+- This module is deprecated. Use [armmarketplacesaas](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/marketplace/armmarketplacesaas) instead; see the [migration guide](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/resourcemanager/marketplace/armmarketplacesaas/MIGRATION.md).
+
 ## 0.7.0 (2023-11-24)
 ### Features Added
 

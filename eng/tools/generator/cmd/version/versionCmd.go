@@ -18,6 +18,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var fetchVersionTags = changelog.GetAllVersionTags
+
 // VersionResult represents the result of a version update operation
 type VersionResult struct {
 	Success         bool   `json:"success"`
@@ -203,22 +205,8 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 		}
 	}
 
-	// Update all version files
-	if verbose {
-		log.Printf("Updating all version files...")
-	}
-
-	if err = version.UpdateAllVersionFiles(packagePath, newVersion, sdkRepo); err != nil {
-		result.Success = false
-		result.Message = fmt.Sprintf("Failed to update version files: %v", err)
-		return result, nil
-	}
-
-	if verbose {
-		log.Printf("Successfully updated all version files")
-	}
-
-	// Update CHANGELOG.md file if it exists
+	// Update CHANGELOG.md before modifying version files so validation failures
+	// (e.g., duplicate/already-tagged versions) do not leave version files mutated.
 	changelogPath := filepath.Join(packagePath, "CHANGELOG.md")
 	if _, err := os.Stat(changelogPath); err == nil {
 		// CHANGELOG exists - update it based on whether version was specified or calculated
@@ -227,17 +215,21 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 		}
 
 		if sdkVersion != "" {
-			// Version was specified - just update the version in the latest changelog entry
-			// Empty string for releaseDate will use current date
-			if err := changelog.UpdateLatestChangelogVersion(packagePath, newVersion, ""); err != nil {
+			// Ensure remote release tags are available locally when checking if the latest entry is already tagged.
+			if moduleRelativePath, relErr := utils.GetRelativePath(packagePath, sdkRepo); relErr == nil {
+				if _, tagErr := fetchVersionTags(moduleRelativePath, sdkRepo); tagErr != nil && verbose {
+					log.Printf("Warning: failed to fetch remote tags, falling back to local tags: %v", tagErr)
+				}
+			}
+			// Version was specified - update or prepend the (Current) changelog entry based on tag status
+			if err := changelog.UpdateLatestChangelogVersion(packagePath, newVersion, sdkRepo); err != nil {
 				result.Success = false
 				result.Message = fmt.Sprintf("Failed to update CHANGELOG.md version: %v", err)
 				return result, nil
 			}
 		} else if changelogData != nil {
 			// Version was calculated - add/update changelog with generated content
-			// Empty string for releaseDate will use current date
-			_, err = changelog.AddChangelogToFileWithReplacement(changelogData, newVersion, packagePath, "")
+			_, err = changelog.AddChangelogToFileWithReplacement(changelogData, newVersion, packagePath, sdkRepo)
 			if err != nil {
 				result.Success = false
 				result.Message = fmt.Sprintf("Failed to update CHANGELOG.md: %v", err)
@@ -258,14 +250,28 @@ func processVersionUpdate(sdkRoot, packagePath, sdkVersion, sdkReleaseType strin
 		if verbose {
 			log.Printf("Creating new CHANGELOG.md for new package...")
 		}
-		// Empty string for releaseDate will use current date
-		if err := changelog.CreateNewChangelog(packagePath, sdkRepo, newVersion.String(), ""); err != nil {
+		if err := changelog.CreateNewChangelog(packagePath, sdkRepo, newVersion.String()); err != nil {
 			result.Success = false
 			result.Message = fmt.Sprintf("Failed to create CHANGELOG.md: %v", err)
 			return result, nil
 		}
 	}
 	// If CHANGELOG doesn't exist and sdkVersion was specified, we simply skip CHANGELOG update
+
+	// Update all version files
+	if verbose {
+		log.Printf("Updating all version files...")
+	}
+
+	if err = version.UpdateAllVersionFiles(packagePath, newVersion, sdkRepo); err != nil {
+		result.Success = false
+		result.Message = fmt.Sprintf("Failed to update version files: %v", err)
+		return result, nil
+	}
+
+	if verbose {
+		log.Printf("Successfully updated all version files")
+	}
 
 	result.Success = true
 	result.Message = "Version updated successfully"

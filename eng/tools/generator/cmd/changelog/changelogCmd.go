@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"time"
 
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/changelog"
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/cmd/v2/common"
@@ -25,7 +24,6 @@ type ChangelogResult struct {
 	PackagePath       string `json:"package_path,omitempty"`
 	PackageStatus     string `json:"package_status,omitempty"`
 	Version           string `json:"version,omitempty"`
-	ReleaseDate       string `json:"release_date,omitempty"`
 	HasBreakingChange bool   `json:"hasBreakingChange"`
 	Changes           string `json:"changes,omitempty"`
 }
@@ -118,7 +116,6 @@ Examples:
 					if result.Version != "" {
 						fmt.Printf("Version: %s\n", result.Version)
 					}
-					fmt.Printf("Release Date: %s\n", result.ReleaseDate)
 					if verbose && result.Changes != "" {
 						fmt.Printf("\nGenerated Changelog:\n%s\n", result.Changes)
 					}
@@ -145,7 +142,6 @@ Examples:
 func processChangelog(sdkRoot, packagePath string, verbose, reportOnly bool) (*ChangelogResult, error) {
 	result := &ChangelogResult{
 		PackagePath: packagePath,
-		ReleaseDate: time.Now().Format("2006-01-02"),
 	}
 
 	// Initialize SDK repo
@@ -205,7 +201,7 @@ func handleNewPackage(modulePath string, sdkRepo repo.SDKRepository, result *Cha
 		return nil
 	}
 
-	if err := changelog.CreateNewChangelog(modulePath, sdkRepo, result.Version, result.ReleaseDate); err != nil {
+	if err := changelog.CreateNewChangelog(modulePath, sdkRepo, result.Version); err != nil {
 		return fmt.Errorf("failed to create new package changelog: %v", err)
 	}
 
@@ -257,7 +253,7 @@ func handleExistingPackage(modulePath string, sdkRepo repo.SDKRepository, result
 	result.Version = newVersion.String()
 
 	// Update changelog file
-	changes, err := changelog.AddChangelogToFileWithReplacement(changelogResult.ChangelogData, newVersion, modulePath, result.ReleaseDate)
+	changes, err := changelog.AddChangelogToFileWithReplacement(changelogResult.ChangelogData, newVersion, modulePath, sdkRepo)
 	if err != nil {
 		return fmt.Errorf("failed to update changelog file: %v", err)
 	}

@@ -6,11 +6,12 @@ package utils
 const (
 	SDKRemoteURL = "https://github.com/Azure/azure-sdk-for-go.git"
 
-	ChangelogFileName     = "CHANGELOG.md"
-	GoModFileName         = "go.mod"
-	SdkRootPath           = "/sdk"
-	ReadmeFileName        = "README.md"
-	ClientFactoryFileName = "client_factory.go"
+	ChangelogFileName      = "CHANGELOG.md"
+	ChangelogCurrentStatus = "Current"
+	GoModFileName          = "go.mod"
+	SdkRootPath            = "/sdk"
+	ReadmeFileName         = "README.md"
+	ClientFactoryFileName  = "client_factory.go"
 
 	SDKReleaseTypeStable = "stable"
 	SDKReleaseTypeBeta   = "beta"

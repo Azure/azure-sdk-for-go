@@ -49,7 +49,6 @@ azure-rest-api-specs directory: the directory path of the azure-rest-api-specs w
 type Flags struct {
 	SwaggerRepo         string
 	SDKRepo             string
-	ReleaseDate         string
 	SkipCreateBranch    bool
 	SkipGenerateExample bool
 	RPs                 string
@@ -59,7 +58,6 @@ type Flags struct {
 func BindFlags(flagSet *pflag.FlagSet) {
 	flagSet.String("sdk-repo", "https://github.com/Azure/azure-sdk-for-go", "Specifies the sdk repo URL for generation")
 	flagSet.String("spec-repo", "https://github.com/Azure/azure-rest-api-specs", "Specifies the swagger repo URL for generation")
-	flagSet.String("release-date", "", "Specifies the release date in changelog")
 	flagSet.Bool("skip-create-branch", false, "Skip create release branch after generation")
 	flagSet.Bool("skip-generate-example", false, "Skip generate example for SDK in the same time")
 	flagSet.String("rps", "", "Specify RP list to refresh, seperated by ','")
@@ -70,7 +68,6 @@ func ParseFlags(flagSet *pflag.FlagSet) Flags {
 	return Flags{
 		SDKRepo:             flags.GetString(flagSet, "sdk-repo"),
 		SwaggerRepo:         flags.GetString(flagSet, "spec-repo"),
-		ReleaseDate:         flags.GetString(flagSet, "release-date"),
 		SkipCreateBranch:    flags.GetBool(flagSet, "skip-create-branch"),
 		SkipGenerateExample: flags.GetBool(flagSet, "skip-generate-example"),
 		RPs:                 flags.GetString(flagSet, "rps"),
@@ -139,7 +136,6 @@ func (c *commandContext) execute(sdkRepoParam, specRepoParam string) error {
 				NamespaceName:        namespace.Name(),
 				SpecificPackageTitle: "",
 				SpecRPName:           specRpName,
-				ReleaseDate:          c.flags.ReleaseDate,
 				SkipGenerateExample:  c.flags.SkipGenerateExample,
 			})
 			if err != nil {

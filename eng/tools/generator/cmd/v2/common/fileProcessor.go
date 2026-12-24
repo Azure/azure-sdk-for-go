@@ -12,7 +12,6 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
-	"time"
 
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/changelog"
 	"github.com/Azure/azure-sdk-for-go/eng/tools/generator/utils"
@@ -53,7 +52,6 @@ type PackageInfo struct {
 	SpecName    string
 	RequestLink string
 	Tag         string
-	ReleaseDate *time.Time
 }
 
 // ReadV2ModuleNameToGetNamespace reads from readme.go.md, parses the `track2` section to get module and package name

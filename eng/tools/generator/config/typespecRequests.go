@@ -57,7 +57,6 @@ func GetTypeSpecProjectsFromConfig(config *Config, specRoot string) (tspProjects
 				PackageInfo: common.PackageInfo{
 					Name:        module[1],
 					RequestLink: releaseRequestInfo.RequestLink,
-					ReleaseDate: releaseRequestInfo.TargetDate,
 					Tag:         releaseRequestInfo.PackageFlag,
 				},
 				TspConfigPath: localTspConfigPath,

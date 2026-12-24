@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/paloaltonetworksngfw/armpanngfw/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/paloaltonetworksngfw/armpanngfw/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -68,7 +68,10 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSe
 						},
 						Port: to.Ptr("80"),
 					},
-					Protocol: to.Ptr(armpanngfw.ProtocolTypeTCP),
+					Protocol:             to.Ptr(armpanngfw.ProtocolTypeTCP),
+					IdleTimeoutInMinutes: to.Ptr[int32](15),
+					TCPReset:             to.Ptr(armpanngfw.TCPResetDisabled),
+					LoadDistribution:     to.Ptr(armpanngfw.LoadDistributionSourceIP),
 				},
 			},
 			IsPanoramaManaged: to.Ptr(armpanngfw.BooleanEnumTRUE),
@@ -135,6 +138,8 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSe
 						ResourceID:   to.Ptr("/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/os-liftr-integration/providers/Microsoft.Network/virtualNetworks/os-liftr-integration-vnet/subnets/os-liftr-integration-untrust-subnet"),
 					},
 				},
+				OutboundIdleTimeoutInMinutes: to.Ptr[int32](20),
+				OutboundTCPReset:             to.Ptr(armpanngfw.TCPResetEnabled),
 			},
 			PanEtag: to.Ptr("2bf4a339-294d-4c25-b0b2-ef649e9f5c12"),
 			PanoramaConfig: &armpanngfw.PanoramaConfig{
@@ -145,7 +150,8 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSe
 				PlanID:       to.Ptr("liftrpantestplan"),
 				UsageType:    to.Ptr(armpanngfw.UsageTypePAYG),
 			},
-			ProvisioningState: to.Ptr(armpanngfw.ProvisioningStateAccepted),
+			ProvisioningState:            to.Ptr(armpanngfw.ProvisioningStateAccepted),
+			SessionDrainTimeoutInMinutes: to.Ptr[int32](30),
 		},
 		Tags: map[string]*string{
 			"tagName": to.Ptr("value"),
@@ -213,6 +219,9 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSe
 	// 						Port: to.Ptr("80"),
 	// 					},
 	// 					Protocol: to.Ptr(armpanngfw.ProtocolTypeTCP),
+	// 					IdleTimeoutInMinutes: to.Ptr[int32](15),
+	// 					TCPReset: to.Ptr(armpanngfw.TCPResetDisabled),
+	// 					LoadDistribution: to.Ptr(armpanngfw.LoadDistributionSourceIP),
 	// 				},
 	// 			},
 	// 			IsPanoramaManaged: to.Ptr(armpanngfw.BooleanEnumTRUE),
@@ -280,6 +289,8 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSe
 	// 						ResourceID: to.Ptr("/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/os-liftr-integration/providers/Microsoft.Network/virtualNetworks/os-liftr-integration-vnet/subnets/os-liftr-integration-untrust-subnet"),
 	// 					},
 	// 				},
+	// 				OutboundIdleTimeoutInMinutes: to.Ptr[int32](20),
+	// 				OutboundTCPReset: to.Ptr(armpanngfw.TCPResetEnabled),
 	// 			},
 	// 			PanEtag: to.Ptr("2bf4a339-294d-4c25-b0b2-ef649e9f5c12"),
 	// 			PanoramaConfig: &armpanngfw.PanoramaConfig{
@@ -299,6 +310,8 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSe
 	// 				UsageType: to.Ptr(armpanngfw.UsageTypePAYG),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armpanngfw.ProvisioningStateAccepted),
+	// 			SessionDrainTimeoutInMinutes: to.Ptr[int32](30),
+	// 			FirewallMode: to.Ptr(armpanngfw.FirewallModeCNGFW),
 	// 		},
 	// 		SystemData: &armpanngfw.SystemData{
 	// 			CreatedAt: to.Ptr(time.Date(2022, time.September, 9, 5, 8, 24, 229000000, time.UTC)),
@@ -315,7 +328,7 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMaximumSe
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_CreateOrUpdate_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_CreateOrUpdate_MinimumSet_Gen.json
 func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -390,7 +403,7 @@ func ExampleFirewallsClient_BeginCreateOrUpdate_firewallsCreateOrUpdateMinimumSe
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Delete_MaximumSet_Gen.json
 func ExampleFirewallsClient_BeginDelete_firewallsDeleteMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -416,7 +429,7 @@ func ExampleFirewallsClient_BeginDelete_firewallsDeleteMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_Delete_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Delete_MinimumSet_Gen.json
 func ExampleFirewallsClient_BeginDelete_firewallsDeleteMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -442,7 +455,7 @@ func ExampleFirewallsClient_BeginDelete_firewallsDeleteMinimumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Get_MaximumSet_Gen.json
 func ExampleFirewallsClient_Get_firewallsGetMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -512,6 +525,9 @@ func ExampleFirewallsClient_Get_firewallsGetMaximumSetGen() {
 	// 						Port: to.Ptr("80"),
 	// 					},
 	// 					Protocol: to.Ptr(armpanngfw.ProtocolTypeTCP),
+	// 					IdleTimeoutInMinutes: to.Ptr[int32](15),
+	// 					TCPReset: to.Ptr(armpanngfw.TCPResetDisabled),
+	// 					LoadDistribution: to.Ptr(armpanngfw.LoadDistributionSourceIP),
 	// 				},
 	// 			},
 	// 			IsPanoramaManaged: to.Ptr(armpanngfw.BooleanEnumTRUE),
@@ -579,6 +595,8 @@ func ExampleFirewallsClient_Get_firewallsGetMaximumSetGen() {
 	// 						ResourceID: to.Ptr("/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/os-liftr-integration/providers/Microsoft.Network/virtualNetworks/os-liftr-integration-vnet/subnets/os-liftr-integration-untrust-subnet"),
 	// 					},
 	// 				},
+	// 				OutboundIdleTimeoutInMinutes: to.Ptr[int32](20),
+	// 				OutboundTCPReset: to.Ptr(armpanngfw.TCPResetEnabled),
 	// 			},
 	// 			PanEtag: to.Ptr("2bf4a339-294d-4c25-b0b2-ef649e9f5c12"),
 	// 			PanoramaConfig: &armpanngfw.PanoramaConfig{
@@ -598,6 +616,8 @@ func ExampleFirewallsClient_Get_firewallsGetMaximumSetGen() {
 	// 				UsageType: to.Ptr(armpanngfw.UsageTypePAYG),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armpanngfw.ProvisioningStateAccepted),
+	// 			SessionDrainTimeoutInMinutes: to.Ptr[int32](30),
+	// 			FirewallMode: to.Ptr(armpanngfw.FirewallModeAIRSM),
 	// 		},
 	// 		SystemData: &armpanngfw.SystemData{
 	// 			CreatedAt: to.Ptr(time.Date(2022, time.September, 9, 5, 8, 24, 229000000, time.UTC)),
@@ -614,7 +634,7 @@ func ExampleFirewallsClient_Get_firewallsGetMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_Get_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Get_MinimumSet_Gen.json
 func ExampleFirewallsClient_Get_firewallsGetMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -663,7 +683,7 @@ func ExampleFirewallsClient_Get_firewallsGetMinimumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_getGlobalRulestack_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getGlobalRulestack_MaximumSet_Gen.json
 func ExampleFirewallsClient_GetGlobalRulestack_firewallsGetGlobalRulestackMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -688,7 +708,7 @@ func ExampleFirewallsClient_GetGlobalRulestack_firewallsGetGlobalRulestackMaximu
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_getGlobalRulestack_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getGlobalRulestack_MinimumSet_Gen.json
 func ExampleFirewallsClient_GetGlobalRulestack_firewallsGetGlobalRulestackMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -713,7 +733,7 @@ func ExampleFirewallsClient_GetGlobalRulestack_firewallsGetGlobalRulestackMinimu
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_getLogProfile_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getLogProfile_MaximumSet_Gen.json
 func ExampleFirewallsClient_GetLogProfile_firewallsGetLogProfileMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -827,7 +847,7 @@ func ExampleFirewallsClient_GetLogProfile_firewallsGetLogProfileMaximumSetGen() 
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_getLogProfile_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getLogProfile_MinimumSet_Gen.json
 func ExampleFirewallsClient_GetLogProfile_firewallsGetLogProfileMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -851,7 +871,7 @@ func ExampleFirewallsClient_GetLogProfile_firewallsGetLogProfileMinimumSetGen() 
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_getSupportInfo_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getSupportInfo_MaximumSet_Gen.json
 func ExampleFirewallsClient_GetSupportInfo_firewallsGetSupportInfoMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -888,7 +908,7 @@ func ExampleFirewallsClient_GetSupportInfo_firewallsGetSupportInfoMaximumSetGen(
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_getSupportInfo_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_getSupportInfo_MinimumSet_Gen.json
 func ExampleFirewallsClient_GetSupportInfo_firewallsGetSupportInfoMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -912,7 +932,7 @@ func ExampleFirewallsClient_GetSupportInfo_firewallsGetSupportInfoMinimumSetGen(
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_ListByResourceGroup_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_ListByResourceGroup_MaximumSet_Gen.json
 func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceGroupMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -936,7 +956,7 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armpanngfw.FirewallsClientListByResourceGroupResponse{
 		// 	FirewallResourceListResult: armpanngfw.FirewallResourceListResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/firewall-rg/providers/PaloAltoNetworks.Cloudngfw/firewalls?api-version=2026-07-29-preview&$skiptoken=xyz"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/firewall-rg/providers/PaloAltoNetworks.Cloudngfw/firewalls?api-version=2026-09-25-preview&$skiptoken=xyz"),
 		// 		Value: []*armpanngfw.FirewallResource{
 		// 			{
 		// 				Name: to.Ptr("aaaaaaaaaaaaa"),
@@ -989,6 +1009,9 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 		// 								Port: to.Ptr("80"),
 		// 							},
 		// 							Protocol: to.Ptr(armpanngfw.ProtocolTypeTCP),
+		// 							IdleTimeoutInMinutes: to.Ptr[int32](15),
+		// 							TCPReset: to.Ptr(armpanngfw.TCPResetDisabled),
+		// 							LoadDistribution: to.Ptr(armpanngfw.LoadDistributionSourceIP),
 		// 						},
 		// 					},
 		// 					IsPanoramaManaged: to.Ptr(armpanngfw.BooleanEnumTRUE),
@@ -1056,6 +1079,8 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 		// 								ResourceID: to.Ptr("/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/os-liftr-integration/providers/Microsoft.Network/virtualNetworks/os-liftr-integration-vnet/subnets/os-liftr-integration-untrust-subnet"),
 		// 							},
 		// 						},
+		// 						OutboundIdleTimeoutInMinutes: to.Ptr[int32](20),
+		// 						OutboundTCPReset: to.Ptr(armpanngfw.TCPResetEnabled),
 		// 					},
 		// 					PanEtag: to.Ptr("2bf4a339-294d-4c25-b0b2-ef649e9f5c12"),
 		// 					PanoramaConfig: &armpanngfw.PanoramaConfig{
@@ -1075,6 +1100,8 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 		// 						UsageType: to.Ptr(armpanngfw.UsageTypePAYG),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armpanngfw.ProvisioningStateAccepted),
+		// 					SessionDrainTimeoutInMinutes: to.Ptr[int32](30),
+		// 					FirewallMode: to.Ptr(armpanngfw.FirewallModeAIRSM),
 		// 				},
 		// 				SystemData: &armpanngfw.SystemData{
 		// 					CreatedAt: to.Ptr(time.Date(2022, time.September, 9, 5, 8, 24, 229000000, time.UTC)),
@@ -1094,7 +1121,7 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 	}
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_ListByResourceGroup_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_ListByResourceGroup_MinimumSet_Gen.json
 func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceGroupMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1152,7 +1179,7 @@ func ExampleFirewallsClient_NewListByResourceGroupPager_firewallsListByResourceG
 	}
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_ListBySubscription_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_ListBySubscription_MaximumSet_Gen.json
 func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscriptionMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1176,7 +1203,7 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armpanngfw.FirewallsClientListBySubscriptionResponse{
 		// 	FirewallResourceListResult: armpanngfw.FirewallResourceListResult{
-		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/providers/PaloAltoNetworks.Cloudngfw/firewalls?api-version=2026-07-29-preview&$skiptoken=xyz"),
+		// 		NextLink: to.Ptr("https://management.azure.com/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/providers/PaloAltoNetworks.Cloudngfw/firewalls?api-version=2026-09-25-preview&$skiptoken=xyz"),
 		// 		Value: []*armpanngfw.FirewallResource{
 		// 			{
 		// 				Name: to.Ptr("aaaaaaaaaaaaa"),
@@ -1229,6 +1256,9 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 		// 								Port: to.Ptr("80"),
 		// 							},
 		// 							Protocol: to.Ptr(armpanngfw.ProtocolTypeTCP),
+		// 							IdleTimeoutInMinutes: to.Ptr[int32](15),
+		// 							TCPReset: to.Ptr(armpanngfw.TCPResetDisabled),
+		// 							LoadDistribution: to.Ptr(armpanngfw.LoadDistributionSourceIP),
 		// 						},
 		// 					},
 		// 					IsPanoramaManaged: to.Ptr(armpanngfw.BooleanEnumTRUE),
@@ -1296,6 +1326,8 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 		// 								ResourceID: to.Ptr("/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/os-liftr-integration/providers/Microsoft.Network/virtualNetworks/os-liftr-integration-vnet/subnets/os-liftr-integration-untrust-subnet"),
 		// 							},
 		// 						},
+		// 						OutboundIdleTimeoutInMinutes: to.Ptr[int32](20),
+		// 						OutboundTCPReset: to.Ptr(armpanngfw.TCPResetEnabled),
 		// 					},
 		// 					PanEtag: to.Ptr("2bf4a339-294d-4c25-b0b2-ef649e9f5c12"),
 		// 					PanoramaConfig: &armpanngfw.PanoramaConfig{
@@ -1315,6 +1347,8 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 		// 						UsageType: to.Ptr(armpanngfw.UsageTypePAYG),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armpanngfw.ProvisioningStateAccepted),
+		// 					SessionDrainTimeoutInMinutes: to.Ptr[int32](30),
+		// 					FirewallMode: to.Ptr(armpanngfw.FirewallModeCNGFW),
 		// 				},
 		// 				SystemData: &armpanngfw.SystemData{
 		// 					CreatedAt: to.Ptr(time.Date(2022, time.September, 9, 5, 8, 24, 229000000, time.UTC)),
@@ -1334,7 +1368,7 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 	}
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_ListBySubscription_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_ListBySubscription_MinimumSet_Gen.json
 func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscriptionMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1392,7 +1426,7 @@ func ExampleFirewallsClient_NewListBySubscriptionPager_firewallsListBySubscripti
 	}
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_saveLogProfile_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_saveLogProfile_MaximumSet_Gen.json
 func ExampleFirewallsClient_SaveLogProfile_firewallsSaveLogProfileMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1501,7 +1535,7 @@ func ExampleFirewallsClient_SaveLogProfile_firewallsSaveLogProfileMaximumSetGen(
 	}
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_saveLogProfile_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_saveLogProfile_MinimumSet_Gen.json
 func ExampleFirewallsClient_SaveLogProfile_firewallsSaveLogProfileMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1518,7 +1552,7 @@ func ExampleFirewallsClient_SaveLogProfile_firewallsSaveLogProfileMinimumSetGen(
 	}
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Update_MaximumSet_Gen.json
 func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1572,7 +1606,10 @@ func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 						},
 						Port: to.Ptr("80"),
 					},
-					Protocol: to.Ptr(armpanngfw.ProtocolTypeTCP),
+					Protocol:             to.Ptr(armpanngfw.ProtocolTypeTCP),
+					IdleTimeoutInMinutes: to.Ptr[int32](15),
+					TCPReset:             to.Ptr(armpanngfw.TCPResetDisabled),
+					LoadDistribution:     to.Ptr(armpanngfw.LoadDistributionSourceIP),
 				},
 			},
 			IsPanoramaManaged: to.Ptr(armpanngfw.BooleanEnumTRUE),
@@ -1639,6 +1676,8 @@ func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 						ResourceID:   to.Ptr("/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/os-liftr-integration/providers/Microsoft.Network/virtualNetworks/os-liftr-integration-vnet/subnets/os-liftr-integration-untrust-subnet"),
 					},
 				},
+				OutboundIdleTimeoutInMinutes: to.Ptr[int32](20),
+				OutboundTCPReset:             to.Ptr(armpanngfw.TCPResetEnabled),
 			},
 			PanEtag: to.Ptr("2bf4a339-294d-4c25-b0b2-ef649e9f5c12"),
 			PanoramaConfig: &armpanngfw.PanoramaConfig{
@@ -1711,6 +1750,9 @@ func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 	// 						Port: to.Ptr("80"),
 	// 					},
 	// 					Protocol: to.Ptr(armpanngfw.ProtocolTypeTCP),
+	// 					IdleTimeoutInMinutes: to.Ptr[int32](15),
+	// 					TCPReset: to.Ptr(armpanngfw.TCPResetDisabled),
+	// 					LoadDistribution: to.Ptr(armpanngfw.LoadDistributionSourceIP),
 	// 				},
 	// 			},
 	// 			IsPanoramaManaged: to.Ptr(armpanngfw.BooleanEnumTRUE),
@@ -1778,6 +1820,8 @@ func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 	// 						ResourceID: to.Ptr("/subscriptions/2bf4a339-294d-4c25-b0b2-ef649e9f5c27/resourceGroups/os-liftr-integration/providers/Microsoft.Network/virtualNetworks/os-liftr-integration-vnet/subnets/os-liftr-integration-untrust-subnet"),
 	// 					},
 	// 				},
+	// 				OutboundIdleTimeoutInMinutes: to.Ptr[int32](20),
+	// 				OutboundTCPReset: to.Ptr(armpanngfw.TCPResetEnabled),
 	// 			},
 	// 			PanEtag: to.Ptr("2bf4a339-294d-4c25-b0b2-ef649e9f5c12"),
 	// 			FirewallSKU: to.Ptr("STANDARD"),
@@ -1798,6 +1842,8 @@ func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 	// 				UsageType: to.Ptr(armpanngfw.UsageTypePAYG),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armpanngfw.ProvisioningStateAccepted),
+	// 			SessionDrainTimeoutInMinutes: to.Ptr[int32](30),
+	// 			FirewallMode: to.Ptr(armpanngfw.FirewallModeCNGFW),
 	// 		},
 	// 		SystemData: &armpanngfw.SystemData{
 	// 			CreatedAt: to.Ptr(time.Date(2022, time.September, 9, 5, 8, 24, 229000000, time.UTC)),
@@ -1814,7 +1860,7 @@ func ExampleFirewallsClient_Update_firewallsUpdateMaximumSetGen() {
 	// }
 }
 
-// Generated from example definition: 2026-07-29-preview/Firewalls_Update_MinimumSet_Gen.json
+// Generated from example definition: 2026-09-25-preview/Firewalls_Update_MinimumSet_Gen.json
 func ExampleFirewallsClient_Update_firewallsUpdateMinimumSetGen() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -430,6 +430,19 @@ type LogIngestionSettingsResourcesClientListByFirewallResponse struct {
 	LogIngestionSettingsResourceListResult
 }
 
+// MarketplaceOffersClientGetResponse contains the response from method MarketplaceOffersClient.Get.
+type MarketplaceOffersClientGetResponse struct {
+	// A single Marketplace offer and the plans it exposes to the caller. The entry carries the standard
+	// Azure Resource Manager proxy-resource identity.
+	OfferPlanGroup
+}
+
+// MarketplaceOffersClientListBySubscriptionResponse contains the response from method MarketplaceOffersClient.NewListBySubscriptionPager.
+type MarketplaceOffersClientListBySubscriptionResponse struct {
+	// The Marketplace offers available to the subscription, each carrying the plans visible to the caller.
+	MarketplaceOffersResult
+}
+
 // MetricsObjectFirewallClientCreateOrUpdateResponse contains the response from method MetricsObjectFirewallClient.BeginCreateOrUpdate.
 type MetricsObjectFirewallClientCreateOrUpdateResponse struct {
 	// Firewall Metrics Object
@@ -481,6 +494,13 @@ type PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusRespo
 type PaloAltoNetworksCloudngfwOperationsClientListSupportInfoResponse struct {
 	// Support information for the service
 	SupportInfoModel
+}
+
+// PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse contains the response from method
+// PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager.
+type PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse struct {
+	// The Strata Cloud Manager instance a link code is bound to.
+	StrataCloudManagerInstance
 }
 
 // PostRulesClientCreateOrUpdateResponse contains the response from method PostRulesClient.BeginCreateOrUpdate.

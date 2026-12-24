@@ -69,6 +69,7 @@ var errChallengeOrigin = errors.New("request origin doesn't match the Key Vault 
 type reqBody struct {
 	body        io.ReadSeekCloser
 	contentType string
+	getBody     func() (io.ReadCloser, error)
 }
 
 type keyVaultChallengePolicy struct {
@@ -78,10 +79,24 @@ type keyVaultChallengePolicy struct {
 
 func (p keyVaultChallengePolicy) Do(req *policy.Request) (*http.Response, error) {
 	res, err := p.Policy.Do(req)
-	if p.authenticate && err == nil && res != nil && res.Request != nil && res.Request.URL != nil {
+	if p.authenticate && err == nil && res != nil {
 		origin, originErr := requestOrigin(req.Raw().URL)
-		responseOrigin, responseErr := requestOrigin(res.Request.URL)
-		if originErr == nil && (responseErr != nil || responseOrigin != origin) {
+		mismatch := false
+		if originErr == nil && res.Request != nil && res.Request.URL != nil {
+			responseOrigin, responseErr := requestOrigin(res.Request.URL)
+			mismatch = responseErr != nil || responseOrigin != origin
+		}
+		if originErr == nil && !mismatch && (res.StatusCode == http.StatusMovedPermanently ||
+			res.StatusCode == http.StatusFound || res.StatusCode == http.StatusSeeOther ||
+			res.StatusCode == http.StatusTemporaryRedirect || res.StatusCode == http.StatusPermanentRedirect) {
+			if location := res.Header.Get("Location"); location != "" {
+				if target, parseErr := req.Raw().URL.Parse(location); parseErr == nil {
+					redirectOrigin, redirectErr := requestOrigin(target)
+					mismatch = redirectErr != nil || redirectOrigin != origin
+				}
+			}
+		}
+		if mismatch {
 			if res.Body != nil {
 				_ = res.Body.Close()
 			}
@@ -123,11 +138,13 @@ func (k *keyVaultAuthorizer) authorize(req *policy.Request, authNZ func(policy.T
 			// We don't know the scope or tenant ID because we haven't seen a challenge yet. We elicit one now by sending
 			// the request without authorization, first removing its body, if any. authorizeOnChallenge will reattach the
 			// body, authorize the request, and send it again.
-			rb := reqBody{body, req.Raw().Header.Get("content-type")}
+			rb := reqBody{body: body, contentType: req.Raw().Header.Get("content-type"), getBody: req.Raw().GetBody}
 			req.SetOperationValue(rb)
 			if err := req.SetBody(nil, ""); err != nil {
 				return err
 			}
+			// net/http can replay GetBody on a 307/308 even when Body is nil.
+			req.Raw().GetBody = nil
 		}
 		// returning nil indicates the bearer token policy should send the request
 		return nil
@@ -161,6 +178,7 @@ func (k *keyVaultAuthorizer) authorizeOnChallenge(req *policy.Request, res *http
 		if err := req.SetBody(rb.body, rb.contentType); err != nil {
 			return err
 		}
+		req.Raw().GetBody = rb.getBody
 	}
 	// authenticate with the parameters supplied by Key Vault, authorize the request, send it again
 	return authNZ(tro)

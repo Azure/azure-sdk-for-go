@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -52,6 +53,34 @@ type roundTripperFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripperFunc) RoundTrip(req *http.Request) (*http.Response, error) {
 	return f(req)
+}
+
+func (f roundTripperFunc) Do(req *http.Request) (*http.Response, error) {
+	return f(req)
+}
+
+func TestChallengePolicy_WrapTransportMarker(t *testing.T) {
+	cred := credentialFunc(func(context.Context, policy.TokenRequestOptions) (azcore.AccessToken, error) {
+		return azcore.AccessToken{}, nil
+	})
+	for _, test := range []struct {
+		cred azcore.TokenCredential
+		want bool
+	}{
+		{cred, true},
+		{nil, false},
+	} {
+		p := NewKeyVaultChallengePolicy(test.cred, nil)
+		marker, ok := p.(interface{ WrapTransport(policy.Transporter) policy.Transporter })
+		require.True(t, ok)
+		client := &http.Client{}
+		wrapped := marker.WrapTransport(client)
+		if test.want {
+			require.NotSame(t, client, wrapped)
+		} else {
+			require.Same(t, client, wrapped)
+		}
+	}
 }
 
 func TestChallengePolicy(t *testing.T) {
@@ -184,7 +213,12 @@ func TestChallengePolicy_RedirectedChallenge(t *testing.T) {
 		} {
 			t.Run(fmt.Sprintf("verify=%t/%s", verify, test.name), func(t *testing.T) {
 				var requests, tokenRequests int
-				client := &http.Client{Transport: roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+				client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error {
+					if !test.allowed {
+						return http.ErrUseLastResponse
+					}
+					return nil
+				}, Transport: roundTripperFunc(func(req *http.Request) (*http.Response, error) {
 					requests++
 					if req.URL.Path == "/start" {
 						return &http.Response{
@@ -222,7 +256,7 @@ func TestChallengePolicy_RedirectedChallenge(t *testing.T) {
 					var nre errorinfo.NonRetriable
 					require.ErrorAs(t, err, &nre)
 					require.Zero(t, tokenRequests)
-					require.Equal(t, 2, requests)
+					require.Equal(t, 1, requests)
 					return
 				}
 				require.NoError(t, err)
@@ -288,6 +322,179 @@ func TestChallengePolicy_RedirectedResponse(t *testing.T) {
 	var nre errorinfo.NonRetriable
 	require.ErrorAs(t, err, &nre)
 	require.Equal(t, 1, tokenRequests)
+}
+
+func TestChallengePolicy_RedirectedBody(t *testing.T) {
+	const origin = "https://vault.a.b"
+	const challenge = `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://a.b"`
+	for _, status := range []int{http.StatusTemporaryRedirect, http.StatusPermanentRedirect} {
+		for _, test := range []struct {
+			name, target string
+			sameOrigin   bool
+			unauthorized bool
+		}{
+			{"same origin", "/end", true, true},
+			{"other origin success", "https://other.a.b/end", false, false},
+			{"other origin challenge", "https://other.a.b/end", false, true},
+		} {
+			for _, verify := range []bool{true, false} {
+				t.Run(fmt.Sprintf("%d/%s/verify=%t", status, test.name, verify), func(t *testing.T) {
+					var requests, tokenRequests int
+					client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error {
+						if !test.sameOrigin {
+							return http.ErrUseLastResponse
+						}
+						return nil
+					}, Transport: roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+						requests++
+						var body string
+						if req.Body != nil {
+							data, err := io.ReadAll(req.Body)
+							require.NoError(t, err)
+							body = string(data)
+						}
+						authorized := req.Header.Get("Authorization") != ""
+						if !test.sameOrigin || requests <= 2 {
+							require.Empty(t, body, "unauthenticated requests must not send or replay the body")
+							require.Nil(t, req.GetBody, "a stripped body must not be replayable")
+							require.False(t, authorized)
+						} else {
+							require.Equal(t, "probe-body", body)
+							require.Equal(t, "text/plain", req.Header.Get("Content-Type"))
+							require.NotNil(t, req.GetBody)
+							require.True(t, authorized)
+						}
+						if req.URL.Path == "/start" {
+							return &http.Response{
+								StatusCode: status,
+								Header:     http.Header{"Location": []string{test.target}},
+								Body:       http.NoBody,
+								Request:    req,
+							}, nil
+						}
+						if test.unauthorized && !authorized {
+							return &http.Response{
+								StatusCode: http.StatusUnauthorized,
+								Header:     http.Header{"Www-Authenticate": []string{challenge}},
+								Body:       http.NoBody,
+								Request:    req,
+							}, nil
+						}
+						return &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: http.NoBody, Request: req}, nil
+					})}
+					cred := credentialFunc(func(_ context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
+						tokenRequests++
+						require.Equal(t, []string{"https://a.b/.default"}, tro.Scopes)
+						return azcore.AccessToken{Token: "probe", ExpiresOn: time.Now().Add(time.Hour)}, nil
+					})
+					p := NewKeyVaultChallengePolicy(cred, &KeyVaultChallengePolicyOptions{DisableChallengeResourceVerification: !verify})
+					pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{p}},
+						&policy.ClientOptions{Transport: client})
+					req, err := runtime.NewRequest(context.Background(), http.MethodPut, origin+"/start")
+					require.NoError(t, err)
+					require.NoError(t, req.SetBody(streaming.NopCloser(strings.NewReader("probe-body")), "text/plain"))
+					res, err := pl.Do(req)
+					if !test.sameOrigin {
+						require.ErrorIs(t, err, errChallengeOrigin)
+						var nre errorinfo.NonRetriable
+						require.ErrorAs(t, err, &nre)
+						require.Zero(t, tokenRequests)
+						require.Equal(t, 1, requests)
+						return
+					}
+					require.NoError(t, err)
+					require.Equal(t, http.StatusOK, res.StatusCode)
+					require.Equal(t, 1, tokenRequests)
+					require.Equal(t, 4, requests)
+					runtime.Drain(res)
+				})
+			}
+		}
+	}
+}
+
+func TestChallengePolicy_OpaqueRedirectedBody(t *testing.T) {
+	const origin = "https://vault.a.b/start"
+	for _, status := range []int{http.StatusTemporaryRedirect, http.StatusPermanentRedirect} {
+		t.Run(fmt.Sprint(status), func(t *testing.T) {
+			var tokenRequests int
+			transport := roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+				require.Empty(t, req.Header.Get("Authorization"))
+				require.Nil(t, req.GetBody, "a cold request must not expose a replay callback to an opaque transport")
+				require.Nil(t, req.Body)
+				target, err := req.URL.Parse("https://other.a.b/end")
+				require.NoError(t, err)
+				return &http.Response{
+					StatusCode: status,
+					Header:     http.Header{},
+					Body:       http.NoBody,
+					Request:    &http.Request{URL: target},
+				}, nil
+			})
+			cred := credentialFunc(func(context.Context, policy.TokenRequestOptions) (azcore.AccessToken, error) {
+				tokenRequests++
+				return azcore.AccessToken{}, nil
+			})
+			p := NewKeyVaultChallengePolicy(cred, nil)
+			pl := runtime.NewPipeline("", "", runtime.PipelineOptions{PerRetry: []policy.Policy{p}},
+				&policy.ClientOptions{Transport: transport})
+			req, err := runtime.NewRequest(context.Background(), http.MethodPut, origin)
+			require.NoError(t, err)
+			require.NoError(t, req.SetBody(streaming.NopCloser(strings.NewReader("probe-body")), "text/plain"))
+			_, err = pl.Do(req)
+			require.ErrorIs(t, err, errChallengeOrigin)
+			require.Zero(t, tokenRequests)
+		})
+	}
+}
+
+func TestChallengePolicy_RestoreGetBody(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		kind string
+	}{
+		{"default replay", "default"},
+		{"custom replay", "custom"},
+		{"explicitly disabled replay", "nil"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			req, err := runtime.NewRequest(context.Background(), http.MethodPut, "https://vault.a.b/start")
+			require.NoError(t, err)
+			require.NoError(t, req.SetBody(streaming.NopCloser(strings.NewReader("probe-body")), "text/plain"))
+			var calls int
+			switch test.kind {
+			case "custom":
+				req.Raw().GetBody = func() (io.ReadCloser, error) {
+					calls++
+					return io.NopCloser(strings.NewReader("custom-body")), nil
+				}
+			case "nil":
+				req.Raw().GetBody = nil
+			}
+			k := keyVaultAuthorizer{verifyChallengeResource: true}
+			require.NoError(t, k.authorize(req, func(policy.TokenRequestOptions) error { return nil }))
+			require.Nil(t, req.Raw().GetBody)
+			res := &http.Response{Header: http.Header{}}
+			res.Header.Set("WWW-Authenticate", `Bearer authorization="https://login.microsoftonline.com/tenant", resource="https://a.b"`)
+			require.NoError(t, k.authorizeOnChallenge(req, res, func(policy.TokenRequestOptions) error { return nil }))
+			if test.kind == "nil" {
+				require.Nil(t, req.Raw().GetBody)
+				return
+			}
+			require.NotNil(t, req.Raw().GetBody)
+			body, err := req.Raw().GetBody()
+			require.NoError(t, err)
+			defer func() { require.NoError(t, body.Close()) }()
+			data, err := io.ReadAll(body)
+			require.NoError(t, err)
+			if test.kind == "custom" {
+				require.Equal(t, 1, calls)
+				require.Equal(t, "custom-body", string(data))
+			} else {
+				require.Equal(t, "probe-body", string(data))
+			}
+		})
+	}
 }
 
 func TestChallengePolicy_ResourceHostname(t *testing.T) {

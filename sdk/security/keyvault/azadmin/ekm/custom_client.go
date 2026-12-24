@@ -35,6 +35,12 @@ func NewClient(vaultURL string, credential azcore.TokenCredential, options *Clie
 			DisableChallengeResourceVerification: options.DisableChallengeResourceVerification,
 		},
 	)
+	clientOptions := options.ClientOptions
+	if wrapper, ok := authPolicy.(interface {
+		WrapTransport(policy.Transporter) policy.Transporter
+	}); ok {
+		clientOptions.Transport = wrapper.WrapTransport(clientOptions.Transport)
+	}
 	azcoreClient, err := azcore.NewClient(ainternal.ModuleName, ainternal.Version, runtime.PipelineOptions{
 		APIVersion: runtime.APIVersionOptions{
 			Location: runtime.APIVersionLocationQueryParam,
@@ -44,7 +50,7 @@ func NewClient(vaultURL string, credential azcore.TokenCredential, options *Clie
 		Tracing: runtime.TracingOptions{
 			Namespace: "Microsoft.KeyVault",
 		},
-	}, &options.ClientOptions)
+	}, &clientOptions)
 	if err != nil {
 		return nil, err
 	}

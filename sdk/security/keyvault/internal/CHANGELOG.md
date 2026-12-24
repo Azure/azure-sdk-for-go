@@ -9,6 +9,9 @@
 ### Bugs Fixed
 * `KeyVaultChallengePolicy` now restricts cached authentication parameters to the origin that supplied the challenge.
 * Redirected responses from a different origin are rejected; their challenges are not cached.
+* Fixed request body replay on 307/308 redirects before authentication.
+* Authenticated clients do not follow redirects to another origin, including with caller-provided `*http.Client` transports.
+* Opaque custom transports remain responsible for enforcing their own redirect behavior.
 
 ### Other Changes
 

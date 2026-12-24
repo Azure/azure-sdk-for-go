@@ -10,6 +10,8 @@
 
 ### Bugs Fixed
 
+- Session receivers now honor `RetryOptions` when a connection fails before a session is accepted. [#28286](https://github.com/Azure/azure-sdk-for-go/issues/28286)
+
 ### Other Changes
 
 ## 1.11.0 (2026-10-06)

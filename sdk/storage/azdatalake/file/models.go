@@ -56,6 +56,9 @@ type CreateOptions struct {
 	EncryptionContext *string
 }
 
+// errMissingExpiryType is returned when ExpiresOn is set without an ExpiryType to say how to interpret it.
+var errMissingExpiryType = errors.New("ExpiryType must be set when ExpiresOn is set")
+
 // CreateExpiryValues describes when a newly created file should expire.
 // A zero-value indicates the file has no expiration date.
 type CreateExpiryValues struct {

@@ -68,7 +68,7 @@ func (v SignatureValues) SignWithSharedKey(sharedKeyCredential *SharedKeyCredent
 	startTime, expiryTime, _ := formatTimesForSigning(v.StartTime, v.ExpiryTime, v.SnapshotTime)
 
 	// String to sign: http://msdn.microsoft.com/en-us/library/azure/dn140255.aspx
-	stringToSign := strings.Join([]string{
+	stringToSign, err := joinSigningFields(
 		v.Permissions,
 		startTime,
 		expiryTime,
@@ -81,8 +81,10 @@ func (v SignatureValues) SignWithSharedKey(sharedKeyCredential *SharedKeyCredent
 		v.ContentDisposition, // rscd
 		v.ContentEncoding,    // rsce
 		v.ContentLanguage,    // rscl
-		v.ContentType},       // rsct
-		"\n")
+		v.ContentType)        // rsct
+	if err != nil {
+		return QueryParameters{}, err
+	}
 
 	signature, err := exported.ComputeHMACSHA256(sharedKeyCredential, stringToSign)
 	if err != nil {
@@ -153,7 +155,7 @@ func (v SignatureValues) SignWithUserDelegation(userDelegationCredential *UserDe
 		signedDelegatedUserTenantID = *udk.SignedDelegatedUserTenantID
 	}
 
-	stringToSign := strings.Join([]string{
+	stringToSign, err := joinSigningFields(
 		v.Permissions,
 		startTime,
 		expiryTime,
@@ -179,8 +181,10 @@ func (v SignatureValues) SignWithUserDelegation(userDelegationCredential *UserDe
 		v.ContentDisposition,
 		v.ContentEncoding,
 		v.ContentLanguage,
-		v.ContentType},
-		"\n")
+		v.ContentType)
+	if err != nil {
+		return QueryParameters{}, err
+	}
 
 	signature, err := exported.ComputeUDCHMACSHA256(userDelegationCredential, stringToSign)
 	if err != nil {

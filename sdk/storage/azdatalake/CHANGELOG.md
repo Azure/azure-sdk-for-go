@@ -1,5 +1,16 @@
 # Release History
 
+## 1.8.0-beta.2 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+* SAS signing now returns an error if a field contains a newline character. Newlines separate the fields of the string-to-sign.
+
+### Other Changes
+
 ## 1.8.0-beta.1 (2026-11-13)
 
 ### Features Added

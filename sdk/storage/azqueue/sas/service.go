@@ -51,7 +51,7 @@ func (v QueueSignatureValues) SignWithSharedKey(sharedKeyCredential *SharedKeyCr
 	signedIdentifier := v.Identifier
 
 	// String to sign: http://msdn.microsoft.com/en-us/library/azure/dn140255.aspx
-	stringToSign := strings.Join([]string{
+	stringToSign, err := joinSigningFields(
 		v.Permissions,
 		startTime,
 		expiryTime,
@@ -59,8 +59,10 @@ func (v QueueSignatureValues) SignWithSharedKey(sharedKeyCredential *SharedKeyCr
 		signedIdentifier,
 		v.IPRange.String(),
 		string(v.Protocol),
-		v.Version},
-		"\n")
+		v.Version)
+	if err != nil {
+		return QueryParameters{}, err
+	}
 
 	signature, err := exported.ComputeHMACSHA256(sharedKeyCredential, stringToSign)
 	if err != nil {
@@ -113,7 +115,7 @@ func (v QueueSignatureValues) SignWithUserDelegation(userDelegationCredential *U
 		signedDelegatedUserTenantID = *udk.SignedDelegatedUserTenantID
 	}
 
-	stringToSign := strings.Join([]string{
+	stringToSign, err := joinSigningFields(
 		v.Permissions,
 		startTime,
 		expiryTime,
@@ -131,8 +133,10 @@ func (v QueueSignatureValues) SignWithUserDelegation(userDelegationCredential *U
 		v.SignedDelegatedUserObjectID,
 		v.IPRange.String(),
 		string(v.Protocol),
-		v.Version},
-		"\n")
+		v.Version)
+	if err != nil {
+		return QueryParameters{}, err
+	}
 
 	signature, err := exported.ComputeUDCHMACSHA256(userDelegationCredential, stringToSign)
 	if err != nil {

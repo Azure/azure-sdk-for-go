@@ -285,3 +285,69 @@ func TestFileSignatureValues_SignWithUserDelegationNonUTCTimes(t *testing.T) {
 		})
 	}
 }
+
+func TestFileSignatureValues_SignWithSharedKeyNewline(t *testing.T) {
+	cred, err := exported.NewSharedKeyCredential("fakeaccountname", "AKIAIOSFODNN7EXAMPLE")
+	require.NoError(t, err)
+
+	testdata := []struct {
+		desc string
+		set  func(*SignatureValues)
+	}{
+		{"Identifier", func(v *SignatureValues) { v.Identifier = "a\nb" }},
+		{"FilePath", func(v *SignatureValues) { v.FilePath = "a\nb" }},
+		{"ContentType", func(v *SignatureValues) { v.ContentType = "a\nb" }},
+	}
+
+	for _, c := range testdata {
+		t.Run(c.desc, func(t *testing.T) {
+			v := SignatureValues{
+				ExpiryTime:  time.Date(2026, 10, 15, 11, 0, 0, 0, time.UTC),
+				Permissions: "r",
+				ShareName:   "fakestorageshare",
+				FilePath:    "fakestoragefile",
+			}
+			c.set(&v)
+			_, err := v.SignWithSharedKey(cred)
+			require.ErrorIs(t, err, errNewlineInSigningField)
+		})
+	}
+}
+
+func TestFileSignatureValues_SignWithUserDelegationNewline(t *testing.T) {
+	start := time.Date(2026, 10, 15, 10, 0, 0, 0, time.UTC)
+	expiry := start.Add(time.Hour)
+	oid, tid, svc, ver, val := "fakeoid", "faketid", "f", "2020-02-10", "AKIAIOSFODNN7EXAMPLE"
+	udc := exported.NewUserDelegationCredential("fakeaccountname", exported.UserDelegationKey{
+		SignedOID:     &oid,
+		SignedTID:     &tid,
+		SignedStart:   &start,
+		SignedExpiry:  &expiry,
+		SignedService: &svc,
+		SignedVersion: &ver,
+		Value:         &val,
+	})
+
+	testdata := []struct {
+		desc string
+		set  func(*SignatureValues)
+	}{
+		{"FilePath", func(v *SignatureValues) { v.FilePath = "a\nb" }},
+		{"SignedDelegatedUserObjectID", func(v *SignatureValues) { v.SignedDelegatedUserObjectID = "a\nb" }},
+		{"ContentType", func(v *SignatureValues) { v.ContentType = "a\nb" }},
+	}
+
+	for _, c := range testdata {
+		t.Run(c.desc, func(t *testing.T) {
+			v := SignatureValues{
+				ExpiryTime:  time.Date(2026, 10, 15, 11, 0, 0, 0, time.UTC),
+				Permissions: "r",
+				ShareName:   "fakestorageshare",
+				FilePath:    "fakestoragefile",
+			}
+			c.set(&v)
+			_, err := v.SignWithUserDelegation(udc)
+			require.ErrorIs(t, err, errNewlineInSigningField)
+		})
+	}
+}

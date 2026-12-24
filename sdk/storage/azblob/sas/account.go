@@ -7,7 +7,6 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"strings"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/exported"
@@ -56,7 +55,7 @@ func (v AccountSignatureValues) SignWithSharedKey(sharedKeyCredential *SharedKey
 
 	startTime, expiryTime, _ := formatTimesForSigning(v.StartTime, v.ExpiryTime, time.Time{})
 
-	stringToSign := strings.Join([]string{
+	stringToSign, err := joinSigningFields(
 		sharedKeyCredential.AccountName(),
 		v.Permissions,
 		"b", // blob service
@@ -67,8 +66,10 @@ func (v AccountSignatureValues) SignWithSharedKey(sharedKeyCredential *SharedKey
 		string(v.Protocol),
 		v.Version,
 		v.EncryptionScope,
-		""}, // That is right, the account SAS requires a terminating extra newline
-		"\n")
+		"") // That is right, the account SAS requires a terminating extra newline
+	if err != nil {
+		return QueryParameters{}, err
+	}
 
 	signature, err := exported.ComputeHMACSHA256(sharedKeyCredential, stringToSign)
 	if err != nil {

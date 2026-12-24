@@ -347,6 +347,16 @@ type RecoveryPlanActionsClientBeginFailoverOptions struct {
 	ResumeToken string
 }
 
+// RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions contains the optional parameters for the RecoveryPlanActionsClient.BeginFetchRecoveryPoints
+// method.
+type RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions struct {
+	// The content of the action request
+	Body *FetchRecoveryPointsRequest
+
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
 // RecoveryPlanActionsClientBeginFinalizeOptions contains the optional parameters for the RecoveryPlanActionsClient.BeginFinalize
 // method.
 type RecoveryPlanActionsClientBeginFinalizeOptions struct {
@@ -359,6 +369,16 @@ type RecoveryPlanActionsClientBeginFinalizeOptions struct {
 type RecoveryPlanActionsClientBeginReprotectOptions struct {
 	// The content of the action request
 	Body *ReprotectRequest
+
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// RecoveryPlanActionsClientBeginRestoreOptions contains the optional parameters for the RecoveryPlanActionsClient.BeginRestore
+// method.
+type RecoveryPlanActionsClientBeginRestoreOptions struct {
+	// The content of the action request
+	Body *RecoveryPlanRestoreContent
 
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
@@ -411,6 +431,16 @@ type RecoveryPlanActionsClientBeginValidateForOperationOptions struct {
 type RecoveryPlanActionsClientBeginValidateForReprotectOptions struct {
 	// The content of the action request
 	Body *ReprotectRequest
+
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// RecoveryPlanActionsClientBeginValidateForRestoreOptions contains the optional parameters for the RecoveryPlanActionsClient.BeginValidateForRestore
+// method.
+type RecoveryPlanActionsClientBeginValidateForRestoreOptions struct {
+	// The content of the action request
+	Body *RecoveryPlanRestoreContent
 
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string

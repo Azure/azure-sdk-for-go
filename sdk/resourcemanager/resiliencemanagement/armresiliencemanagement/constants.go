@@ -5,7 +5,7 @@
 package armresiliencemanagement
 
 const (
-	version20261130Preview string = "2026-11-30-preview"
+	version20261231Preview string = "2026-12-31-preview"
 )
 
 // ActionTask - An action task type indicates the type of action task.
@@ -84,20 +84,24 @@ func PossibleAutoFailoverValues() []AutoFailover {
 type BackupType string
 
 const (
-	// BackupTypeLog - Log backups that provide point-in-time recovery candidates.
-	BackupTypeLog BackupType = "Log"
+	// BackupTypeFullDifferential - Full and differential backups.
+	BackupTypeFullDifferential BackupType = "FullDifferential"
+	// BackupTypeFullDifferentialAndLog - Full and differential backups, plus log backups that provide point-in-time recovery
+	// candidates.
+	BackupTypeFullDifferentialAndLog BackupType = "FullDifferentialAndLog"
 	// BackupTypeSnapshot - Snapshot backups.
 	BackupTypeSnapshot BackupType = "Snapshot"
-	// BackupTypeStreaming - Streaming backups, including full, differential, incremental, and other supported backup categories.
-	BackupTypeStreaming BackupType = "Streaming"
+	// BackupTypeSnapshotAndLog - Snapshot backups, plus log backups that provide point-in-time recovery candidates.
+	BackupTypeSnapshotAndLog BackupType = "SnapshotAndLog"
 )
 
 // PossibleBackupTypeValues returns the possible values for the BackupType const type.
 func PossibleBackupTypeValues() []BackupType {
 	return []BackupType{
-		BackupTypeLog,
+		BackupTypeFullDifferential,
+		BackupTypeFullDifferentialAndLog,
 		BackupTypeSnapshot,
-		BackupTypeStreaming,
+		BackupTypeSnapshotAndLog,
 	}
 }
 
@@ -1168,6 +1172,8 @@ const (
 	RecoveryResourceInclusionEligibilityCanBeIncluded RecoveryResourceInclusionEligibility = "CanBeIncluded"
 	// RecoveryResourceInclusionEligibilityCannotBeIncluded - The recovery resource cannot be included.
 	RecoveryResourceInclusionEligibilityCannotBeIncluded RecoveryResourceInclusionEligibility = "CannotBeIncluded"
+	// RecoveryResourceInclusionEligibilityUnsupported - The recovery resource is not supported for inclusion.
+	RecoveryResourceInclusionEligibilityUnsupported RecoveryResourceInclusionEligibility = "Unsupported"
 )
 
 // PossibleRecoveryResourceInclusionEligibilityValues returns the possible values for the RecoveryResourceInclusionEligibility const type.
@@ -1175,6 +1181,7 @@ func PossibleRecoveryResourceInclusionEligibilityValues() []RecoveryResourceIncl
 	return []RecoveryResourceInclusionEligibility{
 		RecoveryResourceInclusionEligibilityCanBeIncluded,
 		RecoveryResourceInclusionEligibilityCannotBeIncluded,
+		RecoveryResourceInclusionEligibilityUnsupported,
 	}
 }
 
@@ -1321,6 +1328,9 @@ func PossibleResourceFeasibilityReviewTypeValues() []ResourceFeasibilityReviewTy
 type ResourceInclusionDisabledReason string
 
 const (
+	// ResourceInclusionDisabledReasonNotRecoverableInTargetLocations - The resource is not recoverable in any of the recovery
+	// plan's target locations.
+	ResourceInclusionDisabledReasonNotRecoverableInTargetLocations ResourceInclusionDisabledReason = "NotRecoverableInTargetLocations"
 	// ResourceInclusionDisabledReasonResourceActiveActiveProtection - The resource uses active-active protection.
 	ResourceInclusionDisabledReasonResourceActiveActiveProtection ResourceInclusionDisabledReason = "ResourceActiveActiveProtection"
 	// ResourceInclusionDisabledReasonResourceHighlyAvailable - The resource is highly available and does not require recovery-plan
@@ -1331,6 +1341,7 @@ const (
 // PossibleResourceInclusionDisabledReasonValues returns the possible values for the ResourceInclusionDisabledReason const type.
 func PossibleResourceInclusionDisabledReasonValues() []ResourceInclusionDisabledReason {
 	return []ResourceInclusionDisabledReason{
+		ResourceInclusionDisabledReasonNotRecoverableInTargetLocations,
 		ResourceInclusionDisabledReasonResourceActiveActiveProtection,
 		ResourceInclusionDisabledReasonResourceHighlyAvailable,
 	}
@@ -1358,6 +1369,12 @@ func PossibleResourceInclusionStateValues() []ResourceInclusionState {
 type ResourceProtectionSolutionType string
 
 const (
+	// ResourceProtectionSolutionTypeAzureBackupDataProtection - Resource is protected with Azure Backup using a Data Protection
+	// backup vault.
+	ResourceProtectionSolutionTypeAzureBackupDataProtection ResourceProtectionSolutionType = "AzureBackupDataProtection"
+	// ResourceProtectionSolutionTypeAzureBackupRecoveryServices - Resource is protected with Azure Backup using a Recovery Services
+	// vault.
+	ResourceProtectionSolutionTypeAzureBackupRecoveryServices ResourceProtectionSolutionType = "AzureBackupRecoveryServices"
 	// ResourceProtectionSolutionTypeAzureCosmosDB - Resource is protected with Azure Cosmos DB multiregion replication using
 	// customer-managed failover, where recovery promotes a secondary region to the write region.
 	ResourceProtectionSolutionTypeAzureCosmosDB ResourceProtectionSolutionType = "AzureCosmosDB"
@@ -1390,6 +1407,8 @@ const (
 // PossibleResourceProtectionSolutionTypeValues returns the possible values for the ResourceProtectionSolutionType const type.
 func PossibleResourceProtectionSolutionTypeValues() []ResourceProtectionSolutionType {
 	return []ResourceProtectionSolutionType{
+		ResourceProtectionSolutionTypeAzureBackupDataProtection,
+		ResourceProtectionSolutionTypeAzureBackupRecoveryServices,
 		ResourceProtectionSolutionTypeAzureCosmosDB,
 		ResourceProtectionSolutionTypeAzureNative,
 		ResourceProtectionSolutionTypeAzureNetAppFiles,
@@ -1484,6 +1503,26 @@ const (
 func PossibleResourceTypeCategoriesValues() []ResourceTypeCategories {
 	return []ResourceTypeCategories{
 		ResourceTypeCategoriesAzureSiteRecoveryVMsPresent,
+	}
+}
+
+// RestoreFilterType - Whether matching resources are included in or excluded from this restore request.
+type RestoreFilterType string
+
+const (
+	// RestoreFilterTypeExclude - Removes the union of resources matching the supplied selectors from the plan's included resource
+	// catalog.
+	RestoreFilterTypeExclude RestoreFilterType = "Exclude"
+	// RestoreFilterTypeInclude - Selects the union of resources matching the supplied recovery resource, workload, and recovery
+	// group selectors within the plan's included resource catalog.
+	RestoreFilterTypeInclude RestoreFilterType = "Include"
+)
+
+// PossibleRestoreFilterTypeValues returns the possible values for the RestoreFilterType const type.
+func PossibleRestoreFilterTypeValues() []RestoreFilterType {
+	return []RestoreFilterType{
+		RestoreFilterTypeExclude,
+		RestoreFilterTypeInclude,
 	}
 }
 

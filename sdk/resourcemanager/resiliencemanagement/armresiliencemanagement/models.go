@@ -173,6 +173,24 @@ type CustomFaultDetails struct {
 	ScriptResourceID *string
 }
 
+// CyberRecoveryRestoreReadinessStatus - Details of the most recent restore readiness check of a cyber recovery plan.
+type CyberRecoveryRestoreReadinessStatus struct {
+	// READ-ONLY; Error details for the most recent execution of the recovery orchestration plan.
+	ErrorDetails *ErrorDetail
+
+	// READ-ONLY; The resource ID of the recovery job that ran the restore readiness check.
+	JobID *string
+
+	// READ-ONLY; The most recent execution time of the recovery orchestration plan in UTC.
+	LastExecutedAt *time.Time
+
+	// READ-ONLY; The status of the most recent execution of the recovery orchestration plan.
+	OperationStatus *RecoveryOperationStatus
+
+	// READ-ONLY; Whether the restore readiness check was triggered by a user or by the system.
+	TriggeredBy *JobTriggeredBy
+}
+
 // CyberResiliencyGroupProperties - Cyber resiliency properties for a recovery orchestration group.
 type CyberResiliencyGroupProperties struct {
 	// CONSTANT; The resiliency type represented by these properties.
@@ -199,6 +217,9 @@ type CyberResiliencyPlanProperties struct {
 
 	// REQUIRED; The required subscriptions and locations where recovery is targeted.
 	TargetEnvironment *TargetEnvironment
+
+	// READ-ONLY; The status of the most recent restore readiness check of the recovery plan.
+	LatestRestoreReadinessStatus *CyberRecoveryRestoreReadinessStatus
 }
 
 // GetRecoveryPlanResiliencyProperties implements the RecoveryPlanResiliencyPropertiesClassification interface for type CyberResiliencyPlanProperties.
@@ -914,6 +935,19 @@ type FaultProperties struct {
 	DefaultFault *FaultDetails
 }
 
+// FetchRecoveryPointsRequest - Optional scope and request-only recovery point policy overrides for fetching recovery points.
+// Overrides apply only to this request and do not modify the recovery plan or its saved recovery configuration profiles.
+type FetchRecoveryPointsRequest struct {
+	// Selected recovery groups and their optional recovery point policy overrides.
+	RecoveryGroups []*RecoveryGroupsInput
+
+	// The request-wide recovery point policy override.
+	RecoveryPointPolicy *RecoveryPointPolicy
+
+	// Selected sets of recovery resources, each with an optional shared recovery point policy override.
+	RecoveryResources []*RecoveryResourcePolicySet
+}
+
 // FileShareRecoveryConfig - Recovery configuration for an Azure Files workload.
 type FileShareRecoveryConfig struct {
 	// REQUIRED; The target storage account.
@@ -1119,8 +1153,20 @@ func (i *InfrastructureResiliencyResourceProperties) GetRecoveryResourceResilien
 	}
 }
 
+// JobAdditionalDetail - A name-value pair that provides an additional job detail.
+type JobAdditionalDetail struct {
+	// REQUIRED; The name of the job detail.
+	Name *string
+
+	// REQUIRED; The value of the job detail.
+	Value *string
+}
+
 // JobErrorInfo - Job Error information.
 type JobErrorInfo struct {
+	// READ-ONLY; Structured child errors that provide additional details about this error. Each child can contain further errors.
+	AdditionalErrorDetails []*JobErrorInfo
+
 	// READ-ONLY; A code representing the error.
 	ErrorCode *string
 
@@ -1133,6 +1179,10 @@ type JobErrorInfo struct {
 
 // JobExtendedInfo - Additional information for job.
 type JobExtendedInfo struct {
+	// READ-ONLY; Additional job details as name-value pairs. The service can add new names without an API version change; clients
+	// should ignore unrecognized names.
+	AdditionalDetails []*JobAdditionalDetail
+
 	// READ-ONLY; Non localized error message on job execution.
 	DynamicErrorMessage *string
 
@@ -1558,9 +1608,6 @@ type RecoveryConfigProfileProperties struct {
 	// REQUIRED; The workload-specific recovery configuration.
 	WorkloadConfig WorkloadConfigClassification
 
-	// READ-ONLY; The workload type configured by this profile. This response-only value is populated by the service from workloadConfig.workloadType.
-	WorkloadType *WorkloadType
-
 	// Default recovery point selection.
 	RecoveryPointPolicy *RecoveryPointPolicy
 
@@ -1575,6 +1622,9 @@ type RecoveryConfigProfileProperties struct {
 
 	// READ-ONLY; The provisioning state of the recovery configuration profile.
 	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The workload type configured by this profile. This response-only value is populated by the service from workloadConfig.workloadType.
+	WorkloadType *WorkloadType
 }
 
 // RecoveryGroup - Represents a recovery orchestration group resource in the Azure Resilience Management provider namespace.
@@ -1723,6 +1773,18 @@ type RecoveryGroupResiliencyProperties struct {
 // RecoveryGroupResiliencyProperties.
 func (r *RecoveryGroupResiliencyProperties) GetRecoveryGroupResiliencyProperties() *RecoveryGroupResiliencyProperties {
 	return r
+}
+
+// RecoveryGroupsInput - Selects a recovery group in the recovery plan, with an optional request-only recovery point policy
+// override. Used by Restore, ValidateForRestore, and FetchRecoveryPoints.
+type RecoveryGroupsInput struct {
+	// REQUIRED; The GUID identifying the recovery group within the recovery plan.
+	RecoveryGroupID *string
+
+	// A request-only recovery point policy for the selected recovery group. An explicit resource recovery point selection takes
+	// precedence; this policy overrides operation and profile defaults. Restore and ValidateForRestore Exclude filters cannot
+	// specify a recovery group policy.
+	RecoveryPointPolicy *RecoveryPointPolicy
 }
 
 // RecoveryGroupsSetting - Settings for the recovery orchestration groups.
@@ -1890,6 +1952,9 @@ type RecoveryJobResourceProperties struct {
 	// READ-ONLY; The recovery action settings.
 	RecoveryGroupActionSettings *RecoveryGroupActionSettings
 
+	// READ-ONLY; The unique identifier of the recovery orchestration group that contains the resource.
+	RecoveryGroupID *string
+
 	// READ-ONLY; The resource for which this job was created. This is typically the resource that the job is intended to manage
 	// or operate on.
 	ResourceID *string
@@ -2046,10 +2111,22 @@ func (r *RecoveryPlanResiliencyProperties) GetRecoveryPlanResiliencyProperties()
 	return r
 }
 
+// RecoveryPlanRestoreContent - Request options shared by Restore and ValidateForRestore. Selections and recovery point policies
+// apply only to this request and do not modify the recovery plan or its saved recovery configuration profiles.
+type RecoveryPlanRestoreContent struct {
+	// The operation-wide recovery point policy. An explicit resource recoveryPointId or pointInTime takes precedence, followed
+	// by a recovery group policy, this operation policy, the associated profile policy, and finally Latest. All overrides are
+	// transient and do not modify saved profiles.
+	RecoveryPointPolicy *RecoveryPointPolicy
+
+	// An optional filter over the recovery plan's included resource catalog. Omission selects all included resources.
+	ResourceFilter *RestoreResourceFilter
+}
+
 // RecoveryPointPolicy - Default recovery point selection for a recovery configuration profile.
 type RecoveryPointPolicy struct {
-	// REQUIRED; The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include Log, even
-	// when other mechanisms are also selected.
+	// REQUIRED; The explicit, non-empty list of unique backup mechanisms to consider. Random selection cannot include a backup
+	// type that contains log backups, even when other mechanisms are also selected.
 	BackupType []*BackupType
 
 	// REQUIRED; The recovery point selection policy type.
@@ -2097,6 +2174,15 @@ type RecoveryResourceListResult struct {
 
 	// The link to the next page of items
 	NextLink *string
+}
+
+// RecoveryResourcePolicySet - Recovery resource selectors that share one optional request-only recovery point policy override.
+type RecoveryResourcePolicySet struct {
+	// REQUIRED; GUIDs identifying recovery resources within the recovery plan.
+	RecoveryResourceIDs []*string
+
+	// The recovery point policy override shared by the recovery resources in this set.
+	RecoveryPointPolicy *RecoveryPointPolicy
 }
 
 // RecoveryResourceProperties - Definition of recovery orchestration resource property associated with recovery orchestration
@@ -2176,6 +2262,25 @@ type RecoveryResourceResiliencyProperties struct {
 // type RecoveryResourceResiliencyProperties.
 func (r *RecoveryResourceResiliencyProperties) GetRecoveryResourceResiliencyProperties() *RecoveryResourceResiliencyProperties {
 	return r
+}
+
+// RecoveryResourcesInput - Selects a recovery resource within the plan by GUID. The service resolves its backup protected
+// items from the resource catalog. recoveryPointId and pointInTime are alternatives; the service rejects a request containing
+// both for the same resource. Either selection overrides group, operation, and profile policies. When neither is supplied,
+// policy precedence applies. Exclude selectors must omit both.
+type RecoveryResourcesInput struct {
+	// REQUIRED; The GUID identifying the recovery resource within the selected recovery plan. This is not an Azure resource ID
+	// or a backup protected item ID.
+	RecoveryResourceID *string
+
+	// An optional UTC timestamp for point-in-time recovery of the selected resource. Mutually exclusive with recoveryPointId
+	// and not allowed in Exclude filters. The service validates that the resource supports point-in-time recovery and that the
+	// timestamp is recoverable.
+	PointInTime *time.Time
+
+	// An optional recovery point name or full recovery point Azure resource ID. The service verifies ownership against the selected
+	// resource's backup protected items. Mutually exclusive with pointInTime and not allowed in Exclude filters.
+	RecoveryPointID *string
 }
 
 // RegionalDrillProperties - Definition of Regional Drill properties.
@@ -2724,6 +2829,25 @@ func (r *ResourceStorageAccountProtectionSetting) GetResourceBaseProtectionSolut
 	}
 }
 
+// RestoreResourceFilter - Selects included recovery plan resources by resource GUID, workload, or recovery group. Criteria
+// form a union, not an intersection. Exclude removes that union and cannot specify recovery point IDs, point-in-time selections,
+// or recovery group policy overrides.
+type RestoreResourceFilter struct {
+	// REQUIRED; Whether matching resources are included in or excluded from the request.
+	FilterType *RestoreFilterType
+
+	// Recovery group selectors and optional request-only recovery point policy overrides. Duplicate recoveryGroupId values are
+	// not allowed.
+	RecoveryGroups []*RecoveryGroupsInput
+
+	// Recovery resource GUID selectors with optional per-resource recovery point IDs or point-in-time selections. Duplicate recoveryResourceId
+	// values are not allowed.
+	RecoveryResources []*RecoveryResourcesInput
+
+	// Workload selectors combined with the recovery resource and recovery group selectors by union.
+	WorkloadTypes []*WorkloadType
+}
+
 // SKUDetails - SKU details for a resource feasibility review, used for both the current target SKU and the recommended alternate
 // SKUs.
 type SKUDetails struct {
@@ -3091,18 +3215,6 @@ type UserConfirmationItem struct {
 
 // VMRecoveryConfig - Recovery configuration for an Azure virtual machine.
 type VMRecoveryConfig struct {
-	// REQUIRED; The target resource group.
-	ResourceGroup *TargetResourceSpec
-
-	// REQUIRED; The target storage account.
-	StorageAccount *TargetResourceSpec
-
-	// REQUIRED; The target subnet.
-	Subnet *TargetResourceSpec
-
-	// REQUIRED; The target virtual network.
-	VirtualNetwork *TargetResourceSpec
-
 	// CONSTANT; The workload type represented by this configuration.
 	// Field has constant value WorkloadTypeAzureVM, any specified value is ignored.
 	WorkloadType *WorkloadType
@@ -3116,8 +3228,20 @@ type VMRecoveryConfig struct {
 	// The virtual machine recovery behavior. Defaults to creating a new virtual machine.
 	RecoveryType *RecoveryType
 
+	// The target resource group.
+	ResourceGroup *TargetResourceSpec
+
+	// The target storage account.
+	StorageAccount *TargetResourceSpec
+
+	// The target subnet.
+	Subnet *TargetResourceSpec
+
 	// The prefix used when naming recovered virtual machines.
 	TargetNamePrefix *string
+
+	// The target virtual network.
+	VirtualNetwork *TargetResourceSpec
 
 	// The target availability zones.
 	Zones []*string

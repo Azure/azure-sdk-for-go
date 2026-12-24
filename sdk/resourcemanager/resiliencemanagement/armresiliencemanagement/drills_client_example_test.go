@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement/v2"
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/Drills_AddOrUpdateResources_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_AddOrUpdateResources_MaximumSet_Gen.json
 func ExampleDrillsClient_BeginAddOrUpdateResources() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -83,7 +83,7 @@ func ExampleDrillsClient_BeginAddOrUpdateResources() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_Create_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_Create_MaximumSet_Gen.json
 func ExampleDrillsClient_BeginCreate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -366,7 +366,7 @@ func ExampleDrillsClient_BeginCreate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_Delete_MaximumSet_Gen.json
 func ExampleDrillsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -387,7 +387,7 @@ func ExampleDrillsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_End_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_End_MaximumSet_Gen.json
 func ExampleDrillsClient_BeginEnd() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -416,7 +416,7 @@ func ExampleDrillsClient_BeginEnd() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_ResyncReadinessCheck_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_ResyncReadinessCheck_MaximumSet_Gen.json
 func ExampleDrillsClient_BeginResyncReadinessCheck() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -437,7 +437,7 @@ func ExampleDrillsClient_BeginResyncReadinessCheck() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_Start_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_Start_MaximumSet_Gen.json
 func ExampleDrillsClient_BeginStart() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -465,7 +465,7 @@ func ExampleDrillsClient_BeginStart() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_Update_MaximumSet_Gen.json
 func ExampleDrillsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -550,7 +550,7 @@ func ExampleDrillsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_ValidateForExecution_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_ValidateForExecution_MaximumSet_Gen.json
 func ExampleDrillsClient_BeginValidateForExecution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -582,7 +582,7 @@ func ExampleDrillsClient_BeginValidateForExecution() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_Get_MaximumSet_Gen.json
 func ExampleDrillsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -787,7 +787,7 @@ func ExampleDrillsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/Drills_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/Drills_List_MaximumSet_Gen.json
 func ExampleDrillsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -998,7 +998,7 @@ func ExampleDrillsClient_NewListPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/drills?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/drills?api-version=2026-12-31-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}

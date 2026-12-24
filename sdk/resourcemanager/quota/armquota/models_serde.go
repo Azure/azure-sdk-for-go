@@ -1670,6 +1670,7 @@ func (o *OperationResponse) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type Properties.
 func (p Properties) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "comment", p.Comment)
 	populate(objectMap, "isQuotaApplicable", p.IsQuotaApplicable)
 	populate(objectMap, "limit", p.Limit)
 	populate(objectMap, "name", p.Name)
@@ -1689,6 +1690,9 @@ func (p *Properties) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "comment":
+			err = unpopulate(val, "Comment", &p.Comment)
+			delete(rawMsg, key)
 		case "isQuotaApplicable":
 			err = unpopulate(val, "IsQuotaApplicable", &p.IsQuotaApplicable)
 			delete(rawMsg, key)
@@ -2009,6 +2013,7 @@ func (s *ServiceErrorDetail) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type SubRequest.
 func (s SubRequest) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "comment", s.Comment)
 	populate(objectMap, "limit", s.Limit)
 	populate(objectMap, "message", s.Message)
 	populate(objectMap, "name", s.Name)
@@ -2028,6 +2033,9 @@ func (s *SubRequest) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "comment":
+			err = unpopulate(val, "Comment", &s.Comment)
+			delete(rawMsg, key)
 		case "limit":
 			s.Limit, err = unmarshalLimitJSONObjectClassification(val)
 			delete(rawMsg, key)

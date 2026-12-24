@@ -19,7 +19,7 @@ import (
 // GroupQuotaLimitsRequestClient contains the methods for the GroupQuotaLimitsRequest group.
 // Don't use this type directly, use NewGroupQuotaLimitsRequestClient() instead.
 //
-// Generated from API version 2026-09-01-preview
+// Generated from API version 2026-12-01-preview
 type GroupQuotaLimitsRequestClient struct {
 	internal *arm.Client
 }
@@ -120,7 +120,7 @@ func (client *GroupQuotaLimitsRequestClient) updateCreateRequest(ctx context.Con
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -175,7 +175,7 @@ func (client *GroupQuotaLimitsRequestClient) getCreateRequest(ctx context.Contex
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -256,7 +256,7 @@ func (client *GroupQuotaLimitsRequestClient) listCreateRequest(ctx context.Conte
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
 		reqQP.Set("$filter", filter)
-		reqQP.Set("api-version", version20260901Preview)
+		reqQP.Set("api-version", version20261201Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

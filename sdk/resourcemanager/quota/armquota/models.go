@@ -605,6 +605,11 @@ type OperationResponse struct {
 
 // Properties - Quota properties for the specified resource.
 type Properties struct {
+	// Optional reason for the quota request. Echoed in a synchronous (200) quota update response and returned in the quota request
+	// details. Not returned when reading current quota limits, so it's absent from the final result of a quota update that completes
+	// asynchronously. Don't include personal or confidential information.
+	Comment *string
+
 	// Resource quota limit properties.
 	Limit LimitJSONObjectClassification
 
@@ -746,6 +751,9 @@ type SubRequest struct {
 	// Quota limit units, such as Count and Bytes. When requesting quota, use the **unit** value returned in the GET response
 	// in the request body of your PUT operation.
 	Unit *string
+
+	// READ-ONLY; Reason submitted with the quota request. Don't include personal or confidential information.
+	Comment *string
 
 	// READ-ONLY; User-friendly status message.
 	Message *string

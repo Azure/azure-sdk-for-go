@@ -7,11 +7,11 @@ package armquota_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01-preview/getQuotaRequestStatusById.json
+// Generated from example definition: 2026-12-01-preview/getQuotaRequestStatusById.json
 func ExampleRequestStatusClient_Get_quotaRequestStatus() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -48,6 +48,7 @@ func ExampleRequestStatusClient_Get_quotaRequestStatus() {
 	// 						LimitObjectType: to.Ptr(armquota.LimitTypeLimitValue),
 	// 						Value: to.Ptr[int32](50),
 	// 					},
+	// 					Comment: to.Ptr("Needed for a new production deployment in East US."),
 	// 					Message: to.Ptr("Request completed"),
 	// 					ProvisioningState: to.Ptr(armquota.QuotaRequestStateSucceeded),
 	// 					Unit: to.Ptr("Count"),
@@ -58,7 +59,7 @@ func ExampleRequestStatusClient_Get_quotaRequestStatus() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/getQuotaRequestStatusFailed.json
+// Generated from example definition: 2026-12-01-preview/getQuotaRequestStatusFailed.json
 func ExampleRequestStatusClient_Get_quotaRequestFailed() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -109,7 +110,7 @@ func ExampleRequestStatusClient_Get_quotaRequestFailed() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/getQuotaRequestStatusInProgress.json
+// Generated from example definition: 2026-12-01-preview/getQuotaRequestStatusInProgress.json
 func ExampleRequestStatusClient_Get_quotaRequestInProgress() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -169,7 +170,7 @@ func ExampleRequestStatusClient_Get_quotaRequestInProgress() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/getQuotaRequestsHistory.json
+// Generated from example definition: 2026-12-01-preview/getQuotaRequestsHistory.json
 func ExampleRequestStatusClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -213,6 +214,7 @@ func ExampleRequestStatusClient_NewListPager() {
 		// 								LimitObjectType: to.Ptr(armquota.LimitTypeLimitValue),
 		// 								Value: to.Ptr[int32](50),
 		// 							},
+		// 							Comment: to.Ptr("Needed for a new production deployment in East US."),
 		// 							Message: to.Ptr("Request completed"),
 		// 							ProvisioningState: to.Ptr(armquota.QuotaRequestState("Success")),
 		// 							SubRequestID: to.Ptr("AD07450A-DE86-4FD3-859B-107BEF218C4C"),

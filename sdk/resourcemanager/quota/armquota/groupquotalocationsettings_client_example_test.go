@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasEnforcement/PutGroupQuotaEnforcement.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasEnforcement/PutGroupQuotaEnforcement.json
 func ExampleGroupQuotaLocationSettingsClient_BeginCreateOrUpdate_groupQuotaLocationSettingsCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -52,7 +52,7 @@ func ExampleGroupQuotaLocationSettingsClient_BeginCreateOrUpdate_groupQuotaLocat
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasEnforcement/PutGroupQuotaEnforcementFailed.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasEnforcement/PutGroupQuotaEnforcementFailed.json
 func ExampleGroupQuotaLocationSettingsClient_BeginCreateOrUpdate_groupQuotaLocationSettingsCreateOrUpdateFailed() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -93,7 +93,7 @@ func ExampleGroupQuotaLocationSettingsClient_BeginCreateOrUpdate_groupQuotaLocat
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasEnforcement/PatchGroupQuotaEnforcement.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasEnforcement/PatchGroupQuotaEnforcement.json
 func ExampleGroupQuotaLocationSettingsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -133,7 +133,7 @@ func ExampleGroupQuotaLocationSettingsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotasEnforcement/GetGroupQuotaEnforcement.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotasEnforcement/GetGroupQuotaEnforcement.json
 func ExampleGroupQuotaLocationSettingsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

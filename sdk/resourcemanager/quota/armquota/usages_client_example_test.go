@@ -7,11 +7,11 @@ package armquota_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01-preview/getComputeOneSkuUsages.json
+// Generated from example definition: 2026-12-01-preview/getComputeOneSkuUsages.json
 func ExampleUsagesClient_Get_quotasUsagesRequestForCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -50,7 +50,7 @@ func ExampleUsagesClient_Get_quotasUsagesRequestForCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/getNetworkOneSkuUsages.json
+// Generated from example definition: 2026-12-01-preview/getNetworkOneSkuUsages.json
 func ExampleUsagesClient_Get_quotasUsagesRequestForNetwork() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -89,7 +89,7 @@ func ExampleUsagesClient_Get_quotasUsagesRequestForNetwork() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/getComputeUsages.json
+// Generated from example definition: 2026-12-01-preview/getComputeUsages.json
 func ExampleUsagesClient_NewListPager_quotasListUsagesForCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -313,7 +313,7 @@ func ExampleUsagesClient_NewListPager_quotasListUsagesForCompute() {
 	}
 }
 
-// Generated from example definition: 2026-09-01-preview/getMachineLearningServicesUsages.json
+// Generated from example definition: 2026-12-01-preview/getMachineLearningServicesUsages.json
 func ExampleUsagesClient_NewListPager_quotasListUsagesMachineLearningServices() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -376,7 +376,7 @@ func ExampleUsagesClient_NewListPager_quotasListUsagesMachineLearningServices() 
 	}
 }
 
-// Generated from example definition: 2026-09-01-preview/getNetworkUsages.json
+// Generated from example definition: 2026-12-01-preview/getNetworkUsages.json
 func ExampleUsagesClient_NewListPager_quotasListUsagesForNetwork() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

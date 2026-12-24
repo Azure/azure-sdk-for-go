@@ -19,7 +19,7 @@ import (
 // GroupQuotaSubscriptionAllocationClient contains the methods for the GroupQuotaSubscriptionAllocation group.
 // Don't use this type directly, use NewGroupQuotaSubscriptionAllocationClient() instead.
 //
-// Generated from API version 2026-09-01-preview
+// Generated from API version 2026-12-01-preview
 type GroupQuotaSubscriptionAllocationClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -101,7 +101,7 @@ func (client *GroupQuotaSubscriptionAllocationClient) listCreateRequest(ctx cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260901Preview)
+	reqQP.Set("api-version", version20261201Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil

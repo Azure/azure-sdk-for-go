@@ -17,7 +17,7 @@ import (
 // OperationClient contains the methods for the Operation group.
 // Don't use this type directly, use NewOperationClient() instead.
 //
-// Generated from API version 2026-09-01-preview
+// Generated from API version 2026-12-01-preview
 type OperationClient struct {
 	internal *arm.Client
 }
@@ -79,7 +79,7 @@ func (client *OperationClient) listCreateRequest(ctx context.Context, nextLink s
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260901Preview)
+		reqQP.Set("api-version", version20261201Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotas/PutGroupQuotas.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotas/PutGroupQuotas.json
 func ExampleGroupQuotasClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -52,7 +52,7 @@ func ExampleGroupQuotasClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotas/DeleteGroupQuotas.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotas/DeleteGroupQuotas.json
 func ExampleGroupQuotasClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -73,7 +73,7 @@ func ExampleGroupQuotasClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotas/PatchGroupQuotas.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotas/PatchGroupQuotas.json
 func ExampleGroupQuotasClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -109,7 +109,7 @@ func ExampleGroupQuotasClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotas/GetGroupQuotas.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotas/GetGroupQuotas.json
 func ExampleGroupQuotasClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -141,7 +141,7 @@ func ExampleGroupQuotasClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/GroupQuotas/ListGroupQuotas.json
+// Generated from example definition: 2026-12-01-preview/GroupQuotas/ListGroupQuotas.json
 func ExampleGroupQuotasClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

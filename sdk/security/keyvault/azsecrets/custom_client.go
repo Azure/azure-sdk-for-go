@@ -9,6 +9,7 @@ import (
 	"cmp"
 	"errors"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"strings"
 
@@ -71,11 +72,32 @@ type vaultOriginPolicy struct {
 func (p vaultOriginPolicy) Do(req *policy.Request) (*http.Response, error) {
 	u := req.Raw().URL
 	if u.Scheme != p.endpoint.Scheme || u.User != nil ||
-		!strings.EqualFold(u.Hostname(), p.endpoint.Hostname()) ||
-		cmp.Or(u.Port(), "443") != cmp.Or(p.endpoint.Port(), "443") {
+		!sameVaultHost(u.Hostname(), p.endpoint.Hostname()) ||
+		effectivePort(u) != effectivePort(p.endpoint) {
 		return nil, errorinfo.NonRetriableError(errors.New("request URL does not match the configured vault origin"))
 	}
 	return req.Next()
+}
+
+func sameVaultHost(a, b string) bool {
+	if strings.EqualFold(a, b) {
+		return true
+	}
+	// IPv6 literals may use different spellings of the same address.
+	addr, err := netip.ParseAddr(a)
+	if err != nil {
+		return false
+	}
+	other, err := netip.ParseAddr(b)
+	return err == nil && addr == other
+}
+
+func effectivePort(u *url.URL) string {
+	port := u.Port()
+	if port == "" {
+		return "443"
+	}
+	return cmp.Or(strings.TrimLeft(port, "0"), "0")
 }
 
 // ID is a secret's unique ID, containing its name and version.

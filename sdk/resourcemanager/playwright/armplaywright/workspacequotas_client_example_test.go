@@ -7,11 +7,11 @@ package armplaywright_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright/v2"
 	"log"
 )
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaceQuotas_Get.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaceQuotas_Get.json
 func ExampleWorkspaceQuotasClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -22,7 +22,7 @@ func ExampleWorkspaceQuotasClient_Get() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewWorkspaceQuotasClient().Get(ctx, "dummyrg", "myWorkspace", armplaywright.QuotaNameExecutionMinutes, nil)
+	res, err := clientFactory.NewWorkspaceQuotasClient().Get(ctx, "rgplaywright", "myWorkspace", armplaywright.QuotaNameExecutionMinutes, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
@@ -31,7 +31,7 @@ func ExampleWorkspaceQuotasClient_Get() {
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armplaywright.WorkspaceQuotasClientGetResponse{
 	// 	WorkspaceQuota: armplaywright.WorkspaceQuota{
-	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/dummyrg/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace/quotas/ExecutionMinutes"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace/quotas/ExecutionMinutes"),
 	// 		Name: to.Ptr("ExecutionMinutes"),
 	// 		Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces/Quotas"),
 	// 		Properties: &armplaywright.WorkspaceQuotaProperties{
@@ -44,11 +44,19 @@ func ExampleWorkspaceQuotasClient_Get() {
 	// 			},
 	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
 	// 		},
+	// 		SystemData: &armplaywright.SystemData{
+	// 			CreatedBy: to.Ptr("userId1001"),
+	// 			CreatedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("userId1001"),
+	// 			LastModifiedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
+	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightWorkspaceQuotas_ListByPlaywrightWorkspace.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightWorkspaceQuotas_ListByPlaywrightWorkspace.json
 func ExampleWorkspaceQuotasClient_NewListByPlaywrightWorkspacePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -59,7 +67,7 @@ func ExampleWorkspaceQuotasClient_NewListByPlaywrightWorkspacePager() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	pager := clientFactory.NewWorkspaceQuotasClient().NewListByPlaywrightWorkspacePager("dummyrg", "myWorkspace", nil)
+	pager := clientFactory.NewWorkspaceQuotasClient().NewListByPlaywrightWorkspacePager("rgplaywright", "myWorkspace", nil)
 	for pager.More() {
 		page, err := pager.NextPage(ctx)
 		if err != nil {
@@ -74,7 +82,7 @@ func ExampleWorkspaceQuotasClient_NewListByPlaywrightWorkspacePager() {
 		// 	WorkspaceQuotaListResult: armplaywright.WorkspaceQuotaListResult{
 		// 		Value: []*armplaywright.WorkspaceQuota{
 		// 			{
-		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/dummyrg/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace/quotas/ExecutionMinutes"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgplaywright/providers/Microsoft.LoadTestService/PlaywrightWorkspaces/myWorkspace/quotas/ExecutionMinutes"),
 		// 				Name: to.Ptr("ExecutionMinutes"),
 		// 				Type: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces/Quotas"),
 		// 				Properties: &armplaywright.WorkspaceQuotaProperties{
@@ -86,6 +94,14 @@ func ExampleWorkspaceQuotasClient_NewListByPlaywrightWorkspacePager() {
 		// 						PercentageUsed: to.Ptr[float32](100),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+		// 				},
+		// 				SystemData: &armplaywright.SystemData{
+		// 					CreatedBy: to.Ptr("userId1001"),
+		// 					CreatedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+		// 					CreatedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
+		// 					LastModifiedBy: to.Ptr("userId1001"),
+		// 					LastModifiedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
 		// 				},
 		// 			},
 		// 		},

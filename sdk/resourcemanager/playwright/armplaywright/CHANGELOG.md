@@ -1,5 +1,22 @@
 # Release History
 
+## 2.0.0-beta.1 (2026-12-24)
+### Breaking Changes
+
+- Operation `*WorkspacesClient.Update` has been changed to LRO, use `*WorkspacesClient.BeginUpdate` instead.
+
+### Features Added
+
+- Package API version: Playwright.Management to `2026-12-01-preview`.
+- New enum type `IdentityType` with values `IdentityTypeSystemAssigned`, `IdentityTypeUserAssigned`
+- New enum type `WebBotAuthSigningKey` with values `WebBotAuthSigningKeyMicrosoft`, `WebBotAuthSigningKeyWorkspace`
+- New struct `ManagedIdentity`
+- New struct `WebBotAuthSettings`
+- New struct `WebBotAuthSettingsUpdate`
+- New field `BrowserProfile`, `BrowserProxy`, `SessionArtifacts`, `StorageIdentity`, `SubnetID`, `WebBotAuth` in struct `WorkspaceProperties`
+- New field `BrowserProfile`, `BrowserProxy`, `SessionArtifacts`, `StorageIdentity`, `SubnetID`, `WebBotAuth` in struct `WorkspaceUpdateProperties`
+
+
 ## 1.1.0-beta.1 (2026-04-06)
 ### Features Added
 

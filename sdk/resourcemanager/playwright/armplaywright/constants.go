@@ -5,7 +5,7 @@
 package armplaywright
 
 const (
-	version20260201Preview string = "2026-02-01-preview"
+	version20261201Preview string = "2026-12-01-preview"
 )
 
 // ActionType - Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.
@@ -104,6 +104,24 @@ func PossibleFreeTrialStateValues() []FreeTrialState {
 	}
 }
 
+// IdentityType - The type of managed identity used to access Azure resources.
+type IdentityType string
+
+const (
+	// IdentityTypeSystemAssigned - System-assigned managed identity.
+	IdentityTypeSystemAssigned IdentityType = "SystemAssigned"
+	// IdentityTypeUserAssigned - User-assigned managed identity.
+	IdentityTypeUserAssigned IdentityType = "UserAssigned"
+)
+
+// PossibleIdentityTypeValues returns the possible values for the IdentityType const type.
+func PossibleIdentityTypeValues() []IdentityType {
+	return []IdentityType{
+		IdentityTypeSystemAssigned,
+		IdentityTypeUserAssigned,
+	}
+}
+
 // ManagedServiceIdentityType - Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed).
 type ManagedServiceIdentityType string
 
@@ -192,5 +210,23 @@ const (
 func PossibleQuotaNameValues() []QuotaName {
 	return []QuotaName{
 		QuotaNameExecutionMinutes,
+	}
+}
+
+// WebBotAuthSigningKey - The signing key used for Web Bot Authentication.
+type WebBotAuthSigningKey string
+
+const (
+	// WebBotAuthSigningKeyMicrosoft - Use a Microsoft-managed regional signing key common to all workspaces.
+	WebBotAuthSigningKeyMicrosoft WebBotAuthSigningKey = "Microsoft"
+	// WebBotAuthSigningKeyWorkspace - Use a workspace-specific signing key.
+	WebBotAuthSigningKeyWorkspace WebBotAuthSigningKey = "Workspace"
+)
+
+// PossibleWebBotAuthSigningKeyValues returns the possible values for the WebBotAuthSigningKey const type.
+func PossibleWebBotAuthSigningKeyValues() []WebBotAuthSigningKey {
+	return []WebBotAuthSigningKey{
+		WebBotAuthSigningKeyMicrosoft,
+		WebBotAuthSigningKeyWorkspace,
 	}
 }

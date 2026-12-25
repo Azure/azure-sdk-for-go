@@ -29,15 +29,15 @@ type ComputeType string
 const (
 	// ComputeTypeCPU - CPU compute.
 	ComputeTypeCPU ComputeType = "Cpu"
-	// ComputeTypeGpu - GPU compute.
-	ComputeTypeGpu ComputeType = "Gpu"
+	// ComputeTypeGPU - GPU compute.
+	ComputeTypeGPU ComputeType = "Gpu"
 )
 
 // PossibleComputeTypeValues returns the possible values for the ComputeType const type.
 func PossibleComputeTypeValues() []ComputeType {
 	return []ComputeType{
 		ComputeTypeCPU,
-		ComputeTypeGpu,
+		ComputeTypeGPU,
 	}
 }
 
@@ -119,18 +119,18 @@ func PossibleExtendedLocationTypeValues() []ExtendedLocationType {
 	}
 }
 
-// MaasFormat - MaaS model format.
-type MaasFormat string
+// MAASFormat - MaaS model format.
+type MAASFormat string
 
 const (
-	// MaasFormatOpenAI - OpenAI-compatible API.
-	MaasFormatOpenAI MaasFormat = "OpenAI"
+	// MAASFormatOpenAI - OpenAI-compatible API.
+	MAASFormatOpenAI MAASFormat = "OpenAI"
 )
 
-// PossibleMaasFormatValues returns the possible values for the MaasFormat const type.
-func PossibleMaasFormatValues() []MaasFormat {
-	return []MaasFormat{
-		MaasFormatOpenAI,
+// PossibleMAASFormatValues returns the possible values for the MAASFormat const type.
+func PossibleMAASFormatValues() []MAASFormat {
+	return []MAASFormat{
+		MAASFormatOpenAI,
 	}
 }
 
@@ -217,8 +217,8 @@ const (
 	ModelKindCatalog ModelKind = "Catalog"
 	// ModelKindCustom - Model from an Azure Machine Learning registry.
 	ModelKindCustom ModelKind = "Custom"
-	// ModelKindMaas - Models-as-a-Service deployment.
-	ModelKindMaas ModelKind = "Maas"
+	// ModelKindMAAS - Models-as-a-Service deployment.
+	ModelKindMAAS ModelKind = "Maas"
 )
 
 // PossibleModelKindValues returns the possible values for the ModelKind const type.
@@ -226,7 +226,7 @@ func PossibleModelKindValues() []ModelKind {
 	return []ModelKind{
 		ModelKindCatalog,
 		ModelKindCustom,
-		ModelKindMaas,
+		ModelKindMAAS,
 	}
 }
 
@@ -286,20 +286,20 @@ func PossibleProvisioningStateValues() []ProvisioningState {
 type RuntimeType string
 
 const (
-	// RuntimeTypeMaas - Forwards inference requests to a Models-as-a-Service deployment. Required for `Maas` models.
-	RuntimeTypeMaas RuntimeType = "Maas"
-	// RuntimeTypeOnnxGenai - ONNX Runtime GenAI engine.
-	RuntimeTypeOnnxGenai RuntimeType = "OnnxGenai"
-	// RuntimeTypeVllm - vLLM engine. Requires GPU compute.
-	RuntimeTypeVllm RuntimeType = "Vllm"
+	// RuntimeTypeMAAS - Forwards inference requests to a Models-as-a-Service deployment. Required for `Maas` models.
+	RuntimeTypeMAAS RuntimeType = "Maas"
+	// RuntimeTypeONNXGenAI - ONNX Runtime GenAI engine.
+	RuntimeTypeONNXGenAI RuntimeType = "OnnxGenai"
+	// RuntimeTypeVLLM - vLLM engine. Requires GPU compute.
+	RuntimeTypeVLLM RuntimeType = "Vllm"
 )
 
 // PossibleRuntimeTypeValues returns the possible values for the RuntimeType const type.
 func PossibleRuntimeTypeValues() []RuntimeType {
 	return []RuntimeType{
-		RuntimeTypeMaas,
-		RuntimeTypeOnnxGenai,
-		RuntimeTypeVllm,
+		RuntimeTypeMAAS,
+		RuntimeTypeONNXGenAI,
+		RuntimeTypeVLLM,
 	}
 }
 

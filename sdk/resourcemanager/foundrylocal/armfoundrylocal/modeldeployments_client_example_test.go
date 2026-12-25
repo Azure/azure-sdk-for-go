@@ -44,7 +44,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_createOrUpdateAModelDeplo
 				Limits: &armfoundrylocal.ResourceLimits{
 					CPU:    to.Ptr("1000m"),
 					Memory: to.Ptr("1Gi"),
-					Gpu:    to.Ptr[int32](1),
+					GPU:    to.Ptr[int32](1),
 				},
 			},
 		},
@@ -85,7 +85,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_createOrUpdateAModelDeplo
 	// 				Limits: &armfoundrylocal.ResourceLimits{
 	// 					CPU: to.Ptr("1000m"),
 	// 					Memory: to.Ptr("1Gi"),
-	// 					Gpu: to.Ptr[int32](1),
+	// 					GPU: to.Ptr[int32](1),
 	// 				},
 	// 			},
 	// 			Status: &armfoundrylocal.ModelDeploymentStatus{
@@ -108,8 +108,8 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_createOrUpdateAModelDeplo
 	// 					AssetID: to.Ptr("azureml://registries/azureml/models/phi-4/versions/1"),
 	// 				},
 	// 				LastObservedAt: to.Ptr(time.Date(2026, time.May, 20, 0, 1, 30, 0, time.UTC)),
-	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGpu),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGPU),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 	// 			},
 	// 		},
 	// 		SystemData: &armfoundrylocal.SystemData{
@@ -145,7 +145,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployAnInlineCustomAzure
 			Model: &armfoundrylocal.CustomModel{
 				Kind: to.Ptr(armfoundrylocal.ModelKindCustom),
 				Task: to.Ptr("chat-completion"),
-				Source: &armfoundrylocal.AzureMlCustomModelSource{
+				Source: &armfoundrylocal.AzureMLCustomModelSource{
 					Kind:     to.Ptr(armfoundrylocal.CustomModelSourceKindAzureML),
 					Registry: to.Ptr("private-registry"),
 					Model:    to.Ptr("my-model"),
@@ -153,7 +153,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployAnInlineCustomAzure
 				},
 			},
 			Compute:      to.Ptr(armfoundrylocal.ComputeTypeCPU),
-			Runtime:      to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+			Runtime:      to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 			WorkloadType: to.Ptr(armfoundrylocal.WorkloadTypeGenerative),
 			Replicas:     to.Ptr[int32](1),
 		},
@@ -183,7 +183,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployAnInlineCustomAzure
 	// 			Model: &armfoundrylocal.CustomModel{
 	// 				Kind: to.Ptr(armfoundrylocal.ModelKindCustom),
 	// 				Task: to.Ptr("chat-completion"),
-	// 				Source: &armfoundrylocal.AzureMlCustomModelSource{
+	// 				Source: &armfoundrylocal.AzureMLCustomModelSource{
 	// 					Kind: to.Ptr(armfoundrylocal.CustomModelSourceKindAzureML),
 	// 					Registry: to.Ptr("private-registry"),
 	// 					Model: to.Ptr("my-model"),
@@ -191,7 +191,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployAnInlineCustomAzure
 	// 				},
 	// 			},
 	// 			Compute: to.Ptr(armfoundrylocal.ComputeTypeCPU),
-	// 			Runtime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+	// 			Runtime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 	// 			WorkloadType: to.Ptr(armfoundrylocal.WorkloadTypeGenerative),
 	// 			Replicas: to.Ptr[int32](1),
 	// 			Status: &armfoundrylocal.ModelDeploymentStatus{
@@ -203,7 +203,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployAnInlineCustomAzure
 	// 					AssetID: to.Ptr("azureml://registries/private-registry/models/my-model/versions/7"),
 	// 				},
 	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeCPU),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 	// 			},
 	// 		},
 	// 	},
@@ -230,7 +230,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployARegisteredCustomAz
 		Properties: &armfoundrylocal.ModelDeploymentProperties{
 			Model: &armfoundrylocal.CustomModel{
 				Kind: to.Ptr(armfoundrylocal.ModelKindCustom),
-				Source: &armfoundrylocal.AzureMlCustomModelSource{
+				Source: &armfoundrylocal.AzureMLCustomModelSource{
 					Kind:    to.Ptr(armfoundrylocal.CustomModelSourceKindAzureML),
 					AssetID: to.Ptr("azureml://registries/private-registry/models/my-model/versions/7"),
 				},
@@ -262,7 +262,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployARegisteredCustomAz
 	// 			ProvisioningState: to.Ptr(armfoundrylocal.ProvisioningStateSucceeded),
 	// 			Model: &armfoundrylocal.CustomModel{
 	// 				Kind: to.Ptr(armfoundrylocal.ModelKindCustom),
-	// 				Source: &armfoundrylocal.AzureMlCustomModelSource{
+	// 				Source: &armfoundrylocal.AzureMLCustomModelSource{
 	// 					Kind: to.Ptr(armfoundrylocal.CustomModelSourceKindAzureML),
 	// 					AssetID: to.Ptr("azureml://registries/private-registry/models/my-model/versions/7"),
 	// 				},
@@ -278,7 +278,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployARegisteredCustomAz
 	// 					AssetID: to.Ptr("azureml://registries/private-registry/models/my-model/versions/7"),
 	// 				},
 	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeCPU),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 	// 			},
 	// 		},
 	// 	},
@@ -305,7 +305,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_changeTheVersionOfARegist
 		Properties: &armfoundrylocal.ModelDeploymentProperties{
 			Model: &armfoundrylocal.CustomModel{
 				Kind: to.Ptr(armfoundrylocal.ModelKindCustom),
-				Source: &armfoundrylocal.AzureMlCustomModelSource{
+				Source: &armfoundrylocal.AzureMLCustomModelSource{
 					Kind:    to.Ptr(armfoundrylocal.CustomModelSourceKindAzureML),
 					AssetID: to.Ptr("azureml://registries/private-registry/models/my-model/versions/8"),
 				},
@@ -338,7 +338,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_changeTheVersionOfARegist
 	// 			ProvisioningState: to.Ptr(armfoundrylocal.ProvisioningStateSucceeded),
 	// 			Model: &armfoundrylocal.CustomModel{
 	// 				Kind: to.Ptr(armfoundrylocal.ModelKindCustom),
-	// 				Source: &armfoundrylocal.AzureMlCustomModelSource{
+	// 				Source: &armfoundrylocal.AzureMLCustomModelSource{
 	// 					Kind: to.Ptr(armfoundrylocal.CustomModelSourceKindAzureML),
 	// 					AssetID: to.Ptr("azureml://registries/private-registry/models/my-model/versions/8"),
 	// 				},
@@ -354,7 +354,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_changeTheVersionOfARegist
 	// 					AssetID: to.Ptr("azureml://registries/private-registry/models/my-model/versions/8"),
 	// 				},
 	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeCPU),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 	// 			},
 	// 		},
 	// 	},
@@ -435,8 +435,8 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_changeTheCatalogModelOfAM
 	// 					AssetID: to.Ptr("azureml://registries/azureml/models/phi-4/versions/1"),
 	// 				},
 	// 				LastObservedAt: to.Ptr(time.Date(2026, time.May, 20, 1, 0, 0, 0, time.UTC)),
-	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGpu),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGPU),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 	// 			},
 	// 		},
 	// 		SystemData: &armfoundrylocal.SystemData{
@@ -469,14 +469,14 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployAModelsAsAServiceMo
 			Type: to.Ptr(armfoundrylocal.ExtendedLocationTypeCustomLocation),
 		},
 		Properties: &armfoundrylocal.ModelDeploymentProperties{
-			Model: &armfoundrylocal.MaasModel{
-				Kind:               to.Ptr(armfoundrylocal.ModelKindMaas),
-				Format:             to.Ptr(armfoundrylocal.MaasFormatOpenAI),
+			Model: &armfoundrylocal.MAASModel{
+				Kind:               to.Ptr(armfoundrylocal.ModelKindMAAS),
+				Format:             to.Ptr(armfoundrylocal.MAASFormatOpenAI),
 				ModelName:          to.Ptr("gpt-4o"),
 				ModelVersion:       to.Ptr("2024-08-06"),
 				BackendRef:         to.Ptr("configured-backend"),
-				MaasDeploymentName: to.Ptr("gpt-4o-edge"),
-				SKU: &armfoundrylocal.MaasSKU{
+				MAASDeploymentName: to.Ptr("gpt-4o-edge"),
+				SKU: &armfoundrylocal.MAASSKU{
 					Name:     to.Ptr("ProvisionedManaged"),
 					Capacity: to.Ptr[int32](100),
 				},
@@ -507,14 +507,14 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployAModelsAsAServiceMo
 	// 		},
 	// 		Properties: &armfoundrylocal.ModelDeploymentProperties{
 	// 			ProvisioningState: to.Ptr(armfoundrylocal.ProvisioningStateSucceeded),
-	// 			Model: &armfoundrylocal.MaasModel{
-	// 				Kind: to.Ptr(armfoundrylocal.ModelKindMaas),
-	// 				Format: to.Ptr(armfoundrylocal.MaasFormatOpenAI),
+	// 			Model: &armfoundrylocal.MAASModel{
+	// 				Kind: to.Ptr(armfoundrylocal.ModelKindMAAS),
+	// 				Format: to.Ptr(armfoundrylocal.MAASFormatOpenAI),
 	// 				ModelName: to.Ptr("gpt-4o"),
 	// 				ModelVersion: to.Ptr("2024-08-06"),
 	// 				BackendRef: to.Ptr("configured-backend"),
-	// 				MaasDeploymentName: to.Ptr("gpt-4o-edge"),
-	// 				SKU: &armfoundrylocal.MaasSKU{
+	// 				MAASDeploymentName: to.Ptr("gpt-4o-edge"),
+	// 				SKU: &armfoundrylocal.MAASSKU{
 	// 					Name: to.Ptr("ProvisionedManaged"),
 	// 					Capacity: to.Ptr[int32](100),
 	// 				},
@@ -526,7 +526,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_deployAModelsAsAServiceMo
 	// 				EndpointURL: to.Ptr("https://inference.contoso.com/maas-model"),
 	// 				ReadyReplicas: to.Ptr[int32](1),
 	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeCPU),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeMaas),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeMAAS),
 	// 			},
 	// 		},
 	// 	},
@@ -551,14 +551,14 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_changeTheCapacityOfAMaaSD
 			Type: to.Ptr(armfoundrylocal.ExtendedLocationTypeCustomLocation),
 		},
 		Properties: &armfoundrylocal.ModelDeploymentProperties{
-			Model: &armfoundrylocal.MaasModel{
-				Kind:               to.Ptr(armfoundrylocal.ModelKindMaas),
-				Format:             to.Ptr(armfoundrylocal.MaasFormatOpenAI),
+			Model: &armfoundrylocal.MAASModel{
+				Kind:               to.Ptr(armfoundrylocal.ModelKindMAAS),
+				Format:             to.Ptr(armfoundrylocal.MAASFormatOpenAI),
 				ModelName:          to.Ptr("gpt-4o"),
 				ModelVersion:       to.Ptr("2024-08-06"),
 				BackendRef:         to.Ptr("configured-backend"),
-				MaasDeploymentName: to.Ptr("gpt-4o-edge"),
-				SKU: &armfoundrylocal.MaasSKU{
+				MAASDeploymentName: to.Ptr("gpt-4o-edge"),
+				SKU: &armfoundrylocal.MAASSKU{
 					Name:     to.Ptr("ProvisionedManaged"),
 					Capacity: to.Ptr[int32](120),
 				},
@@ -589,14 +589,14 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_changeTheCapacityOfAMaaSD
 	// 		},
 	// 		Properties: &armfoundrylocal.ModelDeploymentProperties{
 	// 			ProvisioningState: to.Ptr(armfoundrylocal.ProvisioningStateSucceeded),
-	// 			Model: &armfoundrylocal.MaasModel{
-	// 				Kind: to.Ptr(armfoundrylocal.ModelKindMaas),
-	// 				Format: to.Ptr(armfoundrylocal.MaasFormatOpenAI),
+	// 			Model: &armfoundrylocal.MAASModel{
+	// 				Kind: to.Ptr(armfoundrylocal.ModelKindMAAS),
+	// 				Format: to.Ptr(armfoundrylocal.MAASFormatOpenAI),
 	// 				ModelName: to.Ptr("gpt-4o"),
 	// 				ModelVersion: to.Ptr("2024-08-06"),
 	// 				BackendRef: to.Ptr("configured-backend"),
-	// 				MaasDeploymentName: to.Ptr("gpt-4o-edge"),
-	// 				SKU: &armfoundrylocal.MaasSKU{
+	// 				MAASDeploymentName: to.Ptr("gpt-4o-edge"),
+	// 				SKU: &armfoundrylocal.MAASSKU{
 	// 					Name: to.Ptr("ProvisionedManaged"),
 	// 					Capacity: to.Ptr[int32](120),
 	// 				},
@@ -608,7 +608,7 @@ func ExampleModelDeploymentsClient_BeginCreateOrUpdate_changeTheCapacityOfAMaaSD
 	// 				EndpointURL: to.Ptr("https://inference.contoso.com/maas-model"),
 	// 				ReadyReplicas: to.Ptr[int32](1),
 	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeCPU),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeMaas),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeMAAS),
 	// 			},
 	// 		},
 	// 	},
@@ -706,8 +706,8 @@ func ExampleModelDeploymentsClient_BeginUpdate() {
 	// 					AssetID: to.Ptr("azureml://registries/azureml/models/phi-4/versions/1"),
 	// 				},
 	// 				LastObservedAt: to.Ptr(time.Date(2026, time.May, 20, 1, 0, 0, 0, time.UTC)),
-	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGpu),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGPU),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 	// 			},
 	// 		},
 	// 		SystemData: &armfoundrylocal.SystemData{
@@ -778,8 +778,8 @@ func ExampleModelDeploymentsClient_Get() {
 	// 					AssetID: to.Ptr("azureml://registries/azureml/models/phi-4/versions/1"),
 	// 				},
 	// 				LastObservedAt: to.Ptr(time.Date(2026, time.May, 20, 0, 1, 30, 0, time.UTC)),
-	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGpu),
-	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+	// 				EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGPU),
+	// 				EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 	// 			},
 	// 		},
 	// 		SystemData: &armfoundrylocal.SystemData{
@@ -856,8 +856,8 @@ func ExampleModelDeploymentsClient_NewListByModelsServicePager() {
 		// 							AssetID: to.Ptr("azureml://registries/azureml/models/phi-4/versions/1"),
 		// 						},
 		// 						LastObservedAt: to.Ptr(time.Date(2026, time.May, 20, 0, 1, 30, 0, time.UTC)),
-		// 						EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGpu),
-		// 						EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeOnnxGenai),
+		// 						EffectiveCompute: to.Ptr(armfoundrylocal.ComputeTypeGPU),
+		// 						EffectiveRuntime: to.Ptr(armfoundrylocal.RuntimeTypeONNXGenAI),
 		// 					},
 		// 				},
 		// 				SystemData: &armfoundrylocal.SystemData{

@@ -1,4 +1,4 @@
 directory: specification/foundrylocal/resource-manager/Microsoft.FoundryLocal/foundrylocal
-commit: f7ac6eb86a2215d4a4482db943a47011fcf2129c
+commit: a093d7c5ff483593dfbad0aa0e25f6ab03be0146
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 

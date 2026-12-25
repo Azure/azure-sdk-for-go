@@ -6,9 +6,9 @@ package armfoundrylocal
 
 import "time"
 
-// AzureMlCustomModelSource - An Azure Machine Learning registry model, identified either by its asset ID or by its registry,
+// AzureMLCustomModelSource - An Azure Machine Learning registry model, identified either by its asset ID or by its registry,
 // model name and model version. When identified by registry, model name and model version, `compute` and `runtime` are required.
-type AzureMlCustomModelSource struct {
+type AzureMLCustomModelSource struct {
 	// CONSTANT; Field has constant value CustomModelSourceKindAzureML, any specified value is ignored.
 	Kind *CustomModelSourceKind
 
@@ -26,8 +26,8 @@ type AzureMlCustomModelSource struct {
 	Tag *string
 }
 
-// GetCustomModelSource implements the CustomModelSourceClassification interface for type AzureMlCustomModelSource.
-func (a *AzureMlCustomModelSource) GetCustomModelSource() *CustomModelSource {
+// GetCustomModelSource implements the CustomModelSourceClassification interface for type AzureMLCustomModelSource.
+func (a *AzureMLCustomModelSource) GetCustomModelSource() *CustomModelSource {
 	return &CustomModelSource{
 		Kind: a.Kind,
 	}
@@ -133,20 +133,20 @@ type ExtendedLocation struct {
 	Type *ExtendedLocationType
 }
 
-// MaasModel - A Models-as-a-Service (MaaS) deployment that inference requests are forwarded to. If set, `runtime` must be
+// MAASModel - A Models-as-a-Service (MaaS) deployment that inference requests are forwarded to. If set, `runtime` must be
 // `Maas` and `compute` must be `Cpu`.
-type MaasModel struct {
+type MAASModel struct {
 	// REQUIRED; Name of a MaaS backend configured on the cluster. Cannot be changed after creation.
 	BackendRef *string
 
 	// REQUIRED; API format.
-	Format *MaasFormat
+	Format *MAASFormat
 
-	// CONSTANT; Field has constant value ModelKindMaas, any specified value is ignored.
+	// CONSTANT; Field has constant value ModelKindMAAS, any specified value is ignored.
 	Kind *ModelKind
 
 	// REQUIRED; Name of the MaaS deployment. Cannot be changed after creation.
-	MaasDeploymentName *string
+	MAASDeploymentName *string
 
 	// REQUIRED; MaaS model name, for example 'gpt-4o'.
 	ModelName *string
@@ -155,18 +155,18 @@ type MaasModel struct {
 	ModelVersion *string
 
 	// REQUIRED; SKU for the MaaS deployment.
-	SKU *MaasSKU
+	SKU *MAASSKU
 }
 
-// GetDeploymentModel implements the DeploymentModelClassification interface for type MaasModel.
-func (m *MaasModel) GetDeploymentModel() *DeploymentModel {
+// GetDeploymentModel implements the DeploymentModelClassification interface for type MAASModel.
+func (m *MAASModel) GetDeploymentModel() *DeploymentModel {
 	return &DeploymentModel{
 		Kind: m.Kind,
 	}
 }
 
-// MaasSKU - SKU for a Models-as-a-Service deployment.
-type MaasSKU struct {
+// MAASSKU - SKU for a Models-as-a-Service deployment.
+type MAASSKU struct {
 	// REQUIRED; Capacity units.
 	Capacity *int32
 
@@ -260,7 +260,7 @@ type ModelDeploymentProperties struct {
 	Tolerations []*Toleration
 
 	// vLLM settings. Used only when `runtime` is `Vllm`.
-	VllmConfig *VllmConfig
+	VLLMConfig *VLLMConfig
 
 	// Inference workload type. Defaults to `Generative`. Cannot be changed after creation.
 	WorkloadType *WorkloadType
@@ -334,7 +334,7 @@ type ModelDeploymentUpdateProperties struct {
 	Tolerations []*Toleration
 
 	// vLLM settings.
-	VllmConfig *VllmConfig
+	VLLMConfig *VLLMConfig
 }
 
 // ModelsService - A service that groups model deployments on an Azure Arc-enabled Kubernetes cluster. Only one ModelsService
@@ -476,7 +476,7 @@ type ResourceLimits struct {
 	CPU *string
 
 	// Number of GPUs. Required when `compute` is `Gpu`.
-	Gpu *int32
+	GPU *int32
 
 	// Memory limit. If omitted, the cluster default applies.
 	Memory *string
@@ -539,8 +539,8 @@ type Toleration struct {
 	Value *string
 }
 
-// VllmConfig - vLLM settings.
-type VllmConfig struct {
+// VLLMConfig - vLLM settings.
+type VLLMConfig struct {
 	// Inference-aware load balancing settings.
 	Epp *EppConfig
 

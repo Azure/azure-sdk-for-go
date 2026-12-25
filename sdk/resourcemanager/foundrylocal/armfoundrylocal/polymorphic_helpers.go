@@ -20,7 +20,7 @@ func unmarshalCustomModelSourceClassification(rawMsg json.RawMessage) (CustomMod
 	var b CustomModelSourceClassification
 	switch m["kind"] {
 	case string(CustomModelSourceKindAzureML):
-		b = &AzureMlCustomModelSource{}
+		b = &AzureMLCustomModelSource{}
 	default:
 		b = &CustomModelSource{}
 	}
@@ -47,8 +47,8 @@ func unmarshalDeploymentModelClassification(rawMsg json.RawMessage) (DeploymentM
 		b = &CatalogModel{}
 	case string(ModelKindCustom):
 		b = &CustomModel{}
-	case string(ModelKindMaas):
-		b = &MaasModel{}
+	case string(ModelKindMAAS):
+		b = &MAASModel{}
 	default:
 		b = &DeploymentModel{}
 	}

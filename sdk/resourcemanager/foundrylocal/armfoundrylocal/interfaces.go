@@ -7,7 +7,7 @@ package armfoundrylocal
 // CustomModelSourceClassification provides polymorphic access to related types.
 // Call the interface's GetCustomModelSource() method to access the common type.
 // Use a type switch to determine the concrete type.  The possible types are:
-// - *AzureMlCustomModelSource, *CustomModelSource
+// - *AzureMLCustomModelSource, *CustomModelSource
 type CustomModelSourceClassification interface {
 	// GetCustomModelSource returns the CustomModelSource content of the underlying type.
 	GetCustomModelSource() *CustomModelSource
@@ -16,7 +16,7 @@ type CustomModelSourceClassification interface {
 // DeploymentModelClassification provides polymorphic access to related types.
 // Call the interface's GetDeploymentModel() method to access the common type.
 // Use a type switch to determine the concrete type.  The possible types are:
-// - *CatalogModel, *CustomModel, *DeploymentModel, *MaasModel
+// - *CatalogModel, *CustomModel, *DeploymentModel, *MAASModel
 type DeploymentModelClassification interface {
 	// GetDeploymentModel returns the DeploymentModel content of the underlying type.
 	GetDeploymentModel() *DeploymentModel

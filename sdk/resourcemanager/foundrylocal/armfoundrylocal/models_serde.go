@@ -13,8 +13,8 @@ import (
 	"time"
 )
 
-// MarshalJSON implements the json.Marshaller interface for type AzureMlCustomModelSource.
-func (a AzureMlCustomModelSource) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type AzureMLCustomModelSource.
+func (a AzureMLCustomModelSource) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "assetId", a.AssetID)
 	objectMap["kind"] = CustomModelSourceKindAzureML
@@ -24,8 +24,8 @@ func (a AzureMlCustomModelSource) MarshalJSON() ([]byte, error) {
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type AzureMlCustomModelSource.
-func (a *AzureMlCustomModelSource) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type AzureMLCustomModelSource.
+func (a *AzureMLCustomModelSource) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
@@ -312,21 +312,21 @@ func (e *ExtendedLocation) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type MaasModel.
-func (m MaasModel) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type MAASModel.
+func (m MAASModel) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "backendRef", m.BackendRef)
 	populate(objectMap, "format", m.Format)
-	objectMap["kind"] = ModelKindMaas
-	populate(objectMap, "maasDeploymentName", m.MaasDeploymentName)
+	objectMap["kind"] = ModelKindMAAS
+	populate(objectMap, "maasDeploymentName", m.MAASDeploymentName)
 	populate(objectMap, "modelName", m.ModelName)
 	populate(objectMap, "modelVersion", m.ModelVersion)
 	populate(objectMap, "sku", m.SKU)
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type MaasModel.
-func (m *MaasModel) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type MAASModel.
+func (m *MAASModel) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
@@ -344,7 +344,7 @@ func (m *MaasModel) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "Kind", &m.Kind)
 			delete(rawMsg, key)
 		case "maasDeploymentName":
-			err = unpopulate(val, "MaasDeploymentName", &m.MaasDeploymentName)
+			err = unpopulate(val, "MAASDeploymentName", &m.MAASDeploymentName)
 			delete(rawMsg, key)
 		case "modelName":
 			err = unpopulate(val, "ModelName", &m.ModelName)
@@ -363,16 +363,16 @@ func (m *MaasModel) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type MaasSKU.
-func (m MaasSKU) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type MAASSKU.
+func (m MAASSKU) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "capacity", m.Capacity)
 	populate(objectMap, "name", m.Name)
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type MaasSKU.
-func (m *MaasSKU) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type MAASSKU.
+func (m *MAASSKU) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
@@ -537,7 +537,7 @@ func (m ModelDeploymentProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "runtime", m.Runtime)
 	populate(objectMap, "status", m.Status)
 	populate(objectMap, "tolerations", m.Tolerations)
-	populate(objectMap, "vllmConfig", m.VllmConfig)
+	populate(objectMap, "vllmConfig", m.VLLMConfig)
 	populate(objectMap, "workloadType", m.WorkloadType)
 	return json.Marshal(objectMap)
 }
@@ -585,7 +585,7 @@ func (m *ModelDeploymentProperties) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "Tolerations", &m.Tolerations)
 			delete(rawMsg, key)
 		case "vllmConfig":
-			err = unpopulate(val, "VllmConfig", &m.VllmConfig)
+			err = unpopulate(val, "VLLMConfig", &m.VLLMConfig)
 			delete(rawMsg, key)
 		case "workloadType":
 			err = unpopulate(val, "WorkloadType", &m.WorkloadType)
@@ -697,7 +697,7 @@ func (m ModelDeploymentUpdateProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "replicas", m.Replicas)
 	populate(objectMap, "resources", m.Resources)
 	populate(objectMap, "tolerations", m.Tolerations)
-	populate(objectMap, "vllmConfig", m.VllmConfig)
+	populate(objectMap, "vllmConfig", m.VLLMConfig)
 	return json.Marshal(objectMap)
 }
 
@@ -729,7 +729,7 @@ func (m *ModelDeploymentUpdateProperties) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "Tolerations", &m.Tolerations)
 			delete(rawMsg, key)
 		case "vllmConfig":
-			err = unpopulate(val, "VllmConfig", &m.VllmConfig)
+			err = unpopulate(val, "VLLMConfig", &m.VLLMConfig)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -1097,7 +1097,7 @@ func (r *ResolvedModel) UnmarshalJSON(data []byte) error {
 func (r ResourceLimits) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "cpu", r.CPU)
-	populate(objectMap, "gpu", r.Gpu)
+	populate(objectMap, "gpu", r.GPU)
 	populate(objectMap, "memory", r.Memory)
 	return json.Marshal(objectMap)
 }
@@ -1115,7 +1115,7 @@ func (r *ResourceLimits) UnmarshalJSON(data []byte) error {
 			err = unpopulate(val, "CPU", &r.CPU)
 			delete(rawMsg, key)
 		case "gpu":
-			err = unpopulate(val, "Gpu", &r.Gpu)
+			err = unpopulate(val, "GPU", &r.GPU)
 			delete(rawMsg, key)
 		case "memory":
 			err = unpopulate(val, "Memory", &r.Memory)
@@ -1280,16 +1280,16 @@ func (t *Toleration) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// MarshalJSON implements the json.Marshaller interface for type VllmConfig.
-func (v VllmConfig) MarshalJSON() ([]byte, error) {
+// MarshalJSON implements the json.Marshaller interface for type VLLMConfig.
+func (v VLLMConfig) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "epp", v.Epp)
 	populate(objectMap, "modelCacheStorageGi", v.ModelCacheStorageGi)
 	return json.Marshal(objectMap)
 }
 
-// UnmarshalJSON implements the json.Unmarshaller interface for type VllmConfig.
-func (v *VllmConfig) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON implements the json.Unmarshaller interface for type VLLMConfig.
+func (v *VLLMConfig) UnmarshalJSON(data []byte) error {
 	var rawMsg map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMsg); err != nil {
 		return fmt.Errorf("unmarshalling type %T: %s", v, err.Error())

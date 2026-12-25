@@ -5,7 +5,7 @@
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.IoTFirmwareDefense",
-      "apiVersion": "2025-08-02",
+      "apiVersion": "2026-06-01-preview",
       "resourceTypes": [
         "workspaces",
         "workspaces/firmwares",

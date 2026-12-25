@@ -167,7 +167,7 @@ func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForNetwork() {
 }
 
 // Generated from example definition: 2026-09-01-preview/putNetworkOneSkuQuotaRequestStandardSkuPublicIpAddresses.json
-func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForNetworkStandardSkuPublicIPAddressesResource() {
+func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForNetworkStandardSkuPublicIpAddressesResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

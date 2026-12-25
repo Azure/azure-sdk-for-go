@@ -26,13 +26,13 @@ type AIGatewaysClientGetResponse struct {
 // AIGatewaysClientListByResourceGroupResponse contains the response from method AIGatewaysClient.NewListByResourceGroupPager.
 type AIGatewaysClientListByResourceGroupResponse struct {
 	// The response of a AiGateway list operation.
-	AiGatewayListResult
+	AIGatewayListResult
 }
 
 // AIGatewaysClientListBySubscriptionResponse contains the response from method AIGatewaysClient.NewListBySubscriptionPager.
 type AIGatewaysClientListBySubscriptionResponse struct {
 	// The response of a AiGateway list operation.
-	AiGatewayListResult
+	AIGatewayListResult
 }
 
 // AIGatewaysClientPatchResponse contains the response from method AIGatewaysClient.Patch.

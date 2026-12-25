@@ -11,6 +11,7 @@
         "budgets",
         "costAllocationRules",
         "exports",
+        "markupRules",
         "operationResults",
         "operationStatus",
         "scheduledActions",

@@ -2,5 +2,32 @@
   "apiVersions": {
     "Microsoft.AzureStackHCI": "2026-07-01-preview"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.AzureStackHCI",
+      "apiVersion": "2026-07-01-preview",
+      "resourceTypes": [
+        "galleryImages",
+        "loadBalancers",
+        "logicalNetworks",
+        "marketplaceGalleryImages",
+        "natGateways",
+        "natGateways/inboundRules",
+        "networkInterfaces",
+        "networkSecurityGroups",
+        "networkSecurityGroups/securityRules",
+        "publicIPAddresses",
+        "snapshots",
+        "storageContainers",
+        "virtualHardDisks",
+        "virtualMachineInstances",
+        "virtualMachineInstances/attestationStatus",
+        "virtualMachineInstances/guestAgents",
+        "virtualMachineInstances/hybridIdentityMetadata",
+        "virtualNetworks",
+        "virtualNetworks/subnets"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

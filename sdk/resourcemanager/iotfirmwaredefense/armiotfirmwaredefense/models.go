@@ -522,7 +522,7 @@ type CveSummaryResource struct {
 	SummaryType *SummaryType
 
 	// Total number of CVEs found in the CISA KEV (Known Exploited Vulnerabilities) catalog.
-	CisaKevCount *int64
+	CISAKevCount *int64
 
 	// The total number of critical severity CVEs detected
 	CriticalCveCount *int64
@@ -840,13 +840,13 @@ type LatestCveSummaryResource struct {
 	SummaryType *SummaryType
 
 	// Total number of CVEs found in the CISA KEV (Known Exploited Vulnerabilities) catalog.
-	CisaKevCount *int64
+	CISAKevCount *int64
 
 	// The total number of critical severity CVEs detected
 	CriticalCveCount *int64
 
 	// The change in the number of CVEs found in the CISA KEV (Known Exploited Vulnerabilities) catalog since the prior CVE analysis.
-	DiffCisaKevCount *int64
+	DiffCISAKevCount *int64
 
 	// The change in the number of critical severity CVEs detected since the prior CVE analysis.
 	DiffCriticalCveCount *int64

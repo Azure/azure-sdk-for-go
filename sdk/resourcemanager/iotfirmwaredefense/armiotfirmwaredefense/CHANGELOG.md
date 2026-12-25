@@ -1,6 +1,6 @@
 # Release History
 
-## 2.1.0-beta.2 (2026-12-24)
+## 2.1.0-beta.2 (2026-12-25)
 ### Features Added
 
 - Package API version: Microsoft.IoTFirmwareDefense to `2026-10-01-preview`.
@@ -18,7 +18,7 @@
 - New struct `LatestCveResult`
 - New struct `LatestCveSummaryResource`
 - New field `PublishedDate` in struct `CveResult`
-- New field `CisaKevCount` in struct `CveSummaryResource`
+- New field `CISAKevCount` in struct `CveSummaryResource`
 
 
 ## 2.1.0-beta.1 (2026-11-09)

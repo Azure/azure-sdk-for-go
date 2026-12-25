@@ -1051,7 +1051,7 @@ func (c *CveSummary) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type CveSummaryResource.
 func (c CveSummaryResource) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "cisaKevCount", c.CisaKevCount)
+	populate(objectMap, "cisaKevCount", c.CISAKevCount)
 	populate(objectMap, "criticalCveCount", c.CriticalCveCount)
 	populate(objectMap, "highCveCount", c.HighCveCount)
 	populate(objectMap, "lowCveCount", c.LowCveCount)
@@ -1074,7 +1074,7 @@ func (c *CveSummaryResource) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "cisaKevCount":
-			err = unpopulate(val, "CisaKevCount", &c.CisaKevCount)
+			err = unpopulate(val, "CISAKevCount", &c.CISAKevCount)
 			delete(rawMsg, key)
 		case "criticalCveCount":
 			err = unpopulate(val, "CriticalCveCount", &c.CriticalCveCount)
@@ -1736,9 +1736,9 @@ func (l *LatestCveResult) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type LatestCveSummaryResource.
 func (l LatestCveSummaryResource) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
-	populate(objectMap, "cisaKevCount", l.CisaKevCount)
+	populate(objectMap, "cisaKevCount", l.CISAKevCount)
 	populate(objectMap, "criticalCveCount", l.CriticalCveCount)
-	populate(objectMap, "diffCisaKevCount", l.DiffCisaKevCount)
+	populate(objectMap, "diffCisaKevCount", l.DiffCISAKevCount)
 	populate(objectMap, "diffCriticalCveCount", l.DiffCriticalCveCount)
 	populate(objectMap, "diffHighCveCount", l.DiffHighCveCount)
 	populate(objectMap, "diffLowCveCount", l.DiffLowCveCount)
@@ -1767,13 +1767,13 @@ func (l *LatestCveSummaryResource) UnmarshalJSON(data []byte) error {
 		var err error
 		switch key {
 		case "cisaKevCount":
-			err = unpopulate(val, "CisaKevCount", &l.CisaKevCount)
+			err = unpopulate(val, "CISAKevCount", &l.CISAKevCount)
 			delete(rawMsg, key)
 		case "criticalCveCount":
 			err = unpopulate(val, "CriticalCveCount", &l.CriticalCveCount)
 			delete(rawMsg, key)
 		case "diffCisaKevCount":
-			err = unpopulate(val, "DiffCisaKevCount", &l.DiffCisaKevCount)
+			err = unpopulate(val, "DiffCISAKevCount", &l.DiffCISAKevCount)
 			delete(rawMsg, key)
 		case "diffCriticalCveCount":
 			err = unpopulate(val, "DiffCriticalCveCount", &l.DiffCriticalCveCount)

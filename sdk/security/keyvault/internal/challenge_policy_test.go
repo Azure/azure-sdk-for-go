@@ -71,7 +71,9 @@ func TestChallengePolicy_WrapTransportMarker(t *testing.T) {
 		{nil, false},
 	} {
 		p := NewKeyVaultChallengePolicy(test.cred, nil)
-		marker, ok := p.(interface{ WrapTransport(policy.Transporter) policy.Transporter })
+		marker, ok := p.(interface {
+			WrapTransport(policy.Transporter) policy.Transporter
+		})
 		require.True(t, ok)
 		client := &http.Client{}
 		wrapped := marker.WrapTransport(client)

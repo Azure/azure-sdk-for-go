@@ -56,7 +56,7 @@ func (c cosmosOffers) ReadThroughputIfExists(
 	if len(theOffers.Offers) == 0 {
 		azResponse.StatusCode = http.StatusNotFound
 		azResponse.Header.Add(cosmosHeaderRequestCharge, fmt.Sprint(queryRequestCharge))
-		return ThroughputResponse{}, azruntime.NewResponseErrorWithErrorCode(azResponse, azResponse.Status)
+		return ThroughputResponse{}, newCosmosResponseError(azResponse)
 	}
 
 	// Now read the individual offer

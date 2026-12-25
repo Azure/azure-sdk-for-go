@@ -53,6 +53,12 @@ type FirmwaresClientUpdateOptions struct {
 	// placeholder for future optional parameters
 }
 
+// LatestCvesClientListByFirmwareOptions contains the optional parameters for the LatestCvesClient.NewListByFirmwarePager
+// method.
+type LatestCvesClientListByFirmwareOptions struct {
+	// placeholder for future optional parameters
+}
+
 // OperationsClientListOptions contains the optional parameters for the OperationsClient.NewListPager method.
 type OperationsClientListOptions struct {
 	// placeholder for future optional parameters

@@ -773,6 +773,37 @@ func (c *CveLink) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type CveModification.
+func (c CveModification) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "fieldName", c.FieldName)
+	populate(objectMap, "riskTrend", c.RiskTrend)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type CveModification.
+func (c *CveModification) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "fieldName":
+			err = unpopulate(val, "FieldName", &c.FieldName)
+			delete(rawMsg, key)
+		case "riskTrend":
+			err = unpopulate(val, "RiskTrend", &c.RiskTrend)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", c, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type CveResource.
 func (c CveResource) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -872,6 +903,7 @@ func (c CveResult) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "kev", c.Kev)
 	populate(objectMap, "links", c.Links)
 	populate(objectMap, "provisioningState", c.ProvisioningState)
+	populateTime[datetime.RFC3339](objectMap, "publishedDate", c.PublishedDate, true)
 	populate(objectMap, "severity", c.Severity)
 	return json.Marshal(objectMap)
 }
@@ -951,6 +983,9 @@ func (c *CveResult) UnmarshalJSON(data []byte) error {
 		case "provisioningState":
 			err = unpopulate(val, "ProvisioningState", &c.ProvisioningState)
 			delete(rawMsg, key)
+		case "publishedDate":
+			err = unpopulateTime[datetime.RFC3339](val, "PublishedDate", &c.PublishedDate)
+			delete(rawMsg, key)
 		case "severity":
 			err = unpopulate(val, "Severity", &c.Severity)
 			delete(rawMsg, key)
@@ -1016,6 +1051,7 @@ func (c *CveSummary) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type CveSummaryResource.
 func (c CveSummaryResource) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "cisaKevCount", c.CISAKevCount)
 	populate(objectMap, "criticalCveCount", c.CriticalCveCount)
 	populate(objectMap, "highCveCount", c.HighCveCount)
 	populate(objectMap, "lowCveCount", c.LowCveCount)
@@ -1037,6 +1073,9 @@ func (c *CveSummaryResource) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "cisaKevCount":
+			err = unpopulate(val, "CISAKevCount", &c.CISAKevCount)
+			delete(rawMsg, key)
 		case "criticalCveCount":
 			err = unpopulate(val, "CriticalCveCount", &c.CriticalCveCount)
 			delete(rawMsg, key)
@@ -1488,6 +1527,302 @@ func (k *KevProperties) UnmarshalJSON(data []byte) error {
 		}
 		if err != nil {
 			return fmt.Errorf("unmarshalling type %T: %s", k, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type LatestCveResource.
+func (l LatestCveResource) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "id", l.ID)
+	populate(objectMap, "name", l.Name)
+	populate(objectMap, "properties", l.Properties)
+	populate(objectMap, "systemData", l.SystemData)
+	populate(objectMap, "type", l.Type)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type LatestCveResource.
+func (l *LatestCveResource) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "id":
+			err = unpopulate(val, "ID", &l.ID)
+			delete(rawMsg, key)
+		case "name":
+			err = unpopulate(val, "Name", &l.Name)
+			delete(rawMsg, key)
+		case "properties":
+			err = unpopulate(val, "Properties", &l.Properties)
+			delete(rawMsg, key)
+		case "systemData":
+			err = unpopulate(val, "SystemData", &l.SystemData)
+			delete(rawMsg, key)
+		case "type":
+			err = unpopulate(val, "Type", &l.Type)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type LatestCveResourceListResult.
+func (l LatestCveResourceListResult) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "nextLink", l.NextLink)
+	populate(objectMap, "value", l.Value)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type LatestCveResourceListResult.
+func (l *LatestCveResourceListResult) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "nextLink":
+			err = unpopulate(val, "NextLink", &l.NextLink)
+			delete(rawMsg, key)
+		case "value":
+			err = unpopulate(val, "Value", &l.Value)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type LatestCveResult.
+func (l LatestCveResult) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "changeStatus", l.ChangeStatus)
+	populate(objectMap, "component", l.Component)
+	populate(objectMap, "componentId", l.ComponentID)
+	populate(objectMap, "componentName", l.ComponentName)
+	populate(objectMap, "componentVersion", l.ComponentVersion)
+	populate(objectMap, "cveId", l.CveID)
+	populate(objectMap, "cveName", l.CveName)
+	populate(objectMap, "cvssScore", l.CvssScore)
+	populate(objectMap, "cvssScores", l.CvssScores)
+	populate(objectMap, "cvssV2Score", l.CvssV2Score)
+	populate(objectMap, "cvssV3Score", l.CvssV3Score)
+	populate(objectMap, "cvssVersion", l.CvssVersion)
+	populate(objectMap, "cwes", l.Cwes)
+	populate(objectMap, "description", l.Description)
+	populate(objectMap, "effectiveCvssScore", l.EffectiveCvssScore)
+	populate(objectMap, "effectiveCvssVersion", l.EffectiveCvssVersion)
+	populate(objectMap, "effectiveExploitMaturity", l.EffectiveExploitMaturity)
+	populate(objectMap, "effectiveVectorString", l.EffectiveVectorString)
+	populate(objectMap, "epss", l.Epss)
+	populate(objectMap, "fixedInVersions", l.FixedInVersions)
+	populate(objectMap, "kev", l.Kev)
+	populate(objectMap, "links", l.Links)
+	populate(objectMap, "modifications", l.Modifications)
+	populate(objectMap, "provisioningState", l.ProvisioningState)
+	populateTime[datetime.RFC3339](objectMap, "publishedDate", l.PublishedDate, true)
+	populate(objectMap, "severity", l.Severity)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type LatestCveResult.
+func (l *LatestCveResult) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "changeStatus":
+			err = unpopulate(val, "ChangeStatus", &l.ChangeStatus)
+			delete(rawMsg, key)
+		case "component":
+			err = unpopulate(val, "Component", &l.Component)
+			delete(rawMsg, key)
+		case "componentId":
+			err = unpopulate(val, "ComponentID", &l.ComponentID)
+			delete(rawMsg, key)
+		case "componentName":
+			err = unpopulate(val, "ComponentName", &l.ComponentName)
+			delete(rawMsg, key)
+		case "componentVersion":
+			err = unpopulate(val, "ComponentVersion", &l.ComponentVersion)
+			delete(rawMsg, key)
+		case "cveId":
+			err = unpopulate(val, "CveID", &l.CveID)
+			delete(rawMsg, key)
+		case "cveName":
+			err = unpopulate(val, "CveName", &l.CveName)
+			delete(rawMsg, key)
+		case "cvssScore":
+			err = unpopulate(val, "CvssScore", &l.CvssScore)
+			delete(rawMsg, key)
+		case "cvssScores":
+			err = unpopulate(val, "CvssScores", &l.CvssScores)
+			delete(rawMsg, key)
+		case "cvssV2Score":
+			err = unpopulate(val, "CvssV2Score", &l.CvssV2Score)
+			delete(rawMsg, key)
+		case "cvssV3Score":
+			err = unpopulate(val, "CvssV3Score", &l.CvssV3Score)
+			delete(rawMsg, key)
+		case "cvssVersion":
+			err = unpopulate(val, "CvssVersion", &l.CvssVersion)
+			delete(rawMsg, key)
+		case "cwes":
+			err = unpopulate(val, "Cwes", &l.Cwes)
+			delete(rawMsg, key)
+		case "description":
+			err = unpopulate(val, "Description", &l.Description)
+			delete(rawMsg, key)
+		case "effectiveCvssScore":
+			err = unpopulate(val, "EffectiveCvssScore", &l.EffectiveCvssScore)
+			delete(rawMsg, key)
+		case "effectiveCvssVersion":
+			err = unpopulate(val, "EffectiveCvssVersion", &l.EffectiveCvssVersion)
+			delete(rawMsg, key)
+		case "effectiveExploitMaturity":
+			err = unpopulate(val, "EffectiveExploitMaturity", &l.EffectiveExploitMaturity)
+			delete(rawMsg, key)
+		case "effectiveVectorString":
+			err = unpopulate(val, "EffectiveVectorString", &l.EffectiveVectorString)
+			delete(rawMsg, key)
+		case "epss":
+			err = unpopulate(val, "Epss", &l.Epss)
+			delete(rawMsg, key)
+		case "fixedInVersions":
+			err = unpopulate(val, "FixedInVersions", &l.FixedInVersions)
+			delete(rawMsg, key)
+		case "kev":
+			err = unpopulate(val, "Kev", &l.Kev)
+			delete(rawMsg, key)
+		case "links":
+			err = unpopulate(val, "Links", &l.Links)
+			delete(rawMsg, key)
+		case "modifications":
+			err = unpopulate(val, "Modifications", &l.Modifications)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &l.ProvisioningState)
+			delete(rawMsg, key)
+		case "publishedDate":
+			err = unpopulateTime[datetime.RFC3339](val, "PublishedDate", &l.PublishedDate)
+			delete(rawMsg, key)
+		case "severity":
+			err = unpopulate(val, "Severity", &l.Severity)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type LatestCveSummaryResource.
+func (l LatestCveSummaryResource) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "cisaKevCount", l.CISAKevCount)
+	populate(objectMap, "criticalCveCount", l.CriticalCveCount)
+	populate(objectMap, "diffCisaKevCount", l.DiffCISAKevCount)
+	populate(objectMap, "diffCriticalCveCount", l.DiffCriticalCveCount)
+	populate(objectMap, "diffHighCveCount", l.DiffHighCveCount)
+	populate(objectMap, "diffLowCveCount", l.DiffLowCveCount)
+	populate(objectMap, "diffMediumCveCount", l.DiffMediumCveCount)
+	populate(objectMap, "diffUnknownCveCount", l.DiffUnknownCveCount)
+	populate(objectMap, "highCveCount", l.HighCveCount)
+	populateTime[datetime.RFC3339](objectMap, "lastCveDatabaseUpdate", l.LastCveDatabaseUpdate, true)
+	populate(objectMap, "lowCveCount", l.LowCveCount)
+	populate(objectMap, "mediumCveCount", l.MediumCveCount)
+	populate(objectMap, "provisioningState", l.ProvisioningState)
+	populate(objectMap, "rescanStatus", l.RescanStatus)
+	populate(objectMap, "schemaVersion", l.SchemaVersion)
+	objectMap["summaryType"] = SummaryTypeLatestCve
+	populate(objectMap, "totalCveCount", l.TotalCveCount)
+	populate(objectMap, "unknownCveCount", l.UnknownCveCount)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type LatestCveSummaryResource.
+func (l *LatestCveSummaryResource) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "cisaKevCount":
+			err = unpopulate(val, "CISAKevCount", &l.CISAKevCount)
+			delete(rawMsg, key)
+		case "criticalCveCount":
+			err = unpopulate(val, "CriticalCveCount", &l.CriticalCveCount)
+			delete(rawMsg, key)
+		case "diffCisaKevCount":
+			err = unpopulate(val, "DiffCISAKevCount", &l.DiffCISAKevCount)
+			delete(rawMsg, key)
+		case "diffCriticalCveCount":
+			err = unpopulate(val, "DiffCriticalCveCount", &l.DiffCriticalCveCount)
+			delete(rawMsg, key)
+		case "diffHighCveCount":
+			err = unpopulate(val, "DiffHighCveCount", &l.DiffHighCveCount)
+			delete(rawMsg, key)
+		case "diffLowCveCount":
+			err = unpopulate(val, "DiffLowCveCount", &l.DiffLowCveCount)
+			delete(rawMsg, key)
+		case "diffMediumCveCount":
+			err = unpopulate(val, "DiffMediumCveCount", &l.DiffMediumCveCount)
+			delete(rawMsg, key)
+		case "diffUnknownCveCount":
+			err = unpopulate(val, "DiffUnknownCveCount", &l.DiffUnknownCveCount)
+			delete(rawMsg, key)
+		case "highCveCount":
+			err = unpopulate(val, "HighCveCount", &l.HighCveCount)
+			delete(rawMsg, key)
+		case "lastCveDatabaseUpdate":
+			err = unpopulateTime[datetime.RFC3339](val, "LastCveDatabaseUpdate", &l.LastCveDatabaseUpdate)
+			delete(rawMsg, key)
+		case "lowCveCount":
+			err = unpopulate(val, "LowCveCount", &l.LowCveCount)
+			delete(rawMsg, key)
+		case "mediumCveCount":
+			err = unpopulate(val, "MediumCveCount", &l.MediumCveCount)
+			delete(rawMsg, key)
+		case "provisioningState":
+			err = unpopulate(val, "ProvisioningState", &l.ProvisioningState)
+			delete(rawMsg, key)
+		case "rescanStatus":
+			err = unpopulate(val, "RescanStatus", &l.RescanStatus)
+			delete(rawMsg, key)
+		case "schemaVersion":
+			err = unpopulate(val, "SchemaVersion", &l.SchemaVersion)
+			delete(rawMsg, key)
+		case "summaryType":
+			err = unpopulate(val, "SummaryType", &l.SummaryType)
+			delete(rawMsg, key)
+		case "totalCveCount":
+			err = unpopulate(val, "TotalCveCount", &l.TotalCveCount)
+			delete(rawMsg, key)
+		case "unknownCveCount":
+			err = unpopulate(val, "UnknownCveCount", &l.UnknownCveCount)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
 		}
 	}
 	return nil

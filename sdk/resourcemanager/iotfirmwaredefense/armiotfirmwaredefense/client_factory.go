@@ -72,6 +72,14 @@ func (c *ClientFactory) NewFirmwaresClient() *FirmwaresClient {
 	}
 }
 
+// NewLatestCvesClient creates a new instance of LatestCvesClient.
+func (c *ClientFactory) NewLatestCvesClient() *LatestCvesClient {
+	return &LatestCvesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewOperationsClient creates a new instance of OperationsClient.
 func (c *ClientFactory) NewOperationsClient() *OperationsClient {
 	return &OperationsClient{

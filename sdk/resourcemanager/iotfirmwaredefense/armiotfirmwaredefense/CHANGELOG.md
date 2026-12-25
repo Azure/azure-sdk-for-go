@@ -1,5 +1,26 @@
 # Release History
 
+## 2.1.0-beta.2 (2026-12-25)
+### Features Added
+
+- Package API version: Microsoft.IoTFirmwareDefense to `2026-10-01-preview`.
+- New value `SummaryTypeLatestCve` added to enum type `SummaryType`
+- New enum type `ChangeStatus` with values `ChangeStatusModified`, `ChangeStatusNew`, `ChangeStatusOriginal`, `ChangeStatusRemoved`
+- New enum type `RescanStatus` with values `RescanStatusComplete`, `RescanStatusError`, `RescanStatusInProgress`, `RescanStatusNotAvailable`, `RescanStatusStale`
+- New enum type `RiskTrend` with values `RiskTrendDecreased`, `RiskTrendIncreased`, `RiskTrendUnknown`
+- New function `*ClientFactory.NewLatestCvesClient() *LatestCvesClient`
+- New function `*LatestCveSummaryResource.GetSummaryResourceProperties() *SummaryResourceProperties`
+- New function `NewLatestCvesClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*LatestCvesClient, error)`
+- New function `*LatestCvesClient.NewListByFirmwarePager(resourceGroupName string, workspaceName string, firmwareID string, options *LatestCvesClientListByFirmwareOptions) *runtime.Pager[LatestCvesClientListByFirmwareResponse]`
+- New struct `CveModification`
+- New struct `LatestCveResource`
+- New struct `LatestCveResourceListResult`
+- New struct `LatestCveResult`
+- New struct `LatestCveSummaryResource`
+- New field `PublishedDate` in struct `CveResult`
+- New field `CISAKevCount` in struct `CveSummaryResource`
+
+
 ## 2.1.0-beta.1 (2026-11-09)
 ### Features Added
 

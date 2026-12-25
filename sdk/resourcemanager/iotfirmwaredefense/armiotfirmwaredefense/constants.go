@@ -5,7 +5,7 @@
 package armiotfirmwaredefense
 
 const (
-	version20260601Preview string = "2026-06-01-preview"
+	version20261001Preview string = "2026-10-01-preview"
 )
 
 // ActionType - Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.
@@ -82,6 +82,31 @@ func PossibleCertificateUsageValues() []CertificateUsage {
 		CertificateUsageOCSPSigning,
 		CertificateUsageServerAuthentication,
 		CertificateUsageTimeStamping,
+	}
+}
+
+// ChangeStatus - Describes how a CVE result changed between this rescan and the prior CVE analysis.
+type ChangeStatus string
+
+const (
+	// ChangeStatusModified - The CVE was present in the prior analysis and remains present in this rescan, but one or more of
+	// its properties changed.
+	ChangeStatusModified ChangeStatus = "Modified"
+	// ChangeStatusNew - The CVE was not present in the prior analysis and is newly detected in this rescan.
+	ChangeStatusNew ChangeStatus = "New"
+	// ChangeStatusOriginal - The CVE was present in the prior analysis and remains present in this rescan, unchanged.
+	ChangeStatusOriginal ChangeStatus = "Original"
+	// ChangeStatusRemoved - The CVE was present in the prior analysis but is no longer detected in this rescan.
+	ChangeStatusRemoved ChangeStatus = "Removed"
+)
+
+// PossibleChangeStatusValues returns the possible values for the ChangeStatus const type.
+func PossibleChangeStatusValues() []ChangeStatus {
+	return []ChangeStatus{
+		ChangeStatusModified,
+		ChangeStatusNew,
+		ChangeStatusOriginal,
+		ChangeStatusRemoved,
 	}
 }
 
@@ -247,6 +272,54 @@ func PossibleRansomwareCampaignUseValues() []RansomwareCampaignUse {
 	}
 }
 
+// RescanStatus - Describes the status of a CVE rescan.
+type RescanStatus string
+
+const (
+	// RescanStatusComplete - The rescan completed successfully and results are available.
+	RescanStatusComplete RescanStatus = "Complete"
+	// RescanStatusError - The rescan failed.
+	RescanStatusError RescanStatus = "Error"
+	// RescanStatusInProgress - A rescan is currently running.
+	RescanStatusInProgress RescanStatus = "InProgress"
+	// RescanStatusNotAvailable - A rescan has not yet been performed for this firmware.
+	RescanStatusNotAvailable RescanStatus = "NotAvailable"
+	// RescanStatusStale - The CVE database has been updated since the last rescan; a new rescan is recommended.
+	RescanStatusStale RescanStatus = "Stale"
+)
+
+// PossibleRescanStatusValues returns the possible values for the RescanStatus const type.
+func PossibleRescanStatusValues() []RescanStatus {
+	return []RescanStatus{
+		RescanStatusComplete,
+		RescanStatusError,
+		RescanStatusInProgress,
+		RescanStatusNotAvailable,
+		RescanStatusStale,
+	}
+}
+
+// RiskTrend - Describes the risk trend of a field that changed value between this rescan and the prior CVE analysis.
+type RiskTrend string
+
+const (
+	// RiskTrendDecreased - The change decreased the risk associated with the CVE.
+	RiskTrendDecreased RiskTrend = "Decreased"
+	// RiskTrendIncreased - The change increased the risk associated with the CVE.
+	RiskTrendIncreased RiskTrend = "Increased"
+	// RiskTrendUnknown - The risk impact of the change could not be determined.
+	RiskTrendUnknown RiskTrend = "Unknown"
+)
+
+// PossibleRiskTrendValues returns the possible values for the RiskTrend const type.
+func PossibleRiskTrendValues() []RiskTrend {
+	return []RiskTrend{
+		RiskTrendDecreased,
+		RiskTrendIncreased,
+		RiskTrendUnknown,
+	}
+}
+
 // SKUTier - This field is required to be implemented by the Resource Provider if the service has more than one tier, but
 // is not required on a PUT.
 type SKUTier string
@@ -316,6 +389,8 @@ const (
 	SummaryTypeCve SummaryType = "CVE"
 	// SummaryTypeFirmware - The summary contains information about the submitted firmware
 	SummaryTypeFirmware SummaryType = "Firmware"
+	// SummaryTypeLatestCve - The summary contains information about the latest CVE rescan analysis results
+	SummaryTypeLatestCve SummaryType = "LatestCve"
 	// SummaryTypePasswordHash - The summary contains information about the password hash analysis results
 	SummaryTypePasswordHash SummaryType = "PasswordHash"
 	// SummaryTypeSbom - The summary contains information about the SBOM (Software Bill of Materials) analysis results
@@ -333,6 +408,7 @@ func PossibleSummaryTypeValues() []SummaryType {
 		SummaryTypeCryptoKey,
 		SummaryTypeCve,
 		SummaryTypeFirmware,
+		SummaryTypeLatestCve,
 		SummaryTypePasswordHash,
 		SummaryTypeSbom,
 		SummaryTypeUnsafeFunctionCalls,

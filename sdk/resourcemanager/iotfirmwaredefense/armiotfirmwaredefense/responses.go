@@ -57,6 +57,12 @@ type FirmwaresClientUpdateResponse struct {
 	Firmware
 }
 
+// LatestCvesClientListByFirmwareResponse contains the response from method LatestCvesClient.NewListByFirmwarePager.
+type LatestCvesClientListByFirmwareResponse struct {
+	// The response of a LatestCveResource list operation.
+	LatestCveResourceListResult
+}
+
 // OperationsClientListResponse contains the response from method OperationsClient.NewListPager.
 type OperationsClientListResponse struct {
 	// A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.

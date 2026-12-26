@@ -346,19 +346,14 @@ func TestFormatSignedRequestHeaders(t *testing.T) {
 		})
 	}
 
-	// Multi-key test: we can't predict map iteration order, so validate both parts independently
+	// Multi-key test: canonicalization must be deterministic regardless of map iteration order.
 	t.Run("multiple headers", func(t *testing.T) {
 		input := map[string]string{"foo": "123", "bar": "456"}
-		names, canonicalized := formatSignedRequestHeaders(input)
-
-		// names should contain both keys comma-separated
-		require.Contains(t, names, "foo")
-		require.Contains(t, names, "bar")
-		require.Contains(t, names, ",")
-
-		// canonicalized should contain both key:value pairs each ending with \n
-		require.Contains(t, canonicalized, "foo:123\n")
-		require.Contains(t, canonicalized, "bar:456\n")
+		for range 20 {
+			names, canonicalized := formatSignedRequestHeaders(input)
+			require.Equal(t, "bar,foo", names)
+			require.Equal(t, "bar:456\nfoo:123\n", canonicalized)
+		}
 	})
 }
 
@@ -396,19 +391,14 @@ func TestFormatSignedRequestQueryParameters(t *testing.T) {
 		})
 	}
 
-	// Multi-key test: validate both parts independently due to map iteration order
+	// Multi-key test: canonicalization must be deterministic regardless of map iteration order.
 	t.Run("multiple params", func(t *testing.T) {
 		input := map[string]string{"hello": "world", "abra": "cadabra"}
-		names, canonicalized := formatSignedRequestQueryParameters(input)
-
-		// names should contain both keys comma-separated
-		require.Contains(t, names, "hello")
-		require.Contains(t, names, "abra")
-		require.Contains(t, names, ",")
-
-		// canonicalized should contain both key:value pairs each prefixed with \n
-		require.Contains(t, canonicalized, "\nhello:world")
-		require.Contains(t, canonicalized, "\nabra:cadabra")
+		for range 20 {
+			names, canonicalized := formatSignedRequestQueryParameters(input)
+			require.Equal(t, "abra,hello", names)
+			require.Equal(t, "\nabra:cadabra\nhello:world", canonicalized)
+		}
 	})
 }
 

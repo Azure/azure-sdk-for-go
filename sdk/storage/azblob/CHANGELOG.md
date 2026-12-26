@@ -32,6 +32,7 @@
   * A negative `BlockSize` now returns an error. Previously, content of up to 256MB was uploaded regardless.
 
 ### Bugs Fixed
+* SAS signing now sorts signed request header and query parameter names before building the canonicalized string, keeping generated signatures deterministic.
 * Fixed `UploadBuffer` and `UploadFile` dropping the `AccessConditions` (ETag conditions and lease) from the Put Block
   List request that commits a staged upload.
 * Fixed a panic in `UploadBuffer` and `UploadFile` when the block size split the content into more than 65,535

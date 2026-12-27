@@ -73,6 +73,10 @@ const (
 	// for example a transport, serialization or configuration failure.
 	CodeClientError Code = "ClientError"
 
+	// CodeCheckpointUnsupported means the query cannot produce a continuation token.
+	// The caller can continue reading from the open pager.
+	CodeCheckpointUnsupported Code = "CheckpointUnsupported"
+
 	// CodeClientClosed means the operation was attempted on a [Client] that has been closed.
 	CodeClientClosed Code = "ClientClosed"
 

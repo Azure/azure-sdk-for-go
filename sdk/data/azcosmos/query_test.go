@@ -173,7 +173,7 @@ func (c *testQueryCursor) checkpoint(context.Context) (string, error) {
 func (c *testQueryCursor) close() { c.closed++ }
 
 func TestQueryPagerRetainsProgressWithoutCheckpoint(t *testing.T) {
-	cursor := &testQueryCursor{checkpointErr: &Error{Code: CodeBadRequest, StatusCode: 400, SubStatus: subStatusBufferedQueryContinuationUnsupported}}
+	cursor := &testQueryCursor{checkpointErr: &Error{Code: CodeClientError, StatusCode: 400, SubStatus: subStatusBufferedQueryContinuationUnsupported}}
 	pager := &QueryItemsPager[json.RawMessage]{client: newTestContainer(t).database.client, cursor: cursor}
 	require.True(t, pager.More())
 	empty, err := pager.NextPage(t.Context())
@@ -182,6 +182,9 @@ func TestQueryPagerRetainsProgressWithoutCheckpoint(t *testing.T) {
 	require.True(t, pager.More(), "an empty page must not truncate the query")
 	_, err = pager.ContinuationToken(t.Context())
 	require.ErrorIs(t, err, cursor.checkpointErr)
+	var cosmosErr *Error
+	require.ErrorAs(t, err, &cosmosErr)
+	require.Equal(t, CodeCheckpointUnsupported, cosmosErr.Code)
 	require.True(t, pager.More())
 	page, err := pager.NextPage(t.Context())
 	require.NoError(t, err)
@@ -217,7 +220,16 @@ func TestUnsupportedQueryCheckpoint(t *testing.T) {
 		{"nil", nil, false},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			require.Equal(t, tt.want, unsupportedQueryCheckpoint(tt.err))
+			cursor := &testQueryCursor{checkpointErr: tt.err}
+			pager := &QueryItemsPager[json.RawMessage]{client: newTestContainer(t).database.client, cursor: cursor}
+			defer func() { require.NoError(t, pager.Close()) }()
+			_, err := pager.ContinuationToken(t.Context())
+			require.ErrorIs(t, err, tt.err)
+			require.Equal(t, tt.err == nil || tt.want, pager.More())
+			var cosmosErr *Error
+			if errors.As(err, &cosmosErr) {
+				require.Equal(t, tt.want, cosmosErr.Code == CodeCheckpointUnsupported)
+			}
 		})
 	}
 }

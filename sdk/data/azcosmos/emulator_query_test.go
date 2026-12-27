@@ -410,7 +410,9 @@ func TestEmulatorQueryCrossPartition(t *testing.T) {
 	page, err = buffered.NextPage(t.Context())
 	require.NoError(t, err)
 	_, err = buffered.ContinuationToken(t.Context())
-	require.True(t, unsupportedQueryCheckpoint(err), "buffered DISTINCT should refuse checkpoints: %v", err)
+	var checkpointErr *Error
+	require.ErrorAs(t, err, &checkpointErr)
+	require.Equal(t, CodeCheckpointUnsupported, checkpointErr.Code)
 	var categories []int
 	for _, item := range page.Items {
 		var category int

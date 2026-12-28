@@ -18,7 +18,7 @@ function ciFailuresBlock(review) {
 function hasBlockers(review) {
   return review?.kind !== "review" || review.status !== "completed" ||
     review.errors.length > 0 || review.mergeability_errors.length > 0 ||
-    review.mergeable === false || review.mergeable_state === "blocked" ||
+    review.mergeable === false ||
     ciFailuresBlock(review) ||
     review.breaking_changes.some((item) => !["skipped", "approved"].includes(item.status)) ||
     review.onboarding.some((item) => item.namespace.status !== "satisfied" ||
@@ -180,10 +180,6 @@ function formatReviewComment(review, body = "") {
     lines.push("", "## Merge Conflicts", "",
       "**Action required:** Resolve the conflicts with the target branch before merging.");
   }
-  if (review.mergeable_state === "blocked") {
-    lines.push("", "## Merging Is Blocked", "",
-      "**Action required:** Resolve GitHub's outstanding merge requirements before merging.");
-  }
   const semantic = body.replaceAll(WORKFLOW_MARKER, "").trim();
   if (semantic) lines.push("", semantic);
   else if (!hasBlockers(review)) lines.push("", "## PR is ready to merge");
@@ -238,6 +234,35 @@ async function guardAndPrepareAgentOutput(api, { review, prNumber, headSHA, outp
   fsImpl.writeFileSync(outputPath, JSON.stringify(prepareAgentOutput(review, output)));
 }
 
+function isWorkflowComment(comment, repo) {
+  const body = typeof comment?.body === "string" ? comment.body : "";
+  const callMarker = `<!-- gh-aw-workflow-call-id: ${repo.owner}/${repo.repo}/mgmt-review -->`;
+  if (!body.includes(WORKFLOW_MARKER) && !body.includes(callMarker)) return false;
+  return !comment.user || (comment.user.type === "Bot" && comment.user.login === "github-actions[bot]");
+}
+
+async function hideOlderComments({ github, context, core }, prNumber, currentCommentId) {
+  if (!github.rest?.issues?.listComments || typeof github.graphql !== "function") return;
+  try {
+    const comments = await github.paginate(github.rest.issues.listComments, {
+      ...context.repo, issue_number: prNumber, per_page: 100,
+    });
+    for (const comment of comments) {
+      if (comment.id === currentCommentId || !comment.node_id || !isWorkflowComment(comment, context.repo)) continue;
+      await github.graphql(`
+        mutation($id: ID!) {
+          minimizeComment(input: {subjectId: $id, classifier: OUTDATED}) {
+            minimizedComment { isMinimized }
+          }
+        }`, { id: comment.node_id });
+    }
+  } catch (error) {
+    (core.warning || core.info || (() => {}))(
+      `Could not hide older mgmt-review comments: ${error?.message || String(error)}`,
+    );
+  }
+}
+
 async function publishDeterministicReview(api, { review, prNumber, headSHA, jobResult }) {
   if (!review) {
     const message = `The trusted review_checks job ended ${jobResult} without producing review results. Inspect its workflow logs and request a fresh review.`;
@@ -257,9 +282,10 @@ async function publishDeterministicReview(api, { review, prNumber, headSHA, jobR
   }
   const readiness = review.kind === "review" && review.status === "completed" ? review : null;
   await assertReviewCurrent(api, review, prNumber, headSHA, readiness);
-  await api.github.rest.issues.createComment({
+  const created = await api.github.rest.issues.createComment({
     ...api.context.repo, issue_number: prNumber, body: formatReviewComment(review),
   });
+  await hideOlderComments(api, prNumber, created?.data?.id);
   await completeReview(api, prNumber);
 }
 

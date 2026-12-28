@@ -57,8 +57,14 @@ function serviceToken(path) {
 
 function releasePlanID(body) {
   const ids = new Set();
-  for (const match of (body || "").matchAll(/https:\/\/[^\s<>()[\]"']+/g)) {
-    const url = new URL(match[0]);
+  for (const match of (body || "").matchAll(/https:\/\/[^\s<>()[\]"'`]+/g)) {
+    const raw = match[0].replace(/[.,;:!?*_]+$/, "");
+    let url;
+    try {
+      url = new URL(raw);
+    } catch {
+      continue;
+    }
     if (!url.hostname.startsWith("azsdk-releaseplan-dashboard-") || !url.hostname.endsWith(".azurewebsites.net")) continue;
     const value = url.searchParams.get("releaseplan");
     if (!value || !/^[1-9]\d*$/.test(value) || !Number.isSafeInteger(Number(value))) {
@@ -107,9 +113,10 @@ async function namespaceEvidence(api, body, adoRead) {
       new Set(comments.map((comment) => comment.id)).size !== comments.length) {
     throw new Error("The namespace-review comment list is incomplete or inconsistent.");
   }
+  const callMarker = `<!-- gh-aw-workflow-call-id: ${api.context.repo.owner}/${api.context.repo.repo}/mgmt-review -->`;
   for (const comment of comments) {
-    if (comment.body.includes("<!-- gh-aw-workflow-id: mgmt-review -->")) continue;
-    const link = comment.body.match(/https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:issues|pull)\/[1-9]\d*(?=$|[\s/#?)>\]".,])/);
+    if (comment.body.includes("<!-- gh-aw-workflow-id: mgmt-review -->") || comment.body.includes(callMarker)) continue;
+    const link = comment.body.match(/https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(?:issues|pull)\/[1-9]\d*(?=$|[^\w-])/);
     if (/namespace/i.test(comment.body) && link) {
       issue = link[0];
       break;

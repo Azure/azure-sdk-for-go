@@ -282,7 +282,7 @@ You run only when at least one of the two semantic tasks below is required:
 
 ### 1. Diagnose blocking CI failures (only when `pipeline.classification_required` is `true`)
 
-For every check in `pipeline.failures`, identify the root cause and provide a concrete local **Fix** action using the reference tables below. Inspect the PR's changed files at `head_sha` when helpful (e.g., compile or lint errors). These are **Azure DevOps pipeline** checks — do NOT call `get_job_logs` (returns 404). Always link each check's real `target_url` from the JSON; never fabricate URLs.
+For every check in `pipeline.failures`, identify the root cause and provide a concrete local **Fix** action using the reference tables below. Inspect the PR's changed files at `head_sha` when helpful (e.g., compile or lint errors). For **Azure DevOps pipeline** checks (`go - pullrequest*`), do NOT call `get_job_logs` (returns 404). Always link each check's real `target_url` from the JSON; never fabricate URLs.
 
 | Child Job Name Pattern | What It Validates | Failure Signal | Fix Action |
 |---|---|---|---|
@@ -333,7 +333,7 @@ This PR cannot be merged until the following onboarding requirements are complet
 - **README service name** (`<module path>/README.md`): <naming issue and required action>.
 ```
 
-- If all README service names are accurate and **no blockers exist** (no blocking CI failures, no unapproved/unverifiable breaking changes, no missing/unverifiable onboarding items, no merge conflicts or mergeability blocks/errors), confirm the service-name review for each `<module path>/README.md` and post `## PR is ready to merge`.
+- If all README service names are accurate and **no blockers exist** (no blocking CI failures, no unapproved/unverifiable breaking changes, no missing/unverifiable onboarding items, no merge conflicts or mergeability errors), confirm the service-name review for each `<module path>/README.md` and post `## PR is ready to merge`.
 - If all README service names are accurate and `pipeline.classification_required` is `false`, but deterministic blockers exist, briefly confirm the service-name review for each `<module path>/README.md` and do **not** claim `PR is ready to merge`.
 
 ## Output Rules

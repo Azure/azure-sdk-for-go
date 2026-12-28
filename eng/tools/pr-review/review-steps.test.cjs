@@ -61,7 +61,10 @@ function fixture(first = false) {
       issues: {
         listComments: async () => ({ data: structuredClone(state.comments) }),
         removeLabel: async (value) => state.writes.push(value),
-        createComment: async (value) => state.writes.push({ kind: "comment", ...value }),
+        createComment: async (value) => {
+          state.writes.push({ kind: "comment", ...value });
+          return { data: { id: 999, node_id: "IC_new" } };
+        },
         addLabels: async (value) => state.writes.push(value),
         getComment: async ({ comment_id }) => {
           assert.equal(comment_id, 123);
@@ -91,6 +94,10 @@ function fixture(first = false) {
       git: { getBlob: async ({ file_sha }) => ({ data: blobs.get(file_sha) }) },
     },
     graphql: async (query, variables) => {
+      if (/minimizeComment/.test(query)) {
+        state.writes.push({ mutation: "minimize", id: variables.id });
+        return { minimizeComment: { minimizedComment: { isMinimized: true } } };
+      }
       assert.match(query, /markPullRequestReadyForReview/);
       assert.deepEqual(variables, { id: "PR42" });
       state.writes.push({ mutation: "ready" });
@@ -118,8 +125,8 @@ function fixture(first = false) {
     state.fetched.push(url);
     return { status: 200, text: state.specification };
   };
-  state.run = () => runReview(state.api, {
-    prNumber: 42, headSHA, adoRead: state.adoRead, fetchText: state.fetchText,
+  state.run = (overrides = {}) => runReview(state.api, {
+    prNumber: 42, headSHA, adoRead: state.adoRead, fetchText: state.fetchText, sleep: async () => {}, ...overrides,
   });
   return state;
 }
@@ -421,20 +428,113 @@ test("an unreadable squash setting does not suppress independent module checks",
   assertReviewResult(result, 42, headSHA);
 });
 
-test("unknown or blocked mergeability cannot produce merge-ready guidance", async () => {
-  for (const value of [null, true]) {
+test("unknown mergeability retries and blocks readiness if still unavailable", async () => {
+  const unknown = fixture();
+  unknown.pr.mergeable = null;
+  unknown.pr.mergeable_state = "unknown";
+  let sleeps = 0;
+  const result = await unknown.run({ sleep: async () => { sleeps++; } });
+  assert.equal(sleeps, 3);
+  assertReviewResult(result, 42, headSHA);
+  assert.equal(hasBlockers(result), true);
+  assert.equal(result.needs_agent, false);
+  assert.throws(() => prepareAgentOutput(result, { items: [{ type: "add_comment", body: "## PR is ready to merge" }] }), /readiness/);
+  await publishDeterministicReview(unknown.api, { review: result, prNumber: 42, headSHA });
+  assert.match(unknown.writes[0].body, /Mergeability Verification/);
+  assert.doesNotMatch(unknown.writes[0].body, /PR is ready to merge/);
+
+  const recovers = fixture();
+  recovers.pr.draft = true;
+  recovers.pr.mergeable = null;
+  recovers.pr.mergeable_state = "unknown";
+  let polls = 0;
+  const getPR = recovers.api.github.rest.pulls.get;
+  recovers.api.github.rest.pulls.get = async () => {
+    if (++polls >= 5) {
+      recovers.pr.mergeable = true;
+      recovers.pr.mergeable_state = "blocked";
+    }
+    return getPR();
+  };
+  const recovered = await recovers.run();
+  assert.equal(recovered.mergeable, true);
+  assert.equal(recovered.mergeable_state, "blocked");
+  assert.deepEqual(recovered.mergeability_errors, []);
+  assert.equal(hasBlockers(recovered), false);
+});
+
+test("unapproved PRs with passing CI and no conflicts are ready to merge", async () => {
+  const state = fixture();
+  state.pr.mergeable = true;
+  state.pr.mergeable_state = "blocked";
+  const result = await state.run();
+  assertReviewResult(result, 42, headSHA);
+  assert.equal(hasBlockers(result), false);
+  assert.equal(result.needs_agent, false);
+  await publishDeterministicReview(state.api, { review: result, prNumber: 42, headSHA });
+  assert.match(state.writes[0].body, /## PR is ready to merge/);
+  assert.doesNotMatch(state.writes[0].body, /Merging Is Blocked/);
+
+  const onboard = fixture(true);
+  onboard.pr.mergeable = true;
+  onboard.pr.mergeable_state = "blocked";
+  const onboardResult = await onboard.run();
+  assert.equal(hasBlockers(onboardResult), false);
+  assert.equal(onboardResult.needs_agent, true);
+  assert.doesNotThrow(() => prepareAgentOutput(onboardResult, {
+    items: [{ type: "add_comment", body: `## PR is ready to merge\nConfirmed ${path}/README.md.` }],
+  }));
+});
+
+test("non-ADO checks like license/cla and Verify Links block merge when failing", async () => {
+  for (const [name, conclusion] of [["license/cla", "action_required"], ["Verify Links", "failure"]]) {
     const state = fixture();
-    state.pr.mergeable = value;
-    state.pr.mergeable_state = value ? "blocked" : "unknown";
+    state.pr.mergeable_state = "blocked";
+    state.checks.push({
+      id: 2, head_sha: headSHA, name, status: "completed", conclusion,
+      details_url: "https://github.com/Azure/azure-sdk-for-go/actions/runs/1",
+    });
     const result = await state.run();
-    assertReviewResult(result, 42, headSHA);
+    assert.equal(result.pipeline.failures.length, 1);
+    assert.equal(result.pipeline.failures[0].name, name);
+    assert.equal(result.pipeline.classification_required, true);
+    assert.equal(result.needs_agent, true);
     assert.equal(hasBlockers(result), true);
-    assert.equal(result.needs_agent, false);
-    assert.throws(() => prepareAgentOutput(result, { items: [{ type: "add_comment", body: "## PR is ready to merge" }] }), /readiness/);
-    await publishDeterministicReview(state.api, { review: result, prNumber: 42, headSHA });
-    assert.match(state.writes[0].body, value ? /Merging Is Blocked/ : /Mergeability Verification/);
-    assert.doesNotMatch(state.writes[0].body, /PR is ready to merge/);
   }
+});
+
+test("deterministic publishing hides older bot mgmt-review comments without hiding human or new comments", async () => {
+  const state = fixture();
+  state.comments = [
+    { id: 10, node_id: "IC_old1", user: { type: "Bot", login: "github-actions[bot]" },
+      body: "<!-- gh-aw-workflow-id: mgmt-review -->\nOld deterministic comment" },
+    { id: 11, node_id: "IC_old2", user: { type: "Bot", login: "github-actions[bot]" },
+      body: "## PR is ready to merge\n<!-- gh-aw-workflow-call-id: Azure/azure-sdk-for-go/mgmt-review -->" },
+    { id: 12, node_id: "IC_human", user: { type: "User", login: "maintainer" },
+      body: "Quoting <!-- gh-aw-workflow-id: mgmt-review -->" },
+    { id: 999, node_id: "IC_new", user: { type: "Bot", login: "github-actions[bot]" },
+      body: "<!-- gh-aw-workflow-id: mgmt-review -->\nCurrent comment" },
+  ];
+  const result = await state.run();
+  await publishDeterministicReview(state.api, { review: result, prNumber: 42, headSHA });
+  assert.deepEqual(state.writes.filter((w) => w.mutation === "minimize").map((w) => w.id), ["IC_old1", "IC_old2"]);
+  assert.equal(state.writes.at(-1).labels[0], "mgmt-review-analyzed");
+});
+
+test("Release Plan and namespace comment parsing tolerate punctuation, backticks, and unrelated malformed URLs", async () => {
+  const state = fixture(true);
+  state.pr.body = `Broken https://[::1/bad link. Release plan: \`${dashboard}\`.`;
+  const result = await state.run();
+  assert.equal(result.onboarding[0].namespace.status, "satisfied");
+  assert.equal(result.onboarding[0].namespace.source, "release-plan");
+
+  state.comments = [
+    { id: 1, body: "<!-- gh-aw-workflow-call-id: Azure/azure-sdk-for-go/mgmt-review --> namespace https://github.com/Azure/test/issues/1" },
+    { id: 2, body: "Namespace review: `https://github.com/Azure/test/issues/456`." },
+  ];
+  const fallback = await namespaceEvidence({ ...state.api, prNumber: 42, commentCount: 2 }, "", state.adoRead);
+  assert.equal(fallback.status, "satisfied");
+  assert.equal(fallback.issue, "https://github.com/Azure/test/issues/456");
 });
 
 test("unresolved YAML tags and thrown non-Error failures remain unverifiable", async () => {

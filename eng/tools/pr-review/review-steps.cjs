@@ -92,22 +92,33 @@ async function checkPipelines({ github, context }, headSHA) {
   if (pipeline.some((check) => !conclusions.includes(check.conclusion))) {
     throw new Error("A completed pipeline check has no valid conclusion.");
   }
+  const extraChecks = checks.filter((check) => ["license/cla", "Verify Links"].includes(check.name) && check.status === "completed");
+  if (extraChecks.some((check) => !conclusions.includes(check.conclusion))) {
+    throw new Error("A completed PR check has no valid conclusion.");
+  }
   return {
     status: "completed",
-    failures: pipeline.filter((check) => !["success", "neutral", "skipped"].includes(check.conclusion)).map((check) => ({
-      name: check.name,
-      conclusion: check.conclusion,
-      category: pipelineCategory(check.name),
-      title: check.output?.title || "",
-      summary: check.output?.summary || "",
-      target_url: check.details_url || check.target_url || null,
-    })),
+    failures: [...pipeline, ...extraChecks]
+      .filter((check) => !["success", "neutral", "skipped"].includes(check.conclusion))
+      .map((check) => ({
+        name: check.name,
+        conclusion: check.conclusion,
+        category: pipelineCategory(check.name),
+        title: check.output?.title || "",
+        summary: check.output?.summary || "",
+        target_url: check.details_url || check.target_url || null,
+      })),
   };
+}
+
+function mergeabilityReady(pr) {
+  return typeof pr.mergeable === "boolean" && typeof pr.mergeable_state === "string" && pr.mergeable_state !== "unknown";
 }
 
 async function runReview(api, {
   prNumber, headSHA, protectedFileMarker = "DO NOT EDIT", filePatterns = ["*.go"],
   azureDevOpsPAT, adoRead, fetchText = fetchSpecText,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 }) {
   const provenance = await checkProvenance(api, { prNumber, headSHA, protectedFileMarker, filePatterns });
   if (provenance.status !== "pass") return { ...provenance, needs_agent: false };
@@ -129,9 +140,14 @@ async function runReview(api, {
       if (result.draft.converted) {
         pr = await assertPRCurrent(api, { prNumber, headSHA, baseSHA: provenance.base_sha, baseRef: provenance.base_ref });
       }
+      // GitHub computes PR mergeability asynchronously after pushes or draft conversion.
+      for (let attempt = 0; attempt < 3 && !mergeabilityReady(pr); attempt++) {
+        await sleep(2000);
+        pr = await assertPRCurrent(api, { prNumber, headSHA, baseSHA: provenance.base_sha, baseRef: provenance.base_ref });
+      }
       result.mergeable = pr.mergeable;
       result.mergeable_state = pr.mergeable_state;
-      if (typeof pr.mergeable !== "boolean" || typeof pr.mergeable_state !== "string" || pr.mergeable_state === "unknown") {
+      if (!mergeabilityReady(pr)) {
         const message = "GitHub mergeability is not available yet; request a fresh review when it is computed.";
         result.mergeability_errors.push(message);
         api.core.warning(message);

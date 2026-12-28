@@ -28,12 +28,21 @@ async function blob(github, repo, sha) {
   return content;
 }
 
-async function previousBlob(github, repo, ref, filename) {
-  const { data } = await github.rest.repos.getContent({ ...repo, path: filename, ref });
-  if (Array.isArray(data) || data.type !== "file") {
-    throw new Error(`Cannot read ${filename} at ref ${ref} as a file.`);
+async function fileSHA(github, repo, ref, filename, allowMissing = false) {
+  try {
+    const { data } = await github.rest.repos.getContent({ ...repo, path: filename, ref });
+    if (Array.isArray(data) || data.type !== "file") {
+      throw new Error(`Cannot read ${filename} at ref ${ref} as a file.`);
+    }
+    return requireSHA(data.sha);
+  } catch (error) {
+    if (allowMissing && error?.status === 404) return null;
+    throw error;
   }
-  return blob(github, repo, data.sha);
+}
+
+async function previousBlob(github, repo, ref, filename) {
+  return blob(github, repo, await fileSHA(github, repo, ref, filename));
 }
 
 function textReader({ github, context }, headSHA) {
@@ -47,7 +56,20 @@ function textReader({ github, context }, headSHA) {
   };
 }
 
-async function commitFiles(github, repo, sha) {
+async function compareFiles(github, repo, base, head) {
+  if (!github.rest?.repos?.compareCommitsWithBasehead) return null;
+  const { data } = await github.rest.repos.compareCommitsWithBasehead({
+    ...repo, basehead: `${base}...${head}`, per_page: 1,
+  });
+  if (data.base_commit?.sha !== base || data.merge_base_commit?.sha !== base || !Array.isArray(data.files) ||
+      new Set(data.files.map((file) => file.filename)).size !== data.files.length) {
+    throw new Error(`Incomplete compare response for ${base}...${head}.`);
+  }
+  // GitHub caps compare file lists at 300 entries; fall back to commit pagination if reached.
+  return data.files.length < 300 ? data.files : null;
+}
+
+async function commitFiles(github, repo, sha, allowMerge = false, tryCompare = true) {
   const files = [];
   let commit;
   for (let page = 1; page <= 30; page++) {
@@ -56,8 +78,15 @@ async function commitFiles(github, repo, sha) {
       throw new Error(`Incomplete commit response for ${sha}.`);
     }
     commit ??= data;
-    if (!Array.isArray(commit.parents) || commit.parents.length > 1) {
-      throw new Error(`Commit ${sha} is a merge or has incomplete parent metadata; manual review is required.`);
+    if (!Array.isArray(commit.parents) || commit.parents.length > (allowMerge ? 2 : 1)) {
+      throw new Error(`Commit ${sha} is an unsupported merge or has incomplete parent metadata; manual review is required.`);
+    }
+    // Check a 2-parent merge via P2...M before paginating a potentially huge P1->M diff.
+    if (tryCompare && page === 1 && commit.parents.length === 2) {
+      const p1 = requireSHA(commit.parents[0].sha);
+      const p2 = requireSHA(commit.parents[1].sha);
+      const compared = await compareFiles(github, repo, p2, sha);
+      if (compared !== null) return { files: compared, baseParent: p2, otherParent: p1 };
     }
     files.push(...data.files);
     if (data.files.length < 100) {
@@ -66,10 +95,25 @@ async function commitFiles(github, repo, sha) {
           files.reduce((total, file) => total + requireCount(file.deletions, "file deletions"), 0) !== commit.stats?.deletions) {
         throw new Error(`Incomplete or inconsistent file list for ${sha}.`);
       }
-      return { commit, files };
+      return {
+        files,
+        baseParent: commit.parents.length >= 1 ? requireSHA(commit.parents[0].sha) : null,
+        otherParent: commit.parents.length === 2 ? requireSHA(commit.parents[1].sha) : null,
+      };
     }
   }
   throw new Error(`Commit ${sha} reached GitHub's 3000-file response limit.`);
+}
+
+async function commitDiff(github, repo, entry, sha) {
+  if (Array.isArray(entry.parents) && entry.parents.length === 2) {
+    const p1 = requireSHA(entry.parents[0].sha);
+    const p2 = requireSHA(entry.parents[1].sha);
+    const compared = await compareFiles(github, repo, p2, sha);
+    if (compared !== null) return { files: compared, baseParent: p2, otherParent: p1 };
+    return commitFiles(github, repo, sha, true, false);
+  }
+  return commitFiles(github, repo, sha, true, true);
 }
 
 async function checkProvenance({ github, context, core }, { prNumber, headSHA, protectedFileMarker, filePatterns }) {
@@ -110,13 +154,12 @@ async function checkProvenance({ github, context, core }, { prNumber, headSHA, p
       const sha = requireSHA(entry.sha);
       // Use GitHub's linked login, not the user-controlled Git author display name.
       if (entry.author?.login === "azure-sdk") continue;
-      const { commit, files: changed } = await commitFiles(github, repo, sha);
-      const parent = commit.parents.length === 1 ? requireSHA(commit.parents[0].sha) : null;
+      const { files: changed, baseParent, otherParent } = await commitDiff(github, repo, entry, sha);
       const author = entry.author?.login || "unlinked author";
       core.info(`Filtering ${changed.length} files in non-automation commit ${sha}.`);
       for (const file of changed) {
         if (typeof file.filename !== "string" || file.filename.length === 0 ||
-            !["added", "removed", "modified", "renamed", "copied"].includes(file.status) ||
+            !["added", "removed", "modified", "renamed", "copied", "changed"].includes(file.status) ||
             (["renamed", "copied"].includes(file.status) &&
               (typeof file.previous_filename !== "string" || file.previous_filename.length === 0))) {
           throw new Error(`Incomplete file metadata in ${sha}.`);
@@ -124,11 +167,27 @@ async function checkProvenance({ github, context, core }, { prNumber, headSHA, p
         if (![file.filename, file.previous_filename].some((name) =>
           typeof name === "string" && filePatterns.some((pattern) =>
             matchesGlob(pattern.includes("/") ? name : basename(name), pattern)))) continue;
-        if (!parent && file.status !== "added") throw new Error(`Missing parent for ${file.filename} in ${sha}.`);
+        if (!baseParent && file.status !== "added") throw new Error(`Missing parent for ${file.filename} in ${sha}.`);
+        let otherSHA = null;
+        let otherPrevSHA = null;
+        if (otherParent) {
+          otherSHA = await fileSHA(github, repo, otherParent, file.filename, true);
+          if (file.status === "removed") {
+            if (otherSHA === null) continue;
+          } else if (otherSHA === file.sha) {
+            if (file.status !== "renamed") continue;
+            otherPrevSHA = await fileSHA(github, repo, otherParent, file.previous_filename, true);
+            if (otherPrevSHA === null) continue;
+          } else if (file.status === "renamed") {
+            otherPrevSHA = await fileSHA(github, repo, otherParent, file.previous_filename, true);
+          }
+        }
         const before = file.status === "added" ? null :
-          await previousBlob(github, repo, parent, file.previous_filename || file.filename);
+          await previousBlob(github, repo, baseParent, file.previous_filename || file.filename);
         const after = file.status === "removed" ? null : await blob(github, repo, file.sha);
-        const protectedFile = [before, after].some((content) => content?.includes(protectedFileMarker));
+        const beforeOther = otherSHA ? await blob(github, repo, otherSHA) : null;
+        const beforeOtherPrev = otherPrevSHA ? await blob(github, repo, otherPrevSHA) : null;
+        const protectedFile = [before, after, beforeOther, beforeOtherPrev].some((content) => content?.includes(protectedFileMarker));
         if (protectedFile && (before === null || after === null || !before.equals(after) ||
             file.status === "renamed" || file.status === "copied")) {
           result.findings.push({ file: file.filename, sha, author });

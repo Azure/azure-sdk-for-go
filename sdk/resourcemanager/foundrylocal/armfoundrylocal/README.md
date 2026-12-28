@@ -1,6 +1,6 @@
-# Azure Foundrylocal Module for Go
+# Azure Foundry Local Module for Go
 
-The `armfoundrylocal` module provides operations for working with Azure Foundrylocal.
+The `armfoundrylocal` module provides operations for working with Azure Foundry Local.
 
 [Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/foundrylocal/armfoundrylocal)
 
@@ -15,7 +15,7 @@ The `armfoundrylocal` module provides operations for working with Azure Foundryl
 
 This project uses [Go modules](https://github.com/golang/go/wiki/Modules) for versioning and dependency management.
 
-Install the Azure Foundrylocal module:
+Install the Azure Foundry Local module:
 
 ```sh
 go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/foundrylocal/armfoundrylocal
@@ -23,7 +23,7 @@ go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/foundrylocal/armfou
 
 ## Authorization
 
-When creating a client, you will need to provide a credential for authenticating with Azure Foundrylocal.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
+When creating a client, you will need to provide a credential for authenticating with Azure Foundry Local.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
 
 ```go
 cred, err := azidentity.NewDefaultAzureCredential(nil)
@@ -33,7 +33,7 @@ For more information on authentication, please see the documentation for `aziden
 
 ## Client Factory
 
-Azure Foundrylocal module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
+Azure Foundry Local module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
 
 ```go
 clientFactory, err := armfoundrylocal.NewClientFactory(<subscription ID>, cred, nil)

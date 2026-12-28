@@ -2,5 +2,12 @@
   "apiVersions": {
     "Microsoft.GuestConfiguration": "2024-04-05"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.GuestConfiguration",
+      "apiVersion": "2024-04-05",
+      "resourceTypes": []
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -92,7 +92,7 @@ func ExampleSSHPublicKeysClient_Delete_sshPublicKeyDeleteMinimumSetGen() {
 }
 
 // Generated from example definition: 2026-04-01/sshPublicKeyExamples/SshPublicKey_GenerateKeyPair.json
-func ExampleSSHPublicKeysClient_GenerateKeyPair_generateAnSshKeyPair() {
+func ExampleSSHPublicKeysClient_GenerateKeyPair_generateAnSSHKeyPair() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -119,7 +119,7 @@ func ExampleSSHPublicKeysClient_GenerateKeyPair_generateAnSshKeyPair() {
 }
 
 // Generated from example definition: 2026-04-01/sshPublicKeyExamples/SshPublicKey_GenerateKeyPair_EncryptionWithEd25519.json
-func ExampleSSHPublicKeysClient_GenerateKeyPair_generateAnSshKeyPairWithEd25519Encryption() {
+func ExampleSSHPublicKeysClient_GenerateKeyPair_generateAnSSHKeyPairWithEd25519Encryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -149,7 +149,7 @@ func ExampleSSHPublicKeysClient_GenerateKeyPair_generateAnSshKeyPairWithEd25519E
 }
 
 // Generated from example definition: 2026-04-01/sshPublicKeyExamples/SshPublicKey_GenerateKeyPair_EncryptionWithRSA.json
-func ExampleSSHPublicKeysClient_GenerateKeyPair_generateAnSshKeyPairWithRsaEncryption() {
+func ExampleSSHPublicKeysClient_GenerateKeyPair_generateAnSSHKeyPairWithRSAEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

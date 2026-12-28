@@ -82,7 +82,7 @@ func ExampleClustersClient_BeginAddLanguageExtensions() {
 }
 
 // Generated from example definition: 2025-02-14/KustoClusterCreateWithCMKFederatedIdentity.json
-func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCmkFederatedIdentity() {
+func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCMKFederatedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -178,7 +178,7 @@ func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCmkFederate
 }
 
 // Generated from example definition: 2025-02-14/KustoClusterCreateWithCMKUserAssignedIdentity.json
-func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCmkUserAssignedIdentity() {
+func ExampleClustersClient_BeginCreateOrUpdate_kustoClusterCreateWithCMKUserAssignedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -611,7 +611,7 @@ func ExampleClustersClient_BeginStop() {
 }
 
 // Generated from example definition: 2025-02-14/KustoClusterUpdateCMKKeyRotation.json
-func ExampleClustersClient_BeginUpdate_kustoClusterUpdateCmkKeyRotation() {
+func ExampleClustersClient_BeginUpdate_kustoClusterUpdateCMKKeyRotation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -685,7 +685,7 @@ func ExampleClustersClient_BeginUpdate_kustoClusterUpdateCmkKeyRotation() {
 }
 
 // Generated from example definition: 2025-02-14/KustoClusterUpdateDisableCMK.json
-func ExampleClustersClient_BeginUpdate_kustoClusterUpdateDisableCmk() {
+func ExampleClustersClient_BeginUpdate_kustoClusterUpdateDisableCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -748,7 +748,7 @@ func ExampleClustersClient_BeginUpdate_kustoClusterUpdateDisableCmk() {
 }
 
 // Generated from example definition: 2025-02-14/KustoClusterUpdateEnableCMK.json
-func ExampleClustersClient_BeginUpdate_kustoClusterUpdateEnableCmk() {
+func ExampleClustersClient_BeginUpdate_kustoClusterUpdateEnableCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -828,7 +828,7 @@ func ExampleClustersClient_BeginUpdate_kustoClusterUpdateEnableCmk() {
 }
 
 // Generated from example definition: 2025-02-14/KustoClusterUpdateWithCMKFederatedIdentity.json
-func ExampleClustersClient_BeginUpdate_kustoClusterUpdateWithCmkFederatedIdentity() {
+func ExampleClustersClient_BeginUpdate_kustoClusterUpdateWithCMKFederatedIdentity() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

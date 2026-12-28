@@ -11,7 +11,7 @@ import (
 	azfake "github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v9"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v10"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -54,8 +54,8 @@ func (r *ResolvePrivateLinkServiceIDServerTransport) dispatchToMethodFake(req *h
 	go func() {
 		var intercepted bool
 		var res result
-		if resolvePrivateLinkServiceIdServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = resolvePrivateLinkServiceIdServerTransportInterceptor.Do(req)
+		if resolvePrivateLinkServiceIDServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = resolvePrivateLinkServiceIDServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -115,7 +115,7 @@ func (r *ResolvePrivateLinkServiceIDServerTransport) dispatchPOST(req *http.Requ
 }
 
 // set this to conditionally intercept incoming requests to ResolvePrivateLinkServiceIDServerTransport
-var resolvePrivateLinkServiceIdServerTransportInterceptor interface {
+var resolvePrivateLinkServiceIDServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

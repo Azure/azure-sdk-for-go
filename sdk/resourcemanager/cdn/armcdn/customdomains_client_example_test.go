@@ -158,7 +158,7 @@ func ExampleCustomDomainsClient_BeginEnableCustomHTTPS_customDomainsEnableCustom
 }
 
 // Generated from example definition: 2026-10-01/CustomDomains_EnableCustomHttpsUsingCDNManagedCertificate.json
-func ExampleCustomDomainsClient_BeginEnableCustomHTTPS_customDomainsEnableCustomHttpsUsingCdnManagedCertificate() {
+func ExampleCustomDomainsClient_BeginEnableCustomHTTPS_customDomainsEnableCustomHttpsUsingCDNManagedCertificate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

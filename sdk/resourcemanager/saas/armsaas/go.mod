@@ -1,3 +1,4 @@
+// Deprecated: use github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/marketplace/armmarketplacesaas instead
 module github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/saas/armsaas
 
 go 1.26.0

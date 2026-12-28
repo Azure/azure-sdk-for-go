@@ -108,6 +108,9 @@ type ServerFactory struct {
 	// DistributedAvailabilityGroupsServer contains the fakes for client DistributedAvailabilityGroupsClient
 	DistributedAvailabilityGroupsServer DistributedAvailabilityGroupsServer
 
+	// DistributedAvailabilityGroupsDatabaseOperationsServer contains the fakes for client DistributedAvailabilityGroupsDatabaseOperationsClient
+	DistributedAvailabilityGroupsDatabaseOperationsServer DistributedAvailabilityGroupsDatabaseOperationsServer
+
 	// ElasticPoolOperationsServer contains the fakes for client ElasticPoolOperationsClient
 	ElasticPoolOperationsServer ElasticPoolOperationsServer
 
@@ -204,6 +207,9 @@ type ServerFactory struct {
 	// ManagedDatabaseColumnsServer contains the fakes for client ManagedDatabaseColumnsClient
 	ManagedDatabaseColumnsServer ManagedDatabaseColumnsServer
 
+	// ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServer contains the fakes for client ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient
+	ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServer ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServer
+
 	// ManagedDatabaseMoveOperationsServer contains the fakes for client ManagedDatabaseMoveOperationsClient
 	ManagedDatabaseMoveOperationsServer ManagedDatabaseMoveOperationsServer
 
@@ -279,6 +285,9 @@ type ServerFactory struct {
 	// ManagedInstancePrivateLinkResourcesServer contains the fakes for client ManagedInstancePrivateLinkResourcesClient
 	ManagedInstancePrivateLinkResourcesServer ManagedInstancePrivateLinkResourcesServer
 
+	// ManagedInstanceServerProtectionSettingsServer contains the fakes for client ManagedInstanceServerProtectionSettingsClient
+	ManagedInstanceServerProtectionSettingsServer ManagedInstanceServerProtectionSettingsServer
+
 	// ManagedInstanceTdeCertificatesServer contains the fakes for client ManagedInstanceTdeCertificatesClient
 	ManagedInstanceTdeCertificatesServer ManagedInstanceTdeCertificatesServer
 
@@ -315,6 +324,12 @@ type ServerFactory struct {
 	// PrivateLinkResourcesServer contains the fakes for client PrivateLinkResourcesClient
 	PrivateLinkResourcesServer PrivateLinkResourcesServer
 
+	// ReaderEndpointsServer contains the fakes for client ReaderEndpointsClient
+	ReaderEndpointsServer ReaderEndpointsServer
+
+	// ReaderEndpointsListServer contains the fakes for client ReaderEndpointsListClient
+	ReaderEndpointsListServer ReaderEndpointsListServer
+
 	// RecommendedSensitivityLabelsServer contains the fakes for client RecommendedSensitivityLabelsClient
 	RecommendedSensitivityLabelsServer RecommendedSensitivityLabelsServer
 
@@ -332,6 +347,12 @@ type ServerFactory struct {
 
 	// RestorableDroppedManagedDatabasesServer contains the fakes for client RestorableDroppedManagedDatabasesClient
 	RestorableDroppedManagedDatabasesServer RestorableDroppedManagedDatabasesServer
+
+	// RestorableDroppedManagedDatabasesFromDroppedManagedInstanceServer contains the fakes for client RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient
+	RestorableDroppedManagedDatabasesFromDroppedManagedInstanceServer RestorableDroppedManagedDatabasesFromDroppedManagedInstanceServer
+
+	// RestorableDroppedManagedInstancesByLocationServer contains the fakes for client RestorableDroppedManagedInstancesByLocationClient
+	RestorableDroppedManagedInstancesByLocationServer RestorableDroppedManagedInstancesByLocationServer
 
 	// RestorePointsServer contains the fakes for client RestorePointsClient
 	RestorePointsServer RestorePointsServer
@@ -375,6 +396,9 @@ type ServerFactory struct {
 	// ServerOperationsServer contains the fakes for client ServerOperationsClient
 	ServerOperationsServer ServerOperationsServer
 
+	// ServerProtectionSettingsServer contains the fakes for client ServerProtectionSettingsClient
+	ServerProtectionSettingsServer ServerProtectionSettingsServer
+
 	// ServerSecurityAlertPoliciesServer contains the fakes for client ServerSecurityAlertPoliciesClient
 	ServerSecurityAlertPoliciesServer ServerSecurityAlertPoliciesServer
 
@@ -416,6 +440,15 @@ type ServerFactory struct {
 
 	// TimeZonesServer contains the fakes for client TimeZonesClient
 	TimeZonesServer TimeZonesServer
+
+	// TopQueriesServer contains the fakes for client TopQueriesClient
+	TopQueriesServer TopQueriesServer
+
+	// TopQueriesQueryTextServer contains the fakes for client TopQueriesQueryTextClient
+	TopQueriesQueryTextServer TopQueriesQueryTextServer
+
+	// TopQueryStatisticsServer contains the fakes for client TopQueryStatisticsClient
+	TopQueryStatisticsServer TopQueryStatisticsServer
 
 	// TransparentDataEncryptionsServer contains the fakes for client TransparentDataEncryptionsClient
 	TransparentDataEncryptionsServer TransparentDataEncryptionsServer
@@ -475,157 +508,168 @@ func NewServerFactoryTransport(srv *ServerFactory) *ServerFactoryTransport {
 // ServerFactoryTransport connects instances of armsql.ClientFactory to instances of ServerFactory.
 // Don't use this type directly, use NewServerFactoryTransport instead.
 type ServerFactoryTransport struct {
-	srv                                                                      *ServerFactory
-	trMu                                                                     sync.Mutex
-	trAgentServer                                                            *AgentServerTransport
-	trBackupShortTermRetentionPoliciesServer                                 *BackupShortTermRetentionPoliciesServerTransport
-	trCapabilitiesServer                                                     *CapabilitiesServerTransport
-	trDataMaskingPoliciesServer                                              *DataMaskingPoliciesServerTransport
-	trDataMaskingRulesServer                                                 *DataMaskingRulesServerTransport
-	trDataWarehouseUserActivitiesServer                                      *DataWarehouseUserActivitiesServerTransport
-	trDatabaseAdvancedThreatProtectionSettingsServer                         *DatabaseAdvancedThreatProtectionSettingsServerTransport
-	trDatabaseAdvisorsServer                                                 *DatabaseAdvisorsServerTransport
-	trDatabaseAutomaticTuningServer                                          *DatabaseAutomaticTuningServerTransport
-	trDatabaseBlobAuditingPoliciesServer                                     *DatabaseBlobAuditingPoliciesServerTransport
-	trDatabaseColumnsServer                                                  *DatabaseColumnsServerTransport
-	trDatabaseEncryptionProtectorsServer                                     *DatabaseEncryptionProtectorsServerTransport
-	trDatabaseExtensionsServer                                               *DatabaseExtensionsServerTransport
-	trDatabaseOperationsServer                                               *DatabaseOperationsServerTransport
-	trDatabaseRecommendedActionsServer                                       *DatabaseRecommendedActionsServerTransport
-	trDatabaseSQLVulnerabilityAssessmentBaselinesServer                      *DatabaseSQLVulnerabilityAssessmentBaselinesServerTransport
-	trDatabaseSQLVulnerabilityAssessmentExecuteScanServer                    *DatabaseSQLVulnerabilityAssessmentExecuteScanServerTransport
-	trDatabaseSQLVulnerabilityAssessmentRuleBaselinesServer                  *DatabaseSQLVulnerabilityAssessmentRuleBaselinesServerTransport
-	trDatabaseSQLVulnerabilityAssessmentScanResultServer                     *DatabaseSQLVulnerabilityAssessmentScanResultServerTransport
-	trDatabaseSQLVulnerabilityAssessmentScansServer                          *DatabaseSQLVulnerabilityAssessmentScansServerTransport
-	trDatabaseSQLVulnerabilityAssessmentsSettingsServer                      *DatabaseSQLVulnerabilityAssessmentsSettingsServerTransport
-	trDatabaseSchemasServer                                                  *DatabaseSchemasServerTransport
-	trDatabaseSecurityAlertPoliciesServer                                    *DatabaseSecurityAlertPoliciesServerTransport
-	trDatabaseTablesServer                                                   *DatabaseTablesServerTransport
-	trDatabaseUsagesServer                                                   *DatabaseUsagesServerTransport
-	trDatabaseVulnerabilityAssessmentRuleBaselinesServer                     *DatabaseVulnerabilityAssessmentRuleBaselinesServerTransport
-	trDatabaseVulnerabilityAssessmentScansServer                             *DatabaseVulnerabilityAssessmentScansServerTransport
-	trDatabaseVulnerabilityAssessmentsServer                                 *DatabaseVulnerabilityAssessmentsServerTransport
-	trDatabasesServer                                                        *DatabasesServerTransport
-	trDeletedServersServer                                                   *DeletedServersServerTransport
-	trDistributedAvailabilityGroupsServer                                    *DistributedAvailabilityGroupsServerTransport
-	trElasticPoolOperationsServer                                            *ElasticPoolOperationsServerTransport
-	trElasticPoolsServer                                                     *ElasticPoolsServerTransport
-	trEncryptionProtectorsServer                                             *EncryptionProtectorsServerTransport
-	trEndpointCertificatesServer                                             *EndpointCertificatesServerTransport
-	trExtendedDatabaseBlobAuditingPoliciesServer                             *ExtendedDatabaseBlobAuditingPoliciesServerTransport
-	trExtendedServerBlobAuditingPoliciesServer                               *ExtendedServerBlobAuditingPoliciesServerTransport
-	trFailoverGroupsServer                                                   *FailoverGroupsServerTransport
-	trFirewallRulesServer                                                    *FirewallRulesServerTransport
-	trGeoBackupPoliciesServer                                                *GeoBackupPoliciesServerTransport
-	trIPv6FirewallRulesServer                                                *IPv6FirewallRulesServerTransport
-	trInstanceFailoverGroupsServer                                           *InstanceFailoverGroupsServerTransport
-	trInstancePoolOperationsServer                                           *InstancePoolOperationsServerTransport
-	trInstancePoolsServer                                                    *InstancePoolsServerTransport
-	trJobAgentsServer                                                        *JobAgentsServerTransport
-	trJobCredentialsServer                                                   *JobCredentialsServerTransport
-	trJobExecutionsServer                                                    *JobExecutionsServerTransport
-	trJobPrivateEndpointsServer                                              *JobPrivateEndpointsServerTransport
-	trJobStepExecutionsServer                                                *JobStepExecutionsServerTransport
-	trJobStepsServer                                                         *JobStepsServerTransport
-	trJobTargetExecutionsServer                                              *JobTargetExecutionsServerTransport
-	trJobTargetGroupsServer                                                  *JobTargetGroupsServerTransport
-	trJobVersionsServer                                                      *JobVersionsServerTransport
-	trJobsServer                                                             *JobsServerTransport
-	trLedgerDigestUploadsServer                                              *LedgerDigestUploadsServerTransport
-	trLongTermRetentionBackupsServer                                         *LongTermRetentionBackupsServerTransport
-	trLongTermRetentionManagedInstanceBackupsServer                          *LongTermRetentionManagedInstanceBackupsServerTransport
-	trLongTermRetentionPoliciesServer                                        *LongTermRetentionPoliciesServerTransport
-	trMaintenanceWindowOptionsServer                                         *MaintenanceWindowOptionsServerTransport
-	trMaintenanceWindowsServer                                               *MaintenanceWindowsServerTransport
-	trManagedBackupShortTermRetentionPoliciesServer                          *ManagedBackupShortTermRetentionPoliciesServerTransport
-	trManagedDatabaseAdvancedThreatProtectionSettingsServer                  *ManagedDatabaseAdvancedThreatProtectionSettingsServerTransport
-	trManagedDatabaseColumnsServer                                           *ManagedDatabaseColumnsServerTransport
-	trManagedDatabaseMoveOperationsServer                                    *ManagedDatabaseMoveOperationsServerTransport
-	trManagedDatabaseQueriesServer                                           *ManagedDatabaseQueriesServerTransport
-	trManagedDatabaseRecommendedSensitivityLabelsServer                      *ManagedDatabaseRecommendedSensitivityLabelsServerTransport
-	trManagedDatabaseRestoreDetailsServer                                    *ManagedDatabaseRestoreDetailsServerTransport
-	trManagedDatabaseSchemasServer                                           *ManagedDatabaseSchemasServerTransport
-	trManagedDatabaseSecurityAlertPoliciesServer                             *ManagedDatabaseSecurityAlertPoliciesServerTransport
-	trManagedDatabaseSecurityEventsServer                                    *ManagedDatabaseSecurityEventsServerTransport
-	trManagedDatabaseSensitivityLabelsServer                                 *ManagedDatabaseSensitivityLabelsServerTransport
-	trManagedDatabaseTablesServer                                            *ManagedDatabaseTablesServerTransport
-	trManagedDatabaseTransparentDataEncryptionServer                         *ManagedDatabaseTransparentDataEncryptionServerTransport
-	trManagedDatabaseVulnerabilityAssessmentRuleBaselinesServer              *ManagedDatabaseVulnerabilityAssessmentRuleBaselinesServerTransport
-	trManagedDatabaseVulnerabilityAssessmentScansServer                      *ManagedDatabaseVulnerabilityAssessmentScansServerTransport
-	trManagedDatabaseVulnerabilityAssessmentsServer                          *ManagedDatabaseVulnerabilityAssessmentsServerTransport
-	trManagedDatabasesServer                                                 *ManagedDatabasesServerTransport
-	trManagedInstanceAdministratorsServer                                    *ManagedInstanceAdministratorsServerTransport
-	trManagedInstanceAdvancedThreatProtectionSettingsServer                  *ManagedInstanceAdvancedThreatProtectionSettingsServerTransport
-	trManagedInstanceAzureADOnlyAuthenticationsServer                        *ManagedInstanceAzureADOnlyAuthenticationsServerTransport
-	trManagedInstanceDtcsServer                                              *ManagedInstanceDtcsServerTransport
-	trManagedInstanceEncryptionProtectorsServer                              *ManagedInstanceEncryptionProtectorsServerTransport
-	trManagedInstanceKeysServer                                              *ManagedInstanceKeysServerTransport
-	trManagedInstanceLongTermRetentionBackupsServer                          *ManagedInstanceLongTermRetentionBackupsServerTransport
-	trManagedInstanceLongTermRetentionPoliciesServer                         *ManagedInstanceLongTermRetentionPoliciesServerTransport
-	trManagedInstanceOperationsServer                                        *ManagedInstanceOperationsServerTransport
-	trManagedInstancePrivateEndpointConnectionsServer                        *ManagedInstancePrivateEndpointConnectionsServerTransport
-	trManagedInstancePrivateLinkResourcesServer                              *ManagedInstancePrivateLinkResourcesServerTransport
-	trManagedInstanceTdeCertificatesServer                                   *ManagedInstanceTdeCertificatesServerTransport
-	trManagedInstanceVulnerabilityAssessmentsServer                          *ManagedInstanceVulnerabilityAssessmentsServerTransport
-	trManagedInstancesServer                                                 *ManagedInstancesServerTransport
-	trManagedLedgerDigestUploadsServer                                       *ManagedLedgerDigestUploadsServerTransport
-	trManagedRestorableDroppedDatabaseBackupShortTermRetentionPoliciesServer *ManagedRestorableDroppedDatabaseBackupShortTermRetentionPoliciesServerTransport
-	trManagedServerDNSAliasesServer                                          *ManagedServerDNSAliasesServerTransport
-	trManagedServerSecurityAlertPoliciesServer                               *ManagedServerSecurityAlertPoliciesServerTransport
-	trNetworkSecurityPerimeterConfigurationsServer                           *NetworkSecurityPerimeterConfigurationsServerTransport
-	trOperationsServer                                                       *OperationsServerTransport
-	trOutboundFirewallRulesServer                                            *OutboundFirewallRulesServerTransport
-	trPrivateEndpointConnectionsServer                                       *PrivateEndpointConnectionsServerTransport
-	trPrivateLinkResourcesServer                                             *PrivateLinkResourcesServerTransport
-	trRecommendedSensitivityLabelsServer                                     *RecommendedSensitivityLabelsServerTransport
-	trRecoverableDatabasesServer                                             *RecoverableDatabasesServerTransport
-	trRecoverableManagedDatabasesServer                                      *RecoverableManagedDatabasesServerTransport
-	trReplicationLinksServer                                                 *ReplicationLinksServerTransport
-	trRestorableDroppedDatabasesServer                                       *RestorableDroppedDatabasesServerTransport
-	trRestorableDroppedManagedDatabasesServer                                *RestorableDroppedManagedDatabasesServerTransport
-	trRestorePointsServer                                                    *RestorePointsServerTransport
-	trSensitivityLabelsServer                                                *SensitivityLabelsServerTransport
-	trServerAdvancedThreatProtectionSettingsServer                           *ServerAdvancedThreatProtectionSettingsServerTransport
-	trServerAdvisorsServer                                                   *ServerAdvisorsServerTransport
-	trServerAutomaticTuningServer                                            *ServerAutomaticTuningServerTransport
-	trServerAzureADAdministratorsServer                                      *ServerAzureADAdministratorsServerTransport
-	trServerAzureADOnlyAuthenticationsServer                                 *ServerAzureADOnlyAuthenticationsServerTransport
-	trServerBlobAuditingPoliciesServer                                       *ServerBlobAuditingPoliciesServerTransport
-	trServerConfigurationOptionsServer                                       *ServerConfigurationOptionsServerTransport
-	trServerConnectionPoliciesServer                                         *ServerConnectionPoliciesServerTransport
-	trServerDNSAliasesServer                                                 *ServerDNSAliasesServerTransport
-	trServerDevOpsAuditSettingsServer                                        *ServerDevOpsAuditSettingsServerTransport
-	trServerKeysServer                                                       *ServerKeysServerTransport
-	trServerOperationsServer                                                 *ServerOperationsServerTransport
-	trServerSecurityAlertPoliciesServer                                      *ServerSecurityAlertPoliciesServerTransport
-	trServerTrustCertificatesServer                                          *ServerTrustCertificatesServerTransport
-	trServerTrustGroupsServer                                                *ServerTrustGroupsServerTransport
-	trServerUsagesServer                                                     *ServerUsagesServerTransport
-	trServerVulnerabilityAssessmentsServer                                   *ServerVulnerabilityAssessmentsServerTransport
-	trServersServer                                                          *ServersServerTransport
-	trStartStopManagedInstanceSchedulesServer                                *StartStopManagedInstanceSchedulesServerTransport
-	trSubscriptionUsagesServer                                               *SubscriptionUsagesServerTransport
-	trSynapseLinkWorkspacesServer                                            *SynapseLinkWorkspacesServerTransport
-	trSyncAgentsServer                                                       *SyncAgentsServerTransport
-	trSyncGroupsServer                                                       *SyncGroupsServerTransport
-	trSyncMembersServer                                                      *SyncMembersServerTransport
-	trTdeCertificatesServer                                                  *TdeCertificatesServerTransport
-	trTimeZonesServer                                                        *TimeZonesServerTransport
-	trTransparentDataEncryptionsServer                                       *TransparentDataEncryptionsServerTransport
-	trUsagesServer                                                           *UsagesServerTransport
-	trVirtualClustersServer                                                  *VirtualClustersServerTransport
-	trVirtualNetworkRulesServer                                              *VirtualNetworkRulesServerTransport
-	trVulnerabilityAssessmentBaselineServer                                  *VulnerabilityAssessmentBaselineServerTransport
-	trVulnerabilityAssessmentBaselinesServer                                 *VulnerabilityAssessmentBaselinesServerTransport
-	trVulnerabilityAssessmentExecuteScanServer                               *VulnerabilityAssessmentExecuteScanServerTransport
-	trVulnerabilityAssessmentRuleBaselineServer                              *VulnerabilityAssessmentRuleBaselineServerTransport
-	trVulnerabilityAssessmentRuleBaselinesServer                             *VulnerabilityAssessmentRuleBaselinesServerTransport
-	trVulnerabilityAssessmentScanResultServer                                *VulnerabilityAssessmentScanResultServerTransport
-	trVulnerabilityAssessmentScansServer                                     *VulnerabilityAssessmentScansServerTransport
-	trVulnerabilityAssessmentsServer                                         *VulnerabilityAssessmentsServerTransport
-	trVulnerabilityAssessmentsSettingsServer                                 *VulnerabilityAssessmentsSettingsServerTransport
-	trWorkloadClassifiersServer                                              *WorkloadClassifiersServerTransport
-	trWorkloadGroupsServer                                                   *WorkloadGroupsServerTransport
+	srv                                                                               *ServerFactory
+	trMu                                                                              sync.Mutex
+	trAgentServer                                                                     *AgentServerTransport
+	trBackupShortTermRetentionPoliciesServer                                          *BackupShortTermRetentionPoliciesServerTransport
+	trCapabilitiesServer                                                              *CapabilitiesServerTransport
+	trDataMaskingPoliciesServer                                                       *DataMaskingPoliciesServerTransport
+	trDataMaskingRulesServer                                                          *DataMaskingRulesServerTransport
+	trDataWarehouseUserActivitiesServer                                               *DataWarehouseUserActivitiesServerTransport
+	trDatabaseAdvancedThreatProtectionSettingsServer                                  *DatabaseAdvancedThreatProtectionSettingsServerTransport
+	trDatabaseAdvisorsServer                                                          *DatabaseAdvisorsServerTransport
+	trDatabaseAutomaticTuningServer                                                   *DatabaseAutomaticTuningServerTransport
+	trDatabaseBlobAuditingPoliciesServer                                              *DatabaseBlobAuditingPoliciesServerTransport
+	trDatabaseColumnsServer                                                           *DatabaseColumnsServerTransport
+	trDatabaseEncryptionProtectorsServer                                              *DatabaseEncryptionProtectorsServerTransport
+	trDatabaseExtensionsServer                                                        *DatabaseExtensionsServerTransport
+	trDatabaseOperationsServer                                                        *DatabaseOperationsServerTransport
+	trDatabaseRecommendedActionsServer                                                *DatabaseRecommendedActionsServerTransport
+	trDatabaseSQLVulnerabilityAssessmentBaselinesServer                               *DatabaseSQLVulnerabilityAssessmentBaselinesServerTransport
+	trDatabaseSQLVulnerabilityAssessmentExecuteScanServer                             *DatabaseSQLVulnerabilityAssessmentExecuteScanServerTransport
+	trDatabaseSQLVulnerabilityAssessmentRuleBaselinesServer                           *DatabaseSQLVulnerabilityAssessmentRuleBaselinesServerTransport
+	trDatabaseSQLVulnerabilityAssessmentScanResultServer                              *DatabaseSQLVulnerabilityAssessmentScanResultServerTransport
+	trDatabaseSQLVulnerabilityAssessmentScansServer                                   *DatabaseSQLVulnerabilityAssessmentScansServerTransport
+	trDatabaseSQLVulnerabilityAssessmentsSettingsServer                               *DatabaseSQLVulnerabilityAssessmentsSettingsServerTransport
+	trDatabaseSchemasServer                                                           *DatabaseSchemasServerTransport
+	trDatabaseSecurityAlertPoliciesServer                                             *DatabaseSecurityAlertPoliciesServerTransport
+	trDatabaseTablesServer                                                            *DatabaseTablesServerTransport
+	trDatabaseUsagesServer                                                            *DatabaseUsagesServerTransport
+	trDatabaseVulnerabilityAssessmentRuleBaselinesServer                              *DatabaseVulnerabilityAssessmentRuleBaselinesServerTransport
+	trDatabaseVulnerabilityAssessmentScansServer                                      *DatabaseVulnerabilityAssessmentScansServerTransport
+	trDatabaseVulnerabilityAssessmentsServer                                          *DatabaseVulnerabilityAssessmentsServerTransport
+	trDatabasesServer                                                                 *DatabasesServerTransport
+	trDeletedServersServer                                                            *DeletedServersServerTransport
+	trDistributedAvailabilityGroupsServer                                             *DistributedAvailabilityGroupsServerTransport
+	trDistributedAvailabilityGroupsDatabaseOperationsServer                           *DistributedAvailabilityGroupsDatabaseOperationsServerTransport
+	trElasticPoolOperationsServer                                                     *ElasticPoolOperationsServerTransport
+	trElasticPoolsServer                                                              *ElasticPoolsServerTransport
+	trEncryptionProtectorsServer                                                      *EncryptionProtectorsServerTransport
+	trEndpointCertificatesServer                                                      *EndpointCertificatesServerTransport
+	trExtendedDatabaseBlobAuditingPoliciesServer                                      *ExtendedDatabaseBlobAuditingPoliciesServerTransport
+	trExtendedServerBlobAuditingPoliciesServer                                        *ExtendedServerBlobAuditingPoliciesServerTransport
+	trFailoverGroupsServer                                                            *FailoverGroupsServerTransport
+	trFirewallRulesServer                                                             *FirewallRulesServerTransport
+	trGeoBackupPoliciesServer                                                         *GeoBackupPoliciesServerTransport
+	trIPv6FirewallRulesServer                                                         *IPv6FirewallRulesServerTransport
+	trInstanceFailoverGroupsServer                                                    *InstanceFailoverGroupsServerTransport
+	trInstancePoolOperationsServer                                                    *InstancePoolOperationsServerTransport
+	trInstancePoolsServer                                                             *InstancePoolsServerTransport
+	trJobAgentsServer                                                                 *JobAgentsServerTransport
+	trJobCredentialsServer                                                            *JobCredentialsServerTransport
+	trJobExecutionsServer                                                             *JobExecutionsServerTransport
+	trJobPrivateEndpointsServer                                                       *JobPrivateEndpointsServerTransport
+	trJobStepExecutionsServer                                                         *JobStepExecutionsServerTransport
+	trJobStepsServer                                                                  *JobStepsServerTransport
+	trJobTargetExecutionsServer                                                       *JobTargetExecutionsServerTransport
+	trJobTargetGroupsServer                                                           *JobTargetGroupsServerTransport
+	trJobVersionsServer                                                               *JobVersionsServerTransport
+	trJobsServer                                                                      *JobsServerTransport
+	trLedgerDigestUploadsServer                                                       *LedgerDigestUploadsServerTransport
+	trLongTermRetentionBackupsServer                                                  *LongTermRetentionBackupsServerTransport
+	trLongTermRetentionManagedInstanceBackupsServer                                   *LongTermRetentionManagedInstanceBackupsServerTransport
+	trLongTermRetentionPoliciesServer                                                 *LongTermRetentionPoliciesServerTransport
+	trMaintenanceWindowOptionsServer                                                  *MaintenanceWindowOptionsServerTransport
+	trMaintenanceWindowsServer                                                        *MaintenanceWindowsServerTransport
+	trManagedBackupShortTermRetentionPoliciesServer                                   *ManagedBackupShortTermRetentionPoliciesServerTransport
+	trManagedDatabaseAdvancedThreatProtectionSettingsServer                           *ManagedDatabaseAdvancedThreatProtectionSettingsServerTransport
+	trManagedDatabaseColumnsServer                                                    *ManagedDatabaseColumnsServerTransport
+	trManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServer *ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServerTransport
+	trManagedDatabaseMoveOperationsServer                                             *ManagedDatabaseMoveOperationsServerTransport
+	trManagedDatabaseQueriesServer                                                    *ManagedDatabaseQueriesServerTransport
+	trManagedDatabaseRecommendedSensitivityLabelsServer                               *ManagedDatabaseRecommendedSensitivityLabelsServerTransport
+	trManagedDatabaseRestoreDetailsServer                                             *ManagedDatabaseRestoreDetailsServerTransport
+	trManagedDatabaseSchemasServer                                                    *ManagedDatabaseSchemasServerTransport
+	trManagedDatabaseSecurityAlertPoliciesServer                                      *ManagedDatabaseSecurityAlertPoliciesServerTransport
+	trManagedDatabaseSecurityEventsServer                                             *ManagedDatabaseSecurityEventsServerTransport
+	trManagedDatabaseSensitivityLabelsServer                                          *ManagedDatabaseSensitivityLabelsServerTransport
+	trManagedDatabaseTablesServer                                                     *ManagedDatabaseTablesServerTransport
+	trManagedDatabaseTransparentDataEncryptionServer                                  *ManagedDatabaseTransparentDataEncryptionServerTransport
+	trManagedDatabaseVulnerabilityAssessmentRuleBaselinesServer                       *ManagedDatabaseVulnerabilityAssessmentRuleBaselinesServerTransport
+	trManagedDatabaseVulnerabilityAssessmentScansServer                               *ManagedDatabaseVulnerabilityAssessmentScansServerTransport
+	trManagedDatabaseVulnerabilityAssessmentsServer                                   *ManagedDatabaseVulnerabilityAssessmentsServerTransport
+	trManagedDatabasesServer                                                          *ManagedDatabasesServerTransport
+	trManagedInstanceAdministratorsServer                                             *ManagedInstanceAdministratorsServerTransport
+	trManagedInstanceAdvancedThreatProtectionSettingsServer                           *ManagedInstanceAdvancedThreatProtectionSettingsServerTransport
+	trManagedInstanceAzureADOnlyAuthenticationsServer                                 *ManagedInstanceAzureADOnlyAuthenticationsServerTransport
+	trManagedInstanceDtcsServer                                                       *ManagedInstanceDtcsServerTransport
+	trManagedInstanceEncryptionProtectorsServer                                       *ManagedInstanceEncryptionProtectorsServerTransport
+	trManagedInstanceKeysServer                                                       *ManagedInstanceKeysServerTransport
+	trManagedInstanceLongTermRetentionBackupsServer                                   *ManagedInstanceLongTermRetentionBackupsServerTransport
+	trManagedInstanceLongTermRetentionPoliciesServer                                  *ManagedInstanceLongTermRetentionPoliciesServerTransport
+	trManagedInstanceOperationsServer                                                 *ManagedInstanceOperationsServerTransport
+	trManagedInstancePrivateEndpointConnectionsServer                                 *ManagedInstancePrivateEndpointConnectionsServerTransport
+	trManagedInstancePrivateLinkResourcesServer                                       *ManagedInstancePrivateLinkResourcesServerTransport
+	trManagedInstanceServerProtectionSettingsServer                                   *ManagedInstanceServerProtectionSettingsServerTransport
+	trManagedInstanceTdeCertificatesServer                                            *ManagedInstanceTdeCertificatesServerTransport
+	trManagedInstanceVulnerabilityAssessmentsServer                                   *ManagedInstanceVulnerabilityAssessmentsServerTransport
+	trManagedInstancesServer                                                          *ManagedInstancesServerTransport
+	trManagedLedgerDigestUploadsServer                                                *ManagedLedgerDigestUploadsServerTransport
+	trManagedRestorableDroppedDatabaseBackupShortTermRetentionPoliciesServer          *ManagedRestorableDroppedDatabaseBackupShortTermRetentionPoliciesServerTransport
+	trManagedServerDNSAliasesServer                                                   *ManagedServerDNSAliasesServerTransport
+	trManagedServerSecurityAlertPoliciesServer                                        *ManagedServerSecurityAlertPoliciesServerTransport
+	trNetworkSecurityPerimeterConfigurationsServer                                    *NetworkSecurityPerimeterConfigurationsServerTransport
+	trOperationsServer                                                                *OperationsServerTransport
+	trOutboundFirewallRulesServer                                                     *OutboundFirewallRulesServerTransport
+	trPrivateEndpointConnectionsServer                                                *PrivateEndpointConnectionsServerTransport
+	trPrivateLinkResourcesServer                                                      *PrivateLinkResourcesServerTransport
+	trReaderEndpointsServer                                                           *ReaderEndpointsServerTransport
+	trReaderEndpointsListServer                                                       *ReaderEndpointsListServerTransport
+	trRecommendedSensitivityLabelsServer                                              *RecommendedSensitivityLabelsServerTransport
+	trRecoverableDatabasesServer                                                      *RecoverableDatabasesServerTransport
+	trRecoverableManagedDatabasesServer                                               *RecoverableManagedDatabasesServerTransport
+	trReplicationLinksServer                                                          *ReplicationLinksServerTransport
+	trRestorableDroppedDatabasesServer                                                *RestorableDroppedDatabasesServerTransport
+	trRestorableDroppedManagedDatabasesServer                                         *RestorableDroppedManagedDatabasesServerTransport
+	trRestorableDroppedManagedDatabasesFromDroppedManagedInstanceServer               *RestorableDroppedManagedDatabasesFromDroppedManagedInstanceServerTransport
+	trRestorableDroppedManagedInstancesByLocationServer                               *RestorableDroppedManagedInstancesByLocationServerTransport
+	trRestorePointsServer                                                             *RestorePointsServerTransport
+	trSensitivityLabelsServer                                                         *SensitivityLabelsServerTransport
+	trServerAdvancedThreatProtectionSettingsServer                                    *ServerAdvancedThreatProtectionSettingsServerTransport
+	trServerAdvisorsServer                                                            *ServerAdvisorsServerTransport
+	trServerAutomaticTuningServer                                                     *ServerAutomaticTuningServerTransport
+	trServerAzureADAdministratorsServer                                               *ServerAzureADAdministratorsServerTransport
+	trServerAzureADOnlyAuthenticationsServer                                          *ServerAzureADOnlyAuthenticationsServerTransport
+	trServerBlobAuditingPoliciesServer                                                *ServerBlobAuditingPoliciesServerTransport
+	trServerConfigurationOptionsServer                                                *ServerConfigurationOptionsServerTransport
+	trServerConnectionPoliciesServer                                                  *ServerConnectionPoliciesServerTransport
+	trServerDNSAliasesServer                                                          *ServerDNSAliasesServerTransport
+	trServerDevOpsAuditSettingsServer                                                 *ServerDevOpsAuditSettingsServerTransport
+	trServerKeysServer                                                                *ServerKeysServerTransport
+	trServerOperationsServer                                                          *ServerOperationsServerTransport
+	trServerProtectionSettingsServer                                                  *ServerProtectionSettingsServerTransport
+	trServerSecurityAlertPoliciesServer                                               *ServerSecurityAlertPoliciesServerTransport
+	trServerTrustCertificatesServer                                                   *ServerTrustCertificatesServerTransport
+	trServerTrustGroupsServer                                                         *ServerTrustGroupsServerTransport
+	trServerUsagesServer                                                              *ServerUsagesServerTransport
+	trServerVulnerabilityAssessmentsServer                                            *ServerVulnerabilityAssessmentsServerTransport
+	trServersServer                                                                   *ServersServerTransport
+	trStartStopManagedInstanceSchedulesServer                                         *StartStopManagedInstanceSchedulesServerTransport
+	trSubscriptionUsagesServer                                                        *SubscriptionUsagesServerTransport
+	trSynapseLinkWorkspacesServer                                                     *SynapseLinkWorkspacesServerTransport
+	trSyncAgentsServer                                                                *SyncAgentsServerTransport
+	trSyncGroupsServer                                                                *SyncGroupsServerTransport
+	trSyncMembersServer                                                               *SyncMembersServerTransport
+	trTdeCertificatesServer                                                           *TdeCertificatesServerTransport
+	trTimeZonesServer                                                                 *TimeZonesServerTransport
+	trTopQueriesServer                                                                *TopQueriesServerTransport
+	trTopQueriesQueryTextServer                                                       *TopQueriesQueryTextServerTransport
+	trTopQueryStatisticsServer                                                        *TopQueryStatisticsServerTransport
+	trTransparentDataEncryptionsServer                                                *TransparentDataEncryptionsServerTransport
+	trUsagesServer                                                                    *UsagesServerTransport
+	trVirtualClustersServer                                                           *VirtualClustersServerTransport
+	trVirtualNetworkRulesServer                                                       *VirtualNetworkRulesServerTransport
+	trVulnerabilityAssessmentBaselineServer                                           *VulnerabilityAssessmentBaselineServerTransport
+	trVulnerabilityAssessmentBaselinesServer                                          *VulnerabilityAssessmentBaselinesServerTransport
+	trVulnerabilityAssessmentExecuteScanServer                                        *VulnerabilityAssessmentExecuteScanServerTransport
+	trVulnerabilityAssessmentRuleBaselineServer                                       *VulnerabilityAssessmentRuleBaselineServerTransport
+	trVulnerabilityAssessmentRuleBaselinesServer                                      *VulnerabilityAssessmentRuleBaselinesServerTransport
+	trVulnerabilityAssessmentScanResultServer                                         *VulnerabilityAssessmentScanResultServerTransport
+	trVulnerabilityAssessmentScansServer                                              *VulnerabilityAssessmentScansServerTransport
+	trVulnerabilityAssessmentsServer                                                  *VulnerabilityAssessmentsServerTransport
+	trVulnerabilityAssessmentsSettingsServer                                          *VulnerabilityAssessmentsSettingsServerTransport
+	trWorkloadClassifiersServer                                                       *WorkloadClassifiersServerTransport
+	trWorkloadGroupsServer                                                            *WorkloadGroupsServerTransport
 }
 
 // Do implements the policy.Transporter interface for ServerFactoryTransport.
@@ -790,6 +834,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewDistributedAvailabilityGroupsServerTransport(&s.srv.DistributedAvailabilityGroupsServer)
 		})
 		resp, err = s.trDistributedAvailabilityGroupsServer.Do(req)
+	case "DistributedAvailabilityGroupsDatabaseOperationsClient":
+		initServer(&s.trMu, &s.trDistributedAvailabilityGroupsDatabaseOperationsServer, func() *DistributedAvailabilityGroupsDatabaseOperationsServerTransport {
+			return NewDistributedAvailabilityGroupsDatabaseOperationsServerTransport(&s.srv.DistributedAvailabilityGroupsDatabaseOperationsServer)
+		})
+		resp, err = s.trDistributedAvailabilityGroupsDatabaseOperationsServer.Do(req)
 	case "ElasticPoolOperationsClient":
 		initServer(&s.trMu, &s.trElasticPoolOperationsServer, func() *ElasticPoolOperationsServerTransport {
 			return NewElasticPoolOperationsServerTransport(&s.srv.ElasticPoolOperationsServer)
@@ -940,6 +989,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewManagedDatabaseColumnsServerTransport(&s.srv.ManagedDatabaseColumnsServer)
 		})
 		resp, err = s.trManagedDatabaseColumnsServer.Do(req)
+	case "ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesClient":
+		initServer(&s.trMu, &s.trManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServer, func() *ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServerTransport {
+			return NewManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServerTransport(&s.srv.ManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServer)
+		})
+		resp, err = s.trManagedDatabaseFromDroppedManagedInstanceBackupShortTermRetentionPoliciesServer.Do(req)
 	case "ManagedDatabaseMoveOperationsClient":
 		initServer(&s.trMu, &s.trManagedDatabaseMoveOperationsServer, func() *ManagedDatabaseMoveOperationsServerTransport {
 			return NewManagedDatabaseMoveOperationsServerTransport(&s.srv.ManagedDatabaseMoveOperationsServer)
@@ -1065,6 +1119,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewManagedInstancePrivateLinkResourcesServerTransport(&s.srv.ManagedInstancePrivateLinkResourcesServer)
 		})
 		resp, err = s.trManagedInstancePrivateLinkResourcesServer.Do(req)
+	case "ManagedInstanceServerProtectionSettingsClient":
+		initServer(&s.trMu, &s.trManagedInstanceServerProtectionSettingsServer, func() *ManagedInstanceServerProtectionSettingsServerTransport {
+			return NewManagedInstanceServerProtectionSettingsServerTransport(&s.srv.ManagedInstanceServerProtectionSettingsServer)
+		})
+		resp, err = s.trManagedInstanceServerProtectionSettingsServer.Do(req)
 	case "ManagedInstanceTdeCertificatesClient":
 		initServer(&s.trMu, &s.trManagedInstanceTdeCertificatesServer, func() *ManagedInstanceTdeCertificatesServerTransport {
 			return NewManagedInstanceTdeCertificatesServerTransport(&s.srv.ManagedInstanceTdeCertificatesServer)
@@ -1123,6 +1182,16 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewPrivateLinkResourcesServerTransport(&s.srv.PrivateLinkResourcesServer)
 		})
 		resp, err = s.trPrivateLinkResourcesServer.Do(req)
+	case "ReaderEndpointsClient":
+		initServer(&s.trMu, &s.trReaderEndpointsServer, func() *ReaderEndpointsServerTransport {
+			return NewReaderEndpointsServerTransport(&s.srv.ReaderEndpointsServer)
+		})
+		resp, err = s.trReaderEndpointsServer.Do(req)
+	case "ReaderEndpointsListClient":
+		initServer(&s.trMu, &s.trReaderEndpointsListServer, func() *ReaderEndpointsListServerTransport {
+			return NewReaderEndpointsListServerTransport(&s.srv.ReaderEndpointsListServer)
+		})
+		resp, err = s.trReaderEndpointsListServer.Do(req)
 	case "RecommendedSensitivityLabelsClient":
 		initServer(&s.trMu, &s.trRecommendedSensitivityLabelsServer, func() *RecommendedSensitivityLabelsServerTransport {
 			return NewRecommendedSensitivityLabelsServerTransport(&s.srv.RecommendedSensitivityLabelsServer)
@@ -1153,6 +1222,16 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewRestorableDroppedManagedDatabasesServerTransport(&s.srv.RestorableDroppedManagedDatabasesServer)
 		})
 		resp, err = s.trRestorableDroppedManagedDatabasesServer.Do(req)
+	case "RestorableDroppedManagedDatabasesFromDroppedManagedInstanceClient":
+		initServer(&s.trMu, &s.trRestorableDroppedManagedDatabasesFromDroppedManagedInstanceServer, func() *RestorableDroppedManagedDatabasesFromDroppedManagedInstanceServerTransport {
+			return NewRestorableDroppedManagedDatabasesFromDroppedManagedInstanceServerTransport(&s.srv.RestorableDroppedManagedDatabasesFromDroppedManagedInstanceServer)
+		})
+		resp, err = s.trRestorableDroppedManagedDatabasesFromDroppedManagedInstanceServer.Do(req)
+	case "RestorableDroppedManagedInstancesByLocationClient":
+		initServer(&s.trMu, &s.trRestorableDroppedManagedInstancesByLocationServer, func() *RestorableDroppedManagedInstancesByLocationServerTransport {
+			return NewRestorableDroppedManagedInstancesByLocationServerTransport(&s.srv.RestorableDroppedManagedInstancesByLocationServer)
+		})
+		resp, err = s.trRestorableDroppedManagedInstancesByLocationServer.Do(req)
 	case "RestorePointsClient":
 		initServer(&s.trMu, &s.trRestorePointsServer, func() *RestorePointsServerTransport {
 			return NewRestorePointsServerTransport(&s.srv.RestorePointsServer)
@@ -1221,6 +1300,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewServerOperationsServerTransport(&s.srv.ServerOperationsServer)
 		})
 		resp, err = s.trServerOperationsServer.Do(req)
+	case "ServerProtectionSettingsClient":
+		initServer(&s.trMu, &s.trServerProtectionSettingsServer, func() *ServerProtectionSettingsServerTransport {
+			return NewServerProtectionSettingsServerTransport(&s.srv.ServerProtectionSettingsServer)
+		})
+		resp, err = s.trServerProtectionSettingsServer.Do(req)
 	case "ServerSecurityAlertPoliciesClient":
 		initServer(&s.trMu, &s.trServerSecurityAlertPoliciesServer, func() *ServerSecurityAlertPoliciesServerTransport {
 			return NewServerSecurityAlertPoliciesServerTransport(&s.srv.ServerSecurityAlertPoliciesServer)
@@ -1279,6 +1363,19 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "TimeZonesClient":
 		initServer(&s.trMu, &s.trTimeZonesServer, func() *TimeZonesServerTransport { return NewTimeZonesServerTransport(&s.srv.TimeZonesServer) })
 		resp, err = s.trTimeZonesServer.Do(req)
+	case "TopQueriesClient":
+		initServer(&s.trMu, &s.trTopQueriesServer, func() *TopQueriesServerTransport { return NewTopQueriesServerTransport(&s.srv.TopQueriesServer) })
+		resp, err = s.trTopQueriesServer.Do(req)
+	case "TopQueriesQueryTextClient":
+		initServer(&s.trMu, &s.trTopQueriesQueryTextServer, func() *TopQueriesQueryTextServerTransport {
+			return NewTopQueriesQueryTextServerTransport(&s.srv.TopQueriesQueryTextServer)
+		})
+		resp, err = s.trTopQueriesQueryTextServer.Do(req)
+	case "TopQueryStatisticsClient":
+		initServer(&s.trMu, &s.trTopQueryStatisticsServer, func() *TopQueryStatisticsServerTransport {
+			return NewTopQueryStatisticsServerTransport(&s.srv.TopQueryStatisticsServer)
+		})
+		resp, err = s.trTopQueryStatisticsServer.Do(req)
 	case "TransparentDataEncryptionsClient":
 		initServer(&s.trMu, &s.trTransparentDataEncryptionsServer, func() *TransparentDataEncryptionsServerTransport {
 			return NewTransparentDataEncryptionsServerTransport(&s.srv.TransparentDataEncryptionsServer)

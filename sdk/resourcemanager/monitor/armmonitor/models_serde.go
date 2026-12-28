@@ -3302,6 +3302,9 @@ func (d DynamicMetricCriteria) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "timeAggregation", d.TimeAggregation)
 	if d.AdditionalProperties != nil {
 		for key, val := range d.AdditionalProperties {
+			if key == "criterionType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -4985,6 +4988,9 @@ func (m MetricAlertMultipleResourceMultipleMetricCriteria) MarshalJSON() ([]byte
 	objectMap["odata.type"] = OdatatypeMicrosoftAzureMonitorMultipleResourceMultipleMetricCriteria
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "odata.type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5326,6 +5332,9 @@ func (m MetricAlertSingleResourceMultipleMetricCriteria) MarshalJSON() ([]byte, 
 	objectMap["odata.type"] = OdatatypeMicrosoftAzureMonitorSingleResourceMultipleMetricCriteria
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "odata.type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -5581,6 +5590,9 @@ func (m MetricCriteria) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "timeAggregation", m.TimeAggregation)
 	if m.AdditionalProperties != nil {
 		for key, val := range m.AdditionalProperties {
+			if key == "criterionType" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -7459,6 +7471,9 @@ func (p PromQLCriteria) MarshalJSON() ([]byte, error) {
 	objectMap["odata.type"] = OdatatypeMicrosoftAzureMonitorPromQLCriteria
 	if p.AdditionalProperties != nil {
 		for key, val := range p.AdditionalProperties {
+			if key == "odata.type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}
@@ -10018,6 +10033,9 @@ func (w WebtestLocationAvailabilityCriteria) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "webTestId", w.WebTestID)
 	if w.AdditionalProperties != nil {
 		for key, val := range w.AdditionalProperties {
+			if key == "odata.type" {
+				continue
+			}
 			objectMap[key] = val
 		}
 	}

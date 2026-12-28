@@ -14,6 +14,9 @@ func unmarshalAddonPropertiesClassification(rawMsg json.RawMessage) (AddonProper
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AddonPropertiesClassification
 	switch m["addonType"] {
 	case string(AddonTypeArc):
@@ -40,6 +43,9 @@ func unmarshalHostLicenseClassification(rawMsg json.RawMessage) (HostLicenseClas
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b HostLicenseClassification
 	switch m["kind"] {
@@ -81,6 +87,9 @@ func unmarshalHostPropertiesClassification(rawMsg json.RawMessage) (HostProperti
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b HostPropertiesClassification
 	switch m["kind"] {
 	case string(HostKindGeneral):
@@ -104,6 +113,9 @@ func unmarshalLicensePropertiesClassification(rawMsg json.RawMessage) (LicensePr
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b LicensePropertiesClassification
 	switch m["kind"] {
 	case string(LicenseKindVmwareFirewall):
@@ -124,6 +136,9 @@ func unmarshalMaintenanceManagementOperationClassification(rawMsg json.RawMessag
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MaintenanceManagementOperationClassification
 	switch m["kind"] {
@@ -169,6 +184,9 @@ func unmarshalPlacementPolicyPropertiesClassification(rawMsg json.RawMessage) (P
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PlacementPolicyPropertiesClassification
 	switch m["type"] {
 	case string(PlacementPolicyTypeVMHost):
@@ -191,6 +209,9 @@ func unmarshalRescheduleOperationConstraintClassification(rawMsg json.RawMessage
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RescheduleOperationConstraintClassification
 	switch m["kind"] {
@@ -238,6 +259,9 @@ func unmarshalScheduleOperationConstraintClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ScheduleOperationConstraintClassification
 	switch m["kind"] {
 	case string(ScheduleOperationConstraintKindAvailableWindowForMaintenanceWhileScheduleOperation):
@@ -284,6 +308,9 @@ func unmarshalScriptExecutionParameterClassification(rawMsg json.RawMessage) (Sc
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ScriptExecutionParameterClassification
 	switch m["type"] {
 	case string(ScriptExecutionParameterTypeCredential):
@@ -328,6 +355,9 @@ func unmarshalVcfLicenseClassification(rawMsg json.RawMessage) (VcfLicenseClassi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b VcfLicenseClassification
 	switch m["kind"] {
 	case string(VcfLicenseKindVcf5):
@@ -348,6 +378,9 @@ func unmarshalWorkloadNetworkDhcpEntityClassification(rawMsg json.RawMessage) (W
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WorkloadNetworkDhcpEntityClassification
 	switch m["dhcpType"] {

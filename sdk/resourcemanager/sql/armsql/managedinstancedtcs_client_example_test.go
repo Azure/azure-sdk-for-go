@@ -12,8 +12,8 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceDtcUpdateEnableDtc.json
-func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstanceDtcSettingsByEnablingDtc() {
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceDtcUpdateEnableDtc.json
+func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstanceDTCSettingsByEnablingDTC() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -67,8 +67,8 @@ func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstance
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceDtcUpdateMax.json
-func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstanceDtcSettingsWithAllOptionalParametersSpecified() {
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceDtcUpdateMax.json
+func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstanceDTCSettingsWithAllOptionalParametersSpecified() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -137,7 +137,7 @@ func ExampleManagedInstanceDtcsClient_BeginCreateOrUpdate_updatesManagedInstance
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceDtcGet.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceDtcGet.json
 func ExampleManagedInstanceDtcsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -184,7 +184,7 @@ func ExampleManagedInstanceDtcsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedInstanceDtcList.json
+// Generated from example definition: 2026-11-01-preview/ManagedInstanceDtcList.json
 func ExampleManagedInstanceDtcsClient_NewListByManagedInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -75,8 +75,8 @@ func (a *AvsVMsServerTransport) dispatchToMethodFake(req *http.Request, method s
 	go func() {
 		var intercepted bool
 		var res result
-		if avsVMSServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = avsVMSServerTransportInterceptor.Do(req)
+		if avsVMsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = avsVMsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -283,7 +283,7 @@ func (a *AvsVMsServerTransport) dispatchNewListByStoragePoolPager(req *http.Requ
 }
 
 // set this to conditionally intercept incoming requests to AvsVMsServerTransport
-var avsVMSServerTransportInterceptor interface {
+var avsVMsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

@@ -4,13 +4,13 @@
 
 package armmaps
 
-// AccountsClientCreateOrUpdateResponse contains the response from method AccountsClient.CreateOrUpdate.
+// AccountsClientCreateOrUpdateResponse contains the response from method AccountsClient.BeginCreateOrUpdate.
 type AccountsClientCreateOrUpdateResponse struct {
 	// An Azure resource which represents access to a suite of Maps REST APIs.
 	Account
 }
 
-// AccountsClientDeleteResponse contains the response from method AccountsClient.Delete.
+// AccountsClientDeleteResponse contains the response from method AccountsClient.BeginDelete.
 type AccountsClientDeleteResponse struct {
 	// placeholder for future response values
 }
@@ -52,7 +52,7 @@ type AccountsClientRegenerateKeysResponse struct {
 	AccountKeys
 }
 
-// AccountsClientUpdateResponse contains the response from method AccountsClient.Update.
+// AccountsClientUpdateResponse contains the response from method AccountsClient.BeginUpdate.
 type AccountsClientUpdateResponse struct {
 	// An Azure resource which represents access to a suite of Maps REST APIs.
 	Account
@@ -62,40 +62,6 @@ type AccountsClientUpdateResponse struct {
 type ClientListOperationsResponse struct {
 	// A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.
 	OperationListResult
-}
-
-// CreatorsClientCreateOrUpdateResponse contains the response from method CreatorsClient.CreateOrUpdate.
-type CreatorsClientCreateOrUpdateResponse struct {
-	// An Azure resource which represents Maps Creator product and provides ability to manage private location data.
-	Creator
-}
-
-// CreatorsClientDeleteResponse contains the response from method CreatorsClient.Delete.
-type CreatorsClientDeleteResponse struct {
-	// placeholder for future response values
-}
-
-// CreatorsClientGetResponse contains the response from method CreatorsClient.Get.
-type CreatorsClientGetResponse struct {
-	// An Azure resource which represents Maps Creator product and provides ability to manage private location data.
-	Creator
-}
-
-// CreatorsClientListByAccountResponse contains the response from method CreatorsClient.NewListByAccountPager.
-type CreatorsClientListByAccountResponse struct {
-	// A list of Creator resources.
-	CreatorList
-}
-
-// CreatorsClientUpdateResponse contains the response from method CreatorsClient.Update.
-type CreatorsClientUpdateResponse struct {
-	// An Azure resource which represents Maps Creator product and provides ability to manage private location data.
-	Creator
-}
-
-// OperationResultClientGetResponse contains the response from method OperationResultClient.BeginGet.
-type OperationResultClientGetResponse struct {
-	// placeholder for future response values
 }
 
 // OperationStatusClientGetResponse contains the response from method OperationStatusClient.Get.

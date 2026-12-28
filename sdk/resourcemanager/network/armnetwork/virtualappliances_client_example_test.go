@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceAbortMigration.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceAbortMigration.json
 func ExampleVirtualAppliancesClient_BeginAbortMigration() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -33,7 +33,7 @@ func ExampleVirtualAppliancesClient_BeginAbortMigration() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceCommitMigration.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceCommitMigration.json
 func ExampleVirtualAppliancesClient_BeginCommitMigration() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -58,7 +58,7 @@ func ExampleVirtualAppliancesClient_BeginCommitMigration() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualAppliancePut.json
+// Generated from example definition: 2026-07-01/NetworkVirtualAppliancePut.json
 func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNetworkVirtualAppliance() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -301,7 +301,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNetworkVirtualAppl
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceSaaSPut.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceSaaSPut.json
 func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createSaaSNetworkVirtualAppliance() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -366,8 +366,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createSaaSNetworkVirtual
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubDualStackPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVirtualHubForIPv4AndIpv6() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVhubDualStackPut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVirtualHubForIPv4AndIPv6() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -505,8 +505,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVirtualHubFor
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubIPv4Put.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVirtualHubForIPv4() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVhubIPv4Put.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVirtualHubForIPv4() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -754,8 +754,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVirtualHubFor
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubSourceIPProtocolPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNvaInAVirtualHubWithSourceIPProtocolLoadDistribution() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVhubSourceIPProtocolPut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNVAInAVirtualHubWithSourceIPProtocolLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -826,8 +826,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNv
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubSourceIPPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNvaInAVirtualHubWithSourceIPLoadDistribution() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVhubSourceIPPut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNVAInAVirtualHubWithSourceIPLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -898,8 +898,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createOrUpdateAManagedNv
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetAdditionalPrivatePut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNicAdditionalPrivateNic() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVnetAdditionalPrivatePut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNicAdditionalPrivateNic() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1090,8 +1090,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetAdditionalPublicPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNicAdditionalPublicNic() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVnetAdditionalPublicPut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNicAdditionalPublicNic() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1282,8 +1282,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetBasicPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNic() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVnetBasicPut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNic() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1442,8 +1442,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetDualStackPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetForIpv4AndIpv6() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVnetDualStackPut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetForIPv4AndIPv6() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1615,8 +1615,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetForIpv4An
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetIPv4Put.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetForIpv4() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVnetIPv4Put.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetForIPv4() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1781,8 +1781,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetForIpv4()
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetIngressPut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNicIncludingInternetIngress() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVnetIngressPut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNicIncludingInternetIngress() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1951,8 +1951,8 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetNetworkProfilePut.json
-func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPrivateNicPublicNicIncludingNetworkProfile() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVnetNetworkProfilePut.json
+func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNVAInVNetWithPrivateNicPublicNicIncludingNetworkProfile() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2223,7 +2223,7 @@ func ExampleVirtualAppliancesClient_BeginCreateOrUpdate_createNvaInVNetWithPriva
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceDelete.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceDelete.json
 func ExampleVirtualAppliancesClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2249,7 +2249,7 @@ func ExampleVirtualAppliancesClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceExecuteMigration.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceExecuteMigration.json
 func ExampleVirtualAppliancesClient_BeginExecuteMigration() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2274,7 +2274,7 @@ func ExampleVirtualAppliancesClient_BeginExecuteMigration() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceBootDiagnostics.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceBootDiagnostics.json
 func ExampleVirtualAppliancesClient_BeginGetBootDiagnosticLogs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2307,7 +2307,7 @@ func ExampleVirtualAppliancesClient_BeginGetBootDiagnosticLogs() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualAppliancePrepareMigration.json
+// Generated from example definition: 2026-07-01/NetworkVirtualAppliancePrepareMigration.json
 func ExampleVirtualAppliancesClient_BeginPrepareMigration() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2332,7 +2332,7 @@ func ExampleVirtualAppliancesClient_BeginPrepareMigration() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceSpecificReimage.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceSpecificReimage.json
 func ExampleVirtualAppliancesClient_BeginReimage() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2363,8 +2363,8 @@ func ExampleVirtualAppliancesClient_BeginReimage() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceEmptyRestart.json
-func ExampleVirtualAppliancesClient_BeginRestart_restartAllNetworkVirtualApplianceVMSInVMScaleSet() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceEmptyRestart.json
+func ExampleVirtualAppliancesClient_BeginRestart_restartAllNetworkVirtualApplianceVMsInVMScaleSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2393,8 +2393,8 @@ func ExampleVirtualAppliancesClient_BeginRestart_restartAllNetworkVirtualApplian
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceSpecificRestart.json
-func ExampleVirtualAppliancesClient_BeginRestart_restartSpecificNetworkVirtualApplianceVMSInVMScaleSet() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceSpecificRestart.json
+func ExampleVirtualAppliancesClient_BeginRestart_restartSpecificNetworkVirtualApplianceVMsInVMScaleSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2425,7 +2425,7 @@ func ExampleVirtualAppliancesClient_BeginRestart_restartSpecificNetworkVirtualAp
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceGet.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceGet.json
 func ExampleVirtualAppliancesClient_Get_getNetworkVirtualAppliance() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2624,7 +2624,7 @@ func ExampleVirtualAppliancesClient_Get_getNetworkVirtualAppliance() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubDualStackGet.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVhubDualStackGet.json
 func ExampleVirtualAppliancesClient_Get_getNetworkVirtualApplianceInVirtualHubWithDualStack() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2727,8 +2727,8 @@ func ExampleVirtualAppliancesClient_Get_getNetworkVirtualApplianceInVirtualHubWi
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubSourceIPGet.json
-func ExampleVirtualAppliancesClient_Get_getAManagedNvaInAVirtualHubWithSourceIPLoadDistribution() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVhubSourceIPGet.json
+func ExampleVirtualAppliancesClient_Get_getAManagedNVAInAVirtualHubWithSourceIPLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2775,8 +2775,8 @@ func ExampleVirtualAppliancesClient_Get_getAManagedNvaInAVirtualHubWithSourceIPL
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVhubSourceIPProtocolGet.json
-func ExampleVirtualAppliancesClient_Get_getAManagedNvaInAVirtualHubWithSourceIPProtocolLoadDistribution() {
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVhubSourceIPProtocolGet.json
+func ExampleVirtualAppliancesClient_Get_getAManagedNVAInAVirtualHubWithSourceIPProtocolLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2823,7 +2823,7 @@ func ExampleVirtualAppliancesClient_Get_getAManagedNvaInAVirtualHubWithSourceIPP
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceVnetDualStackGet.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceVnetDualStackGet.json
 func ExampleVirtualAppliancesClient_Get_getNetworkVirtualApplianceInVNetWithDualStack() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -2943,7 +2943,7 @@ func ExampleVirtualAppliancesClient_Get_getNetworkVirtualApplianceInVNetWithDual
 	// }
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceListByResourceGroup.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceListByResourceGroup.json
 func ExampleVirtualAppliancesClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -3110,7 +3110,7 @@ func ExampleVirtualAppliancesClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceListBySubscription.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceListBySubscription.json
 func ExampleVirtualAppliancesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -3277,7 +3277,7 @@ func ExampleVirtualAppliancesClient_NewListPager() {
 	}
 }
 
-// Generated from example definition: 2026-05-01/NetworkVirtualApplianceUpdateTags.json
+// Generated from example definition: 2026-07-01/NetworkVirtualApplianceUpdateTags.json
 func ExampleVirtualAppliancesClient_UpdateTags() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

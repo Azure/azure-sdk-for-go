@@ -14,6 +14,9 @@ func unmarshalPlatformConsoleAuthResultClassification(rawMsg json.RawMessage) (P
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PlatformConsoleAuthResultClassification
 	switch m["authType"] {
 	case string(PlatformConsoleAuthTypeSSH):

@@ -1,5 +1,7 @@
 # Azure SaaS Module for Go
 
+> **DEPRECATED**: use [armmarketplacesaas](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/marketplace/armmarketplacesaas) instead. See the [migration guide](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/resourcemanager/marketplace/armmarketplacesaas/MIGRATION.md).
+
 The `armsaas` module provides operations for working with Azure SaaS.
 
 [Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/saas/armsaas)

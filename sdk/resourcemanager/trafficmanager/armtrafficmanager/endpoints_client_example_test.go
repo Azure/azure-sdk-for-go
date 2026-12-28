@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-09-01/Endpoint-PUT-External-WithAlwaysServe.json
-func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithAlwaysServe() {
+func ExampleEndpointsClient_CreateOrUpdate_endpointPUTExternalWithAlwaysServe() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -58,7 +58,7 @@ func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithAlwaysServe() 
 }
 
 // Generated from example definition: 2026-09-01/Endpoint-PUT-External-WithCustomHeaders.json
-func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithCustomHeaders() {
+func ExampleEndpointsClient_CreateOrUpdate_endpointPUTExternalWithCustomHeaders() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -121,7 +121,7 @@ func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithCustomHeaders(
 }
 
 // Generated from example definition: 2026-09-01/Endpoint-PUT-External-WithGeoMapping.json
-func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithGeoMapping() {
+func ExampleEndpointsClient_CreateOrUpdate_endpointPUTExternalWithGeoMapping() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -170,7 +170,7 @@ func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithGeoMapping() {
 }
 
 // Generated from example definition: 2026-09-01/Endpoint-PUT-External-WithLocation.json
-func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithLocation() {
+func ExampleEndpointsClient_CreateOrUpdate_endpointPUTExternalWithLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -213,7 +213,7 @@ func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithLocation() {
 }
 
 // Generated from example definition: 2026-09-01/Endpoint-PUT-External-WithSubnetMapping.json
-func ExampleEndpointsClient_CreateOrUpdate_endpointPutExternalWithSubnetMapping() {
+func ExampleEndpointsClient_CreateOrUpdate_endpointPUTExternalWithSubnetMapping() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -292,13 +292,13 @@ func ExampleEndpointsClient_Delete() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armtrafficmanager.EndpointsClientDeleteResponse{
-	// 	DeleteOperationResult: armtrafficmanager.DeleteOperationResult{
+	// 	DeleteOperationResult: &armtrafficmanager.DeleteOperationResult{
 	// 	},
 	// }
 }
 
 // Generated from example definition: 2026-09-01/Endpoint-GET-External-WithGeoMapping.json
-func ExampleEndpointsClient_Get_endpointGetExternalWithGeoMapping() {
+func ExampleEndpointsClient_Get_endpointGETExternalWithGeoMapping() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -336,7 +336,7 @@ func ExampleEndpointsClient_Get_endpointGetExternalWithGeoMapping() {
 }
 
 // Generated from example definition: 2026-09-01/Endpoint-GET-External-WithLocation.json
-func ExampleEndpointsClient_Get_endpointGetExternalWithLocation() {
+func ExampleEndpointsClient_Get_endpointGETExternalWithLocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -371,7 +371,7 @@ func ExampleEndpointsClient_Get_endpointGetExternalWithLocation() {
 }
 
 // Generated from example definition: 2026-09-01/Endpoint-GET-External-WithSubnetMapping.json
-func ExampleEndpointsClient_Get_endpointGetExternalWithSubnetMapping() {
+func ExampleEndpointsClient_Get_endpointGETExternalWithSubnetMapping() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -317,7 +317,7 @@ func ExampleAccountsClient_BeginCreate_storageAccountCreate() {
 }
 
 // Generated from example definition: 2026-09-01/StorageAccountCreateAllowedCopyScopeToAAD.json
-func ExampleAccountsClient_BeginCreate_storageAccountCreateAllowedCopyScopeToAad() {
+func ExampleAccountsClient_BeginCreate_storageAccountCreateAllowedCopyScopeToAAD() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1376,7 +1376,7 @@ func ExampleAccountsClient_BeginCreate_storageAccountCreatePremiumBlockBlobStora
 }
 
 // Generated from example definition: 2026-09-01/StorageAccountCreateUserAssignedEncryptionIdentityWithCMK.json
-func ExampleAccountsClient_BeginCreate_storageAccountCreateUserAssignedEncryptionIdentityWithCmk() {
+func ExampleAccountsClient_BeginCreate_storageAccountCreateUserAssignedEncryptionIdentityWithCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2803,7 +2803,7 @@ func ExampleAccountsClient_GetProperties_storageAccountGetProperties() {
 }
 
 // Generated from example definition: 2026-09-01/StorageAccountGetPropertiesCMKEnabled.json
-func ExampleAccountsClient_GetProperties_storageAccountGetPropertiesCmkEnabled() {
+func ExampleAccountsClient_GetProperties_storageAccountGetPropertiesCMKEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -2919,7 +2919,7 @@ func ExampleAccountsClient_GetProperties_storageAccountGetPropertiesCmkEnabled()
 }
 
 // Generated from example definition: 2026-09-01/StorageAccountGetPropertiesCMKVersionExpirationTime.json
-func ExampleAccountsClient_GetProperties_storageAccountGetPropertiesCmkVersionExpirationTime() {
+func ExampleAccountsClient_GetProperties_storageAccountGetPropertiesCMKVersionExpirationTime() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3899,7 +3899,7 @@ func ExampleAccountsClient_RevokeUserDelegationKeys() {
 }
 
 // Generated from example definition: 2026-09-01/StorageAccountEnableAD.json
-func ExampleAccountsClient_Update_storageAccountEnableAd() {
+func ExampleAccountsClient_Update_storageAccountEnableAD() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -3982,7 +3982,7 @@ func ExampleAccountsClient_Update_storageAccountEnableAd() {
 }
 
 // Generated from example definition: 2026-09-01/StorageAccountEnableCMK.json
-func ExampleAccountsClient_Update_storageAccountEnableCmk() {
+func ExampleAccountsClient_Update_storageAccountEnableCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -4623,7 +4623,7 @@ func ExampleAccountsClient_Update_storageAccountUpdateAccessTierToSmart() {
 }
 
 // Generated from example definition: 2026-09-01/StorageAccountUpdateAllowedCopyScopeToAAD.json
-func ExampleAccountsClient_Update_storageAccountUpdateAllowedCopyScopeToAad() {
+func ExampleAccountsClient_Update_storageAccountUpdateAllowedCopyScopeToAAD() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -4987,7 +4987,7 @@ func ExampleAccountsClient_Update_storageAccountUpdateDisableTurboTier() {
 }
 
 // Generated from example definition: 2026-09-01/StorageAccountUpdateUserAssignedEncryptionIdentityWithCMK.json
-func ExampleAccountsClient_Update_storageAccountUpdateUserAssignedEncryptionIdentityWithCmk() {
+func ExampleAccountsClient_Update_storageAccountUpdateUserAssignedEncryptionIdentityWithCMK() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-07-01/CheckfeatureSupport.json
+// Generated from example definition: 2026-08-31-preview/CheckfeatureSupport.json
 func ExampleClient_CheckFeatureSupport() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

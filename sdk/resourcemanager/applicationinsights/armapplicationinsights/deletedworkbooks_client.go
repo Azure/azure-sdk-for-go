@@ -90,16 +90,40 @@ func (client *DeletedWorkbooksClient) listBySubscriptionCreateRequest(ctx contex
 	if err != nil {
 		return nil, err
 	}
+	if !firstPage {
+		queryURL, queryErr := url.Parse(nextLink)
+		if queryErr != nil {
+			return nil, queryErr
+		}
+		if queryURL.RawQuery != "" {
+			var rawQueryValues url.Values
+			rawQueryValues, queryErr = preserveQueryExpansions(queryURL.RawQuery, "tags")
+			if queryErr != nil {
+				return nil, queryErr
+			}
+			req.Raw().URL.RawQuery = encodeQuery(req.Raw().URL.Query(), rawQueryValues)
+		}
+	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
+		rawQueryValues := url.Values{}
+		if req.Raw().URL.RawQuery != "" {
+			var queryErr error
+			rawQueryValues, queryErr = preserveQueryExpansions(req.Raw().URL.RawQuery, "tags")
+			if queryErr != nil {
+				return nil, queryErr
+			}
+		}
 		reqQP.Set("api-version", version20240201Preview)
 		if options != nil && options.Category != nil {
 			reqQP.Set("category", string(*options.Category))
 		}
 		if options != nil && options.Tags != nil {
-			reqQP.Set("tags", strings.Join(options.Tags, ","))
+			rawQueryValues.Set("tags", expandQueryArray(options.Tags, func(value string) string {
+				return value
+			}))
 		}
-		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+		req.Raw().URL.RawQuery = encodeQuery(reqQP, rawQueryValues)
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
 	return req, nil

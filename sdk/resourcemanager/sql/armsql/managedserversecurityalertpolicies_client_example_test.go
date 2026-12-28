@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/ManagedServerSecurityAlertCreateMax.json
+// Generated from example definition: 2026-11-01-preview/ManagedServerSecurityAlertCreateMax.json
 func ExampleManagedServerSecurityAlertPoliciesClient_BeginCreateOrUpdate_updateAManagedServerSThreatDetectionPolicyWithAllParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -65,7 +65,6 @@ func ExampleManagedServerSecurityAlertPoliciesClient_BeginCreateOrUpdate_updateA
 	// 			},
 	// 			RetentionDays: to.Ptr[int32](5),
 	// 			State: to.Ptr(armsql.SecurityAlertsPolicyStateEnabled),
-	// 			StorageAccountAccessKey: to.Ptr(""),
 	// 			StorageEndpoint: to.Ptr("https://mystorage.blob.core.windows.net"),
 	// 		},
 	// 		SystemData: &armsql.SystemData{
@@ -80,7 +79,7 @@ func ExampleManagedServerSecurityAlertPoliciesClient_BeginCreateOrUpdate_updateA
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedServerSecurityAlertCreateMin.json
+// Generated from example definition: 2026-11-01-preview/ManagedServerSecurityAlertCreateMin.json
 func ExampleManagedServerSecurityAlertPoliciesClient_BeginCreateOrUpdate_updateAManagedServerSThreatDetectionPolicyWithMinimalParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -119,7 +118,6 @@ func ExampleManagedServerSecurityAlertPoliciesClient_BeginCreateOrUpdate_updateA
 	// 			},
 	// 			RetentionDays: to.Ptr[int32](0),
 	// 			State: to.Ptr(armsql.SecurityAlertsPolicyStateEnabled),
-	// 			StorageAccountAccessKey: to.Ptr(""),
 	// 			StorageEndpoint: to.Ptr(""),
 	// 		},
 	// 		SystemData: &armsql.SystemData{
@@ -134,7 +132,7 @@ func ExampleManagedServerSecurityAlertPoliciesClient_BeginCreateOrUpdate_updateA
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedServerSecurityAlertGet.json
+// Generated from example definition: 2026-11-01-preview/ManagedServerSecurityAlertGet.json
 func ExampleManagedServerSecurityAlertPoliciesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -168,7 +166,6 @@ func ExampleManagedServerSecurityAlertPoliciesClient_Get() {
 	// 			},
 	// 			RetentionDays: to.Ptr[int32](0),
 	// 			State: to.Ptr(armsql.SecurityAlertsPolicyStateDisabled),
-	// 			StorageAccountAccessKey: to.Ptr(""),
 	// 			StorageEndpoint: to.Ptr(""),
 	// 		},
 	// 		SystemData: &armsql.SystemData{
@@ -183,7 +180,7 @@ func ExampleManagedServerSecurityAlertPoliciesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ManagedServerSecurityAlertListByInstance.json
+// Generated from example definition: 2026-11-01-preview/ManagedServerSecurityAlertListByInstance.json
 func ExampleManagedServerSecurityAlertPoliciesClient_NewListByInstancePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -223,7 +220,6 @@ func ExampleManagedServerSecurityAlertPoliciesClient_NewListByInstancePager() {
 		// 					},
 		// 					RetentionDays: to.Ptr[int32](0),
 		// 					State: to.Ptr(armsql.SecurityAlertsPolicyStateDisabled),
-		// 					StorageAccountAccessKey: to.Ptr(""),
 		// 					StorageEndpoint: to.Ptr(""),
 		// 				},
 		// 				SystemData: &armsql.SystemData{

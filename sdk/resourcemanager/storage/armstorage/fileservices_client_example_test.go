@@ -512,7 +512,7 @@ func ExampleFileServicesClient_SetServiceProperties_putFileServices() {
 }
 
 // Generated from example definition: 2026-09-01/FileServicesPut_EnableSMBMultichannel.json
-func ExampleFileServicesClient_SetServiceProperties_putFileServicesEnableSmbMultichannel() {
+func ExampleFileServicesClient_SetServiceProperties_putFileServicesEnableSMBMultichannel() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

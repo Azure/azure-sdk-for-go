@@ -5,7 +5,7 @@
 package armsql
 
 const (
-	version20260801Preview string = "2026-08-01-preview"
+	version20261101Preview string = "2026-11-01-preview"
 )
 
 type AdministratorName string
@@ -462,6 +462,28 @@ func PossibleBlobAuditingPolicyStateValues() []BlobAuditingPolicyState {
 	return []BlobAuditingPolicyState{
 		BlobAuditingPolicyStateDisabled,
 		BlobAuditingPolicyStateEnabled,
+	}
+}
+
+// BlockDropWhenImmutablePitrBackupInRetention - Opt-in state for protecting a logical server or managed instance from deletion
+// while immutable point-in-time restore backups remain within retention.
+type BlockDropWhenImmutablePitrBackupInRetention string
+
+const (
+	// BlockDropWhenImmutablePitrBackupInRetentionDisabled - Deletion protection has not been enabled. Requesting disabled before
+	// opt-in leaves the setting unchanged.
+	BlockDropWhenImmutablePitrBackupInRetentionDisabled BlockDropWhenImmutablePitrBackupInRetention = "disabled"
+	// BlockDropWhenImmutablePitrBackupInRetentionEnabled - Deletion protection is enabled. Once enabled, it cannot be disabled.
+	// Deletion of the logical server or managed instance is blocked while
+	// immutable point-in-time restore backups remain within retention.
+	BlockDropWhenImmutablePitrBackupInRetentionEnabled BlockDropWhenImmutablePitrBackupInRetention = "enabled"
+)
+
+// PossibleBlockDropWhenImmutablePitrBackupInRetentionValues returns the possible values for the BlockDropWhenImmutablePitrBackupInRetention const type.
+func PossibleBlockDropWhenImmutablePitrBackupInRetentionValues() []BlockDropWhenImmutablePitrBackupInRetention {
+	return []BlockDropWhenImmutablePitrBackupInRetention{
+		BlockDropWhenImmutablePitrBackupInRetentionDisabled,
+		BlockDropWhenImmutablePitrBackupInRetentionEnabled,
 	}
 }
 
@@ -980,6 +1002,21 @@ func PossibleDatabaseLicenseTypeValues() []DatabaseLicenseType {
 	}
 }
 
+// DatabaseOperationType - The type of the operation.
+type DatabaseOperationType string
+
+const (
+	// DatabaseOperationTypeCreate - Create
+	DatabaseOperationTypeCreate DatabaseOperationType = "Create"
+)
+
+// PossibleDatabaseOperationTypeValues returns the possible values for the DatabaseOperationType const type.
+func PossibleDatabaseOperationTypeValues() []DatabaseOperationType {
+	return []DatabaseOperationType{
+		DatabaseOperationTypeCreate,
+	}
+}
+
 // DatabaseReadScale - The state of read-only routing. If enabled, connections that have application intent set to readonly
 // in their connection string may be routed to a readonly secondary replica in the same region. Not applicable to a Hyperscale
 // database within an elastic pool.
@@ -1252,6 +1289,51 @@ func PossibleErrorTypeValues() []ErrorType {
 	return []ErrorType{
 		ErrorTypeNone,
 		ErrorTypeUser,
+	}
+}
+
+// ExecutionType - Requested execution type of top queries.
+type ExecutionType string
+
+const (
+	// ExecutionTypeAborted - Aborted execution type
+	ExecutionTypeAborted ExecutionType = "aborted"
+	// ExecutionTypeAny - Any execution type
+	ExecutionTypeAny ExecutionType = "any"
+	// ExecutionTypeException - Exception execution type
+	ExecutionTypeException ExecutionType = "exception"
+	// ExecutionTypeIrregular - Irregular execution type
+	ExecutionTypeIrregular ExecutionType = "irregular"
+	// ExecutionTypeRegular - Regular execution type
+	ExecutionTypeRegular ExecutionType = "regular"
+)
+
+// PossibleExecutionTypeValues returns the possible values for the ExecutionType const type.
+func PossibleExecutionTypeValues() []ExecutionType {
+	return []ExecutionType{
+		ExecutionTypeAborted,
+		ExecutionTypeAny,
+		ExecutionTypeException,
+		ExecutionTypeIrregular,
+		ExecutionTypeRegular,
+	}
+}
+
+// ExternalAdminStatus - The status of the external administrator.
+type ExternalAdminStatus string
+
+const (
+	// ExternalAdminStatusDisabled - The external administrator is disabled.
+	ExternalAdminStatusDisabled ExternalAdminStatus = "Disabled"
+	// ExternalAdminStatusEnabled - The external administrator is enabled.
+	ExternalAdminStatusEnabled ExternalAdminStatus = "Enabled"
+)
+
+// PossibleExternalAdminStatusValues returns the possible values for the ExternalAdminStatus const type.
+func PossibleExternalAdminStatusValues() []ExternalAdminStatus {
+	return []ExternalAdminStatus{
+		ExternalAdminStatusDisabled,
+		ExternalAdminStatusEnabled,
 	}
 }
 
@@ -1906,7 +1988,8 @@ func PossibleLongTermRetentionPolicyNameValues() []LongTermRetentionPolicyName {
 }
 
 // ManagedDatabaseCreateMode - Managed database create mode. PointInTimeRestore: Create a database by restoring a point in
-// time backup of an existing database. SourceDatabaseName, SourceManagedInstanceName and PointInTime must be specified. RestoreExternalBackup:
+// time backup. Specify sourceDatabaseId for an existing database or restorableDroppedDatabaseId for a dropped database, and
+// specify restorePointInTime. The dropped database can be on an existing or dropped managed instance. RestoreExternalBackup:
 // Create a database by restoring from external backup files. Collation, StorageContainerUri and StorageContainerSasToken
 // must be specified. Recovery: Creates a database by restoring a geo-replicated backup. RecoverableDatabaseId must be specified
 // as the recoverable database resource ID to restore. RestoreLongTermRetentionBackup: Create a database by restoring from
@@ -2598,6 +2681,33 @@ func PossibleReadWriteEndpointFailoverPolicyValues() []ReadWriteEndpointFailover
 	return []ReadWriteEndpointFailoverPolicy{
 		ReadWriteEndpointFailoverPolicyAutomatic,
 		ReadWriteEndpointFailoverPolicyManual,
+	}
+}
+
+// ReaderEndpointProvisioningState - Provisioning state of the reader endpoint.
+type ReaderEndpointProvisioningState string
+
+const (
+	// ReaderEndpointProvisioningStateCanceled - The last operation was canceled.
+	ReaderEndpointProvisioningStateCanceled ReaderEndpointProvisioningState = "Canceled"
+	// ReaderEndpointProvisioningStateCreated - The reader endpoint has been created.
+	ReaderEndpointProvisioningStateCreated ReaderEndpointProvisioningState = "Created"
+	// ReaderEndpointProvisioningStateFailed - The last operation failed.
+	ReaderEndpointProvisioningStateFailed ReaderEndpointProvisioningState = "Failed"
+	// ReaderEndpointProvisioningStateInProgress - An operation is in progress.
+	ReaderEndpointProvisioningStateInProgress ReaderEndpointProvisioningState = "InProgress"
+	// ReaderEndpointProvisioningStateSucceeded - The last operation succeeded.
+	ReaderEndpointProvisioningStateSucceeded ReaderEndpointProvisioningState = "Succeeded"
+)
+
+// PossibleReaderEndpointProvisioningStateValues returns the possible values for the ReaderEndpointProvisioningState const type.
+func PossibleReaderEndpointProvisioningStateValues() []ReaderEndpointProvisioningState {
+	return []ReaderEndpointProvisioningState{
+		ReaderEndpointProvisioningStateCanceled,
+		ReaderEndpointProvisioningStateCreated,
+		ReaderEndpointProvisioningStateFailed,
+		ReaderEndpointProvisioningStateInProgress,
+		ReaderEndpointProvisioningStateSucceeded,
 	}
 }
 
@@ -3320,6 +3430,21 @@ func PossibleServerNetworkAccessFlagValues() []ServerNetworkAccessFlag {
 		ServerNetworkAccessFlagDisabled,
 		ServerNetworkAccessFlagEnabled,
 		ServerNetworkAccessFlagSecuredByPerimeter,
+	}
+}
+
+// ServerProtectionSettingsName - The singleton name for logical server or managed instance protection settings.
+type ServerProtectionSettingsName string
+
+const (
+	// ServerProtectionSettingsNameDefault - The only supported protection settings resource, matched case-insensitively.
+	ServerProtectionSettingsNameDefault ServerProtectionSettingsName = "default"
+)
+
+// PossibleServerProtectionSettingsNameValues returns the possible values for the ServerProtectionSettingsName const type.
+func PossibleServerProtectionSettingsNameValues() []ServerProtectionSettingsName {
+	return []ServerProtectionSettingsName{
+		ServerProtectionSettingsNameDefault,
 	}
 }
 

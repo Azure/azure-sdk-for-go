@@ -6,6 +6,7 @@ package armfluxconfigurations_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/kubernetesconfiguration/armfluxconfigurations"
@@ -438,7 +439,7 @@ func ExampleClient_BeginCreateOrUpdate_createFluxConfigurationWithBucketSourceKi
 }
 
 // Generated from example definition: 2025-04-01/CreateFluxConfigurationWithOCIRepository.json
-func ExampleClient_BeginCreateOrUpdate_createFluxConfigurationWithOciRepositorySourceKind() {
+func ExampleClient_BeginCreateOrUpdate_createFluxConfigurationWithOCIRepositorySourceKind() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -906,7 +907,7 @@ func ExampleClient_BeginUpdate() {
 			Kustomizations: map[string]*armfluxconfigurations.KustomizationPatchDefinition{
 				"srs-kustomization2": {
 					Path:                  to.Ptr("./test/alt-path"),
-					DependsOn:             nil,
+					DependsOn:             azcore.NullValue[[]*string](),
 					SyncIntervalInSeconds: to.Ptr[int64](300),
 				},
 				"srs-kustomization3": {

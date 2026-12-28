@@ -2,5 +2,35 @@
   "apiVersions": {
     "Microsoft.RecoveryServices": "2026-10-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.RecoveryServices",
+      "apiVersion": "2026-10-01",
+      "resourceTypes": [
+        "vaults",
+        "vaults/backupEncryptionConfigs",
+        "vaults/backupEngines",
+        "vaults/backupFabrics",
+        "vaults/backupFabrics/backupProtectionIntent",
+        "vaults/backupFabrics/protectionContainers",
+        "vaults/backupFabrics/protectionContainers/operationResults",
+        "vaults/backupFabrics/protectionContainers/protectedItems",
+        "vaults/backupFabrics/protectionContainers/protectedItems/operationResults",
+        "vaults/backupFabrics/protectionContainers/protectedItems/operationsStatus",
+        "vaults/backupFabrics/protectionContainers/protectedItems/recoveryPoints",
+        "vaults/backupJobs",
+        "vaults/backupJobs/operationResults",
+        "vaults/backupPolicies",
+        "vaults/backupPolicies/operationResults",
+        "vaults/backupResourceGuardProxies",
+        "vaults/backupconfig",
+        "vaults/backupstorageconfig",
+        "vaults/backupstorageconfig/operationResults",
+        "vaults/backupstorageconfig/operationStatus",
+        "vaults/privateEndpointConnections",
+        "vaults/privateEndpointConnections/operationsStatus"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

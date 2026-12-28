@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.Sovereign": "2026-10-31-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Sovereign",
+      "apiVersion": "2026-10-31-preview",
+      "resourceTypes": [
+        "sovereignViews"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

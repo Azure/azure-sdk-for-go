@@ -71,7 +71,7 @@ func ExampleJobClient_Get() {
 	// 					Recommendation: to.Ptr("brridkskflo"),
 	// 				},
 	// 			},
-	// 			CustomProperties: &armrecoveryservicesdatareplication.FailoverJobModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.JobModelCustomProperties{
 	// 				InstanceType: to.Ptr("JobModelCustomProperties"),
 	// 				AffectedObjectDetails: &armrecoveryservicesdatareplication.AffectedObjectDetails{
 	// 				},
@@ -158,7 +158,7 @@ func ExampleJobClient_NewListPager() {
 		// 							Recommendation: to.Ptr("brridkskflo"),
 		// 						},
 		// 					},
-		// 					CustomProperties: &armrecoveryservicesdatareplication.FailoverJobModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.JobModelCustomProperties{
 		// 						InstanceType: to.Ptr("JobModelCustomProperties"),
 		// 						AffectedObjectDetails: &armrecoveryservicesdatareplication.AffectedObjectDetails{
 		// 						},

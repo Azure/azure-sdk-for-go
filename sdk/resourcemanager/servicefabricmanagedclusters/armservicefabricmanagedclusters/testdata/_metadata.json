@@ -2,5 +2,19 @@
   "apiVersions": {
     "Microsoft.ServiceFabric": "2026-09-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ServiceFabric",
+      "apiVersion": "2026-09-01-preview",
+      "resourceTypes": [
+        "managedClusters",
+        "managedClusters/applicationTypes",
+        "managedClusters/applicationTypes/versions",
+        "managedClusters/applications",
+        "managedClusters/applications/services",
+        "managedClusters/nodeTypes"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

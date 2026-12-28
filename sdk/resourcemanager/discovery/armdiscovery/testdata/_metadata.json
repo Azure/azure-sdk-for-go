@@ -2,5 +2,26 @@
   "apiVersions": {
     "Microsoft.Discovery": "2026-06-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Discovery",
+      "apiVersion": "2026-06-01",
+      "resourceTypes": [
+        "bookshelves",
+        "bookshelves/privateEndpointConnections",
+        "bookshelves/privateLinkResources",
+        "storageContainers",
+        "storageContainers/storageAssets",
+        "supercomputers",
+        "supercomputers/nodePools",
+        "tools",
+        "workspaces",
+        "workspaces/chatModelDeployments",
+        "workspaces/privateEndpointConnections",
+        "workspaces/privateLinkResources",
+        "workspaces/projects"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

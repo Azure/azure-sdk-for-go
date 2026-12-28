@@ -282,6 +282,14 @@ func (client *FavoritesClient) listCreateRequest(ctx context.Context, resourceGr
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
+	rawQueryValues := url.Values{}
+	if req.Raw().URL.RawQuery != "" {
+		var queryErr error
+		rawQueryValues, queryErr = preserveQueryExpansions(req.Raw().URL.RawQuery, "tags")
+		if queryErr != nil {
+			return nil, queryErr
+		}
+	}
 	reqQP.Set("api-version", version20150501)
 	if options != nil && options.CanFetchContent != nil {
 		reqQP.Set("canFetchContent", strconv.FormatBool(*options.CanFetchContent))
@@ -293,9 +301,11 @@ func (client *FavoritesClient) listCreateRequest(ctx context.Context, resourceGr
 		reqQP.Set("sourceType", string(*options.SourceType))
 	}
 	if options != nil && options.Tags != nil {
-		reqQP.Set("tags", strings.Join(options.Tags, ","))
+		rawQueryValues.Set("tags", expandQueryArray(options.Tags, func(value string) string {
+			return value
+		}))
 	}
-	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().URL.RawQuery = encodeQuery(reqQP, rawQueryValues)
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
 }

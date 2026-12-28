@@ -2,5 +2,15 @@
   "apiVersions": {
     "Microsoft.PowerBIDedicated": "2021-01-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.PowerBIDedicated",
+      "apiVersion": "2021-01-01",
+      "resourceTypes": [
+        "autoScaleVCores",
+        "capacities"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

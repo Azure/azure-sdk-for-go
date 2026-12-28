@@ -537,7 +537,7 @@ func ExampleSubscriptionsClient_NewListByBillingAccountPager() {
 }
 
 // Generated from example definition: 2024-04-01/billingSubscriptionsListByBillingProfileEA.json
-func ExampleSubscriptionsClient_NewListByBillingProfilePager_billingSubscriptionsListByBillingProfileEa() {
+func ExampleSubscriptionsClient_NewListByBillingProfilePager_billingSubscriptionsListByBillingProfileEA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -583,7 +583,7 @@ func ExampleSubscriptionsClient_NewListByBillingProfilePager_billingSubscription
 }
 
 // Generated from example definition: 2024-04-01/billingSubscriptionsListByBillingProfileMCA.json
-func ExampleSubscriptionsClient_NewListByBillingProfilePager_billingSubscriptionsListByBillingProfileMca() {
+func ExampleSubscriptionsClient_NewListByBillingProfilePager_billingSubscriptionsListByBillingProfileMCA() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

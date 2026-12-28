@@ -112,6 +112,9 @@ func (c *Client) GenerateClientAccessURL(ctx context.Context, hub string, option
 	if hub == "" {
 		return nil, errors.New("empty hub name is not allowed")
 	}
+	if hub == "." || hub == ".." {
+		return nil, errors.New("parameter hub cannot be '.' or '..'")
+	}
 	if options == nil {
 		options = &GenerateClientAccessURLOptions{}
 	}

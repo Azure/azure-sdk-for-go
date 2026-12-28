@@ -14,6 +14,9 @@ func unmarshalActiveBaseSecurityAdminRuleClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ActiveBaseSecurityAdminRuleClassification
 	switch m["kind"] {
 	case string(EffectiveAdminRuleKindCustom):
@@ -55,6 +58,9 @@ func unmarshalBaseAdminRuleClassification(rawMsg json.RawMessage) (BaseAdminRule
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b BaseAdminRuleClassification
 	switch m["kind"] {
@@ -98,6 +104,9 @@ func unmarshalEffectiveBaseSecurityAdminRuleClassification(rawMsg json.RawMessag
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EffectiveBaseSecurityAdminRuleClassification
 	switch m["kind"] {
 	case string(EffectiveAdminRuleKindCustom):
@@ -139,6 +148,9 @@ func unmarshalFirewallPolicyRuleClassification(rawMsg json.RawMessage) (Firewall
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b FirewallPolicyRuleClassification
 	switch m["ruleType"] {
@@ -184,6 +196,9 @@ func unmarshalFirewallPolicyRuleCollectionClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b FirewallPolicyRuleCollectionClassification
 	switch m["ruleCollectionType"] {
 	case string(FirewallPolicyRuleCollectionTypeFirewallPolicyFilterRuleCollection):
@@ -225,6 +240,9 @@ func unmarshalVirtualNetworkApplianceCapabilityClassification(rawMsg json.RawMes
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b VirtualNetworkApplianceCapabilityClassification
 	switch m["kind"] {

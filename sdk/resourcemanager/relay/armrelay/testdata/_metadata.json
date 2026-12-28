@@ -2,5 +2,23 @@
   "apiVersions": {
     "Microsoft.Relay": "2026-07-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Relay",
+      "apiVersion": "2026-07-01-preview",
+      "resourceTypes": [
+        "clusters",
+        "namespaces",
+        "namespaces/authorizationRules",
+        "namespaces/hybridConnections",
+        "namespaces/hybridConnections/authorizationRules",
+        "namespaces/networkRuleSets",
+        "namespaces/privateEndpointConnections",
+        "namespaces/privateLinkResources",
+        "namespaces/wcfRelays",
+        "namespaces/wcfRelays/authorizationRules"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

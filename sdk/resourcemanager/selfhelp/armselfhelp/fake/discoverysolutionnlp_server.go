@@ -59,8 +59,8 @@ func (d *DiscoverySolutionNLPServerTransport) dispatchToMethodFake(req *http.Req
 	go func() {
 		var intercepted bool
 		var res result
-		if discoverySolutionNlpServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = discoverySolutionNlpServerTransportInterceptor.Do(req)
+		if discoverySolutionNLPServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = discoverySolutionNLPServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -153,7 +153,7 @@ func (d *DiscoverySolutionNLPServerTransport) dispatchDiscoverSolutionsBySubscri
 }
 
 // set this to conditionally intercept incoming requests to DiscoverySolutionNLPServerTransport
-var discoverySolutionNlpServerTransportInterceptor interface {
+var discoverySolutionNLPServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

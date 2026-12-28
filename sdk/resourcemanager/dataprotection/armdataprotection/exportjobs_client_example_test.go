@@ -7,11 +7,11 @@ package armdataprotection_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-07-01/JobCRUD/TriggerExportJobs.json
+// Generated from example definition: 2026-08-31-preview/JobCRUD/TriggerExportJobs.json
 func ExampleExportJobsClient_BeginTrigger() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

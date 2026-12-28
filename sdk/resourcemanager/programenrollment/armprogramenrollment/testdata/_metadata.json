@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.ProgramEnrollment": "2026-03-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ProgramEnrollment",
+      "apiVersion": "2026-03-01-preview",
+      "resourceTypes": [
+        "eduEnrollments"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

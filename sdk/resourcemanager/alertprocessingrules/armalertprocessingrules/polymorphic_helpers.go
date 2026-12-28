@@ -14,6 +14,9 @@ func unmarshalActionClassification(rawMsg json.RawMessage) (ActionClassification
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ActionClassification
 	switch m["actionType"] {
 	case string(ActionTypeAddActionGroups):
@@ -55,6 +58,9 @@ func unmarshalRecurrenceClassification(rawMsg json.RawMessage) (RecurrenceClassi
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecurrenceClassification
 	switch m["recurrenceType"] {

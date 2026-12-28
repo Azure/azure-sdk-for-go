@@ -65,7 +65,7 @@ type ClientRenameResponse struct {
 // OperationClientGetResponse contains the response from method OperationClient.Get.
 type OperationClientGetResponse struct {
 	// The created subscription object.
-	CreationResult
+	CreationResult *CreationResult
 
 	// The Location header contains the URL where the status of the long running operation can be checked.
 	Location *string

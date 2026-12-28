@@ -99,8 +99,8 @@ func (m *ManagedCCFServerTransport) dispatchToMethodFake(req *http.Request, meth
 	go func() {
 		var intercepted bool
 		var res result
-		if managedCcfServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = managedCcfServerTransportInterceptor.Do(req)
+		if managedCCFServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = managedCCFServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -492,7 +492,7 @@ func (m *ManagedCCFServerTransport) dispatchNewListBySubscriptionPager(req *http
 }
 
 // set this to conditionally intercept incoming requests to ManagedCCFServerTransport
-var managedCcfServerTransportInterceptor interface {
+var managedCCFServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

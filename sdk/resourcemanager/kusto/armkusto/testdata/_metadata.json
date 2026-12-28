@@ -2,5 +2,23 @@
   "apiVersions": {
     "Microsoft.Kusto": "2025-02-14"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Kusto",
+      "apiVersion": "2025-02-14",
+      "resourceTypes": [
+        "clusters",
+        "clusters/attachedDatabaseConfigurations",
+        "clusters/databases",
+        "clusters/databases/principalAssignments",
+        "clusters/databases/scripts",
+        "clusters/managedPrivateEndpoints",
+        "clusters/principalAssignments",
+        "clusters/privateEndpointConnections",
+        "clusters/privateLinkResources",
+        "clusters/sandboxCustomImages"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

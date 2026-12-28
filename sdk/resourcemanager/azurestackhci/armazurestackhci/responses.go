@@ -385,7 +385,7 @@ type EdgeMachineGPUJobsClientGetResponse struct {
 // EdgeMachineGPUJobsClientListResponse contains the response from method EdgeMachineGPUJobsClient.NewListPager.
 type EdgeMachineGPUJobsClientListResponse struct {
 	// The response of a EdgeMachineGpuJob list operation.
-	EdgeMachineGpuJobListResult
+	EdgeMachineGPUJobListResult
 }
 
 // EdgeMachineGPUsClientCreateOrUpdateResponse contains the response from method EdgeMachineGPUsClient.BeginCreateOrUpdate.

@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.HealthBot": "2025-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.HealthBot",
+      "apiVersion": "2025-11-01",
+      "resourceTypes": [
+        "healthBots"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

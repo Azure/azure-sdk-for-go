@@ -317,7 +317,7 @@ type AttachedAKSClustersClientCreateOrUpdateResponse struct {
 // AttachedAKSClustersClientDeleteResponse contains the response from method AttachedAKSClustersClient.Delete.
 type AttachedAKSClustersClientDeleteResponse struct {
 	// An existing Azure Kubernetes Service cluster attached to a Cognitive Services account.
-	AttachedAksCluster
+	AttachedAksCluster *AttachedAksCluster
 }
 
 // AttachedAKSClustersClientGetResponse contains the response from method AttachedAKSClustersClient.Get.

@@ -14,6 +14,9 @@ func unmarshalAssetReferenceBaseClassification(rawMsg json.RawMessage) (AssetRef
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AssetReferenceBaseClassification
 	switch m["referenceType"] {
 	case string(ReferenceTypeDataPath):
@@ -38,6 +41,9 @@ func unmarshalAutoMLVerticalClassification(rawMsg json.RawMessage) (AutoMLVertic
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b AutoMLVerticalClassification
 	switch m["taskType"] {
@@ -78,6 +84,9 @@ func unmarshalBatchDeploymentConfigurationClassification(rawMsg json.RawMessage)
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b BatchDeploymentConfigurationClassification
 	switch m["deploymentConfigurationType"] {
 	case string(BatchDeploymentConfigurationTypePipelineComponent):
@@ -98,6 +107,9 @@ func unmarshalComputeClassification(rawMsg json.RawMessage) (ComputeClassificati
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ComputeClassification
 	switch m["computeType"] {
@@ -138,6 +150,9 @@ func unmarshalComputeSecretsClassification(rawMsg json.RawMessage) (ComputeSecre
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ComputeSecretsClassification
 	switch m["computeType"] {
 	case string(ComputeTypeAKS):
@@ -162,6 +177,9 @@ func unmarshalDataDriftMetricThresholdBaseClassification(rawMsg json.RawMessage)
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DataDriftMetricThresholdBaseClassification
 	switch m["dataType"] {
@@ -197,27 +215,6 @@ func unmarshalDataDriftMetricThresholdBaseClassificationArray(rawMsg json.RawMes
 	return fArray, nil
 }
 
-func unmarshalDataGenerationVerticalClassification(rawMsg json.RawMessage) (DataGenerationVerticalClassification, error) {
-	if rawMsg == nil || string(rawMsg) == "null" {
-		return nil, nil
-	}
-	var m map[string]any
-	if err := json.Unmarshal(rawMsg, &m); err != nil {
-		return nil, err
-	}
-	var b DataGenerationVerticalClassification
-	switch m["dataGenerationType"] {
-	case string(DataGenerationTypeLabelGeneration):
-		b = &LabelGeneration{}
-	default:
-		b = &DataGenerationVertical{}
-	}
-	if err := json.Unmarshal(rawMsg, b); err != nil {
-		return nil, err
-	}
-	return b, nil
-}
-
 func unmarshalDataQualityMetricThresholdBaseClassification(rawMsg json.RawMessage) (DataQualityMetricThresholdBaseClassification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
@@ -225,6 +222,9 @@ func unmarshalDataQualityMetricThresholdBaseClassification(rawMsg json.RawMessag
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DataQualityMetricThresholdBaseClassification
 	switch m["dataType"] {
@@ -268,6 +268,9 @@ func unmarshalDataReferenceCredentialClassification(rawMsg json.RawMessage) (Dat
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DataReferenceCredentialClassification
 	switch m["credentialType"] {
 	case string(DataReferenceCredentialTypeDockerCredentials):
@@ -295,6 +298,9 @@ func unmarshalDataVersionBasePropertiesClassification(rawMsg json.RawMessage) (D
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DataVersionBasePropertiesClassification
 	switch m["dataType"] {
 	case string(DataTypeMltable):
@@ -319,6 +325,9 @@ func unmarshalDatastoreCredentialsClassification(rawMsg json.RawMessage) (Datast
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DatastoreCredentialsClassification
 	switch m["credentialsType"] {
@@ -349,6 +358,9 @@ func unmarshalDatastorePropertiesClassification(rawMsg json.RawMessage) (Datasto
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DatastorePropertiesClassification
 	switch m["datastoreType"] {
 	case string(DatastoreTypeAzureBlob):
@@ -378,6 +390,9 @@ func unmarshalDatastoreSecretsClassification(rawMsg json.RawMessage) (DatastoreS
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DatastoreSecretsClassification
 	switch m["secretsType"] {
 	case string(SecretsTypeAccountKey):
@@ -405,14 +420,15 @@ func unmarshalDistributionConfigurationClassification(rawMsg json.RawMessage) (D
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DistributionConfigurationClassification
 	switch m["distributionType"] {
 	case string(DistributionTypeMpi):
 		b = &Mpi{}
 	case string(DistributionTypePyTorch):
 		b = &PyTorch{}
-	case string(DistributionTypeRay):
-		b = &Ray{}
 	case string(DistributionTypeTensorFlow):
 		b = &TensorFlow{}
 	default:
@@ -432,6 +448,9 @@ func unmarshalEarlyTerminationPolicyClassification(rawMsg json.RawMessage) (Earl
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EarlyTerminationPolicyClassification
 	switch m["policyType"] {
 	case string(EarlyTerminationPolicyTypeBandit):
@@ -449,85 +468,6 @@ func unmarshalEarlyTerminationPolicyClassification(rawMsg json.RawMessage) (Earl
 	return b, nil
 }
 
-func unmarshalEndpointDeploymentResourcePropertiesClassification(rawMsg json.RawMessage) (EndpointDeploymentResourcePropertiesClassification, error) {
-	if rawMsg == nil || string(rawMsg) == "null" {
-		return nil, nil
-	}
-	var m map[string]any
-	if err := json.Unmarshal(rawMsg, &m); err != nil {
-		return nil, err
-	}
-	var b EndpointDeploymentResourcePropertiesClassification
-	switch m["type"] {
-	case "Azure.ContentSafety":
-		b = &ContentSafetyEndpointDeploymentResourceProperties{}
-	case "Azure.OpenAI":
-		b = &OpenAIEndpointDeploymentResourceProperties{}
-	case "Azure.Speech":
-		b = &SpeechEndpointDeploymentResourceProperties{}
-	case "managedOnlineEndpoint":
-		b = &ManagedOnlineEndpointDeploymentResourceProperties{}
-	default:
-		b = &EndpointDeploymentResourceProperties{}
-	}
-	if err := json.Unmarshal(rawMsg, b); err != nil {
-		return nil, err
-	}
-	return b, nil
-}
-
-func unmarshalEndpointResourcePropertiesClassification(rawMsg json.RawMessage) (EndpointResourcePropertiesClassification, error) {
-	if rawMsg == nil || string(rawMsg) == "null" {
-		return nil, nil
-	}
-	var m map[string]any
-	if err := json.Unmarshal(rawMsg, &m); err != nil {
-		return nil, err
-	}
-	var b EndpointResourcePropertiesClassification
-	switch m["endpointType"] {
-	case string(EndpointTypeAzureContentSafety):
-		b = &ContentSafetyEndpointResourceProperties{}
-	case string(EndpointTypeAzureOpenAI):
-		b = &OpenAIEndpointResourceProperties{}
-	case string(EndpointTypeAzureSpeech):
-		b = &SpeechEndpointResourceProperties{}
-	case string(EndpointTypeManagedOnlineEndpoint):
-		b = &ManagedOnlineEndpointResourceProperties{}
-	case string(EndpointTypeServerlessEndpoint):
-		b = &ServerlessEndpointResourceProperties{}
-	default:
-		b = &EndpointResourceProperties{}
-	}
-	if err := json.Unmarshal(rawMsg, b); err != nil {
-		return nil, err
-	}
-	return b, nil
-}
-
-func unmarshalFineTuningVerticalClassification(rawMsg json.RawMessage) (FineTuningVerticalClassification, error) {
-	if rawMsg == nil || string(rawMsg) == "null" {
-		return nil, nil
-	}
-	var m map[string]any
-	if err := json.Unmarshal(rawMsg, &m); err != nil {
-		return nil, err
-	}
-	var b FineTuningVerticalClassification
-	switch m["modelProvider"] {
-	case string(ModelProviderAzureOpenAI):
-		b = &AzureOpenAiFineTuning{}
-	case string(ModelProviderCustom):
-		b = &CustomModelFineTuning{}
-	default:
-		b = &FineTuningVertical{}
-	}
-	if err := json.Unmarshal(rawMsg, b); err != nil {
-		return nil, err
-	}
-	return b, nil
-}
-
 func unmarshalForecastHorizonClassification(rawMsg json.RawMessage) (ForecastHorizonClassification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
@@ -535,6 +475,9 @@ func unmarshalForecastHorizonClassification(rawMsg json.RawMessage) (ForecastHor
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ForecastHorizonClassification
 	switch m["mode"] {
@@ -558,6 +501,9 @@ func unmarshalIdentityConfigurationClassification(rawMsg json.RawMessage) (Ident
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b IdentityConfigurationClassification
 	switch m["identityType"] {
@@ -584,16 +530,15 @@ func unmarshalJobBasePropertiesClassification(rawMsg json.RawMessage) (JobBasePr
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b JobBasePropertiesClassification
 	switch m["jobType"] {
 	case string(JobTypeAutoML):
 		b = &AutoMLJob{}
 	case string(JobTypeCommand):
 		b = &CommandJob{}
-	case string(JobTypeDistillation):
-		b = &DistillationJob{}
-	case string(JobTypeFineTuning):
-		b = &FineTuningJob{}
 	case string(JobTypePipeline):
 		b = &PipelineJob{}
 	case string(JobTypeSpark):
@@ -616,6 +561,9 @@ func unmarshalJobInputClassification(rawMsg json.RawMessage) (JobInputClassifica
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b JobInputClassification
 	switch m["jobInputType"] {
@@ -669,6 +617,9 @@ func unmarshalJobOutputClassification(rawMsg json.RawMessage) (JobOutputClassifi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b JobOutputClassification
 	switch m["jobOutputType"] {
 	case string(JobOutputTypeCustomModel):
@@ -719,6 +670,9 @@ func unmarshalMonitorComputeConfigurationBaseClassification(rawMsg json.RawMessa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MonitorComputeConfigurationBaseClassification
 	switch m["computeType"] {
 	case string(MonitorComputeTypeServerlessSpark):
@@ -739,6 +693,9 @@ func unmarshalMonitorComputeIdentityBaseClassification(rawMsg json.RawMessage) (
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MonitorComputeIdentityBaseClassification
 	switch m["computeIdentityType"] {
@@ -762,6 +719,9 @@ func unmarshalMonitoringFeatureFilterBaseClassification(rawMsg json.RawMessage) 
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MonitoringFeatureFilterBaseClassification
 	switch m["filterType"] {
@@ -787,6 +747,9 @@ func unmarshalMonitoringInputDataBaseClassification(rawMsg json.RawMessage) (Mon
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MonitoringInputDataBaseClassification
 	switch m["inputDataType"] {
@@ -851,6 +814,9 @@ func unmarshalMonitoringSignalBaseClassification(rawMsg json.RawMessage) (Monito
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MonitoringSignalBaseClassification
 	switch m["signalType"] {
 	case string(MonitoringSignalTypeCustom):
@@ -899,6 +865,9 @@ func unmarshalNCrossValidationsClassification(rawMsg json.RawMessage) (NCrossVal
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b NCrossValidationsClassification
 	switch m["mode"] {
 	case string(NCrossValidationsModeAuto):
@@ -922,6 +891,9 @@ func unmarshalNodesClassification(rawMsg json.RawMessage) (NodesClassification, 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b NodesClassification
 	switch m["nodesValueType"] {
 	case string(NodesValueTypeAll):
@@ -943,6 +915,9 @@ func unmarshalOneLakeArtifactClassification(rawMsg json.RawMessage) (OneLakeArti
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b OneLakeArtifactClassification
 	switch m["artifactType"] {
 	case string(OneLakeArtifactTypeLakeHouse):
@@ -963,6 +938,9 @@ func unmarshalOnlineDeploymentPropertiesClassification(rawMsg json.RawMessage) (
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b OnlineDeploymentPropertiesClassification
 	switch m["endpointComputeType"] {
@@ -987,6 +965,9 @@ func unmarshalOnlineScaleSettingsClassification(rawMsg json.RawMessage) (OnlineS
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b OnlineScaleSettingsClassification
 	switch m["scaleType"] {
 	case string(ScaleTypeDefault):
@@ -1009,6 +990,9 @@ func unmarshalOutboundRuleClassification(rawMsg json.RawMessage) (OutboundRuleCl
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b OutboundRuleClassification
 	switch m["type"] {
@@ -1054,6 +1038,9 @@ func unmarshalPendingUploadCredentialDtoClassification(rawMsg json.RawMessage) (
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PendingUploadCredentialDtoClassification
 	switch m["credentialType"] {
 	case string(PendingUploadCredentialTypeSAS):
@@ -1074,6 +1061,9 @@ func unmarshalPredictionDriftMetricThresholdBaseClassification(rawMsg json.RawMe
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b PredictionDriftMetricThresholdBaseClassification
 	switch m["dataType"] {
@@ -1117,6 +1107,9 @@ func unmarshalSamplingAlgorithmClassification(rawMsg json.RawMessage) (SamplingA
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SamplingAlgorithmClassification
 	switch m["samplingAlgorithmType"] {
 	case string(SamplingAlgorithmTypeBayesian):
@@ -1141,6 +1134,9 @@ func unmarshalScheduleActionBaseClassification(rawMsg json.RawMessage) (Schedule
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ScheduleActionBaseClassification
 	switch m["actionType"] {
@@ -1167,6 +1163,9 @@ func unmarshalSeasonalityClassification(rawMsg json.RawMessage) (SeasonalityClas
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b SeasonalityClassification
 	switch m["mode"] {
 	case string(SeasonalityModeAuto):
@@ -1189,6 +1188,9 @@ func unmarshalSparkJobEntryClassification(rawMsg json.RawMessage) (SparkJobEntry
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b SparkJobEntryClassification
 	switch m["sparkJobEntryType"] {
@@ -1213,6 +1215,9 @@ func unmarshalTargetLagsClassification(rawMsg json.RawMessage) (TargetLagsClassi
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TargetLagsClassification
 	switch m["mode"] {
 	case string(TargetLagsModeAuto):
@@ -1235,6 +1240,9 @@ func unmarshalTargetRollingWindowSizeClassification(rawMsg json.RawMessage) (Tar
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b TargetRollingWindowSizeClassification
 	switch m["mode"] {
@@ -1259,6 +1267,9 @@ func unmarshalTriggerBaseClassification(rawMsg json.RawMessage) (TriggerBaseClas
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TriggerBaseClassification
 	switch m["triggerType"] {
 	case string(TriggerTypeCron):
@@ -1281,6 +1292,9 @@ func unmarshalWebhookClassification(rawMsg json.RawMessage) (WebhookClassificati
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WebhookClassification
 	switch m["webhookType"] {
@@ -1321,6 +1335,9 @@ func unmarshalWorkspaceConnectionPropertiesV2Classification(rawMsg json.RawMessa
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WorkspaceConnectionPropertiesV2Classification
 	switch m["authType"] {

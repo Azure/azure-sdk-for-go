@@ -83,7 +83,7 @@ type ConfigurationClientGetResponse struct {
 // ConfigurationClientPatchResponse contains the response from method ConfigurationClient.Patch.
 type ConfigurationClientPatchResponse struct {
 	// Contains all settings for the cluster.
-	ClusterQuotaConfigurationProperties
+	ClusterQuotaConfigurationProperties *ClusterQuotaConfigurationProperties
 }
 
 // ConsumerGroupsClientCreateOrUpdateResponse contains the response from method ConsumerGroupsClient.CreateOrUpdate.
@@ -355,7 +355,7 @@ type NamespacesClientRegenerateKeysResponse struct {
 // NamespacesClientUpdateResponse contains the response from method NamespacesClient.Update.
 type NamespacesClientUpdateResponse struct {
 	// Single Namespace item in List or Get Operation
-	EHNamespace
+	EHNamespace *EHNamespace
 }
 
 // NetworkSecurityPerimeterConfigurationClientListResponse contains the response from method NetworkSecurityPerimeterConfigurationClient.List.
@@ -449,5 +449,5 @@ type UpgradePreferencesOperationsClientGetResponse struct {
 // UpgradePreferencesOperationsClientUpgradeNowResponse contains the response from method UpgradePreferencesOperationsClient.UpgradeNow.
 type UpgradePreferencesOperationsClientUpgradeNowResponse struct {
 	// Upgrade preferences for an Event Hubs Dedicated cluster.
-	UpgradePreferences
+	UpgradePreferences *UpgradePreferences
 }

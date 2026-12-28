@@ -2,5 +2,14 @@
   "apiVersions": {
     "Pinecone.VectorDb": "2024-10-22-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Pinecone.VectorDb",
+      "apiVersion": "2024-10-22-preview",
+      "resourceTypes": [
+        "organizations"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

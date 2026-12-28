@@ -87,8 +87,8 @@ func (o *OperatorAPIConnectionsServerTransport) dispatchToMethodFake(req *http.R
 	go func() {
 		var intercepted bool
 		var res result
-		if operatorApiConnectionsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = operatorApiConnectionsServerTransportInterceptor.Do(req)
+		if operatorAPIConnectionsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = operatorAPIConnectionsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -364,7 +364,7 @@ func (o *OperatorAPIConnectionsServerTransport) dispatchNewListBySubscriptionPag
 }
 
 // set this to conditionally intercept incoming requests to OperatorAPIConnectionsServerTransport
-var operatorApiConnectionsServerTransportInterceptor interface {
+var operatorAPIConnectionsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

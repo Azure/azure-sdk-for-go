@@ -48,16 +48,16 @@ func NewActivityClient(subscriptionID string, credential azcore.TokenCredential,
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - automationAccountName - The name of the automation account.
-//   - moduleName - The module name.
+//   - moduleNameParam - The module name.
 //   - activityName - The name of activity.
 //   - options - ActivityClientGetOptions contains the optional parameters for the ActivityClient.Get method.
-func (client *ActivityClient) Get(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, activityName string, options *ActivityClientGetOptions) (ActivityClientGetResponse, error) {
+func (client *ActivityClient) Get(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, activityName string, options *ActivityClientGetOptions) (ActivityClientGetResponse, error) {
 	var err error
 	const operationName = "ActivityClient.Get"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
-	req, err := client.getCreateRequest(ctx, resourceGroupName, automationAccountName, moduleName, activityName, options)
+	req, err := client.getCreateRequest(ctx, resourceGroupName, automationAccountName, moduleNameParam, activityName, options)
 	if err != nil {
 		return ActivityClientGetResponse{}, err
 	}
@@ -70,7 +70,7 @@ func (client *ActivityClient) Get(ctx context.Context, resourceGroupName string,
 }
 
 // getCreateRequest creates the Get request.
-func (client *ActivityClient) getCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, activityName string, _ *ActivityClientGetOptions) (*policy.Request, error) {
+func (client *ActivityClient) getCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, activityName string, _ *ActivityClientGetOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Automation/automationAccounts/{automationAccountName}/modules/{moduleName}/activities/{activityName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -84,10 +84,10 @@ func (client *ActivityClient) getCreateRequest(ctx context.Context, resourceGrou
 		return nil, errors.New("parameter automationAccountName cannot be empty")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{automationAccountName}", url.PathEscape(automationAccountName))
-	if moduleName == "" {
-		return nil, errors.New("parameter moduleName cannot be empty")
+	if moduleNameParam == "" {
+		return nil, errors.New("parameter moduleNameParam cannot be empty")
 	}
-	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleName))
+	urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleNameParam))
 	if activityName == "" {
 		return nil, errors.New("parameter activityName cannot be empty")
 	}
@@ -118,10 +118,10 @@ func (client *ActivityClient) getHandleResponse(resp *http.Response, successCode
 // NewListByModulePager - Retrieve a list of activities in the module identified by module name.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - automationAccountName - The name of the automation account.
-//   - moduleName - The module name.
+//   - moduleNameParam - The module name.
 //   - options - ActivityClientListByModuleOptions contains the optional parameters for the ActivityClient.NewListByModulePager
 //     method.
-func (client *ActivityClient) NewListByModulePager(resourceGroupName string, automationAccountName string, moduleName string, options *ActivityClientListByModuleOptions) *runtime.Pager[ActivityClientListByModuleResponse] {
+func (client *ActivityClient) NewListByModulePager(resourceGroupName string, automationAccountName string, moduleNameParam string, options *ActivityClientListByModuleOptions) *runtime.Pager[ActivityClientListByModuleResponse] {
 	return runtime.NewPager(runtime.PagingHandler[ActivityClientListByModuleResponse]{
 		More: func(page ActivityClientListByModuleResponse) bool {
 			return page.NextLink != nil && len(*page.NextLink) > 0
@@ -132,7 +132,7 @@ func (client *ActivityClient) NewListByModulePager(resourceGroupName string, aut
 			if page != nil {
 				nextLink = *page.NextLink
 			}
-			req, err := client.listByModuleCreateRequest(ctx, resourceGroupName, automationAccountName, moduleName, nextLink, options)
+			req, err := client.listByModuleCreateRequest(ctx, resourceGroupName, automationAccountName, moduleNameParam, nextLink, options)
 			if err != nil {
 				return ActivityClientListByModuleResponse{}, err
 			}
@@ -147,7 +147,7 @@ func (client *ActivityClient) NewListByModulePager(resourceGroupName string, aut
 }
 
 // listByModuleCreateRequest creates the ListByModule request.
-func (client *ActivityClient) listByModuleCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleName string, nextLink string, _ *ActivityClientListByModuleOptions) (*policy.Request, error) {
+func (client *ActivityClient) listByModuleCreateRequest(ctx context.Context, resourceGroupName string, automationAccountName string, moduleNameParam string, nextLink string, _ *ActivityClientListByModuleOptions) (*policy.Request, error) {
 	firstPage := nextLink == ""
 	var req *policy.Request
 	var err error
@@ -165,10 +165,10 @@ func (client *ActivityClient) listByModuleCreateRequest(ctx context.Context, res
 			return nil, errors.New("parameter automationAccountName cannot be empty")
 		}
 		urlPath = strings.ReplaceAll(urlPath, "{automationAccountName}", url.PathEscape(automationAccountName))
-		if moduleName == "" {
-			return nil, errors.New("parameter moduleName cannot be empty")
+		if moduleNameParam == "" {
+			return nil, errors.New("parameter moduleNameParam cannot be empty")
 		}
-		urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleName))
+		urlPath = strings.ReplaceAll(urlPath, "{moduleName}", url.PathEscape(moduleNameParam))
 		req, err = runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	} else {
 		req, err = runtime.NewRequestForNextLink(ctx, http.MethodGet, client.internal.Endpoint(), nextLink)

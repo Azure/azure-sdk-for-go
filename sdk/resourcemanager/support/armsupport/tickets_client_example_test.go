@@ -1019,7 +1019,7 @@ func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForLowP
 }
 
 // Generated from example definition: 2024-04-01/CreateSqlDatabaseQuotaTicketForDTUs.json
-func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForDtUsForSqlDatabase() {
+func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForDTUsForSQLDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1124,7 +1124,7 @@ func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForDtUs
 }
 
 // Generated from example definition: 2024-04-01/CreateSqlDatabaseQuotaTicketForServers.json
-func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForServersForSqlDatabase() {
+func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForServersForSQLDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1229,7 +1229,7 @@ func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForServ
 }
 
 // Generated from example definition: 2024-04-01/CreateSqlDatawarehouseQuotaTicketForDTUs.json
-func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForDtUsForAzureSynapseAnalytics() {
+func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForDTUsForAzureSynapseAnalytics() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1439,7 +1439,7 @@ func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForServ
 }
 
 // Generated from example definition: 2024-04-01/CreateSqlManagedInstanceQuotaTicket.json
-func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForAzureSqlManagedInstance() {
+func ExampleTicketsClient_BeginCreate_createATicketToRequestQuotaIncreaseForAzureSQLManagedInstance() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

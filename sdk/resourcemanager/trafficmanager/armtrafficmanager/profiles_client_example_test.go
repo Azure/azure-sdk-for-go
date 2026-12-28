@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-09-01/NameAvailabilityV2Test_NameAvailable-POST-example-21.json
-func ExampleProfilesClient_CheckTrafficManagerNameAvailabilityV2_nameAvailabilityV2TestNameAvailablePost21() {
+func ExampleProfilesClient_CheckTrafficManagerNameAvailabilityV2_nameAvailabilityV2TestNameAvailablePOST21() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -43,7 +43,7 @@ func ExampleProfilesClient_CheckTrafficManagerNameAvailabilityV2_nameAvailabilit
 }
 
 // Generated from example definition: 2026-09-01/NameAvailabilityV2Test_NameNotAvailable-POST-example-23.json
-func ExampleProfilesClient_CheckTrafficManagerNameAvailabilityV2_nameAvailabilityV2TestNameNotAvailablePost23() {
+func ExampleProfilesClient_CheckTrafficManagerNameAvailabilityV2_nameAvailabilityV2TestNameNotAvailablePOST23() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -75,7 +75,7 @@ func ExampleProfilesClient_CheckTrafficManagerNameAvailabilityV2_nameAvailabilit
 }
 
 // Generated from example definition: 2026-09-01/NameAvailabilityTest_NameAvailable-POST-example-21.json
-func ExampleProfilesClient_CheckTrafficManagerRelativeDNSNameAvailability_nameAvailabilityTestNameAvailablePost21() {
+func ExampleProfilesClient_CheckTrafficManagerRelativeDNSNameAvailability_nameAvailabilityTestNameAvailablePOST21() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -105,7 +105,7 @@ func ExampleProfilesClient_CheckTrafficManagerRelativeDNSNameAvailability_nameAv
 }
 
 // Generated from example definition: 2026-09-01/NameAvailabilityTest_NameNotAvailable-POST-example-23.json
-func ExampleProfilesClient_CheckTrafficManagerRelativeDNSNameAvailability_nameAvailabilityTestNameNotAvailablePost23() {
+func ExampleProfilesClient_CheckTrafficManagerRelativeDNSNameAvailability_nameAvailabilityTestNameNotAvailablePOST23() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -137,7 +137,7 @@ func ExampleProfilesClient_CheckTrafficManagerRelativeDNSNameAvailability_nameAv
 }
 
 // Generated from example definition: 2026-09-01/Profile-PUT-MultiValue.json
-func ExampleProfilesClient_CreateOrUpdate_profilePutMultiValue() {
+func ExampleProfilesClient_CreateOrUpdate_profilePUTMultiValue() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -204,7 +204,7 @@ func ExampleProfilesClient_CreateOrUpdate_profilePutMultiValue() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-PUT-NoEndpoints.json
-func ExampleProfilesClient_CreateOrUpdate_profilePutNoEndpoints() {
+func ExampleProfilesClient_CreateOrUpdate_profilePUTNoEndpoints() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -267,7 +267,7 @@ func ExampleProfilesClient_CreateOrUpdate_profilePutNoEndpoints() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-PUT-WithAliasing.json
-func ExampleProfilesClient_CreateOrUpdate_profilePutWithAliasing() {
+func ExampleProfilesClient_CreateOrUpdate_profilePUTWithAliasing() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -379,7 +379,7 @@ func ExampleProfilesClient_CreateOrUpdate_profilePutWithAliasing() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-PUT-WithCustomHeaders.json
-func ExampleProfilesClient_CreateOrUpdate_profilePutWithCustomHeaders() {
+func ExampleProfilesClient_CreateOrUpdate_profilePUTWithCustomHeaders() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -513,7 +513,7 @@ func ExampleProfilesClient_CreateOrUpdate_profilePutWithCustomHeaders() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-PUT-WithEndpoints.json
-func ExampleProfilesClient_CreateOrUpdate_profilePutWithEndpoints() {
+func ExampleProfilesClient_CreateOrUpdate_profilePUTWithEndpoints() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -603,7 +603,7 @@ func ExampleProfilesClient_CreateOrUpdate_profilePutWithEndpoints() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-PUT-WithEndpointsAndRecordType.json
-func ExampleProfilesClient_CreateOrUpdate_profilePutWithEndpointsAndRecordType() {
+func ExampleProfilesClient_CreateOrUpdate_profilePUTWithEndpointsAndRecordType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -695,7 +695,7 @@ func ExampleProfilesClient_CreateOrUpdate_profilePutWithEndpointsAndRecordType()
 }
 
 // Generated from example definition: 2026-09-01/Profile-PUT-WithNestedEndpoints.json
-func ExampleProfilesClient_CreateOrUpdate_profilePutWithNestedEndpoints() {
+func ExampleProfilesClient_CreateOrUpdate_profilePUTWithNestedEndpoints() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -837,13 +837,13 @@ func ExampleProfilesClient_Delete() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armtrafficmanager.ProfilesClientDeleteResponse{
-	// 	DeleteOperationResult: armtrafficmanager.DeleteOperationResult{
+	// 	DeleteOperationResult: &armtrafficmanager.DeleteOperationResult{
 	// 	},
 	// }
 }
 
 // Generated from example definition: 2026-09-01/Profile-GET-WithEndpoints.json
-func ExampleProfilesClient_Get_profileGetWithEndpoints() {
+func ExampleProfilesClient_Get_profileGETWithEndpoints() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -906,7 +906,7 @@ func ExampleProfilesClient_Get_profileGetWithEndpoints() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-GET-WithEndpointsAndRecordType.json
-func ExampleProfilesClient_Get_profileGetWithEndpointsAndRecordType() {
+func ExampleProfilesClient_Get_profileGETWithEndpointsAndRecordType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -970,7 +970,7 @@ func ExampleProfilesClient_Get_profileGetWithEndpointsAndRecordType() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-GET-WithTrafficViewDisabled.json
-func ExampleProfilesClient_Get_profileGetWithTrafficViewDisabled() {
+func ExampleProfilesClient_Get_profileGETWithTrafficViewDisabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1034,7 +1034,7 @@ func ExampleProfilesClient_Get_profileGetWithTrafficViewDisabled() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-GET-WithTrafficViewEnabled.json
-func ExampleProfilesClient_Get_profileGetWithTrafficViewEnabled() {
+func ExampleProfilesClient_Get_profileGETWithTrafficViewEnabled() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1098,7 +1098,7 @@ func ExampleProfilesClient_Get_profileGetWithTrafficViewEnabled() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-GET-WithoutRecordType.json
-func ExampleProfilesClient_Get_profileGetWithoutRecordType() {
+func ExampleProfilesClient_Get_profileGETWithoutRecordType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1417,7 +1417,7 @@ func ExampleProfilesClient_NewListBySubscriptionPager() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-PATCH-MonitorConfig.json
-func ExampleProfilesClient_Update_profilePatchMonitorConfig() {
+func ExampleProfilesClient_Update_profilePATCHMonitorConfig() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1511,7 +1511,7 @@ func ExampleProfilesClient_Update_profilePatchMonitorConfig() {
 }
 
 // Generated from example definition: 2026-09-01/Profile-PATCH-RecordType.json
-func ExampleProfilesClient_Update_profilePatchRecordType() {
+func ExampleProfilesClient_Update_profilePATCHRecordType() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

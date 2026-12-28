@@ -100,7 +100,7 @@ type VNetPeeringClientDeleteResponse struct {
 // VNetPeeringClientGetResponse contains the response from method VNetPeeringClient.Get.
 type VNetPeeringClientGetResponse struct {
 	// Peerings in a VirtualNetwork resource
-	VirtualNetworkPeering
+	VirtualNetworkPeering *VirtualNetworkPeering
 }
 
 // VNetPeeringClientListByWorkspaceResponse contains the response from method VNetPeeringClient.NewListByWorkspacePager.

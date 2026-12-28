@@ -6,7 +6,7 @@ package armnetwork
 
 const (
 	version20181001 string = "2018-10-01"
-	version20260501 string = "2026-05-01"
+	version20260701 string = "2026-07-01"
 )
 
 // Access - Access to be allowed or denied.
@@ -4253,6 +4253,24 @@ func PossibleNicTypeInResponseValues() []NicTypeInResponse {
 		NicTypeInResponseAdditionalNic,
 		NicTypeInResponsePrivateNic,
 		NicTypeInResponsePublicNic,
+	}
+}
+
+// NspCreateMode - The creation mode of a network security perimeter.
+type NspCreateMode string
+
+const (
+	// NspCreateModeDefault - Creates a default/primary network security perimeter.
+	NspCreateModeDefault NspCreateMode = "Default"
+	// NspCreateModeGeoLinkedPerimeter - Creates a network security perimeter linked to a primary perimeter in another region.
+	NspCreateModeGeoLinkedPerimeter NspCreateMode = "GeoLinkedPerimeter"
+)
+
+// PossibleNspCreateModeValues returns the possible values for the NspCreateMode const type.
+func PossibleNspCreateModeValues() []NspCreateMode {
+	return []NspCreateMode{
+		NspCreateModeDefault,
+		NspCreateModeGeoLinkedPerimeter,
 	}
 }
 

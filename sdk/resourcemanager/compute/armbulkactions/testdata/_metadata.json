@@ -2,5 +2,16 @@
   "apiVersions": {
     "Microsoft.Compute": "2026-10-16"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Compute",
+      "apiVersion": "2026-10-16",
+      "resourceTypes": [
+        "locations",
+        "locations/bulkCreate",
+        "locations/bulkCreateCustom"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

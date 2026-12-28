@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-08-01-preview/GetRestorableDroppedDatabase.json
+// Generated from example definition: 2026-11-01-preview/GetRestorableDroppedDatabase.json
 func ExampleRestorableDroppedDatabasesClient_Get_getsARestorableDroppedDatabase() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -51,7 +51,7 @@ func ExampleRestorableDroppedDatabasesClient_Get_getsARestorableDroppedDatabase(
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/GetRestorableDroppedDatabaseWithExpandEqualsKeys.json
+// Generated from example definition: 2026-11-01-preview/GetRestorableDroppedDatabaseWithExpandEqualsKeys.json
 func ExampleRestorableDroppedDatabasesClient_Get_getsARestorableDroppedDatabaseWithExpandEqualsKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -97,7 +97,7 @@ func ExampleRestorableDroppedDatabasesClient_Get_getsARestorableDroppedDatabaseW
 	// }
 }
 
-// Generated from example definition: 2026-08-01-preview/ListRestorableDroppedDatabasesByServer.json
+// Generated from example definition: 2026-11-01-preview/ListRestorableDroppedDatabasesByServer.json
 func ExampleRestorableDroppedDatabasesClient_NewListByServerPager_getsAListOfRestorableDroppedDatabases() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -162,7 +162,7 @@ func ExampleRestorableDroppedDatabasesClient_NewListByServerPager_getsAListOfRes
 	}
 }
 
-// Generated from example definition: 2026-08-01-preview/ListRestorableDroppedDatabasesByServerWithOdata.json
+// Generated from example definition: 2026-11-01-preview/ListRestorableDroppedDatabasesByServerWithOdata.json
 func ExampleRestorableDroppedDatabasesClient_NewListByServerPager_getsAListOfRestorableDroppedDatabasesWithODataFiltering() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -206,7 +206,7 @@ func ExampleRestorableDroppedDatabasesClient_NewListByServerPager_getsAListOfRes
 		// 				Type: to.Ptr("Microsoft.Sql/servers/restorableDroppedDatabases"),
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://myreferrer.example/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default-SQL-SouthEastAsia/providers/Microsoft.Sql/servers/testsvr/restorableDroppedDatabases?api-version=2026-08-01-preview&$top=25&$skipToken=eyJuYW1lIjoidGVzdERiMSwxMzE1OTIzODQwMDAwMDAwMDAifQ%3D%3D"),
+		// 		NextLink: to.Ptr("https://myreferrer.example/subscriptions/00000000-1111-2222-3333-444444444444/resourceGroups/Default-SQL-SouthEastAsia/providers/Microsoft.Sql/servers/testsvr/restorableDroppedDatabases?api-version=2026-11-01-preview&$top=25&$skipToken=eyJuYW1lIjoidGVzdERiMSwxMzE1OTIzODQwMDAwMDAwMDAifQ%3D%3D"),
 		// 	},
 		// }
 	}

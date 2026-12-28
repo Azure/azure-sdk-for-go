@@ -17,6 +17,9 @@ func unmarshalFeatureSupportRequestClassification(rawMsg json.RawMessage) (armre
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armrecoveryservicesbackup.FeatureSupportRequestClassification
 	switch m["featureType"] {
 	case "AzureBackupGoals":
@@ -39,6 +42,9 @@ func unmarshalFetchTieringCostInfoRequestClassification(rawMsg json.RawMessage) 
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armrecoveryservicesbackup.FetchTieringCostInfoRequestClassification
 	switch m["objectType"] {

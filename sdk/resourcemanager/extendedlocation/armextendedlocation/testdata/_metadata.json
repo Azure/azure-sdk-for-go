@@ -2,5 +2,15 @@
   "apiVersions": {
     "Microsoft.ExtendedLocation": "2021-08-31-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ExtendedLocation",
+      "apiVersion": "2021-08-31-preview",
+      "resourceTypes": [
+        "customLocations",
+        "customLocations/resourceSyncRules"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

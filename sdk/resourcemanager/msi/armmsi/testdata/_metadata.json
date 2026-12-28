@@ -2,5 +2,16 @@
   "apiVersions": {
     "Microsoft.ManagedIdentity": "2025-05-31-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ManagedIdentity",
+      "apiVersion": "2025-05-31-preview",
+      "resourceTypes": [
+        "identities",
+        "userAssignedIdentities",
+        "userAssignedIdentities/federatedIdentityCredentials"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -4,14 +4,22 @@
 
 package armmaps
 
-// AccountsClientCreateOrUpdateOptions contains the optional parameters for the AccountsClient.CreateOrUpdate method.
-type AccountsClientCreateOrUpdateOptions struct {
-	// placeholder for future optional parameters
+// AccountsClientBeginCreateOrUpdateOptions contains the optional parameters for the AccountsClient.BeginCreateOrUpdate method.
+type AccountsClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
 }
 
-// AccountsClientDeleteOptions contains the optional parameters for the AccountsClient.Delete method.
-type AccountsClientDeleteOptions struct {
-	// placeholder for future optional parameters
+// AccountsClientBeginDeleteOptions contains the optional parameters for the AccountsClient.BeginDelete method.
+type AccountsClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AccountsClientBeginUpdateOptions contains the optional parameters for the AccountsClient.BeginUpdate method.
+type AccountsClientBeginUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
 }
 
 // AccountsClientGetOptions contains the optional parameters for the AccountsClient.Get method.
@@ -46,45 +54,9 @@ type AccountsClientRegenerateKeysOptions struct {
 	// placeholder for future optional parameters
 }
 
-// AccountsClientUpdateOptions contains the optional parameters for the AccountsClient.Update method.
-type AccountsClientUpdateOptions struct {
-	// placeholder for future optional parameters
-}
-
 // ClientListOperationsOptions contains the optional parameters for the Client.NewListOperationsPager method.
 type ClientListOperationsOptions struct {
 	// placeholder for future optional parameters
-}
-
-// CreatorsClientCreateOrUpdateOptions contains the optional parameters for the CreatorsClient.CreateOrUpdate method.
-type CreatorsClientCreateOrUpdateOptions struct {
-	// placeholder for future optional parameters
-}
-
-// CreatorsClientDeleteOptions contains the optional parameters for the CreatorsClient.Delete method.
-type CreatorsClientDeleteOptions struct {
-	// placeholder for future optional parameters
-}
-
-// CreatorsClientGetOptions contains the optional parameters for the CreatorsClient.Get method.
-type CreatorsClientGetOptions struct {
-	// placeholder for future optional parameters
-}
-
-// CreatorsClientListByAccountOptions contains the optional parameters for the CreatorsClient.NewListByAccountPager method.
-type CreatorsClientListByAccountOptions struct {
-	// placeholder for future optional parameters
-}
-
-// CreatorsClientUpdateOptions contains the optional parameters for the CreatorsClient.Update method.
-type CreatorsClientUpdateOptions struct {
-	// placeholder for future optional parameters
-}
-
-// OperationResultClientBeginGetOptions contains the optional parameters for the OperationResultClient.BeginGet method.
-type OperationResultClientBeginGetOptions struct {
-	// Resumes the long-running operation from the provided token.
-	ResumeToken string
 }
 
 // OperationStatusClientGetOptions contains the optional parameters for the OperationStatusClient.Get method.

@@ -58,8 +58,8 @@ func (p *PartitionKeyRangeIDServerTransport) dispatchToMethodFake(req *http.Requ
 	go func() {
 		var intercepted bool
 		var res result
-		if partitionKeyRangeIdServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = partitionKeyRangeIdServerTransportInterceptor.Do(req)
+		if partitionKeyRangeIDServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = partitionKeyRangeIDServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -136,7 +136,7 @@ func (p *PartitionKeyRangeIDServerTransport) dispatchNewListMetricsPager(req *ht
 }
 
 // set this to conditionally intercept incoming requests to PartitionKeyRangeIDServerTransport
-var partitionKeyRangeIdServerTransportInterceptor interface {
+var partitionKeyRangeIDServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

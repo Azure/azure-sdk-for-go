@@ -49,7 +49,7 @@ type OperationsClientListResponse struct {
 // PrivateEndpointConnectionsClientDeleteResponse contains the response from method PrivateEndpointConnectionsClient.Delete.
 type PrivateEndpointConnectionsClientDeleteResponse struct {
 	// Describes an existing private endpoint connection to the Azure AI Search service.
-	PrivateEndpointConnection
+	PrivateEndpointConnection *PrivateEndpointConnection
 }
 
 // PrivateEndpointConnectionsClientGetResponse contains the response from method PrivateEndpointConnectionsClient.Get.

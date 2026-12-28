@@ -17,6 +17,9 @@ func unmarshalValidationRequestClassification(rawMsg json.RawMessage) (armdatabo
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armdatabox.ValidationRequestClassification
 	switch m["validationCategory"] {
 	case "JobCreationValidation":

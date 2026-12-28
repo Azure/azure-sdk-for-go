@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2025-09-01-preview/CosmosDbMongoCreateOrUpdateDatabaseMigrationMAX.json
-func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_BeginCreate_createMongoToCosmosDbMongoRuDatabaseMigrationResourceWithMaximumParameters() {
+func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_BeginCreate_createMongoToCosmosDbMongoRUDatabaseMigrationResourceWithMaximumParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -106,7 +106,7 @@ func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_BeginCreate_createMon
 }
 
 // Generated from example definition: 2025-09-01-preview/CosmosDbMongoCreateOrUpdateDatabaseMigrationMIN.json
-func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_BeginCreate_createMongoToCosmosDbMongoRuDatabaseMigrationResourceWithMinimumParameters() {
+func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_BeginCreate_createMongoToCosmosDbMongoRUDatabaseMigrationResourceWithMinimumParameters() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -214,7 +214,7 @@ func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_BeginDelete() {
 }
 
 // Generated from example definition: 2025-09-01-preview/CosmosDbMongoGetDatabaseMigration.json
-func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_Get_getMongoToCosmosDbMongoRuDatabaseMigrationWithoutTheExpandParameter() {
+func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_Get_getMongoToCosmosDbMongoRUDatabaseMigrationWithoutTheExpandParameter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -270,7 +270,7 @@ func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_Get_getMongoToCosmosD
 }
 
 // Generated from example definition: 2025-09-01-preview/CosmosDbMongoGetDatabaseMigrationExpanded.json
-func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_Get_getMongoToCosmosDbMongoRuDatabaseMigrationWithTheExpandParameter() {
+func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_Get_getMongoToCosmosDbMongoRUDatabaseMigrationWithTheExpandParameter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -341,7 +341,7 @@ func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_Get_getMongoToCosmosD
 }
 
 // Generated from example definition: 2025-09-01-preview/CosmosDbMongoListByScopeDatabaseMigration.json
-func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_NewGetForScopePager_getMongoToCosmosDbMongoRuDatabaseMigrationWithTheExpandParameter() {
+func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_NewGetForScopePager_getMongoToCosmosDbMongoRUDatabaseMigrationWithTheExpandParameter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -421,7 +421,7 @@ func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_NewGetForScopePager_g
 }
 
 // Generated from example definition: 2025-09-01-preview/CosmosDbMongoListByScopeDatabaseMigration1.json
-func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_NewGetForScopePager_getMongoToCosmosDbMongoRuDatabaseMigrationWithoutTheExpandParameter() {
+func ExampleDatabaseMigrationsMongoToCosmosDbRUMongoClient_NewGetForScopePager_getMongoToCosmosDbMongoRUDatabaseMigrationWithoutTheExpandParameter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

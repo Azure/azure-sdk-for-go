@@ -108,7 +108,7 @@ func ExampleNamespacesClient_BeginCreateOrUpdate_nameSpaceCreate() {
 }
 
 // Generated from example definition: 2026-07-01-preview/NameSpaces/SBNamespaceCreateWithIpAddressTypeDualStack.json
-func ExampleNamespacesClient_BeginCreateOrUpdate_nameSpaceCreateWithIPAddressTypeDualStack() {
+func ExampleNamespacesClient_BeginCreateOrUpdate_nameSpaceCreateWithIpAddressTypeDualStack() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1854,7 +1854,7 @@ func ExampleNamespacesClient_Update() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armservicebus.NamespacesClientUpdateResponse{
-	// 	SBNamespace: armservicebus.SBNamespace{
+	// 	SBNamespace: &armservicebus.SBNamespace{
 	// 		Name: to.Ptr("sdk-Namespace-3285"),
 	// 		Type: to.Ptr("Microsoft.ServiceBus/Namespaces"),
 	// 		ID: to.Ptr("/subscriptions/5f750a97-50d9-4e36-8081-c9ee4c0210d4/resourceGroups/ArunMonocle/providers/Microsoft.ServiceBus/namespaces/sdk-Namespace-3285"),

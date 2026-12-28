@@ -217,7 +217,7 @@ type MajorVersionUpgradePrecheckClientListResponse struct {
 // MigrationsClientCancelResponse contains the response from method MigrationsClient.Cancel.
 type MigrationsClientCancelResponse struct {
 	// Properties of a migration.
-	Migration
+	Migration *Migration
 }
 
 // MigrationsClientCheckNameAvailabilityResponse contains the response from method MigrationsClient.CheckNameAvailability.

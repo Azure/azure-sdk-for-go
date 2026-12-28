@@ -22,7 +22,7 @@ import (
 type FieldsServer struct {
 	// NewListByTypePager is the fake for method FieldsClient.NewListByTypePager
 	// HTTP status codes to indicate success: http.StatusOK
-	NewListByTypePager func(resourceGroupName string, automationAccountName string, moduleName string, typeName string, options *armautomation.FieldsClientListByTypeOptions) (resp azfake.PagerResponder[armautomation.FieldsClientListByTypeResponse])
+	NewListByTypePager func(resourceGroupName string, automationAccountName string, moduleNameParam string, typeName string, options *armautomation.FieldsClientListByTypeOptions) (resp azfake.PagerResponder[armautomation.FieldsClientListByTypeResponse])
 }
 
 // NewFieldsServerTransport creates a new instance of FieldsServerTransport with the provided implementation.
@@ -101,7 +101,7 @@ func (f *FieldsServerTransport) dispatchNewListByTypePager(req *http.Request) (*
 		if err != nil {
 			return nil, err
 		}
-		moduleNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
+		moduleNameParamParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
 		if err != nil {
 			return nil, err
 		}
@@ -109,7 +109,7 @@ func (f *FieldsServerTransport) dispatchNewListByTypePager(req *http.Request) (*
 		if err != nil {
 			return nil, err
 		}
-		resp := f.srv.NewListByTypePager(resourceGroupNameParam, automationAccountNameParam, moduleNameParam, typeNameParam, nil)
+		resp := f.srv.NewListByTypePager(resourceGroupNameParam, automationAccountNameParam, moduleNameParamParam, typeNameParam, nil)
 		newListByTypePager = &resp
 		f.newListByTypePager.add(req, newListByTypePager)
 		server.PagerResponderInjectNextLinks(newListByTypePager, req, func(page *armautomation.FieldsClientListByTypeResponse, createLink func() string) {

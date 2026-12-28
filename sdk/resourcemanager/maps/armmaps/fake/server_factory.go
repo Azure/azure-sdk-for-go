@@ -21,12 +21,6 @@ type ServerFactory struct {
 	// Server contains the fakes for client Client
 	Server Server
 
-	// CreatorsServer contains the fakes for client CreatorsClient
-	CreatorsServer CreatorsServer
-
-	// OperationResultServer contains the fakes for client OperationResultClient
-	OperationResultServer OperationResultServer
-
 	// OperationStatusServer contains the fakes for client OperationStatusClient
 	OperationStatusServer OperationStatusServer
 
@@ -53,8 +47,6 @@ type ServerFactoryTransport struct {
 	trMu                               sync.Mutex
 	trAccountsServer                   *AccountsServerTransport
 	trServer                           *ServerTransport
-	trCreatorsServer                   *CreatorsServerTransport
-	trOperationResultServer            *OperationResultServerTransport
 	trOperationStatusServer            *OperationStatusServerTransport
 	trPrivateEndpointConnectionsServer *PrivateEndpointConnectionsServerTransport
 	trPrivateLinkResourcesServer       *PrivateLinkResourcesServerTransport
@@ -79,14 +71,6 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "Client":
 		initServer(&s.trMu, &s.trServer, func() *ServerTransport { return NewServerTransport(&s.srv.Server) })
 		resp, err = s.trServer.Do(req)
-	case "CreatorsClient":
-		initServer(&s.trMu, &s.trCreatorsServer, func() *CreatorsServerTransport { return NewCreatorsServerTransport(&s.srv.CreatorsServer) })
-		resp, err = s.trCreatorsServer.Do(req)
-	case "OperationResultClient":
-		initServer(&s.trMu, &s.trOperationResultServer, func() *OperationResultServerTransport {
-			return NewOperationResultServerTransport(&s.srv.OperationResultServer)
-		})
-		resp, err = s.trOperationResultServer.Do(req)
 	case "OperationStatusClient":
 		initServer(&s.trMu, &s.trOperationStatusServer, func() *OperationStatusServerTransport {
 			return NewOperationStatusServerTransport(&s.srv.OperationStatusServer)

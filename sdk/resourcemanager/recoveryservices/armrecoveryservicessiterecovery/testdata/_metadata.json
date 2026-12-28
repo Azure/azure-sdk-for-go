@@ -2,5 +2,39 @@
   "apiVersions": {
     "Microsoft.RecoveryServices": "2026-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.RecoveryServices",
+      "apiVersion": "2026-11-01",
+      "resourceTypes": [
+        "replicationEligibilityResults",
+        "vaults",
+        "vaults/replicationAlertSettings",
+        "vaults/replicationEvents",
+        "vaults/replicationFabrics",
+        "vaults/replicationFabrics/replicationLogicalNetworks",
+        "vaults/replicationFabrics/replicationNetworks",
+        "vaults/replicationFabrics/replicationNetworks/replicationNetworkMappings",
+        "vaults/replicationFabrics/replicationProtectionContainers",
+        "vaults/replicationFabrics/replicationProtectionContainers/replicationMigrationItems",
+        "vaults/replicationFabrics/replicationProtectionContainers/replicationMigrationItems/migrationRecoveryPoints",
+        "vaults/replicationFabrics/replicationProtectionContainers/replicationProtectableItems",
+        "vaults/replicationFabrics/replicationProtectionContainers/replicationProtectedItems",
+        "vaults/replicationFabrics/replicationProtectionContainers/replicationProtectedItems/recoveryPoints",
+        "vaults/replicationFabrics/replicationProtectionContainers/replicationProtectionClusters",
+        "vaults/replicationFabrics/replicationProtectionContainers/replicationProtectionClusters/operationResults",
+        "vaults/replicationFabrics/replicationProtectionContainers/replicationProtectionContainerMappings",
+        "vaults/replicationFabrics/replicationRecoveryServicesProviders",
+        "vaults/replicationFabrics/replicationStorageClassifications",
+        "vaults/replicationFabrics/replicationStorageClassifications/replicationStorageClassificationMappings",
+        "vaults/replicationFabrics/replicationvCenters",
+        "vaults/replicationJobs",
+        "vaults/replicationPolicies",
+        "vaults/replicationProtectionIntents",
+        "vaults/replicationRecoveryPlans",
+        "vaults/replicationVaultSettings"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -54,7 +54,7 @@ func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateArcReg() {
 }
 
 // Generated from example definition: 2026-03-01/Addons_CreateOrUpdate_HCX.json
-func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateHcx() {
+func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateHCX() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -95,7 +95,7 @@ func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateHcx() {
 }
 
 // Generated from example definition: 2026-03-01/Addons_CreateOrUpdate_HCX_With_Networks.json
-func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateHcxWithNetworks() {
+func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateHCXWithNetworks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -140,7 +140,7 @@ func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateHcxWithNetworks
 }
 
 // Generated from example definition: 2026-03-01/Addons_CreateOrUpdate_SRM.json
-func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateSrm() {
+func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateSRM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -181,7 +181,7 @@ func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateSrm() {
 }
 
 // Generated from example definition: 2026-03-01/Addons_CreateOrUpdate_VR.json
-func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateVr() {
+func ExampleAddonsClient_BeginCreateOrUpdate_addonsCreateOrUpdateVR() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -280,7 +280,7 @@ func ExampleAddonsClient_Get_addonsGetArcReg() {
 }
 
 // Generated from example definition: 2026-03-01/Addons_Get_HCX.json
-func ExampleAddonsClient_Get_addonsGetHcx() {
+func ExampleAddonsClient_Get_addonsGetHCX() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -312,7 +312,7 @@ func ExampleAddonsClient_Get_addonsGetHcx() {
 }
 
 // Generated from example definition: 2026-03-01/Addons_Get_HCX_With_Networks.json
-func ExampleAddonsClient_Get_addonsGetHcxWithNetworks() {
+func ExampleAddonsClient_Get_addonsGetHCXWithNetworks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -346,7 +346,7 @@ func ExampleAddonsClient_Get_addonsGetHcxWithNetworks() {
 }
 
 // Generated from example definition: 2026-03-01/Addons_Get_SRM.json
-func ExampleAddonsClient_Get_addonsGetSrm() {
+func ExampleAddonsClient_Get_addonsGetSRM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -378,7 +378,7 @@ func ExampleAddonsClient_Get_addonsGetSrm() {
 }
 
 // Generated from example definition: 2026-03-01/Addons_Get_VR.json
-func ExampleAddonsClient_Get_addonsGetVr() {
+func ExampleAddonsClient_Get_addonsGetVR() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

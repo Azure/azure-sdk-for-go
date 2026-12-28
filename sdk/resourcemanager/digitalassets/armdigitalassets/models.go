@@ -202,6 +202,15 @@ type ZKPRollupIdentityUpdate struct {
 	UserAssignedIdentities map[string]*UserAssignedIdentity
 }
 
+// ZKPRollupListResult - The response of a ZkpRollup list operation.
+type ZKPRollupListResult struct {
+	// REQUIRED; The ZkpRollup items on this page
+	Value []*ZKPRollup
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // ZKPRollupPatchProperties - Properties that may be updated via PATCH on a ZkpRollup.
 type ZKPRollupPatchProperties struct {
 	// Replacement boot-node public key on the same ledger. Omission preserves the current value.
@@ -293,13 +302,4 @@ type ZKPRollupUpdate struct {
 
 	// Resource tags.
 	Tags map[string]*string
-}
-
-// ZkpRollupListResult - The response of a ZkpRollup list operation.
-type ZkpRollupListResult struct {
-	// REQUIRED; The ZkpRollup items on this page
-	Value []*ZKPRollup
-
-	// The link to the next page of items
-	NextLink *string
 }

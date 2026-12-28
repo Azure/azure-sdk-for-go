@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.EdgeOperator": "2026-06-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.EdgeOperator",
+      "apiVersion": "2026-06-01-preview",
+      "resourceTypes": [
+        "systemReadiness"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

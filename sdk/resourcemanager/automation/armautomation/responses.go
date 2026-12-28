@@ -707,7 +707,7 @@ type RuntimeEnvironmentsClientUpdateResponse struct {
 // ScheduleClientCreateOrUpdateResponse contains the response from method ScheduleClient.CreateOrUpdate.
 type ScheduleClientCreateOrUpdateResponse struct {
 	// Definition of the schedule.
-	Schedule
+	Schedule *Schedule
 }
 
 // ScheduleClientDeleteResponse contains the response from method ScheduleClient.Delete.

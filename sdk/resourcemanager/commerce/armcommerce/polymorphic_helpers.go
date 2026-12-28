@@ -14,6 +14,9 @@ func unmarshalOfferTermInfoClassification(rawMsg json.RawMessage) (OfferTermInfo
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b OfferTermInfoClassification
 	switch m["Name"] {
 	case string(OfferTermInfoNameMonetaryCommitment):

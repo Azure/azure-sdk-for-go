@@ -2,5 +2,23 @@
   "apiVersions": {
     "Microsoft.HealthcareApis": "2025-04-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.HealthcareApis",
+      "apiVersion": "2025-04-01-preview",
+      "resourceTypes": [
+        "services",
+        "services/privateEndpointConnections",
+        "services/privateLinkResources",
+        "workspaces",
+        "workspaces/dicomservices",
+        "workspaces/fhirservices",
+        "workspaces/iotconnectors",
+        "workspaces/iotconnectors/fhirdestinations",
+        "workspaces/privateEndpointConnections",
+        "workspaces/privateLinkResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

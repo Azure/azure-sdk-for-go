@@ -171,7 +171,8 @@ func decodeModels[T any](ctx context.Context, page queryPage) (QueryItemsRespons
 
 // ContinuationToken snapshots fetched progress without advancing the query.
 // Call after a successful NextPage and before exhaustion or Close. Unsupported snapshots
-// return an error but do not prevent further paging. Resume with the same query and scope.
+// return an [Error] with [CodeCheckpointUnsupported] and allow further paging.
+// Resume with the same query and scope.
 // After a model-decoding failure, a supported checkpoint skips the entire undelivered page.
 // Capture it before Close, then use a new pager to resume.
 // The context bounds the Go wait; it does not cancel admitted native checkpoint work.
@@ -204,18 +205,25 @@ func (p *QueryItemsPager[T]) ContinuationToken(ctx context.Context) (string, err
 	}
 	defer cancel()
 	token, err := p.cursor.checkpoint(ctx)
-	if err != nil && !unsupportedQueryCheckpoint(err) {
-		p.finish()
+	if err != nil {
+		if failure := unsupportedQueryCheckpoint(err); failure != nil {
+			failure.Code = CodeCheckpointUnsupported
+		} else {
+			p.finish()
+		}
 	}
 	return token, err
 }
 
-func unsupportedQueryCheckpoint(err error) bool {
+func unsupportedQueryCheckpoint(err error) *Error {
 	var cosmosErr *Error
-	return errors.As(err, &cosmosErr) && !cosmosErr.FromWire &&
+	if errors.As(err, &cosmosErr) && !cosmosErr.FromWire &&
 		cosmosErr.StatusCode == 400 &&
 		(cosmosErr.SubStatus == subStatusBufferedQueryContinuationUnsupported ||
-			cosmosErr.SubStatus == subStatusContinuationTokenNonQueryOperation)
+			cosmosErr.SubStatus == subStatusContinuationTokenNonQueryOperation) {
+		return cosmosErr
+	}
+	return nil
 }
 
 // Close releases the retained query plan. It is idempotent and safe alongside Client.Close.

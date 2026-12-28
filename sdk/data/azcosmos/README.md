@@ -692,7 +692,9 @@ Call `pager.ContinuationToken(ctx)` after a page, before exhaustion or Close, an
 in `QueryOptions.Feed.ContinuationToken` to resume with
 the same query and scope. This is an opaque **driver planner token**, not the service's
 `x-ms-continuation` header. Do not parse or modify it. Snapshotting does not advance the pager.
-Some buffered query plans do not support checkpoints but can still be fully iterated.
+For query plans that cannot produce a checkpoint, such as buffered `DISTINCT`,
+`ContinuationToken` returns an `*azcosmos.Error` with `CodeCheckpointUnsupported`.
+Continue calling `NextPage` on the same pager to read the remaining results.
 Checkpoint availability does not determine whether more pages exist. A final empty page may
 mark exhaustion; check `More()` again after fetching it.
 Each new pager resolves its container reference through the native driver's cache, allowing queries

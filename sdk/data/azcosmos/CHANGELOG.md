@@ -129,6 +129,7 @@
 
 ### Breaking Changes
 
+* `QueryItemsPager.ContinuationToken` now returns `CodeCheckpointUnsupported` instead of `CodeClientError` when a query cannot be checkpointed and paging can continue ([issue #28209](https://github.com/Azure/azure-sdk-for-go/issues/28209)).
 * Both account constructors and both `NewContainer` factories now take context first and initialize
   account or container metadata before success. Removed `Client.Initialize`; `NewDatabase` stays local.
   Account startup uses the caller's context, not client/runtime `EndToEndTimeout` defaults.

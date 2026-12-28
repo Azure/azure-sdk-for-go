@@ -175,7 +175,7 @@ func (p *ManagementPager[T]) ContinuationToken(ctx context.Context) (string, err
 		return "", err
 	}
 	token, err := p.cursor.checkpoint(ctx)
-	if err != nil && !unsupportedQueryCheckpoint(err) {
+	if err != nil && unsupportedQueryCheckpoint(err) == nil {
 		p.finish()
 	}
 	return token, err

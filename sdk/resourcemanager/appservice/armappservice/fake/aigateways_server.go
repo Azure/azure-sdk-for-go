@@ -44,7 +44,7 @@ type AIGatewaysServer struct {
 
 	// Patch is the fake for method AIGatewaysClient.Patch
 	// HTTP status codes to indicate success: http.StatusOK
-	Patch func(ctx context.Context, resourceGroupName string, name string, properties armappservice.AiGatewayTagsUpdate, options *armappservice.AIGatewaysClientPatchOptions) (resp azfake.Responder[armappservice.AIGatewaysClientPatchResponse], errResp azfake.ErrorResponder)
+	Patch func(ctx context.Context, resourceGroupName string, name string, properties armappservice.AIGatewayTagsUpdate, options *armappservice.AIGatewaysClientPatchOptions) (resp azfake.Responder[armappservice.AIGatewaysClientPatchResponse], errResp azfake.ErrorResponder)
 }
 
 // NewAIGatewaysServerTransport creates a new instance of AIGatewaysServerTransport with the provided implementation.
@@ -236,31 +236,22 @@ func (a *AIGatewaysServerTransport) dispatchNewListByResourceGroupPager(req *htt
 			return nil, err
 		}
 		topParam, err := parseOptional(qp.Get("top"), func(v string) (int32, error) {
-			p, parseErr := strconv.ParseInt(v, 10, 32)
-			if parseErr != nil {
-				return 0, parseErr
-			}
-			return int32(p), nil
+			parsed, parseErr := strconv.ParseInt(v, 10, 32)
+			return int32(parsed), parseErr
 		})
 		if err != nil {
 			return nil, err
 		}
 		skipParam, err := parseOptional(qp.Get("skip"), func(v string) (int32, error) {
-			p, parseErr := strconv.ParseInt(v, 10, 32)
-			if parseErr != nil {
-				return 0, parseErr
-			}
-			return int32(p), nil
+			parsed, parseErr := strconv.ParseInt(v, 10, 32)
+			return int32(parsed), parseErr
 		})
 		if err != nil {
 			return nil, err
 		}
 		maxpagesizeParam, err := parseOptional(qp.Get("maxpagesize"), func(v string) (int32, error) {
-			p, parseErr := strconv.ParseInt(v, 10, 32)
-			if parseErr != nil {
-				return 0, parseErr
-			}
-			return int32(p), nil
+			parsed, parseErr := strconv.ParseInt(v, 10, 32)
+			return int32(parsed), parseErr
 		})
 		if err != nil {
 			return nil, err
@@ -342,7 +333,7 @@ func (a *AIGatewaysServerTransport) dispatchPatch(req *http.Request) (*http.Resp
 	if len(matches) < 4 {
 		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 	}
-	body, err := server.UnmarshalRequestAsJSON[armappservice.AiGatewayTagsUpdate](req)
+	body, err := server.UnmarshalRequestAsJSON[armappservice.AIGatewayTagsUpdate](req)
 	if err != nil {
 		return nil, err
 	}

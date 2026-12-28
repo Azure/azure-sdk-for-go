@@ -35,7 +35,7 @@ func ExampleToolServerResourcesClient_CheckExistence() {
 }
 
 // Generated from example definition: 2026-11-01/AiGatewayToolServerCreate.json
-func ExampleToolServerResourcesClient_CreateOrUpdate_createAnMcpToolServer() {
+func ExampleToolServerResourcesClient_CreateOrUpdate_createAnMCPToolServer() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -194,7 +194,7 @@ func ExampleToolServerResourcesClient_CreateOrUpdate_createAConnectorToolServer(
 }
 
 // Generated from example definition: 2026-11-01/AiGatewayToolServerCreateOpenApi.json
-func ExampleToolServerResourcesClient_CreateOrUpdate_createAnOpenApiToolServerWithInlineAndUrlDocumentSources() {
+func ExampleToolServerResourcesClient_CreateOrUpdate_createAnOpenAPIToolServerWithInlineAndURLDocumentSources() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

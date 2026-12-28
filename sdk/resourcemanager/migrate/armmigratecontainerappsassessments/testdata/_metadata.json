@@ -2,5 +2,19 @@
   "apiVersions": {
     "Microsoft.Migrate": "2025-09-09-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Migrate",
+      "apiVersion": "2025-09-09-preview",
+      "resourceTypes": [
+        "assessmentProjects",
+        "assessmentProjects/containerAppsAssessmentOptions",
+        "assessmentProjects/containerAppsAssessments",
+        "assessmentProjects/containerAppsAssessments/assessedWebApps",
+        "assessmentProjects/containerAppsAssessments/managedEnvironments",
+        "assessmentProjects/containerAppsAssessments/summaries"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

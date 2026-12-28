@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.DeviceUpdate": "2026-11-02-preview"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DeviceUpdate",
+      "apiVersion": "2026-11-02-preview",
+      "resourceTypes": [
+        "updateInstances"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

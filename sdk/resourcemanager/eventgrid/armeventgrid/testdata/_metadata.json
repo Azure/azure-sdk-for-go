@@ -5,7 +5,7 @@
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.EventGrid",
-      "apiVersion": "2025-07-15-preview",
+      "apiVersion": "2026-06-15-preview",
       "resourceTypes": [
         "domains",
         "domains/eventSubscriptions",

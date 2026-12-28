@@ -14,6 +14,9 @@ func unmarshalEstimateValueClassification(rawMsg json.RawMessage) (EstimateValue
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EstimateValueClassification
 	switch m["kind"] {
 	case string(EstimateValueKindArray):

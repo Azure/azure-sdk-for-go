@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+* Fixed URL redaction in logs and trace spans panicking, or leaving part of a query parameter value unredacted, when the message has non-ASCII text or invalid UTF-8 before the URL.
+
 ### Other Changes
 
 ## 1.24.1 (2026-12-07)

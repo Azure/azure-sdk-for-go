@@ -2,63 +2,9 @@
 
 > **DEPRECATED**: use [armmarketplacesaas](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/marketplace/armmarketplacesaas) instead. See the [migration guide](https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/resourcemanager/marketplace/armmarketplacesaas/MIGRATION.md).
 
-The `armsaas` module provides operations for working with Azure SaaS.
+This module remains available during its deprecation period.
 
 [Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/saas/armsaas)
-
-# Getting started
-
-## Prerequisites
-
-- an [Azure subscription](https://azure.microsoft.com/free/)
-- [Supported](https://aka.ms/azsdk/go/supported-versions) version of Go (You could download and install the latest version of Go from [here](https://go.dev/doc/install). It will replace the existing Go on your machine. If you want to install multiple Go versions on the same machine, you could refer this [doc](https://go.dev/doc/manage-install).)
-
-## Install the package
-
-This project uses [Go modules](https://github.com/golang/go/wiki/Modules) for versioning and dependency management.
-
-Install the Azure SaaS module:
-
-```sh
-go get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/saas/armsaas
-```
-
-## Authorization
-
-When creating a client, you will need to provide a credential for authenticating with Azure SaaS. The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.
-
-```go
-cred, err := azidentity.NewDefaultAzureCredential(nil)
-```
-
-For more information on authentication, please see the documentation for `azidentity` at [pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity).
-
-## Client Factory
-
-Azure SaaS module consists of one or more clients. We provide a client factory which could be used to create any client in this module.
-
-```go
-clientFactory, err := armsaas.NewClientFactory(<subscription ID>, cred, nil)
-```
-
-You can use `ClientOptions` in package `github.com/Azure/azure-sdk-for-go/sdk/azcore/arm` to set endpoint to connect with public and sovereign clouds as well as Azure Stack. For more information, please see the documentation for `azcore` at [pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore).
-
-```go
-options := arm.ClientOptions {
-    ClientOptions: azcore.ClientOptions {
-        Cloud: cloud.AzureChina,
-    },
-}
-clientFactory, err := armsaas.NewClientFactory(<subscription ID>, cred, &options)
-```
-
-## Clients
-
-A client groups a set of related APIs, providing access to its functionality. Create one or more clients to access the APIs you require using client factory.
-
-```go
-client := clientFactory.NewClient()
-```
 
 ## Fakes
 

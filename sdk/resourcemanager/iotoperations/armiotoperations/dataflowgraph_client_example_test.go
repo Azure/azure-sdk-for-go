@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/DataflowGraph_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/DataflowGraph_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleDataflowGraphClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -27,6 +27,20 @@ func ExampleDataflowGraphClient_BeginCreateOrUpdate() {
 		Properties: &armiotoperations.DataflowGraphProperties{
 			Mode:                   to.Ptr(armiotoperations.OperationalModeEnabled),
 			RequestDiskPersistence: to.Ptr(armiotoperations.OperationalModeEnabled),
+			FileStores: []*armiotoperations.DataflowGraphFileStore{
+				{
+					PersistentVolumeClaimRef: to.Ptr("input-data"),
+					SubPath:                  to.Ptr("models"),
+					ID:                       to.Ptr("models"),
+					ReadOnly:                 to.Ptr(true),
+				},
+				{
+					PersistentVolumeClaimRef: to.Ptr("output-data"),
+					SubPath:                  to.Ptr("results"),
+					ID:                       to.Ptr("results"),
+					ReadOnly:                 to.Ptr(false),
+				},
+			},
 			Nodes: []armiotoperations.DataflowGraphNodeClassification{
 				&armiotoperations.DataflowGraphSourceNode{
 					NodeType: to.Ptr(armiotoperations.DataflowGraphNodeTypeSource),
@@ -70,6 +84,22 @@ func ExampleDataflowGraphClient_BeginCreateOrUpdate() {
 					DestinationSettings: &armiotoperations.DataflowGraphDestinationNodeSettings{
 						EndpointRef:     to.Ptr("fabric"),
 						DataDestination: to.Ptr("my-table"),
+						Headers: []armiotoperations.DataflowGraphDestinationHeaderActionClassification{
+							&armiotoperations.DataflowGraphDestinationAddIfNotPresentHeaderAction{
+								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeAddIfNotPresent),
+								Key:        to.Ptr("x-trace-id"),
+								Value:      to.Ptr("trace-12345"),
+							},
+							&armiotoperations.DataflowGraphDestinationRemoveHeaderAction{
+								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeRemove),
+								Key:        to.Ptr("x-internal-header"),
+							},
+							&armiotoperations.DataflowGraphDestinationAddOrReplaceHeaderAction{
+								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeAddOrReplace),
+								Key:        to.Ptr("x-source-system"),
+								Value:      to.Ptr("iot-operations"),
+							},
+						},
 					},
 				},
 			},
@@ -133,6 +163,20 @@ func ExampleDataflowGraphClient_BeginCreateOrUpdate() {
 	// 		Properties: &armiotoperations.DataflowGraphProperties{
 	// 			Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
 	// 			RequestDiskPersistence: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 			FileStores: []*armiotoperations.DataflowGraphFileStore{
+	// 				{
+	// 					PersistentVolumeClaimRef: to.Ptr("input-data"),
+	// 					SubPath: to.Ptr("models"),
+	// 					ID: to.Ptr("models"),
+	// 					ReadOnly: to.Ptr(true),
+	// 				},
+	// 				{
+	// 					PersistentVolumeClaimRef: to.Ptr("output-data"),
+	// 					SubPath: to.Ptr("results"),
+	// 					ID: to.Ptr("results"),
+	// 					ReadOnly: to.Ptr(false),
+	// 				},
+	// 			},
 	// 			Nodes: []armiotoperations.DataflowGraphNodeClassification{
 	// 				&armiotoperations.DataflowGraphSourceNode{
 	// 					NodeType: to.Ptr(armiotoperations.DataflowGraphNodeTypeSource),
@@ -176,6 +220,22 @@ func ExampleDataflowGraphClient_BeginCreateOrUpdate() {
 	// 					DestinationSettings: &armiotoperations.DataflowGraphDestinationNodeSettings{
 	// 						EndpointRef: to.Ptr("fabric"),
 	// 						DataDestination: to.Ptr("my-table"),
+	// 						Headers: []armiotoperations.DataflowGraphDestinationHeaderActionClassification{
+	// 							&armiotoperations.DataflowGraphDestinationAddIfNotPresentHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeAddIfNotPresent),
+	// 								Key: to.Ptr("x-trace-id"),
+	// 								Value: to.Ptr("trace-12345"),
+	// 							},
+	// 							&armiotoperations.DataflowGraphDestinationRemoveHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeRemove),
+	// 								Key: to.Ptr("x-internal-header"),
+	// 							},
+	// 							&armiotoperations.DataflowGraphDestinationAddOrReplaceHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeAddOrReplace),
+	// 								Key: to.Ptr("x-source-system"),
+	// 								Value: to.Ptr("iot-operations"),
+	// 							},
+	// 						},
 	// 					},
 	// 				},
 	// 			},
@@ -226,7 +286,7 @@ func ExampleDataflowGraphClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DataflowGraph_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/DataflowGraph_Delete_MaximumSet_Gen.json
 func ExampleDataflowGraphClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -247,7 +307,7 @@ func ExampleDataflowGraphClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/DataflowGraph_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/DataflowGraph_Get_MaximumSet_Gen.json
 func ExampleDataflowGraphClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -271,6 +331,20 @@ func ExampleDataflowGraphClient_Get() {
 	// 		Properties: &armiotoperations.DataflowGraphProperties{
 	// 			Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
 	// 			RequestDiskPersistence: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 			FileStores: []*armiotoperations.DataflowGraphFileStore{
+	// 				{
+	// 					PersistentVolumeClaimRef: to.Ptr("input-data"),
+	// 					SubPath: to.Ptr("models"),
+	// 					ID: to.Ptr("models"),
+	// 					ReadOnly: to.Ptr(true),
+	// 				},
+	// 				{
+	// 					PersistentVolumeClaimRef: to.Ptr("output-data"),
+	// 					SubPath: to.Ptr("results"),
+	// 					ID: to.Ptr("results"),
+	// 					ReadOnly: to.Ptr(false),
+	// 				},
+	// 			},
 	// 			Nodes: []armiotoperations.DataflowGraphNodeClassification{
 	// 				&armiotoperations.DataflowGraphSourceNode{
 	// 					NodeType: to.Ptr(armiotoperations.DataflowGraphNodeTypeSource),
@@ -314,6 +388,22 @@ func ExampleDataflowGraphClient_Get() {
 	// 					DestinationSettings: &armiotoperations.DataflowGraphDestinationNodeSettings{
 	// 						EndpointRef: to.Ptr("fabric"),
 	// 						DataDestination: to.Ptr("my-table"),
+	// 						Headers: []armiotoperations.DataflowGraphDestinationHeaderActionClassification{
+	// 							&armiotoperations.DataflowGraphDestinationAddIfNotPresentHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeAddIfNotPresent),
+	// 								Key: to.Ptr("x-trace-id"),
+	// 								Value: to.Ptr("trace-12345"),
+	// 							},
+	// 							&armiotoperations.DataflowGraphDestinationRemoveHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeRemove),
+	// 								Key: to.Ptr("x-internal-header"),
+	// 							},
+	// 							&armiotoperations.DataflowGraphDestinationAddOrReplaceHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeAddOrReplace),
+	// 								Key: to.Ptr("x-source-system"),
+	// 								Value: to.Ptr("iot-operations"),
+	// 							},
+	// 						},
 	// 					},
 	// 				},
 	// 			},
@@ -364,7 +454,7 @@ func ExampleDataflowGraphClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DataflowGraph_ListByDataflowProfile_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/DataflowGraph_ListByDataflowProfile_MaximumSet_Gen.json
 func ExampleDataflowGraphClient_NewListByDataflowProfilePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -393,6 +483,20 @@ func ExampleDataflowGraphClient_NewListByDataflowProfilePager() {
 		// 				Properties: &armiotoperations.DataflowGraphProperties{
 		// 					Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
 		// 					RequestDiskPersistence: to.Ptr(armiotoperations.OperationalModeEnabled),
+		// 					FileStores: []*armiotoperations.DataflowGraphFileStore{
+		// 						{
+		// 							PersistentVolumeClaimRef: to.Ptr("input-data"),
+		// 							SubPath: to.Ptr("models"),
+		// 							ID: to.Ptr("models"),
+		// 							ReadOnly: to.Ptr(true),
+		// 						},
+		// 						{
+		// 							PersistentVolumeClaimRef: to.Ptr("output-data"),
+		// 							SubPath: to.Ptr("results"),
+		// 							ID: to.Ptr("results"),
+		// 							ReadOnly: to.Ptr(false),
+		// 						},
+		// 					},
 		// 					Nodes: []armiotoperations.DataflowGraphNodeClassification{
 		// 						&armiotoperations.DataflowGraphSourceNode{
 		// 							NodeType: to.Ptr(armiotoperations.DataflowGraphNodeTypeSource),
@@ -436,6 +540,22 @@ func ExampleDataflowGraphClient_NewListByDataflowProfilePager() {
 		// 							DestinationSettings: &armiotoperations.DataflowGraphDestinationNodeSettings{
 		// 								EndpointRef: to.Ptr("fabric"),
 		// 								DataDestination: to.Ptr("my-table"),
+		// 								Headers: []armiotoperations.DataflowGraphDestinationHeaderActionClassification{
+		// 									&armiotoperations.DataflowGraphDestinationAddIfNotPresentHeaderAction{
+		// 										ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeAddIfNotPresent),
+		// 										Key: to.Ptr("x-trace-id"),
+		// 										Value: to.Ptr("trace-12345"),
+		// 									},
+		// 									&armiotoperations.DataflowGraphDestinationRemoveHeaderAction{
+		// 										ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeRemove),
+		// 										Key: to.Ptr("x-internal-header"),
+		// 									},
+		// 									&armiotoperations.DataflowGraphDestinationAddOrReplaceHeaderAction{
+		// 										ActionType: to.Ptr(armiotoperations.DataflowGraphDestinationHeaderActionTypeAddOrReplace),
+		// 										Key: to.Ptr("x-source-system"),
+		// 										Value: to.Ptr("iot-operations"),
+		// 									},
+		// 								},
 		// 							},
 		// 						},
 		// 					},

@@ -1,5 +1,158 @@
 # Release History
 
+## 1.4.0-beta.1 (2026-12-29)
+### Features Added
+
+- Package API version: Microsoft.IoTOperations to `2026-12-01-preview`.
+- New enum type `AioApplicationAccessMode` with values `AioApplicationAccessModeAll`
+- New enum type `AioApplicationExposedServiceProtocol` with values `AioApplicationExposedServiceProtocolGrpc`, `AioApplicationExposedServiceProtocolHTTP`, `AioApplicationExposedServiceProtocolHTTPS`, `AioApplicationExposedServiceProtocolMrpc`
+- New enum type `AioApplicationRuntimeConfigurationType` with values `AioApplicationRuntimeConfigurationTypeImageConfiguration`
+- New enum type `AioApplicationSource` with values `AioApplicationSourceMarketplace`, `AioApplicationSourceUserDefined`
+- New enum type `AioApplicationType` with values `AioApplicationTypeAioApplication`, `AioApplicationTypeConnector`
+- New enum type `AioConnectorApplicationAllocationPolicy` with values `AioConnectorApplicationAllocationPolicyBucketized`
+- New enum type `McpAuthorizationAction` with values `McpAuthorizationActionToolCall`
+- New enum type `McpAuthorizationPrincipalType` with values `McpAuthorizationPrincipalTypeIdentities`, `McpAuthorizationPrincipalTypeRole`
+- New enum type `McpServerConnectionAuthorizationMode` with values `McpServerConnectionAuthorizationModeDisabled`, `McpServerConnectionAuthorizationModePolicyBased`
+- New enum type `ResourceProvisioningState` with values `ResourceProvisioningStateCanceled`, `ResourceProvisioningStateFailed`, `ResourceProvisioningStateSucceeded`
+- New enum type `ServiceAccountTokenMethod` with values `ServiceAccountTokenMethodServiceAccountToken`
+- New function `NewAioApplicationConfigurationClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*AioApplicationConfigurationClient, error)`
+- New function `*AioApplicationConfigurationClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, aioApplicationConfigurationName string, resource AioApplicationConfigurationResource, options *AioApplicationConfigurationClientBeginCreateOrUpdateOptions) (*runtime.Poller[AioApplicationConfigurationClientCreateOrUpdateResponse], error)`
+- New function `*AioApplicationConfigurationClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, aioApplicationConfigurationName string, options *AioApplicationConfigurationClientBeginDeleteOptions) (*runtime.Poller[AioApplicationConfigurationClientDeleteResponse], error)`
+- New function `*AioApplicationConfigurationClient.Get(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, aioApplicationConfigurationName string, options *AioApplicationConfigurationClientGetOptions) (AioApplicationConfigurationClientGetResponse, error)`
+- New function `*AioApplicationConfigurationClient.NewListByAioApplicationDefinitionResourcePager(resourceGroupName string, instanceName string, aioApplicationDefinitionName string, options *AioApplicationConfigurationClientListByAioApplicationDefinitionResourceOptions) *runtime.Pager[AioApplicationConfigurationClientListByAioApplicationDefinitionResourceResponse]`
+- New function `NewAioApplicationConfigurationV1Client(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*AioApplicationConfigurationV1Client, error)`
+- New function `*AioApplicationConfigurationV1Client.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, aioApplicationConfigurationName string, resource AioApplicationConfigurationV1Resource, options *AioApplicationConfigurationV1ClientBeginCreateOrUpdateOptions) (*runtime.Poller[AioApplicationConfigurationV1ClientCreateOrUpdateResponse], error)`
+- New function `*AioApplicationConfigurationV1Client.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, aioApplicationConfigurationName string, options *AioApplicationConfigurationV1ClientBeginDeleteOptions) (*runtime.Poller[AioApplicationConfigurationV1ClientDeleteResponse], error)`
+- New function `*AioApplicationConfigurationV1Client.Get(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, aioApplicationConfigurationName string, options *AioApplicationConfigurationV1ClientGetOptions) (AioApplicationConfigurationV1ClientGetResponse, error)`
+- New function `*AioApplicationConfigurationV1Client.NewListByAioApplicationProfileResourcePager(resourceGroupName string, instanceName string, aioApplicationProfileName string, options *AioApplicationConfigurationV1ClientListByAioApplicationProfileResourceOptions) *runtime.Pager[AioApplicationConfigurationV1ClientListByAioApplicationProfileResourceResponse]`
+- New function `NewAioApplicationDefinitionClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*AioApplicationDefinitionClient, error)`
+- New function `*AioApplicationDefinitionClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, resource AioApplicationDefinitionResource, options *AioApplicationDefinitionClientBeginCreateOrUpdateOptions) (*runtime.Poller[AioApplicationDefinitionClientCreateOrUpdateResponse], error)`
+- New function `*AioApplicationDefinitionClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, options *AioApplicationDefinitionClientBeginDeleteOptions) (*runtime.Poller[AioApplicationDefinitionClientDeleteResponse], error)`
+- New function `*AioApplicationDefinitionClient.Get(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, options *AioApplicationDefinitionClientGetOptions) (AioApplicationDefinitionClientGetResponse, error)`
+- New function `*AioApplicationDefinitionClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *AioApplicationDefinitionClientListByInstanceResourceOptions) *runtime.Pager[AioApplicationDefinitionClientListByInstanceResourceResponse]`
+- New function `*AioApplicationImageConfiguration.GetAioApplicationRuntimeConfiguration() *AioApplicationRuntimeConfiguration`
+- New function `*AioApplicationMqttBrokerAccess.GetAioApplicationMqttBrokerAccess() *AioApplicationMqttBrokerAccess`
+- New function `*AioApplicationMqttBrokerAllAccess.GetAioApplicationMqttBrokerAccess() *AioApplicationMqttBrokerAccess`
+- New function `NewAioApplicationProfileClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*AioApplicationProfileClient, error)`
+- New function `*AioApplicationProfileClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, resource AioApplicationProfileResource, options *AioApplicationProfileClientBeginCreateOrUpdateOptions) (*runtime.Poller[AioApplicationProfileClientCreateOrUpdateResponse], error)`
+- New function `*AioApplicationProfileClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, options *AioApplicationProfileClientBeginDeleteOptions) (*runtime.Poller[AioApplicationProfileClientDeleteResponse], error)`
+- New function `*AioApplicationProfileClient.Get(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, options *AioApplicationProfileClientGetOptions) (AioApplicationProfileClientGetResponse, error)`
+- New function `*AioApplicationProfileClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *AioApplicationProfileClientListByInstanceResourceOptions) *runtime.Pager[AioApplicationProfileClientListByInstanceResourceResponse]`
+- New function `*AioApplicationRuntimeConfiguration.GetAioApplicationRuntimeConfiguration() *AioApplicationRuntimeConfiguration`
+- New function `*AioApplicationStateStoreAccess.GetAioApplicationStateStoreAccess() *AioApplicationStateStoreAccess`
+- New function `*AioApplicationStateStoreAllAccess.GetAioApplicationStateStoreAccess() *AioApplicationStateStoreAccess`
+- New function `*AioConnectorApplicationAllocation.GetAioConnectorApplicationAllocation() *AioConnectorApplicationAllocation`
+- New function `*AioConnectorApplicationBucketizedAllocation.GetAioConnectorApplicationAllocation() *AioConnectorApplicationAllocation`
+- New function `NewAioConnectorApplicationConfigurationClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*AioConnectorApplicationConfigurationClient, error)`
+- New function `*AioConnectorApplicationConfigurationClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, aioConnectorApplicationConfigurationName string, resource AioConnectorApplicationConfigurationResource, options *AioConnectorApplicationConfigurationClientBeginCreateOrUpdateOptions) (*runtime.Poller[AioConnectorApplicationConfigurationClientCreateOrUpdateResponse], error)`
+- New function `*AioConnectorApplicationConfigurationClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, aioConnectorApplicationConfigurationName string, options *AioConnectorApplicationConfigurationClientBeginDeleteOptions) (*runtime.Poller[AioConnectorApplicationConfigurationClientDeleteResponse], error)`
+- New function `*AioConnectorApplicationConfigurationClient.Get(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationProfileName string, aioConnectorApplicationConfigurationName string, options *AioConnectorApplicationConfigurationClientGetOptions) (AioConnectorApplicationConfigurationClientGetResponse, error)`
+- New function `*AioConnectorApplicationConfigurationClient.NewListByAioApplicationProfileResourcePager(resourceGroupName string, instanceName string, aioApplicationProfileName string, options *AioConnectorApplicationConfigurationClientListByAioApplicationProfileResourceOptions) *runtime.Pager[AioConnectorApplicationConfigurationClientListByAioApplicationProfileResourceResponse]`
+- New function `NewAioConnectorConfigurationClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*AioConnectorConfigurationClient, error)`
+- New function `*AioConnectorConfigurationClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, aioConnectorConfigurationName string, resource AioConnectorConfigurationResource, options *AioConnectorConfigurationClientBeginCreateOrUpdateOptions) (*runtime.Poller[AioConnectorConfigurationClientCreateOrUpdateResponse], error)`
+- New function `*AioConnectorConfigurationClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, aioConnectorConfigurationName string, options *AioConnectorConfigurationClientBeginDeleteOptions) (*runtime.Poller[AioConnectorConfigurationClientDeleteResponse], error)`
+- New function `*AioConnectorConfigurationClient.Get(ctx context.Context, resourceGroupName string, instanceName string, aioApplicationDefinitionName string, aioConnectorConfigurationName string, options *AioConnectorConfigurationClientGetOptions) (AioConnectorConfigurationClientGetResponse, error)`
+- New function `*AioConnectorConfigurationClient.NewListByAioApplicationDefinitionResourcePager(resourceGroupName string, instanceName string, aioApplicationDefinitionName string, options *AioConnectorConfigurationClientListByAioApplicationDefinitionResourceOptions) *runtime.Pager[AioConnectorConfigurationClientListByAioApplicationDefinitionResourceResponse]`
+- New function `*ClientFactory.NewAioApplicationConfigurationClient() *AioApplicationConfigurationClient`
+- New function `*ClientFactory.NewAioApplicationConfigurationV1Client() *AioApplicationConfigurationV1Client`
+- New function `*ClientFactory.NewAioApplicationDefinitionClient() *AioApplicationDefinitionClient`
+- New function `*ClientFactory.NewAioApplicationProfileClient() *AioApplicationProfileClient`
+- New function `*ClientFactory.NewAioConnectorApplicationConfigurationClient() *AioConnectorApplicationConfigurationClient`
+- New function `*ClientFactory.NewAioConnectorConfigurationClient() *AioConnectorConfigurationClient`
+- New function `*ClientFactory.NewEdgeRegistryClient() *EdgeRegistryClient`
+- New function `*ClientFactory.NewMcpAuthorizationPolicyClient() *McpAuthorizationPolicyClient`
+- New function `*ClientFactory.NewMcpGatewayClient() *McpGatewayClient`
+- New function `*ClientFactory.NewMcpServerConnectionClient() *McpServerConnectionClient`
+- New function `NewEdgeRegistryClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeRegistryClient, error)`
+- New function `*EdgeRegistryClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, edgeRegistryName string, resource EdgeRegistryResource, options *EdgeRegistryClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeRegistryClientCreateOrUpdateResponse], error)`
+- New function `*EdgeRegistryClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, edgeRegistryName string, options *EdgeRegistryClientBeginDeleteOptions) (*runtime.Poller[EdgeRegistryClientDeleteResponse], error)`
+- New function `*EdgeRegistryClient.Get(ctx context.Context, resourceGroupName string, instanceName string, edgeRegistryName string, options *EdgeRegistryClientGetOptions) (EdgeRegistryClientGetResponse, error)`
+- New function `*EdgeRegistryClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *EdgeRegistryClientListByInstanceResourceOptions) *runtime.Pager[EdgeRegistryClientListByInstanceResourceResponse]`
+- New function `*McpAuthorizationIdentitiesPrincipal.GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal`
+- New function `NewMcpAuthorizationPolicyClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpAuthorizationPolicyClient, error)`
+- New function `*McpAuthorizationPolicyClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource McpAuthorizationPolicyResource, options *McpAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpAuthorizationPolicyClientCreateOrUpdateResponse], error)`
+- New function `*McpAuthorizationPolicyClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *McpAuthorizationPolicyClientBeginDeleteOptions) (*runtime.Poller[McpAuthorizationPolicyClientDeleteResponse], error)`
+- New function `*McpAuthorizationPolicyClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *McpAuthorizationPolicyClientGetOptions) (McpAuthorizationPolicyClientGetResponse, error)`
+- New function `*McpAuthorizationPolicyClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpAuthorizationPolicyClientListByInstanceResourceOptions) *runtime.Pager[McpAuthorizationPolicyClientListByInstanceResourceResponse]`
+- New function `*McpAuthorizationPrincipal.GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal`
+- New function `*McpAuthorizationRolePrincipal.GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal`
+- New function `NewMcpGatewayClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpGatewayClient, error)`
+- New function `*McpGatewayClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource McpGatewayResource, options *McpGatewayClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpGatewayClientCreateOrUpdateResponse], error)`
+- New function `*McpGatewayClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *McpGatewayClientBeginDeleteOptions) (*runtime.Poller[McpGatewayClientDeleteResponse], error)`
+- New function `*McpGatewayClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *McpGatewayClientGetOptions) (McpGatewayClientGetResponse, error)`
+- New function `*McpGatewayClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpGatewayClientListByInstanceResourceOptions) *runtime.Pager[McpGatewayClientListByInstanceResourceResponse]`
+- New function `*McpServerConnectionAuthorization.GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization`
+- New function `NewMcpServerConnectionClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpServerConnectionClient, error)`
+- New function `*McpServerConnectionClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource McpServerConnectionResource, options *McpServerConnectionClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpServerConnectionClientCreateOrUpdateResponse], error)`
+- New function `*McpServerConnectionClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *McpServerConnectionClientBeginDeleteOptions) (*runtime.Poller[McpServerConnectionClientDeleteResponse], error)`
+- New function `*McpServerConnectionClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *McpServerConnectionClientGetOptions) (McpServerConnectionClientGetResponse, error)`
+- New function `*McpServerConnectionClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpServerConnectionClientListByInstanceResourceOptions) *runtime.Pager[McpServerConnectionClientListByInstanceResourceResponse]`
+- New function `*McpServerConnectionDisabledAuthorization.GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization`
+- New function `*McpServerConnectionPolicyBasedAuthorization.GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization`
+- New struct `AioApplicationConfigurationDiagnostics`
+- New struct `AioApplicationConfigurationProperties`
+- New struct `AioApplicationConfigurationResource`
+- New struct `AioApplicationConfigurationResourceListResult`
+- New struct `AioApplicationConfigurationResources`
+- New struct `AioApplicationConfigurationV1Resource`
+- New struct `AioApplicationConfigurationV1ResourceListResult`
+- New struct `AioApplicationDefinitionImage`
+- New struct `AioApplicationDefinitionMetadata`
+- New struct `AioApplicationDefinitionProperties`
+- New struct `AioApplicationDefinitionResource`
+- New struct `AioApplicationDefinitionResourceListResult`
+- New struct `AioApplicationDefinitionResources`
+- New struct `AioApplicationExposedService`
+- New struct `AioApplicationExposedServicePort`
+- New struct `AioApplicationImageConfiguration`
+- New struct `AioApplicationImageConfigurationSettings`
+- New struct `AioApplicationIntegration`
+- New struct `AioApplicationMqttBrokerAllAccess`
+- New struct `AioApplicationPersistentVolumeClaim`
+- New struct `AioApplicationProfileResource`
+- New struct `AioApplicationProfileResourceListResult`
+- New struct `AioApplicationResourceQuantities`
+- New struct `AioApplicationStateStoreAllAccess`
+- New struct `AioApplicationTrustList`
+- New struct `AioConnectorApplicationBucketizedAllocation`
+- New struct `AioConnectorApplicationConfigurationProperties`
+- New struct `AioConnectorApplicationConfigurationResource`
+- New struct `AioConnectorApplicationConfigurationResourceListResult`
+- New struct `AioConnectorApplicationDeviceConfiguration`
+- New struct `AioConnectorApplicationDeviceInboundEndpointType`
+- New struct `AioConnectorConfigurationProperties`
+- New struct `AioConnectorConfigurationResource`
+- New struct `AioConnectorConfigurationResourceListResult`
+- New struct `DataflowGraphFileStore`
+- New struct `EdgeRegistryProperties`
+- New struct `EdgeRegistryResource`
+- New struct `EdgeRegistryResourceListResult`
+- New struct `EdgeRegistryStatus`
+- New struct `McpAuthorizationIdentitiesPrincipal`
+- New struct `McpAuthorizationPolicyProperties`
+- New struct `McpAuthorizationPolicyReference`
+- New struct `McpAuthorizationPolicyResource`
+- New struct `McpAuthorizationPolicyResourceListResult`
+- New struct `McpAuthorizationPolicyRule`
+- New struct `McpAuthorizationRolePrincipal`
+- New struct `McpGatewayAuthentication`
+- New struct `McpGatewayEndpoint`
+- New struct `McpGatewayProperties`
+- New struct `McpGatewayResource`
+- New struct `McpGatewayResourceListResult`
+- New struct `McpGatewayStatus`
+- New struct `McpServerConnectionAuthentication`
+- New struct `McpServerConnectionDisabledAuthorization`
+- New struct `McpServerConnectionPolicyBasedAuthorization`
+- New struct `McpServerConnectionProperties`
+- New struct `McpServerConnectionResource`
+- New struct `McpServerConnectionResourceListResult`
+- New struct `McpServerConnectionService`
+- New struct `McpServerConnectionServiceAccountTokenSettings`
+- New struct `McpServerConnectionStatus`
+- New field `FileStores` in struct `DataflowGraphProperties`
+
+
 ## 1.3.0 (2026-11-09)
 ### Features Added
 

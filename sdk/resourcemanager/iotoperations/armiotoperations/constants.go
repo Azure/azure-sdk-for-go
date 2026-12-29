@@ -5,7 +5,7 @@
 package armiotoperations
 
 const (
-	version20261001 string = "2026-10-01"
+	version20261201Preview string = "2026-12-01-preview"
 )
 
 // ActionType - Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.
@@ -20,6 +20,111 @@ const (
 func PossibleActionTypeValues() []ActionType {
 	return []ActionType{
 		ActionTypeInternal,
+	}
+}
+
+// AioApplicationAccessMode - The level of access granted to an application.
+type AioApplicationAccessMode string
+
+const (
+	// AioApplicationAccessModeAll - Access is granted to all resources.
+	AioApplicationAccessModeAll AioApplicationAccessMode = "All"
+)
+
+// PossibleAioApplicationAccessModeValues returns the possible values for the AioApplicationAccessMode const type.
+func PossibleAioApplicationAccessModeValues() []AioApplicationAccessMode {
+	return []AioApplicationAccessMode{
+		AioApplicationAccessModeAll,
+	}
+}
+
+// AioApplicationExposedServiceProtocol - The protocol spoken on an application service port.
+type AioApplicationExposedServiceProtocol string
+
+const (
+	// AioApplicationExposedServiceProtocolGrpc - Uses gRPC.
+	AioApplicationExposedServiceProtocolGrpc AioApplicationExposedServiceProtocol = "Grpc"
+	// AioApplicationExposedServiceProtocolHTTP - Uses HTTP.
+	AioApplicationExposedServiceProtocolHTTP AioApplicationExposedServiceProtocol = "Http"
+	// AioApplicationExposedServiceProtocolHTTPS - HTTP over TLS.
+	AioApplicationExposedServiceProtocolHTTPS AioApplicationExposedServiceProtocol = "Https"
+	// AioApplicationExposedServiceProtocolMrpc - AIO Mrpc.
+	AioApplicationExposedServiceProtocolMrpc AioApplicationExposedServiceProtocol = "Mrpc"
+)
+
+// PossibleAioApplicationExposedServiceProtocolValues returns the possible values for the AioApplicationExposedServiceProtocol const type.
+func PossibleAioApplicationExposedServiceProtocolValues() []AioApplicationExposedServiceProtocol {
+	return []AioApplicationExposedServiceProtocol{
+		AioApplicationExposedServiceProtocolGrpc,
+		AioApplicationExposedServiceProtocolHTTP,
+		AioApplicationExposedServiceProtocolHTTPS,
+		AioApplicationExposedServiceProtocolMrpc,
+	}
+}
+
+// AioApplicationRuntimeConfigurationType - Runtime configuration types.
+type AioApplicationRuntimeConfigurationType string
+
+const (
+	// AioApplicationRuntimeConfigurationTypeImageConfiguration - Image configuration type.
+	AioApplicationRuntimeConfigurationTypeImageConfiguration AioApplicationRuntimeConfigurationType = "ImageConfiguration"
+)
+
+// PossibleAioApplicationRuntimeConfigurationTypeValues returns the possible values for the AioApplicationRuntimeConfigurationType const type.
+func PossibleAioApplicationRuntimeConfigurationTypeValues() []AioApplicationRuntimeConfigurationType {
+	return []AioApplicationRuntimeConfigurationType{
+		AioApplicationRuntimeConfigurationTypeImageConfiguration,
+	}
+}
+
+// AioApplicationSource - The source of an application deployment.
+type AioApplicationSource string
+
+const (
+	// AioApplicationSourceMarketplace - An application deployed from Azure Marketplace.
+	AioApplicationSourceMarketplace AioApplicationSource = "Marketplace"
+	// AioApplicationSourceUserDefined - An application defined by the user.
+	AioApplicationSourceUserDefined AioApplicationSource = "UserDefined"
+)
+
+// PossibleAioApplicationSourceValues returns the possible values for the AioApplicationSource const type.
+func PossibleAioApplicationSourceValues() []AioApplicationSource {
+	return []AioApplicationSource{
+		AioApplicationSourceMarketplace,
+		AioApplicationSourceUserDefined,
+	}
+}
+
+// AioApplicationType - The type of application defined by an application definition.
+type AioApplicationType string
+
+const (
+	// AioApplicationTypeAioApplication - An AIO application.
+	AioApplicationTypeAioApplication AioApplicationType = "AioApplication"
+	// AioApplicationTypeConnector - A connector application.
+	AioApplicationTypeConnector AioApplicationType = "Connector"
+)
+
+// PossibleAioApplicationTypeValues returns the possible values for the AioApplicationType const type.
+func PossibleAioApplicationTypeValues() []AioApplicationType {
+	return []AioApplicationType{
+		AioApplicationTypeAioApplication,
+		AioApplicationTypeConnector,
+	}
+}
+
+// AioConnectorApplicationAllocationPolicy - Allocation policy types.
+type AioConnectorApplicationAllocationPolicy string
+
+const (
+	// AioConnectorApplicationAllocationPolicyBucketized - Bucketized allocation policy.
+	AioConnectorApplicationAllocationPolicyBucketized AioConnectorApplicationAllocationPolicy = "Bucketized"
+)
+
+// PossibleAioConnectorApplicationAllocationPolicyValues returns the possible values for the AioConnectorApplicationAllocationPolicy const type.
+func PossibleAioConnectorApplicationAllocationPolicyValues() []AioConnectorApplicationAllocationPolicy {
+	return []AioConnectorApplicationAllocationPolicy{
+		AioConnectorApplicationAllocationPolicyBucketized,
 	}
 }
 
@@ -885,6 +990,57 @@ func PossibleManagedServiceIdentityTypeValues() []ManagedServiceIdentityType {
 	}
 }
 
+// McpAuthorizationAction - The supported MCP authorization actions.
+type McpAuthorizationAction string
+
+const (
+	// McpAuthorizationActionToolCall - Invoke an MCP tool.
+	McpAuthorizationActionToolCall McpAuthorizationAction = "ToolCall"
+)
+
+// PossibleMcpAuthorizationActionValues returns the possible values for the McpAuthorizationAction const type.
+func PossibleMcpAuthorizationActionValues() []McpAuthorizationAction {
+	return []McpAuthorizationAction{
+		McpAuthorizationActionToolCall,
+	}
+}
+
+// McpAuthorizationPrincipalType - The supported principal selector types.
+type McpAuthorizationPrincipalType string
+
+const (
+	// McpAuthorizationPrincipalTypeIdentities - Match one or more named identities.
+	McpAuthorizationPrincipalTypeIdentities McpAuthorizationPrincipalType = "Identities"
+	// McpAuthorizationPrincipalTypeRole - Match an assigned authorization role.
+	McpAuthorizationPrincipalTypeRole McpAuthorizationPrincipalType = "Role"
+)
+
+// PossibleMcpAuthorizationPrincipalTypeValues returns the possible values for the McpAuthorizationPrincipalType const type.
+func PossibleMcpAuthorizationPrincipalTypeValues() []McpAuthorizationPrincipalType {
+	return []McpAuthorizationPrincipalType{
+		McpAuthorizationPrincipalTypeIdentities,
+		McpAuthorizationPrincipalTypeRole,
+	}
+}
+
+// McpServerConnectionAuthorizationMode - The supported authorization modes for an MCP server connection.
+type McpServerConnectionAuthorizationMode string
+
+const (
+	// McpServerConnectionAuthorizationModeDisabled - Authorization policy evaluation is disabled.
+	McpServerConnectionAuthorizationModeDisabled McpServerConnectionAuthorizationMode = "Disabled"
+	// McpServerConnectionAuthorizationModePolicyBased - Authorization is evaluated using a referenced policy.
+	McpServerConnectionAuthorizationModePolicyBased McpServerConnectionAuthorizationMode = "PolicyBased"
+)
+
+// PossibleMcpServerConnectionAuthorizationModeValues returns the possible values for the McpServerConnectionAuthorizationMode const type.
+func PossibleMcpServerConnectionAuthorizationModeValues() []McpServerConnectionAuthorizationMode {
+	return []McpServerConnectionAuthorizationMode{
+		McpServerConnectionAuthorizationModeDisabled,
+		McpServerConnectionAuthorizationModePolicyBased,
+	}
+}
+
 // MqttAuthMethod - DataflowEndpoint Mqtt Authentication Method properties
 type MqttAuthMethod string
 
@@ -1162,6 +1318,42 @@ func PossibleResourceHealthStateValues() []ResourceHealthState {
 		ResourceHealthStateDegraded,
 		ResourceHealthStateUnavailable,
 		ResourceHealthStateUnknown,
+	}
+}
+
+// ResourceProvisioningState - The provisioning state of a resource type.
+type ResourceProvisioningState string
+
+const (
+	// ResourceProvisioningStateCanceled - Resource creation was canceled.
+	ResourceProvisioningStateCanceled ResourceProvisioningState = "Canceled"
+	// ResourceProvisioningStateFailed - Resource creation failed.
+	ResourceProvisioningStateFailed ResourceProvisioningState = "Failed"
+	// ResourceProvisioningStateSucceeded - Resource has been created.
+	ResourceProvisioningStateSucceeded ResourceProvisioningState = "Succeeded"
+)
+
+// PossibleResourceProvisioningStateValues returns the possible values for the ResourceProvisioningState const type.
+func PossibleResourceProvisioningStateValues() []ResourceProvisioningState {
+	return []ResourceProvisioningState{
+		ResourceProvisioningStateCanceled,
+		ResourceProvisioningStateFailed,
+		ResourceProvisioningStateSucceeded,
+	}
+}
+
+// ServiceAccountTokenMethod - Service Account Token Method
+type ServiceAccountTokenMethod string
+
+const (
+	// ServiceAccountTokenMethodServiceAccountToken - ServiceAccountToken Option
+	ServiceAccountTokenMethodServiceAccountToken ServiceAccountTokenMethod = "ServiceAccountToken"
+)
+
+// PossibleServiceAccountTokenMethodValues returns the possible values for the ServiceAccountTokenMethod const type.
+func PossibleServiceAccountTokenMethodValues() []ServiceAccountTokenMethod {
+	return []ServiceAccountTokenMethod{
+		ServiceAccountTokenMethodServiceAccountToken,
 	}
 }
 

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/Broker_CreateOrUpdate_Complex.json
+// Generated from example definition: 2026-12-01-preview/Broker_CreateOrUpdate_Complex.json
 func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateComplex() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -80,6 +80,15 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateComplex() {
 	// 				CPU: to.Ptr(armiotoperations.OperationalModeEnabled),
 	// 			},
 	// 			MemoryProfile: to.Ptr(armiotoperations.BrokerMemoryProfileMedium),
+	// 			Status: &armiotoperations.BrokerStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Broker experiencing backpressure. Client id with maximum queue size: client-123 (1200 messages)."),
+	// 					ReasonCode: to.Ptr("BrokerRateLimited"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -101,7 +110,7 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateComplex() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Broker_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Broker_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -196,6 +205,11 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdate() {
 						Requests: map[string]*string{
 							"key2909": to.Ptr("txocprnyrsgvhfrg"),
 						},
+						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+							{
+								Name: to.Ptr("ephemeral-claim"),
+							},
+						},
 					},
 					Selector: &armiotoperations.VolumeClaimSpecSelector{
 						MatchExpressions: []*armiotoperations.VolumeClaimSpecSelectorMatchExpressions{
@@ -237,6 +251,11 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdate() {
 						Requests: map[string]*string{
 							"key2909": to.Ptr("txocprnyrsgvhfrg"),
 						},
+						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+							{
+								Name: to.Ptr("persistent-claim"),
+							},
+						},
 					},
 					Selector: &armiotoperations.VolumeClaimSpecSelector{
 						MatchExpressions: []*armiotoperations.VolumeClaimSpecSelectorMatchExpressions{
@@ -259,6 +278,67 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdate() {
 			},
 			MemoryProfile:                            to.Ptr(armiotoperations.BrokerMemoryProfileTiny),
 			HighPriorityMessagesBackpressureHandling: to.Ptr(armiotoperations.HighPriorityMessagesBackpressureHandlingAccept),
+			Persistence: &armiotoperations.BrokerPersistence{
+				MaxSize: to.Ptr("1G"),
+				PersistentVolumeClaimSpec: &armiotoperations.VolumeClaimSpec{
+					AccessModes: []*string{
+						to.Ptr("ReadWriteOncePod"),
+					},
+					StorageClassName: to.Ptr("local-path"),
+					Resources: &armiotoperations.VolumeClaimResourceRequirements{
+						Requests: map[string]*string{
+							"storage": to.Ptr("1Gi"),
+						},
+						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+							{
+								Name: to.Ptr("persistence-claim"),
+							},
+						},
+					},
+				},
+				Retain: &armiotoperations.BrokerRetainMessagesCustomPolicy{
+					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+					RetainSettings: &armiotoperations.BrokerRetainMessagesSettings{
+						Topics: []*string{
+							to.Ptr("telemetry/#"),
+							to.Ptr("alerts/+/critical"),
+						},
+						Dynamic: &armiotoperations.BrokerRetainMessagesDynamic{
+							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+						},
+					},
+				},
+				StateStore: &armiotoperations.BrokerStateStoreCustomPolicy{
+					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+					StateStoreSettings: &armiotoperations.BrokerStateStorePolicySettings{
+						StateStoreResources: []*armiotoperations.BrokerStateStorePolicyResources{
+							{
+								KeyType: to.Ptr(armiotoperations.BrokerStateStoreKeyTypePattern),
+								Keys: []*string{
+									to.Ptr("session/*"),
+								},
+							},
+						},
+						Dynamic: &armiotoperations.BrokerStateStoreDynamic{
+							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+						},
+					},
+				},
+				SubscriberQueue: &armiotoperations.BrokerSubscriberQueueCustomPolicy{
+					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+					SubscriberQueueSettings: &armiotoperations.BrokerSubscriberQueueCustomPolicySettings{
+						SubscriberClientIDs: []*string{
+							to.Ptr("telemetry-*"),
+						},
+						Dynamic: &armiotoperations.BrokerSubscriberQueueDynamic{
+							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+						},
+					},
+				},
+				Encryption: &armiotoperations.BrokerPersistenceEncryption{
+					Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+				},
+			},
 		},
 		ExtendedLocation: &armiotoperations.ExtendedLocation{
 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
@@ -360,6 +440,11 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdate() {
 	// 						Requests: map[string]*string{
 	// 							"key2909": to.Ptr("txocprnyrsgvhfrg"),
 	// 						},
+	// 						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+	// 							{
+	// 								Name: to.Ptr("ephemeral-claim"),
+	// 							},
+	// 						},
 	// 					},
 	// 					Selector: &armiotoperations.VolumeClaimSpecSelector{
 	// 						MatchExpressions: []*armiotoperations.VolumeClaimSpecSelectorMatchExpressions{
@@ -401,6 +486,11 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdate() {
 	// 						Requests: map[string]*string{
 	// 							"key2909": to.Ptr("txocprnyrsgvhfrg"),
 	// 						},
+	// 						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+	// 							{
+	// 								Name: to.Ptr("persistent-claim"),
+	// 							},
+	// 						},
 	// 					},
 	// 					Selector: &armiotoperations.VolumeClaimSpecSelector{
 	// 						MatchExpressions: []*armiotoperations.VolumeClaimSpecSelectorMatchExpressions{
@@ -422,8 +512,78 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdate() {
 	// 				CPU: to.Ptr(armiotoperations.OperationalModeEnabled),
 	// 			},
 	// 			MemoryProfile: to.Ptr(armiotoperations.BrokerMemoryProfileTiny),
-	// 			HighPriorityMessagesBackpressureHandling: to.Ptr(armiotoperations.HighPriorityMessagesBackpressureHandlingAccept),
+	// 			Status: &armiotoperations.BrokerStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Broker experiencing backpressure. Client id with maximum queue size: client-123 (1200 messages)."),
+	// 					ReasonCode: to.Ptr("BrokerRateLimited"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
+	// 			HighPriorityMessagesBackpressureHandling: to.Ptr(armiotoperations.HighPriorityMessagesBackpressureHandlingAccept),
+	// 			Persistence: &armiotoperations.BrokerPersistence{
+	// 				MaxSize: to.Ptr("1G"),
+	// 				PersistentVolumeClaimSpec: &armiotoperations.VolumeClaimSpec{
+	// 					AccessModes: []*string{
+	// 						to.Ptr("ReadWriteOncePod"),
+	// 					},
+	// 					StorageClassName: to.Ptr("local-path"),
+	// 					Resources: &armiotoperations.VolumeClaimResourceRequirements{
+	// 						Requests: map[string]*string{
+	// 							"storage": to.Ptr("1Gi"),
+	// 						},
+	// 						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+	// 							{
+	// 								Name: to.Ptr("persistence-claim"),
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 				Retain: &armiotoperations.BrokerRetainMessagesCustomPolicy{
+	// 					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+	// 					RetainSettings: &armiotoperations.BrokerRetainMessagesSettings{
+	// 						Topics: []*string{
+	// 							to.Ptr("telemetry/#"),
+	// 							to.Ptr("alerts/+/critical"),
+	// 						},
+	// 						Dynamic: &armiotoperations.BrokerRetainMessagesDynamic{
+	// 							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 						},
+	// 					},
+	// 				},
+	// 				StateStore: &armiotoperations.BrokerStateStoreCustomPolicy{
+	// 					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+	// 					StateStoreSettings: &armiotoperations.BrokerStateStorePolicySettings{
+	// 						StateStoreResources: []*armiotoperations.BrokerStateStorePolicyResources{
+	// 							{
+	// 								KeyType: to.Ptr(armiotoperations.BrokerStateStoreKeyTypePattern),
+	// 								Keys: []*string{
+	// 									to.Ptr("session/*"),
+	// 								},
+	// 							},
+	// 						},
+	// 						Dynamic: &armiotoperations.BrokerStateStoreDynamic{
+	// 							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 						},
+	// 					},
+	// 				},
+	// 				SubscriberQueue: &armiotoperations.BrokerSubscriberQueueCustomPolicy{
+	// 					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+	// 					SubscriberQueueSettings: &armiotoperations.BrokerSubscriberQueueCustomPolicySettings{
+	// 						SubscriberClientIDs: []*string{
+	// 							to.Ptr("telemetry-*"),
+	// 						},
+	// 						Dynamic: &armiotoperations.BrokerSubscriberQueueDynamic{
+	// 							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 						},
+	// 					},
+	// 				},
+	// 				Encryption: &armiotoperations.BrokerPersistenceEncryption{
+	// 					Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 				},
+	// 			},
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
 	// 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
@@ -444,7 +604,7 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Broker_CreateOrUpdate_Minimal.json
+// Generated from example definition: 2026-12-01-preview/Broker_CreateOrUpdate_Minimal.json
 func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateMinimal() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -621,6 +781,15 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateMinimal() {
 	// 				CPU: to.Ptr(armiotoperations.OperationalModeEnabled),
 	// 			},
 	// 			MemoryProfile: to.Ptr(armiotoperations.BrokerMemoryProfileTiny),
+	// 			Status: &armiotoperations.BrokerStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Broker experiencing backpressure. Client id with maximum queue size: client-123 (1200 messages)."),
+	// 					ReasonCode: to.Ptr("BrokerRateLimited"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -642,7 +811,7 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateMinimal() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Broker_CreateOrUpdate_Simple.json
+// Generated from example definition: 2026-12-01-preview/Broker_CreateOrUpdate_Simple.json
 func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateSimple() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -833,6 +1002,15 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateSimple() {
 	// 				CPU: to.Ptr(armiotoperations.OperationalModeEnabled),
 	// 			},
 	// 			MemoryProfile: to.Ptr(armiotoperations.BrokerMemoryProfileTiny),
+	// 			Status: &armiotoperations.BrokerStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Broker experiencing backpressure. Client id with maximum queue size: client-123 (1200 messages)."),
+	// 					ReasonCode: to.Ptr("BrokerRateLimited"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -854,7 +1032,7 @@ func ExampleBrokerClient_BeginCreateOrUpdate_brokerCreateOrUpdateSimple() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Broker_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Broker_Delete_MaximumSet_Gen.json
 func ExampleBrokerClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -875,7 +1053,7 @@ func ExampleBrokerClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/Broker_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Broker_Get_MaximumSet_Gen.json
 func ExampleBrokerClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -978,6 +1156,11 @@ func ExampleBrokerClient_Get() {
 	// 						Requests: map[string]*string{
 	// 							"key2909": to.Ptr("txocprnyrsgvhfrg"),
 	// 						},
+	// 						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+	// 							{
+	// 								Name: to.Ptr("ephemeral-claim"),
+	// 							},
+	// 						},
 	// 					},
 	// 					Selector: &armiotoperations.VolumeClaimSpecSelector{
 	// 						MatchExpressions: []*armiotoperations.VolumeClaimSpecSelectorMatchExpressions{
@@ -1019,6 +1202,11 @@ func ExampleBrokerClient_Get() {
 	// 						Requests: map[string]*string{
 	// 							"key2909": to.Ptr("txocprnyrsgvhfrg"),
 	// 						},
+	// 						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+	// 							{
+	// 								Name: to.Ptr("persistent-claim"),
+	// 							},
+	// 						},
 	// 					},
 	// 					Selector: &armiotoperations.VolumeClaimSpecSelector{
 	// 						MatchExpressions: []*armiotoperations.VolumeClaimSpecSelectorMatchExpressions{
@@ -1040,8 +1228,78 @@ func ExampleBrokerClient_Get() {
 	// 				CPU: to.Ptr(armiotoperations.OperationalModeEnabled),
 	// 			},
 	// 			MemoryProfile: to.Ptr(armiotoperations.BrokerMemoryProfileTiny),
-	// 			HighPriorityMessagesBackpressureHandling: to.Ptr(armiotoperations.HighPriorityMessagesBackpressureHandlingAccept),
+	// 			Status: &armiotoperations.BrokerStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Broker experiencing backpressure. Client id with maximum queue size: client-123 (1200 messages)."),
+	// 					ReasonCode: to.Ptr("BrokerRateLimited"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
+	// 			HighPriorityMessagesBackpressureHandling: to.Ptr(armiotoperations.HighPriorityMessagesBackpressureHandlingAccept),
+	// 			Persistence: &armiotoperations.BrokerPersistence{
+	// 				MaxSize: to.Ptr("1G"),
+	// 				PersistentVolumeClaimSpec: &armiotoperations.VolumeClaimSpec{
+	// 					AccessModes: []*string{
+	// 						to.Ptr("ReadWriteOncePod"),
+	// 					},
+	// 					StorageClassName: to.Ptr("local-path"),
+	// 					Resources: &armiotoperations.VolumeClaimResourceRequirements{
+	// 						Requests: map[string]*string{
+	// 							"storage": to.Ptr("1Gi"),
+	// 						},
+	// 						Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+	// 							{
+	// 								Name: to.Ptr("persistence-claim"),
+	// 							},
+	// 						},
+	// 					},
+	// 				},
+	// 				Retain: &armiotoperations.BrokerRetainMessagesCustomPolicy{
+	// 					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+	// 					RetainSettings: &armiotoperations.BrokerRetainMessagesSettings{
+	// 						Topics: []*string{
+	// 							to.Ptr("telemetry/#"),
+	// 							to.Ptr("alerts/+/critical"),
+	// 						},
+	// 						Dynamic: &armiotoperations.BrokerRetainMessagesDynamic{
+	// 							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 						},
+	// 					},
+	// 				},
+	// 				StateStore: &armiotoperations.BrokerStateStoreCustomPolicy{
+	// 					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+	// 					StateStoreSettings: &armiotoperations.BrokerStateStorePolicySettings{
+	// 						StateStoreResources: []*armiotoperations.BrokerStateStorePolicyResources{
+	// 							{
+	// 								KeyType: to.Ptr(armiotoperations.BrokerStateStoreKeyTypePattern),
+	// 								Keys: []*string{
+	// 									to.Ptr("session/*"),
+	// 								},
+	// 							},
+	// 						},
+	// 						Dynamic: &armiotoperations.BrokerStateStoreDynamic{
+	// 							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 						},
+	// 					},
+	// 				},
+	// 				SubscriberQueue: &armiotoperations.BrokerSubscriberQueueCustomPolicy{
+	// 					Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+	// 					SubscriberQueueSettings: &armiotoperations.BrokerSubscriberQueueCustomPolicySettings{
+	// 						SubscriberClientIDs: []*string{
+	// 							to.Ptr("telemetry-*"),
+	// 						},
+	// 						Dynamic: &armiotoperations.BrokerSubscriberQueueDynamic{
+	// 							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 						},
+	// 					},
+	// 				},
+	// 				Encryption: &armiotoperations.BrokerPersistenceEncryption{
+	// 					Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 				},
+	// 			},
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
 	// 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
@@ -1062,7 +1320,7 @@ func ExampleBrokerClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Broker_ListByResourceGroup_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Broker_ListByResourceGroup_MaximumSet_Gen.json
 func ExampleBrokerClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1171,6 +1429,11 @@ func ExampleBrokerClient_NewListByResourceGroupPager() {
 		// 								Requests: map[string]*string{
 		// 									"key2909": to.Ptr("txocprnyrsgvhfrg"),
 		// 								},
+		// 								Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+		// 									{
+		// 										Name: to.Ptr("ephemeral-claim"),
+		// 									},
+		// 								},
 		// 							},
 		// 							Selector: &armiotoperations.VolumeClaimSpecSelector{
 		// 								MatchExpressions: []*armiotoperations.VolumeClaimSpecSelectorMatchExpressions{
@@ -1212,6 +1475,11 @@ func ExampleBrokerClient_NewListByResourceGroupPager() {
 		// 								Requests: map[string]*string{
 		// 									"key2909": to.Ptr("txocprnyrsgvhfrg"),
 		// 								},
+		// 								Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+		// 									{
+		// 										Name: to.Ptr("persistent-claim"),
+		// 									},
+		// 								},
 		// 							},
 		// 							Selector: &armiotoperations.VolumeClaimSpecSelector{
 		// 								MatchExpressions: []*armiotoperations.VolumeClaimSpecSelectorMatchExpressions{
@@ -1233,8 +1501,78 @@ func ExampleBrokerClient_NewListByResourceGroupPager() {
 		// 						CPU: to.Ptr(armiotoperations.OperationalModeEnabled),
 		// 					},
 		// 					MemoryProfile: to.Ptr(armiotoperations.BrokerMemoryProfileTiny),
-		// 					HighPriorityMessagesBackpressureHandling: to.Ptr(armiotoperations.HighPriorityMessagesBackpressureHandlingAccept),
+		// 					Status: &armiotoperations.BrokerStatus{
+		// 						HealthState: &armiotoperations.ResourceHealthStatus{
+		// 							Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+		// 							LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+		// 							LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+		// 							Message: to.Ptr("Broker experiencing backpressure. Client id with maximum queue size: client-123 (1200 messages)."),
+		// 							ReasonCode: to.Ptr("BrokerRateLimited"),
+		// 						},
+		// 					},
 		// 					ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
+		// 					HighPriorityMessagesBackpressureHandling: to.Ptr(armiotoperations.HighPriorityMessagesBackpressureHandlingAccept),
+		// 					Persistence: &armiotoperations.BrokerPersistence{
+		// 						MaxSize: to.Ptr("1G"),
+		// 						PersistentVolumeClaimSpec: &armiotoperations.VolumeClaimSpec{
+		// 							AccessModes: []*string{
+		// 								to.Ptr("ReadWriteOncePod"),
+		// 							},
+		// 							StorageClassName: to.Ptr("local-path"),
+		// 							Resources: &armiotoperations.VolumeClaimResourceRequirements{
+		// 								Requests: map[string]*string{
+		// 									"storage": to.Ptr("1Gi"),
+		// 								},
+		// 								Claims: []*armiotoperations.VolumeClaimResourceRequirementsClaims{
+		// 									{
+		// 										Name: to.Ptr("persistence-claim"),
+		// 									},
+		// 								},
+		// 							},
+		// 						},
+		// 						Retain: &armiotoperations.BrokerRetainMessagesCustomPolicy{
+		// 							Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+		// 							RetainSettings: &armiotoperations.BrokerRetainMessagesSettings{
+		// 								Topics: []*string{
+		// 									to.Ptr("telemetry/#"),
+		// 									to.Ptr("alerts/+/critical"),
+		// 								},
+		// 								Dynamic: &armiotoperations.BrokerRetainMessagesDynamic{
+		// 									Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+		// 								},
+		// 							},
+		// 						},
+		// 						StateStore: &armiotoperations.BrokerStateStoreCustomPolicy{
+		// 							Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+		// 							StateStoreSettings: &armiotoperations.BrokerStateStorePolicySettings{
+		// 								StateStoreResources: []*armiotoperations.BrokerStateStorePolicyResources{
+		// 									{
+		// 										KeyType: to.Ptr(armiotoperations.BrokerStateStoreKeyTypePattern),
+		// 										Keys: []*string{
+		// 											to.Ptr("session/*"),
+		// 										},
+		// 									},
+		// 								},
+		// 								Dynamic: &armiotoperations.BrokerStateStoreDynamic{
+		// 									Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+		// 								},
+		// 							},
+		// 						},
+		// 						SubscriberQueue: &armiotoperations.BrokerSubscriberQueueCustomPolicy{
+		// 							Mode: to.Ptr(armiotoperations.BrokerPersistencePolicyModeCustom),
+		// 							SubscriberQueueSettings: &armiotoperations.BrokerSubscriberQueueCustomPolicySettings{
+		// 								SubscriberClientIDs: []*string{
+		// 									to.Ptr("telemetry-*"),
+		// 								},
+		// 								Dynamic: &armiotoperations.BrokerSubscriberQueueDynamic{
+		// 									Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+		// 								},
+		// 							},
+		// 						},
+		// 						Encryption: &armiotoperations.BrokerPersistenceEncryption{
+		// 							Mode: to.Ptr(armiotoperations.OperationalModeEnabled),
+		// 						},
+		// 					},
 		// 				},
 		// 				ExtendedLocation: &armiotoperations.ExtendedLocation{
 		// 					Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),

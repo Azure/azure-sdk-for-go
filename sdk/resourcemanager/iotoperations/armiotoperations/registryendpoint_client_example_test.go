@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/RegistryEndpoint_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/RegistryEndpoint_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleRegistryEndpointClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -26,9 +26,13 @@ func ExampleRegistryEndpointClient_BeginCreateOrUpdate() {
 	poller, err := clientFactory.NewRegistryEndpointClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "resource-123", "resource-123", armiotoperations.RegistryEndpointResource{
 		Properties: &armiotoperations.RegistryEndpointProperties{
 			Host: to.Ptr("contoso.azurecr.io"),
-			Authentication: &armiotoperations.RegistryEndpointAnonymousAuthentication{
-				Method:            to.Ptr(armiotoperations.RegistryEndpointAuthenticationMethodAnonymous),
-				AnonymousSettings: &armiotoperations.RegistryEndpointAnonymousSettings{},
+			Authentication: &armiotoperations.RegistryEndpointUserAssignedIdentityAuthentication{
+				Method: to.Ptr(armiotoperations.RegistryEndpointAuthenticationMethodUserAssignedManagedIdentity),
+				UserAssignedManagedIdentitySettings: &armiotoperations.RegistryEndpointUserAssignedManagedIdentitySettings{
+					ClientID: to.Ptr("fb90f267-8872-431a-a76a-a1cec5d3c4d2"),
+					Scope:    to.Ptr("https://management.azure.com/.default"),
+					TenantID: to.Ptr("ed060aa2-71ff-4d3f-99c4-a9138356fdec"),
+				},
 			},
 			CodeSigningCas: []armiotoperations.RegistryEndpointTrustedSigningKeyClassification{
 				&armiotoperations.RegistryEndpointTrustedSigningKeySecret{
@@ -60,9 +64,12 @@ func ExampleRegistryEndpointClient_BeginCreateOrUpdate() {
 	// 	RegistryEndpointResource: armiotoperations.RegistryEndpointResource{
 	// 		Properties: &armiotoperations.RegistryEndpointProperties{
 	// 			Host: to.Ptr("contoso.azurecr.io"),
-	// 			Authentication: &armiotoperations.RegistryEndpointAnonymousAuthentication{
-	// 				Method: to.Ptr(armiotoperations.RegistryEndpointAuthenticationMethodAnonymous),
-	// 				AnonymousSettings: &armiotoperations.RegistryEndpointAnonymousSettings{
+	// 			Authentication: &armiotoperations.RegistryEndpointUserAssignedIdentityAuthentication{
+	// 				Method: to.Ptr(armiotoperations.RegistryEndpointAuthenticationMethodUserAssignedManagedIdentity),
+	// 				UserAssignedManagedIdentitySettings: &armiotoperations.RegistryEndpointUserAssignedManagedIdentitySettings{
+	// 					ClientID: to.Ptr("fb90f267-8872-431a-a76a-a1cec5d3c4d2"),
+	// 					Scope: to.Ptr("https://management.azure.com/.default"),
+	// 					TenantID: to.Ptr("ed060aa2-71ff-4d3f-99c4-a9138356fdec"),
 	// 				},
 	// 			},
 	// 			CodeSigningCas: []armiotoperations.RegistryEndpointTrustedSigningKeyClassification{
@@ -96,7 +103,7 @@ func ExampleRegistryEndpointClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/RegistryEndpoint_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/RegistryEndpoint_Delete_MaximumSet_Gen.json
 func ExampleRegistryEndpointClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -117,7 +124,7 @@ func ExampleRegistryEndpointClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/RegistryEndpoint_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/RegistryEndpoint_Get_MaximumSet_Gen.json
 func ExampleRegistryEndpointClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -139,12 +146,25 @@ func ExampleRegistryEndpointClient_Get() {
 	// 	RegistryEndpointResource: armiotoperations.RegistryEndpointResource{
 	// 		Properties: &armiotoperations.RegistryEndpointProperties{
 	// 			Host: to.Ptr("contoso.azurecr.io"),
-	// 			Authentication: &armiotoperations.RegistryEndpointAnonymousAuthentication{
-	// 				Method: to.Ptr(armiotoperations.RegistryEndpointAuthenticationMethodAnonymous),
-	// 				AnonymousSettings: &armiotoperations.RegistryEndpointAnonymousSettings{
+	// 			Authentication: &armiotoperations.RegistryEndpointUserAssignedIdentityAuthentication{
+	// 				Method: to.Ptr(armiotoperations.RegistryEndpointAuthenticationMethodUserAssignedManagedIdentity),
+	// 				UserAssignedManagedIdentitySettings: &armiotoperations.RegistryEndpointUserAssignedManagedIdentitySettings{
+	// 					ClientID: to.Ptr("fb90f267-8872-431a-a76a-a1cec5d3c4d2"),
+	// 					Scope: to.Ptr("https://management.azure.com/.default"),
+	// 					TenantID: to.Ptr("ed060aa2-71ff-4d3f-99c4-a9138356fdec"),
 	// 				},
 	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
+	// 			CodeSigningCas: []armiotoperations.RegistryEndpointTrustedSigningKeyClassification{
+	// 				&armiotoperations.RegistryEndpointTrustedSigningKeySecret{
+	// 					Type: to.Ptr(armiotoperations.RegistryEndpointTrustedSigningKeyTypeSecret),
+	// 					SecretRef: to.Ptr("my-secret"),
+	// 				},
+	// 				&armiotoperations.RegistryEndpointTrustedSigningKeyConfigMap{
+	// 					Type: to.Ptr(armiotoperations.RegistryEndpointTrustedSigningKeyTypeConfigMap),
+	// 					ConfigMapRef: to.Ptr("my-configmap"),
+	// 				},
+	// 			},
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
 	// 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
@@ -165,7 +185,7 @@ func ExampleRegistryEndpointClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/RegistryEndpoint_ListByInstanceResource_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/RegistryEndpoint_ListByInstanceResource_MaximumSet_Gen.json
 func ExampleRegistryEndpointClient_NewListByInstanceResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -193,12 +213,25 @@ func ExampleRegistryEndpointClient_NewListByInstanceResourcePager() {
 		// 			{
 		// 				Properties: &armiotoperations.RegistryEndpointProperties{
 		// 					Host: to.Ptr("contoso.azurecr.io"),
-		// 					Authentication: &armiotoperations.RegistryEndpointAnonymousAuthentication{
-		// 						Method: to.Ptr(armiotoperations.RegistryEndpointAuthenticationMethodAnonymous),
-		// 						AnonymousSettings: &armiotoperations.RegistryEndpointAnonymousSettings{
+		// 					Authentication: &armiotoperations.RegistryEndpointUserAssignedIdentityAuthentication{
+		// 						Method: to.Ptr(armiotoperations.RegistryEndpointAuthenticationMethodUserAssignedManagedIdentity),
+		// 						UserAssignedManagedIdentitySettings: &armiotoperations.RegistryEndpointUserAssignedManagedIdentitySettings{
+		// 							ClientID: to.Ptr("fb90f267-8872-431a-a76a-a1cec5d3c4d2"),
+		// 							Scope: to.Ptr("https://management.azure.com/.default"),
+		// 							TenantID: to.Ptr("ed060aa2-71ff-4d3f-99c4-a9138356fdec"),
 		// 						},
 		// 					},
 		// 					ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
+		// 					CodeSigningCas: []armiotoperations.RegistryEndpointTrustedSigningKeyClassification{
+		// 						&armiotoperations.RegistryEndpointTrustedSigningKeySecret{
+		// 							Type: to.Ptr(armiotoperations.RegistryEndpointTrustedSigningKeyTypeSecret),
+		// 							SecretRef: to.Ptr("my-secret"),
+		// 						},
+		// 						&armiotoperations.RegistryEndpointTrustedSigningKeyConfigMap{
+		// 							Type: to.Ptr(armiotoperations.RegistryEndpointTrustedSigningKeyTypeConfigMap),
+		// 							ConfigMapRef: to.Ptr("my-configmap"),
+		// 						},
+		// 					},
 		// 				},
 		// 				ExtendedLocation: &armiotoperations.ExtendedLocation{
 		// 					Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),

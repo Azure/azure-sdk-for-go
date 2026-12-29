@@ -4,6 +4,42 @@
 
 package armiotoperations
 
+// AioApplicationMqttBrokerAccessClassification provides polymorphic access to related types.
+// Call the interface's GetAioApplicationMqttBrokerAccess() method to access the common type.
+// Use a type switch to determine the concrete type.  The possible types are:
+// - *AioApplicationMqttBrokerAccess, *AioApplicationMqttBrokerAllAccess
+type AioApplicationMqttBrokerAccessClassification interface {
+	// GetAioApplicationMqttBrokerAccess returns the AioApplicationMqttBrokerAccess content of the underlying type.
+	GetAioApplicationMqttBrokerAccess() *AioApplicationMqttBrokerAccess
+}
+
+// AioApplicationRuntimeConfigurationClassification provides polymorphic access to related types.
+// Call the interface's GetAioApplicationRuntimeConfiguration() method to access the common type.
+// Use a type switch to determine the concrete type.  The possible types are:
+// - *AioApplicationImageConfiguration, *AioApplicationRuntimeConfiguration
+type AioApplicationRuntimeConfigurationClassification interface {
+	// GetAioApplicationRuntimeConfiguration returns the AioApplicationRuntimeConfiguration content of the underlying type.
+	GetAioApplicationRuntimeConfiguration() *AioApplicationRuntimeConfiguration
+}
+
+// AioApplicationStateStoreAccessClassification provides polymorphic access to related types.
+// Call the interface's GetAioApplicationStateStoreAccess() method to access the common type.
+// Use a type switch to determine the concrete type.  The possible types are:
+// - *AioApplicationStateStoreAccess, *AioApplicationStateStoreAllAccess
+type AioApplicationStateStoreAccessClassification interface {
+	// GetAioApplicationStateStoreAccess returns the AioApplicationStateStoreAccess content of the underlying type.
+	GetAioApplicationStateStoreAccess() *AioApplicationStateStoreAccess
+}
+
+// AioConnectorApplicationAllocationClassification provides polymorphic access to related types.
+// Call the interface's GetAioConnectorApplicationAllocation() method to access the common type.
+// Use a type switch to determine the concrete type.  The possible types are:
+// - *AioConnectorApplicationAllocation, *AioConnectorApplicationBucketizedAllocation
+type AioConnectorApplicationAllocationClassification interface {
+	// GetAioConnectorApplicationAllocation returns the AioConnectorApplicationAllocation content of the underlying type.
+	GetAioConnectorApplicationAllocation() *AioConnectorApplicationAllocation
+}
+
 // AkriConnectorTemplateAllocationClassification provides polymorphic access to related types.
 // Call the interface's GetAkriConnectorTemplateAllocation() method to access the common type.
 // Use a type switch to determine the concrete type.  The possible types are:
@@ -122,6 +158,24 @@ type DataflowGraphNodeClassification interface {
 type DataflowOpenTelemetryAuthenticationClassification interface {
 	// GetDataflowOpenTelemetryAuthentication returns the DataflowOpenTelemetryAuthentication content of the underlying type.
 	GetDataflowOpenTelemetryAuthentication() *DataflowOpenTelemetryAuthentication
+}
+
+// McpAuthorizationPrincipalClassification provides polymorphic access to related types.
+// Call the interface's GetMcpAuthorizationPrincipal() method to access the common type.
+// Use a type switch to determine the concrete type.  The possible types are:
+// - *McpAuthorizationIdentitiesPrincipal, *McpAuthorizationPrincipal, *McpAuthorizationRolePrincipal
+type McpAuthorizationPrincipalClassification interface {
+	// GetMcpAuthorizationPrincipal returns the McpAuthorizationPrincipal content of the underlying type.
+	GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal
+}
+
+// McpServerConnectionAuthorizationClassification provides polymorphic access to related types.
+// Call the interface's GetMcpServerConnectionAuthorization() method to access the common type.
+// Use a type switch to determine the concrete type.  The possible types are:
+// - *McpServerConnectionAuthorization, *McpServerConnectionDisabledAuthorization, *McpServerConnectionPolicyBasedAuthorization
+type McpServerConnectionAuthorizationClassification interface {
+	// GetMcpServerConnectionAuthorization returns the McpServerConnectionAuthorization content of the underlying type.
+	GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization
 }
 
 // RegistryEndpointAuthenticationClassification provides polymorphic access to related types.

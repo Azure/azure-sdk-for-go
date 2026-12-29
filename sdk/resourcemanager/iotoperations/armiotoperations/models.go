@@ -18,6 +18,543 @@ type AdvancedSettings struct {
 	InternalCerts *CertManagerCertOptions
 }
 
+// AioApplicationConfigurationDiagnostics - Diagnostics settings for an application.
+type AioApplicationConfigurationDiagnostics struct {
+	// REQUIRED; The log settings for the application.
+	Logs *AkriConnectorsDiagnosticsLogs
+}
+
+// AioApplicationConfigurationProperties - Operator-authored configuration for an edge application.
+type AioApplicationConfigurationProperties struct {
+	// REQUIRED; The runtime configuration for the application.
+	RuntimeConfiguration AioApplicationRuntimeConfigurationClassification
+
+	// Access to customer-defined MQTT topics and State Store keys.
+	AioIntegration *AioApplicationIntegration
+
+	// Application-defined configuration supplied to every application instance.
+	Configuration map[string]any
+
+	// Diagnostics settings for the application.
+	Diagnostics *AioApplicationConfigurationDiagnostics
+
+	// The network services that expose the application inside the cluster. The
+	// operator creates a Kubernetes service for each entry.
+	Services []*AioApplicationExposedService
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+}
+
+// AioApplicationConfigurationResource - AioApplicationConfiguration resource.
+type AioApplicationConfigurationResource struct {
+	// Edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *AioApplicationConfigurationProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// AioApplicationConfigurationResourceListResult - The response of a AioApplicationConfigurationResource list operation.
+type AioApplicationConfigurationResourceListResult struct {
+	// REQUIRED; The AioApplicationConfigurationResource items on this page
+	Value []*AioApplicationConfigurationResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// AioApplicationConfigurationResources - Compute resources for the application container.
+type AioApplicationConfigurationResources struct {
+	// The maximum compute resources the application container may use.
+	Limits *AioApplicationResourceQuantities
+}
+
+// AioApplicationConfigurationV1Resource - AioApplicationConfiguration resource.
+type AioApplicationConfigurationV1Resource struct {
+	// Edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *AioApplicationConfigurationProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// AioApplicationConfigurationV1ResourceListResult - The response of a AioApplicationConfigurationV1Resource list operation.
+type AioApplicationConfigurationV1ResourceListResult struct {
+	// REQUIRED; The AioApplicationConfigurationV1Resource items on this page
+	Value []*AioApplicationConfigurationV1Resource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// AioApplicationDefinitionImage - Image settings for the application.
+type AioApplicationDefinitionImage struct {
+	// REQUIRED; The image name without any registry reference, tag, or digest.
+	ImageName *string
+
+	// The registry settings for the image. You can omit this field if using the default docker hub repository or using a local
+	// image.
+	RegistrySettings AkriConnectorsRegistrySettingsClassification
+
+	// Optional image tag or digest. If not specified, the default tag is `latest`.
+	TagDigestSettings AkriConnectorsTagDigestSettingsClassification
+}
+
+// AioApplicationDefinitionMetadata - AIO version metadata for the application image.
+type AioApplicationDefinitionMetadata struct {
+	// The maximum version of AIO required for the connector.
+	AioMaxVersion *string
+
+	// The minimum version of AIO required for the connector.
+	AioMinVersion *string
+}
+
+// AioApplicationDefinitionProperties - Defines an application image and the constraints under which it runs.
+type AioApplicationDefinitionProperties struct {
+	// REQUIRED; A reference to the application metadata document in a container registry.
+	ApplicationMetadataRef *string
+
+	// REQUIRED; The source of the application deployment. This value cannot be changed after creation.
+	ApplicationSource *AioApplicationSource
+
+	// REQUIRED; The application type. Connector configurations require a parent definition with applicationType set to connector.
+	// This value cannot be changed after creation.
+	ApplicationType *AioApplicationType
+
+	// REQUIRED; The image and the settings used to resolve and pull it.
+	ImageDetails *AioApplicationDefinitionImage
+
+	// The AIO version range supported by the application image.
+	AioMetadata *AioApplicationDefinitionMetadata
+
+	// The compute resources for the application container.
+	Resources *AioApplicationDefinitionResources
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+}
+
+// AioApplicationDefinitionResource - AioApplicationDefinition resource.
+type AioApplicationDefinitionResource struct {
+	// Edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *AioApplicationDefinitionProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// AioApplicationDefinitionResourceListResult - The response of a AioApplicationDefinitionResource list operation.
+type AioApplicationDefinitionResourceListResult struct {
+	// REQUIRED; The AioApplicationDefinitionResource items on this page
+	Value []*AioApplicationDefinitionResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// AioApplicationDefinitionResources - Compute resources for the application container.
+type AioApplicationDefinitionResources struct {
+	// The minimum compute resources reserved for the application container.
+	Requests *AioApplicationResourceQuantities
+}
+
+// AioApplicationExposedService - A network service that exposes an application inside the cluster.
+type AioApplicationExposedService struct {
+	// REQUIRED; The name of the service. Must be unique within the application.
+	Name *string
+
+	// REQUIRED; The ports exposed by the service.
+	Ports []*AioApplicationExposedServicePort
+
+	// Kubernetes Service type of this service.
+	ServiceType *ServiceType
+}
+
+// AioApplicationExposedServicePort - A port exposed by an application service.
+type AioApplicationExposedServicePort struct {
+	// REQUIRED; The name of the service port. Must be unique within the service.
+	Name *string
+
+	// REQUIRED; The port exposed by the service.
+	Port *int32
+
+	// The protocol spoken on the port.
+	Protocol *AioApplicationExposedServiceProtocol
+}
+
+// AioApplicationImageConfiguration - Image runtime configuration for the application.
+type AioApplicationImageConfiguration struct {
+	// REQUIRED; The image configuration settings for the application.
+	ImageConfigurationSettings *AioApplicationImageConfigurationSettings
+
+	// CONSTANT; The runtime configuration type.
+	// Field has constant value AioApplicationRuntimeConfigurationTypeImageConfiguration, any specified value is ignored.
+	RuntimeConfigurationType *AioApplicationRuntimeConfigurationType
+}
+
+// GetAioApplicationRuntimeConfiguration implements the AioApplicationRuntimeConfigurationClassification interface for type
+// AioApplicationImageConfiguration.
+func (a *AioApplicationImageConfiguration) GetAioApplicationRuntimeConfiguration() *AioApplicationRuntimeConfiguration {
+	return &AioApplicationRuntimeConfiguration{
+		RuntimeConfigurationType: a.RuntimeConfigurationType,
+	}
+}
+
+// AioApplicationImageConfigurationSettings - Image configuration settings for the application.
+type AioApplicationImageConfigurationSettings struct {
+	// The pull policy of the image.
+	ImagePullPolicy *AkriConnectorsImagePullPolicy
+
+	// The persistent volume claim templates for the application.
+	// See https://raw.githubusercontent.com/kubernetes/kubernetes/refs/heads/master/api/openapi-spec/v3/apis__apps__v1_openapi.json.
+	PersistentVolumeClaimTemplates []map[string]any
+
+	// The persistent volume claims mounted onto all application instances.
+	PersistentVolumeClaims []*AioApplicationPersistentVolumeClaim
+
+	// Optional readiness probe for the application container.
+	ReadinessProbe *AkriConnectorTemplateReadinessProbe
+
+	// The number of application replicas.
+	Replicas *int32
+
+	// The compute resources for the application container.
+	Resources *AioApplicationConfigurationResources
+
+	// Secrets mounted onto all application instances.
+	Secrets []*AkriConnectorsSecret
+
+	// Certificates trusted by all application instances.
+	TrustSettings *AioApplicationTrustList
+}
+
+// AioApplicationIntegration - Configurable access to customer-defined AIO resources.
+type AioApplicationIntegration struct {
+	// Access to MQTT topics beyond the topics that are implicitly available to
+	// the application.
+	MqttBroker AioApplicationMqttBrokerAccessClassification
+
+	// Access to State Store keys beyond the keys that are implicitly available
+	// to the application.
+	StateStore AioApplicationStateStoreAccessClassification
+}
+
+// AioApplicationMqttBrokerAccess - Configurable access to customer-defined MQTT topics.
+type AioApplicationMqttBrokerAccess struct {
+	// REQUIRED; The level of access granted to customer-defined MQTT topics.
+	AccessMode *AioApplicationAccessMode
+}
+
+// GetAioApplicationMqttBrokerAccess implements the AioApplicationMqttBrokerAccessClassification interface for type AioApplicationMqttBrokerAccess.
+func (a *AioApplicationMqttBrokerAccess) GetAioApplicationMqttBrokerAccess() *AioApplicationMqttBrokerAccess {
+	return a
+}
+
+// AioApplicationMqttBrokerAllAccess - Configuration that grants access to all MQTT topics.
+type AioApplicationMqttBrokerAllAccess struct {
+	// CONSTANT; The level of access granted to customer-defined MQTT topics.
+	// Field has constant value AioApplicationAccessModeAll, any specified value is ignored.
+	AccessMode *AioApplicationAccessMode
+}
+
+// GetAioApplicationMqttBrokerAccess implements the AioApplicationMqttBrokerAccessClassification interface for type AioApplicationMqttBrokerAllAccess.
+func (a *AioApplicationMqttBrokerAllAccess) GetAioApplicationMqttBrokerAccess() *AioApplicationMqttBrokerAccess {
+	return &AioApplicationMqttBrokerAccess{
+		AccessMode: a.AccessMode,
+	}
+}
+
+// AioApplicationPersistentVolumeClaim - A persistent volume claim mounted by the application.
+type AioApplicationPersistentVolumeClaim struct {
+	// REQUIRED; The name of the persistent volume claim.
+	ClaimName *string
+
+	// REQUIRED; The mount path for the persistent volume claim.
+	MountPath *string
+}
+
+// AioApplicationProfileResource - AioApplicationProfile resource.
+type AioApplicationProfileResource struct {
+	// Edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *AioApplicationDefinitionProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// AioApplicationProfileResourceListResult - The response of a AioApplicationProfileResource list operation.
+type AioApplicationProfileResourceListResult struct {
+	// REQUIRED; The AioApplicationProfileResource items on this page
+	Value []*AioApplicationProfileResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// AioApplicationResourceQuantities - A set of compute quantities for an application container.
+type AioApplicationResourceQuantities struct {
+	// The CPU quantity uses the same units as Kubernetes CPU limits. See [Meaning of CPU](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu).
+	CPU *string
+
+	// The memory quantity uses the same units as Kubernetes memory limits. See [Meaning of memory](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory).
+	Memory *string
+}
+
+// AioApplicationRuntimeConfiguration - Runtime configuration for the application.
+type AioApplicationRuntimeConfiguration struct {
+	// REQUIRED; The runtime configuration type.
+	RuntimeConfigurationType *AioApplicationRuntimeConfigurationType
+}
+
+// GetAioApplicationRuntimeConfiguration implements the AioApplicationRuntimeConfigurationClassification interface for type
+// AioApplicationRuntimeConfiguration.
+func (a *AioApplicationRuntimeConfiguration) GetAioApplicationRuntimeConfiguration() *AioApplicationRuntimeConfiguration {
+	return a
+}
+
+// AioApplicationStateStoreAccess - Configurable access to customer-defined State Store keys.
+type AioApplicationStateStoreAccess struct {
+	// REQUIRED; The level of access granted to customer-defined State Store keys.
+	AccessMode *AioApplicationAccessMode
+}
+
+// GetAioApplicationStateStoreAccess implements the AioApplicationStateStoreAccessClassification interface for type AioApplicationStateStoreAccess.
+func (a *AioApplicationStateStoreAccess) GetAioApplicationStateStoreAccess() *AioApplicationStateStoreAccess {
+	return a
+}
+
+// AioApplicationStateStoreAllAccess - Configuration that grants access to all State Store keys.
+type AioApplicationStateStoreAllAccess struct {
+	// CONSTANT; The level of access granted to customer-defined State Store keys.
+	// Field has constant value AioApplicationAccessModeAll, any specified value is ignored.
+	AccessMode *AioApplicationAccessMode
+}
+
+// GetAioApplicationStateStoreAccess implements the AioApplicationStateStoreAccessClassification interface for type AioApplicationStateStoreAllAccess.
+func (a *AioApplicationStateStoreAllAccess) GetAioApplicationStateStoreAccess() *AioApplicationStateStoreAccess {
+	return &AioApplicationStateStoreAccess{
+		AccessMode: a.AccessMode,
+	}
+}
+
+// AioApplicationTrustList - Certificates trusted by the application.
+type AioApplicationTrustList struct {
+	// REQUIRED; The secret reference for certificates to trust.
+	TrustListSecretRef *string
+}
+
+// AioConnectorApplicationAllocation - Allocation settings for application device inbound endpoints.
+type AioConnectorApplicationAllocation struct {
+	// REQUIRED; The allocation policy type.
+	Policy *AioConnectorApplicationAllocationPolicy
+}
+
+// GetAioConnectorApplicationAllocation implements the AioConnectorApplicationAllocationClassification interface for type
+// AioConnectorApplicationAllocation.
+func (a *AioConnectorApplicationAllocation) GetAioConnectorApplicationAllocation() *AioConnectorApplicationAllocation {
+	return a
+}
+
+// AioConnectorApplicationBucketizedAllocation - Bucketized allocation settings.
+type AioConnectorApplicationBucketizedAllocation struct {
+	// CONSTANT; The allocation policy type.
+	// Field has constant value AioConnectorApplicationAllocationPolicyBucketized, any specified value is ignored.
+	Policy *AioConnectorApplicationAllocationPolicy
+
+	// The number of device inbound endpoints assigned to each application instance.
+	BucketSize *int32
+}
+
+// GetAioConnectorApplicationAllocation implements the AioConnectorApplicationAllocationClassification interface for type
+// AioConnectorApplicationBucketizedAllocation.
+func (a *AioConnectorApplicationBucketizedAllocation) GetAioConnectorApplicationAllocation() *AioConnectorApplicationAllocation {
+	return &AioConnectorApplicationAllocation{
+		Policy: a.Policy,
+	}
+}
+
+// AioConnectorApplicationConfigurationProperties - Defines the customer-owned operational configuration for an application.
+type AioConnectorApplicationConfigurationProperties struct {
+	// REQUIRED; The device inbound endpoints served by the application and their allocation.
+	DeviceConfiguration *AioConnectorApplicationDeviceConfiguration
+
+	// REQUIRED; The runtime configuration for the application.
+	RuntimeConfiguration AioApplicationRuntimeConfigurationClassification
+
+	// Access to customer-defined MQTT topics and State Store keys.
+	AioIntegration *AioApplicationIntegration
+
+	// Application-defined configuration supplied to every application instance.
+	Configuration map[string]any
+
+	// Diagnostics settings for the application.
+	Diagnostics *AioApplicationConfigurationDiagnostics
+
+	// The network services that expose the application inside the cluster. The
+	// operator creates a Kubernetes service for each entry.
+	Services []*AioApplicationExposedService
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+}
+
+// AioConnectorApplicationConfigurationResource - AioConnectorApplicationConfiguration resource.
+type AioConnectorApplicationConfigurationResource struct {
+	// Edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *AioConnectorApplicationConfigurationProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// AioConnectorApplicationConfigurationResourceListResult - The response of a AioConnectorApplicationConfigurationResource
+// list operation.
+type AioConnectorApplicationConfigurationResourceListResult struct {
+	// REQUIRED; The AioConnectorApplicationConfigurationResource items on this page
+	Value []*AioConnectorApplicationConfigurationResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// AioConnectorApplicationDeviceConfiguration - Device inbound endpoints and allocation settings for the application.
+type AioConnectorApplicationDeviceConfiguration struct {
+	// REQUIRED; How device inbound endpoints are distributed across application instances.
+	Allocation AioConnectorApplicationAllocationClassification
+
+	// REQUIRED; The device inbound endpoint types served by the application.
+	DeviceInboundEndpointTypes []*AioConnectorApplicationDeviceInboundEndpointType
+}
+
+// AioConnectorApplicationDeviceInboundEndpointType - A device inbound endpoint type served by the application.
+type AioConnectorApplicationDeviceInboundEndpointType struct {
+	// REQUIRED; The type of the device inbound endpoint.
+	EndpointType *string
+
+	// The display name of the device inbound endpoint.
+	DisplayName *string
+
+	// The version of the device inbound endpoint.
+	Version *string
+}
+
+// AioConnectorConfigurationProperties - Defines the customer-owned operational configuration for a connector application.
+type AioConnectorConfigurationProperties struct {
+	// REQUIRED; The device inbound endpoints served by the application and their allocation.
+	DeviceConfiguration *AioConnectorApplicationDeviceConfiguration
+
+	// REQUIRED; The runtime configuration for the application.
+	RuntimeConfiguration AioApplicationRuntimeConfigurationClassification
+
+	// Access to customer-defined MQTT topics and State Store keys.
+	AioIntegration *AioApplicationIntegration
+
+	// Application-defined configuration supplied to every application instance.
+	Configuration map[string]any
+
+	// Diagnostics settings for the application.
+	Diagnostics *AioApplicationConfigurationDiagnostics
+
+	// The network services that expose the application inside the cluster. The
+	// operator creates a Kubernetes service for each entry.
+	Services []*AioApplicationExposedService
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+}
+
+// AioConnectorConfigurationResource - AioConnectorConfiguration resource. The parent AioApplicationDefinition must
+// have applicationType set to connector.
+type AioConnectorConfigurationResource struct {
+	// Edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *AioConnectorConfigurationProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// AioConnectorConfigurationResourceListResult - The response of a AioConnectorConfigurationResource list operation.
+type AioConnectorConfigurationResourceListResult struct {
+	// REQUIRED; The AioConnectorConfigurationResource items on this page
+	Value []*AioConnectorConfigurationResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // AkriConnectorAllocatedDevice - AkriConnector allocated device.
 type AkriConnectorAllocatedDevice struct {
 	// READ-ONLY; The name of the inbound endpoint for the device.
@@ -1906,6 +2443,22 @@ type DataflowGraphDestinationSchemaSettings struct {
 	SchemaRef *string
 }
 
+// DataflowGraphFileStore - File store exposed to dataflow graph nodes.
+type DataflowGraphFileStore struct {
+	// REQUIRED; Identifier used by graph nodes to address the file store. The identifier must be unique within the dataflow graph.
+	ID *string
+
+	// REQUIRED; Reference to the persistent volume claim that backs the file store.
+	PersistentVolumeClaimRef *string
+
+	// Indicates whether the file store is mounted as read-only. Defaults to true. Set to false to allow writes.
+	ReadOnly *bool
+
+	// Relative path in the persistent volume claim to expose. The persistent volume claim root is exposed when the subpath is
+	// omitted or empty. Absolute paths and parent directory segments are not allowed.
+	SubPath *string
+}
+
 // DataflowGraphGraphNode - DataflowGraph graph node properties.
 type DataflowGraphGraphNode struct {
 	// REQUIRED; Graph configuration.
@@ -1976,6 +2529,9 @@ type DataflowGraphProperties struct {
 
 	// REQUIRED; List of nodes in the dataflow graph.
 	Nodes []DataflowGraphNodeClassification
+
+	// List of persistent volume claim-backed file stores exposed to graph nodes.
+	FileStores []*DataflowGraphFileStore
 
 	// The mode of the dataflow graph.
 	Mode *OperationalMode
@@ -2297,6 +2853,51 @@ type DiskBackedMessageBuffer struct {
 	PersistentVolumeClaimSpec *VolumeClaimSpec
 }
 
+// EdgeRegistryProperties - The properties of the Edge Registry resource.
+type EdgeRegistryProperties struct {
+	// READ-ONLY; The status of the last resource provisioning operation.
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The runtime status of the Edge Registry service.
+	Status *EdgeRegistryStatus
+}
+
+// EdgeRegistryResource - An Edge Registry service resource.
+type EdgeRegistryResource struct {
+	// The edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *EdgeRegistryProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// EdgeRegistryResourceListResult - The response of a EdgeRegistryResource list operation.
+type EdgeRegistryResourceListResult struct {
+	// REQUIRED; The EdgeRegistryResource items on this page
+	Value []*EdgeRegistryResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// EdgeRegistryStatus - The runtime status of the Edge Registry service.
+type EdgeRegistryStatus struct {
+	// READ-ONLY; The health state of the Edge Registry service.
+	HealthState *ResourceHealthStatus
+}
+
 // ExtendedLocation - Extended location is an extension of Azure locations. They provide a way to use their Azure ARC enabled
 // Kubernetes clusters as target locations for deploying Azure services instances.
 type ExtendedLocation struct {
@@ -2479,6 +3080,315 @@ type ManagedServiceIdentity struct {
 
 	// READ-ONLY; The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.
 	TenantID *string
+}
+
+// McpAuthorizationIdentitiesPrincipal - A principal selector that matches one of the named identities.
+type McpAuthorizationIdentitiesPrincipal struct {
+	// REQUIRED; The identities that can match the rule.
+	Identities []*string
+
+	// CONSTANT; The type of principal selector.
+	// Field has constant value McpAuthorizationPrincipalTypeIdentities, any specified value is ignored.
+	PrincipalType *McpAuthorizationPrincipalType
+}
+
+// GetMcpAuthorizationPrincipal implements the McpAuthorizationPrincipalClassification interface for type McpAuthorizationIdentitiesPrincipal.
+func (m *McpAuthorizationIdentitiesPrincipal) GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal {
+	return &McpAuthorizationPrincipal{
+		PrincipalType: m.PrincipalType,
+	}
+}
+
+// McpAuthorizationPolicyProperties - The rules and runtime state of an MCP authorization policy.
+type McpAuthorizationPolicyProperties struct {
+	// REQUIRED; The allow rules evaluated for MCP tool calls.
+	Policies []*McpAuthorizationPolicyRule
+
+	// READ-ONLY; The provisioning state of the resource.
+	ProvisioningState *ResourceProvisioningState
+}
+
+// McpAuthorizationPolicyReference - A reference to an MCP authorization policy in the same Kubernetes namespace.
+type McpAuthorizationPolicyReference struct {
+	// REQUIRED; The name of the MCP authorization policy.
+	Name *string
+}
+
+// McpAuthorizationPolicyResource - An MCP authorization policy resource.
+type McpAuthorizationPolicyResource struct {
+	// The edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *McpAuthorizationPolicyProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// McpAuthorizationPolicyResourceListResult - The response of a McpAuthorizationPolicyResource list operation.
+type McpAuthorizationPolicyResourceListResult struct {
+	// REQUIRED; The McpAuthorizationPolicyResource items on this page
+	Value []*McpAuthorizationPolicyResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// McpAuthorizationPolicyRule - An allow rule for MCP tool calls.
+type McpAuthorizationPolicyRule struct {
+	// REQUIRED; The action authorized by the rule.
+	Action *McpAuthorizationAction
+
+	// REQUIRED; The principal selector that must match the caller.
+	Principal McpAuthorizationPrincipalClassification
+
+	// REQUIRED; The MCP tool names authorized by the rule.
+	Resources []*string
+
+	// Additional values that must match the tool call context.
+	Context map[string]any
+}
+
+// McpAuthorizationPrincipal - The principal selector for an MCP authorization rule.
+type McpAuthorizationPrincipal struct {
+	// REQUIRED; The type of principal selector.
+	PrincipalType *McpAuthorizationPrincipalType
+}
+
+// GetMcpAuthorizationPrincipal implements the McpAuthorizationPrincipalClassification interface for type McpAuthorizationPrincipal.
+func (m *McpAuthorizationPrincipal) GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal {
+	return m
+}
+
+// McpAuthorizationRolePrincipal - A principal selector that matches an assigned authorization role.
+type McpAuthorizationRolePrincipal struct {
+	// CONSTANT; The type of principal selector.
+	// Field has constant value McpAuthorizationPrincipalTypeRole, any specified value is ignored.
+	PrincipalType *McpAuthorizationPrincipalType
+
+	// REQUIRED; The authorization role that can match the rule.
+	Role *string
+}
+
+// GetMcpAuthorizationPrincipal implements the McpAuthorizationPrincipalClassification interface for type McpAuthorizationRolePrincipal.
+func (m *McpAuthorizationRolePrincipal) GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal {
+	return &McpAuthorizationPrincipal{
+		PrincipalType: m.PrincipalType,
+	}
+}
+
+// McpGatewayAuthentication - The authentication configuration for clients calling the gateway.
+type McpGatewayAuthentication struct {
+	// REQUIRED; The incoming authentication method. Only ServiceAccountToken is supported.
+	Method *ServiceAccountTokenMethod
+
+	// The accepted incoming token audiences, independent of outbound backend tokens.
+	// When omitted, the gateway accepts the default audience `aio-mcp-frontend`.
+	ServiceAccountTokenSettings *BrokerAuthenticatorMethodSat
+}
+
+// McpGatewayEndpoint - The gateway's Service port, incoming authentication, and required serving certificate.
+type McpGatewayEndpoint struct {
+	// REQUIRED; The required authentication for incoming client requests.
+	Authentication *McpGatewayAuthentication
+
+	// REQUIRED; The required serving TLS configuration, using the same certificate settings as BrokerListener.
+	TLS *TLSCertMethod
+
+	// The Kubernetes Service port, distinct from the owner-managed container port.
+	ServicePort *int32
+}
+
+// McpGatewayProperties - The desired gateway endpoint and its output-only runtime status.
+type McpGatewayProperties struct {
+	// REQUIRED; The incoming HTTPS endpoint. Backend registration and trust remain connection-owned.
+	Endpoint *McpGatewayEndpoint
+
+	// READ-ONLY; The status of the last provisioning operation.
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The health of the gateway itself, without aggregating backend health.
+	Status *McpGatewayStatus
+}
+
+// McpGatewayResource - The configuration of the instance's client-facing MCP gateway.
+// An instance supports one gateway, enforced by edge admission validation.
+// Creating a second gateway is rejected with a validation error; PUT to the existing name updates it.
+type McpGatewayResource struct {
+	// The custom location of the gateway's Kubernetes cluster.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *McpGatewayProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// McpGatewayResourceListResult - The response of a McpGatewayResource list operation.
+type McpGatewayResourceListResult struct {
+	// REQUIRED; The McpGatewayResource items on this page
+	Value []*McpGatewayResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// McpGatewayStatus - The output-only health of the gateway's serving, authentication, and routing subsystems.
+type McpGatewayStatus struct {
+	// READ-ONLY; Gateway runtime health. AIO MCP and other backend health remain on their connections.
+	HealthState *ResourceHealthStatus
+}
+
+// McpServerConnectionAuthentication - The authentication configuration used to connect to the MCP server.
+type McpServerConnectionAuthentication struct {
+	// REQUIRED; The authentication method. Only ServiceAccountToken is supported.
+	Method *ServiceAccountTokenMethod
+
+	// The Kubernetes service account token authentication settings.
+	ServiceAccountTokenSettings *McpServerConnectionServiceAccountTokenSettings
+}
+
+// McpServerConnectionAuthorization - The authorization configuration for an MCP server connection.
+type McpServerConnectionAuthorization struct {
+	// REQUIRED; The authorization mode.
+	Mode *McpServerConnectionAuthorizationMode
+}
+
+// GetMcpServerConnectionAuthorization implements the McpServerConnectionAuthorizationClassification interface for type McpServerConnectionAuthorization.
+func (m *McpServerConnectionAuthorization) GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization {
+	return m
+}
+
+// McpServerConnectionDisabledAuthorization - Disabled authorization for an MCP server connection.
+type McpServerConnectionDisabledAuthorization struct {
+	// CONSTANT; The authorization mode.
+	// Field has constant value McpServerConnectionAuthorizationModeDisabled, any specified value is ignored.
+	Mode *McpServerConnectionAuthorizationMode
+}
+
+// GetMcpServerConnectionAuthorization implements the McpServerConnectionAuthorizationClassification interface for type McpServerConnectionDisabledAuthorization.
+func (m *McpServerConnectionDisabledAuthorization) GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization {
+	return &McpServerConnectionAuthorization{
+		Mode: m.Mode,
+	}
+}
+
+// McpServerConnectionPolicyBasedAuthorization - Policy-based authorization for an MCP server connection.
+type McpServerConnectionPolicyBasedAuthorization struct {
+	// CONSTANT; The authorization mode.
+	// Field has constant value McpServerConnectionAuthorizationModePolicyBased, any specified value is ignored.
+	Mode *McpServerConnectionAuthorizationMode
+
+	// REQUIRED; The authorization policy used for the connection.
+	PolicyRef *McpAuthorizationPolicyReference
+}
+
+// GetMcpServerConnectionAuthorization implements the McpServerConnectionAuthorizationClassification interface for type McpServerConnectionPolicyBasedAuthorization.
+func (m *McpServerConnectionPolicyBasedAuthorization) GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization {
+	return &McpServerConnectionAuthorization{
+		Mode: m.Mode,
+	}
+}
+
+// McpServerConnectionProperties - The configuration of an MCP server connection.
+type McpServerConnectionProperties struct {
+	// REQUIRED; The authorization configuration for the MCP server connection.
+	Authorization McpServerConnectionAuthorizationClassification
+
+	// REQUIRED; The Kubernetes service that hosts the MCP server.
+	Service *McpServerConnectionService
+
+	// The authentication configuration used to connect to the MCP server.
+	Authentication *McpServerConnectionAuthentication
+
+	// The MCP protocol version in YYYY-MM-DD format.
+	McpProtocolVersion *string
+
+	// The name of the ConfigMap that contains the trusted certificate authority bundle.
+	TrustedCaCertificateConfigMapRef *string
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The runtime status of the MCP server connection.
+	Status *McpServerConnectionStatus
+}
+
+// McpServerConnectionResource - An MCP server connection resource.
+type McpServerConnectionResource struct {
+	// The edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *McpServerConnectionProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// McpServerConnectionResourceListResult - The response of a McpServerConnectionResource list operation.
+type McpServerConnectionResourceListResult struct {
+	// REQUIRED; The McpServerConnectionResource items on this page
+	Value []*McpServerConnectionResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// McpServerConnectionService - A reference to the Kubernetes service that hosts an MCP server.
+type McpServerConnectionService struct {
+	// REQUIRED; The name of the Kubernetes service.
+	Name *string
+
+	// The namespace of the Kubernetes service.
+	Namespace *string
+
+	// The HTTP path of the MCP endpoint.
+	Path *string
+
+	// The port of the Kubernetes service that hosts the MCP endpoint.
+	Port *int32
+}
+
+// McpServerConnectionServiceAccountTokenSettings - The Kubernetes service account token settings for an MCP server connection.
+type McpServerConnectionServiceAccountTokenSettings struct {
+	// The audience for the service account token.
+	Audience *string
+}
+
+// McpServerConnectionStatus - The runtime status of an MCP server connection.
+type McpServerConnectionStatus struct {
+	// READ-ONLY; The health state of the MCP server connection.
+	HealthState *ResourceHealthStatus
 }
 
 // Metrics - Diagnostic Metrics properties

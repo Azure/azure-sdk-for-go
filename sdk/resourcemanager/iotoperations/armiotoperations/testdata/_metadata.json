@@ -1,13 +1,19 @@
 {
   "apiVersions": {
-    "Microsoft.IoTOperations": "2026-10-01"
+    "Microsoft.IoTOperations": "2026-12-01-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.IoTOperations",
-      "apiVersion": "2026-10-01",
+      "apiVersion": "2026-12-01-preview",
       "resourceTypes": [
         "instances",
+        "instances/aioApplicationDefinitions",
+        "instances/aioApplicationDefinitions/aioApplicationConfigurations",
+        "instances/aioApplicationDefinitions/aioConnectorConfigurations",
+        "instances/akriApplicationProfiles",
+        "instances/akriApplicationProfiles/akriConnectorApplicationConfigurations",
+        "instances/akriApplicationProfiles/akriEdgeApplicationConfigurations",
         "instances/akriConnectorTemplates",
         "instances/akriConnectorTemplates/connectors",
         "instances/akriServices",
@@ -19,6 +25,10 @@
         "instances/dataflowProfiles",
         "instances/dataflowProfiles/dataflowGraphs",
         "instances/dataflowProfiles/dataflows",
+        "instances/edgeRegistries",
+        "instances/mcpAuthorizationPolicies",
+        "instances/mcpGateways",
+        "instances/mcpServerConnections",
         "instances/registryEndpoints"
       ]
     }

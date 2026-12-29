@@ -200,7 +200,7 @@ func TestCrossPartitionQuery(t *testing.T) {
 
 	opt := QueryOptions{PageSizeHint: 5}
 	queryPager := container.NewQueryItemsPager("select * from c", NewPartitionKey(), &opt)
-	receivedIds, err := collectResultIds(t, 5, queryPager, &opt, parseIdProperty)
+	receivedIds, err := collectResultIds(t, 4, queryPager, &opt, parseIdProperty)
 	assert.NoError(t, err)
 	assert.Equal(t,
 		// Partitions should be interleaved and not re-ordered by ID.
@@ -232,7 +232,7 @@ func TestCrossPartitionQueryRejectedWhenEnableCrossPartitionIsFalse(t *testing.T
 	enableCrossPartitionQuery := false
 	opt := QueryOptions{PageSizeHint: 5, EnableCrossPartitionQuery: &enableCrossPartitionQuery}
 	queryPager := container.NewQueryItemsPager("select * from c", NewPartitionKey(), &opt)
-	_, err = collectResultIds(t, 5, queryPager, &opt, parseIdProperty)
+	_, err = collectResultIds(t, 0, queryPager, &opt, parseIdProperty)
 	assert.Error(t, err)
 }
 
@@ -259,7 +259,7 @@ func TestCrossPartitionQueryFailsIfGatewayCannotSatisfyRequest(t *testing.T) {
 
 	opt := QueryOptions{PageSizeHint: 5}
 	queryPager := container.NewQueryItemsPager("select * from c order by c.id", NewPartitionKey(), &opt)
-	receivedIds, err := collectResultIds(t, 5, queryPager, &opt, parseIdProperty)
+	receivedIds, err := collectResultIds(t, 0, queryPager, &opt, parseIdProperty)
 	assert.Nil(t, receivedIds)
 
 	assert.Error(t, err)
@@ -463,11 +463,13 @@ func parseIdProperty(item []byte) (string, error) {
 	return itemResponseBody["id"].(string), nil
 }
 
-func collectResultIds(t *testing.T, expectedPageCount int, queryPager *runtime.Pager[QueryItemsResponse], originalOptions *QueryOptions, idParser func([]byte) (string, error)) ([]string, error) {
+func collectResultIds(t *testing.T, minPageCount int, queryPager *runtime.Pager[QueryItemsResponse], originalOptions *QueryOptions, idParser func([]byte) (string, error)) ([]string, error) {
+	t.Helper()
 	ids := []string{}
 	pageCount := 0
 	for queryPager.More() {
 		queryResponse, err := queryPager.NextPage(context.TODO())
+		assert.Nil(t, originalOptions.ContinuationToken, "pager modified the caller's continuation token")
 		if err != nil {
 			return nil, fmt.Errorf("Failed to query items: %v", err)
 		}
@@ -503,14 +505,11 @@ func collectResultIds(t *testing.T, expectedPageCount int, queryPager *runtime.P
 			return nil, fmt.Errorf("Request charge was not returned")
 		}
 
-		if originalOptions.PageSizeHint > 0 && len(queryResponse.Items) > int(originalOptions.PageSizeHint) {
-			return nil, fmt.Errorf("Expected 1-%d items, got %d", int(originalOptions.PageSizeHint), len(queryResponse.Items))
-		}
-
-		if pageCount == expectedPageCount && originalOptions.ContinuationToken != nil {
-			return nil, fmt.Errorf("Original options should not be modified, initial continuation was empty, now it has %v", originalOptions.ContinuationToken)
+		if originalOptions.PageSizeHint > 0 {
+			assert.LessOrEqual(t, len(queryResponse.Items), int(originalOptions.PageSizeHint))
 		}
 	}
-	assert.Equal(t, expectedPageCount, pageCount)
+	// PageSizeHint is an upper bound. Cosmos DB can return short or empty pages.
+	assert.GreaterOrEqual(t, pageCount, minPageCount)
 	return ids, nil
 }

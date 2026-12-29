@@ -1,6 +1,6 @@
 # Release History
 
-## 10.1.0-beta.1 (2026-12-24)
+## 10.1.0-beta.1 (2026-12-29)
 ### Features Added
 
 - Package API version: Microsoft.ContainerService to `2026-10-02-preview`.

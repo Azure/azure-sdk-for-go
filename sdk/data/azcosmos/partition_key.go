@@ -6,8 +6,8 @@ package azcosmos
 import (
 	"encoding/json"
 	"fmt"
-	"strconv"
-	"strings"
+	"slices"
+	"unicode/utf16"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos/internal/epk"
 )
@@ -78,30 +78,45 @@ func (pk PartitionKey) AppendNull() PartitionKey {
 }
 
 func (pk *PartitionKey) toJsonString() (string, error) {
-	var completeJson strings.Builder
-	completeJson.Grow(256)
-	fmt.Fprint(&completeJson, "[")
-	for index, i := range pk.values {
-		switch v := i.(type) {
-		case string:
-			// json marshall does not support escaping ASCII as an option
-			escaped := strconv.QuoteToASCII(v)
-			fmt.Fprint(&completeJson, escaped)
-		default:
-			res, err := json.Marshal(v)
-			if err != nil {
-				return "", err
-			}
-			fmt.Fprint(&completeJson, string(res))
+	buf := make([]byte, 0, 64)
+	buf = append(buf, '[')
+	for i, value := range pk.values {
+		if i > 0 {
+			buf = append(buf, ',')
 		}
+		if s, ok := value.(string); ok {
+			buf = appendPartitionKeyString(buf, s)
+			continue
+		}
+		data, err := json.Marshal(value)
+		if err != nil {
+			return "", err
+		}
+		buf = append(buf, data...)
+	}
+	return string(append(buf, ']')), nil
+}
 
-		if index < len(pk.values)-1 {
-			fmt.Fprint(&completeJson, ",")
+// Partition keys go in an HTTP header. Use printable ASCII and JSON's
+// UTF-16 escapes, including surrogate pairs for supplementary characters.
+func appendPartitionKeyString(dst []byte, value string) []byte {
+	const hex = "0123456789abcdef"
+	dst = slices.Grow(dst, len(value)+2)
+	dst = append(dst, '"')
+	for _, r := range value {
+		switch {
+		case r == '"' || r == '\\':
+			dst = append(dst, '\\', byte(r))
+		case r >= ' ' && r < 0x7f:
+			dst = append(dst, byte(r))
+		default:
+			var units [2]uint16
+			for _, u := range utf16.AppendRune(units[:0], r) {
+				dst = append(dst, '\\', 'u', hex[u>>12], hex[u>>8&15], hex[u>>4&15], hex[u&15])
+			}
 		}
 	}
-
-	fmt.Fprint(&completeJson, "]")
-	return completeJson.String(), nil
+	return append(dst, '"')
 }
 
 // computeEffectivePartitionKey computes the effective partition key hash for

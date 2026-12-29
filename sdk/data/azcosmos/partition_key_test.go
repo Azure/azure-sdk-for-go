@@ -4,6 +4,7 @@
 package azcosmos
 
 import (
+	"encoding/json"
 	"reflect"
 	"testing"
 
@@ -34,6 +35,29 @@ func TestSerialization(t *testing.T) {
 		if serialization != expectedSerialization {
 			t.Errorf("Expected serialization %v, but got %v", expectedSerialization, serialization)
 		}
+	}
+}
+
+func TestPartitionKeyStringEscaping(t *testing.T) {
+	for _, tt := range []struct {
+		name  string
+		value string
+	}{
+		{"supplementary", "smile \U0001f600"},
+		{"control", "\x00\x01\a\v\x1f\x7f"},
+		{"mixed", "café\t\"\\\n\U00010000\U0010ffff"},
+		{"literal escapes", `\u0001\U0001f600\x7f`},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			pk := NewPartitionKeyString("tenant").AppendString(tt.value).AppendNumber(42)
+			header, err := pk.toJsonString()
+			require.NoError(t, err)
+			require.Regexp(t, `^[\x20-\x7e]+$`, header)
+
+			var values []interface{}
+			require.NoError(t, json.Unmarshal([]byte(header), &values))
+			require.Equal(t, pk.values, values)
+		})
 	}
 }
 

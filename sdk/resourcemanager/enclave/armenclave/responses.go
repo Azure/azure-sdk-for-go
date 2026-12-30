@@ -39,6 +39,19 @@ type ApprovalClientUpdateResponse struct {
 	ApprovalResource
 }
 
+// CatalogServicesClientGetResponse contains the response from method CatalogServicesClient.Get.
+type CatalogServicesClientGetResponse struct {
+	// A service that can be added to a service catalog. The resource name is the service name to use as services[].serviceName,
+	// e.g. keyVaultV2. Returns the services offered in this cloud; the list doesn't depend on the calling subscription.
+	CatalogServiceResource
+}
+
+// CatalogServicesClientListBySubscriptionResponse contains the response from method CatalogServicesClient.NewListBySubscriptionPager.
+type CatalogServicesClientListBySubscriptionResponse struct {
+	// The response of a CatalogServiceResource list operation.
+	CatalogServiceResourceListResult
+}
+
 // CommunityClientCheckAddressSpaceAvailabilityResponse contains the response from method CommunityClient.CheckAddressSpaceAvailability.
 type CommunityClientCheckAddressSpaceAvailabilityResponse struct {
 	// Response of availability of the requested address space.
@@ -266,6 +279,41 @@ type EndpointsClientUpdateResponse struct {
 type OperationsClientListResponse struct {
 	// A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.
 	OperationListResult
+}
+
+// ServiceCatalogClientCreateOrUpdateResponse contains the response from method ServiceCatalogClient.BeginCreateOrUpdate.
+type ServiceCatalogClientCreateOrUpdateResponse struct {
+	// ServiceCatalog Model Resource
+	ServiceCatalogResource
+}
+
+// ServiceCatalogClientDeleteResponse contains the response from method ServiceCatalogClient.BeginDelete.
+type ServiceCatalogClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// ServiceCatalogClientGetResponse contains the response from method ServiceCatalogClient.Get.
+type ServiceCatalogClientGetResponse struct {
+	// ServiceCatalog Model Resource
+	ServiceCatalogResource
+}
+
+// ServiceCatalogClientListByResourceGroupResponse contains the response from method ServiceCatalogClient.NewListByResourceGroupPager.
+type ServiceCatalogClientListByResourceGroupResponse struct {
+	// The response of a ServiceCatalogResource list operation.
+	ServiceCatalogResourceListResult
+}
+
+// ServiceCatalogClientListBySubscriptionResponse contains the response from method ServiceCatalogClient.NewListBySubscriptionPager.
+type ServiceCatalogClientListBySubscriptionResponse struct {
+	// The response of a ServiceCatalogResource list operation.
+	ServiceCatalogResourceListResult
+}
+
+// ServiceCatalogClientUpdateResponse contains the response from method ServiceCatalogClient.BeginUpdate.
+type ServiceCatalogClientUpdateResponse struct {
+	// ServiceCatalog Model Resource
+	ServiceCatalogResource
 }
 
 // TransitHubClientCreateOrUpdateResponse contains the response from method TransitHubClient.BeginCreateOrUpdate.

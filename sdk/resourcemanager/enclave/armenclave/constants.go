@@ -5,7 +5,7 @@
 package armenclave
 
 const (
-	version20261001Preview string = "2026-10-01-preview"
+	version20261101Preview string = "2026-11-01-preview"
 )
 
 // ActionPerformed - Specifies the action performed by the approver

@@ -221,6 +221,47 @@ type Approver struct {
 	MandatoryApprovalGroupMembershipIDs []*string
 }
 
+// CatalogServiceProperties - Properties of a service that can be added to a service catalog.
+type CatalogServiceProperties struct {
+	// READ-ONLY; Display name of the service.
+	DisplayName *string
+
+	// READ-ONLY; Active versions of the service, ordered newest first. Any of these can be used as services[].version.
+	Versions []*string
+
+	// READ-ONLY; Manifest group the service belongs to, e.g. common.
+	Group *string
+}
+
+// CatalogServiceResource - A service that can be added to a service catalog. The resource name is the service name to use
+// as services[].serviceName, e.g. keyVaultV2. Returns the services offered in this cloud; the list doesn't depend on the
+// calling subscription.
+type CatalogServiceResource struct {
+	// The resource-specific properties for this resource.
+	Properties *CatalogServiceProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// CatalogServiceResourceListResult - The response of a CatalogServiceResource list operation.
+type CatalogServiceResourceListResult struct {
+	// REQUIRED; The CatalogServiceResource items on this page
+	Value []*CatalogServiceResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // CheckAddressSpaceAvailabilityRequest - Request to the action call to check address space availability.
 type CheckAddressSpaceAvailabilityRequest struct {
 	// REQUIRED; Resource Id of the Community
@@ -1004,6 +1045,92 @@ type RoleAssignmentItem struct {
 	Principals []*Principal
 }
 
+// ServiceCatalogItem - Service Catalog Item
+type ServiceCatalogItem struct {
+	// REQUIRED; Service name.
+	ServiceName *string
+
+	// Version of the service. If omitted, the newest active version is used, which upgrades an installed service. To keep an
+	// installed service unchanged, specify its installed version.
+	Version *string
+
+	// READ-ONLY; Active versions of this service, newest first. Any of these can be set as version. If version is not the first
+	// entry, an update is available; if version is not in the list, the installed version is retired.
+	AvailableVersions []*string
+
+	// READ-ONLY; Template spec resource ID.
+	TemplateSpecID *string
+}
+
+// ServiceCatalogPatchModel - Service Catalog Patch Resource
+type ServiceCatalogPatchModel struct {
+	// The ServiceCatalog resource properties.
+	Properties *ServiceCatalogPatchProperties
+
+	// Resource tags.
+	Tags map[string]*string
+}
+
+// ServiceCatalogPatchProperties - Service Catalog patchable Properties
+type ServiceCatalogPatchProperties struct {
+	// The complete set of services in the service catalog. When sent, the list replaces the installed services as a whole: listed
+	// services are installed or updated, and installed services not in the list are removed; an empty list removes all services.
+	// Each serviceName (case-insensitive) may appear at most once. To keep an installed service unchanged, list it with its installed
+	// version; this is accepted even if that version is no longer offered. Omitting services leaves the installed services unchanged.
+	Services []*ServiceCatalogItem
+}
+
+// ServiceCatalogProperties - Describes the properties of a Service Catalog.
+type ServiceCatalogProperties struct {
+	// REQUIRED; The complete set of services in the service catalog. Each serviceName (case-insensitive) may appear at most once;
+	// an empty list means an empty catalog. On create or update, listed services are installed or updated, and installed services
+	// not in the list are removed. To keep an installed service unchanged, list it with its installed version; this is accepted
+	// even if that version is no longer offered.
+	Services []*ServiceCatalogItem
+
+	// READ-ONLY; Managed On Behalf Of Configuration.
+	ManagedOnBehalfOfConfiguration *ManagedOnBehalfOfConfiguration
+
+	// READ-ONLY; Managed resource group name.
+	ManagedResourceGroupName *string
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+}
+
+// ServiceCatalogResource - ServiceCatalog Model Resource
+type ServiceCatalogResource struct {
+	// REQUIRED; The geo-location where the resource lives
+	Location *string
+
+	// REQUIRED; The resource-specific properties for this resource.
+	Properties *ServiceCatalogProperties
+
+	// Resource tags.
+	Tags map[string]*string
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// ServiceCatalogResourceListResult - The response of a ServiceCatalogResource list operation.
+type ServiceCatalogResourceListResult struct {
+	// REQUIRED; The ServiceCatalogResource items on this page
+	Value []*ServiceCatalogResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
 // SubnetConfiguration - Subnet Configuration
 type SubnetConfiguration struct {
 	// REQUIRED; Network prefix size.
@@ -1236,6 +1363,10 @@ type VirtualEnclavePatchProperties struct {
 	// Deploy Bastion service (True or False).
 	BastionEnabled *bool
 
+	// Ordered list of up to 20 unique IPv4 DNS server addresses. An empty list, or omitting the property on PUT, uses Azure-provided
+	// DNS. On PATCH, omitting the property leaves the current setting unchanged.
+	DNSServers []*string
+
 	// DedicatedHub Resource ID.
 	DedicatedHubResourceID *string
 
@@ -1285,6 +1416,10 @@ type VirtualEnclaveProperties struct {
 
 	// Deploy Bastion service (True or False).
 	BastionEnabled *bool
+
+	// Ordered list of up to 20 unique IPv4 DNS server addresses. An empty list, or omitting the property on PUT, uses Azure-provided
+	// DNS. On PATCH, omitting the property leaves the current setting unchanged.
+	DNSServers []*string
 
 	// DedicatedHub Resource ID.
 	DedicatedHubResourceID *string

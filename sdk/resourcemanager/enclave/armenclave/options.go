@@ -39,6 +39,17 @@ type ApprovalClientListByParentOptions struct {
 	// placeholder for future optional parameters
 }
 
+// CatalogServicesClientGetOptions contains the optional parameters for the CatalogServicesClient.Get method.
+type CatalogServicesClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// CatalogServicesClientListBySubscriptionOptions contains the optional parameters for the CatalogServicesClient.NewListBySubscriptionPager
+// method.
+type CatalogServicesClientListBySubscriptionOptions struct {
+	// placeholder for future optional parameters
+}
+
 // CommunityClientBeginCreateOrUpdateOptions contains the optional parameters for the CommunityClient.BeginCreateOrUpdate
 // method.
 type CommunityClientBeginCreateOrUpdateOptions struct {
@@ -277,6 +288,42 @@ type EndpointsClientListBySubscriptionOptions struct {
 
 // OperationsClientListOptions contains the optional parameters for the OperationsClient.NewListPager method.
 type OperationsClientListOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ServiceCatalogClientBeginCreateOrUpdateOptions contains the optional parameters for the ServiceCatalogClient.BeginCreateOrUpdate
+// method.
+type ServiceCatalogClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ServiceCatalogClientBeginDeleteOptions contains the optional parameters for the ServiceCatalogClient.BeginDelete method.
+type ServiceCatalogClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ServiceCatalogClientBeginUpdateOptions contains the optional parameters for the ServiceCatalogClient.BeginUpdate method.
+type ServiceCatalogClientBeginUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// ServiceCatalogClientGetOptions contains the optional parameters for the ServiceCatalogClient.Get method.
+type ServiceCatalogClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ServiceCatalogClientListByResourceGroupOptions contains the optional parameters for the ServiceCatalogClient.NewListByResourceGroupPager
+// method.
+type ServiceCatalogClientListByResourceGroupOptions struct {
+	// placeholder for future optional parameters
+}
+
+// ServiceCatalogClientListBySubscriptionOptions contains the optional parameters for the ServiceCatalogClient.NewListBySubscriptionPager
+// method.
+type ServiceCatalogClientListBySubscriptionOptions struct {
 	// placeholder for future optional parameters
 }
 

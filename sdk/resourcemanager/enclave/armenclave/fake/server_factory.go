@@ -18,6 +18,9 @@ type ServerFactory struct {
 	// ApprovalServer contains the fakes for client ApprovalClient
 	ApprovalServer ApprovalServer
 
+	// CatalogServicesServer contains the fakes for client CatalogServicesClient
+	CatalogServicesServer CatalogServicesServer
+
 	// CommunityServer contains the fakes for client CommunityClient
 	CommunityServer CommunityServer
 
@@ -35,6 +38,9 @@ type ServerFactory struct {
 
 	// OperationsServer contains the fakes for client OperationsClient
 	OperationsServer OperationsServer
+
+	// ServiceCatalogServer contains the fakes for client ServiceCatalogClient
+	ServiceCatalogServer ServiceCatalogServer
 
 	// TransitHubServer contains the fakes for client TransitHubClient
 	TransitHubServer TransitHubServer
@@ -61,12 +67,14 @@ type ServerFactoryTransport struct {
 	srv                        *ServerFactory
 	trMu                       sync.Mutex
 	trApprovalServer           *ApprovalServerTransport
+	trCatalogServicesServer    *CatalogServicesServerTransport
 	trCommunityServer          *CommunityServerTransport
 	trCommunityEndpointsServer *CommunityEndpointsServerTransport
 	trConnectionServer         *ConnectionServerTransport
 	trDedicatedHubServer       *DedicatedHubServerTransport
 	trEndpointsServer          *EndpointsServerTransport
 	trOperationsServer         *OperationsServerTransport
+	trServiceCatalogServer     *ServiceCatalogServerTransport
 	trTransitHubServer         *TransitHubServerTransport
 	trVirtualEnclaveServer     *VirtualEnclaveServerTransport
 	trWorkloadServer           *WorkloadServerTransport
@@ -88,6 +96,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "ApprovalClient":
 		initServer(&s.trMu, &s.trApprovalServer, func() *ApprovalServerTransport { return NewApprovalServerTransport(&s.srv.ApprovalServer) })
 		resp, err = s.trApprovalServer.Do(req)
+	case "CatalogServicesClient":
+		initServer(&s.trMu, &s.trCatalogServicesServer, func() *CatalogServicesServerTransport {
+			return NewCatalogServicesServerTransport(&s.srv.CatalogServicesServer)
+		})
+		resp, err = s.trCatalogServicesServer.Do(req)
 	case "CommunityClient":
 		initServer(&s.trMu, &s.trCommunityServer, func() *CommunityServerTransport { return NewCommunityServerTransport(&s.srv.CommunityServer) })
 		resp, err = s.trCommunityServer.Do(req)
@@ -108,6 +121,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "OperationsClient":
 		initServer(&s.trMu, &s.trOperationsServer, func() *OperationsServerTransport { return NewOperationsServerTransport(&s.srv.OperationsServer) })
 		resp, err = s.trOperationsServer.Do(req)
+	case "ServiceCatalogClient":
+		initServer(&s.trMu, &s.trServiceCatalogServer, func() *ServiceCatalogServerTransport {
+			return NewServiceCatalogServerTransport(&s.srv.ServiceCatalogServer)
+		})
+		resp, err = s.trServiceCatalogServer.Do(req)
 	case "TransitHubClient":
 		initServer(&s.trMu, &s.trTransitHubServer, func() *TransitHubServerTransport { return NewTransitHubServerTransport(&s.srv.TransitHubServer) })
 		resp, err = s.trTransitHubServer.Do(req)

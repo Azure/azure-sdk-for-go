@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_CreateOrUpdate.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_CreateOrUpdate.json
 func ExampleCommunityEndpointsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -78,7 +78,7 @@ func ExampleCommunityEndpointsClient_BeginCreateOrUpdate() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/communityEndpoints/TestMyCommunityEndpoint"),
 	// 		Name: to.Ptr("TestMyCommunityEndpoint"),
-	// 		Type: to.Ptr("Microsoft.Mission/communties/communityendpoints"),
+	// 		Type: to.Ptr("Microsoft.Mission/communities/communityEndpoints"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -91,7 +91,7 @@ func ExampleCommunityEndpointsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_Delete.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_Delete.json
 func ExampleCommunityEndpointsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -112,7 +112,7 @@ func ExampleCommunityEndpointsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_HandleApprovalCreation.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_HandleApprovalCreation.json
 func ExampleCommunityEndpointsClient_BeginHandleApprovalCreation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -144,7 +144,7 @@ func ExampleCommunityEndpointsClient_BeginHandleApprovalCreation() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_HandleApprovalDeletion.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_HandleApprovalDeletion.json
 func ExampleCommunityEndpointsClient_BeginHandleApprovalDeletion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -175,7 +175,7 @@ func ExampleCommunityEndpointsClient_BeginHandleApprovalDeletion() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_Sync.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_Sync.json
 func ExampleCommunityEndpointsClient_BeginSync() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -221,7 +221,7 @@ func ExampleCommunityEndpointsClient_BeginSync() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_Update.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_Update.json
 func ExampleCommunityEndpointsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -286,7 +286,7 @@ func ExampleCommunityEndpointsClient_BeginUpdate() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/communityEndpoints/TestMyCommunityEndpoint"),
 	// 		Name: to.Ptr("TestMyCommunityEndpoint"),
-	// 		Type: to.Ptr("Microsoft.Mission/communities/communityendpoints"),
+	// 		Type: to.Ptr("Microsoft.Mission/communities/communityEndpoints"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -299,7 +299,7 @@ func ExampleCommunityEndpointsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_Get.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_Get.json
 func ExampleCommunityEndpointsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -341,7 +341,7 @@ func ExampleCommunityEndpointsClient_Get() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/communityEndpoints/TestMyCommunityEndpoint"),
 	// 		Name: to.Ptr("TestMyCommunityEndpoint"),
-	// 		Type: to.Ptr("Microsoft.Mission/communities/communityendpoints"),
+	// 		Type: to.Ptr("Microsoft.Mission/communities/communityEndpoints"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -354,7 +354,7 @@ func ExampleCommunityEndpointsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_ListByCommunityResource.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_ListByCommunityResource.json
 func ExampleCommunityEndpointsClient_NewListByCommunityResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -402,7 +402,7 @@ func ExampleCommunityEndpointsClient_NewListByCommunityResourcePager() {
 		// 				Location: to.Ptr("West US"),
 		// 				ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/communities/TestMyCommunity/communityendpoints/TestMyCommunityEndpoint"),
 		// 				Name: to.Ptr("TestMyCommunityEndpoint"),
-		// 				Type: to.Ptr("Microsoft.Mission/communities/communityendpoints"),
+		// 				Type: to.Ptr("Microsoft.Mission/communities/communityEndpoints"),
 		// 				SystemData: &armenclave.SystemData{
 		// 					CreatedBy: to.Ptr("myAlias"),
 		// 					CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -413,13 +413,12 @@ func ExampleCommunityEndpointsClient_NewListByCommunityResourcePager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/CommunityEndpoints_ListBySubscription.json
+// Generated from example definition: 2026-11-01-preview/CommunityEndpoints_ListBySubscription.json
 func ExampleCommunityEndpointsClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -467,7 +466,7 @@ func ExampleCommunityEndpointsClient_NewListBySubscriptionPager() {
 		// 				Location: to.Ptr("West US"),
 		// 				ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/communities/TestMyCommunity/communityendpoints/TestMyCommunityEndpoint"),
 		// 				Name: to.Ptr("TestMyCommunityEndpoint"),
-		// 				Type: to.Ptr("Microsoft.Mission/communities/communityendpoints"),
+		// 				Type: to.Ptr("Microsoft.Mission/communities/communityEndpoints"),
 		// 				SystemData: &armenclave.SystemData{
 		// 					CreatedBy: to.Ptr("myAlias"),
 		// 					CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -478,7 +477,6 @@ func ExampleCommunityEndpointsClient_NewListBySubscriptionPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}

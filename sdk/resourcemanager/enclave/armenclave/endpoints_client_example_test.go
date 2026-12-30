@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01-preview/EnclaveEndpoints_CreateOrUpdate.json
+// Generated from example definition: 2026-11-01-preview/EnclaveEndpoints_CreateOrUpdate.json
 func ExampleEndpointsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -74,7 +74,7 @@ func ExampleEndpointsClient_BeginCreateOrUpdate() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 	// 		Name: to.Ptr("TestMyEnclaveEndpoint"),
-	// 		Type: to.Ptr("Microsoft.Mission/virtualenclaves/enclaveendpoints"),
+	// 		Type: to.Ptr("Microsoft.Mission/virtualEnclaves/enclaveEndpoints"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -87,7 +87,7 @@ func ExampleEndpointsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveEndpoints_Delete.json
+// Generated from example definition: 2026-11-01-preview/EnclaveEndpoints_Delete.json
 func ExampleEndpointsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -108,7 +108,7 @@ func ExampleEndpointsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveEndpoints_HandleApprovalCreation.json
+// Generated from example definition: 2026-11-01-preview/EnclaveEndpoints_HandleApprovalCreation.json
 func ExampleEndpointsClient_BeginHandleApprovalCreation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -140,7 +140,7 @@ func ExampleEndpointsClient_BeginHandleApprovalCreation() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveEndpoints_HandleApprovalDeletion.json
+// Generated from example definition: 2026-11-01-preview/EnclaveEndpoints_HandleApprovalDeletion.json
 func ExampleEndpointsClient_BeginHandleApprovalDeletion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -171,7 +171,7 @@ func ExampleEndpointsClient_BeginHandleApprovalDeletion() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveEndpoints_Update.json
+// Generated from example definition: 2026-11-01-preview/EnclaveEndpoints_Update.json
 func ExampleEndpointsClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -232,7 +232,7 @@ func ExampleEndpointsClient_BeginUpdate() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 	// 		Name: to.Ptr("TestMyEnclaveEndpoint"),
-	// 		Type: to.Ptr("Microsoft.Mission/virtualenclaves/enclaveendpoints"),
+	// 		Type: to.Ptr("Microsoft.Mission/virtualEnclaves/enclaveEndpoints"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -245,7 +245,7 @@ func ExampleEndpointsClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveEndpoints_Get.json
+// Generated from example definition: 2026-11-01-preview/EnclaveEndpoints_Get.json
 func ExampleEndpointsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -285,7 +285,7 @@ func ExampleEndpointsClient_Get() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 	// 		Name: to.Ptr("TestMyEnclaveEndpoint"),
-	// 		Type: to.Ptr("Microsoft.Mission/virtualenclaves/enclaveendpoints"),
+	// 		Type: to.Ptr("Microsoft.Mission/virtualEnclaves/enclaveEndpoints"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -298,7 +298,7 @@ func ExampleEndpointsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveEndpoints_ListByEnclaveResource.json
+// Generated from example definition: 2026-11-01-preview/EnclaveEndpoints_ListByEnclaveResource.json
 func ExampleEndpointsClient_NewListByEnclaveResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -344,7 +344,7 @@ func ExampleEndpointsClient_NewListByEnclaveResourcePager() {
 		// 				Location: to.Ptr("West US"),
 		// 				ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualenclaves/TestMyEnclave/enclaveendpoints/TestMyEnclaveEndpoint"),
 		// 				Name: to.Ptr("TestMyEnclaveEndpoint"),
-		// 				Type: to.Ptr("Microsoft.Mission/virtualenclaves/enclaveendpoints"),
+		// 				Type: to.Ptr("Microsoft.Mission/virtualEnclaves/enclaveEndpoints"),
 		// 				SystemData: &armenclave.SystemData{
 		// 					CreatedBy: to.Ptr("myAlias"),
 		// 					CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -355,13 +355,12 @@ func ExampleEndpointsClient_NewListByEnclaveResourcePager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveEndpoints_ListBySubscription.json
+// Generated from example definition: 2026-11-01-preview/EnclaveEndpoints_ListBySubscription.json
 func ExampleEndpointsClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -407,7 +406,7 @@ func ExampleEndpointsClient_NewListBySubscriptionPager() {
 		// 				Location: to.Ptr("West US"),
 		// 				ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualenclaves/TestMyEnclave/enclaveendpoints/TestMyEnclaveEndpoint"),
 		// 				Name: to.Ptr("TestMyEnclaveEndpoint"),
-		// 				Type: to.Ptr("Microsoft.Mission/virtualenclaves/enclaveendpoints"),
+		// 				Type: to.Ptr("Microsoft.Mission/virtualEnclaves/enclaveEndpoints"),
 		// 				SystemData: &armenclave.SystemData{
 		// 					CreatedBy: to.Ptr("myAlias"),
 		// 					CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -418,7 +417,6 @@ func ExampleEndpointsClient_NewListBySubscriptionPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}

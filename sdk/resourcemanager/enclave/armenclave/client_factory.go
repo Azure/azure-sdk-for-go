@@ -39,6 +39,14 @@ func (c *ClientFactory) NewApprovalClient() *ApprovalClient {
 	}
 }
 
+// NewCatalogServicesClient creates a new instance of CatalogServicesClient.
+func (c *ClientFactory) NewCatalogServicesClient() *CatalogServicesClient {
+	return &CatalogServicesClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewCommunityClient creates a new instance of CommunityClient.
 func (c *ClientFactory) NewCommunityClient() *CommunityClient {
 	return &CommunityClient{
@@ -83,6 +91,14 @@ func (c *ClientFactory) NewEndpointsClient() *EndpointsClient {
 func (c *ClientFactory) NewOperationsClient() *OperationsClient {
 	return &OperationsClient{
 		internal: c.internal,
+	}
+}
+
+// NewServiceCatalogClient creates a new instance of ServiceCatalogClient.
+func (c *ClientFactory) NewServiceCatalogClient() *ServiceCatalogClient {
+	return &ServiceCatalogClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
 	}
 }
 

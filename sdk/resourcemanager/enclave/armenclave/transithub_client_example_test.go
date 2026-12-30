@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01-preview/TransitHub_CreateOrUpdate.json
+// Generated from example definition: 2026-11-01-preview/TransitHub_CreateOrUpdate.json
 func ExampleTransitHubClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -71,7 +71,7 @@ func ExampleTransitHubClient_BeginCreateOrUpdate() {
 	// 		Location: to.Ptr("westcentralus"),
 	// 		ID: to.Ptr("/subscriptions/CA1CB369-DD26-4DB2-9D43-9AFEF0F22093/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/transitHubs/TestThName"),
 	// 		Name: to.Ptr("TestThName"),
-	// 		Type: to.Ptr("microsoft.mission/communities/transithubs"),
+	// 		Type: to.Ptr("Microsoft.Mission/communities/transitHubs"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -84,7 +84,7 @@ func ExampleTransitHubClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/TransitHub_Delete.json
+// Generated from example definition: 2026-11-01-preview/TransitHub_Delete.json
 func ExampleTransitHubClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -105,7 +105,7 @@ func ExampleTransitHubClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/TransitHub_Update.json
+// Generated from example definition: 2026-11-01-preview/TransitHub_Update.json
 func ExampleTransitHubClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -163,7 +163,7 @@ func ExampleTransitHubClient_BeginUpdate() {
 	// 		Location: to.Ptr("westcentralus"),
 	// 		ID: to.Ptr("/subscriptions/CA1CB369-DD26-4DB2-9D43-9AFEF0F22093/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/transitHubs/TestThName"),
 	// 		Name: to.Ptr("TestThName"),
-	// 		Type: to.Ptr("microsoft.mission/communities/transithubs"),
+	// 		Type: to.Ptr("Microsoft.Mission/communities/transitHubs"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -176,7 +176,7 @@ func ExampleTransitHubClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/TransitHub_Get.json
+// Generated from example definition: 2026-11-01-preview/TransitHub_Get.json
 func ExampleTransitHubClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -216,7 +216,7 @@ func ExampleTransitHubClient_Get() {
 	// 		Location: to.Ptr("westcentralus"),
 	// 		ID: to.Ptr("/subscriptions/CA1CB369-DD26-4DB2-9D43-9AFEF0F22093/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/transitHubs/TestThName"),
 	// 		Name: to.Ptr("TestThName"),
-	// 		Type: to.Ptr("microsoft.mission/communities/transithubs"),
+	// 		Type: to.Ptr("Microsoft.Mission/communities/transitHubs"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -229,7 +229,7 @@ func ExampleTransitHubClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/TransitHub_ListByCommunityResource.json
+// Generated from example definition: 2026-11-01-preview/TransitHub_ListByCommunityResource.json
 func ExampleTransitHubClient_NewListByCommunityResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -275,7 +275,7 @@ func ExampleTransitHubClient_NewListByCommunityResourcePager() {
 		// 				Location: to.Ptr("westcentralus"),
 		// 				ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity/transitHubs/TestThName"),
 		// 				Name: to.Ptr("TestThName"),
-		// 				Type: to.Ptr("microsoft.mission/communities/transithub"),
+		// 				Type: to.Ptr("Microsoft.Mission/communities/transitHubs"),
 		// 				SystemData: &armenclave.SystemData{
 		// 					CreatedBy: to.Ptr("myAlias"),
 		// 					CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -286,13 +286,12 @@ func ExampleTransitHubClient_NewListByCommunityResourcePager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/TransitHub_ListBySubscription.json
+// Generated from example definition: 2026-11-01-preview/TransitHub_ListBySubscription.json
 func ExampleTransitHubClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -338,7 +337,7 @@ func ExampleTransitHubClient_NewListBySubscriptionPager() {
 		// 				Location: to.Ptr("westcentralus"),
 		// 				ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity/transitHubs/TestThName"),
 		// 				Name: to.Ptr("TestThName"),
-		// 				Type: to.Ptr("microsoft.mission/communities/transithubs"),
+		// 				Type: to.Ptr("Microsoft.Mission/communities/transitHubs"),
 		// 				SystemData: &armenclave.SystemData{
 		// 					CreatedBy: to.Ptr("myAlias"),
 		// 					CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -349,7 +348,6 @@ func ExampleTransitHubClient_NewListBySubscriptionPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}

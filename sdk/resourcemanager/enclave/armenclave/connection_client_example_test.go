@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01-preview/EnclaveConnection_CreateOrUpdate.json
+// Generated from example definition: 2026-11-01-preview/EnclaveConnection_CreateOrUpdate.json
 func ExampleConnectionClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -26,9 +26,9 @@ func ExampleConnectionClient_BeginCreateOrUpdate() {
 	poller, err := clientFactory.NewConnectionClient().BeginCreateOrUpdate(ctx, "rgopenapi", "TestMyEnclaveConnection", armenclave.ConnectionResource{
 		Properties: &armenclave.ConnectionProperties{
 			CommunityResourceID:   to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
-			SourceResourceID:      to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+			SourceResourceID:      to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 			SourceCidr:            to.Ptr("10.0.0.0/24"),
-			DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualenclaves/TestMyEnclave/enclaveendpoints/TestMyEnclaveEndpoint"),
+			DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 		},
 		Tags: map[string]*string{
 			"sampletag": to.Ptr("samplevalue"),
@@ -49,9 +49,9 @@ func ExampleConnectionClient_BeginCreateOrUpdate() {
 	// 	ConnectionResource: armenclave.ConnectionResource{
 	// 		Properties: &armenclave.ConnectionProperties{
 	// 			CommunityResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
-	// 			SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+	// 			SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 	// 			SourceCidr: to.Ptr("10.0.0.0/24"),
-	// 			DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualenclaves/TestMyEnclave/enclaveendpoints/TestMyEnclaveEndpoint"),
+	// 			DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 	// 			UpdateMode: to.Ptr(armenclave.UpdateModeManual),
 	// 			ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 	// 		},
@@ -61,7 +61,7 @@ func ExampleConnectionClient_BeginCreateOrUpdate() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/enclaveConnections/TestMyEnclaveConnection"),
 	// 		Name: to.Ptr("TestMyEnclaveConnection"),
-	// 		Type: to.Ptr("Microsoft.Mission/enclaveconnections"),
+	// 		Type: to.Ptr("Microsoft.Mission/enclaveConnections"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -74,7 +74,7 @@ func ExampleConnectionClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveConnection_Delete.json
+// Generated from example definition: 2026-11-01-preview/EnclaveConnection_Delete.json
 func ExampleConnectionClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -95,7 +95,7 @@ func ExampleConnectionClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveConnection_HandleApprovalCreation.json
+// Generated from example definition: 2026-11-01-preview/EnclaveConnection_HandleApprovalCreation.json
 func ExampleConnectionClient_BeginHandleApprovalCreation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -128,7 +128,7 @@ func ExampleConnectionClient_BeginHandleApprovalCreation() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveConnection_HandleApprovalDeletion.json
+// Generated from example definition: 2026-11-01-preview/EnclaveConnection_HandleApprovalDeletion.json
 func ExampleConnectionClient_BeginHandleApprovalDeletion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -159,7 +159,7 @@ func ExampleConnectionClient_BeginHandleApprovalDeletion() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveConnection_Update.json
+// Generated from example definition: 2026-11-01-preview/EnclaveConnection_Update.json
 func ExampleConnectionClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -192,9 +192,9 @@ func ExampleConnectionClient_BeginUpdate() {
 	// 	ConnectionResource: armenclave.ConnectionResource{
 	// 		Properties: &armenclave.ConnectionProperties{
 	// 			CommunityResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
-	// 			SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+	// 			SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 	// 			SourceCidr: to.Ptr("10.0.0.0/24"),
-	// 			DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualenclaves/TestMyEnclave/enclaveendpoints/TestMyEnclaveEndpoint"),
+	// 			DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 	// 			UpdateMode: to.Ptr(armenclave.UpdateModeManual),
 	// 			ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 	// 		},
@@ -204,7 +204,7 @@ func ExampleConnectionClient_BeginUpdate() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/enclaveConnections/TestMyEnclaveConnection"),
 	// 		Name: to.Ptr("TestMyEnclaveConnection"),
-	// 		Type: to.Ptr("Microsoft.Mission/enclaveconnections"),
+	// 		Type: to.Ptr("Microsoft.Mission/enclaveConnections"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -217,7 +217,7 @@ func ExampleConnectionClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveConnection_Get.json
+// Generated from example definition: 2026-11-01-preview/EnclaveConnection_Get.json
 func ExampleConnectionClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -239,9 +239,9 @@ func ExampleConnectionClient_Get() {
 	// 	ConnectionResource: armenclave.ConnectionResource{
 	// 		Properties: &armenclave.ConnectionProperties{
 	// 			CommunityResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
-	// 			SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+	// 			SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 	// 			SourceCidr: to.Ptr("10.0.0.0/24"),
-	// 			DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualenclaves/TestMyEnclave/enclaveendpoints/TestMyEnclaveEndpoint"),
+	// 			DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 	// 			UpdateMode: to.Ptr(armenclave.UpdateModeManual),
 	// 			ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 	// 		},
@@ -251,7 +251,7 @@ func ExampleConnectionClient_Get() {
 	// 		Location: to.Ptr("West US"),
 	// 		ID: to.Ptr("/subscriptions/73CEECEF-2C30-488E-946F-D20F414D99BA/resourceGroups/rgopenapi/providers/Microsoft.Mission/enclaveConnections/TestMyEnclaveConnection"),
 	// 		Name: to.Ptr("TestMyEnclaveConnection"),
-	// 		Type: to.Ptr("Microsoft.Mission/enclaveconnections"),
+	// 		Type: to.Ptr("Microsoft.Mission/enclaveConnections"),
 	// 		SystemData: &armenclave.SystemData{
 	// 			CreatedBy: to.Ptr("myAlias"),
 	// 			CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -264,7 +264,7 @@ func ExampleConnectionClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveConnection_ListByResourceGroup.json
+// Generated from example definition: 2026-11-01-preview/EnclaveConnection_ListByResourceGroup.json
 func ExampleConnectionClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -292,9 +292,9 @@ func ExampleConnectionClient_NewListByResourceGroupPager() {
 		// 			{
 		// 				Properties: &armenclave.ConnectionProperties{
 		// 					CommunityResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
-		// 					SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+		// 					SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 		// 					SourceCidr: to.Ptr("10.0.0.0/24"),
-		// 					DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualenclaves/TestMyEnclave/enclaveendpoints/TestMyEnclaveEndpoint"),
+		// 					DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 		// 					UpdateMode: to.Ptr(armenclave.UpdateModeManual),
 		// 					ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 		// 				},
@@ -304,7 +304,7 @@ func ExampleConnectionClient_NewListByResourceGroupPager() {
 		// 				Location: to.Ptr("West US"),
 		// 				ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/enclaveconnections/TestMyEnclaveConnection"),
 		// 				Name: to.Ptr("TestMyEnclaveConnection"),
-		// 				Type: to.Ptr("Microsoft.Mission/enclaveconnections"),
+		// 				Type: to.Ptr("Microsoft.Mission/enclaveConnections"),
 		// 				SystemData: &armenclave.SystemData{
 		// 					CreatedBy: to.Ptr("myAlias"),
 		// 					CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -315,13 +315,12 @@ func ExampleConnectionClient_NewListByResourceGroupPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/EnclaveConnection_ListBySubscription.json
+// Generated from example definition: 2026-11-01-preview/EnclaveConnection_ListBySubscription.json
 func ExampleConnectionClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -349,9 +348,9 @@ func ExampleConnectionClient_NewListBySubscriptionPager() {
 		// 			{
 		// 				Properties: &armenclave.ConnectionProperties{
 		// 					CommunityResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
-		// 					SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+		// 					SourceResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 		// 					SourceCidr: to.Ptr("10.0.0.0/24"),
-		// 					DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualenclaves/TestMyEnclave/enclaveendpoints/TestMyEnclaveEndpoint"),
+		// 					DestinationEndpointID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave/enclaveEndpoints/TestMyEnclaveEndpoint"),
 		// 					UpdateMode: to.Ptr(armenclave.UpdateModeManual),
 		// 					ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 		// 				},
@@ -361,7 +360,7 @@ func ExampleConnectionClient_NewListBySubscriptionPager() {
 		// 				Location: to.Ptr("West US"),
 		// 				ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/enclaveconnections/TestMyEnclaveConnection"),
 		// 				Name: to.Ptr("TestMyEnclaveConnection"),
-		// 				Type: to.Ptr("Microsoft.Mission/enclaveconnections"),
+		// 				Type: to.Ptr("Microsoft.Mission/enclaveConnections"),
 		// 				SystemData: &armenclave.SystemData{
 		// 					CreatedBy: to.Ptr("myAlias"),
 		// 					CreatedByType: to.Ptr(armenclave.CreatedByTypeUser),
@@ -372,7 +371,6 @@ func ExampleConnectionClient_NewListBySubscriptionPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}

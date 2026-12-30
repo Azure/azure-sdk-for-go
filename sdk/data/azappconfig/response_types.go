@@ -17,7 +17,7 @@ import (
 // [Azure App Configuration documentation]: https://learn.microsoft.com/azure/azure-app-configuration/rest-api-consistency
 type SyncToken = exported.SyncToken
 
-func syncTokenFromGenerated(syncToken *string) SyncToken {
+func toSyncToken(syncToken *string) SyncToken {
 	if syncToken == nil {
 		return ""
 	}

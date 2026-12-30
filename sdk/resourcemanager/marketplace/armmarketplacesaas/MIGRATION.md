@@ -56,4 +56,4 @@ See the [replacement module README](https://github.com/Azure/azure-sdk-for-go/bl
 
 ## Deprecation and support
 
-The final `armsaas` patch release is planned as `v0.7.1`. No end-of-support or removal date has been announced. The package remains available during the deprecation period; see the [Azure SDK support policy](https://aka.ms/azsdk/support-policies).
+The final `armsaas` release is `v0.7.1` (2026-12-23). Its source code has been removed from this repository; previously published versions remain available through the Go module proxy.

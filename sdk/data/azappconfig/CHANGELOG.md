@@ -8,6 +8,8 @@
 
 ### Bugs Fixed
 
+* `BeginCreateSnapshot` now returns the key and label of each filter in `Snapshot.Filters` ([#27979](https://github.com/Azure/azure-sdk-for-go/issues/27979)).
+
 ### Other Changes
 
 ## 2.3.2 (2026-12-10)

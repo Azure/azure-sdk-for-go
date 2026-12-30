@@ -612,6 +612,27 @@ func TestSnapshotCreate(t *testing.T) {
 	require.NoError(t, CleanupSnapshot(client, snapshotName))
 }
 
+func TestSnapshotFilters(t *testing.T) {
+	client := newTestClient(t)
+
+	// A unique name per run makes CreateSnapshot return the poller's result instead of falling back to GetSnapshot on 409.
+	snapshotName, err := recording.GenerateAlphaNumericID(t, "filtersSnapshotTest", 30, true)
+	require.NoError(t, err)
+
+	key := testId + "filtersKey"
+	label := "filtersLabel"
+	_, err = client.SetSetting(context.Background(), key, to.Ptr("value"), &azappconfig.SetSettingOptions{Label: to.Ptr(label)})
+	require.NoError(t, err)
+
+	filters := []azappconfig.SettingFilter{{KeyFilter: to.Ptr(key), LabelFilter: to.Ptr(label)}}
+	snapshot, err := CreateSnapshot(client, snapshotName, filters)
+	require.NoError(t, err)
+	require.Equal(t, filters, snapshot.Filters)
+
+	require.NoError(t, CleanupSnapshot(client, snapshotName))
+	_, _ = client.DeleteSetting(context.Background(), key, &azappconfig.DeleteSettingOptions{Label: to.Ptr(label)})
+}
+
 func createMultipleKeys(t *testing.T, client *azappconfig.Client, batchKey string, count int) string {
 	resp, err := client.GetSetting(context.Background(), batchKey, nil)
 	if err == nil {

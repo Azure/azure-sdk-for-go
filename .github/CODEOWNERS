@@ -127,7 +127,7 @@
 # ServiceOwners:                                                   @EldertGrootenboer @j7nw4r @SwayGom @sagar0207 @pranz1996
 
 # PRLabel: %Storage
-/sdk/storage/                                                      @bhattmanish98 @gapra-msft @gunjansingh-msft @jhendrixMSFT
+/sdk/storage/                                                      @aanubhav-msft @bhattmanish98 @gapra-msft @gunjansingh-msft @jhendrixMSFT
 
 # AzureSdkOwners:                                                  @jhendrixMSFT
 # ServiceLabel: %Storage

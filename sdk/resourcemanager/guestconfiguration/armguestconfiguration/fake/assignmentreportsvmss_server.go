@@ -63,8 +63,8 @@ func (a *AssignmentReportsVMSSServerTransport) dispatchToMethodFake(req *http.Re
 	go func() {
 		var intercepted bool
 		var res result
-		if assignmentReportsVmssServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = assignmentReportsVmssServerTransportInterceptor.Do(req)
+		if assignmentReportsVMSSServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = assignmentReportsVMSSServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -175,7 +175,7 @@ func (a *AssignmentReportsVMSSServerTransport) dispatchNewListPager(req *http.Re
 }
 
 // set this to conditionally intercept incoming requests to AssignmentReportsVMSSServerTransport
-var assignmentReportsVmssServerTransportInterceptor interface {
+var assignmentReportsVMSSServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

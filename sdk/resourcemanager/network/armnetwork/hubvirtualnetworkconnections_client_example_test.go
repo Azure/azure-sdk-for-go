@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/HubVirtualNetworkConnectionPut.json
+// Generated from example definition: 2026-07-01/HubVirtualNetworkConnectionPut.json
 func ExampleHubVirtualNetworkConnectionsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -155,7 +155,7 @@ func ExampleHubVirtualNetworkConnectionsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/HubVirtualNetworkConnectionDelete.json
+// Generated from example definition: 2026-07-01/HubVirtualNetworkConnectionDelete.json
 func ExampleHubVirtualNetworkConnectionsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -181,7 +181,7 @@ func ExampleHubVirtualNetworkConnectionsClient_BeginDelete() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/HubVirtualNetworkConnectionGet.json
+// Generated from example definition: 2026-07-01/HubVirtualNetworkConnectionGet.json
 func ExampleHubVirtualNetworkConnectionsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -273,7 +273,7 @@ func ExampleHubVirtualNetworkConnectionsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-05-01/HubVirtualNetworkConnectionList.json
+// Generated from example definition: 2026-07-01/HubVirtualNetworkConnectionList.json
 func ExampleHubVirtualNetworkConnectionsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

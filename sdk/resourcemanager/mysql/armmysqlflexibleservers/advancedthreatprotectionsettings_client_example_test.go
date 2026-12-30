@@ -109,7 +109,7 @@ func ExampleAdvancedThreatProtectionSettingsClient_BeginUpdate_enableAServerSAdv
 }
 
 // Generated from example definition: 2024-12-30/AdvancedThreatProtectionSettingsPutDisabled.json
-func ExampleAdvancedThreatProtectionSettingsClient_BeginUpdatePut_disableAServerSAdvancedThreatProtectionSettingsWithAllParametersUsingPut() {
+func ExampleAdvancedThreatProtectionSettingsClient_BeginUpdatePut_disableAServerSAdvancedThreatProtectionSettingsWithAllParametersUsingPUT() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -157,7 +157,7 @@ func ExampleAdvancedThreatProtectionSettingsClient_BeginUpdatePut_disableAServer
 }
 
 // Generated from example definition: 2024-12-30/AdvancedThreatProtectionSettingsPutEnabled.json
-func ExampleAdvancedThreatProtectionSettingsClient_BeginUpdatePut_enableAServerSAdvancedThreatProtectionSettingsUsingPut() {
+func ExampleAdvancedThreatProtectionSettingsClient_BeginUpdatePut_enableAServerSAdvancedThreatProtectionSettingsUsingPUT() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

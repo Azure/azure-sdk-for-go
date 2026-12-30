@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 	"log"
 )
 
-// Generated from example definition: 2026-05-01/InboundSecurityRulePut.json
+// Generated from example definition: 2026-07-01/InboundSecurityRulePut.json
 func ExampleInboundSecurityRuleClient_BeginCreateOrUpdate_createNetworkVirtualApplianceInboundSecurityRules() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -79,7 +79,7 @@ func ExampleInboundSecurityRuleClient_BeginCreateOrUpdate_createNetworkVirtualAp
 	// }
 }
 
-// Generated from example definition: 2026-05-01/InboundSecurityRuleSourceIPProtocolPut.json
+// Generated from example definition: 2026-07-01/InboundSecurityRuleSourceIPProtocolPut.json
 func ExampleInboundSecurityRuleClient_BeginCreateOrUpdate_createOrUpdateAPermanentInternetIngressRuleWithSourceIPProtocolLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -147,7 +147,7 @@ func ExampleInboundSecurityRuleClient_BeginCreateOrUpdate_createOrUpdateAPermane
 	// }
 }
 
-// Generated from example definition: 2026-05-01/InboundSecurityRuleSourceIPPut.json
+// Generated from example definition: 2026-07-01/InboundSecurityRuleSourceIPPut.json
 func ExampleInboundSecurityRuleClient_BeginCreateOrUpdate_createOrUpdateAPermanentInternetIngressRuleWithSourceIPLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -215,7 +215,7 @@ func ExampleInboundSecurityRuleClient_BeginCreateOrUpdate_createOrUpdateAPermane
 	// }
 }
 
-// Generated from example definition: 2026-05-01/InboundSecurityRuleGet.json
+// Generated from example definition: 2026-07-01/InboundSecurityRuleGet.json
 func ExampleInboundSecurityRuleClient_Get_createNetworkVirtualApplianceInboundSecurityRules() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -260,7 +260,7 @@ func ExampleInboundSecurityRuleClient_Get_createNetworkVirtualApplianceInboundSe
 	// }
 }
 
-// Generated from example definition: 2026-05-01/InboundSecurityRuleSourceIPGet.json
+// Generated from example definition: 2026-07-01/InboundSecurityRuleSourceIPGet.json
 func ExampleInboundSecurityRuleClient_Get_getAPermanentInternetIngressRuleWithSourceIPLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -305,7 +305,7 @@ func ExampleInboundSecurityRuleClient_Get_getAPermanentInternetIngressRuleWithSo
 	// }
 }
 
-// Generated from example definition: 2026-05-01/InboundSecurityRuleSourceIPProtocolGet.json
+// Generated from example definition: 2026-07-01/InboundSecurityRuleSourceIPProtocolGet.json
 func ExampleInboundSecurityRuleClient_Get_getAPermanentInternetIngressRuleWithSourceIPProtocolLoadDistribution() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

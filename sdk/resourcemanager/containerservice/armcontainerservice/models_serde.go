@@ -604,6 +604,33 @@ func (a *AgentPoolDeleteMachinesParameter) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type AgentPoolFlexNodesProfile.
+func (a AgentPoolFlexNodesProfile) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "disconnectTolerance", a.DisconnectTolerance)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type AgentPoolFlexNodesProfile.
+func (a *AgentPoolFlexNodesProfile) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "disconnectTolerance":
+			err = unpopulate(val, "DisconnectTolerance", &a.DisconnectTolerance)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", a, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type AgentPoolGatewayProfile.
 func (a AgentPoolGatewayProfile) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -736,7 +763,7 @@ func (a *AgentPoolNICPublicIPAddressConfiguration) UnmarshalJSON(data []byte) er
 func (a AgentPoolNetworkInterface) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
 	populate(objectMap, "enableAcceleratedNetworking", a.EnableAcceleratedNetworking)
-	populate(objectMap, "publicIPAddressConfiguration", a.PublicIPAddressConfiguration)
+	populate(objectMap, "publicIPAddressConfigurations", a.PublicIPAddressConfigurations)
 	populate(objectMap, "type", a.Type)
 	populate(objectMap, "vnetSubnetId", a.VnetSubnetID)
 	return json.Marshal(objectMap)
@@ -754,8 +781,8 @@ func (a *AgentPoolNetworkInterface) UnmarshalJSON(data []byte) error {
 		case "enableAcceleratedNetworking":
 			err = unpopulate(val, "EnableAcceleratedNetworking", &a.EnableAcceleratedNetworking)
 			delete(rawMsg, key)
-		case "publicIPAddressConfiguration":
-			err = unpopulate(val, "PublicIPAddressConfiguration", &a.PublicIPAddressConfiguration)
+		case "publicIPAddressConfigurations":
+			err = unpopulate(val, "PublicIPAddressConfigurations", &a.PublicIPAddressConfigurations)
 			delete(rawMsg, key)
 		case "type":
 			err = unpopulate(val, "Type", &a.Type)
@@ -1833,6 +1860,7 @@ func (b *BootstrapNetworkingConfig) UnmarshalJSON(data []byte) error {
 // MarshalJSON implements the json.Marshaller interface for type BootstrapNodeConfig.
 func (b BootstrapNodeConfig) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
+	populate(objectMap, "disconnectTolerance", b.DisconnectTolerance)
 	populate(objectMap, "kubelet", b.Kubelet)
 	populate(objectMap, "labels", b.Labels)
 	populate(objectMap, "maxPods", b.MaxPods)
@@ -1849,6 +1877,9 @@ func (b *BootstrapNodeConfig) UnmarshalJSON(data []byte) error {
 	for key, val := range rawMsg {
 		var err error
 		switch key {
+		case "disconnectTolerance":
+			err = unpopulate(val, "DisconnectTolerance", &b.DisconnectTolerance)
+			delete(rawMsg, key)
 		case "kubelet":
 			err = unpopulate(val, "Kubelet", &b.Kubelet)
 			delete(rawMsg, key)
@@ -2707,6 +2738,33 @@ func (d *DetectedUpgradeIssue) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "severity":
 			err = unpopulate(val, "Severity", &d.Severity)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", d, err.Error())
+		}
+	}
+	return nil
+}
+
+// MarshalJSON implements the json.Marshaller interface for type DisconnectToleranceProfile.
+func (d DisconnectToleranceProfile) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "enabled", d.Enabled)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type DisconnectToleranceProfile.
+func (d *DisconnectToleranceProfile) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", d, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "enabled":
+			err = unpopulate(val, "Enabled", &d.Enabled)
 			delete(rawMsg, key)
 		}
 		if err != nil {
@@ -4538,6 +4596,33 @@ func (m *MachineBillingProfile) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// MarshalJSON implements the json.Marshaller interface for type MachineFlexNodesProfile.
+func (m MachineFlexNodesProfile) MarshalJSON() ([]byte, error) {
+	objectMap := make(map[string]any)
+	populate(objectMap, "disconnectTolerance", m.DisconnectTolerance)
+	return json.Marshal(objectMap)
+}
+
+// UnmarshalJSON implements the json.Unmarshaller interface for type MachineFlexNodesProfile.
+func (m *MachineFlexNodesProfile) UnmarshalJSON(data []byte) error {
+	var rawMsg map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMsg); err != nil {
+		return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+	}
+	for key, val := range rawMsg {
+		var err error
+		switch key {
+		case "disconnectTolerance":
+			err = unpopulate(val, "DisconnectTolerance", &m.DisconnectTolerance)
+			delete(rawMsg, key)
+		}
+		if err != nil {
+			return fmt.Errorf("unmarshalling type %T: %s", m, err.Error())
+		}
+	}
+	return nil
+}
+
 // MarshalJSON implements the json.Marshaller interface for type MachineHardwareProfile.
 func (m MachineHardwareProfile) MarshalJSON() ([]byte, error) {
 	objectMap := make(map[string]any)
@@ -4846,6 +4931,7 @@ func (m MachineProperties) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "capacityReservation", m.CapacityReservation)
 	populate(objectMap, "eTag", m.ETag)
 	populate(objectMap, "evictionPolicy", m.EvictionPolicy)
+	populate(objectMap, "flexNodesProfile", m.FlexNodesProfile)
 	populate(objectMap, "hardware", m.Hardware)
 	populate(objectMap, "kubernetes", m.Kubernetes)
 	populate(objectMap, "localDNSProfile", m.LocalDNSProfile)
@@ -4882,6 +4968,9 @@ func (m *MachineProperties) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "evictionPolicy":
 			err = unpopulate(val, "EvictionPolicy", &m.EvictionPolicy)
+			delete(rawMsg, key)
+		case "flexNodesProfile":
+			err = unpopulate(val, "FlexNodesProfile", &m.FlexNodesProfile)
 			delete(rawMsg, key)
 		case "hardware":
 			err = unpopulate(val, "Hardware", &m.Hardware)
@@ -5642,6 +5731,7 @@ func (m ManagedClusterAgentPoolProfile) MarshalJSON() ([]byte, error) {
 	populate(objectMap, "enableNodePublicIP", m.EnableNodePublicIP)
 	populate(objectMap, "enableOSDiskFullCaching", m.EnableOSDiskFullCaching)
 	populate(objectMap, "enableUltraSSD", m.EnableUltraSSD)
+	populate(objectMap, "flexNodesProfile", m.FlexNodesProfile)
 	populate(objectMap, "gatewayProfile", m.GatewayProfile)
 	populate(objectMap, "gpuInstanceProfile", m.GpuInstanceProfile)
 	populate(objectMap, "gpuProfile", m.GpuProfile)
@@ -5740,6 +5830,9 @@ func (m *ManagedClusterAgentPoolProfile) UnmarshalJSON(data []byte) error {
 			delete(rawMsg, key)
 		case "enableUltraSSD":
 			err = unpopulate(val, "EnableUltraSSD", &m.EnableUltraSSD)
+			delete(rawMsg, key)
+		case "flexNodesProfile":
+			err = unpopulate(val, "FlexNodesProfile", &m.FlexNodesProfile)
 			delete(rawMsg, key)
 		case "gatewayProfile":
 			err = unpopulate(val, "GatewayProfile", &m.GatewayProfile)
@@ -5909,6 +6002,7 @@ func (m ManagedClusterAgentPoolProfileProperties) MarshalJSON() ([]byte, error) 
 	populate(objectMap, "enableNodePublicIP", m.EnableNodePublicIP)
 	populate(objectMap, "enableOSDiskFullCaching", m.EnableOSDiskFullCaching)
 	populate(objectMap, "enableUltraSSD", m.EnableUltraSSD)
+	populate(objectMap, "flexNodesProfile", m.FlexNodesProfile)
 	populate(objectMap, "gatewayProfile", m.GatewayProfile)
 	populate(objectMap, "gpuInstanceProfile", m.GpuInstanceProfile)
 	populate(objectMap, "gpuProfile", m.GpuProfile)
@@ -6006,6 +6100,9 @@ func (m *ManagedClusterAgentPoolProfileProperties) UnmarshalJSON(data []byte) er
 			delete(rawMsg, key)
 		case "enableUltraSSD":
 			err = unpopulate(val, "EnableUltraSSD", &m.EnableUltraSSD)
+			delete(rawMsg, key)
+		case "flexNodesProfile":
+			err = unpopulate(val, "FlexNodesProfile", &m.FlexNodesProfile)
 			delete(rawMsg, key)
 		case "gatewayProfile":
 			err = unpopulate(val, "GatewayProfile", &m.GatewayProfile)

@@ -5,5 +5,73 @@
     "ComputeGallery": "2026-03-03",
     "ComputeSku": "2021-07-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Compute",
+      "apiVersion": "2021-07-01",
+      "resourceTypes": []
+    },
+    {
+      "providerNamespace": "Microsoft.Compute",
+      "apiVersion": "2026-03-02",
+      "resourceTypes": [
+        "diskAccesses",
+        "diskAccesses/privateEndpointConnections",
+        "diskEncryptionSets",
+        "disks",
+        "restorePointCollections",
+        "restorePointCollections/restorePoints",
+        "restorePointCollections/restorePoints/diskRestorePoints",
+        "snapshots"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Compute",
+      "apiVersion": "2026-03-03",
+      "resourceTypes": [
+        "galleries",
+        "galleries/applications",
+        "galleries/applications/versions",
+        "galleries/images",
+        "galleries/images/versions",
+        "galleries/inVMAccessControlProfiles",
+        "galleries/inVMAccessControlProfiles/versions",
+        "galleries/scripts",
+        "galleries/scripts/versions"
+      ]
+    },
+    {
+      "providerNamespace": "Microsoft.Compute",
+      "apiVersion": "2026-04-01",
+      "resourceTypes": [
+        "availabilitySets",
+        "capacityReservationGroups",
+        "capacityReservationGroups/capacityReservations",
+        "hostGroups",
+        "hostGroups/hosts",
+        "images",
+        "interconnectBlocks",
+        "locations",
+        "locations/publishers",
+        "locations/publishers/artifacttypes",
+        "locations/publishers/artifacttypes/types",
+        "locations/publishers/artifacttypes/types/versions",
+        "proximityPlacementGroups",
+        "restorePointCollections",
+        "restorePointCollections/restorePoints",
+        "sshPublicKeys",
+        "virtualMachineScaleSets",
+        "virtualMachineScaleSets/lifecycleHookEvents",
+        "virtualMachineScaleSets/rollingUpgrades",
+        "virtualMachineScaleSets/virtualMachines",
+        "virtualMachineScaleSets/virtualMachines/diagnosticRunCommands",
+        "virtualMachineScaleSets/virtualMachines/runCommands",
+        "virtualMachines",
+        "virtualMachines/diagnosticRunCommands",
+        "virtualMachines/extensions",
+        "virtualMachines/runCommands"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

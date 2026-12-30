@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-01-01/DisableEncryption.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_revertCustomerManagedKeyCmkEncryptionToMicrosoftManagedKeysEncryptionOnAWorkspace() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_revertCustomerManagedKeyCMKEncryptionToMicrosoftManagedKeysEncryptionOnAWorkspace() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -119,7 +119,7 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate_revertCustomerManagedKeyCmkEncr
 }
 
 // Generated from example definition: 2026-01-01/EnableEncryption.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_enableCustomerManagedKeyCmkEncryptionOnAWorkspaceWhichIsPreparedForEncryption() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_enableCustomerManagedKeyCMKEncryptionOnAWorkspaceWhichIsPreparedForEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -234,7 +234,7 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate_enableCustomerManagedKeyCmkEncr
 }
 
 // Generated from example definition: 2026-01-01/PrepareEncryption.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWhichIsReadyForCustomerManagedKeyCmkEncryption() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWhichIsReadyForCustomerManagedKeyCMKEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -684,7 +684,7 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate_createOrUpdateAWorkspaceWithEnh
 }
 
 // Generated from example definition: 2026-01-01/WorkspaceManagedDiskEncryptionCreate.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWithCustomerManagedKeyCmkEncryptionForManagedDisks() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWithCustomerManagedKeyCMKEncryptionForManagedDisks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -785,7 +785,7 @@ func ExampleWorkspacesClient_BeginCreateOrUpdate_createAWorkspaceWithCustomerMan
 }
 
 // Generated from example definition: 2026-01-01/WorkspaceManagedDiskEncryptionUpdate.json
-func ExampleWorkspacesClient_BeginCreateOrUpdate_updateAWorkspaceWithCustomerManagedKeyCmkEncryptionForManagedDisks() {
+func ExampleWorkspacesClient_BeginCreateOrUpdate_updateAWorkspaceWithCustomerManagedKeyCMKEncryptionForManagedDisks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1231,7 +1231,7 @@ func ExampleWorkspacesClient_Get_getAWorkspaceWithCustomParameters() {
 }
 
 // Generated from example definition: 2026-01-01/WorkspaceManagedDiskEncryptionGet.json
-func ExampleWorkspacesClient_Get_getAWorkspaceWithCustomerManagedKeyCmkEncryptionForManagedDisks() {
+func ExampleWorkspacesClient_Get_getAWorkspaceWithCustomerManagedKeyCMKEncryptionForManagedDisks() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v9"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v10"
 	"log"
 )
 
-// Generated from example definition: 2026-09-02-preview/AgentFabricMemberships_CreateOrUpdate.json
+// Generated from example definition: 2026-10-02-preview/AgentFabricMemberships_CreateOrUpdate.json
 func ExampleAgentFabricMembershipsClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -55,7 +55,7 @@ func ExampleAgentFabricMembershipsClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-09-02-preview/AgentFabricMemberships_Delete.json
+// Generated from example definition: 2026-10-02-preview/AgentFabricMemberships_Delete.json
 func ExampleAgentFabricMembershipsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -76,7 +76,7 @@ func ExampleAgentFabricMembershipsClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-09-02-preview/AgentFabricMemberships_Get.json
+// Generated from example definition: 2026-10-02-preview/AgentFabricMemberships_Get.json
 func ExampleAgentFabricMembershipsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -110,7 +110,7 @@ func ExampleAgentFabricMembershipsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-02-preview/AgentFabricMemberships_ListByManagedCluster.json
+// Generated from example definition: 2026-10-02-preview/AgentFabricMemberships_ListByManagedCluster.json
 func ExampleAgentFabricMembershipsClient_NewListByManagedClusterPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

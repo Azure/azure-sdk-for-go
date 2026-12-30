@@ -65,7 +65,7 @@ func ExampleJobsClient_BeginDelete() {
 }
 
 // Generated from example definition: 2026-09-01/Job/AutoMLJob/createOrUpdate.json
-func ExampleJobsClient_CreateOrUpdate_createOrUpdateAutoMlJob() {
+func ExampleJobsClient_CreateOrUpdate_createOrUpdateAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -698,7 +698,7 @@ func ExampleJobsClient_CreateOrUpdate_createOrUpdateSweepJob() {
 }
 
 // Generated from example definition: 2026-09-01/Job/AutoMLJob/get.json
-func ExampleJobsClient_Get_getAutoMlJob() {
+func ExampleJobsClient_Get_getAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -1091,7 +1091,7 @@ func ExampleJobsClient_Get_getSweepJob() {
 }
 
 // Generated from example definition: 2026-09-01/Job/AutoMLJob/list.json
-func ExampleJobsClient_NewListPager_listAutoMlJob() {
+func ExampleJobsClient_NewListPager_listAutoMLJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -401,7 +401,7 @@ func ExampleZKPRollupsClient_NewListByResourceGroupPager() {
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armdigitalassets.ZKPRollupsClientListByResourceGroupResponse{
-		// 	ZkpRollupListResult: armdigitalassets.ZkpRollupListResult{
+		// 	ZKPRollupListResult: armdigitalassets.ZKPRollupListResult{
 		// 		Value: []*armdigitalassets.ZKPRollup{
 		// 			{
 		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testrg/providers/Microsoft.DigitalAssets/zkpRollups/Jack"),
@@ -482,7 +482,7 @@ func ExampleZKPRollupsClient_NewListBySubscriptionPager() {
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 		// page = armdigitalassets.ZKPRollupsClientListBySubscriptionResponse{
-		// 	ZkpRollupListResult: armdigitalassets.ZkpRollupListResult{
+		// 	ZKPRollupListResult: armdigitalassets.ZKPRollupListResult{
 		// 		Value: []*armdigitalassets.ZKPRollup{
 		// 			{
 		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testrg/providers/Microsoft.DigitalAssets/zkpRollups/Jack"),

@@ -14,6 +14,9 @@ func unmarshalChannelClassification(rawMsg json.RawMessage) (ChannelClassificati
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ChannelClassification
 	switch m["channelName"] {
 	case "AcsChatChannel":

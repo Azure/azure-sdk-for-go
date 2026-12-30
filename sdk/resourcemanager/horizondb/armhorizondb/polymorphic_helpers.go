@@ -14,6 +14,9 @@ func unmarshalChangeDataCaptureDestinationDetailsClassification(rawMsg json.RawM
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ChangeDataCaptureDestinationDetailsClassification
 	switch m["destinationType"] {
 	case string(ChangeDataCaptureDestinationTypeFabric):
@@ -34,6 +37,9 @@ func unmarshalComputeModelCapabilityClassification(rawMsg json.RawMessage) (Comp
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ComputeModelCapabilityClassification
 	switch m["type"] {
@@ -74,6 +80,9 @@ func unmarshalScheduledMaintenancePropertiesClassification(rawMsg json.RawMessag
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ScheduledMaintenancePropertiesClassification
 	switch m["maintenanceManagementType"] {

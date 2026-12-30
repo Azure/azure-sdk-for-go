@@ -71,8 +71,8 @@ func (d *DefenderForAISettingsServerTransport) dispatchToMethodFake(req *http.Re
 	go func() {
 		var intercepted bool
 		var res result
-		if defenderForAiSettingsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = defenderForAiSettingsServerTransportInterceptor.Do(req)
+		if defenderForAISettingsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = defenderForAISettingsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -261,7 +261,7 @@ func (d *DefenderForAISettingsServerTransport) dispatchUpdate(req *http.Request)
 }
 
 // set this to conditionally intercept incoming requests to DefenderForAISettingsServerTransport
-var defenderForAiSettingsServerTransportInterceptor interface {
+var defenderForAISettingsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

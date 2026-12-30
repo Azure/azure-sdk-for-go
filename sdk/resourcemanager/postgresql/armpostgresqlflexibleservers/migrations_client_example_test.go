@@ -31,7 +31,7 @@ func ExampleMigrationsClient_Cancel() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armpostgresqlflexibleservers.MigrationsClientCancelResponse{
-	// 	Migration: armpostgresqlflexibleservers.Migration{
+	// 	Migration: &armpostgresqlflexibleservers.Migration{
 	// 		Name: to.Ptr("examplemigration"),
 	// 		Type: to.Ptr("Microsoft.DBforPostgreSQL/flexibleServers/migrations"),
 	// 		ID: to.Ptr("/subscriptions/ffffffff-ffff-ffff-ffff-ffffffffffff/resourceGroups/exampleresourcegroup/providers/Microsoft.DBforPostgreSQL/flexibleServers/exampletarget/migrations/examplemigration"),

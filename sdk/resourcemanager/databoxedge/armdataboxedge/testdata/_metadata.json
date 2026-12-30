@@ -2,5 +2,33 @@
   "apiVersions": {
     "Microsoft.DataBoxEdge": "2023-12-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.DataBoxEdge",
+      "apiVersion": "2023-12-01",
+      "resourceTypes": [
+        "dataBoxEdgeDevices",
+        "dataBoxEdgeDevices/alerts",
+        "dataBoxEdgeDevices/bandwidthSchedules",
+        "dataBoxEdgeDevices/deviceCapacityInfo",
+        "dataBoxEdgeDevices/diagnosticProactiveLogCollectionSettings",
+        "dataBoxEdgeDevices/diagnosticRemoteSupportSettings",
+        "dataBoxEdgeDevices/jobs",
+        "dataBoxEdgeDevices/networkSettings",
+        "dataBoxEdgeDevices/operationsStatus",
+        "dataBoxEdgeDevices/orders",
+        "dataBoxEdgeDevices/roles",
+        "dataBoxEdgeDevices/roles/addons",
+        "dataBoxEdgeDevices/roles/monitoringConfig",
+        "dataBoxEdgeDevices/shares",
+        "dataBoxEdgeDevices/storageAccountCredentials",
+        "dataBoxEdgeDevices/storageAccounts",
+        "dataBoxEdgeDevices/storageAccounts/containers",
+        "dataBoxEdgeDevices/triggers",
+        "dataBoxEdgeDevices/updateSummary",
+        "dataBoxEdgeDevices/users"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

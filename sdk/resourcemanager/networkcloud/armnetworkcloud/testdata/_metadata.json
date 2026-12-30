@@ -2,5 +2,34 @@
   "apiVersions": {
     "Microsoft.NetworkCloud": "2026-08-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.NetworkCloud",
+      "apiVersion": "2026-08-01-preview",
+      "resourceTypes": [
+        "accessBridges",
+        "bareMetalMachines",
+        "cloudServicesNetworks",
+        "clusterManagers",
+        "clusters",
+        "clusters/bareMetalMachineKeySets",
+        "clusters/bmcKeySets",
+        "clusters/metricsConfigurations",
+        "kubernetesClusters",
+        "kubernetesClusters/agentPools",
+        "kubernetesClusters/features",
+        "kubernetesVersions",
+        "l2Networks",
+        "l3Networks",
+        "rackSkus",
+        "racks",
+        "storageAppliances",
+        "trunkedNetworks",
+        "virtualMachines",
+        "virtualMachines/consoles",
+        "volumes"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

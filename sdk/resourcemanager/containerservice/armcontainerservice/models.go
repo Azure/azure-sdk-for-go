@@ -214,6 +214,12 @@ type AgentPoolDeleteMachinesParameter struct {
 	MachineNames []*string
 }
 
+// AgentPoolFlexNodesProfile - Settings that apply only to FlexNodes agent pools.
+type AgentPoolFlexNodesProfile struct {
+	// Disconnect-tolerance settings.
+	DisconnectTolerance *DisconnectToleranceProfile
+}
+
 // AgentPoolGatewayProfile - Profile of the managed cluster gateway agent pool.
 type AgentPoolGatewayProfile struct {
 	// The Gateway agent pool associates one public IPPrefix for each static egress gateway to provide public egress. The size
@@ -252,18 +258,21 @@ type AgentPoolListResult struct {
 	NextLink *string
 }
 
-// AgentPoolNICPublicIPAddressConfiguration - Public IP configuration applied to a secondary NIC on an agent pool. `ipTags`
-// and `publicIPPrefixID` are mutually exclusive, matching the primary NIC's behavior. For more information, see https://aka.ms/aks/multi-nic
+// AgentPoolNICPublicIPAddressConfiguration - Public IP configuration for one address family on a Standard secondary NIC.
+// Each NIC requires IPv4 and may also configure IPv6 on a dual-stack cluster and secondary subnet. IP tags cannot be combined
+// with a public IP prefix on any configuration of the same NIC. For more information, see https://aka.ms/aks/multi-nic
 type AgentPoolNICPublicIPAddressConfiguration struct {
-	// REQUIRED; IP version of the public IP provisioned for this NIC. Required: its presence is what enables public IP provisioning,
-	// so an empty configuration allocates nothing. `IPv4` is the only accepted value.
+	// REQUIRED; Address family of this public IP configuration. IPv4 is required on the NIC; an additional IPv6 configuration
+	// requires a dual-stack cluster and secondary subnet. Each family may appear at most once.
 	PublicIPAddressVersion *AgentPoolNICPublicIPAddressVersion
 
-	// IP tags to attach to the public IP allocated for this NIC. Each tag's `ipTagType` must be `FirstPartyUsage`, `NetworkDomain`,
-	// or `RoutingPreference`. Mutually exclusive with `publicIPPrefixID`.
+	// IP tags supported for the address family of this public IP configuration. Each tag's `ipTagType` must be `FirstPartyUsage`,
+	// `NetworkDomain`, or `RoutingPreference`. RoutingPreference=Internet is supported only for IPv4. No configuration on the
+	// same NIC may use a public IP prefix when tags are specified.
 	IPTags []*IPTag
 
-	// The resource ID of a public IP prefix to draw this NIC's public IP from. Mutually exclusive with `ipTags`.
+	// The resource ID of a public IP prefix with the same address family as this configuration. An IPv6 prefix requires an IPv4
+	// prefix on the same NIC. No configuration on that NIC may use IP tags when a prefix is specified.
 	PublicIPPrefixID *string
 }
 
@@ -274,10 +283,12 @@ type AgentPoolNetworkInterface struct {
 	// pool VM SKU supports accelerated networking. Validation will fail if it is enabled on an unsupported SKU or NIC configuration.
 	EnableAcceleratedNetworking *bool
 
-	// Public IP configuration for this secondary NIC. Only valid when `type` is `Standard`. Set `publicIPAddressVersion` to provision
-	// a per-VM instance-level public IP for the NIC, then optionally shape it with `ipTags` or `publicIPPrefixID`. If omitted,
-	// no public IP is provisioned. Idle timeout is not configurable. For more information, see https://aka.ms/aks/multi-nic
-	PublicIPAddressConfiguration *AgentPoolNICPublicIPAddressConfiguration
+	// Public IP configurations for a Standard secondary NIC on a VirtualMachineScaleSets pool. Specify IPv4 alone, or IPv4 and
+	// IPv6 in either order. IPv6 requires a dual-stack cluster and secondary subnet. AKS Automatic and node auto-provisioning
+	// are unsupported. Configurations are immutable after creation. If omitted on creation, no public IP is provisioned. Older
+	// APIs expose IPv4 only; unchanged GET/PUT round trips preserve the full stored configuration. For more information, see
+	// https://aka.ms/aks/multi-nic
+	PublicIPAddressConfigurations []*AgentPoolNICPublicIPAddressConfiguration
 
 	// Type of NIC to be provisioned on the VM.
 	Type *AgentPoolNetworkInterfaceType
@@ -774,6 +785,9 @@ type BootstrapNetworkingConfig struct {
 
 // BootstrapNodeConfig - Node configuration returned as part of FlexNode bootstrap data.
 type BootstrapNodeConfig struct {
+	// READ-ONLY; The effective disconnect-tolerance setting for nodes joining this FlexNode agent pool.
+	DisconnectTolerance *DisconnectToleranceProfile
+
 	// READ-ONLY; Kubelet configuration.
 	Kubelet *BootstrapKubeletConfig
 
@@ -1162,6 +1176,14 @@ type DetectedUpgradeIssue struct {
 
 	// READ-ONLY; The severity of the detected issue.
 	Severity *UpgradeIssueSeverity
+}
+
+// DisconnectToleranceProfile - Disconnect-tolerance settings for FlexNode nodes.
+type DisconnectToleranceProfile struct {
+	// Whether nodes keep running their local workloads when disconnected from the API server. The default is true for FlexNode
+	// agent pools. Turn it off to keep standard Kubernetes behavior, where pods on an unreachable node are evicted and rescheduled
+	// on other nodes.
+	Enabled *bool
 }
 
 // EndpointDependency - A domain name that AKS agent nodes are reaching at.
@@ -1921,6 +1943,12 @@ type MachineBillingProfile struct {
 	SpotMaxPrice *float32
 }
 
+// MachineFlexNodesProfile - Effective FlexNode-only settings for a machine, set by AKS from its agent pool.
+type MachineFlexNodesProfile struct {
+	// Disconnect-tolerance settings.
+	DisconnectTolerance *DisconnectToleranceProfile
+}
+
 // MachineHardwareProfile - The hardware and GPU settings of the machine.
 type MachineHardwareProfile struct {
 	// GPUInstanceProfile to be used to specify GPU MIG instance profile for supported GPU VM SKU.
@@ -2108,6 +2136,9 @@ type MachineProperties struct {
 	// is updated. Specify an if-match or if-none-match header with the eTag value for a subsequent request to enable optimistic
 	// concurrency per the normal eTag convention.
 	ETag *string
+
+	// READ-ONLY; The effective FlexNode-only settings for this machine. Returned only for FlexNode machines.
+	FlexNodesProfile *MachineFlexNodesProfile
 
 	// READ-ONLY; The version of node image.
 	NodeImageVersion *string
@@ -2506,6 +2537,9 @@ type ManagedClusterAgentPoolProfile struct {
 	// Whether to enable UltraSSD
 	EnableUltraSSD *bool
 
+	// FlexNode-only settings. Only valid when the pool type is FlexNodes.
+	FlexNodesProfile *AgentPoolFlexNodesProfile
+
 	// Profile specific to a managed agent pool in Gateway mode. This field cannot be set if agent pool mode is not Gateway.
 	GatewayProfile *AgentPoolGatewayProfile
 
@@ -2734,6 +2768,9 @@ type ManagedClusterAgentPoolProfileProperties struct {
 
 	// Whether to enable UltraSSD
 	EnableUltraSSD *bool
+
+	// FlexNode-only settings. Only valid when the pool type is FlexNodes.
+	FlexNodesProfile *AgentPoolFlexNodesProfile
 
 	// Profile specific to a managed agent pool in Gateway mode. This field cannot be set if agent pool mode is not Gateway.
 	GatewayProfile *AgentPoolGatewayProfile

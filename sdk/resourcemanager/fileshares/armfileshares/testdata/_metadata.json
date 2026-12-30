@@ -2,5 +2,17 @@
   "apiVersions": {
     "Microsoft.FileShares": "2026-06-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.FileShares",
+      "apiVersion": "2026-06-01",
+      "resourceTypes": [
+        "fileShares",
+        "fileShares/fileShareSnapshots",
+        "fileShares/privateEndpointConnections",
+        "fileShares/privateLinkResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

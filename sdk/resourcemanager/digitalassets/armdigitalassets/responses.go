@@ -59,13 +59,13 @@ type ZKPRollupsClientGetResponse struct {
 // ZKPRollupsClientListByResourceGroupResponse contains the response from method ZKPRollupsClient.NewListByResourceGroupPager.
 type ZKPRollupsClientListByResourceGroupResponse struct {
 	// The response of a ZkpRollup list operation.
-	ZkpRollupListResult
+	ZKPRollupListResult
 }
 
 // ZKPRollupsClientListBySubscriptionResponse contains the response from method ZKPRollupsClient.NewListBySubscriptionPager.
 type ZKPRollupsClientListBySubscriptionResponse struct {
 	// The response of a ZkpRollup list operation.
-	ZkpRollupListResult
+	ZKPRollupListResult
 }
 
 // ZKPRollupsClientUpdateResponse contains the response from method ZKPRollupsClient.BeginUpdate.

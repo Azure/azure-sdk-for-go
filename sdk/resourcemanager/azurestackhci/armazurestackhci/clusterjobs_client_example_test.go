@@ -167,7 +167,7 @@ func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateAddSe
 }
 
 // Generated from example definition: 2027-01-01/ClusterJobs_CreateOrUpdate_ConfigureCVM.json
-func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateConfigureCvmJob() {
+func ExampleClusterJobsClient_BeginCreateOrUpdate_clusterJobsCreateOrUpdateConfigureCVMJob() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

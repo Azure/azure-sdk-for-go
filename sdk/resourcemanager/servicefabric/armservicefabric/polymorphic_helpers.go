@@ -14,6 +14,9 @@ func unmarshalPartitionSchemeDescriptionClassification(rawMsg json.RawMessage) (
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b PartitionSchemeDescriptionClassification
 	switch m["partitionScheme"] {
 	case string(PartitionSchemeNamed):
@@ -38,6 +41,9 @@ func unmarshalServicePlacementPolicyDescriptionClassification(rawMsg json.RawMes
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ServicePlacementPolicyDescriptionClassification
 	switch m["type"] {
@@ -77,6 +83,9 @@ func unmarshalServiceResourcePropertiesClassification(rawMsg json.RawMessage) (S
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ServiceResourcePropertiesClassification
 	switch m["serviceKind"] {
 	case string(ServiceKindStateful):
@@ -99,6 +108,9 @@ func unmarshalServiceResourceUpdatePropertiesClassification(rawMsg json.RawMessa
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ServiceResourceUpdatePropertiesClassification
 	switch m["serviceKind"] {

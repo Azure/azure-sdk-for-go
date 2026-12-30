@@ -62,7 +62,7 @@ type FlowsServer struct {
 	BeginSetSourceAddresses func(ctx context.Context, resourceGroupName string, connectionName string, flowName string, sourceAddresses armdatatransfer.SetSourceAddresses, options *armdatatransfer.FlowsClientBeginSetSourceAddressesOptions) (resp azfake.PollerResponder[armdatatransfer.FlowsClientSetSourceAddressesResponse], errResp azfake.ErrorResponder)
 
 	// BeginUpdate is the fake for method FlowsClient.BeginUpdate
-	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginUpdate func(ctx context.Context, resourceGroupName string, connectionName string, flowName string, flow armdatatransfer.FlowsPatch, options *armdatatransfer.FlowsClientBeginUpdateOptions) (resp azfake.PollerResponder[armdatatransfer.FlowsClientUpdateResponse], errResp azfake.ErrorResponder)
 
 	// Get is the fake for method FlowsClient.Get
@@ -745,9 +745,9 @@ func (f *FlowsServerTransport) dispatchBeginUpdate(req *http.Request) (*http.Res
 		return nil, err
 	}
 
-	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted, http.StatusNoContent}, resp.StatusCode) {
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted}, resp.StatusCode) {
 		f.beginUpdate.remove(req)
-		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted, http.StatusNoContent", resp.StatusCode)}
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted", resp.StatusCode)}
 	}
 	if !server.PollerResponderMore(beginUpdate) {
 		f.beginUpdate.remove(req)

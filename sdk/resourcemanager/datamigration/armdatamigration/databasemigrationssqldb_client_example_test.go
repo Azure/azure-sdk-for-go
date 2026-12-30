@@ -240,7 +240,7 @@ func ExampleDatabaseMigrationsSQLDbClient_BeginRetry() {
 }
 
 // Generated from example definition: 2025-09-01-preview/SqlDbGetDatabaseMigration.json
-func ExampleDatabaseMigrationsSQLDbClient_Get_getSqlDbDatabaseMigrationWithoutTheExpandParameter() {
+func ExampleDatabaseMigrationsSQLDbClient_Get_getSqlDBDatabaseMigrationWithoutTheExpandParameter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -283,7 +283,7 @@ func ExampleDatabaseMigrationsSQLDbClient_Get_getSqlDbDatabaseMigrationWithoutTh
 }
 
 // Generated from example definition: 2025-09-01-preview/SqlDbGetDatabaseMigrationExpanded.json
-func ExampleDatabaseMigrationsSQLDbClient_Get_getSqlDbDatabaseMigrationWithTheExpandParameter() {
+func ExampleDatabaseMigrationsSQLDbClient_Get_getSqlDBDatabaseMigrationWithTheExpandParameter() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

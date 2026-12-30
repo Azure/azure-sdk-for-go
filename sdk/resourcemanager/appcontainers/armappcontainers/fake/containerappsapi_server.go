@@ -58,8 +58,8 @@ func (c *ContainerAppsAPIServerTransport) dispatchToMethodFake(req *http.Request
 	go func() {
 		var intercepted bool
 		var res result
-		if containerAppsApiServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = containerAppsApiServerTransportInterceptor.Do(req)
+		if containerAppsAPIServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = containerAppsAPIServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -146,7 +146,7 @@ func (c *ContainerAppsAPIServerTransport) dispatchJobExecution(req *http.Request
 }
 
 // set this to conditionally intercept incoming requests to ContainerAppsAPIServerTransport
-var containerAppsApiServerTransportInterceptor interface {
+var containerAppsAPIServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

@@ -8,12 +8,12 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v9"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v10"
 	"log"
 )
 
-// Generated from example definition: 2026-09-02-preview/ListAvailableContainerServiceVmSkus.json
-func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSkUsForALocation() {
+// Generated from example definition: 2026-10-02-preview/ListAvailableContainerServiceVmSkus.json
+func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSKUsForALocation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -210,8 +210,8 @@ func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSkUsFor
 	}
 }
 
-// Generated from example definition: 2026-09-02-preview/ListAvailableContainerServiceVmSkusWithExtendedLocations.json
-func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSkUsWithExtendedLocationInformation() {
+// Generated from example definition: 2026-10-02-preview/ListAvailableContainerServiceVmSkusWithExtendedLocations.json
+func ExampleVMSKUsClient_NewListPager_listsAllAvailableContainerServiceVMSKUsWithExtendedLocationInformation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -2,5 +2,32 @@
   "apiVersions": {
     "Microsoft.HorizonDb": "2026-10-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.HorizonDb",
+      "apiVersion": "2026-10-01-preview",
+      "resourceTypes": [
+        "clusters",
+        "clusters/authentications",
+        "clusters/changeDataCapture",
+        "clusters/changeDataCaptureConfigurations",
+        "clusters/changeDataCaptureDestinations",
+        "clusters/changeDataCaptureDestinations/identityAssignments",
+        "clusters/endpoints",
+        "clusters/logCaptureConfigurations",
+        "clusters/logFiles",
+        "clusters/microsoftEntraAdministrators",
+        "clusters/pools",
+        "clusters/pools/firewallRules",
+        "clusters/pools/maintenanceEvents",
+        "clusters/pools/nodes",
+        "clusters/privateLinkResources",
+        "locations",
+        "locations/capabilities",
+        "locations/parameterGroups",
+        "parameterGroups"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

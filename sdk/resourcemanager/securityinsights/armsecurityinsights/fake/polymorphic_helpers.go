@@ -17,6 +17,9 @@ func unmarshalAlertRuleClassification(rawMsg json.RawMessage) (armsecurityinsigh
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armsecurityinsights.AlertRuleClassification
 	switch m["kind"] {
 	case string(armsecurityinsights.AlertRuleKindFusion):
@@ -48,6 +51,9 @@ func unmarshalCustomEntityQueryClassification(rawMsg json.RawMessage) (armsecuri
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armsecurityinsights.CustomEntityQueryClassification
 	switch m["kind"] {
 	case string(armsecurityinsights.CustomEntityQueryKindActivity):
@@ -68,6 +74,9 @@ func unmarshalDataConnectorClassification(rawMsg json.RawMessage) (armsecurityin
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armsecurityinsights.DataConnectorClassification
 	switch m["kind"] {
@@ -138,6 +147,9 @@ func unmarshalDataConnectorDefinitionClassification(rawMsg json.RawMessage) (arm
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armsecurityinsights.DataConnectorDefinitionClassification
 	switch m["kind"] {
 	case string(armsecurityinsights.DataConnectorDefinitionKindCustomizable):
@@ -158,6 +170,9 @@ func unmarshalDataConnectorsCheckRequirementsClassification(rawMsg json.RawMessa
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armsecurityinsights.DataConnectorsCheckRequirementsClassification
 	switch m["kind"] {
@@ -216,6 +231,9 @@ func unmarshalSecurityMLAnalyticsSettingClassification(rawMsg json.RawMessage) (
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armsecurityinsights.SecurityMLAnalyticsSettingClassification
 	switch m["kind"] {
 	case string(armsecurityinsights.SecurityMLAnalyticsSettingsKindAnomaly):
@@ -236,6 +254,9 @@ func unmarshalSettingsClassification(rawMsg json.RawMessage) (armsecurityinsight
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armsecurityinsights.SettingsClassification
 	switch m["kind"] {

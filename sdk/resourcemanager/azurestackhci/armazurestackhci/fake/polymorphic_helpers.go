@@ -17,6 +17,9 @@ func unmarshalEdgeDeviceClassification(rawMsg json.RawMessage) (armazurestackhci
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armazurestackhci.EdgeDeviceClassification
 	switch m["kind"] {
 	case string(armazurestackhci.DeviceKindHCI):
@@ -37,6 +40,9 @@ func unmarshalEdgeDeviceJobClassification(rawMsg json.RawMessage) (armazurestack
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armazurestackhci.EdgeDeviceJobClassification
 	switch m["kind"] {

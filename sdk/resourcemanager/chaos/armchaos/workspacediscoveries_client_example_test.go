@@ -159,7 +159,7 @@ func ExampleWorkspaceDiscoveriesClient_Get_getATerminalFailedDiscoveryWithoutAnA
 }
 
 // Generated from example definition: 2026-11-01/WorkspaceDiscoveries_Get_InProgress.json
-func ExampleWorkspaceDiscoveriesClient_Get_readARunningDiscoveryWithHttp200WithoutInventingAcceptedCoverage() {
+func ExampleWorkspaceDiscoveriesClient_Get_readARunningDiscoveryWithHTTP200WithoutInventingAcceptedCoverage() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

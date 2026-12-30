@@ -2,5 +2,14 @@
   "apiVersions": {
     "Microsoft.ContainerService": "2025-05-02-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.ContainerService",
+      "apiVersion": "2025-05-02-preview",
+      "resourceTypes": [
+        "deploymentSafeguards"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

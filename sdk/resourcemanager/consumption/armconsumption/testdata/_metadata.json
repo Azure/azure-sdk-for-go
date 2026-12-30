@@ -2,5 +2,16 @@
   "apiVersions": {
     "Microsoft.Consumption": "2026-06-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Consumption",
+      "apiVersion": "2026-06-01",
+      "resourceTypes": [
+        "budgets",
+        "credits",
+        "pricesheets"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

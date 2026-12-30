@@ -2,5 +2,60 @@
   "apiVersions": {
     "Microsoft.Billing": "2024-04-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Billing",
+      "apiVersion": "2024-04-01",
+      "resourceTypes": [
+        "billingAccounts",
+        "billingAccounts/agreements",
+        "billingAccounts/associatedTenants",
+        "billingAccounts/availableBalance",
+        "billingAccounts/billingProfiles",
+        "billingAccounts/billingProfiles/availableBalance",
+        "billingAccounts/billingProfiles/billingRoleAssignments",
+        "billingAccounts/billingProfiles/billingRoleDefinitions",
+        "billingAccounts/billingProfiles/billingSubscriptions",
+        "billingAccounts/billingProfiles/customers",
+        "billingAccounts/billingProfiles/customers/billingRoleAssignments",
+        "billingAccounts/billingProfiles/customers/billingRoleDefinitions",
+        "billingAccounts/billingProfiles/customers/policies",
+        "billingAccounts/billingProfiles/customers/transfers",
+        "billingAccounts/billingProfiles/invoiceSections",
+        "billingAccounts/billingProfiles/invoiceSections/billingRoleAssignments",
+        "billingAccounts/billingProfiles/invoiceSections/billingRoleDefinitions",
+        "billingAccounts/billingProfiles/invoiceSections/transfers",
+        "billingAccounts/billingProfiles/paymentMethodLinks",
+        "billingAccounts/billingProfiles/policies",
+        "billingAccounts/billingRoleAssignments",
+        "billingAccounts/billingRoleDefinitions",
+        "billingAccounts/billingSubscriptionAliases",
+        "billingAccounts/billingSubscriptions",
+        "billingAccounts/billingSubscriptions/invoices",
+        "billingAccounts/customers",
+        "billingAccounts/customers/policies",
+        "billingAccounts/departments",
+        "billingAccounts/departments/billingRoleAssignments",
+        "billingAccounts/departments/billingRoleDefinitions",
+        "billingAccounts/departments/enrollmentAccounts",
+        "billingAccounts/enrollmentAccounts",
+        "billingAccounts/enrollmentAccounts/billingRoleAssignments",
+        "billingAccounts/enrollmentAccounts/billingRoleDefinitions",
+        "billingAccounts/invoices",
+        "billingAccounts/paymentMethods",
+        "billingAccounts/policies",
+        "billingAccounts/products",
+        "billingAccounts/reservationOrders",
+        "billingAccounts/reservationOrders/reservations",
+        "billingAccounts/savingsPlanOrders",
+        "billingAccounts/savingsPlanOrders/savingsPlans",
+        "billingProperty",
+        "billingRequests",
+        "paymentMethods",
+        "policies",
+        "transfers"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

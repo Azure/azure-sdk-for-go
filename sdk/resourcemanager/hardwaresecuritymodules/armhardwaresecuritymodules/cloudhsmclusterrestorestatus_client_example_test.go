@@ -30,7 +30,7 @@ func ExampleCloudHsmClusterRestoreStatusClient_Get() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armhardwaresecuritymodules.CloudHsmClusterRestoreStatusClientGetResponse{
-	// 	RestoreResult: armhardwaresecuritymodules.RestoreResult{
+	// 	RestoreResult: &armhardwaresecuritymodules.RestoreResult{
 	// 		Properties: &armhardwaresecuritymodules.BackupRestoreBaseResultProperties{
 	// 			EndTime: to.Ptr(time.Date(2022, time.September, 12, 12, 0, 0, 0, time.UTC)),
 	// 			JobID: to.Ptr("572a45927fc240e1ac075de27371680b"),

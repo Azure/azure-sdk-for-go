@@ -147,7 +147,7 @@ func ExampleServicesClient_BeginCreateOrUpdate_createOrUpdateAServiceWithAllPara
 }
 
 // Generated from example definition: 2025-04-01-preview/legacy/ServiceCreateInDataSovereignRegionWithCmkEnabled.json
-func ExampleServicesClient_BeginCreateOrUpdate_createOrUpdateAServiceWithAllParametersAndCmkEnabledInADataSovereignRegion() {
+func ExampleServicesClient_BeginCreateOrUpdate_createOrUpdateAServiceWithAllParametersAndCMKEnabledInADataSovereignRegion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -566,7 +566,7 @@ func ExampleServicesClient_Get_getMetadata() {
 }
 
 // Generated from example definition: 2025-04-01-preview/legacy/ServiceGetInDataSovereignRegionWithCmkEnabled.json
-func ExampleServicesClient_Get_getMetadataForCmkEnabledServiceInDataSovereignRegion() {
+func ExampleServicesClient_Get_getMetadataForCMKEnabledServiceInDataSovereignRegion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

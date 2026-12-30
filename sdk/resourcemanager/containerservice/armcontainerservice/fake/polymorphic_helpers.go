@@ -6,7 +6,7 @@ package fake
 
 import (
 	"encoding/json"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v9"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/containerservice/armcontainerservice/v10"
 )
 
 func unmarshalGenerateUpgradeInsightsContentClassification(rawMsg json.RawMessage) (armcontainerservice.GenerateUpgradeInsightsContentClassification, error) {
@@ -16,6 +16,9 @@ func unmarshalGenerateUpgradeInsightsContentClassification(rawMsg json.RawMessag
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armcontainerservice.GenerateUpgradeInsightsContentClassification
 	switch m["upgradeType"] {

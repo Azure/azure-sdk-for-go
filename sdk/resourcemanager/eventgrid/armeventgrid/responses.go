@@ -774,7 +774,7 @@ type PartnerTopicsClientListBySubscriptionResponse struct {
 // PartnerTopicsClientUpdateResponse contains the response from method PartnerTopicsClient.Update.
 type PartnerTopicsClientUpdateResponse struct {
 	// Event Grid Partner Topic.
-	PartnerTopic
+	PartnerTopic *PartnerTopic
 }
 
 // PermissionBindingsClientCreateOrUpdateResponse contains the response from method PermissionBindingsClient.BeginCreateOrUpdate.

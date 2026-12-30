@@ -295,16 +295,16 @@ func (client *FactoriesClient) getHandleResponse(resp *http.Response, successCod
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - factoryName - The factory name.
-//   - policy - Data Plane user access policy definition.
+//   - policyParam - Data Plane user access policy definition.
 //   - options - FactoriesClientGetDataPlaneAccessOptions contains the optional parameters for the FactoriesClient.GetDataPlaneAccess
 //     method.
-func (client *FactoriesClient) GetDataPlaneAccess(ctx context.Context, resourceGroupName string, factoryName string, policy UserAccessPolicy, options *FactoriesClientGetDataPlaneAccessOptions) (FactoriesClientGetDataPlaneAccessResponse, error) {
+func (client *FactoriesClient) GetDataPlaneAccess(ctx context.Context, resourceGroupName string, factoryName string, policyParam UserAccessPolicy, options *FactoriesClientGetDataPlaneAccessOptions) (FactoriesClientGetDataPlaneAccessResponse, error) {
 	var err error
 	const operationName = "FactoriesClient.GetDataPlaneAccess"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
-	req, err := client.getDataPlaneAccessCreateRequest(ctx, resourceGroupName, factoryName, policy, options)
+	req, err := client.getDataPlaneAccessCreateRequest(ctx, resourceGroupName, factoryName, policyParam, options)
 	if err != nil {
 		return FactoriesClientGetDataPlaneAccessResponse{}, err
 	}
@@ -317,7 +317,7 @@ func (client *FactoriesClient) GetDataPlaneAccess(ctx context.Context, resourceG
 }
 
 // getDataPlaneAccessCreateRequest creates the GetDataPlaneAccess request.
-func (client *FactoriesClient) getDataPlaneAccessCreateRequest(ctx context.Context, resourceGroupName string, factoryName string, policy UserAccessPolicy, _ *FactoriesClientGetDataPlaneAccessOptions) (*policy.Request, error) {
+func (client *FactoriesClient) getDataPlaneAccessCreateRequest(ctx context.Context, resourceGroupName string, factoryName string, policyParam UserAccessPolicy, _ *FactoriesClientGetDataPlaneAccessOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/getDataPlaneAccess"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -340,7 +340,7 @@ func (client *FactoriesClient) getDataPlaneAccessCreateRequest(ctx context.Conte
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
-	if err := runtime.MarshalAsJSON(req, policy); err != nil {
+	if err := runtime.MarshalAsJSON(req, policyParam); err != nil {
 		return nil, err
 	}
 	return req, nil

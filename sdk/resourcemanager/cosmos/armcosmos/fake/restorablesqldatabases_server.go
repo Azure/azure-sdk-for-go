@@ -58,8 +58,8 @@ func (r *RestorableSQLDatabasesServerTransport) dispatchToMethodFake(req *http.R
 	go func() {
 		var intercepted bool
 		var res result
-		if restorableSqlDatabasesServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = restorableSqlDatabasesServerTransportInterceptor.Do(req)
+		if restorableSQLDatabasesServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = restorableSQLDatabasesServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -123,7 +123,7 @@ func (r *RestorableSQLDatabasesServerTransport) dispatchNewListPager(req *http.R
 }
 
 // set this to conditionally intercept incoming requests to RestorableSQLDatabasesServerTransport
-var restorableSqlDatabasesServerTransportInterceptor interface {
+var restorableSQLDatabasesServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

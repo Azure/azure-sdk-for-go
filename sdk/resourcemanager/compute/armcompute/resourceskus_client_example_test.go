@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2021-07-01/skus/ListAvailableResourceSkus.json
-func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUs() {
+func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSKUs() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -220,7 +220,7 @@ func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUs() {
 }
 
 // Generated from example definition: 2021-07-01/skus/ListAvailableResourceSkusForARegion.json
-func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUsForTheSpecifiedRegion() {
+func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSKUsForTheSpecifiedRegion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -428,7 +428,7 @@ func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUsForTheS
 }
 
 // Generated from example definition: 2021-07-01/skus/ListAvailableResourceSkusWithExtendedLocations.json
-func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSkUsWithExtendedLocationInformation() {
+func ExampleResourceSKUsClient_NewListPager_listsAllAvailableResourceSKUsWithExtendedLocationInformation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

@@ -17,6 +17,9 @@ func unmarshalBaseExportModelClassification(rawMsg json.RawMessage) (armterrafor
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b armterraform.BaseExportModelClassification
 	switch m["type"] {
 	case string(armterraform.TypeExportQuery):

@@ -30,7 +30,7 @@ func ExampleProtectionContainerOperationResultsClient_Get() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.ProtectionContainerOperationResultsClientGetResponse{
-	// 	ProtectionContainerResource: armrecoveryservicesbackup.ProtectionContainerResource{
+	// 	ProtectionContainerResource: &armrecoveryservicesbackup.ProtectionContainerResource{
 	// 		Name: to.Ptr("VMAppContainer;Compute;testRG;testSQL"),
 	// 		Type: to.Ptr("Microsoft.RecoveryServices/vaults/backupFabrics/protectionContainers"),
 	// 		ID: to.Ptr("/Subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testRg/providers/Microsoft.RecoveryServices/vaults/testVault/backupFabrics/Azure/protectionContainers/VMAppContainer;Compute;testRG;testSQL"),

@@ -14,6 +14,9 @@ func unmarshalIdentityProviderClassification(rawMsg json.RawMessage) (IdentityPr
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b IdentityProviderClassification
 	switch m["type"] {
 	case string(IdentityProviderTypeMicrosoftEntraID):

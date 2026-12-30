@@ -131,7 +131,7 @@ func ExampleCustomLocationsClient_FindTargetResourceGroup() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armextendedlocation.CustomLocationsClientFindTargetResourceGroupResponse{
-	// 	CustomLocationFindTargetResourceGroupResult: armextendedlocation.CustomLocationFindTargetResourceGroupResult{
+	// 	CustomLocationFindTargetResourceGroupResult: &armextendedlocation.CustomLocationFindTargetResourceGroupResult{
 	// 		MatchedResourceSyncRule: to.Ptr("/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/testresourcegroup/providers/Microsoft.ExtendedLocation/customLocations/tesla-customlocation-1-chumpishness/resourceSyncRules/test-resource-sync-rule"),
 	// 		TargetResourceGroup: to.Ptr("/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/target-resource-group/"),
 	// 	},

@@ -75,7 +75,7 @@ func ExampleFileSharesClient_Create_putSharesWithAccessTier() {
 }
 
 // Generated from example definition: 2026-09-01/FileSharesPut_NFS.json
-func ExampleFileSharesClient_Create_createNfsShares() {
+func ExampleFileSharesClient_Create_createNFSShares() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

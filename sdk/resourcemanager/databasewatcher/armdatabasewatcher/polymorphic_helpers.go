@@ -14,6 +14,9 @@ func unmarshalTargetPropertiesClassification(rawMsg json.RawMessage) (TargetProp
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b TargetPropertiesClassification
 	switch m["targetType"] {
 	case "SqlDb":

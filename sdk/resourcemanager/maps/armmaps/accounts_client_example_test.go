@@ -12,22 +12,22 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-10-01-preview/CreateAccountEncryption.json
-func ExampleAccountsClient_CreateOrUpdate_createAccountWithEncryption() {
+// Generated from example definition: 2026-12-01/CreateAccountEncryption.json
+func ExampleAccountsClient_BeginCreateOrUpdate_createAccountWithEncryption() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewAccountsClient().CreateOrUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.Account{
+	poller, err := clientFactory.NewAccountsClient().BeginCreateOrUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.Account{
 		Identity: &armmaps.ManagedServiceIdentity{
 			Type: to.Ptr(armmaps.ManagedServiceIdentityTypeUserAssigned),
 			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
-				"/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": {},
+				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": {},
 			},
 		},
 		Kind:     to.Ptr(armmaps.KindGen2),
@@ -37,7 +37,7 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithEncryption() {
 				CustomerManagedKeyEncryption: &armmaps.CustomerManagedKeyEncryption{
 					KeyEncryptionKeyIdentity: &armmaps.KeyEncryptionKeyIdentity{
 						IdentityType:                   to.Ptr(armmaps.KeyEncryptionKeyIdentityTypeUserAssignedIdentity),
-						UserAssignedIdentityResourceID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName"),
+						UserAssignedIdentityResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName"),
 					},
 					KeyEncryptionKeyURL: to.Ptr("https://contosovault.vault.azure.net/keys/contosokek"),
 				},
@@ -50,6 +50,10 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithEncryption() {
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
@@ -57,13 +61,13 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithEncryption() {
 	// 	Account: armmaps.Account{
 	// 		Name: to.Ptr("myMapsAccount"),
 	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
 	// 		Identity: &armmaps.ManagedServiceIdentity{
 	// 			Type: to.Ptr(armmaps.ManagedServiceIdentityTypeUserAssigned),
 	// 			PrincipalID: to.Ptr("77f72dac-e0aa-484e-9acd-e5e7075310ef"),
 	// 			TenantID: to.Ptr("06006684-60c1-4954-a20c-ffd8fbea7276"),
 	// 			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
-	// 				"/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": &armmaps.UserAssignedIdentity{
+	// 				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": &armmaps.UserAssignedIdentity{
 	// 					ClientID: to.Ptr("b602d315-01b5-4265-af23-859edc4f2431"),
 	// 					PrincipalID: to.Ptr("ac287332-364a-41d9-a567-9ad86b9fc299"),
 	// 				},
@@ -76,12 +80,12 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithEncryption() {
 	// 				CustomerManagedKeyEncryption: &armmaps.CustomerManagedKeyEncryption{
 	// 					KeyEncryptionKeyIdentity: &armmaps.KeyEncryptionKeyIdentity{
 	// 						IdentityType: to.Ptr(armmaps.KeyEncryptionKeyIdentityTypeUserAssignedIdentity),
-	// 						UserAssignedIdentityResourceID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName"),
+	// 						UserAssignedIdentityResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName"),
 	// 					},
 	// 					KeyEncryptionKeyURL: to.Ptr("https://contosovault.vault.azure.net/keys/contosokek"),
 	// 				},
 	// 			},
-	// 			ProvisioningState: to.Ptr("Succeeded"),
+	// 			ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
 	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
 	// 		},
 	// 		SKU: &armmaps.SKU{
@@ -90,31 +94,31 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithEncryption() {
 	// 		},
 	// 		SystemData: &armmaps.SystemData{
 	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedBy: to.Ptr("string"),
+	// 			CreatedBy: to.Ptr("8f4c2d2a-7c67-4f65-9f8a-2a9a14345678"),
 	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
 	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("string"),
+	// 			LastModifiedBy: to.Ptr("9a5d3e3b-8d78-4a76-af9b-3bab25456789"),
 	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
 	// 		},
 	// 		Tags: map[string]*string{
-	// 			"test": to.Ptr("true"),
+	// 			"environment": to.Ptr("production"),
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/CreateAccountGen2.json
-func ExampleAccountsClient_CreateOrUpdate_createGen2Account() {
+// Generated from example definition: 2026-12-01/CreateAccountGen2.json
+func ExampleAccountsClient_BeginCreateOrUpdate_createGen2Account() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewAccountsClient().CreateOrUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.Account{
+	poller, err := clientFactory.NewAccountsClient().BeginCreateOrUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.Account{
 		Kind:     to.Ptr(armmaps.KindGen2),
 		Location: to.Ptr("eastus"),
 		Properties: &armmaps.AccountProperties{
@@ -139,11 +143,15 @@ func ExampleAccountsClient_CreateOrUpdate_createGen2Account() {
 			Name: to.Ptr(armmaps.NameG2),
 		},
 		Tags: map[string]*string{
-			"test": to.Ptr("true"),
+			"environment": to.Ptr("production"),
 		},
 	}, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
@@ -152,7 +160,7 @@ func ExampleAccountsClient_CreateOrUpdate_createGen2Account() {
 	// 	Account: armmaps.Account{
 	// 		Name: to.Ptr("myMapsAccount"),
 	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
 	// 		Kind: to.Ptr(armmaps.KindGen2),
 	// 		Location: to.Ptr("eastus"),
 	// 		Properties: &armmaps.AccountProperties{
@@ -172,7 +180,7 @@ func ExampleAccountsClient_CreateOrUpdate_createGen2Account() {
 	// 					LocationName: to.Ptr("northeurope"),
 	// 				},
 	// 			},
-	// 			ProvisioningState: to.Ptr("Succeeded"),
+	// 			ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
 	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
 	// 		},
 	// 		SKU: &armmaps.SKU{
@@ -181,35 +189,35 @@ func ExampleAccountsClient_CreateOrUpdate_createGen2Account() {
 	// 		},
 	// 		SystemData: &armmaps.SystemData{
 	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedBy: to.Ptr("string"),
+	// 			CreatedBy: to.Ptr("8f4c2d2a-7c67-4f65-9f8a-2a9a14345678"),
 	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
 	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("string"),
+	// 			LastModifiedBy: to.Ptr("9a5d3e3b-8d78-4a76-af9b-3bab25456789"),
 	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
 	// 		},
 	// 		Tags: map[string]*string{
-	// 			"test": to.Ptr("true"),
+	// 			"environment": to.Ptr("production"),
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/CreateAccountManagedIdentity.json
-func ExampleAccountsClient_CreateOrUpdate_createAccountWithManagedIdentities() {
+// Generated from example definition: 2026-12-01/CreateAccountManagedIdentity.json
+func ExampleAccountsClient_BeginCreateOrUpdate_createAccountWithManagedIdentities() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewAccountsClient().CreateOrUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.Account{
+	poller, err := clientFactory.NewAccountsClient().BeginCreateOrUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.Account{
 		Identity: &armmaps.ManagedServiceIdentity{
 			Type: to.Ptr(armmaps.ManagedServiceIdentityType("SystemAssigned, UserAssigned")),
 			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
-				"/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": {},
+				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": {},
 			},
 		},
 		Kind:     to.Ptr(armmaps.KindGen2),
@@ -218,11 +226,11 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithManagedIdentities() {
 			DisableLocalAuth: to.Ptr(false),
 			LinkedResources: []*armmaps.LinkedResource{
 				{
-					ID:         to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
+					ID:         to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
 					UniqueName: to.Ptr("myBatchStorageAccount"),
 				},
 				{
-					ID:         to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
+					ID:         to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
 					UniqueName: to.Ptr("myBlobDataSource"),
 				},
 			},
@@ -231,11 +239,15 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithManagedIdentities() {
 			Name: to.Ptr(armmaps.NameG2),
 		},
 		Tags: map[string]*string{
-			"test": to.Ptr("true"),
+			"environment": to.Ptr("production"),
 		},
 	}, nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
@@ -244,13 +256,13 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithManagedIdentities() {
 	// 	Account: armmaps.Account{
 	// 		Name: to.Ptr("myMapsAccount"),
 	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
 	// 		Identity: &armmaps.ManagedServiceIdentity{
 	// 			Type: to.Ptr(armmaps.ManagedServiceIdentityType("SystemAssigned, UserAssigned")),
 	// 			PrincipalID: to.Ptr("77f72dac-e0aa-484e-9acd-e5e7075310ef"),
 	// 			TenantID: to.Ptr("06006684-60c1-4954-a20c-ffd8fbea7276"),
 	// 			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
-	// 				"/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": &armmaps.UserAssignedIdentity{
+	// 				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": &armmaps.UserAssignedIdentity{
 	// 					ClientID: to.Ptr("b602d315-01b5-4265-af23-859edc4f2431"),
 	// 					PrincipalID: to.Ptr("ac287332-364a-41d9-a567-9ad86b9fc299"),
 	// 				},
@@ -262,15 +274,15 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithManagedIdentities() {
 	// 			DisableLocalAuth: to.Ptr(true),
 	// 			LinkedResources: []*armmaps.LinkedResource{
 	// 				{
-	// 					ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
+	// 					ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
 	// 					UniqueName: to.Ptr("myBatchStorageAccount"),
 	// 				},
 	// 				{
-	// 					ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
+	// 					ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
 	// 					UniqueName: to.Ptr("myBlobDataSource"),
 	// 				},
 	// 			},
-	// 			ProvisioningState: to.Ptr("Succeeded"),
+	// 			ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
 	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
 	// 		},
 	// 		SKU: &armmaps.SKU{
@@ -279,49 +291,333 @@ func ExampleAccountsClient_CreateOrUpdate_createAccountWithManagedIdentities() {
 	// 		},
 	// 		SystemData: &armmaps.SystemData{
 	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedBy: to.Ptr("string"),
+	// 			CreatedBy: to.Ptr("8f4c2d2a-7c67-4f65-9f8a-2a9a14345678"),
 	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
 	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("string"),
+	// 			LastModifiedBy: to.Ptr("9a5d3e3b-8d78-4a76-af9b-3bab25456789"),
 	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
 	// 		},
 	// 		Tags: map[string]*string{
-	// 			"test": to.Ptr("true"),
+	// 			"environment": to.Ptr("production"),
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/DeleteAccount.json
-func ExampleAccountsClient_Delete() {
+// Generated from example definition: 2026-12-01/DeleteAccount.json
+func ExampleAccountsClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewAccountsClient().Delete(ctx, "myResourceGroup", "myMapsAccount", nil)
+	poller, err := clientFactory.NewAccountsClient().BeginDelete(ctx, "myResourceGroup", "myMapsAccount", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
+	}
+	_, err = poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+}
+
+// Generated from example definition: 2026-12-01/UpdateAccount.json
+func ExampleAccountsClient_BeginUpdate_updateAccountTags() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewAccountsClient().BeginUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.AccountUpdateParameters{
+		Tags: map[string]*string{
+			"specialTag": to.Ptr("true"),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armmaps.AccountsClientDeleteResponse{
+	// res = armmaps.AccountsClientUpdateResponse{
+	// 	Account: armmaps.Account{
+	// 		Name: to.Ptr("myMapsAccount"),
+	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		Kind: to.Ptr(armmaps.KindGen2),
+	// 		Location: to.Ptr("eastus"),
+	// 		Properties: &armmaps.AccountProperties{
+	// 			DisableLocalAuth: to.Ptr(false),
+	// 			ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
+	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
+	// 		},
+	// 		SKU: &armmaps.SKU{
+	// 			Name: to.Ptr(armmaps.NameG2),
+	// 			Tier: to.Ptr("Standard"),
+	// 		},
+	// 		SystemData: &armmaps.SystemData{
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
+	// 			CreatedBy: to.Ptr("8f4c2d2a-7c67-4f65-9f8a-2a9a14345678"),
+	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("9a5d3e3b-8d78-4a76-af9b-3bab25456789"),
+	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
+	// 		},
+	// 		Tags: map[string]*string{
+	// 			"specialTag": to.Ptr("true"),
+	// 		},
+	// 	},
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/GetAccount.json
+// Generated from example definition: 2026-12-01/UpdateAccountEncryption.json
+func ExampleAccountsClient_BeginUpdate_updateAccountEncryption() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewAccountsClient().BeginUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.AccountUpdateParameters{
+		Identity: &armmaps.ManagedServiceIdentity{
+			Type: to.Ptr(armmaps.ManagedServiceIdentityTypeSystemAssigned),
+			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
+				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": nil,
+			},
+		},
+		Properties: &armmaps.AccountUpdateProperties{
+			Encryption: &armmaps.Encryption{
+				CustomerManagedKeyEncryption: &armmaps.CustomerManagedKeyEncryption{
+					KeyEncryptionKeyIdentity: &armmaps.KeyEncryptionKeyIdentity{
+						IdentityType: to.Ptr(armmaps.KeyEncryptionKeyIdentityTypeSystemAssignedIdentity),
+					},
+					KeyEncryptionKeyURL: to.Ptr("https://contosovault.vault.azure.net/keys/contosokek"),
+				},
+			},
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armmaps.AccountsClientUpdateResponse{
+	// 	Account: armmaps.Account{
+	// 		Name: to.Ptr("myMapsAccount"),
+	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		Identity: &armmaps.ManagedServiceIdentity{
+	// 			Type: to.Ptr(armmaps.ManagedServiceIdentityTypeSystemAssigned),
+	// 			PrincipalID: to.Ptr("77f72dac-e0aa-484e-9acd-e5e7075310ef"),
+	// 			TenantID: to.Ptr("06006684-60c1-4954-a20c-ffd8fbea7276"),
+	// 			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
+	// 				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": &armmaps.UserAssignedIdentity{
+	// 					ClientID: to.Ptr("b602d315-01b5-4265-af23-859edc4f2431"),
+	// 					PrincipalID: to.Ptr("ac287332-364a-41d9-a567-9ad86b9fc299"),
+	// 				},
+	// 			},
+	// 		},
+	// 		Kind: to.Ptr(armmaps.KindGen2),
+	// 		Location: to.Ptr("eastus"),
+	// 		Properties: &armmaps.AccountProperties{
+	// 			Encryption: &armmaps.Encryption{
+	// 				CustomerManagedKeyEncryption: &armmaps.CustomerManagedKeyEncryption{
+	// 					KeyEncryptionKeyIdentity: &armmaps.KeyEncryptionKeyIdentity{
+	// 						IdentityType: to.Ptr(armmaps.KeyEncryptionKeyIdentityTypeSystemAssignedIdentity),
+	// 					},
+	// 					KeyEncryptionKeyURL: to.Ptr("https://contosovault.vault.azure.net/keys/contosokek"),
+	// 				},
+	// 			},
+	// 			ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
+	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
+	// 		},
+	// 		SKU: &armmaps.SKU{
+	// 			Name: to.Ptr(armmaps.NameG2),
+	// 			Tier: to.Ptr("Standard"),
+	// 		},
+	// 		SystemData: &armmaps.SystemData{
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
+	// 			CreatedBy: to.Ptr("8f4c2d2a-7c67-4f65-9f8a-2a9a14345678"),
+	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("9a5d3e3b-8d78-4a76-af9b-3bab25456789"),
+	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-01/UpdateAccountGen2.json
+func ExampleAccountsClient_BeginUpdate_updateToGen2Account() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewAccountsClient().BeginUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.AccountUpdateParameters{
+		Kind: to.Ptr(armmaps.KindGen2),
+		SKU: &armmaps.SKUUpdate{
+			Name: to.Ptr(armmaps.NameG2),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armmaps.AccountsClientUpdateResponse{
+	// 	Account: armmaps.Account{
+	// 		Name: to.Ptr("myMapsAccount"),
+	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		Kind: to.Ptr(armmaps.KindGen2),
+	// 		Location: to.Ptr("eastus"),
+	// 		Properties: &armmaps.AccountProperties{
+	// 			DisableLocalAuth: to.Ptr(false),
+	// 			LinkedResources: []*armmaps.LinkedResource{
+	// 			},
+	// 			ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
+	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
+	// 		},
+	// 		SKU: &armmaps.SKU{
+	// 			Name: to.Ptr(armmaps.NameG2),
+	// 			Tier: to.Ptr("Standard"),
+	// 		},
+	// 		SystemData: &armmaps.SystemData{
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
+	// 			CreatedBy: to.Ptr("8f4c2d2a-7c67-4f65-9f8a-2a9a14345678"),
+	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("9a5d3e3b-8d78-4a76-af9b-3bab25456789"),
+	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-01/UpdateAccountManagedIdentity.json
+func ExampleAccountsClient_BeginUpdate_updateAccountManagedIdentities() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewAccountsClient().BeginUpdate(ctx, "myResourceGroup", "myMapsAccount", armmaps.AccountUpdateParameters{
+		Identity: &armmaps.ManagedServiceIdentity{
+			Type: to.Ptr(armmaps.ManagedServiceIdentityType("SystemAssigned, UserAssigned")),
+			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
+				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": {},
+			},
+		},
+		Kind: to.Ptr(armmaps.KindGen2),
+		Properties: &armmaps.AccountUpdateProperties{
+			LinkedResources: []*armmaps.LinkedResource{
+				{
+					ID:         to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
+					UniqueName: to.Ptr("myBatchStorageAccount"),
+				},
+			},
+		},
+		SKU: &armmaps.SKUUpdate{
+			Name: to.Ptr(armmaps.NameG2),
+		},
+	}, nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armmaps.AccountsClientUpdateResponse{
+	// 	Account: armmaps.Account{
+	// 		Name: to.Ptr("myMapsAccount"),
+	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		Identity: &armmaps.ManagedServiceIdentity{
+	// 			Type: to.Ptr(armmaps.ManagedServiceIdentityType("SystemAssigned, UserAssigned")),
+	// 			PrincipalID: to.Ptr("77f72dac-e0aa-484e-9acd-e5e7075310ef"),
+	// 			TenantID: to.Ptr("06006684-60c1-4954-a20c-ffd8fbea7276"),
+	// 			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
+	// 				"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": &armmaps.UserAssignedIdentity{
+	// 					ClientID: to.Ptr("b602d315-01b5-4265-af23-859edc4f2431"),
+	// 					PrincipalID: to.Ptr("ac287332-364a-41d9-a567-9ad86b9fc299"),
+	// 				},
+	// 			},
+	// 		},
+	// 		Kind: to.Ptr(armmaps.KindGen2),
+	// 		Location: to.Ptr("eastus"),
+	// 		Properties: &armmaps.AccountProperties{
+	// 			DisableLocalAuth: to.Ptr(false),
+	// 			LinkedResources: []*armmaps.LinkedResource{
+	// 				{
+	// 					ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Storage/accounts/mystorageacc"),
+	// 					UniqueName: to.Ptr("myBatchStorageAccount"),
+	// 				},
+	// 			},
+	// 			ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
+	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
+	// 		},
+	// 		SKU: &armmaps.SKU{
+	// 			Name: to.Ptr(armmaps.NameG2),
+	// 			Tier: to.Ptr("Standard"),
+	// 		},
+	// 		SystemData: &armmaps.SystemData{
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
+	// 			CreatedBy: to.Ptr("8f4c2d2a-7c67-4f65-9f8a-2a9a14345678"),
+	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("9a5d3e3b-8d78-4a76-af9b-3bab25456789"),
+	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
+	// 		},
+	// 	},
+	// }
+}
+
+// Generated from example definition: 2026-12-01/GetAccount.json
 func ExampleAccountsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -336,7 +632,7 @@ func ExampleAccountsClient_Get() {
 	// 	Account: armmaps.Account{
 	// 		Name: to.Ptr("myMapsAccount"),
 	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
 	// 		Kind: to.Ptr(armmaps.KindGen2),
 	// 		Location: to.Ptr("eastus"),
 	// 		Properties: &armmaps.AccountProperties{
@@ -345,8 +641,8 @@ func ExampleAccountsClient_Get() {
 	// 			},
 	// 			Locations: []*armmaps.LocationsItem{
 	// 			},
-	// 			ProvisioningState: to.Ptr("Succeeded"),
-	// 			UniqueID: to.Ptr("string"),
+	// 			ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
+	// 			UniqueID: to.Ptr("maps-account-7f2c4a91"),
 	// 		},
 	// 		SKU: &armmaps.SKU{
 	// 			Name: to.Ptr(armmaps.NameG2),
@@ -354,27 +650,27 @@ func ExampleAccountsClient_Get() {
 	// 		},
 	// 		SystemData: &armmaps.SystemData{
 	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedBy: to.Ptr("string"),
+	// 			CreatedBy: to.Ptr("8f4c2d2a-7c67-4f65-9f8a-2a9a14345678"),
 	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
 	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("string"),
+	// 			LastModifiedBy: to.Ptr("9a5d3e3b-8d78-4a76-af9b-3bab25456789"),
 	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
 	// 		},
 	// 		Tags: map[string]*string{
-	// 			"test": to.Ptr("true"),
+	// 			"environment": to.Ptr("production"),
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/ListKeys.json
+// Generated from example definition: 2026-12-01/ListKeys.json
 func ExampleAccountsClient_ListKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -395,14 +691,14 @@ func ExampleAccountsClient_ListKeys() {
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/AccountListSAS.json
+// Generated from example definition: 2026-12-01/AccountListSAS.json
 func ExampleAccountsClient_ListSas() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -429,14 +725,14 @@ func ExampleAccountsClient_ListSas() {
 	// }
 }
 
-// Generated from example definition: 2025-10-01-preview/ListAccountsByResourceGroup.json
+// Generated from example definition: 2026-12-01/ListAccountsByResourceGroup.json
 func ExampleAccountsClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -457,12 +753,12 @@ func ExampleAccountsClient_NewListByResourceGroupPager() {
 		// 			{
 		// 				Name: to.Ptr("myMapsAccount2"),
 		// 				Type: to.Ptr("Microsoft.Maps/accounts"),
-		// 				ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount2"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount2"),
 		// 				Kind: to.Ptr(armmaps.KindGen2),
 		// 				Location: to.Ptr("eastus"),
 		// 				Properties: &armmaps.AccountProperties{
 		// 					DisableLocalAuth: to.Ptr(false),
-		// 					ProvisioningState: to.Ptr("Succeeded"),
+		// 					ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
 		// 					UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
 		// 				},
 		// 				SKU: &armmaps.SKU{
@@ -470,18 +766,18 @@ func ExampleAccountsClient_NewListByResourceGroupPager() {
 		// 					Tier: to.Ptr("Standard"),
 		// 				},
 		// 				Tags: map[string]*string{
-		// 					"test": to.Ptr("true"),
+		// 					"environment": to.Ptr("production"),
 		// 				},
 		// 			},
 		// 			{
 		// 				Name: to.Ptr("myMapsAccount"),
 		// 				Type: to.Ptr("Microsoft.Maps/accounts"),
-		// 				ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
 		// 				Kind: to.Ptr(armmaps.KindGen2),
 		// 				Location: to.Ptr("eastus"),
 		// 				Properties: &armmaps.AccountProperties{
 		// 					DisableLocalAuth: to.Ptr(true),
-		// 					ProvisioningState: to.Ptr("Succeeded"),
+		// 					ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
 		// 					UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c592"),
 		// 				},
 		// 				SKU: &armmaps.SKU{
@@ -489,7 +785,7 @@ func ExampleAccountsClient_NewListByResourceGroupPager() {
 		// 					Tier: to.Ptr("Standard"),
 		// 				},
 		// 				Tags: map[string]*string{
-		// 					"test": to.Ptr("true"),
+		// 					"environment": to.Ptr("production"),
 		// 				},
 		// 			},
 		// 		},
@@ -498,14 +794,14 @@ func ExampleAccountsClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2025-10-01-preview/ListAccountsBySubscription.json
+// Generated from example definition: 2026-12-01/ListAccountsBySubscription.json
 func ExampleAccountsClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -526,12 +822,12 @@ func ExampleAccountsClient_NewListBySubscriptionPager() {
 		// 			{
 		// 				Name: to.Ptr("myMapsAccount2"),
 		// 				Type: to.Ptr("Microsoft.Maps/accounts"),
-		// 				ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount2"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount2"),
 		// 				Kind: to.Ptr(armmaps.KindGen2),
 		// 				Location: to.Ptr("eastus"),
 		// 				Properties: &armmaps.AccountProperties{
 		// 					DisableLocalAuth: to.Ptr(false),
-		// 					ProvisioningState: to.Ptr("Succeeded"),
+		// 					ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
 		// 					UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
 		// 				},
 		// 				SKU: &armmaps.SKU{
@@ -539,18 +835,18 @@ func ExampleAccountsClient_NewListBySubscriptionPager() {
 		// 					Tier: to.Ptr("Standard"),
 		// 				},
 		// 				Tags: map[string]*string{
-		// 					"test": to.Ptr("true"),
+		// 					"environment": to.Ptr("production"),
 		// 				},
 		// 			},
 		// 			{
 		// 				Name: to.Ptr("myMapsAccount"),
 		// 				Type: to.Ptr("Microsoft.Maps/accounts"),
-		// 				ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
 		// 				Kind: to.Ptr(armmaps.KindGen2),
 		// 				Location: to.Ptr("eastus"),
 		// 				Properties: &armmaps.AccountProperties{
 		// 					DisableLocalAuth: to.Ptr(true),
-		// 					ProvisioningState: to.Ptr("Succeeded"),
+		// 					ProvisioningState: to.Ptr(armmaps.ResourceProvisioningStateSucceeded),
 		// 					UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c592"),
 		// 				},
 		// 				SKU: &armmaps.SKU{
@@ -558,7 +854,7 @@ func ExampleAccountsClient_NewListBySubscriptionPager() {
 		// 					Tier: to.Ptr("Standard"),
 		// 				},
 		// 				Tags: map[string]*string{
-		// 					"test": to.Ptr("true"),
+		// 					"environment": to.Ptr("production"),
 		// 				},
 		// 			},
 		// 		},
@@ -567,14 +863,14 @@ func ExampleAccountsClient_NewListBySubscriptionPager() {
 	}
 }
 
-// Generated from example definition: 2025-10-01-preview/RegenerateKey.json
+// Generated from example definition: 2026-12-01/RegenerateKey.json
 func ExampleAccountsClient_RegenerateKeys() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -593,275 +889,6 @@ func ExampleAccountsClient_RegenerateKeys() {
 	// 		PrimaryKeyLastUpdated: to.Ptr("2021-07-02T01:01:01.1075056Z"),
 	// 		SecondaryKey: to.Ptr("<secondaryKey>"),
 	// 		SecondaryKeyLastUpdated: to.Ptr("2021-07-02T01:01:01.1075056Z"),
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-01-preview/UpdateAccount.json
-func ExampleAccountsClient_Update_updateAccountTags() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewAccountsClient().Update(ctx, "myResourceGroup", "myMapsAccount", armmaps.AccountUpdateParameters{
-		Tags: map[string]*string{
-			"specialTag": to.Ptr("true"),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armmaps.AccountsClientUpdateResponse{
-	// 	Account: armmaps.Account{
-	// 		Name: to.Ptr("myMapsAccount"),
-	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
-	// 		Kind: to.Ptr(armmaps.KindGen2),
-	// 		Location: to.Ptr("eastus"),
-	// 		Properties: &armmaps.AccountProperties{
-	// 			DisableLocalAuth: to.Ptr(false),
-	// 			ProvisioningState: to.Ptr("Succeeded"),
-	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
-	// 		},
-	// 		SKU: &armmaps.SKU{
-	// 			Name: to.Ptr(armmaps.NameG2),
-	// 			Tier: to.Ptr("Standard"),
-	// 		},
-	// 		SystemData: &armmaps.SystemData{
-	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedBy: to.Ptr("string"),
-	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
-	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("string"),
-	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
-	// 		},
-	// 		Tags: map[string]*string{
-	// 			"specialTag": to.Ptr("true"),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-01-preview/UpdateAccountEncryption.json
-func ExampleAccountsClient_Update_updateAccountEncryption() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewAccountsClient().Update(ctx, "myResourceGroup", "myMapsAccount", armmaps.AccountUpdateParameters{
-		Identity: &armmaps.ManagedServiceIdentity{
-			Type: to.Ptr(armmaps.ManagedServiceIdentityTypeSystemAssigned),
-			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
-				"/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": nil,
-			},
-		},
-		Properties: &armmaps.AccountProperties{
-			Encryption: &armmaps.Encryption{
-				CustomerManagedKeyEncryption: &armmaps.CustomerManagedKeyEncryption{
-					KeyEncryptionKeyIdentity: &armmaps.KeyEncryptionKeyIdentity{
-						IdentityType: to.Ptr(armmaps.KeyEncryptionKeyIdentityTypeSystemAssignedIdentity),
-					},
-					KeyEncryptionKeyURL: to.Ptr("https://contosovault.vault.azure.net/keys/contosokek"),
-				},
-			},
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armmaps.AccountsClientUpdateResponse{
-	// 	Account: armmaps.Account{
-	// 		Name: to.Ptr("myMapsAccount"),
-	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
-	// 		Identity: &armmaps.ManagedServiceIdentity{
-	// 			Type: to.Ptr(armmaps.ManagedServiceIdentityTypeSystemAssigned),
-	// 			PrincipalID: to.Ptr("77f72dac-e0aa-484e-9acd-e5e7075310ef"),
-	// 			TenantID: to.Ptr("06006684-60c1-4954-a20c-ffd8fbea7276"),
-	// 			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
-	// 				"/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": &armmaps.UserAssignedIdentity{
-	// 					ClientID: to.Ptr("b602d315-01b5-4265-af23-859edc4f2431"),
-	// 					PrincipalID: to.Ptr("ac287332-364a-41d9-a567-9ad86b9fc299"),
-	// 				},
-	// 			},
-	// 		},
-	// 		Kind: to.Ptr(armmaps.KindGen2),
-	// 		Location: to.Ptr("eastus"),
-	// 		Properties: &armmaps.AccountProperties{
-	// 			Encryption: &armmaps.Encryption{
-	// 				CustomerManagedKeyEncryption: &armmaps.CustomerManagedKeyEncryption{
-	// 					KeyEncryptionKeyIdentity: &armmaps.KeyEncryptionKeyIdentity{
-	// 						IdentityType: to.Ptr(armmaps.KeyEncryptionKeyIdentityTypeSystemAssignedIdentity),
-	// 					},
-	// 					KeyEncryptionKeyURL: to.Ptr("https://contosovault.vault.azure.net/keys/contosokek"),
-	// 				},
-	// 			},
-	// 			ProvisioningState: to.Ptr("Updating"),
-	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
-	// 		},
-	// 		SKU: &armmaps.SKU{
-	// 			Name: to.Ptr(armmaps.NameG2),
-	// 			Tier: to.Ptr("Standard"),
-	// 		},
-	// 		SystemData: &armmaps.SystemData{
-	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedBy: to.Ptr("string"),
-	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
-	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("string"),
-	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-01-preview/UpdateAccountGen2.json
-func ExampleAccountsClient_Update_updateToGen2Account() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewAccountsClient().Update(ctx, "myResourceGroup", "myMapsAccount", armmaps.AccountUpdateParameters{
-		Kind: to.Ptr(armmaps.KindGen2),
-		SKU: &armmaps.SKU{
-			Name: to.Ptr(armmaps.NameG2),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armmaps.AccountsClientUpdateResponse{
-	// 	Account: armmaps.Account{
-	// 		Name: to.Ptr("myMapsAccount"),
-	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
-	// 		Kind: to.Ptr(armmaps.KindGen2),
-	// 		Location: to.Ptr("eastus"),
-	// 		Properties: &armmaps.AccountProperties{
-	// 			DisableLocalAuth: to.Ptr(false),
-	// 			LinkedResources: []*armmaps.LinkedResource{
-	// 			},
-	// 			ProvisioningState: to.Ptr("Succeeded"),
-	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
-	// 		},
-	// 		SKU: &armmaps.SKU{
-	// 			Name: to.Ptr(armmaps.NameG2),
-	// 			Tier: to.Ptr("Standard"),
-	// 		},
-	// 		SystemData: &armmaps.SystemData{
-	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedBy: to.Ptr("string"),
-	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
-	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("string"),
-	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
-	// 		},
-	// 	},
-	// }
-}
-
-// Generated from example definition: 2025-10-01-preview/UpdateAccountManagedIdentity.json
-func ExampleAccountsClient_Update_updateAccountManagedIdentities() {
-	cred, err := azidentity.NewDefaultAzureCredential(nil)
-	if err != nil {
-		log.Fatalf("failed to obtain a credential: %v", err)
-	}
-	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
-	if err != nil {
-		log.Fatalf("failed to create client: %v", err)
-	}
-	res, err := clientFactory.NewAccountsClient().Update(ctx, "myResourceGroup", "myMapsAccount", armmaps.AccountUpdateParameters{
-		Identity: &armmaps.ManagedServiceIdentity{
-			Type: to.Ptr(armmaps.ManagedServiceIdentityType("SystemAssigned, UserAssigned")),
-			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
-				"/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": {},
-			},
-		},
-		Kind: to.Ptr(armmaps.KindGen2),
-		Properties: &armmaps.AccountProperties{
-			LinkedResources: []*armmaps.LinkedResource{
-				{
-					ID:         to.Ptr("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/accounts/{storageName}"),
-					UniqueName: to.Ptr("myBatchStorageAccount"),
-				},
-			},
-		},
-		SKU: &armmaps.SKU{
-			Name: to.Ptr(armmaps.NameG2),
-		},
-	}, nil)
-	if err != nil {
-		log.Fatalf("failed to finish the request: %v", err)
-	}
-	// You could use response here. We use blank identifier for just demo purposes.
-	_ = res
-	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armmaps.AccountsClientUpdateResponse{
-	// 	Account: armmaps.Account{
-	// 		Name: to.Ptr("myMapsAccount"),
-	// 		Type: to.Ptr("Microsoft.Maps/accounts"),
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
-	// 		Identity: &armmaps.ManagedServiceIdentity{
-	// 			Type: to.Ptr(armmaps.ManagedServiceIdentityType("SystemAssigned, UserAssigned")),
-	// 			PrincipalID: to.Ptr("77f72dac-e0aa-484e-9acd-e5e7075310ef"),
-	// 			TenantID: to.Ptr("06006684-60c1-4954-a20c-ffd8fbea7276"),
-	// 			UserAssignedIdentities: map[string]*armmaps.UserAssignedIdentity{
-	// 				"/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.ManagedIdentity/userAssignedIdentities/identityName": &armmaps.UserAssignedIdentity{
-	// 					ClientID: to.Ptr("b602d315-01b5-4265-af23-859edc4f2431"),
-	// 					PrincipalID: to.Ptr("ac287332-364a-41d9-a567-9ad86b9fc299"),
-	// 				},
-	// 			},
-	// 		},
-	// 		Kind: to.Ptr(armmaps.KindGen2),
-	// 		Location: to.Ptr("eastus"),
-	// 		Properties: &armmaps.AccountProperties{
-	// 			DisableLocalAuth: to.Ptr(false),
-	// 			LinkedResources: []*armmaps.LinkedResource{
-	// 				{
-	// 					ID: to.Ptr("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/accounts/{storageName}"),
-	// 					UniqueName: to.Ptr("myBatchStorageAccount"),
-	// 				},
-	// 			},
-	// 			ProvisioningState: to.Ptr("Succeeded"),
-	// 			UniqueID: to.Ptr("b2e763e6-d6f3-4858-9e2b-7cf8df85c593"),
-	// 		},
-	// 		SKU: &armmaps.SKU{
-	// 			Name: to.Ptr(armmaps.NameG2),
-	// 			Tier: to.Ptr("Standard"),
-	// 		},
-	// 		SystemData: &armmaps.SystemData{
-	// 			CreatedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			CreatedBy: to.Ptr("string"),
-	// 			CreatedByType: to.Ptr(armmaps.CreatedByTypeApplication),
-	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.July, 2, 1, 1, 1, 107505600, time.UTC)),
-	// 			LastModifiedBy: to.Ptr("string"),
-	// 			LastModifiedByType: to.Ptr(armmaps.CreatedByTypeApplication),
-	// 		},
 	// 	},
 	// }
 }

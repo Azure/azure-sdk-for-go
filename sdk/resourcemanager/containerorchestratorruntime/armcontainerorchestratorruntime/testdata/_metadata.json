@@ -2,5 +2,17 @@
   "apiVersions": {
     "Microsoft.KubernetesRuntime": "2024-03-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.KubernetesRuntime",
+      "apiVersion": "2024-03-01",
+      "resourceTypes": [
+        "bgpPeers",
+        "loadBalancers",
+        "services",
+        "storageClasses"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

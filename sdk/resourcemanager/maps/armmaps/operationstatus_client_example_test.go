@@ -11,14 +11,14 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2025-10-01-preview/GetOperationStatus.json
+// Generated from example definition: 2026-12-01/GetOperationStatus.json
 func ExampleOperationStatusClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
 	}
 	ctx := context.Background()
-	clientFactory, err := armmaps.NewClientFactory("21a9967a-e8a9-4656-a70b-96ff1c4d05a0", cred, nil)
+	clientFactory, err := armmaps.NewClientFactory("00000000-0000-0000-0000-000000000000", cred, nil)
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
@@ -37,9 +37,9 @@ func ExampleOperationStatusClient_Get() {
 	// 			Code: to.Ptr("BadArgument"),
 	// 			Message: to.Ptr("Invalid SKU provided."),
 	// 		},
-	// 		ID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/providers/Microsoft.Maps/locations/eastus/operationStatuses/01234567-89ab-4def-0123-456789abcdef"),
+	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/providers/Microsoft.Maps/locations/eastus/operationStatuses/01234567-89ab-4def-0123-456789abcdef"),
 	// 		PercentComplete: to.Ptr[float64](0),
-	// 		ResourceID: to.Ptr("/subscriptions/21a9967a-e8a9-4656-a70b-96ff1c4d05a0/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
+	// 		ResourceID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/myResourceGroup/providers/Microsoft.Maps/accounts/myMapsAccount"),
 	// 		StartTime: to.Ptr(time.Date(2024, time.January, 22, 16, 23, 45, 678000000, time.UTC)),
 	// 		Status: to.Ptr("Failed"),
 	// 		Operations: []*armmaps.OperationStatusResult{

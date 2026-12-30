@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/ConfigureProtection.json
-func ExampleProtectedItemsClient_BeginCreateOrUpdate_enableProtectionOnAzureIaasVM() {
+func ExampleProtectedItemsClient_BeginCreateOrUpdate_enableProtectionOnAzureIaasVm() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -67,7 +67,7 @@ func ExampleProtectedItemsClient_BeginCreateOrUpdate_enableProtectionOnAzureIaas
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/StopProtection.json
-func ExampleProtectedItemsClient_BeginCreateOrUpdate_stopProtectionWithRetainDataOnAzureIaasVM() {
+func ExampleProtectedItemsClient_BeginCreateOrUpdate_stopProtectionWithRetainDataOnAzureIaasVm() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

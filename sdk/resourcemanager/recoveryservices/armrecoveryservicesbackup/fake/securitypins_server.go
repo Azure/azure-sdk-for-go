@@ -55,8 +55,8 @@ func (s *SecurityPINsServerTransport) dispatchToMethodFake(req *http.Request, me
 	go func() {
 		var intercepted bool
 		var res result
-		if securityPiNsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = securityPiNsServerTransportInterceptor.Do(req)
+		if securityPINsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = securityPINsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -124,7 +124,7 @@ func (s *SecurityPINsServerTransport) dispatchGet(req *http.Request) (*http.Resp
 }
 
 // set this to conditionally intercept incoming requests to SecurityPINsServerTransport
-var securityPiNsServerTransportInterceptor interface {
+var securityPINsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

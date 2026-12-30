@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2025-12-01-preview/DedicatedHsm_CreateOrUpdate.json
-func ExampleDedicatedHsmClient_BeginCreateOrUpdate_createANewOrUpdateAnExistingDedicatedHsm() {
+func ExampleDedicatedHsmClient_BeginCreateOrUpdate_createANewOrUpdateAnExistingDedicatedHSM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -90,7 +90,7 @@ func ExampleDedicatedHsmClient_BeginCreateOrUpdate_createANewOrUpdateAnExistingD
 }
 
 // Generated from example definition: 2025-12-01-preview/PaymentHsm_CreateOrUpdate.json
-func ExampleDedicatedHsmClient_BeginCreateOrUpdate_createANewOrUpdateAnExistingPaymentHsm() {
+func ExampleDedicatedHsmClient_BeginCreateOrUpdate_createANewOrUpdateAnExistingPaymentHSM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -186,7 +186,7 @@ func ExampleDedicatedHsmClient_BeginCreateOrUpdate_createANewOrUpdateAnExistingP
 }
 
 // Generated from example definition: 2025-12-01-preview/PaymentHsm_CreateOrUpdate_WithManagementProfile.json
-func ExampleDedicatedHsmClient_BeginCreateOrUpdate_createANewOrUpdateAnExistingPaymentHsmWithManagementProfile() {
+func ExampleDedicatedHsmClient_BeginCreateOrUpdate_createANewOrUpdateAnExistingPaymentHSMWithManagementProfile() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -313,7 +313,7 @@ func ExampleDedicatedHsmClient_BeginDelete() {
 }
 
 // Generated from example definition: 2025-12-01-preview/DedicatedHsm_Update.json
-func ExampleDedicatedHsmClient_BeginUpdate_updateAnExistingDedicatedHsm() {
+func ExampleDedicatedHsmClient_BeginUpdate_updateAnExistingDedicatedHSM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -375,7 +375,7 @@ func ExampleDedicatedHsmClient_BeginUpdate_updateAnExistingDedicatedHsm() {
 }
 
 // Generated from example definition: 2025-12-01-preview/PaymentHsm_Update.json
-func ExampleDedicatedHsmClient_BeginUpdate_updateAnExistingPaymentHsm() {
+func ExampleDedicatedHsmClient_BeginUpdate_updateAnExistingPaymentHSM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -456,7 +456,7 @@ func ExampleDedicatedHsmClient_BeginUpdate_updateAnExistingPaymentHsm() {
 }
 
 // Generated from example definition: 2025-12-01-preview/DedicatedHsm_Get.json
-func ExampleDedicatedHsmClient_Get_getADedicatedHsm() {
+func ExampleDedicatedHsmClient_Get_getADedicatedHSM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -508,7 +508,7 @@ func ExampleDedicatedHsmClient_Get_getADedicatedHsm() {
 }
 
 // Generated from example definition: 2025-12-01-preview/PaymentHsm_Get.json
-func ExampleDedicatedHsmClient_Get_getAPaymentHsm() {
+func ExampleDedicatedHsmClient_Get_getAPaymentHSM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -579,7 +579,7 @@ func ExampleDedicatedHsmClient_Get_getAPaymentHsm() {
 }
 
 // Generated from example definition: 2025-12-01-preview/PaymentHsm_Get_With_2018-10-31Preview_Version.json
-func ExampleDedicatedHsmClient_Get_getAPaymentHsmWith20181031PreviewApiVersion() {
+func ExampleDedicatedHsmClient_Get_getAPaymentHSMWith20181031PreviewApiVersion() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -631,7 +631,7 @@ func ExampleDedicatedHsmClient_Get_getAPaymentHsmWith20181031PreviewApiVersion()
 }
 
 // Generated from example definition: 2025-12-01-preview/DedicatedHsm_ListByResourceGroup.json
-func ExampleDedicatedHsmClient_NewListByResourceGroupPager_listDedicatedHsmDevicesInAResourceGroup() {
+func ExampleDedicatedHsmClient_NewListByResourceGroupPager_listDedicatedHSMDevicesInAResourceGroup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -723,7 +723,7 @@ func ExampleDedicatedHsmClient_NewListByResourceGroupPager_listDedicatedHsmDevic
 }
 
 // Generated from example definition: 2025-12-01-preview/PaymentHsm_ListByResourceGroup.json
-func ExampleDedicatedHsmClient_NewListByResourceGroupPager_listDedicatedHsmDevicesInAResourceGroupIncludingPaymentHsm() {
+func ExampleDedicatedHsmClient_NewListByResourceGroupPager_listDedicatedHSMDevicesInAResourceGroupIncludingPaymentHSM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -853,7 +853,7 @@ func ExampleDedicatedHsmClient_NewListByResourceGroupPager_listDedicatedHsmDevic
 }
 
 // Generated from example definition: 2025-12-01-preview/DedicatedHsm_ListBySubscription.json
-func ExampleDedicatedHsmClient_NewListBySubscriptionPager_listDedicatedHsmDevicesInASubscription() {
+func ExampleDedicatedHsmClient_NewListBySubscriptionPager_listDedicatedHSMDevicesInASubscription() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -945,7 +945,7 @@ func ExampleDedicatedHsmClient_NewListBySubscriptionPager_listDedicatedHsmDevice
 }
 
 // Generated from example definition: 2025-12-01-preview/PaymentHsm_ListBySubscription.json
-func ExampleDedicatedHsmClient_NewListBySubscriptionPager_listDedicatedHsmDevicesInASubscriptionIncludingPaymentHsm() {
+func ExampleDedicatedHsmClient_NewListBySubscriptionPager_listDedicatedHSMDevicesInASubscriptionIncludingPaymentHSM() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

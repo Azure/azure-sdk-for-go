@@ -7,11 +7,11 @@ package armdataprotection_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v4"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dataprotection/armdataprotection/v5"
 	"log"
 )
 
-// Generated from example definition: 2026-07-01/DeletedBackupVaults_Get.json
+// Generated from example definition: 2026-08-31-preview/DeletedBackupVaults_Get.json
 func ExampleDeletedBackupVaultsClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -84,7 +84,7 @@ func ExampleDeletedBackupVaultsClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-07-01/DeletedBackupVaults_ListByLocation.json
+// Generated from example definition: 2026-08-31-preview/DeletedBackupVaults_ListByLocation.json
 func ExampleDeletedBackupVaultsClient_NewListByLocationPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

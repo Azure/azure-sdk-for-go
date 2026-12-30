@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_BulkDownload.json
-func ExampleDomainListsClient_BeginBulk_downloadDnsResolverDomainListDomains() {
+func ExampleDomainListsClient_BeginBulk_downloadDNSResolverDomainListDomains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -66,7 +66,7 @@ func ExampleDomainListsClient_BeginBulk_downloadDnsResolverDomainListDomains() {
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_BulkUpload.json
-func ExampleDomainListsClient_BeginBulk_uploadDnsResolverDomainListDomains() {
+func ExampleDomainListsClient_BeginBulk_uploadDNSResolverDomainListDomains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -119,7 +119,7 @@ func ExampleDomainListsClient_BeginBulk_uploadDnsResolverDomainListDomains() {
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_BulkDomains_Put.json
-func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDnsResolverDomainListWithBulkNumberOfDomains() {
+func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDNSResolverDomainListWithBulkNumberOfDomains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -172,7 +172,7 @@ func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDnsResolverDomainListWit
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_Put.json
-func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDnsResolverDomainListWithLessThan1000Domains() {
+func ExampleDomainListsClient_BeginCreateOrUpdate_upsertDNSResolverDomainListWithLessThan1000Domains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -310,7 +310,7 @@ func ExampleDomainListsClient_BeginUpdate() {
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_BulkDomains_Get.json
-func ExampleDomainListsClient_Get_retrieveDnsResolverDomainListWithBulkNumberOfDomains() {
+func ExampleDomainListsClient_Get_retrieveDNSResolverDomainListWithBulkNumberOfDomains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -353,7 +353,7 @@ func ExampleDomainListsClient_Get_retrieveDnsResolverDomainListWithBulkNumberOfD
 }
 
 // Generated from example definition: 2025-10-01-preview/DnsResolverDomainList_Get.json
-func ExampleDomainListsClient_Get_retrieveDnsResolverDomainListWithLessThan1000Domains() {
+func ExampleDomainListsClient_Get_retrieveDNSResolverDomainListWithLessThan1000Domains() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

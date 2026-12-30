@@ -5,7 +5,7 @@
 package armcontainerservice
 
 const (
-	version20260902Preview string = "2026-09-02-preview"
+	version20261002Preview string = "2026-10-02-preview"
 )
 
 // AccelerationMode - Enable advanced network acceleration options. This allows users to configure acceleration using BPF
@@ -175,19 +175,22 @@ func PossibleAgentPoolModeValues() []AgentPoolMode {
 	}
 }
 
-// AgentPoolNICPublicIPAddressVersion - IP version of the public IP allocated for a secondary NIC. `IPv4` is the only accepted
-// value.
+// AgentPoolNICPublicIPAddressVersion - Address family of a public IP allocated for a Standard secondary NIC. IPv4 is required;
+// IPv6 may also be configured on a dual-stack cluster and secondary subnet.
 type AgentPoolNICPublicIPAddressVersion string
 
 const (
 	// AgentPoolNICPublicIPAddressVersionIPv4 - The public IP allocated for the NIC will be IPv4.
 	AgentPoolNICPublicIPAddressVersionIPv4 AgentPoolNICPublicIPAddressVersion = "IPv4"
+	// AgentPoolNICPublicIPAddressVersionIPv6 - The public IP allocated for the NIC will be IPv6.
+	AgentPoolNICPublicIPAddressVersionIPv6 AgentPoolNICPublicIPAddressVersion = "IPv6"
 )
 
 // PossibleAgentPoolNICPublicIPAddressVersionValues returns the possible values for the AgentPoolNICPublicIPAddressVersion const type.
 func PossibleAgentPoolNICPublicIPAddressVersionValues() []AgentPoolNICPublicIPAddressVersion {
 	return []AgentPoolNICPublicIPAddressVersion{
 		AgentPoolNICPublicIPAddressVersionIPv4,
+		AgentPoolNICPublicIPAddressVersionIPv6,
 	}
 }
 
@@ -497,6 +500,8 @@ func PossibleContainerNetworkLogsValues() []ContainerNetworkLogs {
 type ControlPlaneScalingSize string
 
 const (
+	// ControlPlaneScalingSizeDisabled - Disables control plane scaling profile on a cluster where it is enabled.
+	ControlPlaneScalingSizeDisabled ControlPlaneScalingSize = "Disabled"
 	// ControlPlaneScalingSizeH2 - H2 is the smallest scaling size with guaranteed capacity and predictable performance beyond
 	// standard tier defaults.
 	ControlPlaneScalingSizeH2 ControlPlaneScalingSize = "H2"
@@ -509,6 +514,7 @@ const (
 // PossibleControlPlaneScalingSizeValues returns the possible values for the ControlPlaneScalingSize const type.
 func PossibleControlPlaneScalingSizeValues() []ControlPlaneScalingSize {
 	return []ControlPlaneScalingSize{
+		ControlPlaneScalingSizeDisabled,
 		ControlPlaneScalingSizeH2,
 		ControlPlaneScalingSizeH4,
 		ControlPlaneScalingSizeH8,

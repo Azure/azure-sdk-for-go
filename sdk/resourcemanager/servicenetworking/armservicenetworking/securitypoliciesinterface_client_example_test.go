@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-03-01/IpAccessRulesSecurityPolicyPut.json
-func ExampleSecurityPoliciesInterfaceClient_BeginCreateOrUpdate_putIPAccessRulesSecurityPolicy() {
+func ExampleSecurityPoliciesInterfaceClient_BeginCreateOrUpdate_putIpAccessRulesSecurityPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -60,7 +60,7 @@ func ExampleSecurityPoliciesInterfaceClient_BeginCreateOrUpdate_putIPAccessRules
 }
 
 // Generated from example definition: 2026-03-01/WafSecurityPolicyPut.json
-func ExampleSecurityPoliciesInterfaceClient_BeginCreateOrUpdate_putWafSecurityPolicy() {
+func ExampleSecurityPoliciesInterfaceClient_BeginCreateOrUpdate_putWAFSecurityPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -206,7 +206,7 @@ func ExampleSecurityPoliciesInterfaceClient_NewListByTrafficControllerPager() {
 }
 
 // Generated from example definition: 2026-03-01/IpAccessRulesSecurityPolicyPatch.json
-func ExampleSecurityPoliciesInterfaceClient_Update_updateIPAccessRulesSecurityPolicy() {
+func ExampleSecurityPoliciesInterfaceClient_Update_updateIpAccessRulesSecurityPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -248,7 +248,7 @@ func ExampleSecurityPoliciesInterfaceClient_Update_updateIPAccessRulesSecurityPo
 }
 
 // Generated from example definition: 2026-03-01/WafSecurityPolicyPatch.json
-func ExampleSecurityPoliciesInterfaceClient_Update_updateWafSecurityPolicy() {
+func ExampleSecurityPoliciesInterfaceClient_Update_updateWAFSecurityPolicy() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

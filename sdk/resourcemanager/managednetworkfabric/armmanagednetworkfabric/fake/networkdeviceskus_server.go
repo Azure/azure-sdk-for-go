@@ -63,8 +63,8 @@ func (n *NetworkDeviceSKUsServerTransport) dispatchToMethodFake(req *http.Reques
 	go func() {
 		var intercepted bool
 		var res result
-		if networkDeviceSkUsServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = networkDeviceSkUsServerTransportInterceptor.Do(req)
+		if networkDeviceSKUsServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = networkDeviceSKUsServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -151,7 +151,7 @@ func (n *NetworkDeviceSKUsServerTransport) dispatchNewListBySubscriptionPager(re
 }
 
 // set this to conditionally intercept incoming requests to NetworkDeviceSKUsServerTransport
-var networkDeviceSkUsServerTransportInterceptor interface {
+var networkDeviceSKUsServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

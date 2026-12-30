@@ -6,6 +6,7 @@ package armcognitiveservices_test
 
 import (
 	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
 	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cognitiveservices/armcognitiveservices/v4"
@@ -485,8 +486,8 @@ func ExampleWorkbenchesClient_Update_updateWorkbenchResetComputeProperties() {
 	}
 	res, err := clientFactory.NewWorkbenchesClient().Update(ctx, "rgcognitiveservices", "myAccount", "myProject", "myWorkbench", armcognitiveservices.WorkbenchUpdate{
 		Properties: &armcognitiveservices.WorkbenchUpdateProperties{
-			InstanceType: nil,
-			GpuCount:     nil,
+			InstanceType: azcore.NullValue[*string](),
+			GpuCount:     azcore.NullValue[*int32](),
 		},
 	}, nil)
 	if err != nil {

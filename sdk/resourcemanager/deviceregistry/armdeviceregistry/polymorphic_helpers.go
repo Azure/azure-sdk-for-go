@@ -6,6 +6,52 @@ package armdeviceregistry
 
 import "encoding/json"
 
+func unmarshalCertificateAuthorityIssuerClassification(rawMsg json.RawMessage) (CertificateAuthorityIssuerClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	var b CertificateAuthorityIssuerClassification
+	switch m["issuerType"] {
+	case string(CertificateAuthorityIssuerTypeExternal):
+		b = &ExternalCertificateAuthorityIssuer{}
+	case string(CertificateAuthorityIssuerTypeMicrosoft):
+		b = &MicrosoftCertificateAuthorityIssuer{}
+	default:
+		b = &CertificateAuthorityIssuer{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+func unmarshalCertificateAuthorityPropertiesClassification(rawMsg json.RawMessage) (CertificateAuthorityPropertiesClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	var b CertificateAuthorityPropertiesClassification
+	switch m["certificateAuthorityType"] {
+	case string(CertificateAuthorityTypeICA):
+		b = &IntermediateCertificateAuthorityProperties{}
+	case string(CertificateAuthorityTypeRoot):
+		b = &RootCertificateAuthorityProperties{}
+	default:
+		b = &CertificateAuthorityProperties{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
 func unmarshalDatasetDestinationClassification(rawMsg json.RawMessage) (DatasetDestinationClassification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
@@ -13,6 +59,9 @@ func unmarshalDatasetDestinationClassification(rawMsg json.RawMessage) (DatasetD
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b DatasetDestinationClassification
 	switch m["target"] {
@@ -58,6 +107,9 @@ func unmarshalEventDestinationClassification(rawMsg json.RawMessage) (EventDesti
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b EventDestinationClassification
 	switch m["target"] {
 	case string(EventDestinationTargetMqtt):
@@ -99,6 +151,9 @@ func unmarshalStreamDestinationClassification(rawMsg json.RawMessage) (StreamDes
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b StreamDestinationClassification
 	switch m["target"] {

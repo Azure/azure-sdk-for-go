@@ -26,7 +26,7 @@ func ExampleFabricClient_BeginCreate() {
 	poller, err := clientFactory.NewFabricClient().BeginCreate(ctx, "rgswagger_2024-09-01", "wPR", armrecoveryservicesdatareplication.FabricModel{
 		Location: to.Ptr("tqygutlpob"),
 		Properties: &armrecoveryservicesdatareplication.FabricModelProperties{
-			CustomProperties: &armrecoveryservicesdatareplication.AzStackHCIFabricModelCustomProperties{
+			CustomProperties: &armrecoveryservicesdatareplication.FabricModelCustomProperties{
 				InstanceType: to.Ptr("FabricModelCustomProperties"),
 			},
 		},
@@ -45,7 +45,7 @@ func ExampleFabricClient_BeginCreate() {
 	// 	FabricModel: armrecoveryservicesdatareplication.FabricModel{
 	// 		Location: to.Ptr("tqygutlpob"),
 	// 		Properties: &armrecoveryservicesdatareplication.FabricModelProperties{
-	// 			CustomProperties: &armrecoveryservicesdatareplication.AzStackHCIFabricModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.FabricModelCustomProperties{
 	// 				InstanceType: to.Ptr("FabricModelCustomProperties"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armrecoveryservicesdatareplication.ProvisioningStateCanceled),
@@ -138,7 +138,7 @@ func ExampleFabricClient_BeginUpdate() {
 	}
 	poller, err := clientFactory.NewFabricClient().BeginUpdate(ctx, "rgswagger_2024-09-01", "wPR", armrecoveryservicesdatareplication.FabricModelUpdate{
 		Properties: &armrecoveryservicesdatareplication.FabricModelProperties{
-			CustomProperties: &armrecoveryservicesdatareplication.AzStackHCIFabricModelCustomProperties{
+			CustomProperties: &armrecoveryservicesdatareplication.FabricModelCustomProperties{
 				InstanceType: to.Ptr("FabricModelCustomProperties"),
 			},
 		},
@@ -158,7 +158,7 @@ func ExampleFabricClient_BeginUpdate() {
 	// 	FabricModel: armrecoveryservicesdatareplication.FabricModel{
 	// 		Location: to.Ptr("tqygutlpob"),
 	// 		Properties: &armrecoveryservicesdatareplication.FabricModelProperties{
-	// 			CustomProperties: &armrecoveryservicesdatareplication.AzStackHCIFabricModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.FabricModelCustomProperties{
 	// 				InstanceType: to.Ptr("FabricModelCustomProperties"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armrecoveryservicesdatareplication.ProvisioningStateCanceled),
@@ -277,7 +277,7 @@ func ExampleFabricClient_Get() {
 	// 					Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 	// 				},
 	// 			},
-	// 			CustomProperties: &armrecoveryservicesdatareplication.AzStackHCIFabricModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.FabricModelCustomProperties{
 	// 				InstanceType: to.Ptr("FabricModelCustomProperties"),
 	// 			},
 	// 		},
@@ -365,7 +365,7 @@ func ExampleFabricClient_NewListBySubscriptionPager() {
 		// 							Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 		// 						},
 		// 					},
-		// 					CustomProperties: &armrecoveryservicesdatareplication.AzStackHCIFabricModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.FabricModelCustomProperties{
 		// 						InstanceType: to.Ptr("FabricModelCustomProperties"),
 		// 					},
 		// 				},
@@ -456,7 +456,7 @@ func ExampleFabricClient_NewListPager() {
 		// 							Recommendation: to.Ptr("gmssteizlhjtclyeoo"),
 		// 						},
 		// 					},
-		// 					CustomProperties: &armrecoveryservicesdatareplication.AzStackHCIFabricModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.FabricModelCustomProperties{
 		// 						InstanceType: to.Ptr("FabricModelCustomProperties"),
 		// 					},
 		// 				},

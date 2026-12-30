@@ -2,5 +2,16 @@
   "apiVersions": {
     "Microsoft.CertificateRegistration": "2024-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.CertificateRegistration",
+      "apiVersion": "2024-11-01",
+      "resourceTypes": [
+        "certificateOrders",
+        "certificateOrders/certificates",
+        "certificateOrders/detectors"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -22,7 +22,7 @@ import (
 type ObjectDataTypesServer struct {
 	// NewListFieldsByModuleAndTypePager is the fake for method ObjectDataTypesClient.NewListFieldsByModuleAndTypePager
 	// HTTP status codes to indicate success: http.StatusOK
-	NewListFieldsByModuleAndTypePager func(resourceGroupName string, automationAccountName string, moduleName string, typeName string, options *armautomation.ObjectDataTypesClientListFieldsByModuleAndTypeOptions) (resp azfake.PagerResponder[armautomation.ObjectDataTypesClientListFieldsByModuleAndTypeResponse])
+	NewListFieldsByModuleAndTypePager func(resourceGroupName string, automationAccountName string, moduleNameParam string, typeName string, options *armautomation.ObjectDataTypesClientListFieldsByModuleAndTypeOptions) (resp azfake.PagerResponder[armautomation.ObjectDataTypesClientListFieldsByModuleAndTypeResponse])
 
 	// NewListFieldsByTypePager is the fake for method ObjectDataTypesClient.NewListFieldsByTypePager
 	// HTTP status codes to indicate success: http.StatusOK
@@ -109,7 +109,7 @@ func (o *ObjectDataTypesServerTransport) dispatchNewListFieldsByModuleAndTypePag
 		if err != nil {
 			return nil, err
 		}
-		moduleNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
+		moduleNameParamParam, err := url.PathUnescape(matches[regex.SubexpIndex("moduleName")])
 		if err != nil {
 			return nil, err
 		}
@@ -117,7 +117,7 @@ func (o *ObjectDataTypesServerTransport) dispatchNewListFieldsByModuleAndTypePag
 		if err != nil {
 			return nil, err
 		}
-		resp := o.srv.NewListFieldsByModuleAndTypePager(resourceGroupNameParam, automationAccountNameParam, moduleNameParam, typeNameParam, nil)
+		resp := o.srv.NewListFieldsByModuleAndTypePager(resourceGroupNameParam, automationAccountNameParam, moduleNameParamParam, typeNameParam, nil)
 		newListFieldsByModuleAndTypePager = &resp
 		o.newListFieldsByModuleAndTypePager.add(req, newListFieldsByModuleAndTypePager)
 		server.PagerResponderInjectNextLinks(newListFieldsByModuleAndTypePager, req, func(page *armautomation.ObjectDataTypesClientListFieldsByModuleAndTypeResponse, createLink func() string) {

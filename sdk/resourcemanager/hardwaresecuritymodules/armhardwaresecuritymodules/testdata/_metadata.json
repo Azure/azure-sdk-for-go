@@ -2,5 +2,18 @@
   "apiVersions": {
     "Microsoft.HardwareSecurityModules": "2025-12-01-preview"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.HardwareSecurityModules",
+      "apiVersion": "2025-12-01-preview",
+      "resourceTypes": [
+        "cloudHsmClusters",
+        "cloudHsmClusters/privateEndpointConnections",
+        "dedicatedHSMs",
+        "paymentHsmClusters",
+        "paymentHsmClusters/privateEndpointConnections"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

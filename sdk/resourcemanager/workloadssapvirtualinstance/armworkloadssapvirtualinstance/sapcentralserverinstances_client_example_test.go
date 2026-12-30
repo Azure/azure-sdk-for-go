@@ -102,7 +102,7 @@ func ExampleSAPCentralServerInstancesClient_BeginCreate_sapCentralServerInstance
 }
 
 // Generated from example definition: 2024-09-01/SapCentralInstances_CreateForHaWithAvailabilitySet.json
-func ExampleSAPCentralServerInstancesClient_BeginCreate_createSapCentralInstancesForHaSystemWithAvailabilitySet() {
+func ExampleSAPCentralServerInstancesClient_BeginCreate_createSAPCentralInstancesForHASystemWithAvailabilitySet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -229,7 +229,7 @@ func ExampleSAPCentralServerInstancesClient_BeginDelete() {
 }
 
 // Generated from example definition: 2024-09-01/SapCentralInstances_StartInstance.json
-func ExampleSAPCentralServerInstancesClient_BeginStart_startTheSapCentralServicesInstance() {
+func ExampleSAPCentralServerInstancesClient_BeginStart_startTheSAPCentralServicesInstance() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -263,7 +263,7 @@ func ExampleSAPCentralServerInstancesClient_BeginStart_startTheSapCentralService
 }
 
 // Generated from example definition: 2024-09-01/SapCentralInstances_StartInstanceVM.json
-func ExampleSAPCentralServerInstancesClient_BeginStart_startTheVirtualMachineSAndTheSapCentralServicesInstanceOnIt() {
+func ExampleSAPCentralServerInstancesClient_BeginStart_startTheVirtualMachineSAndTheSAPCentralServicesInstanceOnIt() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -299,7 +299,7 @@ func ExampleSAPCentralServerInstancesClient_BeginStart_startTheVirtualMachineSAn
 }
 
 // Generated from example definition: 2024-09-01/SapCentralInstances_StopInstance.json
-func ExampleSAPCentralServerInstancesClient_BeginStop_stopTheSapCentralServicesInstance() {
+func ExampleSAPCentralServerInstancesClient_BeginStop_stopTheSAPCentralServicesInstance() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -335,7 +335,7 @@ func ExampleSAPCentralServerInstancesClient_BeginStop_stopTheSapCentralServicesI
 }
 
 // Generated from example definition: 2024-09-01/SapCentralInstances_StopInstanceVM.json
-func ExampleSAPCentralServerInstancesClient_BeginStop_stopTheSapCentralServicesInstanceAndItsUnderlyingVirtualMachineS() {
+func ExampleSAPCentralServerInstancesClient_BeginStop_stopTheSAPCentralServicesInstanceAndItsUnderlyingVirtualMachineS() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)

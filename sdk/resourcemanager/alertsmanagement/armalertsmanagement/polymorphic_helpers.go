@@ -14,6 +14,9 @@ func unmarshalAlertEnrichmentItemClassification(rawMsg json.RawMessage) (AlertEn
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AlertEnrichmentItemClassification
 	switch m["type"] {
 	case string(TypePrometheusEnrichmentItem):
@@ -58,6 +61,9 @@ func unmarshalAlertsMetaDataPropertiesClassification(rawMsg json.RawMessage) (Al
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AlertsMetaDataPropertiesClassification
 	switch m["metadataIdentifier"] {
 	case string(MetadataIdentifierMonitorServiceList):
@@ -78,6 +84,9 @@ func unmarshalBaseDetailsClassification(rawMsg json.RawMessage) (BaseDetailsClas
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b BaseDetailsClassification
 	switch m["type"] {

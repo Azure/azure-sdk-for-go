@@ -71,7 +71,7 @@ func ExampleRecoveryPointsClient_BeginGetRPExtendedInfo() {
 }
 
 // Generated from example definition: 2026-10-01/AzureIaasVm/RecoveryPoints_Get.json
-func ExampleRecoveryPointsClient_Get_getAzureVMRecoveryPointDetails() {
+func ExampleRecoveryPointsClient_Get_getAzureVmRecoveryPointDetails() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -133,7 +133,7 @@ func ExampleRecoveryPointsClient_Get_getAzureVMRecoveryPointDetails() {
 }
 
 // Generated from example definition: 2026-10-01/AzureWorkload/RecoveryPoints_Get_Snapshot.json
-func ExampleRecoveryPointsClient_Get_getAzureWorkloadSqlSnapshotRecoveryPointDetails() {
+func ExampleRecoveryPointsClient_Get_getAzureWorkloadSQLSnapshotRecoveryPointDetails() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -211,7 +211,7 @@ func ExampleRecoveryPointsClient_GetRPExtendedInfoOperationResult() {
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
 	// res = armrecoveryservicesbackup.RecoveryPointsClientGetRPExtendedInfoOperationResultResponse{
-	// 	RPExtendedInfoResourceList: armrecoveryservicesbackup.RPExtendedInfoResourceList{
+	// 	RPExtendedInfoResourceList: &armrecoveryservicesbackup.RPExtendedInfoResourceList{
 	// 		Value: []*armrecoveryservicesbackup.RPExtendedInfoResource{
 	// 			{
 	// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/testRG/providers/Microsoft.RecoveryServices/vaults/testVault/backupFabrics/Azure/protectionContainers/IaasVMContainer;iaasvmcontainerv2;testRG;testvmName/protectedItems/VM;iaasvmcontainerv2;testRG;testvmName/recoveryPoints/348916168024334"),

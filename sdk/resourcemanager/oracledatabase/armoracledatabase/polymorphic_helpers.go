@@ -14,6 +14,9 @@ func unmarshalAutonomousDatabaseBasePropertiesClassification(rawMsg json.RawMess
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b AutonomousDatabaseBasePropertiesClassification
 	switch m["dataBaseType"] {
 	case string(DataBaseTypeClone):
@@ -40,6 +43,9 @@ func unmarshalConnectionBasePropertiesClassification(rawMsg json.RawMessage) (Co
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ConnectionBasePropertiesClassification
 	switch m["connectionType"] {

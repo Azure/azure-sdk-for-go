@@ -6,7 +6,7 @@ package fake
 
 import (
 	"encoding/json"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v13"
 )
 
 func unmarshalBaseAdminRuleClassification(rawMsg json.RawMessage) (armnetwork.BaseAdminRuleClassification, error) {
@@ -16,6 +16,9 @@ func unmarshalBaseAdminRuleClassification(rawMsg json.RawMessage) (armnetwork.Ba
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armnetwork.BaseAdminRuleClassification
 	switch m["kind"] {
@@ -39,6 +42,9 @@ func unmarshalVirtualNetworkApplianceCapabilityClassification(rawMsg json.RawMes
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b armnetwork.VirtualNetworkApplianceCapabilityClassification
 	switch m["kind"] {

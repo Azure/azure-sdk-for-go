@@ -19,7 +19,7 @@ import (
 // OrganizationsClient contains the methods for the Organizations group.
 // Don't use this type directly, use NewOrganizationsClient() instead.
 //
-// Generated from API version 2025-12-24-preview
+// Generated from API version 2026-08-11
 type OrganizationsClient struct {
 	internal       *arm.Client
 	subscriptionID string

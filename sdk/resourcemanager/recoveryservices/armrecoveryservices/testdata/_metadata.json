@@ -2,5 +2,20 @@
   "apiVersions": {
     "Microsoft.RecoveryServices": "2026-11-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.RecoveryServices",
+      "apiVersion": "2026-11-01",
+      "resourceTypes": [
+        "locations",
+        "locations/deletedVaults",
+        "locations/deletedVaults/operations",
+        "vaults",
+        "vaults/certificates",
+        "vaults/extendedInformation",
+        "vaults/privateLinkResources"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

@@ -14,6 +14,9 @@ func unmarshalCommandPropertiesClassification(rawMsg json.RawMessage) (CommandPr
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b CommandPropertiesClassification
 	switch m["commandType"] {
 	case string(CommandTypeCancel):
@@ -62,6 +65,9 @@ func unmarshalConnectToSourceSQLServerTaskOutputClassification(rawMsg json.RawMe
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ConnectToSourceSQLServerTaskOutputClassification
 	switch m["resultType"] {
 	case "AgentJobLevelOutput":
@@ -108,6 +114,9 @@ func unmarshalConnectionInfoClassification(rawMsg json.RawMessage) (ConnectionIn
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b ConnectionInfoClassification
 	switch m["type"] {
 	case "MiSqlConnectionInfo":
@@ -139,6 +148,9 @@ func unmarshalDatabaseMigrationBasePropertiesClassification(rawMsg json.RawMessa
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DatabaseMigrationBasePropertiesClassification
 	switch m["kind"] {
 	case string(ResourceTypeDatabaseMigrationProperties):
@@ -168,6 +180,9 @@ func unmarshalDatabaseMigrationPropertiesClassification(rawMsg json.RawMessage) 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DatabaseMigrationPropertiesClassification
 	switch m["kind"] {
 	case string(ResourceTypeSQLDb):
@@ -192,6 +207,9 @@ func unmarshalMigrateMySQLAzureDbForMySQLOfflineTaskOutputClassification(rawMsg 
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MigrateMySQLAzureDbForMySQLOfflineTaskOutputClassification
 	switch m["resultType"] {
@@ -238,6 +256,9 @@ func unmarshalMigrateMySQLAzureDbForMySQLSyncTaskOutputClassification(rawMsg jso
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MigrateMySQLAzureDbForMySQLSyncTaskOutputClassification
 	switch m["resultType"] {
@@ -287,6 +308,9 @@ func unmarshalMigrateOracleAzureDbPostgreSQLSyncTaskOutputClassification(rawMsg 
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MigrateOracleAzureDbPostgreSQLSyncTaskOutputClassification
 	switch m["resultType"] {
 	case "DatabaseLevelErrorOutput":
@@ -334,6 +358,9 @@ func unmarshalMigratePostgreSQLAzureDbForPostgreSQLSyncTaskOutputClassification(
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MigratePostgreSQLAzureDbForPostgreSQLSyncTaskOutputClassification
 	switch m["resultType"] {
@@ -383,6 +410,9 @@ func unmarshalMigrateSQLServerSQLDbSyncTaskOutputClassification(rawMsg json.RawM
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MigrateSQLServerSQLDbSyncTaskOutputClassification
 	switch m["resultType"] {
 	case "DatabaseLevelErrorOutput":
@@ -430,6 +460,9 @@ func unmarshalMigrateSQLServerSQLDbTaskOutputClassification(rawMsg json.RawMessa
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MigrateSQLServerSQLDbTaskOutputClassification
 	switch m["resultType"] {
@@ -481,6 +514,9 @@ func unmarshalMigrateSQLServerSQLMISyncTaskOutputClassification(rawMsg json.RawM
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MigrateSQLServerSQLMISyncTaskOutputClassification
 	switch m["resultType"] {
 	case "DatabaseLevelOutput":
@@ -524,6 +560,9 @@ func unmarshalMigrateSQLServerSQLMITaskOutputClassification(rawMsg json.RawMessa
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MigrateSQLServerSQLMITaskOutputClassification
 	switch m["resultType"] {
@@ -573,6 +612,9 @@ func unmarshalMigrateSchemaSQLServerSQLDbTaskOutputClassification(rawMsg json.Ra
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MigrateSchemaSQLServerSQLDbTaskOutputClassification
 	switch m["resultType"] {
 	case "DatabaseLevelOutput":
@@ -619,6 +661,9 @@ func unmarshalMigrateSsisTaskOutputClassification(rawMsg json.RawMessage) (Migra
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b MigrateSsisTaskOutputClassification
 	switch m["resultType"] {
 	case "MigrationLevelOutput":
@@ -660,6 +705,9 @@ func unmarshalMongoDbProgressClassification(rawMsg json.RawMessage) (MongoDbProg
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b MongoDbProgressClassification
 	switch m["resultType"] {
@@ -704,6 +752,9 @@ func unmarshalProjectTaskPropertiesClassification(rawMsg json.RawMessage) (Proje
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ProjectTaskPropertiesClassification
 	switch m["taskType"] {

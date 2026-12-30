@@ -25,7 +25,7 @@ func ExamplePolicyClient_BeginCreate() {
 	}
 	poller, err := clientFactory.NewPolicyClient().BeginCreate(ctx, "rgrecoveryservicesdatareplication", "4", "fafqwc", armrecoveryservicesdatareplication.PolicyModel{
 		Properties: &armrecoveryservicesdatareplication.PolicyModelProperties{
-			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIPolicyModelCustomProperties{
+			CustomProperties: &armrecoveryservicesdatareplication.PolicyModelCustomProperties{
 				InstanceType: to.Ptr("PolicyModelCustomProperties"),
 			},
 		},
@@ -44,7 +44,7 @@ func ExamplePolicyClient_BeginCreate() {
 	// 	PolicyModel: armrecoveryservicesdatareplication.PolicyModel{
 	// 		Properties: &armrecoveryservicesdatareplication.PolicyModelProperties{
 	// 			ProvisioningState: to.Ptr(armrecoveryservicesdatareplication.ProvisioningStateCanceled),
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIPolicyModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.PolicyModelCustomProperties{
 	// 				InstanceType: to.Ptr("PolicyModelCustomProperties"),
 	// 			},
 	// 		},
@@ -106,7 +106,7 @@ func ExamplePolicyClient_Get() {
 	// 	PolicyModel: armrecoveryservicesdatareplication.PolicyModel{
 	// 		Properties: &armrecoveryservicesdatareplication.PolicyModelProperties{
 	// 			ProvisioningState: to.Ptr(armrecoveryservicesdatareplication.ProvisioningStateCanceled),
-	// 			CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIPolicyModelCustomProperties{
+	// 			CustomProperties: &armrecoveryservicesdatareplication.PolicyModelCustomProperties{
 	// 				InstanceType: to.Ptr("PolicyModelCustomProperties"),
 	// 			},
 	// 		},
@@ -153,7 +153,7 @@ func ExamplePolicyClient_NewListPager() {
 		// 			{
 		// 				Properties: &armrecoveryservicesdatareplication.PolicyModelProperties{
 		// 					ProvisioningState: to.Ptr(armrecoveryservicesdatareplication.ProvisioningStateCanceled),
-		// 					CustomProperties: &armrecoveryservicesdatareplication.HyperVToAzStackHCIPolicyModelCustomProperties{
+		// 					CustomProperties: &armrecoveryservicesdatareplication.PolicyModelCustomProperties{
 		// 						InstanceType: to.Ptr("PolicyModelCustomProperties"),
 		// 					},
 		// 				},

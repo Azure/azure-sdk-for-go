@@ -2,5 +2,16 @@
   "apiVersions": {
     "Microsoft.Management": "2023-04-01"
   },
-  "emitterVersion": "0.19.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Management",
+      "apiVersion": "2023-04-01",
+      "resourceTypes": [
+        "managementGroups",
+        "managementGroups/settings",
+        "managementGroups/subscriptions"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

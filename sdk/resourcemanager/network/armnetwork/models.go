@@ -882,6 +882,9 @@ type ApplicationGatewayBackendSettingsPropertiesFormat struct {
 	// Whether to pick server name indication from the host name of the backend server for Tls protocol. Default value is false.
 	PickHostNameFromBackendAddress *bool
 
+	// Whether to pick server name indication from the backend server name for Tls protocol. Default value is false.
+	PickServerNameIndicationFromBackendAddress *bool
+
 	// The destination port on the backend.
 	Port *int32
 
@@ -897,6 +900,13 @@ type ApplicationGatewayBackendSettingsPropertiesFormat struct {
 
 	// Array of references to application gateway trusted root certificates.
 	TrustedRootCertificates []*SubResource
+
+	// Verify or skip both chain and expiry validations of the certificate on the backend server. Default is set to true.
+	ValidateCertChainAndExpiry *bool
+
+	// When enabled, verifies if the Common Name of the certificate provided by the backend server matches the Server Name Indication
+	// (SNI) value. Default value is true.
+	ValidateSNI *bool
 
 	// READ-ONLY; The provisioning state of the backend HTTP settings resource.
 	ProvisioningState *ProvisioningState
@@ -1407,8 +1417,14 @@ type ApplicationGatewayOnDemandProbe struct {
 	// Whether the host header should be picked from the backend http settings. Default value is false.
 	PickHostNameFromBackendHTTPSettings *bool
 
+	// Whether to pick server name indication from the backend settings for Tls protocol. Default value is true.
+	PickServerNameIndicationFromBackendSettings *bool
+
 	// The protocol used for the probe.
 	Protocol *ApplicationGatewayProtocol
+
+	// Server name indication for TLS protocol probe.
+	ServerNameIndication *string
 
 	// The probe timeout in seconds. Probe marked as failed if valid response is not received with this timeout period. Acceptable
 	// values are from 1 second to 86400 seconds.
@@ -1659,12 +1675,18 @@ type ApplicationGatewayProbePropertiesFormat struct {
 	// Whether the server name indication should be picked from the backend settings for Tls protocol. Default value is false.
 	PickHostNameFromBackendSettings *bool
 
+	// Whether to pick server name indication from the backend settings for Tls protocol. Default value is true.
+	PickServerNameIndicationFromBackendSettings *bool
+
 	// Custom port which will be used for probing the backend servers. The valid value ranges from 1 to 65535. In case not set,
 	// port from http settings will be used. This property is valid for Basic, Standard_v2 and WAF_v2 only.
 	Port *int32
 
 	// The protocol used for the probe.
 	Protocol *ApplicationGatewayProtocol
+
+	// Server name indication for TLS protocol probe.
+	ServerNameIndication *string
 
 	// The probe timeout in seconds. Probe marked as failed if valid response is not received with this timeout period. Acceptable
 	// values are from 1 second to 86400 seconds.
@@ -8492,8 +8514,14 @@ type HubIPAddresses struct {
 	// Private IP Address associated with azure firewall.
 	PrivateIPAddress *string
 
+	// Private IPv6 Address associated with azure firewall.
+	PrivateIPv6Address *string
+
 	// Public IP addresses associated with azure firewall.
 	PublicIPs *HubPublicIPAddresses
+
+	// Public IPv6 addresses associated with azure firewall. This field is optional.
+	PublicIPv6S *HubPublicIPAddresses
 }
 
 // HubIPConfiguration - IpConfigurations.
@@ -14020,6 +14048,14 @@ type SecurityPerimeterListResult struct {
 
 // SecurityPerimeterProperties - Properties of network security perimeter.
 type SecurityPerimeterProperties struct {
+	// The perimeter creation mode. When omitted, the createMode is set to Default. This property cannot be changed after creation.
+	CreateMode *NspCreateMode
+
+	// The resource ID of the primary network security perimeter in another region for which the geo-linked perimeter is created.
+	// Required when createMode is GeoLinkedPerimeter and empty for a primary perimeter. The source/primary perimeter can itself
+	// be a geo-linked perimeter. This property cannot be changed after creation. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/networkSecurityPerimeters/{networkSecurityPerimeterName}"
+	RemotePerimeterID *string
+
 	// READ-ONLY; perimeter guid of the network security perimeter.
 	PerimeterGUID *string
 

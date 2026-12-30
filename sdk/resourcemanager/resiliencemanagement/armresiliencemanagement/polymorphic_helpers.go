@@ -14,6 +14,9 @@ func unmarshalDrillPropertiesClassification(rawMsg json.RawMessage) (DrillProper
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DrillPropertiesClassification
 	switch m["drillType"] {
 	case string(DrillTypeRegional):
@@ -37,6 +40,9 @@ func unmarshalDrillResourcePropertiesClassification(rawMsg json.RawMessage) (Dri
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b DrillResourcePropertiesClassification
 	switch m["drillType"] {
 	case string(DrillTypeRegional):
@@ -59,6 +65,9 @@ func unmarshalRecoveryGroupBaseActionClassification(rawMsg json.RawMessage) (Rec
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecoveryGroupBaseActionClassification
 	switch m["type"] {
@@ -102,6 +111,9 @@ func unmarshalRecoveryGroupResiliencyPropertiesClassification(rawMsg json.RawMes
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RecoveryGroupResiliencyPropertiesClassification
 	switch m["resiliencyType"] {
 	case string(ResiliencyTypeCyberResiliency):
@@ -124,6 +136,9 @@ func unmarshalRecoveryPlanResiliencyPropertiesClassification(rawMsg json.RawMess
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b RecoveryPlanResiliencyPropertiesClassification
 	switch m["resiliencyType"] {
@@ -148,6 +163,9 @@ func unmarshalRecoveryResourceResiliencyPropertiesClassification(rawMsg json.Raw
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
 	}
+	if m == nil {
+		return nil, nil
+	}
 	var b RecoveryResourceResiliencyPropertiesClassification
 	switch m["resiliencyType"] {
 	case string(ResiliencyTypeCyberResiliency):
@@ -170,6 +188,9 @@ func unmarshalResourceBaseProtectionSolutionSettingClassification(rawMsg json.Ra
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b ResourceBaseProtectionSolutionSettingClassification
 	switch m["protectionSolutionType"] {
@@ -207,6 +228,9 @@ func unmarshalWorkloadConfigClassification(rawMsg json.RawMessage) (WorkloadConf
 	var m map[string]any
 	if err := json.Unmarshal(rawMsg, &m); err != nil {
 		return nil, err
+	}
+	if m == nil {
+		return nil, nil
 	}
 	var b WorkloadConfigClassification
 	switch m["workloadType"] {

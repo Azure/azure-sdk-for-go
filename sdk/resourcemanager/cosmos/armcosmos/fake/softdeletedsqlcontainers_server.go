@@ -72,8 +72,8 @@ func (s *SoftDeletedSQLContainersServerTransport) dispatchToMethodFake(req *http
 	go func() {
 		var intercepted bool
 		var res result
-		if softDeletedSqlContainersServerTransportInterceptor != nil {
-			res.resp, res.err, intercepted = softDeletedSqlContainersServerTransportInterceptor.Do(req)
+		if softDeletedSQLContainersServerTransportInterceptor != nil {
+			res.resp, res.err, intercepted = softDeletedSQLContainersServerTransportInterceptor.Do(req)
 		}
 		if !intercepted {
 			switch method {
@@ -316,7 +316,7 @@ func (s *SoftDeletedSQLContainersServerTransport) dispatchList(req *http.Request
 }
 
 // set this to conditionally intercept incoming requests to SoftDeletedSQLContainersServerTransport
-var softDeletedSqlContainersServerTransportInterceptor interface {
+var softDeletedSQLContainersServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
 }

@@ -6,6 +6,7 @@ package exported
 import (
 	"errors"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 
@@ -16,11 +17,12 @@ import (
 )
 
 // sessionPolicy occupies the authentication slot of a token credential pipeline whose sessions
-// resolve to enabled. Requests the provider deems eligible are signed with a session; every
-// other request, and any request whose session can't be used, goes to the bearer token policy.
+// resolve to enabled. It decides which requests are eligible for a session and signs those with
+// one from its SessionCache; every other request, and any request for which the cache has no
+// session, goes to the bearer token policy.
 type sessionPolicy struct {
 	bearerTokenPolicy policy.Policy
-	provider          SessionProvider
+	cache             SessionCache
 	accountName       string
 	allowHTTP         bool
 }
@@ -28,10 +30,10 @@ type sessionPolicy struct {
 // NewSessionPolicy returns the authentication policy for a token credential client with sessions
 // enabled. accountName signs session requests; bearerTokenPolicy authenticates everything else.
 // allowHTTP is the client's InsecureAllowCredentialWithHTTP.
-func NewSessionPolicy(accountName string, provider SessionProvider, bearerTokenPolicy policy.Policy, allowHTTP bool) policy.Policy {
+func NewSessionPolicy(accountName string, cache SessionCache, bearerTokenPolicy policy.Policy, allowHTTP bool) policy.Policy {
 	return &sessionPolicy{
 		accountName:       accountName,
-		provider:          provider,
+		cache:             cache,
 		bearerTokenPolicy: bearerTokenPolicy,
 		allowHTTP:         allowHTTP,
 	}
@@ -43,18 +45,19 @@ func (p *sessionPolicy) Do(req *policy.Request) (*http.Response, error) {
 	if !p.allowHTTP && !strings.EqualFold(req.Raw().URL.Scheme, "https") {
 		return nil, errorinfo.NonRetriableError(errors.New("authorized requests are not permitted for non-TLS protected (https) endpoints"))
 	}
-	if !p.provider.isRequestEligible(req.Raw()) {
+	if !isSessionEligible(req.Raw()) {
 		return p.bearerTokenPolicy.Do(req)
 	}
-	session, err := p.provider.getSession(req.Raw())
+	sc := SessionContext{URL: accountURL(req.Raw())}
+	session, err := p.cache.getSession(req.Raw().Context(), sc)
 	if err != nil {
 		return nil, err
 	}
-	if session.fallback {
+	if session == nil {
 		return p.bearerTokenPolicy.Do(req)
 	}
 
-	resp, err := p.sendWithSession(req, session)
+	resp, err := p.sendWithSession(req, *session)
 	// The pipeline returns a 401 as a response rather than an error, so the status code is what
 	// tells a rejected session apart.
 	if err != nil || resp.StatusCode != http.StatusUnauthorized {
@@ -65,7 +68,7 @@ func (p *sessionPolicy) Do(req *policy.Request) (*http.Response, error) {
 	// the cached one so the next eligible request creates a new one, and send this request once
 	// more with a bearer token. This request doesn't wait for a new session.
 	runtime.Drain(resp)
-	p.provider.invalidateSession(req.Raw(), session)
+	p.cache.invalidateSession(sc, *session)
 	if err := req.RewindBody(); err != nil {
 		return nil, err
 	}
@@ -74,6 +77,36 @@ func (p *sessionPolicy) Do(req *policy.Request) (*http.Response, error) {
 	req.Raw().Header.Del(shared.HeaderAuthorization)
 	req.Raw().Header.Del(shared.HeaderXmsDate)
 	return p.bearerTokenPolicy.Do(req)
+}
+
+// isSessionEligible reports whether req is a Get Blob request, the only operation a session
+// authenticates: a GET addressed to a blob, with neither a comp nor a restype query parameter
+// (whatever their values). A Get Blob that requests a structured message body is eligible: the
+// service supports sessions with x-ms-structured-body. Every other request, including Get Blob
+// Properties, Put Blob, Put Block, Put Block List, Get Layout and every container- or
+// service-level operation, is authenticated with the bearer token.
+func isSessionEligible(req *http.Request) bool {
+	if req == nil || req.URL == nil || req.Method != http.MethodGet {
+		return false
+	}
+	if _, blob, err := shared.GetContainerAndBlobName(accountURL(req)); err != nil || blob == "" {
+		return false
+	}
+	query := req.URL.Query()
+	return !query.Has("comp") && !query.Has("restype")
+}
+
+// accountURL returns the request's URL addressed to the account it was sent for. Layout routing
+// replaces the URL host with the layout endpoint and keeps the account authority in req.Host; the
+// container must still be read from the path as the account endpoint lays it out, because a layout
+// endpoint that is an IP address would otherwise make the path look path-style.
+func accountURL(req *http.Request) *url.URL {
+	if req.Host == "" || req.Host == req.URL.Host {
+		return req.URL
+	}
+	u := *req.URL
+	u.Host = req.Host
+	return &u
 }
 
 // sendWithSession signs the request with the session key using the shared key scheme, sets

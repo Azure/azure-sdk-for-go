@@ -432,7 +432,7 @@ func TestSessionAuthInvalidationIsPerContainer(t *testing.T) {
 	require.Equal(t, "session-token-2", ops[len(ops)-1].token, "container b keeps its session")
 }
 
-// ---- session providers ---------------------------------------------------------------------
+// ---- session caches ------------------------------------------------------------------------
 
 func newSessionTestServiceClient(t *testing.T, tr *sessionAPITransport) *service.Client {
 	t.Helper()
@@ -452,7 +452,7 @@ func downloadOnce(t *testing.T, client *blob.Client) {
 	require.NoError(t, resp.Body.Close())
 }
 
-func TestSessionImplicitProviderIsSharedWithDerivedClients(t *testing.T) {
+func TestSessionImplicitCacheIsSharedWithDerivedClients(t *testing.T) {
 	tr := &sessionAPITransport{}
 	svcClient := newSessionTestServiceClient(t, tr)
 
@@ -463,7 +463,7 @@ func TestSessionImplicitProviderIsSharedWithDerivedClients(t *testing.T) {
 	require.Equal(t, 1, createSessions)
 }
 
-func TestSessionImplicitProvidersAreNotSharedAcrossIndependentClients(t *testing.T) {
+func TestSessionImplicitCachesAreNotSharedAcrossIndependentClients(t *testing.T) {
 	tr := &sessionAPITransport{}
 	downloadOnce(t, newSessionTestServiceClient(t, tr).NewContainerClient(sessionTestContainer).NewBlobClient("blob"))
 	downloadOnce(t, newSessionTestServiceClient(t, tr).NewContainerClient(sessionTestContainer).NewBlobClient("blob"))

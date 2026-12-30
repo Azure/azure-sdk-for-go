@@ -49,29 +49,42 @@ type SessionOptions struct {
 	AccountName string
 }
 
-// SessionProvider provides and caches the sessions used to authenticate eligible requests. Each
-// token credential client with sessions enabled creates one, shared with the clients derived from
-// it (for example the container and blob clients created from a service client).
-type SessionProvider interface {
-	// getSession returns the cached session for the request's scope, acquiring one if needed.
-	// The result may be a fallback marker meaning the request should use a bearer token.
-	getSession(req *http.Request) (sessionCredential, error)
-
-	// invalidateSession discards the cached session for the request's scope, but only when it is
-	// still used. The next eligible request acquires a new session.
-	invalidateSession(req *http.Request, used sessionCredential)
-
-	// isRequestEligible reports whether the request can be authenticated with a session.
-	isRequestEligible(req *http.Request) bool
+// SessionContext describes the resource a session is requested for. A SessionCache selects,
+// acquires and invalidates sessions from it, independently of the HTTP request being
+// authenticated.
+type SessionContext struct {
+	// URL is the URL of the resource to authenticate, addressed to the storage account. Its
+	// container selects the session.
+	URL *url.URL
 }
 
-// sessionCredential is a session returned by Create Session, or a marker that sessions are
-// unavailable and requests should fall back to bearer token authentication.
+// SessionCache acquires, caches, refreshes and invalidates the sessions used to authenticate
+// eligible requests. It doesn't decide which requests are eligible: that is the session policy's
+// job, and the cache must only be asked for sessions for eligible requests. Each token credential
+// client with sessions enabled creates one, shared with the clients derived from it (for example
+// the container and blob clients created from a service client).
+type SessionCache interface {
+	// getSession returns the cached session for the resource described by sc, acquiring one if
+	// needed. ctx bounds the wait for a new session; its values are not passed to the acquisition.
+	// The outcomes are:
+	//   - a non-nil session and a nil error: sign the request with the session;
+	//   - a nil session and a nil error: sessions are unavailable, use the bearer token;
+	//   - a non-nil error: the session couldn't be acquired, and the request fails with the error.
+	getSession(ctx context.Context, sc SessionContext) (*sessionCredential, error)
+
+	// invalidateSession discards the cached session for the resource described by sc, but only
+	// when it is still used. The next eligible request acquires a new session.
+	invalidateSession(sc SessionContext, used sessionCredential)
+}
+
+// sessionCredential is a session returned by Create Session, or, inside the cache, a marker that
+// sessions are unavailable and requests should fall back to bearer token authentication.
 type sessionCredential struct {
 	token string
 	key   string
 	// fallback marks a cached "sessions are unavailable" decision. It is cached like a session
-	// so that the service isn't asked again until it expires.
+	// so that the service isn't asked again until it expires. It never leaves the cache:
+	// getSession reports it as a nil session.
 	fallback bool
 }
 
@@ -89,33 +102,45 @@ const (
 	featureNotEnabled = "FeatureNotEnabled"
 )
 
-// ContainerSessionProvider is a SessionProvider that creates sessions with an
+// TokenCredentialSessionCache is a SessionCache that creates sessions with an
 // azcore.TokenCredential and caches one per container. It applies only to clients authenticated
 // with a token credential.
 //
-// Use NewContainerSessionProviderFromClient to create one. The zero value is not usable.
-type ContainerSessionProvider struct {
+// Use NewTokenCredentialSessionCacheFromClient to create one. The zero value is not usable.
+type TokenCredentialSessionCache struct {
 	client *generated.ServiceClient
 	now    func() time.Time
 
 	// caches maps a container name to the cache holding its session. Entries are never removed,
-	// so a provider retains one entry per distinct container it has been used with.
+	// so a TokenCredentialSessionCache retains one entry per distinct container it has been used
+	// with.
 	caches sync.Map // map[string]*autorefresh.Cache[sessionCredential]
 }
 
-// NewContainerSessionProviderFromClient returns a ContainerSessionProvider that creates sessions
-// through client, which must target a blob service endpoint and must not itself use sessions.
-// It is the constructor the clients use once they have built a session-free pipeline.
-func NewContainerSessionProviderFromClient(client *generated.ServiceClient) *ContainerSessionProvider {
-	return &ContainerSessionProvider{client: client, now: time.Now}
+// NewTokenCredentialSessionCacheFromClient returns a TokenCredentialSessionCache that creates
+// sessions through client, which must target a blob service endpoint and must not itself use
+// sessions. It is the constructor the clients use once they have built a session-free pipeline.
+func NewTokenCredentialSessionCacheFromClient(client *generated.ServiceClient) *TokenCredentialSessionCache {
+	return &TokenCredentialSessionCache{client: client, now: time.Now}
 }
 
-func (p *ContainerSessionProvider) getSession(req *http.Request) (sessionCredential, error) {
-	cache, err := p.cacheFor(req)
+// getSession returns the session for sc's container. A cached fallback decision, made when
+// Create Session failed in a way that means sessions are unavailable, is returned as a nil
+// session so that the caller uses the bearer token. A URL without a container is an error: the
+// session policy only asks for sessions for requests addressed to a blob.
+func (c *TokenCredentialSessionCache) getSession(ctx context.Context, sc SessionContext) (*sessionCredential, error) {
+	container, err := sessionContainer(sc)
 	if err != nil {
-		return sessionCredential{}, err
+		return nil, err
 	}
-	return cache.Get(acquireContext(req.Context()))
+	session, err := c.cacheFor(container).Get(acquireContext(ctx))
+	if err != nil {
+		return nil, err
+	}
+	if session.fallback {
+		return nil, nil
+	}
+	return &session, nil
 }
 
 // acquireContext returns the context a session is acquired with. It keeps ctx's deadline and
@@ -133,73 +158,51 @@ type withoutValues struct{ context.Context }
 
 func (withoutValues) Value(any) any { return nil }
 
-func (p *ContainerSessionProvider) invalidateSession(req *http.Request, used sessionCredential) {
-	cache, err := p.cacheFor(req)
+// invalidateSession discards sc's container session if it is still used. It never creates a
+// cache, so invalidating a container that has no session is a no-op.
+func (c *TokenCredentialSessionCache) invalidateSession(sc SessionContext, used sessionCredential) {
+	container, err := sessionContainer(sc)
 	if err != nil {
 		return
 	}
-	cache.InvalidateIf(func(current sessionCredential) bool {
+	cache, ok := c.caches.Load(cacheKey(container))
+	if !ok {
+		return
+	}
+	cache.(*autorefresh.Cache[sessionCredential]).InvalidateIf(func(current sessionCredential) bool {
 		return current.token == used.token
 	})
 }
 
-// isRequestEligible reports whether req is a Get Blob request, the only operation a session
-// authenticates: a GET addressed to a blob, with neither a comp nor a restype query parameter
-// (whatever their values), and not requesting a structured message body. Every other request,
-// including Get Blob Properties, Put Blob, Put Block, Put Block List, Get Layout and every
-// container- or service-level operation, is authenticated with the bearer token.
-func (p *ContainerSessionProvider) isRequestEligible(req *http.Request) bool {
-	if req == nil || req.URL == nil || req.Method != http.MethodGet {
-		return false
+// sessionContainer returns the container that scopes sc's session.
+func sessionContainer(sc SessionContext) (string, error) {
+	if sc.URL == nil {
+		return "", errors.New("a URL is required to determine the session container")
 	}
-	if _, blob, err := shared.GetContainerAndBlobName(accountURL(req)); err != nil || blob == "" {
-		return false
-	}
-	query := req.URL.Query()
-	if query.Has("comp") || query.Has("restype") {
-		return false
-	}
-	if shared.HeaderValue(req.Header, shared.HeaderXmsStructuredBody) != "" {
-		return false
-	}
-	return true
+	container, _, err := shared.GetContainerAndBlobName(sc.URL)
+	return container, err
 }
 
-// accountURL returns the request's URL addressed to the account it was sent for. Layout routing
-// replaces the URL host with the layout endpoint and keeps the account authority in req.Host; the
-// container must still be read from the path as the account endpoint lays it out, because a layout
-// endpoint that is an IP address would otherwise make the path look path-style.
-func accountURL(req *http.Request) *url.URL {
-	if req.Host == "" || req.Host == req.URL.Host {
-		return req.URL
-	}
-	u := *req.URL
-	u.Host = req.Host
-	return &u
+// cacheKey returns the key of container's cache: container names are case-insensitive to the
+// service.
+func cacheKey(container string) string {
+	return strings.ToLower(container)
 }
 
-// cacheFor returns the session cache for the request's container, creating it on first use.
-func (p *ContainerSessionProvider) cacheFor(req *http.Request) (*autorefresh.Cache[sessionCredential], error) {
-	if req == nil {
-		return nil, errors.New("a request is required to determine the session container")
-	}
-	container, _, err := shared.GetContainerAndBlobName(accountURL(req))
-	if err != nil {
-		return nil, err
-	}
-	// container names are case-insensitive to the service
-	key := strings.ToLower(container)
-	if cache, ok := p.caches.Load(key); ok {
-		return cache.(*autorefresh.Cache[sessionCredential]), nil
+// cacheFor returns the session cache for container, creating it on first use.
+func (c *TokenCredentialSessionCache) cacheFor(container string) *autorefresh.Cache[sessionCredential] {
+	key := cacheKey(container)
+	if cache, ok := c.caches.Load(key); ok {
+		return cache.(*autorefresh.Cache[sessionCredential])
 	}
 	// Creating a cache has no side effects, so losing the race to store one only discards an
 	// unused cache; it never causes an extra Create Session.
-	cache := autorefresh.New(p.acquireFunc(container), &autorefresh.Options{
+	cache := autorefresh.New(c.acquireFunc(container), &autorefresh.Options{
 		BackgroundAcquireTimeout: sessionBackgroundAcquireTimeout,
-		Now:                      p.now,
+		Now:                      c.now,
 	})
-	actual, _ := p.caches.LoadOrStore(key, cache)
-	return actual.(*autorefresh.Cache[sessionCredential]), nil
+	actual, _ := c.caches.LoadOrStore(key, cache)
+	return actual.(*autorefresh.Cache[sessionCredential])
 }
 
 // acquireFunc returns the function that creates a session for container. A Create Session
@@ -207,13 +210,13 @@ func (p *ContainerSessionProvider) cacheFor(req *http.Request) (*autorefresh.Cac
 // FeatureNotEnabled) becomes a fallback marker cached for five minutes, during which this
 // container's requests use bearer tokens without contacting the service again. Other failures
 // are returned to the caller.
-func (p *ContainerSessionProvider) acquireFunc(container string) autorefresh.AcquireFunc[sessionCredential] {
-	containerClient := generated.NewContainerClient(runtime.JoinPaths(p.client.Endpoint(), container), p.client.InternalClient())
+func (c *TokenCredentialSessionCache) acquireFunc(container string) autorefresh.AcquireFunc[sessionCredential] {
+	containerClient := generated.NewContainerClient(runtime.JoinPaths(c.client.Endpoint(), container), c.client.InternalClient())
 	return func(ctx context.Context) (autorefresh.Entry[sessionCredential], error) {
 		resp, err := containerClient.CreateSession(ctx, generated.CreateSessionConfiguration{AuthenticationType: to.Ptr(generated.AuthenticationTypeHmac)}, nil)
 		if err != nil {
 			if isSessionFallbackError(err) {
-				expires := p.now().Add(sessionFallbackCooldown)
+				expires := c.now().Add(sessionFallbackCooldown)
 				// no refresh before expiry: the decision holds for the whole cooldown
 				return autorefresh.Entry[sessionCredential]{Value: sessionCredential{fallback: true}, ExpiresOn: expires, RefreshOn: expires}, nil
 			}

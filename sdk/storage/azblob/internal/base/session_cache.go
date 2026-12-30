@@ -16,11 +16,11 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/shared"
 )
 
-// NewContainerSessionProvider creates a ContainerSessionProvider for the blob service endpoint of
-// serviceURL, which may also be a container or blob URL; its path and query are discarded.
-// Sessions are created through a pipeline built from options, with sessions disabled so that
-// creating a session can't itself require one.
-func NewContainerSessionProvider(serviceURL string, cred azcore.TokenCredential, options *ClientOptions) (*exported.ContainerSessionProvider, error) {
+// NewTokenCredentialSessionCache creates a TokenCredentialSessionCache for the blob service
+// endpoint of serviceURL, which may also be a container or blob URL; its path and query are
+// discarded. Sessions are created through a pipeline built from options, with sessions disabled
+// so that creating a session can't itself require one.
+func NewTokenCredentialSessionCache(serviceURL string, cred azcore.TokenCredential, options *ClientOptions) (*exported.TokenCredentialSessionCache, error) {
 	if cred == nil {
 		return nil, errors.New("a token credential is required to create sessions")
 	}
@@ -39,7 +39,7 @@ func NewContainerSessionProvider(serviceURL string, cred azcore.TokenCredential,
 	if err != nil {
 		return nil, err
 	}
-	return exported.NewContainerSessionProviderFromClient(generated.NewServiceClient(svcURL, azClient)), nil
+	return exported.NewTokenCredentialSessionCacheFromClient(generated.NewServiceClient(svcURL, azClient)), nil
 }
 
 // newSessionAuthPolicy returns the authentication policy for a token credential client: the
@@ -50,7 +50,7 @@ func NewContainerSessionProvider(serviceURL string, cred azcore.TokenCredential,
 // from clientURL. When neither yields one, an explicit Enabled of true is a configuration error,
 // while a nil Enabled that merely resolves to enabled leaves the client on bearer tokens.
 //
-// The session provider is created here and lives in the client's pipeline, so it is shared with
+// The session cache is created here and lives in the client's pipeline, so it is shared with
 // every client derived from this one.
 func newSessionAuthPolicy(clientURL string, cred azcore.TokenCredential, bearerTokenPolicy policy.Policy, options *ClientOptions) (policy.Policy, error) {
 	sessionOpts := options.Session
@@ -75,11 +75,11 @@ func newSessionAuthPolicy(clientURL string, cred azcore.TokenCredential, bearerT
 		accountName = name
 	}
 
-	provider, err := NewContainerSessionProvider(clientURL, cred, options)
+	cache, err := NewTokenCredentialSessionCache(clientURL, cred, options)
 	if err != nil {
 		return nil, err
 	}
-	return exported.NewSessionPolicy(accountName, provider, bearerTokenPolicy, options.InsecureAllowCredentialWithHTTP), nil
+	return exported.NewSessionPolicy(accountName, cache, bearerTokenPolicy, options.InsecureAllowCredentialWithHTTP), nil
 }
 
 // redactedURL returns rawURL without its query and fragment, for use in logs and errors.

@@ -121,20 +121,20 @@ func TestGetAzClientSessionsRequireTokenCredential(t *testing.T) {
 	})
 }
 
-func TestNewContainerSessionProvider(t *testing.T) {
-	_, err := NewContainerSessionProvider(accountBlobURL, nil, nil)
+func TestNewTokenCredentialSessionCache(t *testing.T) {
+	_, err := NewTokenCredentialSessionCache(accountBlobURL, nil, nil)
 	require.ErrorContains(t, err, "token credential is required")
 
-	_, err = NewContainerSessionProvider("://not a url", fakeTokenCredential{}, nil)
+	_, err = NewTokenCredentialSessionCache("://not a url", fakeTokenCredential{}, nil)
 	require.Error(t, err)
 
-	p, err := NewContainerSessionProvider(accountBlobURL+"?sv=2026-12-06&sig=x", fakeTokenCredential{}, nil)
+	p, err := NewTokenCredentialSessionCache(accountBlobURL+"?sv=2026-12-06&sig=x", fakeTokenCredential{}, nil)
 	require.NoError(t, err)
 	require.NotNil(t, p)
 
-	// the caller's options aren't modified by forcing sessions off for the provider's own pipeline
+	// the caller's options aren't modified by forcing sessions off for the cache's own pipeline
 	opts := sessionOptions(to.Ptr(true), "account")
-	_, err = NewContainerSessionProvider(accountBlobURL, fakeTokenCredential{}, opts)
+	_, err = NewTokenCredentialSessionCache(accountBlobURL, fakeTokenCredential{}, opts)
 	require.NoError(t, err)
 	require.Equal(t, to.Ptr(true), opts.Session.Enabled)
 	require.Equal(t, "account", opts.Session.AccountName)

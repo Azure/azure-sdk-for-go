@@ -24,21 +24,21 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const providerServiceURL = "https://testaccount.blob.core.windows.net/"
+const cacheServiceURL = "https://testaccount.blob.core.windows.net/"
 
-// providerClock is a manually advanced clock for the provider and its caches.
-type providerClock struct {
+// cacheClock is a manually advanced clock for the session cache and its per-container caches.
+type cacheClock struct {
 	mu  sync.Mutex
 	now time.Time
 }
 
-func (c *providerClock) Now() time.Time {
+func (c *cacheClock) Now() time.Time {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	return c.now
 }
 
-func (c *providerClock) Advance(d time.Duration) {
+func (c *cacheClock) Advance(d time.Duration) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.now = c.now.Add(d)
@@ -55,7 +55,7 @@ type createSessionCall struct {
 // sessionService is a scripted Create Session endpoint. By default it issues session
 // "<container>-<n>" valid for an hour; respond overrides that per call.
 type sessionService struct {
-	clock *providerClock
+	clock *cacheClock
 
 	mu    sync.Mutex
 	calls []createSessionCall
@@ -127,114 +127,46 @@ func errorResponse(status int, code string) *http.Response {
 	return &http.Response{StatusCode: status, Header: h, Body: io.NopCloser(strings.NewReader(body))}
 }
 
-// newTestProvider returns a provider that creates sessions through svc, with the locality
+// newTestCache returns a cache that creates sessions through svc, with the locality
 // policy in its pipeline as a real client's pipeline has.
-func newTestProvider(t *testing.T, svc *sessionService) *ContainerSessionProvider {
+func newTestCache(t *testing.T, svc *sessionService) *TokenCredentialSessionCache {
 	t.Helper()
 	if svc.clock == nil {
-		svc.clock = &providerClock{now: time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)}
+		svc.clock = &cacheClock{now: time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)}
 	}
 	azClient, err := azcore.NewClient("test", "v0.0.0", runtime.PipelineOptions{PerCall: []policy.Policy{locality.NewPolicy()}},
 		&policy.ClientOptions{Transport: svc, Retry: policy.RetryOptions{MaxRetries: -1}})
 	require.NoError(t, err)
-	p := NewContainerSessionProviderFromClient(generated.NewServiceClient(providerServiceURL, azClient))
+	p := NewTokenCredentialSessionCacheFromClient(generated.NewServiceClient(cacheServiceURL, azClient))
 	p.now = svc.clock.Now
 	return p
 }
 
-func blobRequest(t *testing.T, ctx context.Context, rawURL string) *http.Request {
+// sessionContext returns the SessionContext the session policy builds for a request to rawURL.
+func sessionContext(t *testing.T, rawURL string) SessionContext {
 	t.Helper()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, rawURL, nil)
+	u, err := url.Parse(rawURL)
 	require.NoError(t, err)
-	return req
+	return SessionContext{URL: u}
 }
 
-func getToken(t *testing.T, p *ContainerSessionProvider, rawURL string) sessionCredential {
+// getToken returns the session for rawURL, which is nil when the cache falls back to the bearer
+// token.
+func getToken(t *testing.T, p *TokenCredentialSessionCache, rawURL string) *sessionCredential {
 	t.Helper()
-	cred, err := p.getSession(blobRequest(t, context.Background(), rawURL))
+	cred, err := p.getSession(context.Background(), sessionContext(t, rawURL))
 	require.NoError(t, err)
 	return cred
 }
 
-func TestProviderIsRequestEligibleOnlyForGetBlob(t *testing.T) {
-	p := NewContainerSessionProviderFromClient(nil)
-	const blob = "https://testaccount.blob.core.windows.net/container/blob"
-	tests := []struct {
-		name     string
-		method   string
-		url      string
-		header   map[string]string
-		eligible bool
-	}{
-		{"GetBlob", http.MethodGet, blob, nil, true},
-		{"GetBlobNestedName", http.MethodGet, "https://testaccount.blob.core.windows.net/container/dir/sub/blob.txt", nil, true},
-		{"GetBlobSnapshot", http.MethodGet, blob + "?snapshot=2026-01-01T00:00:00Z", nil, true},
-		{"GetBlobVersion", http.MethodGet, blob + "?versionid=2026-01-01T00:00:00Z", nil, true},
-		{"GetBlobWithSAS", http.MethodGet, blob + "?sv=2026-12-06&sig=x", nil, true},
-		{"GetBlobPathStyleIP", http.MethodGet, "http://127.0.0.1:10000/devstoreaccount1/container/blob", nil, true},
-		{"GetBlobPathStyleEmulatorPort", http.MethodGet, "http://localhost:10000/devstoreaccount1/container/blob", nil, true},
-
-		// the four operations the private drop also signed with a session
-		{"GetBlobProperties", http.MethodHead, blob, nil, false},
-		{"PutBlob", http.MethodPut, blob, map[string]string{"x-ms-blob-type": "BlockBlob"}, false},
-		{"PutBlock", http.MethodPut, blob + "?comp=block&blockid=YQ==", nil, false},
-		{"PutBlockList", http.MethodPut, blob + "?comp=blocklist", nil, false},
-
-		// sub-resource reads: any comp, even an empty one
-		{"GetLayout", http.MethodGet, blob + "?comp=layout", nil, false},
-		{"GetTags", http.MethodGet, blob + "?comp=tags", nil, false},
-		{"GetBlockList", http.MethodGet, blob + "?comp=blocklist", nil, false},
-		{"GetPageRanges", http.MethodGet, blob + "?comp=pagelist", nil, false},
-		{"EmptyComp", http.MethodGet, blob + "?comp=", nil, false},
-		{"EmptyResType", http.MethodGet, blob + "?restype=", nil, false},
-
-		// container- and service-level requests
-		{"GetContainerProperties", http.MethodGet, "https://testaccount.blob.core.windows.net/container?restype=container", nil, false},
-		{"ListBlobs", http.MethodGet, "https://testaccount.blob.core.windows.net/container?restype=container&comp=list", nil, false},
-		{"ContainerURLWithoutQuery", http.MethodGet, "https://testaccount.blob.core.windows.net/container", nil, false},
-		{"ServiceURL", http.MethodGet, "https://testaccount.blob.core.windows.net/", nil, false},
-		{"ServiceProperties", http.MethodGet, "https://testaccount.blob.core.windows.net/?restype=service&comp=properties", nil, false},
-		{"PathStyleContainer", http.MethodGet, "http://localhost:10000/devstoreaccount1/container", nil, false},
-
-		// other verbs
-		{"DeleteBlob", http.MethodDelete, blob, nil, false},
-		{"PostBlob", http.MethodPost, blob, nil, false},
-		{"CopyBlob", http.MethodPut, blob, map[string]string{"x-ms-copy-source": "https://src/c/b"}, false},
-
-		// structured message, under its canonical or wire-cased key
-		{"StructuredMessage", http.MethodGet, blob, map[string]string{"X-Ms-Structured-Body": "XSM/1.0; properties=crc64"}, false},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			req, err := http.NewRequest(tt.method, tt.url, nil)
-			require.NoError(t, err)
-			for k, v := range tt.header {
-				req.Header.Set(k, v)
-			}
-			require.Equal(t, tt.eligible, p.isRequestEligible(req))
-		})
-	}
-
-	t.Run("StructuredMessageRawKey", func(t *testing.T) {
-		// the generated clients write headers with wire casing directly into the map
-		req, err := http.NewRequest(http.MethodGet, blob, nil)
-		require.NoError(t, err)
-		req.Header["x-ms-structured-body"] = []string{"XSM/1.0; properties=crc64"}
-		require.False(t, p.isRequestEligible(req))
-	})
-	t.Run("NilRequest", func(t *testing.T) {
-		require.False(t, p.isRequestEligible(nil))
-		require.False(t, p.isRequestEligible(&http.Request{Method: http.MethodGet}))
-	})
-}
-
-func TestProviderCreatesSessionWithHMAC(t *testing.T) {
+func TestSessionCacheCreatesSessionWithHMAC(t *testing.T) {
 	svc := &sessionService{}
-	p := newTestProvider(t, svc)
+	p := newTestCache(t, svc)
 	cred := getToken(t, p, "https://testaccount.blob.core.windows.net/container/blob")
+	require.NotNil(t, cred)
 	require.Equal(t, "container-1", cred.token)
 	require.Equal(t, testSessionKey, cred.key)
-	require.False(t, cred.fallback)
+	require.False(t, cred.fallback, "the fallback marker never leaves the cache")
 
 	calls := svc.allCalls()
 	require.Len(t, calls, 1)
@@ -244,9 +176,9 @@ func TestProviderCreatesSessionWithHMAC(t *testing.T) {
 	require.Contains(t, calls[0].body, "<AuthenticationType>HMAC</AuthenticationType>")
 }
 
-func TestProviderCachesOneSessionPerContainer(t *testing.T) {
+func TestSessionCacheCachesOneSessionPerContainer(t *testing.T) {
 	svc := &sessionService{}
-	p := newTestProvider(t, svc)
+	p := newTestCache(t, svc)
 
 	a1 := getToken(t, p, "https://testaccount.blob.core.windows.net/a/blob1")
 	a2 := getToken(t, p, "https://testaccount.blob.core.windows.net/a/dir/blob2")
@@ -258,9 +190,9 @@ func TestProviderCachesOneSessionPerContainer(t *testing.T) {
 	require.Equal(t, 1, svc.callsTo("b"))
 }
 
-func TestProviderConcurrentColdRequestsCreateOneSession(t *testing.T) {
+func TestSessionCacheConcurrentColdRequestsCreateOneSession(t *testing.T) {
 	svc := &sessionService{gate: make(chan struct{})}
-	p := newTestProvider(t, svc)
+	p := newTestCache(t, svc)
 
 	const callers = 50
 	tokens := make(chan string, callers)
@@ -269,7 +201,7 @@ func TestProviderConcurrentColdRequestsCreateOneSession(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			cred, err := p.getSession(blobRequest(t, context.Background(), "https://testaccount.blob.core.windows.net/container/blob"))
+			cred, err := p.getSession(context.Background(), sessionContext(t, "https://testaccount.blob.core.windows.net/container/blob"))
 			require.NoError(t, err)
 			tokens <- cred.token
 		}()
@@ -285,7 +217,7 @@ func TestProviderConcurrentColdRequestsCreateOneSession(t *testing.T) {
 	}
 }
 
-func TestProviderFallbackCachedForFiveMinutesPerContainer(t *testing.T) {
+func TestSessionCacheFallbackCachedForFiveMinutesPerContainer(t *testing.T) {
 	for _, tt := range []struct {
 		name   string
 		status int
@@ -304,37 +236,37 @@ func TestProviderFallbackCachedForFiveMinutesPerContainer(t *testing.T) {
 				}
 				return nil
 			}}
-			p := newTestProvider(t, svc)
+			p := newTestCache(t, svc)
 			const url = "https://testaccount.blob.core.windows.net/unavailable/blob"
 
-			cred := getToken(t, p, url)
-			require.True(t, cred.fallback, "the failure is a fallback decision, not an error")
+			// The failure is a fallback decision, reported as no session and no error.
+			require.Nil(t, getToken(t, p, url))
 
 			// Honored for the whole cooldown: no refresh before it ends.
 			svc.clock.Advance(5*time.Minute - time.Second)
 			for range 5 {
-				require.True(t, getToken(t, p, url).fallback)
+				require.Nil(t, getToken(t, p, url))
 			}
 			require.Equal(t, 1, svc.callsTo("unavailable"), "the service isn't hammered during the cooldown")
 
 			// Other containers aren't affected.
-			require.False(t, getToken(t, p, "https://testaccount.blob.core.windows.net/other/blob").fallback)
+			require.NotNil(t, getToken(t, p, "https://testaccount.blob.core.windows.net/other/blob"))
 
 			// One foreground attempt when the cooldown ends.
 			svc.clock.Advance(time.Second)
-			cred = getToken(t, p, url)
-			require.False(t, cred.fallback)
+			cred := getToken(t, p, url)
+			require.NotNil(t, cred)
 			require.Equal(t, "unavailable-2", cred.token)
 			require.Equal(t, 2, svc.callsTo("unavailable"))
 		})
 	}
 }
 
-func TestProviderConcurrentFallbackCallsCreateOnce(t *testing.T) {
+func TestSessionCacheConcurrentFallbackCallsCreateOnce(t *testing.T) {
 	svc := &sessionService{gate: make(chan struct{}), respond: func(string, int) *http.Response {
 		return errorResponse(http.StatusServiceUnavailable, "ServerBusy")
 	}}
-	p := newTestProvider(t, svc)
+	p := newTestCache(t, svc)
 
 	var fallbacks atomic.Int32
 	var wg sync.WaitGroup
@@ -342,9 +274,9 @@ func TestProviderConcurrentFallbackCallsCreateOnce(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			cred, err := p.getSession(blobRequest(t, context.Background(), "https://testaccount.blob.core.windows.net/container/blob"))
+			cred, err := p.getSession(context.Background(), sessionContext(t, "https://testaccount.blob.core.windows.net/container/blob"))
 			require.NoError(t, err)
-			if cred.fallback {
+			if cred == nil {
 				fallbacks.Add(1)
 			}
 		}()
@@ -356,7 +288,7 @@ func TestProviderConcurrentFallbackCallsCreateOnce(t *testing.T) {
 	require.Equal(t, 1, svc.callsTo("container"))
 }
 
-func TestProviderOtherErrorsPropagateAndAreNotCached(t *testing.T) {
+func TestSessionCacheOtherErrorsPropagateAndAreNotCached(t *testing.T) {
 	for _, tt := range []struct {
 		name   string
 		status int
@@ -373,32 +305,33 @@ func TestProviderOtherErrorsPropagateAndAreNotCached(t *testing.T) {
 				}
 				return nil
 			}}
-			p := newTestProvider(t, svc)
+			p := newTestCache(t, svc)
 			const url = "https://testaccount.blob.core.windows.net/container/blob"
 
-			_, err := p.getSession(blobRequest(t, context.Background(), url))
+			cred, err := p.getSession(context.Background(), sessionContext(t, url))
 			var respErr *azcore.ResponseError
-			require.ErrorAs(t, err, &respErr)
+			require.ErrorAs(t, err, &respErr, "an unexpected failure is an error, not a bearer fallback")
 			require.Equal(t, tt.status, respErr.StatusCode)
+			require.Nil(t, cred)
 
 			require.Equal(t, "container-2", getToken(t, p, url).token, "an error isn't cached")
 		})
 	}
 }
 
-func TestProviderIncompleteResponseIsAnError(t *testing.T) {
+func TestSessionCacheIncompleteResponseIsAnError(t *testing.T) {
 	svc := &sessionService{respond: func(string, int) *http.Response {
 		body := `<?xml version="1.0" encoding="utf-8"?><CreateSessionResult><Id>id</Id></CreateSessionResult>`
 		return &http.Response{StatusCode: http.StatusCreated, Header: http.Header{}, Body: io.NopCloser(strings.NewReader(body))}
 	}}
-	p := newTestProvider(t, svc)
-	_, err := p.getSession(blobRequest(t, context.Background(), "https://testaccount.blob.core.windows.net/container/blob"))
+	p := newTestCache(t, svc)
+	_, err := p.getSession(context.Background(), sessionContext(t, "https://testaccount.blob.core.windows.net/container/blob"))
 	require.ErrorContains(t, err, "missing the session credentials")
 }
 
-func TestProviderRefreshesInBackgroundBeforeExpiry(t *testing.T) {
+func TestSessionCacheRefreshesInBackgroundBeforeExpiry(t *testing.T) {
 	svc := &sessionService{}
-	p := newTestProvider(t, svc)
+	p := newTestCache(t, svc)
 	const url = "https://testaccount.blob.core.windows.net/container/blob"
 	require.Equal(t, "container-1", getToken(t, p, url).token)
 
@@ -421,19 +354,19 @@ func TestProviderRefreshesInBackgroundBeforeExpiry(t *testing.T) {
 	require.Equal(t, 2, svc.callsTo("container"))
 }
 
-func TestProviderInvalidateIsConditionalAndPerContainer(t *testing.T) {
+func TestSessionCacheInvalidateIsConditionalAndPerContainer(t *testing.T) {
 	svc := &sessionService{}
-	p := newTestProvider(t, svc)
+	p := newTestCache(t, svc)
 	const a, b = "https://testaccount.blob.core.windows.net/a/blob", "https://testaccount.blob.core.windows.net/b/blob"
 	used := getToken(t, p, a)
 	getToken(t, p, b)
 
 	// A stale credential doesn't discard the current session.
-	p.invalidateSession(blobRequest(t, context.Background(), a), sessionCredential{token: "stale"})
+	p.invalidateSession(sessionContext(t, a), sessionCredential{token: "stale"})
 	require.Equal(t, used, getToken(t, p, a))
 
 	// Invalidating never creates a session itself.
-	p.invalidateSession(blobRequest(t, context.Background(), a), used)
+	p.invalidateSession(sessionContext(t, a), *used)
 	require.Equal(t, 1, svc.callsTo("a"))
 
 	// The next request creates a new session; the other container keeps its own.
@@ -442,9 +375,9 @@ func TestProviderInvalidateIsConditionalAndPerContainer(t *testing.T) {
 	require.Equal(t, 1, svc.callsTo("b"))
 }
 
-func TestProviderConcurrentInvalidationsReplaceSessionOnce(t *testing.T) {
+func TestSessionCacheConcurrentInvalidationsReplaceSessionOnce(t *testing.T) {
 	svc := &sessionService{}
-	p := newTestProvider(t, svc)
+	p := newTestCache(t, svc)
 	const url = "https://testaccount.blob.core.windows.net/container/blob"
 	rejected := getToken(t, p, url)
 
@@ -453,8 +386,8 @@ func TestProviderConcurrentInvalidationsReplaceSessionOnce(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			p.invalidateSession(blobRequest(t, context.Background(), url), rejected)
-			cred, err := p.getSession(blobRequest(t, context.Background(), url))
+			p.invalidateSession(sessionContext(t, url), *rejected)
+			cred, err := p.getSession(context.Background(), sessionContext(t, url))
 			require.NoError(t, err)
 			require.NotEqual(t, rejected.token, cred.token)
 		}()
@@ -463,11 +396,11 @@ func TestProviderConcurrentInvalidationsReplaceSessionOnce(t *testing.T) {
 	require.Equal(t, 2, svc.callsTo("container"), "one replacement, not one per rejected request")
 }
 
-func TestProviderCreatesSessionAtAccountEndpointForRoutedRequest(t *testing.T) {
+func TestSessionCacheCreatesSessionAtAccountEndpointForRoutedRequest(t *testing.T) {
 	svc := &sessionService{}
-	p := newTestProvider(t, svc)
+	p := newTestCache(t, svc)
 	ctx := locality.WithEndpoint(context.Background(), "https://layout.blob.core.windows.net")
-	_, err := p.getSession(blobRequest(t, ctx, "https://testaccount.blob.core.windows.net/container/blob"))
+	_, err := p.getSession(ctx, sessionContext(t, "https://testaccount.blob.core.windows.net/container/blob"))
 	require.NoError(t, err)
 
 	calls := svc.allCalls()
@@ -475,14 +408,57 @@ func TestProviderCreatesSessionAtAccountEndpointForRoutedRequest(t *testing.T) {
 	require.Equal(t, "testaccount.blob.core.windows.net", calls[0].host, "Create Session must not follow the chunk's layout endpoint")
 }
 
-func TestProviderRequiresContainer(t *testing.T) {
-	p := newTestProvider(t, &sessionService{})
-	_, err := p.getSession(blobRequest(t, context.Background(), "https://testaccount.blob.core.windows.net/"))
+// The session policy only asks for sessions for requests addressed to a blob, so a context
+// without a container is a caller error: it is returned rather than turned into a bearer fallback,
+// and no session is created.
+func TestSessionCacheRequiresContainer(t *testing.T) {
+	svc := &sessionService{}
+	p := newTestCache(t, svc)
+	cred, err := p.getSession(context.Background(), sessionContext(t, "https://testaccount.blob.core.windows.net/"))
 	require.Error(t, err)
-	_, err = p.getSession(nil)
-	require.Error(t, err)
-	// and invalidation of such a request is a harmless no-op
-	p.invalidateSession(blobRequest(t, context.Background(), "https://testaccount.blob.core.windows.net/"), sessionCredential{})
+	require.Nil(t, cred)
+	cred, err = p.getSession(context.Background(), SessionContext{})
+	require.ErrorContains(t, err, "a URL is required")
+	require.Nil(t, cred)
+	require.Empty(t, svc.allCalls())
+	// and invalidation of such a context is a harmless no-op
+	p.invalidateSession(sessionContext(t, "https://testaccount.blob.core.windows.net/"), sessionCredential{})
+	p.invalidateSession(SessionContext{}, sessionCredential{})
+}
+
+// Invalidating a container the cache has never acquired a session for neither creates a cache
+// entry nor contacts the service.
+func TestSessionCacheInvalidateWithoutSessionIsNoOp(t *testing.T) {
+	svc := &sessionService{}
+	p := newTestCache(t, svc)
+	p.invalidateSession(sessionContext(t, "https://testaccount.blob.core.windows.net/container/blob"), sessionCredential{token: "t"})
+
+	_, ok := p.caches.Load("container")
+	require.False(t, ok, "invalidation doesn't create a cache")
+	require.Empty(t, svc.allCalls())
+}
+
+// The cache selects the session from the context's URL alone: every URL in one container, whatever
+// its blob, query or casing, shares the container's session, including URLs of operations the
+// session policy wouldn't send with a session. Deciding eligibility is the policy's job.
+func TestSessionCacheSelectsSessionByContainerOnly(t *testing.T) {
+	svc := &sessionService{}
+	p := newTestCache(t, svc)
+	for _, u := range []string{
+		"https://testaccount.blob.core.windows.net/container",
+		"https://testaccount.blob.core.windows.net/container/blob",
+		"https://testaccount.blob.core.windows.net/container/dir/blob",
+		"https://testaccount.blob.core.windows.net/CONTAINER/blob",
+		"https://testaccount.blob.core.windows.net/container/blob?snapshot=2026-01-01T00:00:00Z",
+		"https://testaccount.blob.core.windows.net/container/blob?comp=blocklist",
+		"https://testaccount.blob.core.windows.net/container?restype=container",
+		"http://127.0.0.1:10000/devstoreaccount1/container/blob",
+	} {
+		cred := getToken(t, p, u)
+		require.NotNil(t, cred, u)
+		require.Equal(t, "container-1", cred.token, u)
+	}
+	require.Equal(t, 1, svc.callsTo("container"))
 }
 
 func TestSessionEnabledResolution(t *testing.T) {
@@ -490,31 +466,6 @@ func TestSessionEnabledResolution(t *testing.T) {
 	require.False(t, ResolveSessionEnabled(to.Ptr(false)))
 	require.True(t, ResolveSessionEnabled(to.Ptr(true)))
 	require.Nil(t, SessionOptions{}.Enabled, "the zero value leaves the decision to the client library")
-}
-
-// Layout routing replaces the URL host with the layout endpoint and keeps the account authority in
-// req.Host. A layout endpoint that is an IP address mustn't make the path look path-style: the
-// container is still the first path segment.
-func TestProviderRoutedRequestToIPEndpointKeepsContainer(t *testing.T) {
-	routed := func(path string) *http.Request {
-		req := blobRequest(t, context.Background(), "https://10.0.0.4"+path)
-		req.Host = "testaccount.blob.core.windows.net"
-		return req
-	}
-	svc := &sessionService{}
-	p := newTestProvider(t, svc)
-
-	require.True(t, p.isRequestEligible(routed("/container/blob")), "a Get Blob routed to an IP endpoint is eligible")
-	require.True(t, p.isRequestEligible(routed("/container/dir/blob")))
-
-	_, err := p.getSession(routed("/container/dir/blob"))
-	require.NoError(t, err)
-	_, err = p.getSession(routed("/container/blob"))
-	require.NoError(t, err)
-
-	calls := svc.allCalls()
-	require.Len(t, calls, 1, "both blobs share the container's session")
-	require.Equal(t, "container", calls[0].container)
 }
 
 // requestCaptureKey stands in for another module's response capture context key, such as Data
@@ -533,14 +484,14 @@ func (capturePolicy) Do(req *policy.Request) (*http.Response, error) {
 	return resp, err
 }
 
-// newProviderWithPolicies returns a provider whose session pipeline sends through transport and
+// newCacheWithPolicies returns a cache whose session pipeline sends through transport and
 // runs extra per-call policies after the locality policy.
-func newProviderWithPolicies(t *testing.T, transport policy.Transporter, clock *providerClock, extra ...policy.Policy) *ContainerSessionProvider {
+func newCacheWithPolicies(t *testing.T, transport policy.Transporter, clock *cacheClock, extra ...policy.Policy) *TokenCredentialSessionCache {
 	t.Helper()
 	azClient, err := azcore.NewClient("test", "v0.0.0", runtime.PipelineOptions{PerCall: append([]policy.Policy{locality.NewPolicy()}, extra...)},
 		&policy.ClientOptions{Transport: transport, Retry: policy.RetryOptions{MaxRetries: -1}})
 	require.NoError(t, err)
-	p := NewContainerSessionProviderFromClient(generated.NewServiceClient(providerServiceURL, azClient))
+	p := NewTokenCredentialSessionCacheFromClient(generated.NewServiceClient(cacheServiceURL, azClient))
 	p.now = clock.Now
 	return p
 }
@@ -549,11 +500,11 @@ func newProviderWithPolicies(t *testing.T, transport policy.Transporter, clock *
 // Creating a session, in the foreground or as a background refresh, must not write to them: a
 // background refresh would otherwise race the request for the target and could replace its
 // captured response with the Create Session response.
-func TestProviderSessionAcquisitionDoesNotWriteRequestCaptureTargets(t *testing.T) {
+func TestSessionCacheSessionAcquisitionDoesNotWriteRequestCaptureTargets(t *testing.T) {
 	const url = "https://testaccount.blob.core.windows.net/container/blob"
-	newCase := func(t *testing.T) (*ContainerSessionProvider, *sessionService, context.Context, **http.Response, **http.Response) {
-		svc := &sessionService{clock: &providerClock{now: time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)}}
-		p := newProviderWithPolicies(t, svc, svc.clock, capturePolicy{})
+	newCase := func(t *testing.T) (*TokenCredentialSessionCache, *sessionService, context.Context, **http.Response, **http.Response) {
+		svc := &sessionService{clock: &cacheClock{now: time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)}}
+		p := newCacheWithPolicies(t, svc, svc.clock, capturePolicy{})
 		var azcoreCapture, otherCapture *http.Response
 		ctx := context.WithValue(policy.WithCaptureResponse(context.Background(), &azcoreCapture), requestCaptureKey{}, &otherCapture)
 		return p, svc, ctx, &azcoreCapture, &otherCapture
@@ -561,7 +512,7 @@ func TestProviderSessionAcquisitionDoesNotWriteRequestCaptureTargets(t *testing.
 
 	t.Run("Foreground", func(t *testing.T) {
 		p, _, captureCtx, azcoreCapture, otherCapture := newCase(t)
-		cred, err := p.getSession(blobRequest(t, captureCtx, url))
+		cred, err := p.getSession(captureCtx, sessionContext(t, url))
 		require.NoError(t, err)
 		require.Equal(t, "container-1", cred.token)
 		require.Nil(t, *azcoreCapture, "azcore capture target")
@@ -575,7 +526,7 @@ func TestProviderSessionAcquisitionDoesNotWriteRequestCaptureTargets(t *testing.
 		// within 30 seconds of expiry, the request gets the current session and a refresh starts
 		// in the background
 		svc.clock.Advance(time.Hour - 29*time.Second)
-		cred, err := p.getSession(blobRequest(t, captureCtx, url))
+		cred, err := p.getSession(captureCtx, sessionContext(t, url))
 		require.NoError(t, err)
 		require.Equal(t, "container-1", cred.token)
 		require.Eventually(t, func() bool { return getToken(t, p, url).token == "container-2" }, 5*time.Second, time.Millisecond)
@@ -596,14 +547,14 @@ func (b *blockingTransport) Do(req *http.Request) (*http.Response, error) {
 
 // A caller waiting for a session to be created can still cancel: the acquisition honors the
 // request's cancellation.
-func TestProviderSessionAcquisitionHonorsRequestCancellation(t *testing.T) {
+func TestSessionCacheSessionAcquisitionHonorsRequestCancellation(t *testing.T) {
 	tr := &blockingTransport{started: make(chan struct{})}
-	p := newProviderWithPolicies(t, tr, &providerClock{now: time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)})
+	p := newCacheWithPolicies(t, tr, &cacheClock{now: time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)})
 
 	ctx, cancel := context.WithCancel(context.Background())
 	errs := make(chan error, 1)
 	go func() {
-		_, err := p.getSession(blobRequest(t, ctx, "https://testaccount.blob.core.windows.net/container/blob"))
+		_, err := p.getSession(ctx, sessionContext(t, "https://testaccount.blob.core.windows.net/container/blob"))
 		errs <- err
 	}()
 	<-tr.started

@@ -39,11 +39,6 @@ const (
 	SettingFieldsTags SettingFields = generated.SettingFieldsTags
 )
 
-// PossibleSettingFieldsValues returns the possible values for the SettingFields const type.
-func PossibleSettingFieldsValues() []SettingFields {
-	return generated.PossibleSettingFieldsValues()
-}
-
 // SnapshotFields are fields to retrieve from a snapshot.
 type SnapshotFields = generated.SnapshotFields
 

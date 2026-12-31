@@ -4,7 +4,7 @@
 
 ### Features Added
 
-* Added `PossibleSettingFieldsValues`, `PossibleSnapshotFieldsValues`, `PossibleSnapshotStatusValues`, and `PossibleCompositionTypeValues` helpers to enumerate the values of the corresponding enum types.
+* Added `PossibleSnapshotFieldsValues`, `PossibleSnapshotStatusValues`, and `PossibleCompositionTypeValues` helpers to enumerate the values of the corresponding enum types.
 
 ### Breaking Changes
 

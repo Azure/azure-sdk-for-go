@@ -481,77 +481,77 @@ type InstanceClientUpdateOptions struct {
 	// placeholder for future optional parameters
 }
 
-// McpAuthorizationPolicyClientBeginCreateOrUpdateOptions contains the optional parameters for the McpAuthorizationPolicyClient.BeginCreateOrUpdate
+// MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPAuthorizationPolicyClient.BeginCreateOrUpdate
 // method.
-type McpAuthorizationPolicyClientBeginCreateOrUpdateOptions struct {
+type MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// McpAuthorizationPolicyClientBeginDeleteOptions contains the optional parameters for the McpAuthorizationPolicyClient.BeginDelete
+// MCPAuthorizationPolicyClientBeginDeleteOptions contains the optional parameters for the MCPAuthorizationPolicyClient.BeginDelete
 // method.
-type McpAuthorizationPolicyClientBeginDeleteOptions struct {
+type MCPAuthorizationPolicyClientBeginDeleteOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// McpAuthorizationPolicyClientGetOptions contains the optional parameters for the McpAuthorizationPolicyClient.Get method.
-type McpAuthorizationPolicyClientGetOptions struct {
+// MCPAuthorizationPolicyClientGetOptions contains the optional parameters for the MCPAuthorizationPolicyClient.Get method.
+type MCPAuthorizationPolicyClientGetOptions struct {
 	// placeholder for future optional parameters
 }
 
-// McpAuthorizationPolicyClientListByInstanceResourceOptions contains the optional parameters for the McpAuthorizationPolicyClient.NewListByInstanceResourcePager
+// MCPAuthorizationPolicyClientListByInstanceResourceOptions contains the optional parameters for the MCPAuthorizationPolicyClient.NewListByInstanceResourcePager
 // method.
-type McpAuthorizationPolicyClientListByInstanceResourceOptions struct {
+type MCPAuthorizationPolicyClientListByInstanceResourceOptions struct {
 	// placeholder for future optional parameters
 }
 
-// McpGatewayClientBeginCreateOrUpdateOptions contains the optional parameters for the McpGatewayClient.BeginCreateOrUpdate
+// MCPGatewayClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPGatewayClient.BeginCreateOrUpdate
 // method.
-type McpGatewayClientBeginCreateOrUpdateOptions struct {
+type MCPGatewayClientBeginCreateOrUpdateOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// McpGatewayClientBeginDeleteOptions contains the optional parameters for the McpGatewayClient.BeginDelete method.
-type McpGatewayClientBeginDeleteOptions struct {
+// MCPGatewayClientBeginDeleteOptions contains the optional parameters for the MCPGatewayClient.BeginDelete method.
+type MCPGatewayClientBeginDeleteOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// McpGatewayClientGetOptions contains the optional parameters for the McpGatewayClient.Get method.
-type McpGatewayClientGetOptions struct {
+// MCPGatewayClientGetOptions contains the optional parameters for the MCPGatewayClient.Get method.
+type MCPGatewayClientGetOptions struct {
 	// placeholder for future optional parameters
 }
 
-// McpGatewayClientListByInstanceResourceOptions contains the optional parameters for the McpGatewayClient.NewListByInstanceResourcePager
+// MCPGatewayClientListByInstanceResourceOptions contains the optional parameters for the MCPGatewayClient.NewListByInstanceResourcePager
 // method.
-type McpGatewayClientListByInstanceResourceOptions struct {
+type MCPGatewayClientListByInstanceResourceOptions struct {
 	// placeholder for future optional parameters
 }
 
-// McpServerConnectionClientBeginCreateOrUpdateOptions contains the optional parameters for the McpServerConnectionClient.BeginCreateOrUpdate
+// MCPServerConnectionClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPServerConnectionClient.BeginCreateOrUpdate
 // method.
-type McpServerConnectionClientBeginCreateOrUpdateOptions struct {
+type MCPServerConnectionClientBeginCreateOrUpdateOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// McpServerConnectionClientBeginDeleteOptions contains the optional parameters for the McpServerConnectionClient.BeginDelete
+// MCPServerConnectionClientBeginDeleteOptions contains the optional parameters for the MCPServerConnectionClient.BeginDelete
 // method.
-type McpServerConnectionClientBeginDeleteOptions struct {
+type MCPServerConnectionClientBeginDeleteOptions struct {
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
 
-// McpServerConnectionClientGetOptions contains the optional parameters for the McpServerConnectionClient.Get method.
-type McpServerConnectionClientGetOptions struct {
+// MCPServerConnectionClientGetOptions contains the optional parameters for the MCPServerConnectionClient.Get method.
+type MCPServerConnectionClientGetOptions struct {
 	// placeholder for future optional parameters
 }
 
-// McpServerConnectionClientListByInstanceResourceOptions contains the optional parameters for the McpServerConnectionClient.NewListByInstanceResourcePager
+// MCPServerConnectionClientListByInstanceResourceOptions contains the optional parameters for the MCPServerConnectionClient.NewListByInstanceResourcePager
 // method.
-type McpServerConnectionClientListByInstanceResourceOptions struct {
+type MCPServerConnectionClientListByInstanceResourceOptions struct {
 	// placeholder for future optional parameters
 }
 

@@ -184,25 +184,25 @@ func (c *ClientFactory) NewInstanceClient() *InstanceClient {
 	}
 }
 
-// NewMcpAuthorizationPolicyClient creates a new instance of McpAuthorizationPolicyClient.
-func (c *ClientFactory) NewMcpAuthorizationPolicyClient() *McpAuthorizationPolicyClient {
-	return &McpAuthorizationPolicyClient{
+// NewMCPAuthorizationPolicyClient creates a new instance of MCPAuthorizationPolicyClient.
+func (c *ClientFactory) NewMCPAuthorizationPolicyClient() *MCPAuthorizationPolicyClient {
+	return &MCPAuthorizationPolicyClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}
 }
 
-// NewMcpGatewayClient creates a new instance of McpGatewayClient.
-func (c *ClientFactory) NewMcpGatewayClient() *McpGatewayClient {
-	return &McpGatewayClient{
+// NewMCPGatewayClient creates a new instance of MCPGatewayClient.
+func (c *ClientFactory) NewMCPGatewayClient() *MCPGatewayClient {
+	return &MCPGatewayClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}
 }
 
-// NewMcpServerConnectionClient creates a new instance of McpServerConnectionClient.
-func (c *ClientFactory) NewMcpServerConnectionClient() *McpServerConnectionClient {
-	return &McpServerConnectionClient{
+// NewMCPServerConnectionClient creates a new instance of MCPServerConnectionClient.
+func (c *ClientFactory) NewMCPServerConnectionClient() *MCPServerConnectionClient {
+	return &MCPServerConnectionClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}

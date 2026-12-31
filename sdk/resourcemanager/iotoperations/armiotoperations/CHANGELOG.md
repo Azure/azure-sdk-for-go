@@ -1,18 +1,18 @@
 # Release History
 
-## 1.4.0-beta.1 (2026-12-29)
+## 1.4.0-beta.1 (2026-12-31)
 ### Features Added
 
 - Package API version: Microsoft.IoTOperations to `2026-12-01-preview`.
 - New enum type `AioApplicationAccessMode` with values `AioApplicationAccessModeAll`
-- New enum type `AioApplicationExposedServiceProtocol` with values `AioApplicationExposedServiceProtocolGrpc`, `AioApplicationExposedServiceProtocolHTTP`, `AioApplicationExposedServiceProtocolHTTPS`, `AioApplicationExposedServiceProtocolMrpc`
+- New enum type `AioApplicationExposedServiceProtocol` with values `AioApplicationExposedServiceProtocolGRPC`, `AioApplicationExposedServiceProtocolHTTP`, `AioApplicationExposedServiceProtocolHTTPS`, `AioApplicationExposedServiceProtocolMrpc`
 - New enum type `AioApplicationRuntimeConfigurationType` with values `AioApplicationRuntimeConfigurationTypeImageConfiguration`
 - New enum type `AioApplicationSource` with values `AioApplicationSourceMarketplace`, `AioApplicationSourceUserDefined`
 - New enum type `AioApplicationType` with values `AioApplicationTypeAioApplication`, `AioApplicationTypeConnector`
 - New enum type `AioConnectorApplicationAllocationPolicy` with values `AioConnectorApplicationAllocationPolicyBucketized`
-- New enum type `McpAuthorizationAction` with values `McpAuthorizationActionToolCall`
-- New enum type `McpAuthorizationPrincipalType` with values `McpAuthorizationPrincipalTypeIdentities`, `McpAuthorizationPrincipalTypeRole`
-- New enum type `McpServerConnectionAuthorizationMode` with values `McpServerConnectionAuthorizationModeDisabled`, `McpServerConnectionAuthorizationModePolicyBased`
+- New enum type `MCPAuthorizationAction` with values `MCPAuthorizationActionToolCall`
+- New enum type `MCPAuthorizationPrincipalType` with values `MCPAuthorizationPrincipalTypeIdentities`, `MCPAuthorizationPrincipalTypeRole`
+- New enum type `MCPServerConnectionAuthorizationMode` with values `MCPServerConnectionAuthorizationModeDisabled`, `MCPServerConnectionAuthorizationModePolicyBased`
 - New enum type `ResourceProvisioningState` with values `ResourceProvisioningStateCanceled`, `ResourceProvisioningStateFailed`, `ResourceProvisioningStateSucceeded`
 - New enum type `ServiceAccountTokenMethod` with values `ServiceAccountTokenMethodServiceAccountToken`
 - New function `NewAioApplicationConfigurationClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*AioApplicationConfigurationClient, error)`
@@ -60,35 +60,35 @@
 - New function `*ClientFactory.NewAioConnectorApplicationConfigurationClient() *AioConnectorApplicationConfigurationClient`
 - New function `*ClientFactory.NewAioConnectorConfigurationClient() *AioConnectorConfigurationClient`
 - New function `*ClientFactory.NewEdgeRegistryClient() *EdgeRegistryClient`
-- New function `*ClientFactory.NewMcpAuthorizationPolicyClient() *McpAuthorizationPolicyClient`
-- New function `*ClientFactory.NewMcpGatewayClient() *McpGatewayClient`
-- New function `*ClientFactory.NewMcpServerConnectionClient() *McpServerConnectionClient`
+- New function `*ClientFactory.NewMCPAuthorizationPolicyClient() *MCPAuthorizationPolicyClient`
+- New function `*ClientFactory.NewMCPGatewayClient() *MCPGatewayClient`
+- New function `*ClientFactory.NewMCPServerConnectionClient() *MCPServerConnectionClient`
 - New function `NewEdgeRegistryClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*EdgeRegistryClient, error)`
 - New function `*EdgeRegistryClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, edgeRegistryName string, resource EdgeRegistryResource, options *EdgeRegistryClientBeginCreateOrUpdateOptions) (*runtime.Poller[EdgeRegistryClientCreateOrUpdateResponse], error)`
 - New function `*EdgeRegistryClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, edgeRegistryName string, options *EdgeRegistryClientBeginDeleteOptions) (*runtime.Poller[EdgeRegistryClientDeleteResponse], error)`
 - New function `*EdgeRegistryClient.Get(ctx context.Context, resourceGroupName string, instanceName string, edgeRegistryName string, options *EdgeRegistryClientGetOptions) (EdgeRegistryClientGetResponse, error)`
 - New function `*EdgeRegistryClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *EdgeRegistryClientListByInstanceResourceOptions) *runtime.Pager[EdgeRegistryClientListByInstanceResourceResponse]`
-- New function `*McpAuthorizationIdentitiesPrincipal.GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal`
-- New function `NewMcpAuthorizationPolicyClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpAuthorizationPolicyClient, error)`
-- New function `*McpAuthorizationPolicyClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource McpAuthorizationPolicyResource, options *McpAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpAuthorizationPolicyClientCreateOrUpdateResponse], error)`
-- New function `*McpAuthorizationPolicyClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *McpAuthorizationPolicyClientBeginDeleteOptions) (*runtime.Poller[McpAuthorizationPolicyClientDeleteResponse], error)`
-- New function `*McpAuthorizationPolicyClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *McpAuthorizationPolicyClientGetOptions) (McpAuthorizationPolicyClientGetResponse, error)`
-- New function `*McpAuthorizationPolicyClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpAuthorizationPolicyClientListByInstanceResourceOptions) *runtime.Pager[McpAuthorizationPolicyClientListByInstanceResourceResponse]`
-- New function `*McpAuthorizationPrincipal.GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal`
-- New function `*McpAuthorizationRolePrincipal.GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal`
-- New function `NewMcpGatewayClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpGatewayClient, error)`
-- New function `*McpGatewayClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource McpGatewayResource, options *McpGatewayClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpGatewayClientCreateOrUpdateResponse], error)`
-- New function `*McpGatewayClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *McpGatewayClientBeginDeleteOptions) (*runtime.Poller[McpGatewayClientDeleteResponse], error)`
-- New function `*McpGatewayClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *McpGatewayClientGetOptions) (McpGatewayClientGetResponse, error)`
-- New function `*McpGatewayClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpGatewayClientListByInstanceResourceOptions) *runtime.Pager[McpGatewayClientListByInstanceResourceResponse]`
-- New function `*McpServerConnectionAuthorization.GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization`
-- New function `NewMcpServerConnectionClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpServerConnectionClient, error)`
-- New function `*McpServerConnectionClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource McpServerConnectionResource, options *McpServerConnectionClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpServerConnectionClientCreateOrUpdateResponse], error)`
-- New function `*McpServerConnectionClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *McpServerConnectionClientBeginDeleteOptions) (*runtime.Poller[McpServerConnectionClientDeleteResponse], error)`
-- New function `*McpServerConnectionClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *McpServerConnectionClientGetOptions) (McpServerConnectionClientGetResponse, error)`
-- New function `*McpServerConnectionClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpServerConnectionClientListByInstanceResourceOptions) *runtime.Pager[McpServerConnectionClientListByInstanceResourceResponse]`
-- New function `*McpServerConnectionDisabledAuthorization.GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization`
-- New function `*McpServerConnectionPolicyBasedAuthorization.GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization`
+- New function `*MCPAuthorizationIdentitiesPrincipal.GetMCPAuthorizationPrincipal() *MCPAuthorizationPrincipal`
+- New function `NewMCPAuthorizationPolicyClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*MCPAuthorizationPolicyClient, error)`
+- New function `*MCPAuthorizationPolicyClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource MCPAuthorizationPolicyResource, options *MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*runtime.Poller[MCPAuthorizationPolicyClientCreateOrUpdateResponse], error)`
+- New function `*MCPAuthorizationPolicyClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *MCPAuthorizationPolicyClientBeginDeleteOptions) (*runtime.Poller[MCPAuthorizationPolicyClientDeleteResponse], error)`
+- New function `*MCPAuthorizationPolicyClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *MCPAuthorizationPolicyClientGetOptions) (MCPAuthorizationPolicyClientGetResponse, error)`
+- New function `*MCPAuthorizationPolicyClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *MCPAuthorizationPolicyClientListByInstanceResourceOptions) *runtime.Pager[MCPAuthorizationPolicyClientListByInstanceResourceResponse]`
+- New function `*MCPAuthorizationPrincipal.GetMCPAuthorizationPrincipal() *MCPAuthorizationPrincipal`
+- New function `*MCPAuthorizationRolePrincipal.GetMCPAuthorizationPrincipal() *MCPAuthorizationPrincipal`
+- New function `NewMCPGatewayClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*MCPGatewayClient, error)`
+- New function `*MCPGatewayClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource MCPGatewayResource, options *MCPGatewayClientBeginCreateOrUpdateOptions) (*runtime.Poller[MCPGatewayClientCreateOrUpdateResponse], error)`
+- New function `*MCPGatewayClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *MCPGatewayClientBeginDeleteOptions) (*runtime.Poller[MCPGatewayClientDeleteResponse], error)`
+- New function `*MCPGatewayClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *MCPGatewayClientGetOptions) (MCPGatewayClientGetResponse, error)`
+- New function `*MCPGatewayClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *MCPGatewayClientListByInstanceResourceOptions) *runtime.Pager[MCPGatewayClientListByInstanceResourceResponse]`
+- New function `*MCPServerConnectionAuthorization.GetMCPServerConnectionAuthorization() *MCPServerConnectionAuthorization`
+- New function `NewMCPServerConnectionClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*MCPServerConnectionClient, error)`
+- New function `*MCPServerConnectionClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource MCPServerConnectionResource, options *MCPServerConnectionClientBeginCreateOrUpdateOptions) (*runtime.Poller[MCPServerConnectionClientCreateOrUpdateResponse], error)`
+- New function `*MCPServerConnectionClient.BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *MCPServerConnectionClientBeginDeleteOptions) (*runtime.Poller[MCPServerConnectionClientDeleteResponse], error)`
+- New function `*MCPServerConnectionClient.Get(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *MCPServerConnectionClientGetOptions) (MCPServerConnectionClientGetResponse, error)`
+- New function `*MCPServerConnectionClient.NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *MCPServerConnectionClientListByInstanceResourceOptions) *runtime.Pager[MCPServerConnectionClientListByInstanceResourceResponse]`
+- New function `*MCPServerConnectionDisabledAuthorization.GetMCPServerConnectionAuthorization() *MCPServerConnectionAuthorization`
+- New function `*MCPServerConnectionPolicyBasedAuthorization.GetMCPServerConnectionAuthorization() *MCPServerConnectionAuthorization`
 - New struct `AioApplicationConfigurationDiagnostics`
 - New struct `AioApplicationConfigurationProperties`
 - New struct `AioApplicationConfigurationResource`
@@ -128,28 +128,28 @@
 - New struct `EdgeRegistryResource`
 - New struct `EdgeRegistryResourceListResult`
 - New struct `EdgeRegistryStatus`
-- New struct `McpAuthorizationIdentitiesPrincipal`
-- New struct `McpAuthorizationPolicyProperties`
-- New struct `McpAuthorizationPolicyReference`
-- New struct `McpAuthorizationPolicyResource`
-- New struct `McpAuthorizationPolicyResourceListResult`
-- New struct `McpAuthorizationPolicyRule`
-- New struct `McpAuthorizationRolePrincipal`
-- New struct `McpGatewayAuthentication`
-- New struct `McpGatewayEndpoint`
-- New struct `McpGatewayProperties`
-- New struct `McpGatewayResource`
-- New struct `McpGatewayResourceListResult`
-- New struct `McpGatewayStatus`
-- New struct `McpServerConnectionAuthentication`
-- New struct `McpServerConnectionDisabledAuthorization`
-- New struct `McpServerConnectionPolicyBasedAuthorization`
-- New struct `McpServerConnectionProperties`
-- New struct `McpServerConnectionResource`
-- New struct `McpServerConnectionResourceListResult`
-- New struct `McpServerConnectionService`
-- New struct `McpServerConnectionServiceAccountTokenSettings`
-- New struct `McpServerConnectionStatus`
+- New struct `MCPAuthorizationIdentitiesPrincipal`
+- New struct `MCPAuthorizationPolicyProperties`
+- New struct `MCPAuthorizationPolicyReference`
+- New struct `MCPAuthorizationPolicyResource`
+- New struct `MCPAuthorizationPolicyResourceListResult`
+- New struct `MCPAuthorizationPolicyRule`
+- New struct `MCPAuthorizationRolePrincipal`
+- New struct `MCPGatewayAuthentication`
+- New struct `MCPGatewayEndpoint`
+- New struct `MCPGatewayProperties`
+- New struct `MCPGatewayResource`
+- New struct `MCPGatewayResourceListResult`
+- New struct `MCPGatewayStatus`
+- New struct `MCPServerConnectionAuthentication`
+- New struct `MCPServerConnectionDisabledAuthorization`
+- New struct `MCPServerConnectionPolicyBasedAuthorization`
+- New struct `MCPServerConnectionProperties`
+- New struct `MCPServerConnectionResource`
+- New struct `MCPServerConnectionResourceListResult`
+- New struct `MCPServerConnectionService`
+- New struct `MCPServerConnectionServiceAccountTokenSettings`
+- New struct `MCPServerConnectionStatus`
 - New field `FileStores` in struct `DataflowGraphProperties`
 
 

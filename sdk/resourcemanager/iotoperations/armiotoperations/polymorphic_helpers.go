@@ -493,7 +493,7 @@ func unmarshalDataflowOpenTelemetryAuthenticationClassification(rawMsg json.RawM
 	return b, nil
 }
 
-func unmarshalMcpAuthorizationPrincipalClassification(rawMsg json.RawMessage) (McpAuthorizationPrincipalClassification, error) {
+func unmarshalMCPAuthorizationPrincipalClassification(rawMsg json.RawMessage) (MCPAuthorizationPrincipalClassification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
 	}
@@ -504,14 +504,14 @@ func unmarshalMcpAuthorizationPrincipalClassification(rawMsg json.RawMessage) (M
 	if m == nil {
 		return nil, nil
 	}
-	var b McpAuthorizationPrincipalClassification
+	var b MCPAuthorizationPrincipalClassification
 	switch m["principalType"] {
-	case string(McpAuthorizationPrincipalTypeIdentities):
-		b = &McpAuthorizationIdentitiesPrincipal{}
-	case string(McpAuthorizationPrincipalTypeRole):
-		b = &McpAuthorizationRolePrincipal{}
+	case string(MCPAuthorizationPrincipalTypeIdentities):
+		b = &MCPAuthorizationIdentitiesPrincipal{}
+	case string(MCPAuthorizationPrincipalTypeRole):
+		b = &MCPAuthorizationRolePrincipal{}
 	default:
-		b = &McpAuthorizationPrincipal{}
+		b = &MCPAuthorizationPrincipal{}
 	}
 	if err := json.Unmarshal(rawMsg, b); err != nil {
 		return nil, err
@@ -519,7 +519,7 @@ func unmarshalMcpAuthorizationPrincipalClassification(rawMsg json.RawMessage) (M
 	return b, nil
 }
 
-func unmarshalMcpServerConnectionAuthorizationClassification(rawMsg json.RawMessage) (McpServerConnectionAuthorizationClassification, error) {
+func unmarshalMCPServerConnectionAuthorizationClassification(rawMsg json.RawMessage) (MCPServerConnectionAuthorizationClassification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
 	}
@@ -530,14 +530,14 @@ func unmarshalMcpServerConnectionAuthorizationClassification(rawMsg json.RawMess
 	if m == nil {
 		return nil, nil
 	}
-	var b McpServerConnectionAuthorizationClassification
+	var b MCPServerConnectionAuthorizationClassification
 	switch m["mode"] {
-	case string(McpServerConnectionAuthorizationModeDisabled):
-		b = &McpServerConnectionDisabledAuthorization{}
-	case string(McpServerConnectionAuthorizationModePolicyBased):
-		b = &McpServerConnectionPolicyBasedAuthorization{}
+	case string(MCPServerConnectionAuthorizationModeDisabled):
+		b = &MCPServerConnectionDisabledAuthorization{}
+	case string(MCPServerConnectionAuthorizationModePolicyBased):
+		b = &MCPServerConnectionPolicyBasedAuthorization{}
 	default:
-		b = &McpServerConnectionAuthorization{}
+		b = &MCPServerConnectionAuthorization{}
 	}
 	if err := json.Unmarshal(rawMsg, b); err != nil {
 		return nil, err

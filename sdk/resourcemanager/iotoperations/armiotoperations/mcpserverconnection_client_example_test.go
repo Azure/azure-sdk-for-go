@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-12-01-preview/McpServerConnection_CreateOrUpdate_MaximumSet_Gen.json
-func ExampleMcpServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCreateOrUpdateMaximumSet() {
+func ExampleMCPServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCreateOrUpdateMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -23,25 +23,25 @@ func ExampleMcpServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCre
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewMcpServerConnectionClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "resource-123", "resource-123", armiotoperations.McpServerConnectionResource{
-		Properties: &armiotoperations.McpServerConnectionProperties{
-			Service: &armiotoperations.McpServerConnectionService{
+	poller, err := clientFactory.NewMCPServerConnectionClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "resource-123", "resource-123", armiotoperations.MCPServerConnectionResource{
+		Properties: &armiotoperations.MCPServerConnectionProperties{
+			Service: &armiotoperations.MCPServerConnectionService{
 				Name:      to.Ptr("aio-mcp"),
 				Namespace: to.Ptr("azure-iot-operations"),
 				Port:      to.Ptr[int32](443),
 				Path:      to.Ptr("/mcp"),
 			},
 			TrustedCaCertificateConfigMapRef: to.Ptr("aio-trust-bundle-ca"),
-			McpProtocolVersion:               to.Ptr("2026-07-28"),
-			Authentication: &armiotoperations.McpServerConnectionAuthentication{
+			MCPProtocolVersion:               to.Ptr("2026-07-28"),
+			Authentication: &armiotoperations.MCPServerConnectionAuthentication{
 				Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
-				ServiceAccountTokenSettings: &armiotoperations.McpServerConnectionServiceAccountTokenSettings{
+				ServiceAccountTokenSettings: &armiotoperations.MCPServerConnectionServiceAccountTokenSettings{
 					Audience: to.Ptr("aio-internal"),
 				},
 			},
-			Authorization: &armiotoperations.McpServerConnectionPolicyBasedAuthorization{
-				Mode: to.Ptr(armiotoperations.McpServerConnectionAuthorizationModePolicyBased),
-				PolicyRef: &armiotoperations.McpAuthorizationPolicyReference{
+			Authorization: &armiotoperations.MCPServerConnectionPolicyBasedAuthorization{
+				Mode: to.Ptr(armiotoperations.MCPServerConnectionAuthorizationModePolicyBased),
+				PolicyRef: &armiotoperations.MCPAuthorizationPolicyReference{
 					Name: to.Ptr("aio-mcp-policy-v1"),
 				},
 			},
@@ -61,26 +61,26 @@ func ExampleMcpServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCre
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armiotoperations.McpServerConnectionClientCreateOrUpdateResponse{
-	// 	McpServerConnectionResource: armiotoperations.McpServerConnectionResource{
-	// 		Properties: &armiotoperations.McpServerConnectionProperties{
-	// 			Service: &armiotoperations.McpServerConnectionService{
+	// res = armiotoperations.MCPServerConnectionClientCreateOrUpdateResponse{
+	// 	MCPServerConnectionResource: armiotoperations.MCPServerConnectionResource{
+	// 		Properties: &armiotoperations.MCPServerConnectionProperties{
+	// 			Service: &armiotoperations.MCPServerConnectionService{
 	// 				Name: to.Ptr("aio-mcp"),
 	// 				Namespace: to.Ptr("azure-iot-operations"),
 	// 				Port: to.Ptr[int32](443),
 	// 				Path: to.Ptr("/mcp"),
 	// 			},
 	// 			TrustedCaCertificateConfigMapRef: to.Ptr("aio-trust-bundle-ca"),
-	// 			McpProtocolVersion: to.Ptr("2026-07-28"),
-	// 			Authentication: &armiotoperations.McpServerConnectionAuthentication{
+	// 			MCPProtocolVersion: to.Ptr("2026-07-28"),
+	// 			Authentication: &armiotoperations.MCPServerConnectionAuthentication{
 	// 				Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
-	// 				ServiceAccountTokenSettings: &armiotoperations.McpServerConnectionServiceAccountTokenSettings{
+	// 				ServiceAccountTokenSettings: &armiotoperations.MCPServerConnectionServiceAccountTokenSettings{
 	// 					Audience: to.Ptr("aio-internal"),
 	// 				},
 	// 			},
-	// 			Authorization: &armiotoperations.McpServerConnectionPolicyBasedAuthorization{
-	// 				Mode: to.Ptr(armiotoperations.McpServerConnectionAuthorizationModePolicyBased),
-	// 				PolicyRef: &armiotoperations.McpAuthorizationPolicyReference{
+	// 			Authorization: &armiotoperations.MCPServerConnectionPolicyBasedAuthorization{
+	// 				Mode: to.Ptr(armiotoperations.MCPServerConnectionAuthorizationModePolicyBased),
+	// 				PolicyRef: &armiotoperations.MCPAuthorizationPolicyReference{
 	// 					Name: to.Ptr("aio-mcp-policy-v1"),
 	// 				},
 	// 			},
@@ -106,7 +106,7 @@ func ExampleMcpServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCre
 }
 
 // Generated from example definition: 2026-12-01-preview/McpServerConnection_CreateOrUpdate_Minimal.json
-func ExampleMcpServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCreateOrUpdateMinimal() {
+func ExampleMCPServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCreateOrUpdateMinimal() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -116,13 +116,13 @@ func ExampleMcpServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCre
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewMcpServerConnectionClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "resource-123", "resource-123", armiotoperations.McpServerConnectionResource{
-		Properties: &armiotoperations.McpServerConnectionProperties{
-			Service: &armiotoperations.McpServerConnectionService{
+	poller, err := clientFactory.NewMCPServerConnectionClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "resource-123", "resource-123", armiotoperations.MCPServerConnectionResource{
+		Properties: &armiotoperations.MCPServerConnectionProperties{
+			Service: &armiotoperations.MCPServerConnectionService{
 				Name: to.Ptr("aio-mcp"),
 			},
-			Authorization: &armiotoperations.McpServerConnectionDisabledAuthorization{
-				Mode: to.Ptr(armiotoperations.McpServerConnectionAuthorizationModeDisabled),
+			Authorization: &armiotoperations.MCPServerConnectionDisabledAuthorization{
+				Mode: to.Ptr(armiotoperations.MCPServerConnectionAuthorizationModeDisabled),
 			},
 		},
 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -140,14 +140,14 @@ func ExampleMcpServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCre
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armiotoperations.McpServerConnectionClientCreateOrUpdateResponse{
-	// 	McpServerConnectionResource: armiotoperations.McpServerConnectionResource{
-	// 		Properties: &armiotoperations.McpServerConnectionProperties{
-	// 			Service: &armiotoperations.McpServerConnectionService{
+	// res = armiotoperations.MCPServerConnectionClientCreateOrUpdateResponse{
+	// 	MCPServerConnectionResource: armiotoperations.MCPServerConnectionResource{
+	// 		Properties: &armiotoperations.MCPServerConnectionProperties{
+	// 			Service: &armiotoperations.MCPServerConnectionService{
 	// 				Name: to.Ptr("aio-mcp"),
 	// 			},
-	// 			Authorization: &armiotoperations.McpServerConnectionDisabledAuthorization{
-	// 				Mode: to.Ptr(armiotoperations.McpServerConnectionAuthorizationModeDisabled),
+	// 			Authorization: &armiotoperations.MCPServerConnectionDisabledAuthorization{
+	// 				Mode: to.Ptr(armiotoperations.MCPServerConnectionAuthorizationModeDisabled),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
@@ -163,7 +163,7 @@ func ExampleMcpServerConnectionClient_BeginCreateOrUpdate_mcpServerConnectionCre
 }
 
 // Generated from example definition: 2026-12-01-preview/McpServerConnection_Delete_MaximumSet_Gen.json
-func ExampleMcpServerConnectionClient_BeginDelete() {
+func ExampleMCPServerConnectionClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -173,7 +173,7 @@ func ExampleMcpServerConnectionClient_BeginDelete() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewMcpServerConnectionClient().BeginDelete(ctx, "rgiotoperations", "resource-123", "resource-123", nil)
+	poller, err := clientFactory.NewMCPServerConnectionClient().BeginDelete(ctx, "rgiotoperations", "resource-123", "resource-123", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
@@ -184,7 +184,7 @@ func ExampleMcpServerConnectionClient_BeginDelete() {
 }
 
 // Generated from example definition: 2026-12-01-preview/McpServerConnection_Get_MaximumSet_Gen.json
-func ExampleMcpServerConnectionClient_Get() {
+func ExampleMCPServerConnectionClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -194,33 +194,33 @@ func ExampleMcpServerConnectionClient_Get() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewMcpServerConnectionClient().Get(ctx, "rgiotoperations", "resource-123", "resource-123", nil)
+	res, err := clientFactory.NewMCPServerConnectionClient().Get(ctx, "rgiotoperations", "resource-123", "resource-123", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armiotoperations.McpServerConnectionClientGetResponse{
-	// 	McpServerConnectionResource: armiotoperations.McpServerConnectionResource{
-	// 		Properties: &armiotoperations.McpServerConnectionProperties{
-	// 			Service: &armiotoperations.McpServerConnectionService{
+	// res = armiotoperations.MCPServerConnectionClientGetResponse{
+	// 	MCPServerConnectionResource: armiotoperations.MCPServerConnectionResource{
+	// 		Properties: &armiotoperations.MCPServerConnectionProperties{
+	// 			Service: &armiotoperations.MCPServerConnectionService{
 	// 				Name: to.Ptr("aio-mcp"),
 	// 				Namespace: to.Ptr("azure-iot-operations"),
 	// 				Port: to.Ptr[int32](443),
 	// 				Path: to.Ptr("/mcp"),
 	// 			},
 	// 			TrustedCaCertificateConfigMapRef: to.Ptr("aio-trust-bundle-ca"),
-	// 			McpProtocolVersion: to.Ptr("2026-07-28"),
-	// 			Authentication: &armiotoperations.McpServerConnectionAuthentication{
+	// 			MCPProtocolVersion: to.Ptr("2026-07-28"),
+	// 			Authentication: &armiotoperations.MCPServerConnectionAuthentication{
 	// 				Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
-	// 				ServiceAccountTokenSettings: &armiotoperations.McpServerConnectionServiceAccountTokenSettings{
+	// 				ServiceAccountTokenSettings: &armiotoperations.MCPServerConnectionServiceAccountTokenSettings{
 	// 					Audience: to.Ptr("aio-internal"),
 	// 				},
 	// 			},
-	// 			Authorization: &armiotoperations.McpServerConnectionPolicyBasedAuthorization{
-	// 				Mode: to.Ptr(armiotoperations.McpServerConnectionAuthorizationModePolicyBased),
-	// 				PolicyRef: &armiotoperations.McpAuthorizationPolicyReference{
+	// 			Authorization: &armiotoperations.MCPServerConnectionPolicyBasedAuthorization{
+	// 				Mode: to.Ptr(armiotoperations.MCPServerConnectionAuthorizationModePolicyBased),
+	// 				PolicyRef: &armiotoperations.MCPAuthorizationPolicyReference{
 	// 					Name: to.Ptr("aio-mcp-policy-v1"),
 	// 				},
 	// 			},
@@ -246,7 +246,7 @@ func ExampleMcpServerConnectionClient_Get() {
 }
 
 // Generated from example definition: 2026-12-01-preview/McpServerConnection_ListByInstanceResource_MaximumSet_Gen.json
-func ExampleMcpServerConnectionClient_NewListByInstanceResourcePager() {
+func ExampleMCPServerConnectionClient_NewListByInstanceResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -256,7 +256,7 @@ func ExampleMcpServerConnectionClient_NewListByInstanceResourcePager() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	pager := clientFactory.NewMcpServerConnectionClient().NewListByInstanceResourcePager("rgiotoperations", "resource-123", nil)
+	pager := clientFactory.NewMCPServerConnectionClient().NewListByInstanceResourcePager("rgiotoperations", "resource-123", nil)
 	for pager.More() {
 		page, err := pager.NextPage(ctx)
 		if err != nil {
@@ -267,28 +267,28 @@ func ExampleMcpServerConnectionClient_NewListByInstanceResourcePager() {
 			_ = v
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armiotoperations.McpServerConnectionClientListByInstanceResourceResponse{
-		// 	McpServerConnectionResourceListResult: armiotoperations.McpServerConnectionResourceListResult{
-		// 		Value: []*armiotoperations.McpServerConnectionResource{
+		// page = armiotoperations.MCPServerConnectionClientListByInstanceResourceResponse{
+		// 	MCPServerConnectionResourceListResult: armiotoperations.MCPServerConnectionResourceListResult{
+		// 		Value: []*armiotoperations.MCPServerConnectionResource{
 		// 			{
-		// 				Properties: &armiotoperations.McpServerConnectionProperties{
-		// 					Service: &armiotoperations.McpServerConnectionService{
+		// 				Properties: &armiotoperations.MCPServerConnectionProperties{
+		// 					Service: &armiotoperations.MCPServerConnectionService{
 		// 						Name: to.Ptr("aio-mcp"),
 		// 						Namespace: to.Ptr("azure-iot-operations"),
 		// 						Port: to.Ptr[int32](443),
 		// 						Path: to.Ptr("/mcp"),
 		// 					},
 		// 					TrustedCaCertificateConfigMapRef: to.Ptr("aio-trust-bundle-ca"),
-		// 					McpProtocolVersion: to.Ptr("2026-07-28"),
-		// 					Authentication: &armiotoperations.McpServerConnectionAuthentication{
+		// 					MCPProtocolVersion: to.Ptr("2026-07-28"),
+		// 					Authentication: &armiotoperations.MCPServerConnectionAuthentication{
 		// 						Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
-		// 						ServiceAccountTokenSettings: &armiotoperations.McpServerConnectionServiceAccountTokenSettings{
+		// 						ServiceAccountTokenSettings: &armiotoperations.MCPServerConnectionServiceAccountTokenSettings{
 		// 							Audience: to.Ptr("aio-internal"),
 		// 						},
 		// 					},
-		// 					Authorization: &armiotoperations.McpServerConnectionPolicyBasedAuthorization{
-		// 						Mode: to.Ptr(armiotoperations.McpServerConnectionAuthorizationModePolicyBased),
-		// 						PolicyRef: &armiotoperations.McpAuthorizationPolicyReference{
+		// 					Authorization: &armiotoperations.MCPServerConnectionPolicyBasedAuthorization{
+		// 						Mode: to.Ptr(armiotoperations.MCPServerConnectionAuthorizationModePolicyBased),
+		// 						PolicyRef: &armiotoperations.MCPAuthorizationPolicyReference{
 		// 							Name: to.Ptr("aio-mcp-policy-v1"),
 		// 						},
 		// 					},

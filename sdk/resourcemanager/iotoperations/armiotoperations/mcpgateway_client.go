@@ -16,20 +16,20 @@ import (
 	"strings"
 )
 
-// McpGatewayClient contains the methods for the McpGateway group.
-// Don't use this type directly, use NewMcpGatewayClient() instead.
+// MCPGatewayClient contains the methods for the MCPGateway group.
+// Don't use this type directly, use NewMCPGatewayClient() instead.
 //
 // Generated from API version 2026-12-01-preview
-type McpGatewayClient struct {
+type MCPGatewayClient struct {
 	internal       *arm.Client
 	subscriptionID string
 }
 
-// NewMcpGatewayClient creates a new instance of McpGatewayClient with the specified values.
+// NewMCPGatewayClient creates a new instance of MCPGatewayClient with the specified values.
 //   - subscriptionID - The ID of the target subscription. The value must be an UUID.
 //   - credential - used to authorize requests. Usually a credential from azidentity.
 //   - options - Contains optional client configuration. Pass nil to accept the default values.
-func NewMcpGatewayClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpGatewayClient, error) {
+func NewMCPGatewayClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*MCPGatewayClient, error) {
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
@@ -37,7 +37,7 @@ func NewMcpGatewayClient(subscriptionID string, credential azcore.TokenCredentia
 	if err != nil {
 		return nil, err
 	}
-	client := &McpGatewayClient{
+	client := &MCPGatewayClient{
 		subscriptionID: subscriptionID,
 		internal:       cl,
 	}
@@ -50,20 +50,20 @@ func NewMcpGatewayClient(subscriptionID string, credential azcore.TokenCredentia
 //   - instanceName - Name of instance.
 //   - mcpGatewayName - The name of the instance's MCP gateway resource.
 //   - resource - Resource create parameters.
-//   - options - McpGatewayClientBeginCreateOrUpdateOptions contains the optional parameters for the McpGatewayClient.BeginCreateOrUpdate
+//   - options - MCPGatewayClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPGatewayClient.BeginCreateOrUpdate
 //     method.
-func (client *McpGatewayClient) BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource McpGatewayResource, options *McpGatewayClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpGatewayClientCreateOrUpdateResponse], error) {
+func (client *MCPGatewayClient) BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource MCPGatewayResource, options *MCPGatewayClientBeginCreateOrUpdateOptions) (*runtime.Poller[MCPGatewayClientCreateOrUpdateResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.createOrUpdate(ctx, resourceGroupName, instanceName, mcpGatewayName, resource, options)
 		if err != nil {
 			return nil, err
 		}
-		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[McpGatewayClientCreateOrUpdateResponse]{
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[MCPGatewayClientCreateOrUpdateResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 		return poller, err
 	} else {
-		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[McpGatewayClientCreateOrUpdateResponse]{
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[MCPGatewayClientCreateOrUpdateResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 	}
@@ -71,9 +71,9 @@ func (client *McpGatewayClient) BeginCreateOrUpdate(ctx context.Context, resourc
 
 // createOrUpdate - Create a McpGatewayResource
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *McpGatewayClient) createOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource McpGatewayResource, options *McpGatewayClientBeginCreateOrUpdateOptions) (*http.Response, error) {
+func (client *MCPGatewayClient) createOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource MCPGatewayResource, options *MCPGatewayClientBeginCreateOrUpdateOptions) (*http.Response, error) {
 	var err error
-	const operationName = "McpGatewayClient.BeginCreateOrUpdate"
+	const operationName = "MCPGatewayClient.BeginCreateOrUpdate"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
@@ -93,7 +93,7 @@ func (client *McpGatewayClient) createOrUpdate(ctx context.Context, resourceGrou
 }
 
 // createOrUpdateCreateRequest creates the createOrUpdate request.
-func (client *McpGatewayClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource McpGatewayResource, _ *McpGatewayClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
+func (client *MCPGatewayClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource MCPGatewayResource, _ *MCPGatewayClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpGateways/{mcpGatewayName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -131,19 +131,19 @@ func (client *McpGatewayClient) createOrUpdateCreateRequest(ctx context.Context,
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
 //   - mcpGatewayName - The name of the instance's MCP gateway resource.
-//   - options - McpGatewayClientBeginDeleteOptions contains the optional parameters for the McpGatewayClient.BeginDelete method.
-func (client *McpGatewayClient) BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *McpGatewayClientBeginDeleteOptions) (*runtime.Poller[McpGatewayClientDeleteResponse], error) {
+//   - options - MCPGatewayClientBeginDeleteOptions contains the optional parameters for the MCPGatewayClient.BeginDelete method.
+func (client *MCPGatewayClient) BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *MCPGatewayClientBeginDeleteOptions) (*runtime.Poller[MCPGatewayClientDeleteResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.deleteOperation(ctx, resourceGroupName, instanceName, mcpGatewayName, options)
 		if err != nil {
 			return nil, err
 		}
-		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[McpGatewayClientDeleteResponse]{
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[MCPGatewayClientDeleteResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 		return poller, err
 	} else {
-		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[McpGatewayClientDeleteResponse]{
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[MCPGatewayClientDeleteResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 	}
@@ -151,9 +151,9 @@ func (client *McpGatewayClient) BeginDelete(ctx context.Context, resourceGroupNa
 
 // deleteOperation - Delete a McpGatewayResource
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *McpGatewayClient) deleteOperation(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *McpGatewayClientBeginDeleteOptions) (*http.Response, error) {
+func (client *MCPGatewayClient) deleteOperation(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *MCPGatewayClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
-	const operationName = "McpGatewayClient.BeginDelete"
+	const operationName = "MCPGatewayClient.BeginDelete"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
@@ -173,7 +173,7 @@ func (client *McpGatewayClient) deleteOperation(ctx context.Context, resourceGro
 }
 
 // deleteCreateRequest creates the delete request.
-func (client *McpGatewayClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, _ *McpGatewayClientBeginDeleteOptions) (*policy.Request, error) {
+func (client *MCPGatewayClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, _ *MCPGatewayClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpGateways/{mcpGatewayName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -206,27 +206,27 @@ func (client *McpGatewayClient) deleteCreateRequest(ctx context.Context, resourc
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
 //   - mcpGatewayName - The name of the instance's MCP gateway resource.
-//   - options - McpGatewayClientGetOptions contains the optional parameters for the McpGatewayClient.Get method.
-func (client *McpGatewayClient) Get(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *McpGatewayClientGetOptions) (McpGatewayClientGetResponse, error) {
+//   - options - MCPGatewayClientGetOptions contains the optional parameters for the MCPGatewayClient.Get method.
+func (client *MCPGatewayClient) Get(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *MCPGatewayClientGetOptions) (MCPGatewayClientGetResponse, error) {
 	var err error
-	const operationName = "McpGatewayClient.Get"
+	const operationName = "MCPGatewayClient.Get"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
 	req, err := client.getCreateRequest(ctx, resourceGroupName, instanceName, mcpGatewayName, options)
 	if err != nil {
-		return McpGatewayClientGetResponse{}, err
+		return MCPGatewayClientGetResponse{}, err
 	}
 	httpResp, err := client.internal.Pipeline().Do(req)
 	if err != nil {
-		return McpGatewayClientGetResponse{}, err
+		return MCPGatewayClientGetResponse{}, err
 	}
 	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
 	return resp, err
 }
 
 // getCreateRequest creates the Get request.
-func (client *McpGatewayClient) getCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, _ *McpGatewayClientGetOptions) (*policy.Request, error) {
+func (client *MCPGatewayClient) getCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, _ *MCPGatewayClientGetOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpGateways/{mcpGatewayName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -256,13 +256,13 @@ func (client *McpGatewayClient) getCreateRequest(ctx context.Context, resourceGr
 }
 
 // getHandleResponse handles the Get response.
-func (client *McpGatewayClient) getHandleResponse(resp *http.Response, successCodes ...int) (McpGatewayClientGetResponse, error) {
-	result := McpGatewayClientGetResponse{}
+func (client *MCPGatewayClient) getHandleResponse(resp *http.Response, successCodes ...int) (MCPGatewayClientGetResponse, error) {
+	result := MCPGatewayClientGetResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.McpGatewayResource); err != nil {
-		return McpGatewayClientGetResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.MCPGatewayResource); err != nil {
+		return MCPGatewayClientGetResponse{}, err
 	}
 	return result, nil
 }
@@ -270,26 +270,26 @@ func (client *McpGatewayClient) getHandleResponse(resp *http.Response, successCo
 // NewListByInstanceResourcePager - List McpGatewayResource resources by InstanceResource
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
-//   - options - McpGatewayClientListByInstanceResourceOptions contains the optional parameters for the McpGatewayClient.NewListByInstanceResourcePager
+//   - options - MCPGatewayClientListByInstanceResourceOptions contains the optional parameters for the MCPGatewayClient.NewListByInstanceResourcePager
 //     method.
-func (client *McpGatewayClient) NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpGatewayClientListByInstanceResourceOptions) *runtime.Pager[McpGatewayClientListByInstanceResourceResponse] {
-	return runtime.NewPager(runtime.PagingHandler[McpGatewayClientListByInstanceResourceResponse]{
-		More: func(page McpGatewayClientListByInstanceResourceResponse) bool {
+func (client *MCPGatewayClient) NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *MCPGatewayClientListByInstanceResourceOptions) *runtime.Pager[MCPGatewayClientListByInstanceResourceResponse] {
+	return runtime.NewPager(runtime.PagingHandler[MCPGatewayClientListByInstanceResourceResponse]{
+		More: func(page MCPGatewayClientListByInstanceResourceResponse) bool {
 			return page.NextLink != nil && len(*page.NextLink) > 0
 		},
-		Fetcher: func(ctx context.Context, page *McpGatewayClientListByInstanceResourceResponse) (McpGatewayClientListByInstanceResourceResponse, error) {
-			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "McpGatewayClient.NewListByInstanceResourcePager")
+		Fetcher: func(ctx context.Context, page *MCPGatewayClientListByInstanceResourceResponse) (MCPGatewayClientListByInstanceResourceResponse, error) {
+			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "MCPGatewayClient.NewListByInstanceResourcePager")
 			nextLink := ""
 			if page != nil {
 				nextLink = *page.NextLink
 			}
 			req, err := client.listByInstanceResourceCreateRequest(ctx, resourceGroupName, instanceName, nextLink, options)
 			if err != nil {
-				return McpGatewayClientListByInstanceResourceResponse{}, err
+				return MCPGatewayClientListByInstanceResourceResponse{}, err
 			}
 			resp, err := client.internal.Pipeline().Do(req)
 			if err != nil {
-				return McpGatewayClientListByInstanceResourceResponse{}, err
+				return MCPGatewayClientListByInstanceResourceResponse{}, err
 			}
 			return client.listByInstanceResourceHandleResponse(resp, http.StatusOK)
 		},
@@ -298,7 +298,7 @@ func (client *McpGatewayClient) NewListByInstanceResourcePager(resourceGroupName
 }
 
 // listByInstanceResourceCreateRequest creates the ListByInstanceResource request.
-func (client *McpGatewayClient) listByInstanceResourceCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, nextLink string, _ *McpGatewayClientListByInstanceResourceOptions) (*policy.Request, error) {
+func (client *MCPGatewayClient) listByInstanceResourceCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, nextLink string, _ *MCPGatewayClientListByInstanceResourceOptions) (*policy.Request, error) {
 	firstPage := nextLink == ""
 	var req *policy.Request
 	var err error
@@ -333,13 +333,13 @@ func (client *McpGatewayClient) listByInstanceResourceCreateRequest(ctx context.
 }
 
 // listByInstanceResourceHandleResponse handles the ListByInstanceResource response.
-func (client *McpGatewayClient) listByInstanceResourceHandleResponse(resp *http.Response, successCodes ...int) (McpGatewayClientListByInstanceResourceResponse, error) {
-	result := McpGatewayClientListByInstanceResourceResponse{}
+func (client *MCPGatewayClient) listByInstanceResourceHandleResponse(resp *http.Response, successCodes ...int) (MCPGatewayClientListByInstanceResourceResponse, error) {
+	result := MCPGatewayClientListByInstanceResourceResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.McpGatewayResourceListResult); err != nil {
-		return McpGatewayClientListByInstanceResourceResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.MCPGatewayResourceListResult); err != nil {
+		return MCPGatewayClientListByInstanceResourceResponse{}, err
 	}
 	return result, nil
 }

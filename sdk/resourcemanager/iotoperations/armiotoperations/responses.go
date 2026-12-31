@@ -456,77 +456,77 @@ type InstanceClientUpdateResponse struct {
 	InstanceResource
 }
 
-// McpAuthorizationPolicyClientCreateOrUpdateResponse contains the response from method McpAuthorizationPolicyClient.BeginCreateOrUpdate.
-type McpAuthorizationPolicyClientCreateOrUpdateResponse struct {
+// MCPAuthorizationPolicyClientCreateOrUpdateResponse contains the response from method MCPAuthorizationPolicyClient.BeginCreateOrUpdate.
+type MCPAuthorizationPolicyClientCreateOrUpdateResponse struct {
 	// An MCP authorization policy resource.
-	McpAuthorizationPolicyResource
+	MCPAuthorizationPolicyResource
 }
 
-// McpAuthorizationPolicyClientDeleteResponse contains the response from method McpAuthorizationPolicyClient.BeginDelete.
-type McpAuthorizationPolicyClientDeleteResponse struct {
+// MCPAuthorizationPolicyClientDeleteResponse contains the response from method MCPAuthorizationPolicyClient.BeginDelete.
+type MCPAuthorizationPolicyClientDeleteResponse struct {
 	// placeholder for future response values
 }
 
-// McpAuthorizationPolicyClientGetResponse contains the response from method McpAuthorizationPolicyClient.Get.
-type McpAuthorizationPolicyClientGetResponse struct {
+// MCPAuthorizationPolicyClientGetResponse contains the response from method MCPAuthorizationPolicyClient.Get.
+type MCPAuthorizationPolicyClientGetResponse struct {
 	// An MCP authorization policy resource.
-	McpAuthorizationPolicyResource
+	MCPAuthorizationPolicyResource
 }
 
-// McpAuthorizationPolicyClientListByInstanceResourceResponse contains the response from method McpAuthorizationPolicyClient.NewListByInstanceResourcePager.
-type McpAuthorizationPolicyClientListByInstanceResourceResponse struct {
+// MCPAuthorizationPolicyClientListByInstanceResourceResponse contains the response from method MCPAuthorizationPolicyClient.NewListByInstanceResourcePager.
+type MCPAuthorizationPolicyClientListByInstanceResourceResponse struct {
 	// The response of a McpAuthorizationPolicyResource list operation.
-	McpAuthorizationPolicyResourceListResult
+	MCPAuthorizationPolicyResourceListResult
 }
 
-// McpGatewayClientCreateOrUpdateResponse contains the response from method McpGatewayClient.BeginCreateOrUpdate.
-type McpGatewayClientCreateOrUpdateResponse struct {
+// MCPGatewayClientCreateOrUpdateResponse contains the response from method MCPGatewayClient.BeginCreateOrUpdate.
+type MCPGatewayClientCreateOrUpdateResponse struct {
 	// The configuration of the instance's client-facing MCP gateway.
 	// An instance supports one gateway, enforced by edge admission validation.
 	// Creating a second gateway is rejected with a validation error; PUT to the existing name updates it.
-	McpGatewayResource
+	MCPGatewayResource
 }
 
-// McpGatewayClientDeleteResponse contains the response from method McpGatewayClient.BeginDelete.
-type McpGatewayClientDeleteResponse struct {
+// MCPGatewayClientDeleteResponse contains the response from method MCPGatewayClient.BeginDelete.
+type MCPGatewayClientDeleteResponse struct {
 	// placeholder for future response values
 }
 
-// McpGatewayClientGetResponse contains the response from method McpGatewayClient.Get.
-type McpGatewayClientGetResponse struct {
+// MCPGatewayClientGetResponse contains the response from method MCPGatewayClient.Get.
+type MCPGatewayClientGetResponse struct {
 	// The configuration of the instance's client-facing MCP gateway.
 	// An instance supports one gateway, enforced by edge admission validation.
 	// Creating a second gateway is rejected with a validation error; PUT to the existing name updates it.
-	McpGatewayResource
+	MCPGatewayResource
 }
 
-// McpGatewayClientListByInstanceResourceResponse contains the response from method McpGatewayClient.NewListByInstanceResourcePager.
-type McpGatewayClientListByInstanceResourceResponse struct {
+// MCPGatewayClientListByInstanceResourceResponse contains the response from method MCPGatewayClient.NewListByInstanceResourcePager.
+type MCPGatewayClientListByInstanceResourceResponse struct {
 	// The response of a McpGatewayResource list operation.
-	McpGatewayResourceListResult
+	MCPGatewayResourceListResult
 }
 
-// McpServerConnectionClientCreateOrUpdateResponse contains the response from method McpServerConnectionClient.BeginCreateOrUpdate.
-type McpServerConnectionClientCreateOrUpdateResponse struct {
+// MCPServerConnectionClientCreateOrUpdateResponse contains the response from method MCPServerConnectionClient.BeginCreateOrUpdate.
+type MCPServerConnectionClientCreateOrUpdateResponse struct {
 	// An MCP server connection resource.
-	McpServerConnectionResource
+	MCPServerConnectionResource
 }
 
-// McpServerConnectionClientDeleteResponse contains the response from method McpServerConnectionClient.BeginDelete.
-type McpServerConnectionClientDeleteResponse struct {
+// MCPServerConnectionClientDeleteResponse contains the response from method MCPServerConnectionClient.BeginDelete.
+type MCPServerConnectionClientDeleteResponse struct {
 	// placeholder for future response values
 }
 
-// McpServerConnectionClientGetResponse contains the response from method McpServerConnectionClient.Get.
-type McpServerConnectionClientGetResponse struct {
+// MCPServerConnectionClientGetResponse contains the response from method MCPServerConnectionClient.Get.
+type MCPServerConnectionClientGetResponse struct {
 	// An MCP server connection resource.
-	McpServerConnectionResource
+	MCPServerConnectionResource
 }
 
-// McpServerConnectionClientListByInstanceResourceResponse contains the response from method McpServerConnectionClient.NewListByInstanceResourcePager.
-type McpServerConnectionClientListByInstanceResourceResponse struct {
+// MCPServerConnectionClientListByInstanceResourceResponse contains the response from method MCPServerConnectionClient.NewListByInstanceResourcePager.
+type MCPServerConnectionClientListByInstanceResourceResponse struct {
 	// The response of a McpServerConnectionResource list operation.
-	McpServerConnectionResourceListResult
+	MCPServerConnectionResourceListResult
 }
 
 // OperationsClientListResponse contains the response from method OperationsClient.NewListPager.

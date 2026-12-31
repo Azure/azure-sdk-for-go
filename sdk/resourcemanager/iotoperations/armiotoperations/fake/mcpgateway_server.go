@@ -19,48 +19,48 @@ import (
 	"slices"
 )
 
-// McpGatewayServer is a fake server for instances of the armiotoperations.McpGatewayClient type.
-type McpGatewayServer struct {
-	// BeginCreateOrUpdate is the fake for method McpGatewayClient.BeginCreateOrUpdate
+// MCPGatewayServer is a fake server for instances of the armiotoperations.MCPGatewayClient type.
+type MCPGatewayServer struct {
+	// BeginCreateOrUpdate is the fake for method MCPGatewayClient.BeginCreateOrUpdate
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusCreated
-	BeginCreateOrUpdate func(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource armiotoperations.McpGatewayResource, options *armiotoperations.McpGatewayClientBeginCreateOrUpdateOptions) (resp azfake.PollerResponder[armiotoperations.McpGatewayClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
+	BeginCreateOrUpdate func(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, resource armiotoperations.MCPGatewayResource, options *armiotoperations.MCPGatewayClientBeginCreateOrUpdateOptions) (resp azfake.PollerResponder[armiotoperations.MCPGatewayClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
 
-	// BeginDelete is the fake for method McpGatewayClient.BeginDelete
+	// BeginDelete is the fake for method MCPGatewayClient.BeginDelete
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
-	BeginDelete func(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *armiotoperations.McpGatewayClientBeginDeleteOptions) (resp azfake.PollerResponder[armiotoperations.McpGatewayClientDeleteResponse], errResp azfake.ErrorResponder)
+	BeginDelete func(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *armiotoperations.MCPGatewayClientBeginDeleteOptions) (resp azfake.PollerResponder[armiotoperations.MCPGatewayClientDeleteResponse], errResp azfake.ErrorResponder)
 
-	// Get is the fake for method McpGatewayClient.Get
+	// Get is the fake for method MCPGatewayClient.Get
 	// HTTP status codes to indicate success: http.StatusOK
-	Get func(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *armiotoperations.McpGatewayClientGetOptions) (resp azfake.Responder[armiotoperations.McpGatewayClientGetResponse], errResp azfake.ErrorResponder)
+	Get func(ctx context.Context, resourceGroupName string, instanceName string, mcpGatewayName string, options *armiotoperations.MCPGatewayClientGetOptions) (resp azfake.Responder[armiotoperations.MCPGatewayClientGetResponse], errResp azfake.ErrorResponder)
 
-	// NewListByInstanceResourcePager is the fake for method McpGatewayClient.NewListByInstanceResourcePager
+	// NewListByInstanceResourcePager is the fake for method MCPGatewayClient.NewListByInstanceResourcePager
 	// HTTP status codes to indicate success: http.StatusOK
-	NewListByInstanceResourcePager func(resourceGroupName string, instanceName string, options *armiotoperations.McpGatewayClientListByInstanceResourceOptions) (resp azfake.PagerResponder[armiotoperations.McpGatewayClientListByInstanceResourceResponse])
+	NewListByInstanceResourcePager func(resourceGroupName string, instanceName string, options *armiotoperations.MCPGatewayClientListByInstanceResourceOptions) (resp azfake.PagerResponder[armiotoperations.MCPGatewayClientListByInstanceResourceResponse])
 }
 
-// NewMcpGatewayServerTransport creates a new instance of McpGatewayServerTransport with the provided implementation.
-// The returned McpGatewayServerTransport instance is connected to an instance of armiotoperations.McpGatewayClient via the
+// NewMCPGatewayServerTransport creates a new instance of MCPGatewayServerTransport with the provided implementation.
+// The returned MCPGatewayServerTransport instance is connected to an instance of armiotoperations.MCPGatewayClient via the
 // azcore.ClientOptions.Transporter field in the client's constructor parameters.
-func NewMcpGatewayServerTransport(srv *McpGatewayServer) *McpGatewayServerTransport {
-	return &McpGatewayServerTransport{
+func NewMCPGatewayServerTransport(srv *MCPGatewayServer) *MCPGatewayServerTransport {
+	return &MCPGatewayServerTransport{
 		srv:                            srv,
-		beginCreateOrUpdate:            newTracker[azfake.PollerResponder[armiotoperations.McpGatewayClientCreateOrUpdateResponse]](),
-		beginDelete:                    newTracker[azfake.PollerResponder[armiotoperations.McpGatewayClientDeleteResponse]](),
-		newListByInstanceResourcePager: newTracker[azfake.PagerResponder[armiotoperations.McpGatewayClientListByInstanceResourceResponse]](),
+		beginCreateOrUpdate:            newTracker[azfake.PollerResponder[armiotoperations.MCPGatewayClientCreateOrUpdateResponse]](),
+		beginDelete:                    newTracker[azfake.PollerResponder[armiotoperations.MCPGatewayClientDeleteResponse]](),
+		newListByInstanceResourcePager: newTracker[azfake.PagerResponder[armiotoperations.MCPGatewayClientListByInstanceResourceResponse]](),
 	}
 }
 
-// McpGatewayServerTransport connects instances of armiotoperations.McpGatewayClient to instances of McpGatewayServer.
-// Don't use this type directly, use NewMcpGatewayServerTransport instead.
-type McpGatewayServerTransport struct {
-	srv                            *McpGatewayServer
-	beginCreateOrUpdate            *tracker[azfake.PollerResponder[armiotoperations.McpGatewayClientCreateOrUpdateResponse]]
-	beginDelete                    *tracker[azfake.PollerResponder[armiotoperations.McpGatewayClientDeleteResponse]]
-	newListByInstanceResourcePager *tracker[azfake.PagerResponder[armiotoperations.McpGatewayClientListByInstanceResourceResponse]]
+// MCPGatewayServerTransport connects instances of armiotoperations.MCPGatewayClient to instances of MCPGatewayServer.
+// Don't use this type directly, use NewMCPGatewayServerTransport instead.
+type MCPGatewayServerTransport struct {
+	srv                            *MCPGatewayServer
+	beginCreateOrUpdate            *tracker[azfake.PollerResponder[armiotoperations.MCPGatewayClientCreateOrUpdateResponse]]
+	beginDelete                    *tracker[azfake.PollerResponder[armiotoperations.MCPGatewayClientDeleteResponse]]
+	newListByInstanceResourcePager *tracker[azfake.PagerResponder[armiotoperations.MCPGatewayClientListByInstanceResourceResponse]]
 }
 
-// Do implements the policy.Transporter interface for McpGatewayServerTransport.
-func (m *McpGatewayServerTransport) Do(req *http.Request) (*http.Response, error) {
+// Do implements the policy.Transporter interface for MCPGatewayServerTransport.
+func (m *MCPGatewayServerTransport) Do(req *http.Request) (*http.Response, error) {
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
@@ -70,7 +70,7 @@ func (m *McpGatewayServerTransport) Do(req *http.Request) (*http.Response, error
 	return m.dispatchToMethodFake(req, method)
 }
 
-func (m *McpGatewayServerTransport) dispatchToMethodFake(req *http.Request, method string) (*http.Response, error) {
+func (m *MCPGatewayServerTransport) dispatchToMethodFake(req *http.Request, method string) (*http.Response, error) {
 	resultChan := make(chan result, 1)
 	go func() {
 		var intercepted bool
@@ -80,13 +80,13 @@ func (m *McpGatewayServerTransport) dispatchToMethodFake(req *http.Request, meth
 		}
 		if !intercepted {
 			switch method {
-			case "McpGatewayClient.BeginCreateOrUpdate":
+			case "MCPGatewayClient.BeginCreateOrUpdate":
 				res.resp, res.err = m.dispatchBeginCreateOrUpdate(req)
-			case "McpGatewayClient.BeginDelete":
+			case "MCPGatewayClient.BeginDelete":
 				res.resp, res.err = m.dispatchBeginDelete(req)
-			case "McpGatewayClient.Get":
+			case "MCPGatewayClient.Get":
 				res.resp, res.err = m.dispatchGet(req)
-			case "McpGatewayClient.NewListByInstanceResourcePager":
+			case "MCPGatewayClient.NewListByInstanceResourcePager":
 				res.resp, res.err = m.dispatchNewListByInstanceResourcePager(req)
 			default:
 				res.err = fmt.Errorf("unhandled API %s", method)
@@ -104,7 +104,7 @@ func (m *McpGatewayServerTransport) dispatchToMethodFake(req *http.Request, meth
 	}
 }
 
-func (m *McpGatewayServerTransport) dispatchBeginCreateOrUpdate(req *http.Request) (*http.Response, error) {
+func (m *MCPGatewayServerTransport) dispatchBeginCreateOrUpdate(req *http.Request) (*http.Response, error) {
 	if m.srv.BeginCreateOrUpdate == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginCreateOrUpdate not implemented")}
 	}
@@ -116,7 +116,7 @@ func (m *McpGatewayServerTransport) dispatchBeginCreateOrUpdate(req *http.Reques
 		if len(matches) < 5 {
 			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 		}
-		body, err := server.UnmarshalRequestAsJSON[armiotoperations.McpGatewayResource](req)
+		body, err := server.UnmarshalRequestAsJSON[armiotoperations.MCPGatewayResource](req)
 		if err != nil {
 			return nil, err
 		}
@@ -156,7 +156,7 @@ func (m *McpGatewayServerTransport) dispatchBeginCreateOrUpdate(req *http.Reques
 	return resp, nil
 }
 
-func (m *McpGatewayServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
+func (m *MCPGatewayServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
 	if m.srv.BeginDelete == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginDelete not implemented")}
 	}
@@ -204,7 +204,7 @@ func (m *McpGatewayServerTransport) dispatchBeginDelete(req *http.Request) (*htt
 	return resp, nil
 }
 
-func (m *McpGatewayServerTransport) dispatchGet(req *http.Request) (*http.Response, error) {
+func (m *MCPGatewayServerTransport) dispatchGet(req *http.Request) (*http.Response, error) {
 	if m.srv.Get == nil {
 		return nil, &nonRetriableError{errors.New("fake for method Get not implemented")}
 	}
@@ -234,14 +234,14 @@ func (m *McpGatewayServerTransport) dispatchGet(req *http.Request) (*http.Respon
 	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
 		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
 	}
-	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).McpGatewayResource, req)
+	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).MCPGatewayResource, req)
 	if err != nil {
 		return nil, err
 	}
 	return resp, nil
 }
 
-func (m *McpGatewayServerTransport) dispatchNewListByInstanceResourcePager(req *http.Request) (*http.Response, error) {
+func (m *MCPGatewayServerTransport) dispatchNewListByInstanceResourcePager(req *http.Request) (*http.Response, error) {
 	if m.srv.NewListByInstanceResourcePager == nil {
 		return nil, &nonRetriableError{errors.New("fake for method NewListByInstanceResourcePager not implemented")}
 	}
@@ -264,7 +264,7 @@ func (m *McpGatewayServerTransport) dispatchNewListByInstanceResourcePager(req *
 		resp := m.srv.NewListByInstanceResourcePager(resourceGroupNameParam, instanceNameParam, nil)
 		newListByInstanceResourcePager = &resp
 		m.newListByInstanceResourcePager.add(req, newListByInstanceResourcePager)
-		server.PagerResponderInjectNextLinks(newListByInstanceResourcePager, req, func(page *armiotoperations.McpGatewayClientListByInstanceResourceResponse, createLink func() string) {
+		server.PagerResponderInjectNextLinks(newListByInstanceResourcePager, req, func(page *armiotoperations.MCPGatewayClientListByInstanceResourceResponse, createLink func() string) {
 			page.NextLink = to.Ptr(createLink())
 		})
 	}
@@ -282,7 +282,7 @@ func (m *McpGatewayServerTransport) dispatchNewListByInstanceResourcePager(req *
 	return resp, nil
 }
 
-// set this to conditionally intercept incoming requests to McpGatewayServerTransport
+// set this to conditionally intercept incoming requests to MCPGatewayServerTransport
 var mcpGatewayServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)

@@ -16,20 +16,20 @@ import (
 	"strings"
 )
 
-// McpAuthorizationPolicyClient contains the methods for the McpAuthorizationPolicy group.
-// Don't use this type directly, use NewMcpAuthorizationPolicyClient() instead.
+// MCPAuthorizationPolicyClient contains the methods for the MCPAuthorizationPolicy group.
+// Don't use this type directly, use NewMCPAuthorizationPolicyClient() instead.
 //
 // Generated from API version 2026-12-01-preview
-type McpAuthorizationPolicyClient struct {
+type MCPAuthorizationPolicyClient struct {
 	internal       *arm.Client
 	subscriptionID string
 }
 
-// NewMcpAuthorizationPolicyClient creates a new instance of McpAuthorizationPolicyClient with the specified values.
+// NewMCPAuthorizationPolicyClient creates a new instance of MCPAuthorizationPolicyClient with the specified values.
 //   - subscriptionID - The ID of the target subscription. The value must be an UUID.
 //   - credential - used to authorize requests. Usually a credential from azidentity.
 //   - options - Contains optional client configuration. Pass nil to accept the default values.
-func NewMcpAuthorizationPolicyClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpAuthorizationPolicyClient, error) {
+func NewMCPAuthorizationPolicyClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*MCPAuthorizationPolicyClient, error) {
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
@@ -37,7 +37,7 @@ func NewMcpAuthorizationPolicyClient(subscriptionID string, credential azcore.To
 	if err != nil {
 		return nil, err
 	}
-	client := &McpAuthorizationPolicyClient{
+	client := &MCPAuthorizationPolicyClient{
 		subscriptionID: subscriptionID,
 		internal:       cl,
 	}
@@ -50,20 +50,20 @@ func NewMcpAuthorizationPolicyClient(subscriptionID string, credential azcore.To
 //   - instanceName - Name of instance.
 //   - mcpAuthorizationPolicyName - The name of the MCP authorization policy resource.
 //   - resource - Resource create parameters.
-//   - options - McpAuthorizationPolicyClientBeginCreateOrUpdateOptions contains the optional parameters for the McpAuthorizationPolicyClient.BeginCreateOrUpdate
+//   - options - MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPAuthorizationPolicyClient.BeginCreateOrUpdate
 //     method.
-func (client *McpAuthorizationPolicyClient) BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource McpAuthorizationPolicyResource, options *McpAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpAuthorizationPolicyClientCreateOrUpdateResponse], error) {
+func (client *MCPAuthorizationPolicyClient) BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource MCPAuthorizationPolicyResource, options *MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*runtime.Poller[MCPAuthorizationPolicyClientCreateOrUpdateResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.createOrUpdate(ctx, resourceGroupName, instanceName, mcpAuthorizationPolicyName, resource, options)
 		if err != nil {
 			return nil, err
 		}
-		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[McpAuthorizationPolicyClientCreateOrUpdateResponse]{
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[MCPAuthorizationPolicyClientCreateOrUpdateResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 		return poller, err
 	} else {
-		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[McpAuthorizationPolicyClientCreateOrUpdateResponse]{
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[MCPAuthorizationPolicyClientCreateOrUpdateResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 	}
@@ -71,9 +71,9 @@ func (client *McpAuthorizationPolicyClient) BeginCreateOrUpdate(ctx context.Cont
 
 // createOrUpdate - Create a McpAuthorizationPolicyResource
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *McpAuthorizationPolicyClient) createOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource McpAuthorizationPolicyResource, options *McpAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*http.Response, error) {
+func (client *MCPAuthorizationPolicyClient) createOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource MCPAuthorizationPolicyResource, options *MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*http.Response, error) {
 	var err error
-	const operationName = "McpAuthorizationPolicyClient.BeginCreateOrUpdate"
+	const operationName = "MCPAuthorizationPolicyClient.BeginCreateOrUpdate"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
@@ -93,7 +93,7 @@ func (client *McpAuthorizationPolicyClient) createOrUpdate(ctx context.Context, 
 }
 
 // createOrUpdateCreateRequest creates the createOrUpdate request.
-func (client *McpAuthorizationPolicyClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource McpAuthorizationPolicyResource, _ *McpAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
+func (client *MCPAuthorizationPolicyClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource MCPAuthorizationPolicyResource, _ *MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpAuthorizationPolicies/{mcpAuthorizationPolicyName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -131,20 +131,20 @@ func (client *McpAuthorizationPolicyClient) createOrUpdateCreateRequest(ctx cont
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
 //   - mcpAuthorizationPolicyName - The name of the MCP authorization policy resource.
-//   - options - McpAuthorizationPolicyClientBeginDeleteOptions contains the optional parameters for the McpAuthorizationPolicyClient.BeginDelete
+//   - options - MCPAuthorizationPolicyClientBeginDeleteOptions contains the optional parameters for the MCPAuthorizationPolicyClient.BeginDelete
 //     method.
-func (client *McpAuthorizationPolicyClient) BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *McpAuthorizationPolicyClientBeginDeleteOptions) (*runtime.Poller[McpAuthorizationPolicyClientDeleteResponse], error) {
+func (client *MCPAuthorizationPolicyClient) BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *MCPAuthorizationPolicyClientBeginDeleteOptions) (*runtime.Poller[MCPAuthorizationPolicyClientDeleteResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.deleteOperation(ctx, resourceGroupName, instanceName, mcpAuthorizationPolicyName, options)
 		if err != nil {
 			return nil, err
 		}
-		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[McpAuthorizationPolicyClientDeleteResponse]{
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[MCPAuthorizationPolicyClientDeleteResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 		return poller, err
 	} else {
-		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[McpAuthorizationPolicyClientDeleteResponse]{
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[MCPAuthorizationPolicyClientDeleteResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 	}
@@ -152,9 +152,9 @@ func (client *McpAuthorizationPolicyClient) BeginDelete(ctx context.Context, res
 
 // deleteOperation - Delete a McpAuthorizationPolicyResource
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *McpAuthorizationPolicyClient) deleteOperation(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *McpAuthorizationPolicyClientBeginDeleteOptions) (*http.Response, error) {
+func (client *MCPAuthorizationPolicyClient) deleteOperation(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *MCPAuthorizationPolicyClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
-	const operationName = "McpAuthorizationPolicyClient.BeginDelete"
+	const operationName = "MCPAuthorizationPolicyClient.BeginDelete"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
@@ -174,7 +174,7 @@ func (client *McpAuthorizationPolicyClient) deleteOperation(ctx context.Context,
 }
 
 // deleteCreateRequest creates the delete request.
-func (client *McpAuthorizationPolicyClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, _ *McpAuthorizationPolicyClientBeginDeleteOptions) (*policy.Request, error) {
+func (client *MCPAuthorizationPolicyClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, _ *MCPAuthorizationPolicyClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpAuthorizationPolicies/{mcpAuthorizationPolicyName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -207,28 +207,28 @@ func (client *McpAuthorizationPolicyClient) deleteCreateRequest(ctx context.Cont
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
 //   - mcpAuthorizationPolicyName - The name of the MCP authorization policy resource.
-//   - options - McpAuthorizationPolicyClientGetOptions contains the optional parameters for the McpAuthorizationPolicyClient.Get
+//   - options - MCPAuthorizationPolicyClientGetOptions contains the optional parameters for the MCPAuthorizationPolicyClient.Get
 //     method.
-func (client *McpAuthorizationPolicyClient) Get(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *McpAuthorizationPolicyClientGetOptions) (McpAuthorizationPolicyClientGetResponse, error) {
+func (client *MCPAuthorizationPolicyClient) Get(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *MCPAuthorizationPolicyClientGetOptions) (MCPAuthorizationPolicyClientGetResponse, error) {
 	var err error
-	const operationName = "McpAuthorizationPolicyClient.Get"
+	const operationName = "MCPAuthorizationPolicyClient.Get"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
 	req, err := client.getCreateRequest(ctx, resourceGroupName, instanceName, mcpAuthorizationPolicyName, options)
 	if err != nil {
-		return McpAuthorizationPolicyClientGetResponse{}, err
+		return MCPAuthorizationPolicyClientGetResponse{}, err
 	}
 	httpResp, err := client.internal.Pipeline().Do(req)
 	if err != nil {
-		return McpAuthorizationPolicyClientGetResponse{}, err
+		return MCPAuthorizationPolicyClientGetResponse{}, err
 	}
 	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
 	return resp, err
 }
 
 // getCreateRequest creates the Get request.
-func (client *McpAuthorizationPolicyClient) getCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, _ *McpAuthorizationPolicyClientGetOptions) (*policy.Request, error) {
+func (client *MCPAuthorizationPolicyClient) getCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, _ *MCPAuthorizationPolicyClientGetOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpAuthorizationPolicies/{mcpAuthorizationPolicyName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -258,13 +258,13 @@ func (client *McpAuthorizationPolicyClient) getCreateRequest(ctx context.Context
 }
 
 // getHandleResponse handles the Get response.
-func (client *McpAuthorizationPolicyClient) getHandleResponse(resp *http.Response, successCodes ...int) (McpAuthorizationPolicyClientGetResponse, error) {
-	result := McpAuthorizationPolicyClientGetResponse{}
+func (client *MCPAuthorizationPolicyClient) getHandleResponse(resp *http.Response, successCodes ...int) (MCPAuthorizationPolicyClientGetResponse, error) {
+	result := MCPAuthorizationPolicyClientGetResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.McpAuthorizationPolicyResource); err != nil {
-		return McpAuthorizationPolicyClientGetResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.MCPAuthorizationPolicyResource); err != nil {
+		return MCPAuthorizationPolicyClientGetResponse{}, err
 	}
 	return result, nil
 }
@@ -272,26 +272,26 @@ func (client *McpAuthorizationPolicyClient) getHandleResponse(resp *http.Respons
 // NewListByInstanceResourcePager - List McpAuthorizationPolicyResource resources by InstanceResource
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
-//   - options - McpAuthorizationPolicyClientListByInstanceResourceOptions contains the optional parameters for the McpAuthorizationPolicyClient.NewListByInstanceResourcePager
+//   - options - MCPAuthorizationPolicyClientListByInstanceResourceOptions contains the optional parameters for the MCPAuthorizationPolicyClient.NewListByInstanceResourcePager
 //     method.
-func (client *McpAuthorizationPolicyClient) NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpAuthorizationPolicyClientListByInstanceResourceOptions) *runtime.Pager[McpAuthorizationPolicyClientListByInstanceResourceResponse] {
-	return runtime.NewPager(runtime.PagingHandler[McpAuthorizationPolicyClientListByInstanceResourceResponse]{
-		More: func(page McpAuthorizationPolicyClientListByInstanceResourceResponse) bool {
+func (client *MCPAuthorizationPolicyClient) NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *MCPAuthorizationPolicyClientListByInstanceResourceOptions) *runtime.Pager[MCPAuthorizationPolicyClientListByInstanceResourceResponse] {
+	return runtime.NewPager(runtime.PagingHandler[MCPAuthorizationPolicyClientListByInstanceResourceResponse]{
+		More: func(page MCPAuthorizationPolicyClientListByInstanceResourceResponse) bool {
 			return page.NextLink != nil && len(*page.NextLink) > 0
 		},
-		Fetcher: func(ctx context.Context, page *McpAuthorizationPolicyClientListByInstanceResourceResponse) (McpAuthorizationPolicyClientListByInstanceResourceResponse, error) {
-			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "McpAuthorizationPolicyClient.NewListByInstanceResourcePager")
+		Fetcher: func(ctx context.Context, page *MCPAuthorizationPolicyClientListByInstanceResourceResponse) (MCPAuthorizationPolicyClientListByInstanceResourceResponse, error) {
+			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "MCPAuthorizationPolicyClient.NewListByInstanceResourcePager")
 			nextLink := ""
 			if page != nil {
 				nextLink = *page.NextLink
 			}
 			req, err := client.listByInstanceResourceCreateRequest(ctx, resourceGroupName, instanceName, nextLink, options)
 			if err != nil {
-				return McpAuthorizationPolicyClientListByInstanceResourceResponse{}, err
+				return MCPAuthorizationPolicyClientListByInstanceResourceResponse{}, err
 			}
 			resp, err := client.internal.Pipeline().Do(req)
 			if err != nil {
-				return McpAuthorizationPolicyClientListByInstanceResourceResponse{}, err
+				return MCPAuthorizationPolicyClientListByInstanceResourceResponse{}, err
 			}
 			return client.listByInstanceResourceHandleResponse(resp, http.StatusOK)
 		},
@@ -300,7 +300,7 @@ func (client *McpAuthorizationPolicyClient) NewListByInstanceResourcePager(resou
 }
 
 // listByInstanceResourceCreateRequest creates the ListByInstanceResource request.
-func (client *McpAuthorizationPolicyClient) listByInstanceResourceCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, nextLink string, _ *McpAuthorizationPolicyClientListByInstanceResourceOptions) (*policy.Request, error) {
+func (client *MCPAuthorizationPolicyClient) listByInstanceResourceCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, nextLink string, _ *MCPAuthorizationPolicyClientListByInstanceResourceOptions) (*policy.Request, error) {
 	firstPage := nextLink == ""
 	var req *policy.Request
 	var err error
@@ -335,13 +335,13 @@ func (client *McpAuthorizationPolicyClient) listByInstanceResourceCreateRequest(
 }
 
 // listByInstanceResourceHandleResponse handles the ListByInstanceResource response.
-func (client *McpAuthorizationPolicyClient) listByInstanceResourceHandleResponse(resp *http.Response, successCodes ...int) (McpAuthorizationPolicyClientListByInstanceResourceResponse, error) {
-	result := McpAuthorizationPolicyClientListByInstanceResourceResponse{}
+func (client *MCPAuthorizationPolicyClient) listByInstanceResourceHandleResponse(resp *http.Response, successCodes ...int) (MCPAuthorizationPolicyClientListByInstanceResourceResponse, error) {
+	result := MCPAuthorizationPolicyClientListByInstanceResourceResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.McpAuthorizationPolicyResourceListResult); err != nil {
-		return McpAuthorizationPolicyClientListByInstanceResourceResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.MCPAuthorizationPolicyResourceListResult); err != nil {
+		return MCPAuthorizationPolicyClientListByInstanceResourceResponse{}, err
 	}
 	return result, nil
 }

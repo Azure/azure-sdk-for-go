@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-12-01-preview/McpAuthorizationPolicy_CreateOrUpdate_MaximumSet_Gen.json
-func ExampleMcpAuthorizationPolicyClient_BeginCreateOrUpdate() {
+func ExampleMCPAuthorizationPolicyClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -23,13 +23,13 @@ func ExampleMcpAuthorizationPolicyClient_BeginCreateOrUpdate() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewMcpAuthorizationPolicyClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "resource-123", "resource-123", armiotoperations.McpAuthorizationPolicyResource{
-		Properties: &armiotoperations.McpAuthorizationPolicyProperties{
-			Policies: []*armiotoperations.McpAuthorizationPolicyRule{
+	poller, err := clientFactory.NewMCPAuthorizationPolicyClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "resource-123", "resource-123", armiotoperations.MCPAuthorizationPolicyResource{
+		Properties: &armiotoperations.MCPAuthorizationPolicyProperties{
+			Policies: []*armiotoperations.MCPAuthorizationPolicyRule{
 				{
-					Action: to.Ptr(armiotoperations.McpAuthorizationActionToolCall),
-					Principal: &armiotoperations.McpAuthorizationRolePrincipal{
-						PrincipalType: to.Ptr(armiotoperations.McpAuthorizationPrincipalTypeRole),
+					Action: to.Ptr(armiotoperations.MCPAuthorizationActionToolCall),
+					Principal: &armiotoperations.MCPAuthorizationRolePrincipal{
+						PrincipalType: to.Ptr(armiotoperations.MCPAuthorizationPrincipalTypeRole),
 						Role:          to.Ptr("Reader"),
 					},
 					Resources: []*string{
@@ -55,14 +55,14 @@ func ExampleMcpAuthorizationPolicyClient_BeginCreateOrUpdate() {
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armiotoperations.McpAuthorizationPolicyClientCreateOrUpdateResponse{
-	// 	McpAuthorizationPolicyResource: armiotoperations.McpAuthorizationPolicyResource{
-	// 		Properties: &armiotoperations.McpAuthorizationPolicyProperties{
-	// 			Policies: []*armiotoperations.McpAuthorizationPolicyRule{
+	// res = armiotoperations.MCPAuthorizationPolicyClientCreateOrUpdateResponse{
+	// 	MCPAuthorizationPolicyResource: armiotoperations.MCPAuthorizationPolicyResource{
+	// 		Properties: &armiotoperations.MCPAuthorizationPolicyProperties{
+	// 			Policies: []*armiotoperations.MCPAuthorizationPolicyRule{
 	// 				{
-	// 					Action: to.Ptr(armiotoperations.McpAuthorizationActionToolCall),
-	// 					Principal: &armiotoperations.McpAuthorizationRolePrincipal{
-	// 						PrincipalType: to.Ptr(armiotoperations.McpAuthorizationPrincipalTypeRole),
+	// 					Action: to.Ptr(armiotoperations.MCPAuthorizationActionToolCall),
+	// 					Principal: &armiotoperations.MCPAuthorizationRolePrincipal{
+	// 						PrincipalType: to.Ptr(armiotoperations.MCPAuthorizationPrincipalTypeRole),
 	// 						Role: to.Ptr("Reader"),
 	// 					},
 	// 					Resources: []*string{
@@ -95,7 +95,7 @@ func ExampleMcpAuthorizationPolicyClient_BeginCreateOrUpdate() {
 }
 
 // Generated from example definition: 2026-12-01-preview/McpAuthorizationPolicy_Delete_MaximumSet_Gen.json
-func ExampleMcpAuthorizationPolicyClient_BeginDelete() {
+func ExampleMCPAuthorizationPolicyClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -105,7 +105,7 @@ func ExampleMcpAuthorizationPolicyClient_BeginDelete() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewMcpAuthorizationPolicyClient().BeginDelete(ctx, "rgiotoperations", "resource-123", "resource-123", nil)
+	poller, err := clientFactory.NewMCPAuthorizationPolicyClient().BeginDelete(ctx, "rgiotoperations", "resource-123", "resource-123", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
@@ -116,7 +116,7 @@ func ExampleMcpAuthorizationPolicyClient_BeginDelete() {
 }
 
 // Generated from example definition: 2026-12-01-preview/McpAuthorizationPolicy_Get_MaximumSet_Gen.json
-func ExampleMcpAuthorizationPolicyClient_Get() {
+func ExampleMCPAuthorizationPolicyClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -126,21 +126,21 @@ func ExampleMcpAuthorizationPolicyClient_Get() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewMcpAuthorizationPolicyClient().Get(ctx, "rgiotoperations", "resource-123", "resource-123", nil)
+	res, err := clientFactory.NewMCPAuthorizationPolicyClient().Get(ctx, "rgiotoperations", "resource-123", "resource-123", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armiotoperations.McpAuthorizationPolicyClientGetResponse{
-	// 	McpAuthorizationPolicyResource: armiotoperations.McpAuthorizationPolicyResource{
-	// 		Properties: &armiotoperations.McpAuthorizationPolicyProperties{
-	// 			Policies: []*armiotoperations.McpAuthorizationPolicyRule{
+	// res = armiotoperations.MCPAuthorizationPolicyClientGetResponse{
+	// 	MCPAuthorizationPolicyResource: armiotoperations.MCPAuthorizationPolicyResource{
+	// 		Properties: &armiotoperations.MCPAuthorizationPolicyProperties{
+	// 			Policies: []*armiotoperations.MCPAuthorizationPolicyRule{
 	// 				{
-	// 					Action: to.Ptr(armiotoperations.McpAuthorizationActionToolCall),
-	// 					Principal: &armiotoperations.McpAuthorizationIdentitiesPrincipal{
-	// 						PrincipalType: to.Ptr(armiotoperations.McpAuthorizationPrincipalTypeIdentities),
+	// 					Action: to.Ptr(armiotoperations.MCPAuthorizationActionToolCall),
+	// 					Principal: &armiotoperations.MCPAuthorizationIdentitiesPrincipal{
+	// 						PrincipalType: to.Ptr(armiotoperations.MCPAuthorizationPrincipalTypeIdentities),
 	// 						Identities: []*string{
 	// 							to.Ptr("admin-user"),
 	// 							to.Ptr("operations-agent"),
@@ -174,7 +174,7 @@ func ExampleMcpAuthorizationPolicyClient_Get() {
 }
 
 // Generated from example definition: 2026-12-01-preview/McpAuthorizationPolicy_ListByInstanceResource_MaximumSet_Gen.json
-func ExampleMcpAuthorizationPolicyClient_NewListByInstanceResourcePager() {
+func ExampleMCPAuthorizationPolicyClient_NewListByInstanceResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -184,7 +184,7 @@ func ExampleMcpAuthorizationPolicyClient_NewListByInstanceResourcePager() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	pager := clientFactory.NewMcpAuthorizationPolicyClient().NewListByInstanceResourcePager("rgiotoperations", "resource-123", nil)
+	pager := clientFactory.NewMCPAuthorizationPolicyClient().NewListByInstanceResourcePager("rgiotoperations", "resource-123", nil)
 	for pager.More() {
 		page, err := pager.NextPage(ctx)
 		if err != nil {
@@ -195,16 +195,16 @@ func ExampleMcpAuthorizationPolicyClient_NewListByInstanceResourcePager() {
 			_ = v
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armiotoperations.McpAuthorizationPolicyClientListByInstanceResourceResponse{
-		// 	McpAuthorizationPolicyResourceListResult: armiotoperations.McpAuthorizationPolicyResourceListResult{
-		// 		Value: []*armiotoperations.McpAuthorizationPolicyResource{
+		// page = armiotoperations.MCPAuthorizationPolicyClientListByInstanceResourceResponse{
+		// 	MCPAuthorizationPolicyResourceListResult: armiotoperations.MCPAuthorizationPolicyResourceListResult{
+		// 		Value: []*armiotoperations.MCPAuthorizationPolicyResource{
 		// 			{
-		// 				Properties: &armiotoperations.McpAuthorizationPolicyProperties{
-		// 					Policies: []*armiotoperations.McpAuthorizationPolicyRule{
+		// 				Properties: &armiotoperations.MCPAuthorizationPolicyProperties{
+		// 					Policies: []*armiotoperations.MCPAuthorizationPolicyRule{
 		// 						{
-		// 							Action: to.Ptr(armiotoperations.McpAuthorizationActionToolCall),
-		// 							Principal: &armiotoperations.McpAuthorizationRolePrincipal{
-		// 								PrincipalType: to.Ptr(armiotoperations.McpAuthorizationPrincipalTypeRole),
+		// 							Action: to.Ptr(armiotoperations.MCPAuthorizationActionToolCall),
+		// 							Principal: &armiotoperations.MCPAuthorizationRolePrincipal{
+		// 								PrincipalType: to.Ptr(armiotoperations.MCPAuthorizationPrincipalTypeRole),
 		// 								Role: to.Ptr("Admin"),
 		// 							},
 		// 							Resources: []*string{

@@ -72,14 +72,14 @@ type ServerFactory struct {
 	// InstanceServer contains the fakes for client InstanceClient
 	InstanceServer InstanceServer
 
-	// McpAuthorizationPolicyServer contains the fakes for client McpAuthorizationPolicyClient
-	McpAuthorizationPolicyServer McpAuthorizationPolicyServer
+	// MCPAuthorizationPolicyServer contains the fakes for client MCPAuthorizationPolicyClient
+	MCPAuthorizationPolicyServer MCPAuthorizationPolicyServer
 
-	// McpGatewayServer contains the fakes for client McpGatewayClient
-	McpGatewayServer McpGatewayServer
+	// MCPGatewayServer contains the fakes for client MCPGatewayClient
+	MCPGatewayServer MCPGatewayServer
 
-	// McpServerConnectionServer contains the fakes for client McpServerConnectionClient
-	McpServerConnectionServer McpServerConnectionServer
+	// MCPServerConnectionServer contains the fakes for client MCPServerConnectionClient
+	MCPServerConnectionServer MCPServerConnectionServer
 
 	// OperationsServer contains the fakes for client OperationsClient
 	OperationsServer OperationsServer
@@ -121,9 +121,9 @@ type ServerFactoryTransport struct {
 	trDataflowProfileServer                      *DataflowProfileServerTransport
 	trEdgeRegistryServer                         *EdgeRegistryServerTransport
 	trInstanceServer                             *InstanceServerTransport
-	trMcpAuthorizationPolicyServer               *McpAuthorizationPolicyServerTransport
-	trMcpGatewayServer                           *McpGatewayServerTransport
-	trMcpServerConnectionServer                  *McpServerConnectionServerTransport
+	trMCPAuthorizationPolicyServer               *MCPAuthorizationPolicyServerTransport
+	trMCPGatewayServer                           *MCPGatewayServerTransport
+	trMCPServerConnectionServer                  *MCPServerConnectionServerTransport
 	trOperationsServer                           *OperationsServerTransport
 	trRegistryEndpointServer                     *RegistryEndpointServerTransport
 }
@@ -226,19 +226,19 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "InstanceClient":
 		initServer(&s.trMu, &s.trInstanceServer, func() *InstanceServerTransport { return NewInstanceServerTransport(&s.srv.InstanceServer) })
 		resp, err = s.trInstanceServer.Do(req)
-	case "McpAuthorizationPolicyClient":
-		initServer(&s.trMu, &s.trMcpAuthorizationPolicyServer, func() *McpAuthorizationPolicyServerTransport {
-			return NewMcpAuthorizationPolicyServerTransport(&s.srv.McpAuthorizationPolicyServer)
+	case "MCPAuthorizationPolicyClient":
+		initServer(&s.trMu, &s.trMCPAuthorizationPolicyServer, func() *MCPAuthorizationPolicyServerTransport {
+			return NewMCPAuthorizationPolicyServerTransport(&s.srv.MCPAuthorizationPolicyServer)
 		})
-		resp, err = s.trMcpAuthorizationPolicyServer.Do(req)
-	case "McpGatewayClient":
-		initServer(&s.trMu, &s.trMcpGatewayServer, func() *McpGatewayServerTransport { return NewMcpGatewayServerTransport(&s.srv.McpGatewayServer) })
-		resp, err = s.trMcpGatewayServer.Do(req)
-	case "McpServerConnectionClient":
-		initServer(&s.trMu, &s.trMcpServerConnectionServer, func() *McpServerConnectionServerTransport {
-			return NewMcpServerConnectionServerTransport(&s.srv.McpServerConnectionServer)
+		resp, err = s.trMCPAuthorizationPolicyServer.Do(req)
+	case "MCPGatewayClient":
+		initServer(&s.trMu, &s.trMCPGatewayServer, func() *MCPGatewayServerTransport { return NewMCPGatewayServerTransport(&s.srv.MCPGatewayServer) })
+		resp, err = s.trMCPGatewayServer.Do(req)
+	case "MCPServerConnectionClient":
+		initServer(&s.trMu, &s.trMCPServerConnectionServer, func() *MCPServerConnectionServerTransport {
+			return NewMCPServerConnectionServerTransport(&s.srv.MCPServerConnectionServer)
 		})
-		resp, err = s.trMcpServerConnectionServer.Do(req)
+		resp, err = s.trMCPServerConnectionServer.Do(req)
 	case "OperationsClient":
 		initServer(&s.trMu, &s.trOperationsServer, func() *OperationsServerTransport { return NewOperationsServerTransport(&s.srv.OperationsServer) })
 		resp, err = s.trOperationsServer.Do(req)

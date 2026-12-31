@@ -19,48 +19,48 @@ import (
 	"slices"
 )
 
-// McpAuthorizationPolicyServer is a fake server for instances of the armiotoperations.McpAuthorizationPolicyClient type.
-type McpAuthorizationPolicyServer struct {
-	// BeginCreateOrUpdate is the fake for method McpAuthorizationPolicyClient.BeginCreateOrUpdate
+// MCPAuthorizationPolicyServer is a fake server for instances of the armiotoperations.MCPAuthorizationPolicyClient type.
+type MCPAuthorizationPolicyServer struct {
+	// BeginCreateOrUpdate is the fake for method MCPAuthorizationPolicyClient.BeginCreateOrUpdate
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusCreated
-	BeginCreateOrUpdate func(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource armiotoperations.McpAuthorizationPolicyResource, options *armiotoperations.McpAuthorizationPolicyClientBeginCreateOrUpdateOptions) (resp azfake.PollerResponder[armiotoperations.McpAuthorizationPolicyClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
+	BeginCreateOrUpdate func(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, resource armiotoperations.MCPAuthorizationPolicyResource, options *armiotoperations.MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions) (resp azfake.PollerResponder[armiotoperations.MCPAuthorizationPolicyClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
 
-	// BeginDelete is the fake for method McpAuthorizationPolicyClient.BeginDelete
+	// BeginDelete is the fake for method MCPAuthorizationPolicyClient.BeginDelete
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
-	BeginDelete func(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *armiotoperations.McpAuthorizationPolicyClientBeginDeleteOptions) (resp azfake.PollerResponder[armiotoperations.McpAuthorizationPolicyClientDeleteResponse], errResp azfake.ErrorResponder)
+	BeginDelete func(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *armiotoperations.MCPAuthorizationPolicyClientBeginDeleteOptions) (resp azfake.PollerResponder[armiotoperations.MCPAuthorizationPolicyClientDeleteResponse], errResp azfake.ErrorResponder)
 
-	// Get is the fake for method McpAuthorizationPolicyClient.Get
+	// Get is the fake for method MCPAuthorizationPolicyClient.Get
 	// HTTP status codes to indicate success: http.StatusOK
-	Get func(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *armiotoperations.McpAuthorizationPolicyClientGetOptions) (resp azfake.Responder[armiotoperations.McpAuthorizationPolicyClientGetResponse], errResp azfake.ErrorResponder)
+	Get func(ctx context.Context, resourceGroupName string, instanceName string, mcpAuthorizationPolicyName string, options *armiotoperations.MCPAuthorizationPolicyClientGetOptions) (resp azfake.Responder[armiotoperations.MCPAuthorizationPolicyClientGetResponse], errResp azfake.ErrorResponder)
 
-	// NewListByInstanceResourcePager is the fake for method McpAuthorizationPolicyClient.NewListByInstanceResourcePager
+	// NewListByInstanceResourcePager is the fake for method MCPAuthorizationPolicyClient.NewListByInstanceResourcePager
 	// HTTP status codes to indicate success: http.StatusOK
-	NewListByInstanceResourcePager func(resourceGroupName string, instanceName string, options *armiotoperations.McpAuthorizationPolicyClientListByInstanceResourceOptions) (resp azfake.PagerResponder[armiotoperations.McpAuthorizationPolicyClientListByInstanceResourceResponse])
+	NewListByInstanceResourcePager func(resourceGroupName string, instanceName string, options *armiotoperations.MCPAuthorizationPolicyClientListByInstanceResourceOptions) (resp azfake.PagerResponder[armiotoperations.MCPAuthorizationPolicyClientListByInstanceResourceResponse])
 }
 
-// NewMcpAuthorizationPolicyServerTransport creates a new instance of McpAuthorizationPolicyServerTransport with the provided implementation.
-// The returned McpAuthorizationPolicyServerTransport instance is connected to an instance of armiotoperations.McpAuthorizationPolicyClient via the
+// NewMCPAuthorizationPolicyServerTransport creates a new instance of MCPAuthorizationPolicyServerTransport with the provided implementation.
+// The returned MCPAuthorizationPolicyServerTransport instance is connected to an instance of armiotoperations.MCPAuthorizationPolicyClient via the
 // azcore.ClientOptions.Transporter field in the client's constructor parameters.
-func NewMcpAuthorizationPolicyServerTransport(srv *McpAuthorizationPolicyServer) *McpAuthorizationPolicyServerTransport {
-	return &McpAuthorizationPolicyServerTransport{
+func NewMCPAuthorizationPolicyServerTransport(srv *MCPAuthorizationPolicyServer) *MCPAuthorizationPolicyServerTransport {
+	return &MCPAuthorizationPolicyServerTransport{
 		srv:                            srv,
-		beginCreateOrUpdate:            newTracker[azfake.PollerResponder[armiotoperations.McpAuthorizationPolicyClientCreateOrUpdateResponse]](),
-		beginDelete:                    newTracker[azfake.PollerResponder[armiotoperations.McpAuthorizationPolicyClientDeleteResponse]](),
-		newListByInstanceResourcePager: newTracker[azfake.PagerResponder[armiotoperations.McpAuthorizationPolicyClientListByInstanceResourceResponse]](),
+		beginCreateOrUpdate:            newTracker[azfake.PollerResponder[armiotoperations.MCPAuthorizationPolicyClientCreateOrUpdateResponse]](),
+		beginDelete:                    newTracker[azfake.PollerResponder[armiotoperations.MCPAuthorizationPolicyClientDeleteResponse]](),
+		newListByInstanceResourcePager: newTracker[azfake.PagerResponder[armiotoperations.MCPAuthorizationPolicyClientListByInstanceResourceResponse]](),
 	}
 }
 
-// McpAuthorizationPolicyServerTransport connects instances of armiotoperations.McpAuthorizationPolicyClient to instances of McpAuthorizationPolicyServer.
-// Don't use this type directly, use NewMcpAuthorizationPolicyServerTransport instead.
-type McpAuthorizationPolicyServerTransport struct {
-	srv                            *McpAuthorizationPolicyServer
-	beginCreateOrUpdate            *tracker[azfake.PollerResponder[armiotoperations.McpAuthorizationPolicyClientCreateOrUpdateResponse]]
-	beginDelete                    *tracker[azfake.PollerResponder[armiotoperations.McpAuthorizationPolicyClientDeleteResponse]]
-	newListByInstanceResourcePager *tracker[azfake.PagerResponder[armiotoperations.McpAuthorizationPolicyClientListByInstanceResourceResponse]]
+// MCPAuthorizationPolicyServerTransport connects instances of armiotoperations.MCPAuthorizationPolicyClient to instances of MCPAuthorizationPolicyServer.
+// Don't use this type directly, use NewMCPAuthorizationPolicyServerTransport instead.
+type MCPAuthorizationPolicyServerTransport struct {
+	srv                            *MCPAuthorizationPolicyServer
+	beginCreateOrUpdate            *tracker[azfake.PollerResponder[armiotoperations.MCPAuthorizationPolicyClientCreateOrUpdateResponse]]
+	beginDelete                    *tracker[azfake.PollerResponder[armiotoperations.MCPAuthorizationPolicyClientDeleteResponse]]
+	newListByInstanceResourcePager *tracker[azfake.PagerResponder[armiotoperations.MCPAuthorizationPolicyClientListByInstanceResourceResponse]]
 }
 
-// Do implements the policy.Transporter interface for McpAuthorizationPolicyServerTransport.
-func (m *McpAuthorizationPolicyServerTransport) Do(req *http.Request) (*http.Response, error) {
+// Do implements the policy.Transporter interface for MCPAuthorizationPolicyServerTransport.
+func (m *MCPAuthorizationPolicyServerTransport) Do(req *http.Request) (*http.Response, error) {
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
@@ -70,7 +70,7 @@ func (m *McpAuthorizationPolicyServerTransport) Do(req *http.Request) (*http.Res
 	return m.dispatchToMethodFake(req, method)
 }
 
-func (m *McpAuthorizationPolicyServerTransport) dispatchToMethodFake(req *http.Request, method string) (*http.Response, error) {
+func (m *MCPAuthorizationPolicyServerTransport) dispatchToMethodFake(req *http.Request, method string) (*http.Response, error) {
 	resultChan := make(chan result, 1)
 	go func() {
 		var intercepted bool
@@ -80,13 +80,13 @@ func (m *McpAuthorizationPolicyServerTransport) dispatchToMethodFake(req *http.R
 		}
 		if !intercepted {
 			switch method {
-			case "McpAuthorizationPolicyClient.BeginCreateOrUpdate":
+			case "MCPAuthorizationPolicyClient.BeginCreateOrUpdate":
 				res.resp, res.err = m.dispatchBeginCreateOrUpdate(req)
-			case "McpAuthorizationPolicyClient.BeginDelete":
+			case "MCPAuthorizationPolicyClient.BeginDelete":
 				res.resp, res.err = m.dispatchBeginDelete(req)
-			case "McpAuthorizationPolicyClient.Get":
+			case "MCPAuthorizationPolicyClient.Get":
 				res.resp, res.err = m.dispatchGet(req)
-			case "McpAuthorizationPolicyClient.NewListByInstanceResourcePager":
+			case "MCPAuthorizationPolicyClient.NewListByInstanceResourcePager":
 				res.resp, res.err = m.dispatchNewListByInstanceResourcePager(req)
 			default:
 				res.err = fmt.Errorf("unhandled API %s", method)
@@ -104,7 +104,7 @@ func (m *McpAuthorizationPolicyServerTransport) dispatchToMethodFake(req *http.R
 	}
 }
 
-func (m *McpAuthorizationPolicyServerTransport) dispatchBeginCreateOrUpdate(req *http.Request) (*http.Response, error) {
+func (m *MCPAuthorizationPolicyServerTransport) dispatchBeginCreateOrUpdate(req *http.Request) (*http.Response, error) {
 	if m.srv.BeginCreateOrUpdate == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginCreateOrUpdate not implemented")}
 	}
@@ -116,7 +116,7 @@ func (m *McpAuthorizationPolicyServerTransport) dispatchBeginCreateOrUpdate(req 
 		if len(matches) < 5 {
 			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 		}
-		body, err := server.UnmarshalRequestAsJSON[armiotoperations.McpAuthorizationPolicyResource](req)
+		body, err := server.UnmarshalRequestAsJSON[armiotoperations.MCPAuthorizationPolicyResource](req)
 		if err != nil {
 			return nil, err
 		}
@@ -156,7 +156,7 @@ func (m *McpAuthorizationPolicyServerTransport) dispatchBeginCreateOrUpdate(req 
 	return resp, nil
 }
 
-func (m *McpAuthorizationPolicyServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
+func (m *MCPAuthorizationPolicyServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
 	if m.srv.BeginDelete == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginDelete not implemented")}
 	}
@@ -204,7 +204,7 @@ func (m *McpAuthorizationPolicyServerTransport) dispatchBeginDelete(req *http.Re
 	return resp, nil
 }
 
-func (m *McpAuthorizationPolicyServerTransport) dispatchGet(req *http.Request) (*http.Response, error) {
+func (m *MCPAuthorizationPolicyServerTransport) dispatchGet(req *http.Request) (*http.Response, error) {
 	if m.srv.Get == nil {
 		return nil, &nonRetriableError{errors.New("fake for method Get not implemented")}
 	}
@@ -234,14 +234,14 @@ func (m *McpAuthorizationPolicyServerTransport) dispatchGet(req *http.Request) (
 	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
 		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
 	}
-	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).McpAuthorizationPolicyResource, req)
+	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).MCPAuthorizationPolicyResource, req)
 	if err != nil {
 		return nil, err
 	}
 	return resp, nil
 }
 
-func (m *McpAuthorizationPolicyServerTransport) dispatchNewListByInstanceResourcePager(req *http.Request) (*http.Response, error) {
+func (m *MCPAuthorizationPolicyServerTransport) dispatchNewListByInstanceResourcePager(req *http.Request) (*http.Response, error) {
 	if m.srv.NewListByInstanceResourcePager == nil {
 		return nil, &nonRetriableError{errors.New("fake for method NewListByInstanceResourcePager not implemented")}
 	}
@@ -264,7 +264,7 @@ func (m *McpAuthorizationPolicyServerTransport) dispatchNewListByInstanceResourc
 		resp := m.srv.NewListByInstanceResourcePager(resourceGroupNameParam, instanceNameParam, nil)
 		newListByInstanceResourcePager = &resp
 		m.newListByInstanceResourcePager.add(req, newListByInstanceResourcePager)
-		server.PagerResponderInjectNextLinks(newListByInstanceResourcePager, req, func(page *armiotoperations.McpAuthorizationPolicyClientListByInstanceResourceResponse, createLink func() string) {
+		server.PagerResponderInjectNextLinks(newListByInstanceResourcePager, req, func(page *armiotoperations.MCPAuthorizationPolicyClientListByInstanceResourceResponse, createLink func() string) {
 			page.NextLink = to.Ptr(createLink())
 		})
 	}
@@ -282,7 +282,7 @@ func (m *McpAuthorizationPolicyServerTransport) dispatchNewListByInstanceResourc
 	return resp, nil
 }
 
-// set this to conditionally intercept incoming requests to McpAuthorizationPolicyServerTransport
+// set this to conditionally intercept incoming requests to MCPAuthorizationPolicyServerTransport
 var mcpAuthorizationPolicyServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)

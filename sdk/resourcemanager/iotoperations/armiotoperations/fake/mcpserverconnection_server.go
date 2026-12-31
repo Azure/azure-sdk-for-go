@@ -19,48 +19,48 @@ import (
 	"slices"
 )
 
-// McpServerConnectionServer is a fake server for instances of the armiotoperations.McpServerConnectionClient type.
-type McpServerConnectionServer struct {
-	// BeginCreateOrUpdate is the fake for method McpServerConnectionClient.BeginCreateOrUpdate
+// MCPServerConnectionServer is a fake server for instances of the armiotoperations.MCPServerConnectionClient type.
+type MCPServerConnectionServer struct {
+	// BeginCreateOrUpdate is the fake for method MCPServerConnectionClient.BeginCreateOrUpdate
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusCreated
-	BeginCreateOrUpdate func(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource armiotoperations.McpServerConnectionResource, options *armiotoperations.McpServerConnectionClientBeginCreateOrUpdateOptions) (resp azfake.PollerResponder[armiotoperations.McpServerConnectionClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
+	BeginCreateOrUpdate func(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource armiotoperations.MCPServerConnectionResource, options *armiotoperations.MCPServerConnectionClientBeginCreateOrUpdateOptions) (resp azfake.PollerResponder[armiotoperations.MCPServerConnectionClientCreateOrUpdateResponse], errResp azfake.ErrorResponder)
 
-	// BeginDelete is the fake for method McpServerConnectionClient.BeginDelete
+	// BeginDelete is the fake for method MCPServerConnectionClient.BeginDelete
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
-	BeginDelete func(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *armiotoperations.McpServerConnectionClientBeginDeleteOptions) (resp azfake.PollerResponder[armiotoperations.McpServerConnectionClientDeleteResponse], errResp azfake.ErrorResponder)
+	BeginDelete func(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *armiotoperations.MCPServerConnectionClientBeginDeleteOptions) (resp azfake.PollerResponder[armiotoperations.MCPServerConnectionClientDeleteResponse], errResp azfake.ErrorResponder)
 
-	// Get is the fake for method McpServerConnectionClient.Get
+	// Get is the fake for method MCPServerConnectionClient.Get
 	// HTTP status codes to indicate success: http.StatusOK
-	Get func(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *armiotoperations.McpServerConnectionClientGetOptions) (resp azfake.Responder[armiotoperations.McpServerConnectionClientGetResponse], errResp azfake.ErrorResponder)
+	Get func(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *armiotoperations.MCPServerConnectionClientGetOptions) (resp azfake.Responder[armiotoperations.MCPServerConnectionClientGetResponse], errResp azfake.ErrorResponder)
 
-	// NewListByInstanceResourcePager is the fake for method McpServerConnectionClient.NewListByInstanceResourcePager
+	// NewListByInstanceResourcePager is the fake for method MCPServerConnectionClient.NewListByInstanceResourcePager
 	// HTTP status codes to indicate success: http.StatusOK
-	NewListByInstanceResourcePager func(resourceGroupName string, instanceName string, options *armiotoperations.McpServerConnectionClientListByInstanceResourceOptions) (resp azfake.PagerResponder[armiotoperations.McpServerConnectionClientListByInstanceResourceResponse])
+	NewListByInstanceResourcePager func(resourceGroupName string, instanceName string, options *armiotoperations.MCPServerConnectionClientListByInstanceResourceOptions) (resp azfake.PagerResponder[armiotoperations.MCPServerConnectionClientListByInstanceResourceResponse])
 }
 
-// NewMcpServerConnectionServerTransport creates a new instance of McpServerConnectionServerTransport with the provided implementation.
-// The returned McpServerConnectionServerTransport instance is connected to an instance of armiotoperations.McpServerConnectionClient via the
+// NewMCPServerConnectionServerTransport creates a new instance of MCPServerConnectionServerTransport with the provided implementation.
+// The returned MCPServerConnectionServerTransport instance is connected to an instance of armiotoperations.MCPServerConnectionClient via the
 // azcore.ClientOptions.Transporter field in the client's constructor parameters.
-func NewMcpServerConnectionServerTransport(srv *McpServerConnectionServer) *McpServerConnectionServerTransport {
-	return &McpServerConnectionServerTransport{
+func NewMCPServerConnectionServerTransport(srv *MCPServerConnectionServer) *MCPServerConnectionServerTransport {
+	return &MCPServerConnectionServerTransport{
 		srv:                            srv,
-		beginCreateOrUpdate:            newTracker[azfake.PollerResponder[armiotoperations.McpServerConnectionClientCreateOrUpdateResponse]](),
-		beginDelete:                    newTracker[azfake.PollerResponder[armiotoperations.McpServerConnectionClientDeleteResponse]](),
-		newListByInstanceResourcePager: newTracker[azfake.PagerResponder[armiotoperations.McpServerConnectionClientListByInstanceResourceResponse]](),
+		beginCreateOrUpdate:            newTracker[azfake.PollerResponder[armiotoperations.MCPServerConnectionClientCreateOrUpdateResponse]](),
+		beginDelete:                    newTracker[azfake.PollerResponder[armiotoperations.MCPServerConnectionClientDeleteResponse]](),
+		newListByInstanceResourcePager: newTracker[azfake.PagerResponder[armiotoperations.MCPServerConnectionClientListByInstanceResourceResponse]](),
 	}
 }
 
-// McpServerConnectionServerTransport connects instances of armiotoperations.McpServerConnectionClient to instances of McpServerConnectionServer.
-// Don't use this type directly, use NewMcpServerConnectionServerTransport instead.
-type McpServerConnectionServerTransport struct {
-	srv                            *McpServerConnectionServer
-	beginCreateOrUpdate            *tracker[azfake.PollerResponder[armiotoperations.McpServerConnectionClientCreateOrUpdateResponse]]
-	beginDelete                    *tracker[azfake.PollerResponder[armiotoperations.McpServerConnectionClientDeleteResponse]]
-	newListByInstanceResourcePager *tracker[azfake.PagerResponder[armiotoperations.McpServerConnectionClientListByInstanceResourceResponse]]
+// MCPServerConnectionServerTransport connects instances of armiotoperations.MCPServerConnectionClient to instances of MCPServerConnectionServer.
+// Don't use this type directly, use NewMCPServerConnectionServerTransport instead.
+type MCPServerConnectionServerTransport struct {
+	srv                            *MCPServerConnectionServer
+	beginCreateOrUpdate            *tracker[azfake.PollerResponder[armiotoperations.MCPServerConnectionClientCreateOrUpdateResponse]]
+	beginDelete                    *tracker[azfake.PollerResponder[armiotoperations.MCPServerConnectionClientDeleteResponse]]
+	newListByInstanceResourcePager *tracker[azfake.PagerResponder[armiotoperations.MCPServerConnectionClientListByInstanceResourceResponse]]
 }
 
-// Do implements the policy.Transporter interface for McpServerConnectionServerTransport.
-func (m *McpServerConnectionServerTransport) Do(req *http.Request) (*http.Response, error) {
+// Do implements the policy.Transporter interface for MCPServerConnectionServerTransport.
+func (m *MCPServerConnectionServerTransport) Do(req *http.Request) (*http.Response, error) {
 	rawMethod := req.Context().Value(runtime.CtxAPINameKey{})
 	method, ok := rawMethod.(string)
 	if !ok {
@@ -70,7 +70,7 @@ func (m *McpServerConnectionServerTransport) Do(req *http.Request) (*http.Respon
 	return m.dispatchToMethodFake(req, method)
 }
 
-func (m *McpServerConnectionServerTransport) dispatchToMethodFake(req *http.Request, method string) (*http.Response, error) {
+func (m *MCPServerConnectionServerTransport) dispatchToMethodFake(req *http.Request, method string) (*http.Response, error) {
 	resultChan := make(chan result, 1)
 	go func() {
 		var intercepted bool
@@ -80,13 +80,13 @@ func (m *McpServerConnectionServerTransport) dispatchToMethodFake(req *http.Requ
 		}
 		if !intercepted {
 			switch method {
-			case "McpServerConnectionClient.BeginCreateOrUpdate":
+			case "MCPServerConnectionClient.BeginCreateOrUpdate":
 				res.resp, res.err = m.dispatchBeginCreateOrUpdate(req)
-			case "McpServerConnectionClient.BeginDelete":
+			case "MCPServerConnectionClient.BeginDelete":
 				res.resp, res.err = m.dispatchBeginDelete(req)
-			case "McpServerConnectionClient.Get":
+			case "MCPServerConnectionClient.Get":
 				res.resp, res.err = m.dispatchGet(req)
-			case "McpServerConnectionClient.NewListByInstanceResourcePager":
+			case "MCPServerConnectionClient.NewListByInstanceResourcePager":
 				res.resp, res.err = m.dispatchNewListByInstanceResourcePager(req)
 			default:
 				res.err = fmt.Errorf("unhandled API %s", method)
@@ -104,7 +104,7 @@ func (m *McpServerConnectionServerTransport) dispatchToMethodFake(req *http.Requ
 	}
 }
 
-func (m *McpServerConnectionServerTransport) dispatchBeginCreateOrUpdate(req *http.Request) (*http.Response, error) {
+func (m *MCPServerConnectionServerTransport) dispatchBeginCreateOrUpdate(req *http.Request) (*http.Response, error) {
 	if m.srv.BeginCreateOrUpdate == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginCreateOrUpdate not implemented")}
 	}
@@ -116,7 +116,7 @@ func (m *McpServerConnectionServerTransport) dispatchBeginCreateOrUpdate(req *ht
 		if len(matches) < 5 {
 			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
 		}
-		body, err := server.UnmarshalRequestAsJSON[armiotoperations.McpServerConnectionResource](req)
+		body, err := server.UnmarshalRequestAsJSON[armiotoperations.MCPServerConnectionResource](req)
 		if err != nil {
 			return nil, err
 		}
@@ -156,7 +156,7 @@ func (m *McpServerConnectionServerTransport) dispatchBeginCreateOrUpdate(req *ht
 	return resp, nil
 }
 
-func (m *McpServerConnectionServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
+func (m *MCPServerConnectionServerTransport) dispatchBeginDelete(req *http.Request) (*http.Response, error) {
 	if m.srv.BeginDelete == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginDelete not implemented")}
 	}
@@ -204,7 +204,7 @@ func (m *McpServerConnectionServerTransport) dispatchBeginDelete(req *http.Reque
 	return resp, nil
 }
 
-func (m *McpServerConnectionServerTransport) dispatchGet(req *http.Request) (*http.Response, error) {
+func (m *MCPServerConnectionServerTransport) dispatchGet(req *http.Request) (*http.Response, error) {
 	if m.srv.Get == nil {
 		return nil, &nonRetriableError{errors.New("fake for method Get not implemented")}
 	}
@@ -234,14 +234,14 @@ func (m *McpServerConnectionServerTransport) dispatchGet(req *http.Request) (*ht
 	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
 		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
 	}
-	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).McpServerConnectionResource, req)
+	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).MCPServerConnectionResource, req)
 	if err != nil {
 		return nil, err
 	}
 	return resp, nil
 }
 
-func (m *McpServerConnectionServerTransport) dispatchNewListByInstanceResourcePager(req *http.Request) (*http.Response, error) {
+func (m *MCPServerConnectionServerTransport) dispatchNewListByInstanceResourcePager(req *http.Request) (*http.Response, error) {
 	if m.srv.NewListByInstanceResourcePager == nil {
 		return nil, &nonRetriableError{errors.New("fake for method NewListByInstanceResourcePager not implemented")}
 	}
@@ -264,7 +264,7 @@ func (m *McpServerConnectionServerTransport) dispatchNewListByInstanceResourcePa
 		resp := m.srv.NewListByInstanceResourcePager(resourceGroupNameParam, instanceNameParam, nil)
 		newListByInstanceResourcePager = &resp
 		m.newListByInstanceResourcePager.add(req, newListByInstanceResourcePager)
-		server.PagerResponderInjectNextLinks(newListByInstanceResourcePager, req, func(page *armiotoperations.McpServerConnectionClientListByInstanceResourceResponse, createLink func() string) {
+		server.PagerResponderInjectNextLinks(newListByInstanceResourcePager, req, func(page *armiotoperations.MCPServerConnectionClientListByInstanceResourceResponse, createLink func() string) {
 			page.NextLink = to.Ptr(createLink())
 		})
 	}
@@ -282,7 +282,7 @@ func (m *McpServerConnectionServerTransport) dispatchNewListByInstanceResourcePa
 	return resp, nil
 }
 
-// set this to conditionally intercept incoming requests to McpServerConnectionServerTransport
+// set this to conditionally intercept incoming requests to MCPServerConnectionServerTransport
 var mcpServerConnectionServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)

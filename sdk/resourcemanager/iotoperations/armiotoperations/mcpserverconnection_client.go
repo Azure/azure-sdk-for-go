@@ -16,20 +16,20 @@ import (
 	"strings"
 )
 
-// McpServerConnectionClient contains the methods for the McpServerConnection group.
-// Don't use this type directly, use NewMcpServerConnectionClient() instead.
+// MCPServerConnectionClient contains the methods for the MCPServerConnection group.
+// Don't use this type directly, use NewMCPServerConnectionClient() instead.
 //
 // Generated from API version 2026-12-01-preview
-type McpServerConnectionClient struct {
+type MCPServerConnectionClient struct {
 	internal       *arm.Client
 	subscriptionID string
 }
 
-// NewMcpServerConnectionClient creates a new instance of McpServerConnectionClient with the specified values.
+// NewMCPServerConnectionClient creates a new instance of MCPServerConnectionClient with the specified values.
 //   - subscriptionID - The ID of the target subscription. The value must be an UUID.
 //   - credential - used to authorize requests. Usually a credential from azidentity.
 //   - options - Contains optional client configuration. Pass nil to accept the default values.
-func NewMcpServerConnectionClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*McpServerConnectionClient, error) {
+func NewMCPServerConnectionClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*MCPServerConnectionClient, error) {
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
@@ -37,7 +37,7 @@ func NewMcpServerConnectionClient(subscriptionID string, credential azcore.Token
 	if err != nil {
 		return nil, err
 	}
-	client := &McpServerConnectionClient{
+	client := &MCPServerConnectionClient{
 		subscriptionID: subscriptionID,
 		internal:       cl,
 	}
@@ -50,20 +50,20 @@ func NewMcpServerConnectionClient(subscriptionID string, credential azcore.Token
 //   - instanceName - Name of instance.
 //   - mcpServerConnectionName - The name of the MCP server connection resource.
 //   - resource - Resource create parameters.
-//   - options - McpServerConnectionClientBeginCreateOrUpdateOptions contains the optional parameters for the McpServerConnectionClient.BeginCreateOrUpdate
+//   - options - MCPServerConnectionClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPServerConnectionClient.BeginCreateOrUpdate
 //     method.
-func (client *McpServerConnectionClient) BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource McpServerConnectionResource, options *McpServerConnectionClientBeginCreateOrUpdateOptions) (*runtime.Poller[McpServerConnectionClientCreateOrUpdateResponse], error) {
+func (client *MCPServerConnectionClient) BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource MCPServerConnectionResource, options *MCPServerConnectionClientBeginCreateOrUpdateOptions) (*runtime.Poller[MCPServerConnectionClientCreateOrUpdateResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.createOrUpdate(ctx, resourceGroupName, instanceName, mcpServerConnectionName, resource, options)
 		if err != nil {
 			return nil, err
 		}
-		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[McpServerConnectionClientCreateOrUpdateResponse]{
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[MCPServerConnectionClientCreateOrUpdateResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 		return poller, err
 	} else {
-		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[McpServerConnectionClientCreateOrUpdateResponse]{
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[MCPServerConnectionClientCreateOrUpdateResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 	}
@@ -71,9 +71,9 @@ func (client *McpServerConnectionClient) BeginCreateOrUpdate(ctx context.Context
 
 // createOrUpdate - Create a McpServerConnectionResource
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *McpServerConnectionClient) createOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource McpServerConnectionResource, options *McpServerConnectionClientBeginCreateOrUpdateOptions) (*http.Response, error) {
+func (client *MCPServerConnectionClient) createOrUpdate(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource MCPServerConnectionResource, options *MCPServerConnectionClientBeginCreateOrUpdateOptions) (*http.Response, error) {
 	var err error
-	const operationName = "McpServerConnectionClient.BeginCreateOrUpdate"
+	const operationName = "MCPServerConnectionClient.BeginCreateOrUpdate"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
@@ -93,7 +93,7 @@ func (client *McpServerConnectionClient) createOrUpdate(ctx context.Context, res
 }
 
 // createOrUpdateCreateRequest creates the createOrUpdate request.
-func (client *McpServerConnectionClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource McpServerConnectionResource, _ *McpServerConnectionClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
+func (client *MCPServerConnectionClient) createOrUpdateCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, resource MCPServerConnectionResource, _ *MCPServerConnectionClientBeginCreateOrUpdateOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpServerConnections/{mcpServerConnectionName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -131,20 +131,20 @@ func (client *McpServerConnectionClient) createOrUpdateCreateRequest(ctx context
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
 //   - mcpServerConnectionName - The name of the MCP server connection resource.
-//   - options - McpServerConnectionClientBeginDeleteOptions contains the optional parameters for the McpServerConnectionClient.BeginDelete
+//   - options - MCPServerConnectionClientBeginDeleteOptions contains the optional parameters for the MCPServerConnectionClient.BeginDelete
 //     method.
-func (client *McpServerConnectionClient) BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *McpServerConnectionClientBeginDeleteOptions) (*runtime.Poller[McpServerConnectionClientDeleteResponse], error) {
+func (client *MCPServerConnectionClient) BeginDelete(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *MCPServerConnectionClientBeginDeleteOptions) (*runtime.Poller[MCPServerConnectionClientDeleteResponse], error) {
 	if options == nil || options.ResumeToken == "" {
 		resp, err := client.deleteOperation(ctx, resourceGroupName, instanceName, mcpServerConnectionName, options)
 		if err != nil {
 			return nil, err
 		}
-		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[McpServerConnectionClientDeleteResponse]{
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[MCPServerConnectionClientDeleteResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 		return poller, err
 	} else {
-		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[McpServerConnectionClientDeleteResponse]{
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[MCPServerConnectionClientDeleteResponse]{
 			Tracer: client.internal.Tracer(),
 		})
 	}
@@ -152,9 +152,9 @@ func (client *McpServerConnectionClient) BeginDelete(ctx context.Context, resour
 
 // deleteOperation - Delete a McpServerConnectionResource
 // If the operation fails it returns an *azcore.ResponseError type.
-func (client *McpServerConnectionClient) deleteOperation(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *McpServerConnectionClientBeginDeleteOptions) (*http.Response, error) {
+func (client *MCPServerConnectionClient) deleteOperation(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *MCPServerConnectionClientBeginDeleteOptions) (*http.Response, error) {
 	var err error
-	const operationName = "McpServerConnectionClient.BeginDelete"
+	const operationName = "MCPServerConnectionClient.BeginDelete"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
@@ -174,7 +174,7 @@ func (client *McpServerConnectionClient) deleteOperation(ctx context.Context, re
 }
 
 // deleteCreateRequest creates the delete request.
-func (client *McpServerConnectionClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, _ *McpServerConnectionClientBeginDeleteOptions) (*policy.Request, error) {
+func (client *MCPServerConnectionClient) deleteCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, _ *MCPServerConnectionClientBeginDeleteOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpServerConnections/{mcpServerConnectionName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -207,27 +207,27 @@ func (client *McpServerConnectionClient) deleteCreateRequest(ctx context.Context
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
 //   - mcpServerConnectionName - The name of the MCP server connection resource.
-//   - options - McpServerConnectionClientGetOptions contains the optional parameters for the McpServerConnectionClient.Get method.
-func (client *McpServerConnectionClient) Get(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *McpServerConnectionClientGetOptions) (McpServerConnectionClientGetResponse, error) {
+//   - options - MCPServerConnectionClientGetOptions contains the optional parameters for the MCPServerConnectionClient.Get method.
+func (client *MCPServerConnectionClient) Get(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, options *MCPServerConnectionClientGetOptions) (MCPServerConnectionClientGetResponse, error) {
 	var err error
-	const operationName = "McpServerConnectionClient.Get"
+	const operationName = "MCPServerConnectionClient.Get"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
 	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
 	defer func() { endSpan(err) }()
 	req, err := client.getCreateRequest(ctx, resourceGroupName, instanceName, mcpServerConnectionName, options)
 	if err != nil {
-		return McpServerConnectionClientGetResponse{}, err
+		return MCPServerConnectionClientGetResponse{}, err
 	}
 	httpResp, err := client.internal.Pipeline().Do(req)
 	if err != nil {
-		return McpServerConnectionClientGetResponse{}, err
+		return MCPServerConnectionClientGetResponse{}, err
 	}
 	resp, err := client.getHandleResponse(httpResp, http.StatusOK)
 	return resp, err
 }
 
 // getCreateRequest creates the Get request.
-func (client *McpServerConnectionClient) getCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, _ *McpServerConnectionClientGetOptions) (*policy.Request, error) {
+func (client *MCPServerConnectionClient) getCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, mcpServerConnectionName string, _ *MCPServerConnectionClientGetOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTOperations/instances/{instanceName}/mcpServerConnections/{mcpServerConnectionName}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
@@ -257,13 +257,13 @@ func (client *McpServerConnectionClient) getCreateRequest(ctx context.Context, r
 }
 
 // getHandleResponse handles the Get response.
-func (client *McpServerConnectionClient) getHandleResponse(resp *http.Response, successCodes ...int) (McpServerConnectionClientGetResponse, error) {
-	result := McpServerConnectionClientGetResponse{}
+func (client *MCPServerConnectionClient) getHandleResponse(resp *http.Response, successCodes ...int) (MCPServerConnectionClientGetResponse, error) {
+	result := MCPServerConnectionClientGetResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.McpServerConnectionResource); err != nil {
-		return McpServerConnectionClientGetResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.MCPServerConnectionResource); err != nil {
+		return MCPServerConnectionClientGetResponse{}, err
 	}
 	return result, nil
 }
@@ -271,26 +271,26 @@ func (client *McpServerConnectionClient) getHandleResponse(resp *http.Response, 
 // NewListByInstanceResourcePager - List McpServerConnectionResource resources by InstanceResource
 //   - resourceGroupName - The name of the resource group. The name is case insensitive.
 //   - instanceName - Name of instance.
-//   - options - McpServerConnectionClientListByInstanceResourceOptions contains the optional parameters for the McpServerConnectionClient.NewListByInstanceResourcePager
+//   - options - MCPServerConnectionClientListByInstanceResourceOptions contains the optional parameters for the MCPServerConnectionClient.NewListByInstanceResourcePager
 //     method.
-func (client *McpServerConnectionClient) NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *McpServerConnectionClientListByInstanceResourceOptions) *runtime.Pager[McpServerConnectionClientListByInstanceResourceResponse] {
-	return runtime.NewPager(runtime.PagingHandler[McpServerConnectionClientListByInstanceResourceResponse]{
-		More: func(page McpServerConnectionClientListByInstanceResourceResponse) bool {
+func (client *MCPServerConnectionClient) NewListByInstanceResourcePager(resourceGroupName string, instanceName string, options *MCPServerConnectionClientListByInstanceResourceOptions) *runtime.Pager[MCPServerConnectionClientListByInstanceResourceResponse] {
+	return runtime.NewPager(runtime.PagingHandler[MCPServerConnectionClientListByInstanceResourceResponse]{
+		More: func(page MCPServerConnectionClientListByInstanceResourceResponse) bool {
 			return page.NextLink != nil && len(*page.NextLink) > 0
 		},
-		Fetcher: func(ctx context.Context, page *McpServerConnectionClientListByInstanceResourceResponse) (McpServerConnectionClientListByInstanceResourceResponse, error) {
-			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "McpServerConnectionClient.NewListByInstanceResourcePager")
+		Fetcher: func(ctx context.Context, page *MCPServerConnectionClientListByInstanceResourceResponse) (MCPServerConnectionClientListByInstanceResourceResponse, error) {
+			ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "MCPServerConnectionClient.NewListByInstanceResourcePager")
 			nextLink := ""
 			if page != nil {
 				nextLink = *page.NextLink
 			}
 			req, err := client.listByInstanceResourceCreateRequest(ctx, resourceGroupName, instanceName, nextLink, options)
 			if err != nil {
-				return McpServerConnectionClientListByInstanceResourceResponse{}, err
+				return MCPServerConnectionClientListByInstanceResourceResponse{}, err
 			}
 			resp, err := client.internal.Pipeline().Do(req)
 			if err != nil {
-				return McpServerConnectionClientListByInstanceResourceResponse{}, err
+				return MCPServerConnectionClientListByInstanceResourceResponse{}, err
 			}
 			return client.listByInstanceResourceHandleResponse(resp, http.StatusOK)
 		},
@@ -299,7 +299,7 @@ func (client *McpServerConnectionClient) NewListByInstanceResourcePager(resource
 }
 
 // listByInstanceResourceCreateRequest creates the ListByInstanceResource request.
-func (client *McpServerConnectionClient) listByInstanceResourceCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, nextLink string, _ *McpServerConnectionClientListByInstanceResourceOptions) (*policy.Request, error) {
+func (client *MCPServerConnectionClient) listByInstanceResourceCreateRequest(ctx context.Context, resourceGroupName string, instanceName string, nextLink string, _ *MCPServerConnectionClientListByInstanceResourceOptions) (*policy.Request, error) {
 	firstPage := nextLink == ""
 	var req *policy.Request
 	var err error
@@ -334,13 +334,13 @@ func (client *McpServerConnectionClient) listByInstanceResourceCreateRequest(ctx
 }
 
 // listByInstanceResourceHandleResponse handles the ListByInstanceResource response.
-func (client *McpServerConnectionClient) listByInstanceResourceHandleResponse(resp *http.Response, successCodes ...int) (McpServerConnectionClientListByInstanceResourceResponse, error) {
-	result := McpServerConnectionClientListByInstanceResourceResponse{}
+func (client *MCPServerConnectionClient) listByInstanceResourceHandleResponse(resp *http.Response, successCodes ...int) (MCPServerConnectionClientListByInstanceResourceResponse, error) {
+	result := MCPServerConnectionClientListByInstanceResourceResponse{}
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.McpServerConnectionResourceListResult); err != nil {
-		return McpServerConnectionClientListByInstanceResourceResponse{}, err
+	if err := runtime.UnmarshalAsJSON(resp, &result.MCPServerConnectionResourceListResult); err != nil {
+		return MCPServerConnectionClientListByInstanceResourceResponse{}, err
 	}
 	return result, nil
 }

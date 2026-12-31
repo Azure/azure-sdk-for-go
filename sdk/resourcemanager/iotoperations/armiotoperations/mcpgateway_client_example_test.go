@@ -13,7 +13,7 @@ import (
 )
 
 // Generated from example definition: 2026-12-01-preview/McpGateway_CreateOrUpdate_Automatic.json
-func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateAutomatic() {
+func ExampleMCPGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateAutomatic() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -23,10 +23,10 @@ func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateAutomat
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewMcpGatewayClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "my-aio-instance", "default", armiotoperations.McpGatewayResource{
-		Properties: &armiotoperations.McpGatewayProperties{
-			Endpoint: &armiotoperations.McpGatewayEndpoint{
-				Authentication: &armiotoperations.McpGatewayAuthentication{
+	poller, err := clientFactory.NewMCPGatewayClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "my-aio-instance", "default", armiotoperations.MCPGatewayResource{
+		Properties: &armiotoperations.MCPGatewayProperties{
+			Endpoint: &armiotoperations.MCPGatewayEndpoint{
+				Authentication: &armiotoperations.MCPGatewayAuthentication{
 					Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
 					ServiceAccountTokenSettings: &armiotoperations.BrokerAuthenticatorMethodSat{
 						Audiences: []*string{
@@ -69,15 +69,15 @@ func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateAutomat
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armiotoperations.McpGatewayClientCreateOrUpdateResponse{
-	// 	McpGatewayResource: armiotoperations.McpGatewayResource{
+	// res = armiotoperations.MCPGatewayClientCreateOrUpdateResponse{
+	// 	MCPGatewayResource: armiotoperations.MCPGatewayResource{
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgiotoperations/providers/Microsoft.IoTOperations/instances/my-aio-instance/mcpGateways/default"),
 	// 		Name: to.Ptr("default"),
 	// 		Type: to.Ptr("Microsoft.IoTOperations/instances/mcpGateways"),
-	// 		Properties: &armiotoperations.McpGatewayProperties{
-	// 			Endpoint: &armiotoperations.McpGatewayEndpoint{
+	// 		Properties: &armiotoperations.MCPGatewayProperties{
+	// 			Endpoint: &armiotoperations.MCPGatewayEndpoint{
 	// 				ServicePort: to.Ptr[int32](443),
-	// 				Authentication: &armiotoperations.McpGatewayAuthentication{
+	// 				Authentication: &armiotoperations.MCPGatewayAuthentication{
 	// 					Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
 	// 					ServiceAccountTokenSettings: &armiotoperations.BrokerAuthenticatorMethodSat{
 	// 						Audiences: []*string{
@@ -111,7 +111,7 @@ func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateAutomat
 	// 				},
 	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
-	// 			Status: &armiotoperations.McpGatewayStatus{
+	// 			Status: &armiotoperations.MCPGatewayStatus{
 	// 				HealthState: &armiotoperations.ResourceHealthStatus{
 	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
 	// 					LastTransitionTime: to.Ptr("2026-10-22T00:00:00Z"),
@@ -126,7 +126,7 @@ func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateAutomat
 }
 
 // Generated from example definition: 2026-12-01-preview/McpGateway_CreateOrUpdate_Manual.json
-func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateManual() {
+func ExampleMCPGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateManual() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -136,11 +136,11 @@ func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateManual(
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewMcpGatewayClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "my-aio-instance", "customer-gateway", armiotoperations.McpGatewayResource{
-		Properties: &armiotoperations.McpGatewayProperties{
-			Endpoint: &armiotoperations.McpGatewayEndpoint{
+	poller, err := clientFactory.NewMCPGatewayClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "my-aio-instance", "customer-gateway", armiotoperations.MCPGatewayResource{
+		Properties: &armiotoperations.MCPGatewayProperties{
+			Endpoint: &armiotoperations.MCPGatewayEndpoint{
 				ServicePort: to.Ptr[int32](443),
-				Authentication: &armiotoperations.McpGatewayAuthentication{
+				Authentication: &armiotoperations.MCPGatewayAuthentication{
 					Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
 					ServiceAccountTokenSettings: &armiotoperations.BrokerAuthenticatorMethodSat{
 						Audiences: []*string{
@@ -168,15 +168,15 @@ func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateManual(
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armiotoperations.McpGatewayClientCreateOrUpdateResponse{
-	// 	McpGatewayResource: armiotoperations.McpGatewayResource{
+	// res = armiotoperations.MCPGatewayClientCreateOrUpdateResponse{
+	// 	MCPGatewayResource: armiotoperations.MCPGatewayResource{
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgiotoperations/providers/Microsoft.IoTOperations/instances/my-aio-instance/mcpGateways/customer-gateway"),
 	// 		Name: to.Ptr("customer-gateway"),
 	// 		Type: to.Ptr("Microsoft.IoTOperations/instances/mcpGateways"),
-	// 		Properties: &armiotoperations.McpGatewayProperties{
-	// 			Endpoint: &armiotoperations.McpGatewayEndpoint{
+	// 		Properties: &armiotoperations.MCPGatewayProperties{
+	// 			Endpoint: &armiotoperations.MCPGatewayEndpoint{
 	// 				ServicePort: to.Ptr[int32](443),
-	// 				Authentication: &armiotoperations.McpGatewayAuthentication{
+	// 				Authentication: &armiotoperations.MCPGatewayAuthentication{
 	// 					Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
 	// 					ServiceAccountTokenSettings: &armiotoperations.BrokerAuthenticatorMethodSat{
 	// 						Audiences: []*string{
@@ -193,7 +193,7 @@ func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateManual(
 	// 				},
 	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
-	// 			Status: &armiotoperations.McpGatewayStatus{
+	// 			Status: &armiotoperations.MCPGatewayStatus{
 	// 				HealthState: &armiotoperations.ResourceHealthStatus{
 	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
 	// 					ReasonCode: to.Ptr("EndpointAvailable"),
@@ -206,7 +206,7 @@ func ExampleMcpGatewayClient_BeginCreateOrUpdate_mcpGatewayCreateOrUpdateManual(
 }
 
 // Generated from example definition: 2026-12-01-preview/McpGateway_Delete.json
-func ExampleMcpGatewayClient_BeginDelete() {
+func ExampleMCPGatewayClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -216,7 +216,7 @@ func ExampleMcpGatewayClient_BeginDelete() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	poller, err := clientFactory.NewMcpGatewayClient().BeginDelete(ctx, "rgiotoperations", "my-aio-instance", "default", nil)
+	poller, err := clientFactory.NewMCPGatewayClient().BeginDelete(ctx, "rgiotoperations", "my-aio-instance", "default", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
@@ -227,7 +227,7 @@ func ExampleMcpGatewayClient_BeginDelete() {
 }
 
 // Generated from example definition: 2026-12-01-preview/McpGateway_Get.json
-func ExampleMcpGatewayClient_Get() {
+func ExampleMCPGatewayClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -237,22 +237,22 @@ func ExampleMcpGatewayClient_Get() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	res, err := clientFactory.NewMcpGatewayClient().Get(ctx, "rgiotoperations", "my-aio-instance", "default", nil)
+	res, err := clientFactory.NewMCPGatewayClient().Get(ctx, "rgiotoperations", "my-aio-instance", "default", nil)
 	if err != nil {
 		log.Fatalf("failed to finish the request: %v", err)
 	}
 	// You could use response here. We use blank identifier for just demo purposes.
 	_ = res
 	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-	// res = armiotoperations.McpGatewayClientGetResponse{
-	// 	McpGatewayResource: armiotoperations.McpGatewayResource{
+	// res = armiotoperations.MCPGatewayClientGetResponse{
+	// 	MCPGatewayResource: armiotoperations.MCPGatewayResource{
 	// 		ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgiotoperations/providers/Microsoft.IoTOperations/instances/my-aio-instance/mcpGateways/default"),
 	// 		Name: to.Ptr("default"),
 	// 		Type: to.Ptr("Microsoft.IoTOperations/instances/mcpGateways"),
-	// 		Properties: &armiotoperations.McpGatewayProperties{
-	// 			Endpoint: &armiotoperations.McpGatewayEndpoint{
+	// 		Properties: &armiotoperations.MCPGatewayProperties{
+	// 			Endpoint: &armiotoperations.MCPGatewayEndpoint{
 	// 				ServicePort: to.Ptr[int32](443),
-	// 				Authentication: &armiotoperations.McpGatewayAuthentication{
+	// 				Authentication: &armiotoperations.MCPGatewayAuthentication{
 	// 					Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
 	// 					ServiceAccountTokenSettings: &armiotoperations.BrokerAuthenticatorMethodSat{
 	// 						Audiences: []*string{
@@ -272,7 +272,7 @@ func ExampleMcpGatewayClient_Get() {
 	// 				},
 	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
-	// 			Status: &armiotoperations.McpGatewayStatus{
+	// 			Status: &armiotoperations.MCPGatewayStatus{
 	// 				HealthState: &armiotoperations.ResourceHealthStatus{
 	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateDegraded),
 	// 					LastTransitionTime: to.Ptr("2026-10-22T00:00:00Z"),
@@ -287,7 +287,7 @@ func ExampleMcpGatewayClient_Get() {
 }
 
 // Generated from example definition: 2026-12-01-preview/McpGateway_ListByInstanceResource.json
-func ExampleMcpGatewayClient_NewListByInstanceResourcePager() {
+func ExampleMCPGatewayClient_NewListByInstanceResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -297,7 +297,7 @@ func ExampleMcpGatewayClient_NewListByInstanceResourcePager() {
 	if err != nil {
 		log.Fatalf("failed to create client: %v", err)
 	}
-	pager := clientFactory.NewMcpGatewayClient().NewListByInstanceResourcePager("rgiotoperations", "my-aio-instance", nil)
+	pager := clientFactory.NewMCPGatewayClient().NewListByInstanceResourcePager("rgiotoperations", "my-aio-instance", nil)
 	for pager.More() {
 		page, err := pager.NextPage(ctx)
 		if err != nil {
@@ -308,17 +308,17 @@ func ExampleMcpGatewayClient_NewListByInstanceResourcePager() {
 			_ = v
 		}
 		// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
-		// page = armiotoperations.McpGatewayClientListByInstanceResourceResponse{
-		// 	McpGatewayResourceListResult: armiotoperations.McpGatewayResourceListResult{
-		// 		Value: []*armiotoperations.McpGatewayResource{
+		// page = armiotoperations.MCPGatewayClientListByInstanceResourceResponse{
+		// 	MCPGatewayResourceListResult: armiotoperations.MCPGatewayResourceListResult{
+		// 		Value: []*armiotoperations.MCPGatewayResource{
 		// 			{
 		// 				ID: to.Ptr("/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rgiotoperations/providers/Microsoft.IoTOperations/instances/my-aio-instance/mcpGateways/default"),
 		// 				Name: to.Ptr("default"),
 		// 				Type: to.Ptr("Microsoft.IoTOperations/instances/mcpGateways"),
-		// 				Properties: &armiotoperations.McpGatewayProperties{
-		// 					Endpoint: &armiotoperations.McpGatewayEndpoint{
+		// 				Properties: &armiotoperations.MCPGatewayProperties{
+		// 					Endpoint: &armiotoperations.MCPGatewayEndpoint{
 		// 						ServicePort: to.Ptr[int32](443),
-		// 						Authentication: &armiotoperations.McpGatewayAuthentication{
+		// 						Authentication: &armiotoperations.MCPGatewayAuthentication{
 		// 							Method: to.Ptr(armiotoperations.ServiceAccountTokenMethodServiceAccountToken),
 		// 							ServiceAccountTokenSettings: &armiotoperations.BrokerAuthenticatorMethodSat{
 		// 								Audiences: []*string{
@@ -334,7 +334,7 @@ func ExampleMcpGatewayClient_NewListByInstanceResourcePager() {
 		// 						},
 		// 					},
 		// 					ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
-		// 					Status: &armiotoperations.McpGatewayStatus{
+		// 					Status: &armiotoperations.MCPGatewayStatus{
 		// 						HealthState: &armiotoperations.ResourceHealthStatus{
 		// 							Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
 		// 						},

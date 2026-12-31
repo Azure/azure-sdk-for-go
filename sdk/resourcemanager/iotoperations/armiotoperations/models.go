@@ -3066,6 +3066,315 @@ type LocalKubernetesReference struct {
 	APIGroup *string
 }
 
+// MCPAuthorizationIdentitiesPrincipal - A principal selector that matches one of the named identities.
+type MCPAuthorizationIdentitiesPrincipal struct {
+	// REQUIRED; The identities that can match the rule.
+	Identities []*string
+
+	// CONSTANT; The type of principal selector.
+	// Field has constant value MCPAuthorizationPrincipalTypeIdentities, any specified value is ignored.
+	PrincipalType *MCPAuthorizationPrincipalType
+}
+
+// GetMCPAuthorizationPrincipal implements the MCPAuthorizationPrincipalClassification interface for type MCPAuthorizationIdentitiesPrincipal.
+func (m *MCPAuthorizationIdentitiesPrincipal) GetMCPAuthorizationPrincipal() *MCPAuthorizationPrincipal {
+	return &MCPAuthorizationPrincipal{
+		PrincipalType: m.PrincipalType,
+	}
+}
+
+// MCPAuthorizationPolicyProperties - The rules and runtime state of an MCP authorization policy.
+type MCPAuthorizationPolicyProperties struct {
+	// REQUIRED; The allow rules evaluated for MCP tool calls.
+	Policies []*MCPAuthorizationPolicyRule
+
+	// READ-ONLY; The provisioning state of the resource.
+	ProvisioningState *ResourceProvisioningState
+}
+
+// MCPAuthorizationPolicyReference - A reference to an MCP authorization policy in the same Kubernetes namespace.
+type MCPAuthorizationPolicyReference struct {
+	// REQUIRED; The name of the MCP authorization policy.
+	Name *string
+}
+
+// MCPAuthorizationPolicyResource - An MCP authorization policy resource.
+type MCPAuthorizationPolicyResource struct {
+	// The edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *MCPAuthorizationPolicyProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// MCPAuthorizationPolicyResourceListResult - The response of a McpAuthorizationPolicyResource list operation.
+type MCPAuthorizationPolicyResourceListResult struct {
+	// REQUIRED; The McpAuthorizationPolicyResource items on this page
+	Value []*MCPAuthorizationPolicyResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// MCPAuthorizationPolicyRule - An allow rule for MCP tool calls.
+type MCPAuthorizationPolicyRule struct {
+	// REQUIRED; The action authorized by the rule.
+	Action *MCPAuthorizationAction
+
+	// REQUIRED; The principal selector that must match the caller.
+	Principal MCPAuthorizationPrincipalClassification
+
+	// REQUIRED; The MCP tool names authorized by the rule.
+	Resources []*string
+
+	// Additional values that must match the tool call context.
+	Context map[string]any
+}
+
+// MCPAuthorizationPrincipal - The principal selector for an MCP authorization rule.
+type MCPAuthorizationPrincipal struct {
+	// REQUIRED; The type of principal selector.
+	PrincipalType *MCPAuthorizationPrincipalType
+}
+
+// GetMCPAuthorizationPrincipal implements the MCPAuthorizationPrincipalClassification interface for type MCPAuthorizationPrincipal.
+func (m *MCPAuthorizationPrincipal) GetMCPAuthorizationPrincipal() *MCPAuthorizationPrincipal {
+	return m
+}
+
+// MCPAuthorizationRolePrincipal - A principal selector that matches an assigned authorization role.
+type MCPAuthorizationRolePrincipal struct {
+	// CONSTANT; The type of principal selector.
+	// Field has constant value MCPAuthorizationPrincipalTypeRole, any specified value is ignored.
+	PrincipalType *MCPAuthorizationPrincipalType
+
+	// REQUIRED; The authorization role that can match the rule.
+	Role *string
+}
+
+// GetMCPAuthorizationPrincipal implements the MCPAuthorizationPrincipalClassification interface for type MCPAuthorizationRolePrincipal.
+func (m *MCPAuthorizationRolePrincipal) GetMCPAuthorizationPrincipal() *MCPAuthorizationPrincipal {
+	return &MCPAuthorizationPrincipal{
+		PrincipalType: m.PrincipalType,
+	}
+}
+
+// MCPGatewayAuthentication - The authentication configuration for clients calling the gateway.
+type MCPGatewayAuthentication struct {
+	// REQUIRED; The incoming authentication method. Only ServiceAccountToken is supported.
+	Method *ServiceAccountTokenMethod
+
+	// The accepted incoming token audiences, independent of outbound backend tokens.
+	// When omitted, the gateway accepts the default audience `aio-mcp-frontend`.
+	ServiceAccountTokenSettings *BrokerAuthenticatorMethodSat
+}
+
+// MCPGatewayEndpoint - The gateway's Service port, incoming authentication, and required serving certificate.
+type MCPGatewayEndpoint struct {
+	// REQUIRED; The required authentication for incoming client requests.
+	Authentication *MCPGatewayAuthentication
+
+	// REQUIRED; The required serving TLS configuration, using the same certificate settings as BrokerListener.
+	TLS *TLSCertMethod
+
+	// The Kubernetes Service port, distinct from the owner-managed container port.
+	ServicePort *int32
+}
+
+// MCPGatewayProperties - The desired gateway endpoint and its output-only runtime status.
+type MCPGatewayProperties struct {
+	// REQUIRED; The incoming HTTPS endpoint. Backend registration and trust remain connection-owned.
+	Endpoint *MCPGatewayEndpoint
+
+	// READ-ONLY; The status of the last provisioning operation.
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The health of the gateway itself, without aggregating backend health.
+	Status *MCPGatewayStatus
+}
+
+// MCPGatewayResource - The configuration of the instance's client-facing MCP gateway.
+// An instance supports one gateway, enforced by edge admission validation.
+// Creating a second gateway is rejected with a validation error; PUT to the existing name updates it.
+type MCPGatewayResource struct {
+	// The custom location of the gateway's Kubernetes cluster.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *MCPGatewayProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// MCPGatewayResourceListResult - The response of a McpGatewayResource list operation.
+type MCPGatewayResourceListResult struct {
+	// REQUIRED; The McpGatewayResource items on this page
+	Value []*MCPGatewayResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// MCPGatewayStatus - The output-only health of the gateway's serving, authentication, and routing subsystems.
+type MCPGatewayStatus struct {
+	// READ-ONLY; Gateway runtime health. AIO MCP and other backend health remain on their connections.
+	HealthState *ResourceHealthStatus
+}
+
+// MCPServerConnectionAuthentication - The authentication configuration used to connect to the MCP server.
+type MCPServerConnectionAuthentication struct {
+	// REQUIRED; The authentication method. Only ServiceAccountToken is supported.
+	Method *ServiceAccountTokenMethod
+
+	// The Kubernetes service account token authentication settings.
+	ServiceAccountTokenSettings *MCPServerConnectionServiceAccountTokenSettings
+}
+
+// MCPServerConnectionAuthorization - The authorization configuration for an MCP server connection.
+type MCPServerConnectionAuthorization struct {
+	// REQUIRED; The authorization mode.
+	Mode *MCPServerConnectionAuthorizationMode
+}
+
+// GetMCPServerConnectionAuthorization implements the MCPServerConnectionAuthorizationClassification interface for type MCPServerConnectionAuthorization.
+func (m *MCPServerConnectionAuthorization) GetMCPServerConnectionAuthorization() *MCPServerConnectionAuthorization {
+	return m
+}
+
+// MCPServerConnectionDisabledAuthorization - Disabled authorization for an MCP server connection.
+type MCPServerConnectionDisabledAuthorization struct {
+	// CONSTANT; The authorization mode.
+	// Field has constant value MCPServerConnectionAuthorizationModeDisabled, any specified value is ignored.
+	Mode *MCPServerConnectionAuthorizationMode
+}
+
+// GetMCPServerConnectionAuthorization implements the MCPServerConnectionAuthorizationClassification interface for type MCPServerConnectionDisabledAuthorization.
+func (m *MCPServerConnectionDisabledAuthorization) GetMCPServerConnectionAuthorization() *MCPServerConnectionAuthorization {
+	return &MCPServerConnectionAuthorization{
+		Mode: m.Mode,
+	}
+}
+
+// MCPServerConnectionPolicyBasedAuthorization - Policy-based authorization for an MCP server connection.
+type MCPServerConnectionPolicyBasedAuthorization struct {
+	// CONSTANT; The authorization mode.
+	// Field has constant value MCPServerConnectionAuthorizationModePolicyBased, any specified value is ignored.
+	Mode *MCPServerConnectionAuthorizationMode
+
+	// REQUIRED; The authorization policy used for the connection.
+	PolicyRef *MCPAuthorizationPolicyReference
+}
+
+// GetMCPServerConnectionAuthorization implements the MCPServerConnectionAuthorizationClassification interface for type MCPServerConnectionPolicyBasedAuthorization.
+func (m *MCPServerConnectionPolicyBasedAuthorization) GetMCPServerConnectionAuthorization() *MCPServerConnectionAuthorization {
+	return &MCPServerConnectionAuthorization{
+		Mode: m.Mode,
+	}
+}
+
+// MCPServerConnectionProperties - The configuration of an MCP server connection.
+type MCPServerConnectionProperties struct {
+	// REQUIRED; The authorization configuration for the MCP server connection.
+	Authorization MCPServerConnectionAuthorizationClassification
+
+	// REQUIRED; The Kubernetes service that hosts the MCP server.
+	Service *MCPServerConnectionService
+
+	// The authentication configuration used to connect to the MCP server.
+	Authentication *MCPServerConnectionAuthentication
+
+	// The MCP protocol version in YYYY-MM-DD format.
+	MCPProtocolVersion *string
+
+	// The name of the ConfigMap that contains the trusted certificate authority bundle.
+	TrustedCaCertificateConfigMapRef *string
+
+	// READ-ONLY; The status of the last operation.
+	ProvisioningState *ProvisioningState
+
+	// READ-ONLY; The runtime status of the MCP server connection.
+	Status *MCPServerConnectionStatus
+}
+
+// MCPServerConnectionResource - An MCP server connection resource.
+type MCPServerConnectionResource struct {
+	// The edge location of the resource.
+	ExtendedLocation *ExtendedLocation
+
+	// The resource-specific properties for this resource.
+	Properties *MCPServerConnectionProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// MCPServerConnectionResourceListResult - The response of a McpServerConnectionResource list operation.
+type MCPServerConnectionResourceListResult struct {
+	// REQUIRED; The McpServerConnectionResource items on this page
+	Value []*MCPServerConnectionResource
+
+	// The link to the next page of items
+	NextLink *string
+}
+
+// MCPServerConnectionService - A reference to the Kubernetes service that hosts an MCP server.
+type MCPServerConnectionService struct {
+	// REQUIRED; The name of the Kubernetes service.
+	Name *string
+
+	// The namespace of the Kubernetes service.
+	Namespace *string
+
+	// The HTTP path of the MCP endpoint.
+	Path *string
+
+	// The port of the Kubernetes service that hosts the MCP endpoint.
+	Port *int32
+}
+
+// MCPServerConnectionServiceAccountTokenSettings - The Kubernetes service account token settings for an MCP server connection.
+type MCPServerConnectionServiceAccountTokenSettings struct {
+	// The audience for the service account token.
+	Audience *string
+}
+
+// MCPServerConnectionStatus - The runtime status of an MCP server connection.
+type MCPServerConnectionStatus struct {
+	// READ-ONLY; The health state of the MCP server connection.
+	HealthState *ResourceHealthStatus
+}
+
 // ManagedServiceIdentity - Managed service identity (system assigned and/or user assigned identities)
 type ManagedServiceIdentity struct {
 	// REQUIRED; The type of managed identity assigned to this resource.
@@ -3080,315 +3389,6 @@ type ManagedServiceIdentity struct {
 
 	// READ-ONLY; The tenant ID of the system assigned identity. This property will only be provided for a system assigned identity.
 	TenantID *string
-}
-
-// McpAuthorizationIdentitiesPrincipal - A principal selector that matches one of the named identities.
-type McpAuthorizationIdentitiesPrincipal struct {
-	// REQUIRED; The identities that can match the rule.
-	Identities []*string
-
-	// CONSTANT; The type of principal selector.
-	// Field has constant value McpAuthorizationPrincipalTypeIdentities, any specified value is ignored.
-	PrincipalType *McpAuthorizationPrincipalType
-}
-
-// GetMcpAuthorizationPrincipal implements the McpAuthorizationPrincipalClassification interface for type McpAuthorizationIdentitiesPrincipal.
-func (m *McpAuthorizationIdentitiesPrincipal) GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal {
-	return &McpAuthorizationPrincipal{
-		PrincipalType: m.PrincipalType,
-	}
-}
-
-// McpAuthorizationPolicyProperties - The rules and runtime state of an MCP authorization policy.
-type McpAuthorizationPolicyProperties struct {
-	// REQUIRED; The allow rules evaluated for MCP tool calls.
-	Policies []*McpAuthorizationPolicyRule
-
-	// READ-ONLY; The provisioning state of the resource.
-	ProvisioningState *ResourceProvisioningState
-}
-
-// McpAuthorizationPolicyReference - A reference to an MCP authorization policy in the same Kubernetes namespace.
-type McpAuthorizationPolicyReference struct {
-	// REQUIRED; The name of the MCP authorization policy.
-	Name *string
-}
-
-// McpAuthorizationPolicyResource - An MCP authorization policy resource.
-type McpAuthorizationPolicyResource struct {
-	// The edge location of the resource.
-	ExtendedLocation *ExtendedLocation
-
-	// The resource-specific properties for this resource.
-	Properties *McpAuthorizationPolicyProperties
-
-	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-	ID *string
-
-	// READ-ONLY; The name of the resource
-	Name *string
-
-	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
-	SystemData *SystemData
-
-	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-	Type *string
-}
-
-// McpAuthorizationPolicyResourceListResult - The response of a McpAuthorizationPolicyResource list operation.
-type McpAuthorizationPolicyResourceListResult struct {
-	// REQUIRED; The McpAuthorizationPolicyResource items on this page
-	Value []*McpAuthorizationPolicyResource
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// McpAuthorizationPolicyRule - An allow rule for MCP tool calls.
-type McpAuthorizationPolicyRule struct {
-	// REQUIRED; The action authorized by the rule.
-	Action *McpAuthorizationAction
-
-	// REQUIRED; The principal selector that must match the caller.
-	Principal McpAuthorizationPrincipalClassification
-
-	// REQUIRED; The MCP tool names authorized by the rule.
-	Resources []*string
-
-	// Additional values that must match the tool call context.
-	Context map[string]any
-}
-
-// McpAuthorizationPrincipal - The principal selector for an MCP authorization rule.
-type McpAuthorizationPrincipal struct {
-	// REQUIRED; The type of principal selector.
-	PrincipalType *McpAuthorizationPrincipalType
-}
-
-// GetMcpAuthorizationPrincipal implements the McpAuthorizationPrincipalClassification interface for type McpAuthorizationPrincipal.
-func (m *McpAuthorizationPrincipal) GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal {
-	return m
-}
-
-// McpAuthorizationRolePrincipal - A principal selector that matches an assigned authorization role.
-type McpAuthorizationRolePrincipal struct {
-	// CONSTANT; The type of principal selector.
-	// Field has constant value McpAuthorizationPrincipalTypeRole, any specified value is ignored.
-	PrincipalType *McpAuthorizationPrincipalType
-
-	// REQUIRED; The authorization role that can match the rule.
-	Role *string
-}
-
-// GetMcpAuthorizationPrincipal implements the McpAuthorizationPrincipalClassification interface for type McpAuthorizationRolePrincipal.
-func (m *McpAuthorizationRolePrincipal) GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal {
-	return &McpAuthorizationPrincipal{
-		PrincipalType: m.PrincipalType,
-	}
-}
-
-// McpGatewayAuthentication - The authentication configuration for clients calling the gateway.
-type McpGatewayAuthentication struct {
-	// REQUIRED; The incoming authentication method. Only ServiceAccountToken is supported.
-	Method *ServiceAccountTokenMethod
-
-	// The accepted incoming token audiences, independent of outbound backend tokens.
-	// When omitted, the gateway accepts the default audience `aio-mcp-frontend`.
-	ServiceAccountTokenSettings *BrokerAuthenticatorMethodSat
-}
-
-// McpGatewayEndpoint - The gateway's Service port, incoming authentication, and required serving certificate.
-type McpGatewayEndpoint struct {
-	// REQUIRED; The required authentication for incoming client requests.
-	Authentication *McpGatewayAuthentication
-
-	// REQUIRED; The required serving TLS configuration, using the same certificate settings as BrokerListener.
-	TLS *TLSCertMethod
-
-	// The Kubernetes Service port, distinct from the owner-managed container port.
-	ServicePort *int32
-}
-
-// McpGatewayProperties - The desired gateway endpoint and its output-only runtime status.
-type McpGatewayProperties struct {
-	// REQUIRED; The incoming HTTPS endpoint. Backend registration and trust remain connection-owned.
-	Endpoint *McpGatewayEndpoint
-
-	// READ-ONLY; The status of the last provisioning operation.
-	ProvisioningState *ProvisioningState
-
-	// READ-ONLY; The health of the gateway itself, without aggregating backend health.
-	Status *McpGatewayStatus
-}
-
-// McpGatewayResource - The configuration of the instance's client-facing MCP gateway.
-// An instance supports one gateway, enforced by edge admission validation.
-// Creating a second gateway is rejected with a validation error; PUT to the existing name updates it.
-type McpGatewayResource struct {
-	// The custom location of the gateway's Kubernetes cluster.
-	ExtendedLocation *ExtendedLocation
-
-	// The resource-specific properties for this resource.
-	Properties *McpGatewayProperties
-
-	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-	ID *string
-
-	// READ-ONLY; The name of the resource
-	Name *string
-
-	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
-	SystemData *SystemData
-
-	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-	Type *string
-}
-
-// McpGatewayResourceListResult - The response of a McpGatewayResource list operation.
-type McpGatewayResourceListResult struct {
-	// REQUIRED; The McpGatewayResource items on this page
-	Value []*McpGatewayResource
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// McpGatewayStatus - The output-only health of the gateway's serving, authentication, and routing subsystems.
-type McpGatewayStatus struct {
-	// READ-ONLY; Gateway runtime health. AIO MCP and other backend health remain on their connections.
-	HealthState *ResourceHealthStatus
-}
-
-// McpServerConnectionAuthentication - The authentication configuration used to connect to the MCP server.
-type McpServerConnectionAuthentication struct {
-	// REQUIRED; The authentication method. Only ServiceAccountToken is supported.
-	Method *ServiceAccountTokenMethod
-
-	// The Kubernetes service account token authentication settings.
-	ServiceAccountTokenSettings *McpServerConnectionServiceAccountTokenSettings
-}
-
-// McpServerConnectionAuthorization - The authorization configuration for an MCP server connection.
-type McpServerConnectionAuthorization struct {
-	// REQUIRED; The authorization mode.
-	Mode *McpServerConnectionAuthorizationMode
-}
-
-// GetMcpServerConnectionAuthorization implements the McpServerConnectionAuthorizationClassification interface for type McpServerConnectionAuthorization.
-func (m *McpServerConnectionAuthorization) GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization {
-	return m
-}
-
-// McpServerConnectionDisabledAuthorization - Disabled authorization for an MCP server connection.
-type McpServerConnectionDisabledAuthorization struct {
-	// CONSTANT; The authorization mode.
-	// Field has constant value McpServerConnectionAuthorizationModeDisabled, any specified value is ignored.
-	Mode *McpServerConnectionAuthorizationMode
-}
-
-// GetMcpServerConnectionAuthorization implements the McpServerConnectionAuthorizationClassification interface for type McpServerConnectionDisabledAuthorization.
-func (m *McpServerConnectionDisabledAuthorization) GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization {
-	return &McpServerConnectionAuthorization{
-		Mode: m.Mode,
-	}
-}
-
-// McpServerConnectionPolicyBasedAuthorization - Policy-based authorization for an MCP server connection.
-type McpServerConnectionPolicyBasedAuthorization struct {
-	// CONSTANT; The authorization mode.
-	// Field has constant value McpServerConnectionAuthorizationModePolicyBased, any specified value is ignored.
-	Mode *McpServerConnectionAuthorizationMode
-
-	// REQUIRED; The authorization policy used for the connection.
-	PolicyRef *McpAuthorizationPolicyReference
-}
-
-// GetMcpServerConnectionAuthorization implements the McpServerConnectionAuthorizationClassification interface for type McpServerConnectionPolicyBasedAuthorization.
-func (m *McpServerConnectionPolicyBasedAuthorization) GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization {
-	return &McpServerConnectionAuthorization{
-		Mode: m.Mode,
-	}
-}
-
-// McpServerConnectionProperties - The configuration of an MCP server connection.
-type McpServerConnectionProperties struct {
-	// REQUIRED; The authorization configuration for the MCP server connection.
-	Authorization McpServerConnectionAuthorizationClassification
-
-	// REQUIRED; The Kubernetes service that hosts the MCP server.
-	Service *McpServerConnectionService
-
-	// The authentication configuration used to connect to the MCP server.
-	Authentication *McpServerConnectionAuthentication
-
-	// The MCP protocol version in YYYY-MM-DD format.
-	McpProtocolVersion *string
-
-	// The name of the ConfigMap that contains the trusted certificate authority bundle.
-	TrustedCaCertificateConfigMapRef *string
-
-	// READ-ONLY; The status of the last operation.
-	ProvisioningState *ProvisioningState
-
-	// READ-ONLY; The runtime status of the MCP server connection.
-	Status *McpServerConnectionStatus
-}
-
-// McpServerConnectionResource - An MCP server connection resource.
-type McpServerConnectionResource struct {
-	// The edge location of the resource.
-	ExtendedLocation *ExtendedLocation
-
-	// The resource-specific properties for this resource.
-	Properties *McpServerConnectionProperties
-
-	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-	ID *string
-
-	// READ-ONLY; The name of the resource
-	Name *string
-
-	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
-	SystemData *SystemData
-
-	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-	Type *string
-}
-
-// McpServerConnectionResourceListResult - The response of a McpServerConnectionResource list operation.
-type McpServerConnectionResourceListResult struct {
-	// REQUIRED; The McpServerConnectionResource items on this page
-	Value []*McpServerConnectionResource
-
-	// The link to the next page of items
-	NextLink *string
-}
-
-// McpServerConnectionService - A reference to the Kubernetes service that hosts an MCP server.
-type McpServerConnectionService struct {
-	// REQUIRED; The name of the Kubernetes service.
-	Name *string
-
-	// The namespace of the Kubernetes service.
-	Namespace *string
-
-	// The HTTP path of the MCP endpoint.
-	Path *string
-
-	// The port of the Kubernetes service that hosts the MCP endpoint.
-	Port *int32
-}
-
-// McpServerConnectionServiceAccountTokenSettings - The Kubernetes service account token settings for an MCP server connection.
-type McpServerConnectionServiceAccountTokenSettings struct {
-	// The audience for the service account token.
-	Audience *string
-}
-
-// McpServerConnectionStatus - The runtime status of an MCP server connection.
-type McpServerConnectionStatus struct {
-	// READ-ONLY; The health state of the MCP server connection.
-	HealthState *ResourceHealthStatus
 }
 
 // Metrics - Diagnostic Metrics properties

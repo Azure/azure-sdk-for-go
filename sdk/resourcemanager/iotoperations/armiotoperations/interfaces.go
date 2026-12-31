@@ -160,22 +160,22 @@ type DataflowOpenTelemetryAuthenticationClassification interface {
 	GetDataflowOpenTelemetryAuthentication() *DataflowOpenTelemetryAuthentication
 }
 
-// McpAuthorizationPrincipalClassification provides polymorphic access to related types.
-// Call the interface's GetMcpAuthorizationPrincipal() method to access the common type.
+// MCPAuthorizationPrincipalClassification provides polymorphic access to related types.
+// Call the interface's GetMCPAuthorizationPrincipal() method to access the common type.
 // Use a type switch to determine the concrete type.  The possible types are:
-// - *McpAuthorizationIdentitiesPrincipal, *McpAuthorizationPrincipal, *McpAuthorizationRolePrincipal
-type McpAuthorizationPrincipalClassification interface {
-	// GetMcpAuthorizationPrincipal returns the McpAuthorizationPrincipal content of the underlying type.
-	GetMcpAuthorizationPrincipal() *McpAuthorizationPrincipal
+// - *MCPAuthorizationIdentitiesPrincipal, *MCPAuthorizationPrincipal, *MCPAuthorizationRolePrincipal
+type MCPAuthorizationPrincipalClassification interface {
+	// GetMCPAuthorizationPrincipal returns the MCPAuthorizationPrincipal content of the underlying type.
+	GetMCPAuthorizationPrincipal() *MCPAuthorizationPrincipal
 }
 
-// McpServerConnectionAuthorizationClassification provides polymorphic access to related types.
-// Call the interface's GetMcpServerConnectionAuthorization() method to access the common type.
+// MCPServerConnectionAuthorizationClassification provides polymorphic access to related types.
+// Call the interface's GetMCPServerConnectionAuthorization() method to access the common type.
 // Use a type switch to determine the concrete type.  The possible types are:
-// - *McpServerConnectionAuthorization, *McpServerConnectionDisabledAuthorization, *McpServerConnectionPolicyBasedAuthorization
-type McpServerConnectionAuthorizationClassification interface {
-	// GetMcpServerConnectionAuthorization returns the McpServerConnectionAuthorization content of the underlying type.
-	GetMcpServerConnectionAuthorization() *McpServerConnectionAuthorization
+// - *MCPServerConnectionAuthorization, *MCPServerConnectionDisabledAuthorization, *MCPServerConnectionPolicyBasedAuthorization
+type MCPServerConnectionAuthorizationClassification interface {
+	// GetMCPServerConnectionAuthorization returns the MCPServerConnectionAuthorization content of the underlying type.
+	GetMCPServerConnectionAuthorization() *MCPServerConnectionAuthorization
 }
 
 // RegistryEndpointAuthenticationClassification provides polymorphic access to related types.

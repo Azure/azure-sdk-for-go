@@ -42,8 +42,8 @@ func PossibleAioApplicationAccessModeValues() []AioApplicationAccessMode {
 type AioApplicationExposedServiceProtocol string
 
 const (
-	// AioApplicationExposedServiceProtocolGrpc - Uses gRPC.
-	AioApplicationExposedServiceProtocolGrpc AioApplicationExposedServiceProtocol = "Grpc"
+	// AioApplicationExposedServiceProtocolGRPC - Uses gRPC.
+	AioApplicationExposedServiceProtocolGRPC AioApplicationExposedServiceProtocol = "Grpc"
 	// AioApplicationExposedServiceProtocolHTTP - Uses HTTP.
 	AioApplicationExposedServiceProtocolHTTP AioApplicationExposedServiceProtocol = "Http"
 	// AioApplicationExposedServiceProtocolHTTPS - HTTP over TLS.
@@ -55,7 +55,7 @@ const (
 // PossibleAioApplicationExposedServiceProtocolValues returns the possible values for the AioApplicationExposedServiceProtocol const type.
 func PossibleAioApplicationExposedServiceProtocolValues() []AioApplicationExposedServiceProtocol {
 	return []AioApplicationExposedServiceProtocol{
-		AioApplicationExposedServiceProtocolGrpc,
+		AioApplicationExposedServiceProtocolGRPC,
 		AioApplicationExposedServiceProtocolHTTP,
 		AioApplicationExposedServiceProtocolHTTPS,
 		AioApplicationExposedServiceProtocolMrpc,
@@ -966,6 +966,57 @@ func PossibleKafkaAuthMethodValues() []KafkaAuthMethod {
 	}
 }
 
+// MCPAuthorizationAction - The supported MCP authorization actions.
+type MCPAuthorizationAction string
+
+const (
+	// MCPAuthorizationActionToolCall - Invoke an MCP tool.
+	MCPAuthorizationActionToolCall MCPAuthorizationAction = "ToolCall"
+)
+
+// PossibleMCPAuthorizationActionValues returns the possible values for the MCPAuthorizationAction const type.
+func PossibleMCPAuthorizationActionValues() []MCPAuthorizationAction {
+	return []MCPAuthorizationAction{
+		MCPAuthorizationActionToolCall,
+	}
+}
+
+// MCPAuthorizationPrincipalType - The supported principal selector types.
+type MCPAuthorizationPrincipalType string
+
+const (
+	// MCPAuthorizationPrincipalTypeIdentities - Match one or more named identities.
+	MCPAuthorizationPrincipalTypeIdentities MCPAuthorizationPrincipalType = "Identities"
+	// MCPAuthorizationPrincipalTypeRole - Match an assigned authorization role.
+	MCPAuthorizationPrincipalTypeRole MCPAuthorizationPrincipalType = "Role"
+)
+
+// PossibleMCPAuthorizationPrincipalTypeValues returns the possible values for the MCPAuthorizationPrincipalType const type.
+func PossibleMCPAuthorizationPrincipalTypeValues() []MCPAuthorizationPrincipalType {
+	return []MCPAuthorizationPrincipalType{
+		MCPAuthorizationPrincipalTypeIdentities,
+		MCPAuthorizationPrincipalTypeRole,
+	}
+}
+
+// MCPServerConnectionAuthorizationMode - The supported authorization modes for an MCP server connection.
+type MCPServerConnectionAuthorizationMode string
+
+const (
+	// MCPServerConnectionAuthorizationModeDisabled - Authorization policy evaluation is disabled.
+	MCPServerConnectionAuthorizationModeDisabled MCPServerConnectionAuthorizationMode = "Disabled"
+	// MCPServerConnectionAuthorizationModePolicyBased - Authorization is evaluated using a referenced policy.
+	MCPServerConnectionAuthorizationModePolicyBased MCPServerConnectionAuthorizationMode = "PolicyBased"
+)
+
+// PossibleMCPServerConnectionAuthorizationModeValues returns the possible values for the MCPServerConnectionAuthorizationMode const type.
+func PossibleMCPServerConnectionAuthorizationModeValues() []MCPServerConnectionAuthorizationMode {
+	return []MCPServerConnectionAuthorizationMode{
+		MCPServerConnectionAuthorizationModeDisabled,
+		MCPServerConnectionAuthorizationModePolicyBased,
+	}
+}
+
 // ManagedServiceIdentityType - Type of managed service identity (where both SystemAssigned and UserAssigned types are allowed).
 type ManagedServiceIdentityType string
 
@@ -987,57 +1038,6 @@ func PossibleManagedServiceIdentityTypeValues() []ManagedServiceIdentityType {
 		ManagedServiceIdentityTypeSystemAssigned,
 		ManagedServiceIdentityTypeSystemAssignedUserAssigned,
 		ManagedServiceIdentityTypeUserAssigned,
-	}
-}
-
-// McpAuthorizationAction - The supported MCP authorization actions.
-type McpAuthorizationAction string
-
-const (
-	// McpAuthorizationActionToolCall - Invoke an MCP tool.
-	McpAuthorizationActionToolCall McpAuthorizationAction = "ToolCall"
-)
-
-// PossibleMcpAuthorizationActionValues returns the possible values for the McpAuthorizationAction const type.
-func PossibleMcpAuthorizationActionValues() []McpAuthorizationAction {
-	return []McpAuthorizationAction{
-		McpAuthorizationActionToolCall,
-	}
-}
-
-// McpAuthorizationPrincipalType - The supported principal selector types.
-type McpAuthorizationPrincipalType string
-
-const (
-	// McpAuthorizationPrincipalTypeIdentities - Match one or more named identities.
-	McpAuthorizationPrincipalTypeIdentities McpAuthorizationPrincipalType = "Identities"
-	// McpAuthorizationPrincipalTypeRole - Match an assigned authorization role.
-	McpAuthorizationPrincipalTypeRole McpAuthorizationPrincipalType = "Role"
-)
-
-// PossibleMcpAuthorizationPrincipalTypeValues returns the possible values for the McpAuthorizationPrincipalType const type.
-func PossibleMcpAuthorizationPrincipalTypeValues() []McpAuthorizationPrincipalType {
-	return []McpAuthorizationPrincipalType{
-		McpAuthorizationPrincipalTypeIdentities,
-		McpAuthorizationPrincipalTypeRole,
-	}
-}
-
-// McpServerConnectionAuthorizationMode - The supported authorization modes for an MCP server connection.
-type McpServerConnectionAuthorizationMode string
-
-const (
-	// McpServerConnectionAuthorizationModeDisabled - Authorization policy evaluation is disabled.
-	McpServerConnectionAuthorizationModeDisabled McpServerConnectionAuthorizationMode = "Disabled"
-	// McpServerConnectionAuthorizationModePolicyBased - Authorization is evaluated using a referenced policy.
-	McpServerConnectionAuthorizationModePolicyBased McpServerConnectionAuthorizationMode = "PolicyBased"
-)
-
-// PossibleMcpServerConnectionAuthorizationModeValues returns the possible values for the McpServerConnectionAuthorizationMode const type.
-func PossibleMcpServerConnectionAuthorizationModeValues() []McpServerConnectionAuthorizationMode {
-	return []McpServerConnectionAuthorizationMode{
-		McpServerConnectionAuthorizationModeDisabled,
-		McpServerConnectionAuthorizationModePolicyBased,
 	}
 }
 

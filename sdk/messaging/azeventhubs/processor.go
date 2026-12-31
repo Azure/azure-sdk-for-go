@@ -412,9 +412,10 @@ func (p *Processor) addPartitionClient(ctx context.Context, ownership Ownership,
 		checkpointStore:       p.checkpointStore,
 		innerClient:           nil,
 		partitionID:           ownership.PartitionID,
-		cleanupFn: func() {
-			consumers.Delete(ownership.PartitionID)
-		},
+	}
+	processorPartClient.cleanupFn = func() {
+		// A repeated Close must not unregister a replacement for this partition.
+		consumers.CompareAndDelete(ownership.PartitionID, processorPartClient)
 	}
 
 	if _, alreadyExists := consumers.LoadOrStore(ownership.PartitionID, processorPartClient); alreadyExists {

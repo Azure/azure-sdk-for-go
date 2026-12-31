@@ -4,6 +4,7 @@
 
 ### Bugs Fixed
 
+- Fixed a repeated `ProcessorPartitionClient.Close` removing a newer client for the same partition, which could cause the processor to open duplicate receivers.
 - Fixed missing `consumers.Delete()` call when checkpoint initialization fails, which could block future consumer creation for the affected partition. (#24983)
 
 ## 2.0.2 (2026-03-10)

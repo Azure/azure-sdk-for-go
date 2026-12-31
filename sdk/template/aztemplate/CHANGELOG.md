@@ -1,5 +1,11 @@
 # Release History
 
+## 0.6.7-beta.1 (2026-12-31)
+
+### Features Added
+
+* Validate the Go release pipeline under DefaultDeny.
+
 ## 0.6.6 (2026-07-16)
 
 ### Features Added

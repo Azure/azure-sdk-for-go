@@ -15,6 +15,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 )
 
 // TransfersClient - Donor-side quota transfer operations.
@@ -188,11 +189,11 @@ func (client *TransfersClient) cancelCreateRequest(ctx context.Context, targetPr
 	reqQP.Set("api-version", version20260901Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
-	if options != nil && options.RepeatabilityFirstSent != nil {
-		req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(*options.RepeatabilityFirstSent).String()}
-	}
-	if options != nil && options.RepeatabilityRequestID != nil {
-		req.Raw().Header["Repeatability-Request-ID"] = []string{*options.RepeatabilityRequestID}
+	req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(time.Now()).String()}
+	if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {
+		return nil, uuidErr
+	} else {
+		req.Raw().Header["Repeatability-Request-ID"] = []string{uuidV}
 	}
 	if options != nil && options.Body != nil {
 		req.Raw().Header["Content-Type"] = []string{"application/json"}

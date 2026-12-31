@@ -5,8 +5,9 @@
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.Web",
-      "apiVersion": "2025-05-01",
+      "apiVersion": "2026-08-01",
       "resourceTypes": [
+        "aigateways",
         "certificates",
         "deletedSites",
         "hostingEnvironments",
@@ -25,6 +26,7 @@
         "serverfarms/hybridConnectionNamespaces",
         "serverfarms/hybridConnectionNamespaces/relays",
         "serverfarms/hybridConnectionPlanLimits",
+        "serverfarms/silos",
         "serverfarms/virtualNetworkConnections",
         "serverfarms/virtualNetworkConnections/gateways",
         "serverfarms/virtualNetworkConnections/routes",
@@ -66,6 +68,8 @@
         "sites/instances/extensions",
         "sites/instances/processes",
         "sites/instances/processes/modules",
+        "sites/lastKnownGood",
+        "sites/managedTrafficConfig",
         "sites/migratemysql",
         "sites/networkConfig",
         "sites/networkFeatures",
@@ -77,6 +81,8 @@
         "sites/publicCertificates",
         "sites/recommendations",
         "sites/resourceHealthMetadata",
+        "sites/silos",
+        "sites/silos/virtualNetworkConnections",
         "sites/sitecontainers",
         "sites/siteextensions",
         "sites/slots",

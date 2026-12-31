@@ -317,7 +317,7 @@ func (client *AIGatewaysClient) listByResourceGroupHandleResponse(resp *http.Res
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.AiGatewayListResult); err != nil {
+	if err := runtime.UnmarshalAsJSON(resp, &result.AIGatewayListResult); err != nil {
 		return AIGatewaysClientListByResourceGroupResponse{}, err
 	}
 	return result, nil
@@ -384,7 +384,7 @@ func (client *AIGatewaysClient) listBySubscriptionHandleResponse(resp *http.Resp
 	if !runtime.HasStatusCode(resp, successCodes...) {
 		return result, runtime.NewResponseError(resp)
 	}
-	if err := runtime.UnmarshalAsJSON(resp, &result.AiGatewayListResult); err != nil {
+	if err := runtime.UnmarshalAsJSON(resp, &result.AIGatewayListResult); err != nil {
 		return AIGatewaysClientListBySubscriptionResponse{}, err
 	}
 	return result, nil
@@ -396,7 +396,7 @@ func (client *AIGatewaysClient) listBySubscriptionHandleResponse(resp *http.Resp
 //   - name - The name of the AI gateway
 //   - properties - The resource properties to be updated.
 //   - options - AIGatewaysClientPatchOptions contains the optional parameters for the AIGatewaysClient.Patch method.
-func (client *AIGatewaysClient) Patch(ctx context.Context, resourceGroupName string, name string, properties AiGatewayTagsUpdate, options *AIGatewaysClientPatchOptions) (AIGatewaysClientPatchResponse, error) {
+func (client *AIGatewaysClient) Patch(ctx context.Context, resourceGroupName string, name string, properties AIGatewayTagsUpdate, options *AIGatewaysClientPatchOptions) (AIGatewaysClientPatchResponse, error) {
 	var err error
 	const operationName = "AIGatewaysClient.Patch"
 	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
@@ -415,7 +415,7 @@ func (client *AIGatewaysClient) Patch(ctx context.Context, resourceGroupName str
 }
 
 // patchCreateRequest creates the Patch request.
-func (client *AIGatewaysClient) patchCreateRequest(ctx context.Context, resourceGroupName string, name string, properties AiGatewayTagsUpdate, _ *AIGatewaysClientPatchOptions) (*policy.Request, error) {
+func (client *AIGatewaysClient) patchCreateRequest(ctx context.Context, resourceGroupName string, name string, properties AIGatewayTagsUpdate, _ *AIGatewaysClientPatchOptions) (*policy.Request, error) {
 	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/aigateways/{name}"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")

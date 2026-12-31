@@ -2,5 +2,27 @@
   "apiVersions": {
     "Microsoft.Quota": "2026-09-01-preview"
   },
-  "emitterVersion": "0.18.0"
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Quota",
+      "apiVersion": "2026-09-01-preview",
+      "resourceTypes": [
+        "groupQuotas",
+        "groupQuotas/groupQuotaRequests",
+        "groupQuotas/resourceProviders",
+        "groupQuotas/resourceProviders/groupQuotaLimits",
+        "groupQuotas/resourceProviders/locationSettings",
+        "groupQuotas/resourceProviders/quotaAllocationRequests",
+        "groupQuotas/resourceProviders/quotaAllocations",
+        "groupQuotas/subscriptionRequests",
+        "groupQuotas/subscriptions",
+        "incomingQuotaTransfers",
+        "quotaRequests",
+        "quotaTransfers",
+        "quotas",
+        "usages"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
 }

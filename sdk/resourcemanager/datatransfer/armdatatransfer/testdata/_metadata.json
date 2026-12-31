@@ -5,12 +5,14 @@
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.AzureDataTransfer",
-      "apiVersion": "2026-02-06-preview",
+      "apiVersion": "2026-06-29-preview",
       "resourceTypes": [
         "connections",
         "connections/flows",
+        "messagingTransferFlows",
         "pipelines",
-        "pipelines/flowProfiles"
+        "pipelines/flowProfiles",
+        "storageTransferFlows"
       ]
     }
   ],

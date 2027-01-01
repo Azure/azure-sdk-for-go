@@ -7,6 +7,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+* The default HTTP client no longer forwards `Authorization` to a different origin on redirects.
 
 ### Other Changes
 

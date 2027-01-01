@@ -32,6 +32,54 @@ func NewClientFactory(subscriptionID string, credential azcore.TokenCredential, 
 	}, nil
 }
 
+// NewAioApplicationConfigurationClient creates a new instance of AioApplicationConfigurationClient.
+func (c *ClientFactory) NewAioApplicationConfigurationClient() *AioApplicationConfigurationClient {
+	return &AioApplicationConfigurationClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewAioApplicationConfigurationV1Client creates a new instance of AioApplicationConfigurationV1Client.
+func (c *ClientFactory) NewAioApplicationConfigurationV1Client() *AioApplicationConfigurationV1Client {
+	return &AioApplicationConfigurationV1Client{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewAioApplicationDefinitionClient creates a new instance of AioApplicationDefinitionClient.
+func (c *ClientFactory) NewAioApplicationDefinitionClient() *AioApplicationDefinitionClient {
+	return &AioApplicationDefinitionClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewAioApplicationProfileClient creates a new instance of AioApplicationProfileClient.
+func (c *ClientFactory) NewAioApplicationProfileClient() *AioApplicationProfileClient {
+	return &AioApplicationProfileClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewAioConnectorApplicationConfigurationClient creates a new instance of AioConnectorApplicationConfigurationClient.
+func (c *ClientFactory) NewAioConnectorApplicationConfigurationClient() *AioConnectorApplicationConfigurationClient {
+	return &AioConnectorApplicationConfigurationClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewAioConnectorConfigurationClient creates a new instance of AioConnectorConfigurationClient.
+func (c *ClientFactory) NewAioConnectorConfigurationClient() *AioConnectorConfigurationClient {
+	return &AioConnectorConfigurationClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewAkriConnectorClient creates a new instance of AkriConnectorClient.
 func (c *ClientFactory) NewAkriConnectorClient() *AkriConnectorClient {
 	return &AkriConnectorClient{
@@ -120,9 +168,41 @@ func (c *ClientFactory) NewDataflowProfileClient() *DataflowProfileClient {
 	}
 }
 
+// NewEdgeRegistryClient creates a new instance of EdgeRegistryClient.
+func (c *ClientFactory) NewEdgeRegistryClient() *EdgeRegistryClient {
+	return &EdgeRegistryClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
 // NewInstanceClient creates a new instance of InstanceClient.
 func (c *ClientFactory) NewInstanceClient() *InstanceClient {
 	return &InstanceClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewMCPAuthorizationPolicyClient creates a new instance of MCPAuthorizationPolicyClient.
+func (c *ClientFactory) NewMCPAuthorizationPolicyClient() *MCPAuthorizationPolicyClient {
+	return &MCPAuthorizationPolicyClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewMCPGatewayClient creates a new instance of MCPGatewayClient.
+func (c *ClientFactory) NewMCPGatewayClient() *MCPGatewayClient {
+	return &MCPGatewayClient{
+		subscriptionID: c.subscriptionID,
+		internal:       c.internal,
+	}
+}
+
+// NewMCPServerConnectionClient creates a new instance of MCPServerConnectionClient.
+func (c *ClientFactory) NewMCPServerConnectionClient() *MCPServerConnectionClient {
+	return &MCPServerConnectionClient{
 		subscriptionID: c.subscriptionID,
 		internal:       c.internal,
 	}

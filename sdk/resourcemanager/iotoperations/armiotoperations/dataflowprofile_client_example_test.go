@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/DataflowProfile_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/DataflowProfile_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -62,6 +62,15 @@ func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpd
 	// 				},
 	// 			},
 	// 			InstanceCount: to.Ptr[int32](14),
+	// 			Status: &armiotoperations.DataflowProfileStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("All dataflows deployed and running"),
+	// 					ReasonCode: to.Ptr("Deployed"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -83,7 +92,7 @@ func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DataflowProfile_CreateOrUpdate_Minimal.json
+// Generated from example definition: 2026-12-01-preview/DataflowProfile_CreateOrUpdate_Minimal.json
 func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpdateMinimal() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -117,6 +126,15 @@ func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpd
 	// 	DataflowProfileResource: armiotoperations.DataflowProfileResource{
 	// 		Properties: &armiotoperations.DataflowProfileProperties{
 	// 			InstanceCount: to.Ptr[int32](1),
+	// 			Status: &armiotoperations.DataflowProfileStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("All dataflows deployed and running"),
+	// 					ReasonCode: to.Ptr("Deployed"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -138,7 +156,7 @@ func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DataflowProfile_CreateOrUpdate_Multi.json
+// Generated from example definition: 2026-12-01-preview/DataflowProfile_CreateOrUpdate_Multi.json
 func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpdateMulti() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -172,6 +190,15 @@ func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpd
 	// 	DataflowProfileResource: armiotoperations.DataflowProfileResource{
 	// 		Properties: &armiotoperations.DataflowProfileProperties{
 	// 			InstanceCount: to.Ptr[int32](3),
+	// 			Status: &armiotoperations.DataflowProfileStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("All dataflows deployed and running"),
+	// 					ReasonCode: to.Ptr("Deployed"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -193,7 +220,7 @@ func ExampleDataflowProfileClient_BeginCreateOrUpdate_dataflowProfileCreateOrUpd
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DataflowProfile_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/DataflowProfile_Delete_MaximumSet_Gen.json
 func ExampleDataflowProfileClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -214,7 +241,7 @@ func ExampleDataflowProfileClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/DataflowProfile_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/DataflowProfile_Get_MaximumSet_Gen.json
 func ExampleDataflowProfileClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -244,6 +271,15 @@ func ExampleDataflowProfileClient_Get() {
 	// 				},
 	// 			},
 	// 			InstanceCount: to.Ptr[int32](14),
+	// 			Status: &armiotoperations.DataflowProfileStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("All dataflows deployed and running"),
+	// 					ReasonCode: to.Ptr("Deployed"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -265,7 +301,7 @@ func ExampleDataflowProfileClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/DataflowProfile_ListByResourceGroup_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/DataflowProfile_ListByResourceGroup_MaximumSet_Gen.json
 func ExampleDataflowProfileClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -301,6 +337,15 @@ func ExampleDataflowProfileClient_NewListByResourceGroupPager() {
 		// 						},
 		// 					},
 		// 					InstanceCount: to.Ptr[int32](14),
+		// 					Status: &armiotoperations.DataflowProfileStatus{
+		// 						HealthState: &armiotoperations.ResourceHealthStatus{
+		// 							Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+		// 							LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+		// 							LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+		// 							Message: to.Ptr("All dataflows deployed and running"),
+		// 							ReasonCode: to.Ptr("Deployed"),
+		// 						},
+		// 					},
 		// 					ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 		// 				},
 		// 				ExtendedLocation: &armiotoperations.ExtendedLocation{

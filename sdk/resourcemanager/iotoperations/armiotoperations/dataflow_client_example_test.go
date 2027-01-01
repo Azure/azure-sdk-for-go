@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/Dataflow_CreateOrUpdate_ComplexContextualization.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_CreateOrUpdate_ComplexContextualization.json
 func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateComplexContextualization() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -146,6 +146,15 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateComplexCont
 	// 					},
 	// 				},
 	// 			},
+	// 			Status: &armiotoperations.DataflowStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connection established to Kafka broker"),
+	// 					ReasonCode: to.Ptr("Connected"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -167,7 +176,7 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateComplexCont
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Dataflow_CreateOrUpdate_ComplexEventHub.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_CreateOrUpdate_ComplexEventHub.json
 func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateComplexEventHub() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -334,6 +343,15 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateComplexEven
 	// 					},
 	// 				},
 	// 			},
+	// 			Status: &armiotoperations.DataflowStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connection established to Kafka broker"),
+	// 					ReasonCode: to.Ptr("Connected"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -355,7 +373,7 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateComplexEven
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Dataflow_CreateOrUpdate_FilterToTopic.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_CreateOrUpdate_FilterToTopic.json
 func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateFilterToTopic() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -481,6 +499,15 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateFilterToTop
 	// 					},
 	// 				},
 	// 			},
+	// 			Status: &armiotoperations.DataflowStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connection established to Kafka broker"),
+	// 					ReasonCode: to.Ptr("Connected"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -502,7 +529,7 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateFilterToTop
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Dataflow_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -569,6 +596,22 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdate() {
 					DestinationSettings: &armiotoperations.DataflowDestinationOperationSettings{
 						EndpointRef:     to.Ptr("kybkchnzimerguekuvqlqiqdvvrt"),
 						DataDestination: to.Ptr("cbrh"),
+						Headers: []armiotoperations.DataflowDestinationHeaderActionClassification{
+							&armiotoperations.DataflowDestinationAddIfNotPresentHeaderAction{
+								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeAddIfNotPresent),
+								Key:        to.Ptr("x-trace-id"),
+								Value:      to.Ptr("trace-12345"),
+							},
+							&armiotoperations.DataflowDestinationRemoveHeaderAction{
+								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeRemove),
+								Key:        to.Ptr("x-internal-header"),
+							},
+							&armiotoperations.DataflowDestinationAddOrReplaceHeaderAction{
+								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeAddOrReplace),
+								Key:        to.Ptr("x-source-system"),
+								Value:      to.Ptr("iot-operations"),
+							},
+						},
 					},
 				},
 			},
@@ -645,7 +688,32 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdate() {
 	// 					DestinationSettings: &armiotoperations.DataflowDestinationOperationSettings{
 	// 						EndpointRef: to.Ptr("kybkchnzimerguekuvqlqiqdvvrt"),
 	// 						DataDestination: to.Ptr("cbrh"),
+	// 						Headers: []armiotoperations.DataflowDestinationHeaderActionClassification{
+	// 							&armiotoperations.DataflowDestinationAddIfNotPresentHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeAddIfNotPresent),
+	// 								Key: to.Ptr("x-trace-id"),
+	// 								Value: to.Ptr("trace-12345"),
+	// 							},
+	// 							&armiotoperations.DataflowDestinationRemoveHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeRemove),
+	// 								Key: to.Ptr("x-internal-header"),
+	// 							},
+	// 							&armiotoperations.DataflowDestinationAddOrReplaceHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeAddOrReplace),
+	// 								Key: to.Ptr("x-source-system"),
+	// 								Value: to.Ptr("iot-operations"),
+	// 							},
+	// 						},
 	// 					},
+	// 				},
+	// 			},
+	// 			Status: &armiotoperations.DataflowStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connection established to Kafka broker"),
+	// 					ReasonCode: to.Ptr("Connected"),
 	// 				},
 	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
@@ -669,7 +737,7 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Dataflow_CreateOrUpdate_SimpleEventGrid.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_CreateOrUpdate_SimpleEventGrid.json
 func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateSimpleEventGrid() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -743,6 +811,15 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateSimpleEvent
 	// 					},
 	// 				},
 	// 			},
+	// 			Status: &armiotoperations.DataflowStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connection established to Kafka broker"),
+	// 					ReasonCode: to.Ptr("Connected"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -764,7 +841,7 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateSimpleEvent
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Dataflow_CreateOrUpdate_SimpleFabric.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_CreateOrUpdate_SimpleFabric.json
 func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateSimpleFabric() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -852,6 +929,15 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateSimpleFabri
 	// 					},
 	// 				},
 	// 			},
+	// 			Status: &armiotoperations.DataflowStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connection established to Kafka broker"),
+	// 					ReasonCode: to.Ptr("Connected"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -873,7 +959,7 @@ func ExampleDataflowClient_BeginCreateOrUpdate_dataflowCreateOrUpdateSimpleFabri
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Dataflow_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_Delete_MaximumSet_Gen.json
 func ExampleDataflowClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -894,7 +980,7 @@ func ExampleDataflowClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/Dataflow_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_Get_MaximumSet_Gen.json
 func ExampleDataflowClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -968,7 +1054,32 @@ func ExampleDataflowClient_Get() {
 	// 					DestinationSettings: &armiotoperations.DataflowDestinationOperationSettings{
 	// 						EndpointRef: to.Ptr("kybkchnzimerguekuvqlqiqdvvrt"),
 	// 						DataDestination: to.Ptr("cbrh"),
+	// 						Headers: []armiotoperations.DataflowDestinationHeaderActionClassification{
+	// 							&armiotoperations.DataflowDestinationAddIfNotPresentHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeAddIfNotPresent),
+	// 								Key: to.Ptr("x-trace-id"),
+	// 								Value: to.Ptr("trace-12345"),
+	// 							},
+	// 							&armiotoperations.DataflowDestinationRemoveHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeRemove),
+	// 								Key: to.Ptr("x-internal-header"),
+	// 							},
+	// 							&armiotoperations.DataflowDestinationAddOrReplaceHeaderAction{
+	// 								ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeAddOrReplace),
+	// 								Key: to.Ptr("x-source-system"),
+	// 								Value: to.Ptr("iot-operations"),
+	// 							},
+	// 						},
 	// 					},
+	// 				},
+	// 			},
+	// 			Status: &armiotoperations.DataflowStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connection established to Kafka broker"),
+	// 					ReasonCode: to.Ptr("Connected"),
 	// 				},
 	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
@@ -992,7 +1103,7 @@ func ExampleDataflowClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Dataflow_ListByProfileResource_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Dataflow_ListByProfileResource_MaximumSet_Gen.json
 func ExampleDataflowClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1072,7 +1183,32 @@ func ExampleDataflowClient_NewListByResourceGroupPager() {
 		// 							DestinationSettings: &armiotoperations.DataflowDestinationOperationSettings{
 		// 								EndpointRef: to.Ptr("kybkchnzimerguekuvqlqiqdvvrt"),
 		// 								DataDestination: to.Ptr("cbrh"),
+		// 								Headers: []armiotoperations.DataflowDestinationHeaderActionClassification{
+		// 									&armiotoperations.DataflowDestinationAddIfNotPresentHeaderAction{
+		// 										ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeAddIfNotPresent),
+		// 										Key: to.Ptr("x-trace-id"),
+		// 										Value: to.Ptr("trace-12345"),
+		// 									},
+		// 									&armiotoperations.DataflowDestinationRemoveHeaderAction{
+		// 										ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeRemove),
+		// 										Key: to.Ptr("x-internal-header"),
+		// 									},
+		// 									&armiotoperations.DataflowDestinationAddOrReplaceHeaderAction{
+		// 										ActionType: to.Ptr(armiotoperations.DataflowHeaderActionTypeAddOrReplace),
+		// 										Key: to.Ptr("x-source-system"),
+		// 										Value: to.Ptr("iot-operations"),
+		// 									},
+		// 								},
 		// 							},
+		// 						},
+		// 					},
+		// 					Status: &armiotoperations.DataflowStatus{
+		// 						HealthState: &armiotoperations.ResourceHealthStatus{
+		// 							Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+		// 							LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+		// 							LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+		// 							Message: to.Ptr("Connection established to Kafka broker"),
+		// 							ReasonCode: to.Ptr("Connected"),
 		// 						},
 		// 					},
 		// 					ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/Instance_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Instance_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleInstanceClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -29,6 +29,20 @@ func ExampleInstanceClient_BeginCreateOrUpdate() {
 				ResourceID: to.Ptr("/subscriptions/0000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup123/providers/Microsoft.DeviceRegistry/schemaRegistries/resource-name123"),
 			},
 			Description: to.Ptr("kpqtgocs"),
+			DefaultSecretProviderClassRef: &armiotoperations.SecretProviderClassRef{
+				ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses/aio-default-spc"),
+			},
+			AdrNamespaceRef: &armiotoperations.AzureDeviceRegistryNamespaceRef{
+				ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.DeviceRegistry/namespaces/aio-namespace"),
+			},
+			Features: map[string]*armiotoperations.InstanceFeature{
+				"preview-feature-x": {
+					Mode: to.Ptr(armiotoperations.InstanceFeatureModePreview),
+					Settings: map[string]*armiotoperations.OperationalMode{
+						"setting-a": to.Ptr(armiotoperations.OperationalModeEnabled),
+					},
+				},
+			},
 		},
 		SKU: &armiotoperations.InstanceSKU{
 			Name: to.Ptr(armiotoperations.InstanceSKUNameStandard),
@@ -63,6 +77,20 @@ func ExampleInstanceClient_BeginCreateOrUpdate() {
 	// 			Description: to.Ptr("kpqtgocs"),
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 			Version: to.Ptr("1.2.0"),
+	// 			DefaultSecretProviderClassRef: &armiotoperations.SecretProviderClassRef{
+	// 				ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses/aio-default-spc"),
+	// 			},
+	// 			AdrNamespaceRef: &armiotoperations.AzureDeviceRegistryNamespaceRef{
+	// 				ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.DeviceRegistry/namespaces/aio-namespace"),
+	// 			},
+	// 			Features: map[string]*armiotoperations.InstanceFeature{
+	// 				"preview-feature-x": &armiotoperations.InstanceFeature{
+	// 					Mode: to.Ptr(armiotoperations.InstanceFeatureModePreview),
+	// 					Settings: map[string]*armiotoperations.OperationalMode{
+	// 						"setting-a": to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 					},
+	// 				},
+	// 			},
 	// 		},
 	// 		SKU: &armiotoperations.InstanceSKU{
 	// 			Name: to.Ptr(armiotoperations.InstanceSKUNameStandard),
@@ -96,7 +124,7 @@ func ExampleInstanceClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Instance_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Instance_Delete_MaximumSet_Gen.json
 func ExampleInstanceClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -117,7 +145,7 @@ func ExampleInstanceClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/Instance_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Instance_Get_MaximumSet_Gen.json
 func ExampleInstanceClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -156,6 +184,18 @@ func ExampleInstanceClient_Get() {
 	// 						"preview": to.Ptr(armiotoperations.OperationalModeEnabled),
 	// 					},
 	// 				},
+	// 				"preview-feature-x": &armiotoperations.InstanceFeature{
+	// 					Mode: to.Ptr(armiotoperations.InstanceFeatureModePreview),
+	// 					Settings: map[string]*armiotoperations.OperationalMode{
+	// 						"setting-a": to.Ptr(armiotoperations.OperationalModeEnabled),
+	// 					},
+	// 				},
+	// 			},
+	// 			DefaultSecretProviderClassRef: &armiotoperations.SecretProviderClassRef{
+	// 				ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses/aio-default-spc"),
+	// 			},
+	// 			AdrNamespaceRef: &armiotoperations.AzureDeviceRegistryNamespaceRef{
+	// 				ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.DeviceRegistry/namespaces/aio-namespace"),
 	// 			},
 	// 		},
 	// 		SKU: &armiotoperations.InstanceSKU{
@@ -190,7 +230,7 @@ func ExampleInstanceClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/Instance_ListByResourceGroup_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Instance_ListByResourceGroup_MaximumSet_Gen.json
 func ExampleInstanceClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -223,6 +263,20 @@ func ExampleInstanceClient_NewListByResourceGroupPager() {
 		// 						ResourceID: to.Ptr("/subscriptions/0000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup123/providers/Microsoft.DeviceRegistry/schemaRegistries/resource-name123"),
 		// 					},
 		// 					Description: to.Ptr("A description"),
+		// 					DefaultSecretProviderClassRef: &armiotoperations.SecretProviderClassRef{
+		// 						ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses/aio-default-spc"),
+		// 					},
+		// 					AdrNamespaceRef: &armiotoperations.AzureDeviceRegistryNamespaceRef{
+		// 						ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.DeviceRegistry/namespaces/aio-namespace"),
+		// 					},
+		// 					Features: map[string]*armiotoperations.InstanceFeature{
+		// 						"preview-feature-x": &armiotoperations.InstanceFeature{
+		// 							Mode: to.Ptr(armiotoperations.InstanceFeatureModePreview),
+		// 							Settings: map[string]*armiotoperations.OperationalMode{
+		// 								"setting-a": to.Ptr(armiotoperations.OperationalModeEnabled),
+		// 							},
+		// 						},
+		// 					},
 		// 				},
 		// 				SKU: &armiotoperations.InstanceSKU{
 		// 					Name: to.Ptr(armiotoperations.InstanceSKUNameStandard),
@@ -260,7 +314,7 @@ func ExampleInstanceClient_NewListByResourceGroupPager() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/Instance_ListBySubscription_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Instance_ListBySubscription_MaximumSet_Gen.json
 func ExampleInstanceClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -293,6 +347,20 @@ func ExampleInstanceClient_NewListBySubscriptionPager() {
 		// 						ResourceID: to.Ptr("/subscriptions/0000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup123/providers/Microsoft.DeviceRegistry/schemaRegistries/resource-name123"),
 		// 					},
 		// 					Description: to.Ptr("empgqmbhvklcqlyahmdsjemlep"),
+		// 					DefaultSecretProviderClassRef: &armiotoperations.SecretProviderClassRef{
+		// 						ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.SecretSyncController/azureKeyVaultSecretProviderClasses/aio-default-spc"),
+		// 					},
+		// 					AdrNamespaceRef: &armiotoperations.AzureDeviceRegistryNamespaceRef{
+		// 						ResourceID: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.DeviceRegistry/namespaces/aio-namespace"),
+		// 					},
+		// 					Features: map[string]*armiotoperations.InstanceFeature{
+		// 						"preview-feature-x": &armiotoperations.InstanceFeature{
+		// 							Mode: to.Ptr(armiotoperations.InstanceFeatureModePreview),
+		// 							Settings: map[string]*armiotoperations.OperationalMode{
+		// 								"setting-a": to.Ptr(armiotoperations.OperationalModeEnabled),
+		// 							},
+		// 						},
+		// 					},
 		// 				},
 		// 				SKU: &armiotoperations.InstanceSKU{
 		// 					Name: to.Ptr(armiotoperations.InstanceSKUNameStandard),
@@ -330,7 +398,7 @@ func ExampleInstanceClient_NewListBySubscriptionPager() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/Instance_Update_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/Instance_Update_MaximumSet_Gen.json
 func ExampleInstanceClient_Update() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

@@ -4,6 +4,160 @@
 
 package armiotoperations
 
+// AioApplicationConfigurationClientBeginCreateOrUpdateOptions contains the optional parameters for the AioApplicationConfigurationClient.BeginCreateOrUpdate
+// method.
+type AioApplicationConfigurationClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioApplicationConfigurationClientBeginDeleteOptions contains the optional parameters for the AioApplicationConfigurationClient.BeginDelete
+// method.
+type AioApplicationConfigurationClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioApplicationConfigurationClientGetOptions contains the optional parameters for the AioApplicationConfigurationClient.Get
+// method.
+type AioApplicationConfigurationClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioApplicationConfigurationClientListByAioApplicationDefinitionResourceOptions contains the optional parameters for the
+// AioApplicationConfigurationClient.NewListByAioApplicationDefinitionResourcePager method.
+type AioApplicationConfigurationClientListByAioApplicationDefinitionResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioApplicationConfigurationV1ClientBeginCreateOrUpdateOptions contains the optional parameters for the AioApplicationConfigurationV1Client.BeginCreateOrUpdate
+// method.
+type AioApplicationConfigurationV1ClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioApplicationConfigurationV1ClientBeginDeleteOptions contains the optional parameters for the AioApplicationConfigurationV1Client.BeginDelete
+// method.
+type AioApplicationConfigurationV1ClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioApplicationConfigurationV1ClientGetOptions contains the optional parameters for the AioApplicationConfigurationV1Client.Get
+// method.
+type AioApplicationConfigurationV1ClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioApplicationConfigurationV1ClientListByAioApplicationProfileResourceOptions contains the optional parameters for the
+// AioApplicationConfigurationV1Client.NewListByAioApplicationProfileResourcePager method.
+type AioApplicationConfigurationV1ClientListByAioApplicationProfileResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioApplicationDefinitionClientBeginCreateOrUpdateOptions contains the optional parameters for the AioApplicationDefinitionClient.BeginCreateOrUpdate
+// method.
+type AioApplicationDefinitionClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioApplicationDefinitionClientBeginDeleteOptions contains the optional parameters for the AioApplicationDefinitionClient.BeginDelete
+// method.
+type AioApplicationDefinitionClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioApplicationDefinitionClientGetOptions contains the optional parameters for the AioApplicationDefinitionClient.Get method.
+type AioApplicationDefinitionClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioApplicationDefinitionClientListByInstanceResourceOptions contains the optional parameters for the AioApplicationDefinitionClient.NewListByInstanceResourcePager
+// method.
+type AioApplicationDefinitionClientListByInstanceResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioApplicationProfileClientBeginCreateOrUpdateOptions contains the optional parameters for the AioApplicationProfileClient.BeginCreateOrUpdate
+// method.
+type AioApplicationProfileClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioApplicationProfileClientBeginDeleteOptions contains the optional parameters for the AioApplicationProfileClient.BeginDelete
+// method.
+type AioApplicationProfileClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioApplicationProfileClientGetOptions contains the optional parameters for the AioApplicationProfileClient.Get method.
+type AioApplicationProfileClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioApplicationProfileClientListByInstanceResourceOptions contains the optional parameters for the AioApplicationProfileClient.NewListByInstanceResourcePager
+// method.
+type AioApplicationProfileClientListByInstanceResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioConnectorApplicationConfigurationClientBeginCreateOrUpdateOptions contains the optional parameters for the AioConnectorApplicationConfigurationClient.BeginCreateOrUpdate
+// method.
+type AioConnectorApplicationConfigurationClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioConnectorApplicationConfigurationClientBeginDeleteOptions contains the optional parameters for the AioConnectorApplicationConfigurationClient.BeginDelete
+// method.
+type AioConnectorApplicationConfigurationClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioConnectorApplicationConfigurationClientGetOptions contains the optional parameters for the AioConnectorApplicationConfigurationClient.Get
+// method.
+type AioConnectorApplicationConfigurationClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioConnectorApplicationConfigurationClientListByAioApplicationProfileResourceOptions contains the optional parameters for
+// the AioConnectorApplicationConfigurationClient.NewListByAioApplicationProfileResourcePager method.
+type AioConnectorApplicationConfigurationClientListByAioApplicationProfileResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioConnectorConfigurationClientBeginCreateOrUpdateOptions contains the optional parameters for the AioConnectorConfigurationClient.BeginCreateOrUpdate
+// method.
+type AioConnectorConfigurationClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioConnectorConfigurationClientBeginDeleteOptions contains the optional parameters for the AioConnectorConfigurationClient.BeginDelete
+// method.
+type AioConnectorConfigurationClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// AioConnectorConfigurationClientGetOptions contains the optional parameters for the AioConnectorConfigurationClient.Get
+// method.
+type AioConnectorConfigurationClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// AioConnectorConfigurationClientListByAioApplicationDefinitionResourceOptions contains the optional parameters for the AioConnectorConfigurationClient.NewListByAioApplicationDefinitionResourcePager
+// method.
+type AioConnectorConfigurationClientListByAioApplicationDefinitionResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
 // AkriConnectorClientBeginCreateOrUpdateOptions contains the optional parameters for the AkriConnectorClient.BeginCreateOrUpdate
 // method.
 type AkriConnectorClientBeginCreateOrUpdateOptions struct {
@@ -269,6 +423,30 @@ type DataflowProfileClientListByResourceGroupOptions struct {
 	// placeholder for future optional parameters
 }
 
+// EdgeRegistryClientBeginCreateOrUpdateOptions contains the optional parameters for the EdgeRegistryClient.BeginCreateOrUpdate
+// method.
+type EdgeRegistryClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// EdgeRegistryClientBeginDeleteOptions contains the optional parameters for the EdgeRegistryClient.BeginDelete method.
+type EdgeRegistryClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// EdgeRegistryClientGetOptions contains the optional parameters for the EdgeRegistryClient.Get method.
+type EdgeRegistryClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// EdgeRegistryClientListByInstanceResourceOptions contains the optional parameters for the EdgeRegistryClient.NewListByInstanceResourcePager
+// method.
+type EdgeRegistryClientListByInstanceResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
 // InstanceClientBeginCreateOrUpdateOptions contains the optional parameters for the InstanceClient.BeginCreateOrUpdate method.
 type InstanceClientBeginCreateOrUpdateOptions struct {
 	// Resumes the long-running operation from the provided token.
@@ -300,6 +478,80 @@ type InstanceClientListBySubscriptionOptions struct {
 
 // InstanceClientUpdateOptions contains the optional parameters for the InstanceClient.Update method.
 type InstanceClientUpdateOptions struct {
+	// placeholder for future optional parameters
+}
+
+// MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPAuthorizationPolicyClient.BeginCreateOrUpdate
+// method.
+type MCPAuthorizationPolicyClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// MCPAuthorizationPolicyClientBeginDeleteOptions contains the optional parameters for the MCPAuthorizationPolicyClient.BeginDelete
+// method.
+type MCPAuthorizationPolicyClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// MCPAuthorizationPolicyClientGetOptions contains the optional parameters for the MCPAuthorizationPolicyClient.Get method.
+type MCPAuthorizationPolicyClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// MCPAuthorizationPolicyClientListByInstanceResourceOptions contains the optional parameters for the MCPAuthorizationPolicyClient.NewListByInstanceResourcePager
+// method.
+type MCPAuthorizationPolicyClientListByInstanceResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// MCPGatewayClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPGatewayClient.BeginCreateOrUpdate
+// method.
+type MCPGatewayClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// MCPGatewayClientBeginDeleteOptions contains the optional parameters for the MCPGatewayClient.BeginDelete method.
+type MCPGatewayClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// MCPGatewayClientGetOptions contains the optional parameters for the MCPGatewayClient.Get method.
+type MCPGatewayClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// MCPGatewayClientListByInstanceResourceOptions contains the optional parameters for the MCPGatewayClient.NewListByInstanceResourcePager
+// method.
+type MCPGatewayClientListByInstanceResourceOptions struct {
+	// placeholder for future optional parameters
+}
+
+// MCPServerConnectionClientBeginCreateOrUpdateOptions contains the optional parameters for the MCPServerConnectionClient.BeginCreateOrUpdate
+// method.
+type MCPServerConnectionClientBeginCreateOrUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// MCPServerConnectionClientBeginDeleteOptions contains the optional parameters for the MCPServerConnectionClient.BeginDelete
+// method.
+type MCPServerConnectionClientBeginDeleteOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
+// MCPServerConnectionClientGetOptions contains the optional parameters for the MCPServerConnectionClient.Get method.
+type MCPServerConnectionClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// MCPServerConnectionClientListByInstanceResourceOptions contains the optional parameters for the MCPServerConnectionClient.NewListByInstanceResourcePager
+// method.
+type MCPServerConnectionClientListByInstanceResourceOptions struct {
 	// placeholder for future optional parameters
 }
 

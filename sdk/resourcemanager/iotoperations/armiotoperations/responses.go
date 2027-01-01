@@ -4,6 +4,147 @@
 
 package armiotoperations
 
+// AioApplicationConfigurationClientCreateOrUpdateResponse contains the response from method AioApplicationConfigurationClient.BeginCreateOrUpdate.
+type AioApplicationConfigurationClientCreateOrUpdateResponse struct {
+	// AioApplicationConfiguration resource.
+	AioApplicationConfigurationResource
+}
+
+// AioApplicationConfigurationClientDeleteResponse contains the response from method AioApplicationConfigurationClient.BeginDelete.
+type AioApplicationConfigurationClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// AioApplicationConfigurationClientGetResponse contains the response from method AioApplicationConfigurationClient.Get.
+type AioApplicationConfigurationClientGetResponse struct {
+	// AioApplicationConfiguration resource.
+	AioApplicationConfigurationResource
+}
+
+// AioApplicationConfigurationClientListByAioApplicationDefinitionResourceResponse contains the response from method AioApplicationConfigurationClient.NewListByAioApplicationDefinitionResourcePager.
+type AioApplicationConfigurationClientListByAioApplicationDefinitionResourceResponse struct {
+	// The response of a AioApplicationConfigurationResource list operation.
+	AioApplicationConfigurationResourceListResult
+}
+
+// AioApplicationConfigurationV1ClientCreateOrUpdateResponse contains the response from method AioApplicationConfigurationV1Client.BeginCreateOrUpdate.
+type AioApplicationConfigurationV1ClientCreateOrUpdateResponse struct {
+	// AioApplicationConfiguration resource.
+	AioApplicationConfigurationV1Resource
+}
+
+// AioApplicationConfigurationV1ClientDeleteResponse contains the response from method AioApplicationConfigurationV1Client.BeginDelete.
+type AioApplicationConfigurationV1ClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// AioApplicationConfigurationV1ClientGetResponse contains the response from method AioApplicationConfigurationV1Client.Get.
+type AioApplicationConfigurationV1ClientGetResponse struct {
+	// AioApplicationConfiguration resource.
+	AioApplicationConfigurationV1Resource
+}
+
+// AioApplicationConfigurationV1ClientListByAioApplicationProfileResourceResponse contains the response from method AioApplicationConfigurationV1Client.NewListByAioApplicationProfileResourcePager.
+type AioApplicationConfigurationV1ClientListByAioApplicationProfileResourceResponse struct {
+	// The response of a AioApplicationConfigurationV1Resource list operation.
+	AioApplicationConfigurationV1ResourceListResult
+}
+
+// AioApplicationDefinitionClientCreateOrUpdateResponse contains the response from method AioApplicationDefinitionClient.BeginCreateOrUpdate.
+type AioApplicationDefinitionClientCreateOrUpdateResponse struct {
+	// AioApplicationDefinition resource.
+	AioApplicationDefinitionResource
+}
+
+// AioApplicationDefinitionClientDeleteResponse contains the response from method AioApplicationDefinitionClient.BeginDelete.
+type AioApplicationDefinitionClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// AioApplicationDefinitionClientGetResponse contains the response from method AioApplicationDefinitionClient.Get.
+type AioApplicationDefinitionClientGetResponse struct {
+	// AioApplicationDefinition resource.
+	AioApplicationDefinitionResource
+}
+
+// AioApplicationDefinitionClientListByInstanceResourceResponse contains the response from method AioApplicationDefinitionClient.NewListByInstanceResourcePager.
+type AioApplicationDefinitionClientListByInstanceResourceResponse struct {
+	// The response of a AioApplicationDefinitionResource list operation.
+	AioApplicationDefinitionResourceListResult
+}
+
+// AioApplicationProfileClientCreateOrUpdateResponse contains the response from method AioApplicationProfileClient.BeginCreateOrUpdate.
+type AioApplicationProfileClientCreateOrUpdateResponse struct {
+	// AioApplicationProfile resource.
+	AioApplicationProfileResource
+}
+
+// AioApplicationProfileClientDeleteResponse contains the response from method AioApplicationProfileClient.BeginDelete.
+type AioApplicationProfileClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// AioApplicationProfileClientGetResponse contains the response from method AioApplicationProfileClient.Get.
+type AioApplicationProfileClientGetResponse struct {
+	// AioApplicationProfile resource.
+	AioApplicationProfileResource
+}
+
+// AioApplicationProfileClientListByInstanceResourceResponse contains the response from method AioApplicationProfileClient.NewListByInstanceResourcePager.
+type AioApplicationProfileClientListByInstanceResourceResponse struct {
+	// The response of a AioApplicationProfileResource list operation.
+	AioApplicationProfileResourceListResult
+}
+
+// AioConnectorApplicationConfigurationClientCreateOrUpdateResponse contains the response from method AioConnectorApplicationConfigurationClient.BeginCreateOrUpdate.
+type AioConnectorApplicationConfigurationClientCreateOrUpdateResponse struct {
+	// AioConnectorApplicationConfiguration resource.
+	AioConnectorApplicationConfigurationResource
+}
+
+// AioConnectorApplicationConfigurationClientDeleteResponse contains the response from method AioConnectorApplicationConfigurationClient.BeginDelete.
+type AioConnectorApplicationConfigurationClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// AioConnectorApplicationConfigurationClientGetResponse contains the response from method AioConnectorApplicationConfigurationClient.Get.
+type AioConnectorApplicationConfigurationClientGetResponse struct {
+	// AioConnectorApplicationConfiguration resource.
+	AioConnectorApplicationConfigurationResource
+}
+
+// AioConnectorApplicationConfigurationClientListByAioApplicationProfileResourceResponse contains the response from method
+// AioConnectorApplicationConfigurationClient.NewListByAioApplicationProfileResourcePager.
+type AioConnectorApplicationConfigurationClientListByAioApplicationProfileResourceResponse struct {
+	// The response of a AioConnectorApplicationConfigurationResource list operation.
+	AioConnectorApplicationConfigurationResourceListResult
+}
+
+// AioConnectorConfigurationClientCreateOrUpdateResponse contains the response from method AioConnectorConfigurationClient.BeginCreateOrUpdate.
+type AioConnectorConfigurationClientCreateOrUpdateResponse struct {
+	// AioConnectorConfiguration resource. The parent AioApplicationDefinition must
+	// have applicationType set to connector.
+	AioConnectorConfigurationResource
+}
+
+// AioConnectorConfigurationClientDeleteResponse contains the response from method AioConnectorConfigurationClient.BeginDelete.
+type AioConnectorConfigurationClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// AioConnectorConfigurationClientGetResponse contains the response from method AioConnectorConfigurationClient.Get.
+type AioConnectorConfigurationClientGetResponse struct {
+	// AioConnectorConfiguration resource. The parent AioApplicationDefinition must
+	// have applicationType set to connector.
+	AioConnectorConfigurationResource
+}
+
+// AioConnectorConfigurationClientListByAioApplicationDefinitionResourceResponse contains the response from method AioConnectorConfigurationClient.NewListByAioApplicationDefinitionResourcePager.
+type AioConnectorConfigurationClientListByAioApplicationDefinitionResourceResponse struct {
+	// The response of a AioConnectorConfigurationResource list operation.
+	AioConnectorConfigurationResourceListResult
+}
+
 // AkriConnectorClientCreateOrUpdateResponse contains the response from method AkriConnectorClient.BeginCreateOrUpdate.
 type AkriConnectorClientCreateOrUpdateResponse struct {
 	// AkriConnector resource.
@@ -257,6 +398,29 @@ type DataflowProfileClientListByResourceGroupResponse struct {
 	DataflowProfileResourceListResult
 }
 
+// EdgeRegistryClientCreateOrUpdateResponse contains the response from method EdgeRegistryClient.BeginCreateOrUpdate.
+type EdgeRegistryClientCreateOrUpdateResponse struct {
+	// An Edge Registry service resource.
+	EdgeRegistryResource
+}
+
+// EdgeRegistryClientDeleteResponse contains the response from method EdgeRegistryClient.BeginDelete.
+type EdgeRegistryClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// EdgeRegistryClientGetResponse contains the response from method EdgeRegistryClient.Get.
+type EdgeRegistryClientGetResponse struct {
+	// An Edge Registry service resource.
+	EdgeRegistryResource
+}
+
+// EdgeRegistryClientListByInstanceResourceResponse contains the response from method EdgeRegistryClient.NewListByInstanceResourcePager.
+type EdgeRegistryClientListByInstanceResourceResponse struct {
+	// The response of a EdgeRegistryResource list operation.
+	EdgeRegistryResourceListResult
+}
+
 // InstanceClientCreateOrUpdateResponse contains the response from method InstanceClient.BeginCreateOrUpdate.
 type InstanceClientCreateOrUpdateResponse struct {
 	// A Instance resource is a logical container for a set of child resources.
@@ -290,6 +454,79 @@ type InstanceClientListBySubscriptionResponse struct {
 type InstanceClientUpdateResponse struct {
 	// A Instance resource is a logical container for a set of child resources.
 	InstanceResource
+}
+
+// MCPAuthorizationPolicyClientCreateOrUpdateResponse contains the response from method MCPAuthorizationPolicyClient.BeginCreateOrUpdate.
+type MCPAuthorizationPolicyClientCreateOrUpdateResponse struct {
+	// An MCP authorization policy resource.
+	MCPAuthorizationPolicyResource
+}
+
+// MCPAuthorizationPolicyClientDeleteResponse contains the response from method MCPAuthorizationPolicyClient.BeginDelete.
+type MCPAuthorizationPolicyClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// MCPAuthorizationPolicyClientGetResponse contains the response from method MCPAuthorizationPolicyClient.Get.
+type MCPAuthorizationPolicyClientGetResponse struct {
+	// An MCP authorization policy resource.
+	MCPAuthorizationPolicyResource
+}
+
+// MCPAuthorizationPolicyClientListByInstanceResourceResponse contains the response from method MCPAuthorizationPolicyClient.NewListByInstanceResourcePager.
+type MCPAuthorizationPolicyClientListByInstanceResourceResponse struct {
+	// The response of a McpAuthorizationPolicyResource list operation.
+	MCPAuthorizationPolicyResourceListResult
+}
+
+// MCPGatewayClientCreateOrUpdateResponse contains the response from method MCPGatewayClient.BeginCreateOrUpdate.
+type MCPGatewayClientCreateOrUpdateResponse struct {
+	// The configuration of the instance's client-facing MCP gateway.
+	// An instance supports one gateway, enforced by edge admission validation.
+	// Creating a second gateway is rejected with a validation error; PUT to the existing name updates it.
+	MCPGatewayResource
+}
+
+// MCPGatewayClientDeleteResponse contains the response from method MCPGatewayClient.BeginDelete.
+type MCPGatewayClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// MCPGatewayClientGetResponse contains the response from method MCPGatewayClient.Get.
+type MCPGatewayClientGetResponse struct {
+	// The configuration of the instance's client-facing MCP gateway.
+	// An instance supports one gateway, enforced by edge admission validation.
+	// Creating a second gateway is rejected with a validation error; PUT to the existing name updates it.
+	MCPGatewayResource
+}
+
+// MCPGatewayClientListByInstanceResourceResponse contains the response from method MCPGatewayClient.NewListByInstanceResourcePager.
+type MCPGatewayClientListByInstanceResourceResponse struct {
+	// The response of a McpGatewayResource list operation.
+	MCPGatewayResourceListResult
+}
+
+// MCPServerConnectionClientCreateOrUpdateResponse contains the response from method MCPServerConnectionClient.BeginCreateOrUpdate.
+type MCPServerConnectionClientCreateOrUpdateResponse struct {
+	// An MCP server connection resource.
+	MCPServerConnectionResource
+}
+
+// MCPServerConnectionClientDeleteResponse contains the response from method MCPServerConnectionClient.BeginDelete.
+type MCPServerConnectionClientDeleteResponse struct {
+	// placeholder for future response values
+}
+
+// MCPServerConnectionClientGetResponse contains the response from method MCPServerConnectionClient.Get.
+type MCPServerConnectionClientGetResponse struct {
+	// An MCP server connection resource.
+	MCPServerConnectionResource
+}
+
+// MCPServerConnectionClientListByInstanceResourceResponse contains the response from method MCPServerConnectionClient.NewListByInstanceResourcePager.
+type MCPServerConnectionClientListByInstanceResourceResponse struct {
+	// The response of a McpServerConnectionResource list operation.
+	MCPServerConnectionResourceListResult
 }
 
 // OperationsClientListResponse contains the response from method OperationsClient.NewListPager.

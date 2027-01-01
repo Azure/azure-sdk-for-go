@@ -15,6 +15,24 @@ import (
 
 // ServerFactory is a fake server for instances of the armiotoperations.ClientFactory type.
 type ServerFactory struct {
+	// AioApplicationConfigurationServer contains the fakes for client AioApplicationConfigurationClient
+	AioApplicationConfigurationServer AioApplicationConfigurationServer
+
+	// AioApplicationConfigurationV1Server contains the fakes for client AioApplicationConfigurationV1Client
+	AioApplicationConfigurationV1Server AioApplicationConfigurationV1Server
+
+	// AioApplicationDefinitionServer contains the fakes for client AioApplicationDefinitionClient
+	AioApplicationDefinitionServer AioApplicationDefinitionServer
+
+	// AioApplicationProfileServer contains the fakes for client AioApplicationProfileClient
+	AioApplicationProfileServer AioApplicationProfileServer
+
+	// AioConnectorApplicationConfigurationServer contains the fakes for client AioConnectorApplicationConfigurationClient
+	AioConnectorApplicationConfigurationServer AioConnectorApplicationConfigurationServer
+
+	// AioConnectorConfigurationServer contains the fakes for client AioConnectorConfigurationClient
+	AioConnectorConfigurationServer AioConnectorConfigurationServer
+
 	// AkriConnectorServer contains the fakes for client AkriConnectorClient
 	AkriConnectorServer AkriConnectorServer
 
@@ -48,8 +66,20 @@ type ServerFactory struct {
 	// DataflowProfileServer contains the fakes for client DataflowProfileClient
 	DataflowProfileServer DataflowProfileServer
 
+	// EdgeRegistryServer contains the fakes for client EdgeRegistryClient
+	EdgeRegistryServer EdgeRegistryServer
+
 	// InstanceServer contains the fakes for client InstanceClient
 	InstanceServer InstanceServer
+
+	// MCPAuthorizationPolicyServer contains the fakes for client MCPAuthorizationPolicyClient
+	MCPAuthorizationPolicyServer MCPAuthorizationPolicyServer
+
+	// MCPGatewayServer contains the fakes for client MCPGatewayClient
+	MCPGatewayServer MCPGatewayServer
+
+	// MCPServerConnectionServer contains the fakes for client MCPServerConnectionClient
+	MCPServerConnectionServer MCPServerConnectionServer
 
 	// OperationsServer contains the fakes for client OperationsClient
 	OperationsServer OperationsServer
@@ -70,22 +100,32 @@ func NewServerFactoryTransport(srv *ServerFactory) *ServerFactoryTransport {
 // ServerFactoryTransport connects instances of armiotoperations.ClientFactory to instances of ServerFactory.
 // Don't use this type directly, use NewServerFactoryTransport instead.
 type ServerFactoryTransport struct {
-	srv                           *ServerFactory
-	trMu                          sync.Mutex
-	trAkriConnectorServer         *AkriConnectorServerTransport
-	trAkriConnectorTemplateServer *AkriConnectorTemplateServerTransport
-	trAkriServiceServer           *AkriServiceServerTransport
-	trBrokerAuthenticationServer  *BrokerAuthenticationServerTransport
-	trBrokerAuthorizationServer   *BrokerAuthorizationServerTransport
-	trBrokerServer                *BrokerServerTransport
-	trBrokerListenerServer        *BrokerListenerServerTransport
-	trDataflowServer              *DataflowServerTransport
-	trDataflowEndpointServer      *DataflowEndpointServerTransport
-	trDataflowGraphServer         *DataflowGraphServerTransport
-	trDataflowProfileServer       *DataflowProfileServerTransport
-	trInstanceServer              *InstanceServerTransport
-	trOperationsServer            *OperationsServerTransport
-	trRegistryEndpointServer      *RegistryEndpointServerTransport
+	srv                                          *ServerFactory
+	trMu                                         sync.Mutex
+	trAioApplicationConfigurationServer          *AioApplicationConfigurationServerTransport
+	trAioApplicationConfigurationV1Server        *AioApplicationConfigurationV1ServerTransport
+	trAioApplicationDefinitionServer             *AioApplicationDefinitionServerTransport
+	trAioApplicationProfileServer                *AioApplicationProfileServerTransport
+	trAioConnectorApplicationConfigurationServer *AioConnectorApplicationConfigurationServerTransport
+	trAioConnectorConfigurationServer            *AioConnectorConfigurationServerTransport
+	trAkriConnectorServer                        *AkriConnectorServerTransport
+	trAkriConnectorTemplateServer                *AkriConnectorTemplateServerTransport
+	trAkriServiceServer                          *AkriServiceServerTransport
+	trBrokerAuthenticationServer                 *BrokerAuthenticationServerTransport
+	trBrokerAuthorizationServer                  *BrokerAuthorizationServerTransport
+	trBrokerServer                               *BrokerServerTransport
+	trBrokerListenerServer                       *BrokerListenerServerTransport
+	trDataflowServer                             *DataflowServerTransport
+	trDataflowEndpointServer                     *DataflowEndpointServerTransport
+	trDataflowGraphServer                        *DataflowGraphServerTransport
+	trDataflowProfileServer                      *DataflowProfileServerTransport
+	trEdgeRegistryServer                         *EdgeRegistryServerTransport
+	trInstanceServer                             *InstanceServerTransport
+	trMCPAuthorizationPolicyServer               *MCPAuthorizationPolicyServerTransport
+	trMCPGatewayServer                           *MCPGatewayServerTransport
+	trMCPServerConnectionServer                  *MCPServerConnectionServerTransport
+	trOperationsServer                           *OperationsServerTransport
+	trRegistryEndpointServer                     *RegistryEndpointServerTransport
 }
 
 // Do implements the policy.Transporter interface for ServerFactoryTransport.
@@ -101,6 +141,36 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	var err error
 
 	switch client {
+	case "AioApplicationConfigurationClient":
+		initServer(&s.trMu, &s.trAioApplicationConfigurationServer, func() *AioApplicationConfigurationServerTransport {
+			return NewAioApplicationConfigurationServerTransport(&s.srv.AioApplicationConfigurationServer)
+		})
+		resp, err = s.trAioApplicationConfigurationServer.Do(req)
+	case "AioApplicationConfigurationV1Client":
+		initServer(&s.trMu, &s.trAioApplicationConfigurationV1Server, func() *AioApplicationConfigurationV1ServerTransport {
+			return NewAioApplicationConfigurationV1ServerTransport(&s.srv.AioApplicationConfigurationV1Server)
+		})
+		resp, err = s.trAioApplicationConfigurationV1Server.Do(req)
+	case "AioApplicationDefinitionClient":
+		initServer(&s.trMu, &s.trAioApplicationDefinitionServer, func() *AioApplicationDefinitionServerTransport {
+			return NewAioApplicationDefinitionServerTransport(&s.srv.AioApplicationDefinitionServer)
+		})
+		resp, err = s.trAioApplicationDefinitionServer.Do(req)
+	case "AioApplicationProfileClient":
+		initServer(&s.trMu, &s.trAioApplicationProfileServer, func() *AioApplicationProfileServerTransport {
+			return NewAioApplicationProfileServerTransport(&s.srv.AioApplicationProfileServer)
+		})
+		resp, err = s.trAioApplicationProfileServer.Do(req)
+	case "AioConnectorApplicationConfigurationClient":
+		initServer(&s.trMu, &s.trAioConnectorApplicationConfigurationServer, func() *AioConnectorApplicationConfigurationServerTransport {
+			return NewAioConnectorApplicationConfigurationServerTransport(&s.srv.AioConnectorApplicationConfigurationServer)
+		})
+		resp, err = s.trAioConnectorApplicationConfigurationServer.Do(req)
+	case "AioConnectorConfigurationClient":
+		initServer(&s.trMu, &s.trAioConnectorConfigurationServer, func() *AioConnectorConfigurationServerTransport {
+			return NewAioConnectorConfigurationServerTransport(&s.srv.AioConnectorConfigurationServer)
+		})
+		resp, err = s.trAioConnectorConfigurationServer.Do(req)
 	case "AkriConnectorClient":
 		initServer(&s.trMu, &s.trAkriConnectorServer, func() *AkriConnectorServerTransport {
 			return NewAkriConnectorServerTransport(&s.srv.AkriConnectorServer)
@@ -150,9 +220,25 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewDataflowProfileServerTransport(&s.srv.DataflowProfileServer)
 		})
 		resp, err = s.trDataflowProfileServer.Do(req)
+	case "EdgeRegistryClient":
+		initServer(&s.trMu, &s.trEdgeRegistryServer, func() *EdgeRegistryServerTransport { return NewEdgeRegistryServerTransport(&s.srv.EdgeRegistryServer) })
+		resp, err = s.trEdgeRegistryServer.Do(req)
 	case "InstanceClient":
 		initServer(&s.trMu, &s.trInstanceServer, func() *InstanceServerTransport { return NewInstanceServerTransport(&s.srv.InstanceServer) })
 		resp, err = s.trInstanceServer.Do(req)
+	case "MCPAuthorizationPolicyClient":
+		initServer(&s.trMu, &s.trMCPAuthorizationPolicyServer, func() *MCPAuthorizationPolicyServerTransport {
+			return NewMCPAuthorizationPolicyServerTransport(&s.srv.MCPAuthorizationPolicyServer)
+		})
+		resp, err = s.trMCPAuthorizationPolicyServer.Do(req)
+	case "MCPGatewayClient":
+		initServer(&s.trMu, &s.trMCPGatewayServer, func() *MCPGatewayServerTransport { return NewMCPGatewayServerTransport(&s.srv.MCPGatewayServer) })
+		resp, err = s.trMCPGatewayServer.Do(req)
+	case "MCPServerConnectionClient":
+		initServer(&s.trMu, &s.trMCPServerConnectionServer, func() *MCPServerConnectionServerTransport {
+			return NewMCPServerConnectionServerTransport(&s.srv.MCPServerConnectionServer)
+		})
+		resp, err = s.trMCPServerConnectionServer.Do(req)
 	case "OperationsClient":
 		initServer(&s.trMu, &s.trOperationsServer, func() *OperationsServerTransport { return NewOperationsServerTransport(&s.srv.OperationsServer) })
 		resp, err = s.trOperationsServer.Do(req)

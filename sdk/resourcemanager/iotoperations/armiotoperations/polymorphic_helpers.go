@@ -6,6 +6,102 @@ package armiotoperations
 
 import "encoding/json"
 
+func unmarshalAioApplicationMqttBrokerAccessClassification(rawMsg json.RawMessage) (AioApplicationMqttBrokerAccessClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b AioApplicationMqttBrokerAccessClassification
+	switch m["accessMode"] {
+	case string(AioApplicationAccessModeAll):
+		b = &AioApplicationMqttBrokerAllAccess{}
+	default:
+		b = &AioApplicationMqttBrokerAccess{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+func unmarshalAioApplicationRuntimeConfigurationClassification(rawMsg json.RawMessage) (AioApplicationRuntimeConfigurationClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b AioApplicationRuntimeConfigurationClassification
+	switch m["runtimeConfigurationType"] {
+	case string(AioApplicationRuntimeConfigurationTypeImageConfiguration):
+		b = &AioApplicationImageConfiguration{}
+	default:
+		b = &AioApplicationRuntimeConfiguration{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+func unmarshalAioApplicationStateStoreAccessClassification(rawMsg json.RawMessage) (AioApplicationStateStoreAccessClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b AioApplicationStateStoreAccessClassification
+	switch m["accessMode"] {
+	case string(AioApplicationAccessModeAll):
+		b = &AioApplicationStateStoreAllAccess{}
+	default:
+		b = &AioApplicationStateStoreAccess{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+func unmarshalAioConnectorApplicationAllocationClassification(rawMsg json.RawMessage) (AioConnectorApplicationAllocationClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b AioConnectorApplicationAllocationClassification
+	switch m["policy"] {
+	case string(AioConnectorApplicationAllocationPolicyBucketized):
+		b = &AioConnectorApplicationBucketizedAllocation{}
+	default:
+		b = &AioConnectorApplicationAllocation{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
 func unmarshalAkriConnectorTemplateAllocationClassification(rawMsg json.RawMessage) (AkriConnectorTemplateAllocationClassification, error) {
 	if rawMsg == nil || string(rawMsg) == "null" {
 		return nil, nil
@@ -390,6 +486,58 @@ func unmarshalDataflowOpenTelemetryAuthenticationClassification(rawMsg json.RawM
 		b = &DataflowOpenTelemetryX509CertificateAuthentication{}
 	default:
 		b = &DataflowOpenTelemetryAuthentication{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+func unmarshalMCPAuthorizationPrincipalClassification(rawMsg json.RawMessage) (MCPAuthorizationPrincipalClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b MCPAuthorizationPrincipalClassification
+	switch m["principalType"] {
+	case string(MCPAuthorizationPrincipalTypeIdentities):
+		b = &MCPAuthorizationIdentitiesPrincipal{}
+	case string(MCPAuthorizationPrincipalTypeRole):
+		b = &MCPAuthorizationRolePrincipal{}
+	default:
+		b = &MCPAuthorizationPrincipal{}
+	}
+	if err := json.Unmarshal(rawMsg, b); err != nil {
+		return nil, err
+	}
+	return b, nil
+}
+
+func unmarshalMCPServerConnectionAuthorizationClassification(rawMsg json.RawMessage) (MCPServerConnectionAuthorizationClassification, error) {
+	if rawMsg == nil || string(rawMsg) == "null" {
+		return nil, nil
+	}
+	var m map[string]any
+	if err := json.Unmarshal(rawMsg, &m); err != nil {
+		return nil, err
+	}
+	if m == nil {
+		return nil, nil
+	}
+	var b MCPServerConnectionAuthorizationClassification
+	switch m["mode"] {
+	case string(MCPServerConnectionAuthorizationModeDisabled):
+		b = &MCPServerConnectionDisabledAuthorization{}
+	case string(MCPServerConnectionAuthorizationModePolicyBased):
+		b = &MCPServerConnectionPolicyBasedAuthorization{}
+	default:
+		b = &MCPServerConnectionAuthorization{}
 	}
 	if err := json.Unmarshal(rawMsg, b); err != nil {
 		return nil, err

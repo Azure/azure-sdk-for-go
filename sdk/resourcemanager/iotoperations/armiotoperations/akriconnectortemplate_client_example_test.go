@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/AkriConnectorTemplate_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriConnectorTemplate_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -38,6 +38,11 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 							RegistrySettingsType: to.Ptr(armiotoperations.AkriConnectorsRegistrySettingsTypeContainerRegistry),
 							ContainerRegistrySettings: &armiotoperations.AkriConnectorsContainerRegistrySettings{
 								Registry: to.Ptr("akribuilds.azurecr.io"),
+								ImagePullSecrets: []*armiotoperations.AkriConnectorsImagePullSecret{
+									{
+										SecretRef: to.Ptr("akribuilds-pull-secret"),
+									},
+								},
 							},
 						},
 						ImageName: to.Ptr("akri-connectors/rest"),
@@ -45,6 +50,8 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 							TagDigestType: to.Ptr(armiotoperations.AkriConnectorsTagDigestTypeTag),
 							Tag:           to.Ptr("0.5.0-20250825.4"),
 						},
+						ImagePullPolicy: to.Ptr(armiotoperations.AkriConnectorsImagePullPolicyIfNotPresent),
+						Replicas:        to.Ptr[int32](3),
 						ReadinessProbe: &armiotoperations.AkriConnectorTemplateReadinessProbe{
 							Exec: &armiotoperations.AkriConnectorTemplateExecAction{
 								Command: []*string{
@@ -59,6 +66,46 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 							TimeoutSeconds:      to.Ptr[int32](2),
 						},
 					},
+					Allocation: &armiotoperations.AkriConnectorTemplateBucketizedAllocation{
+						Policy:     to.Ptr(armiotoperations.AkriConnectorTemplateAllocationPolicyBucketized),
+						BucketSize: to.Ptr[int32](10),
+					},
+					PersistentVolumeClaims: []*armiotoperations.AkriConnectorTemplatePersistentVolumeClaim{
+						{
+							ClaimName: to.Ptr("akri-pvc-data"),
+							MountPath: to.Ptr("/var/akri/data"),
+						},
+					},
+					PersistentVolumeClaimTemplates: []map[string]any{
+						{
+							"metadata": map[string]any{
+								"name": "akri-pvc-template",
+							},
+							"spec": map[string]any{
+								"accessModes": []any{
+									"ReadWriteOnce",
+								},
+								"resources": map[string]any{
+									"requests": map[string]any{
+										"storage": "1Gi",
+									},
+								},
+							},
+						},
+					},
+					AdditionalConfiguration: map[string]*string{
+						"configKey1": to.Ptr("configValue1"),
+					},
+					Secrets: []*armiotoperations.AkriConnectorsSecret{
+						{
+							SecretAlias: to.Ptr("rest-credentials"),
+							SecretKey:   to.Ptr("username"),
+							SecretRef:   to.Ptr("rest-credentials-secret"),
+						},
+					},
+					TrustSettings: &armiotoperations.AkriConnectorTemplateTrustList{
+						TrustListSecretRef: to.Ptr("akri-trust-bundle"),
+					},
 				},
 			},
 			Diagnostics: &armiotoperations.AkriConnectorTemplateDiagnostics{
@@ -70,6 +117,7 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 				{
 					EndpointType: to.Ptr("Microsoft.Rest"),
 					Version:      to.Ptr("0.0.1"),
+					DisplayName:  to.Ptr("Microsoft REST connector"),
 				},
 			},
 			MqttConnectionConfiguration: &armiotoperations.AkriConnectorsMqttConnectionConfiguration{
@@ -89,6 +137,7 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 					TrustedCaCertificateConfigMapRef: to.Ptr("azure-iot-operations-aio-ca-trust-bundle"),
 				},
 			},
+			ConnectorMetadataRef: to.Ptr("akri-connectors/metadata:0.5.0"),
 		},
 		ExtendedLocation: &armiotoperations.ExtendedLocation{
 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
@@ -122,6 +171,11 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 	// 							RegistrySettingsType: to.Ptr(armiotoperations.AkriConnectorsRegistrySettingsTypeContainerRegistry),
 	// 							ContainerRegistrySettings: &armiotoperations.AkriConnectorsContainerRegistrySettings{
 	// 								Registry: to.Ptr("akribuilds.azurecr.io"),
+	// 								ImagePullSecrets: []*armiotoperations.AkriConnectorsImagePullSecret{
+	// 									{
+	// 										SecretRef: to.Ptr("akribuilds-pull-secret"),
+	// 									},
+	// 								},
 	// 							},
 	// 						},
 	// 						ImageName: to.Ptr("akri-connectors/rest"),
@@ -129,6 +183,8 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 	// 							TagDigestType: to.Ptr(armiotoperations.AkriConnectorsTagDigestTypeTag),
 	// 							Tag: to.Ptr("0.5.0-20250825.4"),
 	// 						},
+	// 						ImagePullPolicy: to.Ptr(armiotoperations.AkriConnectorsImagePullPolicyIfNotPresent),
+	// 						Replicas: to.Ptr[int32](3),
 	// 						ReadinessProbe: &armiotoperations.AkriConnectorTemplateReadinessProbe{
 	// 							Exec: &armiotoperations.AkriConnectorTemplateExecAction{
 	// 								Command: []*string{
@@ -143,6 +199,46 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 	// 							TimeoutSeconds: to.Ptr[int32](2),
 	// 						},
 	// 					},
+	// 					Allocation: &armiotoperations.AkriConnectorTemplateBucketizedAllocation{
+	// 						Policy: to.Ptr(armiotoperations.AkriConnectorTemplateAllocationPolicyBucketized),
+	// 						BucketSize: to.Ptr[int32](10),
+	// 					},
+	// 					PersistentVolumeClaims: []*armiotoperations.AkriConnectorTemplatePersistentVolumeClaim{
+	// 						{
+	// 							ClaimName: to.Ptr("akri-pvc-data"),
+	// 							MountPath: to.Ptr("/var/akri/data"),
+	// 						},
+	// 					},
+	// 					PersistentVolumeClaimTemplates: []map[string]any{
+	// 						map[string]any{
+	// 							"metadata": map[string]any{
+	// 								"name": "akri-pvc-template",
+	// 							},
+	// 							"spec": map[string]any{
+	// 								"accessModes": []any{
+	// 									"ReadWriteOnce",
+	// 								},
+	// 								"resources": map[string]any{
+	// 									"requests": map[string]any{
+	// 										"storage": "1Gi",
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 					AdditionalConfiguration: map[string]*string{
+	// 						"configKey1": to.Ptr("configValue1"),
+	// 					},
+	// 					Secrets: []*armiotoperations.AkriConnectorsSecret{
+	// 						{
+	// 							SecretAlias: to.Ptr("rest-credentials"),
+	// 							SecretKey: to.Ptr("username"),
+	// 							SecretRef: to.Ptr("rest-credentials-secret"),
+	// 						},
+	// 					},
+	// 					TrustSettings: &armiotoperations.AkriConnectorTemplateTrustList{
+	// 						TrustListSecretRef: to.Ptr("akri-trust-bundle"),
+	// 					},
 	// 				},
 	// 			},
 	// 			Diagnostics: &armiotoperations.AkriConnectorTemplateDiagnostics{
@@ -154,6 +250,7 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 	// 				{
 	// 					EndpointType: to.Ptr("Microsoft.Rest"),
 	// 					Version: to.Ptr("0.0.1"),
+	// 					DisplayName: to.Ptr("Microsoft REST connector"),
 	// 				},
 	// 			},
 	// 			MqttConnectionConfiguration: &armiotoperations.AkriConnectorsMqttConnectionConfiguration{
@@ -173,6 +270,7 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 	// 					TrustedCaCertificateConfigMapRef: to.Ptr("azure-iot-operations-aio-ca-trust-bundle"),
 	// 				},
 	// 			},
+	// 			ConnectorMetadataRef: to.Ptr("akri-connectors/metadata:0.5.0"),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
 	// 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
@@ -193,7 +291,7 @@ func ExampleAkriConnectorTemplateClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/AkriConnectorTemplate_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriConnectorTemplate_Delete_MaximumSet_Gen.json
 func ExampleAkriConnectorTemplateClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -214,7 +312,7 @@ func ExampleAkriConnectorTemplateClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/AkriConnectorTemplate_Get_Managed_Rest.json
+// Generated from example definition: 2026-12-01-preview/AkriConnectorTemplate_Get_Managed_Rest.json
 func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetManagedRest() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -303,7 +401,7 @@ func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetManagedRest(
 	// }
 }
 
-// Generated from example definition: 2026-10-01/AkriConnectorTemplate_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriConnectorTemplate_Get_MaximumSet_Gen.json
 func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -338,6 +436,11 @@ func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetMaximumSet()
 	// 							RegistrySettingsType: to.Ptr(armiotoperations.AkriConnectorsRegistrySettingsTypeContainerRegistry),
 	// 							ContainerRegistrySettings: &armiotoperations.AkriConnectorsContainerRegistrySettings{
 	// 								Registry: to.Ptr("akribuilds.azurecr.io"),
+	// 								ImagePullSecrets: []*armiotoperations.AkriConnectorsImagePullSecret{
+	// 									{
+	// 										SecretRef: to.Ptr("akribuilds-pull-secret"),
+	// 									},
+	// 								},
 	// 							},
 	// 						},
 	// 						ImageName: to.Ptr("akri-connectors/rest"),
@@ -345,6 +448,8 @@ func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetMaximumSet()
 	// 							TagDigestType: to.Ptr(armiotoperations.AkriConnectorsTagDigestTypeTag),
 	// 							Tag: to.Ptr("0.5.0-20250825.4"),
 	// 						},
+	// 						ImagePullPolicy: to.Ptr(armiotoperations.AkriConnectorsImagePullPolicyIfNotPresent),
+	// 						Replicas: to.Ptr[int32](3),
 	// 						ReadinessProbe: &armiotoperations.AkriConnectorTemplateReadinessProbe{
 	// 							Exec: &armiotoperations.AkriConnectorTemplateExecAction{
 	// 								Command: []*string{
@@ -359,6 +464,46 @@ func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetMaximumSet()
 	// 							TimeoutSeconds: to.Ptr[int32](2),
 	// 						},
 	// 					},
+	// 					Allocation: &armiotoperations.AkriConnectorTemplateBucketizedAllocation{
+	// 						Policy: to.Ptr(armiotoperations.AkriConnectorTemplateAllocationPolicyBucketized),
+	// 						BucketSize: to.Ptr[int32](10),
+	// 					},
+	// 					PersistentVolumeClaims: []*armiotoperations.AkriConnectorTemplatePersistentVolumeClaim{
+	// 						{
+	// 							ClaimName: to.Ptr("akri-pvc-data"),
+	// 							MountPath: to.Ptr("/var/akri/data"),
+	// 						},
+	// 					},
+	// 					PersistentVolumeClaimTemplates: []map[string]any{
+	// 						map[string]any{
+	// 							"metadata": map[string]any{
+	// 								"name": "akri-pvc-template",
+	// 							},
+	// 							"spec": map[string]any{
+	// 								"accessModes": []any{
+	// 									"ReadWriteOnce",
+	// 								},
+	// 								"resources": map[string]any{
+	// 									"requests": map[string]any{
+	// 										"storage": "1Gi",
+	// 									},
+	// 								},
+	// 							},
+	// 						},
+	// 					},
+	// 					AdditionalConfiguration: map[string]*string{
+	// 						"configKey1": to.Ptr("configValue1"),
+	// 					},
+	// 					Secrets: []*armiotoperations.AkriConnectorsSecret{
+	// 						{
+	// 							SecretAlias: to.Ptr("rest-credentials"),
+	// 							SecretKey: to.Ptr("username"),
+	// 							SecretRef: to.Ptr("rest-credentials-secret"),
+	// 						},
+	// 					},
+	// 					TrustSettings: &armiotoperations.AkriConnectorTemplateTrustList{
+	// 						TrustListSecretRef: to.Ptr("akri-trust-bundle"),
+	// 					},
 	// 				},
 	// 			},
 	// 			Diagnostics: &armiotoperations.AkriConnectorTemplateDiagnostics{
@@ -370,6 +515,7 @@ func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetMaximumSet()
 	// 				{
 	// 					EndpointType: to.Ptr("Microsoft.Rest"),
 	// 					Version: to.Ptr("0.0.1"),
+	// 					DisplayName: to.Ptr("Microsoft REST connector"),
 	// 				},
 	// 			},
 	// 			MqttConnectionConfiguration: &armiotoperations.AkriConnectorsMqttConnectionConfiguration{
@@ -389,6 +535,7 @@ func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetMaximumSet()
 	// 					TrustedCaCertificateConfigMapRef: to.Ptr("azure-iot-operations-aio-ca-trust-bundle"),
 	// 				},
 	// 			},
+	// 			ConnectorMetadataRef: to.Ptr("akri-connectors/metadata:0.5.0"),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
 	// 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
@@ -409,7 +556,7 @@ func ExampleAkriConnectorTemplateClient_Get_akriConnectorTemplateGetMaximumSet()
 	// }
 }
 
-// Generated from example definition: 2026-10-01/AkriConnectorTemplate_ListByInstanceResource_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriConnectorTemplate_ListByInstanceResource_MaximumSet_Gen.json
 func ExampleAkriConnectorTemplateClient_NewListByInstanceResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -450,6 +597,11 @@ func ExampleAkriConnectorTemplateClient_NewListByInstanceResourcePager() {
 		// 									RegistrySettingsType: to.Ptr(armiotoperations.AkriConnectorsRegistrySettingsTypeContainerRegistry),
 		// 									ContainerRegistrySettings: &armiotoperations.AkriConnectorsContainerRegistrySettings{
 		// 										Registry: to.Ptr("akribuilds.azurecr.io"),
+		// 										ImagePullSecrets: []*armiotoperations.AkriConnectorsImagePullSecret{
+		// 											{
+		// 												SecretRef: to.Ptr("akribuilds-pull-secret"),
+		// 											},
+		// 										},
 		// 									},
 		// 								},
 		// 								ImageName: to.Ptr("akri-connectors/rest"),
@@ -457,6 +609,8 @@ func ExampleAkriConnectorTemplateClient_NewListByInstanceResourcePager() {
 		// 									TagDigestType: to.Ptr(armiotoperations.AkriConnectorsTagDigestTypeTag),
 		// 									Tag: to.Ptr("0.5.0-20250825.4"),
 		// 								},
+		// 								ImagePullPolicy: to.Ptr(armiotoperations.AkriConnectorsImagePullPolicyIfNotPresent),
+		// 								Replicas: to.Ptr[int32](3),
 		// 								ReadinessProbe: &armiotoperations.AkriConnectorTemplateReadinessProbe{
 		// 									Exec: &armiotoperations.AkriConnectorTemplateExecAction{
 		// 										Command: []*string{
@@ -471,6 +625,46 @@ func ExampleAkriConnectorTemplateClient_NewListByInstanceResourcePager() {
 		// 									TimeoutSeconds: to.Ptr[int32](2),
 		// 								},
 		// 							},
+		// 							Allocation: &armiotoperations.AkriConnectorTemplateBucketizedAllocation{
+		// 								Policy: to.Ptr(armiotoperations.AkriConnectorTemplateAllocationPolicyBucketized),
+		// 								BucketSize: to.Ptr[int32](10),
+		// 							},
+		// 							PersistentVolumeClaims: []*armiotoperations.AkriConnectorTemplatePersistentVolumeClaim{
+		// 								{
+		// 									ClaimName: to.Ptr("akri-pvc-data"),
+		// 									MountPath: to.Ptr("/var/akri/data"),
+		// 								},
+		// 							},
+		// 							PersistentVolumeClaimTemplates: []map[string]any{
+		// 								map[string]any{
+		// 									"metadata": map[string]any{
+		// 										"name": "akri-pvc-template",
+		// 									},
+		// 									"spec": map[string]any{
+		// 										"accessModes": []any{
+		// 											"ReadWriteOnce",
+		// 										},
+		// 										"resources": map[string]any{
+		// 											"requests": map[string]any{
+		// 												"storage": "1Gi",
+		// 											},
+		// 										},
+		// 									},
+		// 								},
+		// 							},
+		// 							AdditionalConfiguration: map[string]*string{
+		// 								"configKey1": to.Ptr("configValue1"),
+		// 							},
+		// 							Secrets: []*armiotoperations.AkriConnectorsSecret{
+		// 								{
+		// 									SecretAlias: to.Ptr("rest-credentials"),
+		// 									SecretKey: to.Ptr("username"),
+		// 									SecretRef: to.Ptr("rest-credentials-secret"),
+		// 								},
+		// 							},
+		// 							TrustSettings: &armiotoperations.AkriConnectorTemplateTrustList{
+		// 								TrustListSecretRef: to.Ptr("akri-trust-bundle"),
+		// 							},
 		// 						},
 		// 					},
 		// 					Diagnostics: &armiotoperations.AkriConnectorTemplateDiagnostics{
@@ -482,6 +676,7 @@ func ExampleAkriConnectorTemplateClient_NewListByInstanceResourcePager() {
 		// 						{
 		// 							EndpointType: to.Ptr("Microsoft.Rest"),
 		// 							Version: to.Ptr("0.0.1"),
+		// 							DisplayName: to.Ptr("Microsoft REST connector"),
 		// 						},
 		// 					},
 		// 					MqttConnectionConfiguration: &armiotoperations.AkriConnectorsMqttConnectionConfiguration{
@@ -501,6 +696,7 @@ func ExampleAkriConnectorTemplateClient_NewListByInstanceResourcePager() {
 		// 							TrustedCaCertificateConfigMapRef: to.Ptr("azure-iot-operations-aio-ca-trust-bundle"),
 		// 						},
 		// 					},
+		// 					ConnectorMetadataRef: to.Ptr("akri-connectors/metadata:0.5.0"),
 		// 				},
 		// 				ExtendedLocation: &armiotoperations.ExtendedLocation{
 		// 					Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),

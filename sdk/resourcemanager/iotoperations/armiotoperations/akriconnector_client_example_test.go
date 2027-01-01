@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/AkriConnector_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriConnector_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleAkriConnectorClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -43,7 +43,22 @@ func ExampleAkriConnectorClient_BeginCreateOrUpdate() {
 	// res = armiotoperations.AkriConnectorClientCreateOrUpdateResponse{
 	// 	AkriConnectorResource: armiotoperations.AkriConnectorResource{
 	// 		Properties: &armiotoperations.AkriConnectorProperties{
+	// 			Status: &armiotoperations.AkriConnectorStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connector experiencing backpressure due to high device load."),
+	// 					ReasonCode: to.Ptr("AkriConnectorRateLimited"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
+	// 			AllocatedDevices: []*armiotoperations.AkriConnectorAllocatedDevice{
+	// 				{
+	// 					DeviceInboundEndpointName: to.Ptr("contoso"),
+	// 					DeviceName: to.Ptr("contoso-device"),
+	// 				},
+	// 			},
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
 	// 			Name: to.Ptr("/subscriptions/0000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup123/providers/Microsoft.ExtendedLocation/customLocations/resource-name123"),
@@ -64,7 +79,7 @@ func ExampleAkriConnectorClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/AkriConnector_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriConnector_Delete_MaximumSet_Gen.json
 func ExampleAkriConnectorClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -85,7 +100,7 @@ func ExampleAkriConnectorClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/AkriConnector_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriConnector_Get_MaximumSet_Gen.json
 func ExampleAkriConnectorClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -106,6 +121,15 @@ func ExampleAkriConnectorClient_Get() {
 	// res = armiotoperations.AkriConnectorClientGetResponse{
 	// 	AkriConnectorResource: armiotoperations.AkriConnectorResource{
 	// 		Properties: &armiotoperations.AkriConnectorProperties{
+	// 			Status: &armiotoperations.AkriConnectorStatus{
+	// 				HealthState: &armiotoperations.ResourceHealthStatus{
+	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Connector experiencing backpressure due to high device load."),
+	// 					ReasonCode: to.Ptr("AkriConnectorRateLimited"),
+	// 				},
+	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
@@ -127,7 +151,7 @@ func ExampleAkriConnectorClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/AkriConnector_ListByTemplate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriConnector_ListByTemplate_MaximumSet_Gen.json
 func ExampleAkriConnectorClient_NewListByTemplatePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -154,6 +178,15 @@ func ExampleAkriConnectorClient_NewListByTemplatePager() {
 		// 		Value: []*armiotoperations.AkriConnectorResource{
 		// 			{
 		// 				Properties: &armiotoperations.AkriConnectorProperties{
+		// 					Status: &armiotoperations.AkriConnectorStatus{
+		// 						HealthState: &armiotoperations.ResourceHealthStatus{
+		// 							Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
+		// 							LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+		// 							LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+		// 							Message: to.Ptr("Connector experiencing backpressure due to high device load."),
+		// 							ReasonCode: to.Ptr("AkriConnectorRateLimited"),
+		// 						},
+		// 					},
 		// 					ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 		// 				},
 		// 				ExtendedLocation: &armiotoperations.ExtendedLocation{

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/AkriService_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriService_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleAkriServiceClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -24,15 +24,9 @@ func ExampleAkriServiceClient_BeginCreateOrUpdate() {
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewAkriServiceClient().BeginCreateOrUpdate(ctx, "rgiotoperations", "resource-name123", "resource-name123", armiotoperations.AkriServiceResource{
-		Properties: &armiotoperations.AkriServiceProperties{
-			Status: &armiotoperations.AkriServiceStatus{
-				HealthState: &armiotoperations.ResourceHealthStatus{
-					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
-				},
-			},
-		},
+		Properties: &armiotoperations.AkriServiceProperties{},
 		ExtendedLocation: &armiotoperations.ExtendedLocation{
-			Name: to.Ptr("cseunvoinpjfvuyoewmzlr"),
+			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
 			Type: to.Ptr(armiotoperations.ExtendedLocationTypeCustomLocation),
 		},
 	}, nil)
@@ -52,21 +46,21 @@ func ExampleAkriServiceClient_BeginCreateOrUpdate() {
 	// 			Status: &armiotoperations.AkriServiceStatus{
 	// 				HealthState: &armiotoperations.ResourceHealthStatus{
 	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
-	// 					LastTransitionTime: to.Ptr("tpnzuvjzyileazmrswdlun"),
-	// 					LastUpdateTime: to.Ptr("piujzcvmou"),
-	// 					Message: to.Ptr("hmmuxtolokmyovwe"),
-	// 					ReasonCode: to.Ptr("zs"),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T09:55:31Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T10:00:00Z"),
+	// 					Message: to.Ptr("Akri Operator experiencing backpressure from Kubernetes API server."),
+	// 					ReasonCode: to.Ptr("AkriServiceRateLimited"),
 	// 				},
 	// 			},
 	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
-	// 			Name: to.Ptr("cseunvoinpjfvuyoewmzlr"),
+	// 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
 	// 			Type: to.Ptr(armiotoperations.ExtendedLocationTypeCustomLocation),
 	// 		},
 	// 		ID: to.Ptr("/subscriptions/0000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup123/providers/Microsoft.IoTOperations/instances/resource-name123/akriServices/resource-name123"),
-	// 		Name: to.Ptr("ypsyahhgenrwyedzqe"),
-	// 		Type: to.Ptr("yjjnugwexjzanesnas"),
+	// 		Name: to.Ptr("mgoqgyjepspfaf"),
+	// 		Type: to.Ptr("ndclmxwintg"),
 	// 		SystemData: &armiotoperations.SystemData{
 	// 			CreatedBy: to.Ptr("contosouser"),
 	// 			CreatedByType: to.Ptr(armiotoperations.CreatedByTypeUser),
@@ -79,7 +73,7 @@ func ExampleAkriServiceClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/AkriService_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriService_Delete_MaximumSet_Gen.json
 func ExampleAkriServiceClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -100,7 +94,7 @@ func ExampleAkriServiceClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/AkriService_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriService_Get_MaximumSet_Gen.json
 func ExampleAkriServiceClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -121,24 +115,24 @@ func ExampleAkriServiceClient_Get() {
 	// res = armiotoperations.AkriServiceClientGetResponse{
 	// 	AkriServiceResource: armiotoperations.AkriServiceResource{
 	// 		Properties: &armiotoperations.AkriServiceProperties{
+	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 			Status: &armiotoperations.AkriServiceStatus{
 	// 				HealthState: &armiotoperations.ResourceHealthStatus{
 	// 					Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
-	// 					LastTransitionTime: to.Ptr("tpnzuvjzyileazmrswdlun"),
-	// 					LastUpdateTime: to.Ptr("piujzcvmou"),
-	// 					Message: to.Ptr("hmmuxtolokmyovwe"),
-	// 					ReasonCode: to.Ptr("zs"),
+	// 					LastTransitionTime: to.Ptr("2025-11-03T07:30:00Z"),
+	// 					LastUpdateTime: to.Ptr("2025-11-03T07:45:00Z"),
+	// 					Message: to.Ptr("Akri Operator experiencing backpressure from Kubernetes API server."),
+	// 					ReasonCode: to.Ptr("AkriServiceRateLimited"),
 	// 				},
 	// 			},
-	// 			ProvisioningState: to.Ptr(armiotoperations.ProvisioningStateSucceeded),
 	// 		},
 	// 		ExtendedLocation: &armiotoperations.ExtendedLocation{
-	// 			Name: to.Ptr("cseunvoinpjfvuyoewmzlr"),
+	// 			Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
 	// 			Type: to.Ptr(armiotoperations.ExtendedLocationTypeCustomLocation),
 	// 		},
 	// 		ID: to.Ptr("/subscriptions/0000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup123/providers/Microsoft.IoTOperations/instances/resource-name123/akriServices/resource-name123"),
-	// 		Name: to.Ptr("ypsyahhgenrwyedzqe"),
-	// 		Type: to.Ptr("yjjnugwexjzanesnas"),
+	// 		Name: to.Ptr("mgoqgyjepspfaf"),
+	// 		Type: to.Ptr("ndclmxwintg"),
 	// 		SystemData: &armiotoperations.SystemData{
 	// 			CreatedBy: to.Ptr("contosouser"),
 	// 			CreatedByType: to.Ptr(armiotoperations.CreatedByTypeUser),
@@ -151,7 +145,7 @@ func ExampleAkriServiceClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/AkriService_ListByInstanceResource_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/AkriService_ListByInstanceResource_MaximumSet_Gen.json
 func ExampleAkriServiceClient_NewListByInstanceResourcePager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -182,31 +176,31 @@ func ExampleAkriServiceClient_NewListByInstanceResourcePager() {
 		// 					Status: &armiotoperations.AkriServiceStatus{
 		// 						HealthState: &armiotoperations.ResourceHealthStatus{
 		// 							Status: to.Ptr(armiotoperations.ResourceHealthStateAvailable),
-		// 							LastTransitionTime: to.Ptr("tpnzuvjzyileazmrswdlun"),
-		// 							LastUpdateTime: to.Ptr("piujzcvmou"),
-		// 							Message: to.Ptr("hmmuxtolokmyovwe"),
-		// 							ReasonCode: to.Ptr("zs"),
+		// 							LastTransitionTime: to.Ptr("2025-11-03T07:30:00Z"),
+		// 							LastUpdateTime: to.Ptr("2025-11-03T07:45:00Z"),
+		// 							Message: to.Ptr("Akri Operator experiencing backpressure from Kubernetes API server."),
+		// 							ReasonCode: to.Ptr("AkriServiceRateLimited"),
 		// 						},
 		// 					},
 		// 				},
 		// 				ExtendedLocation: &armiotoperations.ExtendedLocation{
-		// 					Name: to.Ptr("cseunvoinpjfvuyoewmzlr"),
+		// 					Name: to.Ptr("/subscriptions/F8C729F9-DF9C-4743-848F-96EE433D8E53/resourceGroups/rgiotoperations/providers/Microsoft.ExtendedLocation/customLocations/resource-123"),
 		// 					Type: to.Ptr(armiotoperations.ExtendedLocationTypeCustomLocation),
 		// 				},
 		// 				ID: to.Ptr("/subscriptions/0000000-0000-0000-0000-000000000000/resourceGroups/resourceGroup123/providers/Microsoft.IoTOperations/instances/resource-name123/akriServices/resource-name123"),
-		// 				Name: to.Ptr("ypsyahhgenrwyedzqe"),
-		// 				Type: to.Ptr("yjjnugwexjzanesnas"),
+		// 				Name: to.Ptr("mgoqgyjepspfaf"),
+		// 				Type: to.Ptr("ndclmxwintg"),
 		// 				SystemData: &armiotoperations.SystemData{
-		// 					CreatedBy: to.Ptr("ufsa"),
+		// 					CreatedBy: to.Ptr("contosouser"),
 		// 					CreatedByType: to.Ptr(armiotoperations.CreatedByTypeUser),
-		// 					CreatedAt: to.Ptr(time.Date(2026, time.January, 27, 18, 12, 42, 764000000, time.UTC)),
-		// 					LastModifiedBy: to.Ptr("etuudbzeqymhudbpojjmzex"),
+		// 					CreatedAt: to.Ptr(time.Date(2024, time.August, 9, 18, 13, 29, 389000000, time.UTC)),
+		// 					LastModifiedBy: to.Ptr("contosouser"),
 		// 					LastModifiedByType: to.Ptr(armiotoperations.CreatedByTypeUser),
-		// 					LastModifiedAt: to.Ptr(time.Date(2026, time.January, 27, 18, 12, 42, 764000000, time.UTC)),
+		// 					LastModifiedAt: to.Ptr(time.Date(2024, time.August, 9, 18, 13, 29, 389000000, time.UTC)),
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/arcm"),
+		// 		NextLink: to.Ptr("https://microsoft.com/avgoc"),
 		// 	},
 		// }
 	}

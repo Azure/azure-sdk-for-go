@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01/BrokerAuthentication_CreateOrUpdate_Complex.json
+// Generated from example definition: 2026-12-01-preview/BrokerAuthentication_CreateOrUpdate_Complex.json
 func ExampleBrokerAuthenticationClient_BeginCreateOrUpdate_brokerAuthenticationCreateOrUpdateComplex() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -139,7 +139,7 @@ func ExampleBrokerAuthenticationClient_BeginCreateOrUpdate_brokerAuthenticationC
 	// }
 }
 
-// Generated from example definition: 2026-10-01/BrokerAuthentication_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/BrokerAuthentication_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleBrokerAuthenticationClient_BeginCreateOrUpdate_brokerAuthenticationCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -181,7 +181,8 @@ func ExampleBrokerAuthenticationClient_BeginCreateOrUpdate_brokerAuthenticationC
 								Subject: to.Ptr("jpgwctfeixitptfgfnqhua"),
 							},
 						},
-						TrustedClientCaCert: to.Ptr("vlctsqddl"),
+						TrustedClientCaCert:  to.Ptr("vlctsqddl"),
+						AdditionalValidation: to.Ptr(armiotoperations.BrokerAuthenticatorValidationMethodsAzureDeviceRegistry),
 					},
 				},
 			},
@@ -234,6 +235,7 @@ func ExampleBrokerAuthenticationClient_BeginCreateOrUpdate_brokerAuthenticationC
 	// 							},
 	// 						},
 	// 						TrustedClientCaCert: to.Ptr("vlctsqddl"),
+	// 						AdditionalValidation: to.Ptr(armiotoperations.BrokerAuthenticatorValidationMethodsAzureDeviceRegistry),
 	// 					},
 	// 				},
 	// 			},
@@ -258,7 +260,7 @@ func ExampleBrokerAuthenticationClient_BeginCreateOrUpdate_brokerAuthenticationC
 	// }
 }
 
-// Generated from example definition: 2026-10-01/BrokerAuthentication_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/BrokerAuthentication_Delete_MaximumSet_Gen.json
 func ExampleBrokerAuthenticationClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -279,7 +281,7 @@ func ExampleBrokerAuthenticationClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01/BrokerAuthentication_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/BrokerAuthentication_Get_MaximumSet_Gen.json
 func ExampleBrokerAuthenticationClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -330,6 +332,7 @@ func ExampleBrokerAuthenticationClient_Get() {
 	// 							},
 	// 						},
 	// 						TrustedClientCaCert: to.Ptr("vlctsqddl"),
+	// 						AdditionalValidation: to.Ptr(armiotoperations.BrokerAuthenticatorValidationMethodsAzureDeviceRegistry),
 	// 					},
 	// 				},
 	// 			},
@@ -354,7 +357,7 @@ func ExampleBrokerAuthenticationClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01/BrokerAuthentication_ListByResourceGroup_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-01-preview/BrokerAuthentication_ListByResourceGroup_MaximumSet_Gen.json
 func ExampleBrokerAuthenticationClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -411,6 +414,7 @@ func ExampleBrokerAuthenticationClient_NewListByResourceGroupPager() {
 		// 									},
 		// 								},
 		// 								TrustedClientCaCert: to.Ptr("vlctsqddl"),
+		// 								AdditionalValidation: to.Ptr(armiotoperations.BrokerAuthenticatorValidationMethodsAzureDeviceRegistry),
 		// 							},
 		// 						},
 		// 					},

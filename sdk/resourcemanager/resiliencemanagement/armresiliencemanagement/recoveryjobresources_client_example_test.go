@@ -7,11 +7,11 @@ package armresiliencemanagement_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement/v2"
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/RecoveryJobResources_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryJobResources_Get_MaximumSet_Gen.json
 func ExampleRecoveryJobResourcesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -119,6 +119,7 @@ func ExampleRecoveryJobResourcesClient_Get() {
 	// 				ActionName: to.Ptr("TestAction"),
 	// 				ActionDescription: to.Ptr("Action description"),
 	// 			},
+	// 			RecoveryGroupID: to.Ptr("5d3c2b1a-8e7f-4a6b-9c0d-1e2f3a4b5c6d"),
 	// 		},
 	// 		ID: to.Ptr("/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/samplePlanName/recoveryJobs/c56888ef-9ced-4001-a6d4-7145a0309bdb/recoveryJobResources/56f942da-a30e-43c0-b5f0-1c22e44f2d94"),
 	// 		Name: to.Ptr("56f942da-a30e-43c0-b5f0-1c22e44f2d94"),
@@ -135,7 +136,7 @@ func ExampleRecoveryJobResourcesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryJobResources_List_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryJobResources_List_MaximumSet_Gen.json
 func ExampleRecoveryJobResourcesClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -249,6 +250,7 @@ func ExampleRecoveryJobResourcesClient_NewListPager() {
 		// 						ActionName: to.Ptr("TestAction"),
 		// 						ActionDescription: to.Ptr("Action description"),
 		// 					},
+		// 					RecoveryGroupID: to.Ptr("5d3c2b1a-8e7f-4a6b-9c0d-1e2f3a4b5c6d"),
 		// 				},
 		// 				ID: to.Ptr("/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/samplePlanName/recoveryJobs/c56888ef-9ced-4001-a6d4-7145a0309bdb/recoveryJobResources/56f942da-a30e-43c0-b5f0-1c22e44f2d94"),
 		// 				Name: to.Ptr("56f942da-a30e-43c0-b5f0-1c22e44f2d94"),
@@ -263,7 +265,7 @@ func ExampleRecoveryJobResourcesClient_NewListPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/samplePlanName/recoveryJobs/c56888ef-9ced-4001-a6d4-7145a0309bdb/recoveryJobResources?api-version=2026-11-30-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
+		// 		NextLink: to.Ptr("https://management.azure.com/providers/Microsoft.Management/serviceGroups/sampleServiceGroupName/providers/Microsoft.AzureResilienceManagement/recoveryPlans/samplePlanName/recoveryJobs/c56888ef-9ced-4001-a6d4-7145a0309bdb/recoveryJobResources?api-version=2026-12-31-preview&$skipToken=eyJuZXh0UGFnZSI6Mn0%3D"),
 		// 	},
 		// }
 	}

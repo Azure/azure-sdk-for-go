@@ -7,11 +7,11 @@ package armresiliencemanagement_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement/v2"
 	"log"
 )
 
-// Generated from example definition: 2026-11-30-preview/OperationStatus_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/OperationStatus_Get_MaximumSet_Gen.json
 func ExampleOperationStatusClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

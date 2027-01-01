@@ -19,7 +19,7 @@ import (
 // RecoveryPlanActionsClient - Actions for managing Recovery Orchestration Plans.
 // Don't use this type directly, use NewRecoveryPlanActionsClient() instead.
 //
-// Generated from API version 2026-11-30-preview
+// Generated from API version 2026-12-31-preview
 type RecoveryPlanActionsClient struct {
 	internal *arm.Client
 }
@@ -103,7 +103,7 @@ func (client *RecoveryPlanActionsClient) checkReadinessCreateRequest(ctx context
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -174,7 +174,7 @@ func (client *RecoveryPlanActionsClient) failoverCreateRequest(ctx context.Conte
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -250,10 +250,91 @@ func (client *RecoveryPlanActionsClient) failoverCommitCreateRequest(ctx context
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
+	return req, nil
+}
+
+// BeginFetchRecoveryPoints - Fetches the recovery point selected for each selected recovery resource using the effective
+// recovery point policy. Request policy overrides apply only to this request and do not modify saved profiles. The final
+// result of the long-running operation contains the selected recovery points.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - serviceGroupName - The name of the service group.
+//   - operationID - A GUID that represents the Long Running OperationId.
+//   - recoveryPlanName - The name of the recovery orchestration plan.
+//   - options - RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions contains the optional parameters for the RecoveryPlanActionsClient.BeginFetchRecoveryPoints
+//     method.
+func (client *RecoveryPlanActionsClient) BeginFetchRecoveryPoints(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions) (*runtime.Poller[RecoveryPlanActionsClientFetchRecoveryPointsResponse], error) {
+	if options == nil || options.ResumeToken == "" {
+		resp, err := client.fetchRecoveryPoints(ctx, serviceGroupName, operationID, recoveryPlanName, options)
+		if err != nil {
+			return nil, err
+		}
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[RecoveryPlanActionsClientFetchRecoveryPointsResponse]{
+			Tracer: client.internal.Tracer(),
+		})
+		return poller, err
+	} else {
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[RecoveryPlanActionsClientFetchRecoveryPointsResponse]{
+			Tracer: client.internal.Tracer(),
+		})
+	}
+}
+
+// fetchRecoveryPoints - Fetches the recovery point selected for each selected recovery resource using the effective recovery
+// point policy. Request policy overrides apply only to this request and do not modify saved profiles. The final result of
+// the long-running operation contains the selected recovery points.
+// If the operation fails it returns an *azcore.ResponseError type.
+func (client *RecoveryPlanActionsClient) fetchRecoveryPoints(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions) (*http.Response, error) {
+	var err error
+	const operationName = "RecoveryPlanActionsClient.BeginFetchRecoveryPoints"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.fetchRecoveryPointsCreateRequest(ctx, serviceGroupName, operationID, recoveryPlanName, options)
+	if err != nil {
+		return nil, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return nil, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted) {
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
+	}
+	return httpResp, nil
+}
+
+// fetchRecoveryPointsCreateRequest creates the fetchRecoveryPoints request.
+func (client *RecoveryPlanActionsClient) fetchRecoveryPointsCreateRequest(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions) (*policy.Request, error) {
+	urlPath := "/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/fetchRecoveryPoints"
+	if serviceGroupName == "" {
+		return nil, errors.New("parameter serviceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{serviceGroupName}", url.PathEscape(serviceGroupName))
+	if recoveryPlanName == "" {
+		return nil, errors.New("parameter recoveryPlanName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{recoveryPlanName}", url.PathEscape(recoveryPlanName))
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20261231Preview)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	req.Raw().Header["operation-id"] = []string{operationID}
+	if options != nil && options.Body != nil {
+		req.Raw().Header["Content-Type"] = []string{"application/json"}
+		if err := runtime.MarshalAsJSON(req, *options.Body); err != nil {
+			return nil, err
+		}
+		return req, nil
+	}
 	return req, nil
 }
 
@@ -320,7 +401,7 @@ func (client *RecoveryPlanActionsClient) finalizeCreateRequest(ctx context.Conte
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["operation-id"] = []string{operationID}
 	return req, nil
@@ -389,7 +470,88 @@ func (client *RecoveryPlanActionsClient) reprotectCreateRequest(ctx context.Cont
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	req.Raw().Header["operation-id"] = []string{operationID}
+	if options != nil && options.Body != nil {
+		req.Raw().Header["Content-Type"] = []string{"application/json"}
+		if err := runtime.MarshalAsJSON(req, *options.Body); err != nil {
+			return nil, err
+		}
+		return req, nil
+	}
+	return req, nil
+}
+
+// BeginRestore - Starts a restore job for the selected included recovery resources. Omitted request content selects all included
+// resources using policy defaults. Recovery point selections and policy overrides apply only to this request and do not modify
+// saved profiles.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - serviceGroupName - The name of the service group.
+//   - operationID - A GUID that represents the Long Running OperationId.
+//   - recoveryPlanName - The name of the recovery orchestration plan.
+//   - options - RecoveryPlanActionsClientBeginRestoreOptions contains the optional parameters for the RecoveryPlanActionsClient.BeginRestore
+//     method.
+func (client *RecoveryPlanActionsClient) BeginRestore(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginRestoreOptions) (*runtime.Poller[RecoveryPlanActionsClientRestoreResponse], error) {
+	if options == nil || options.ResumeToken == "" {
+		resp, err := client.restore(ctx, serviceGroupName, operationID, recoveryPlanName, options)
+		if err != nil {
+			return nil, err
+		}
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[RecoveryPlanActionsClientRestoreResponse]{
+			Tracer: client.internal.Tracer(),
+		})
+		return poller, err
+	} else {
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[RecoveryPlanActionsClientRestoreResponse]{
+			Tracer: client.internal.Tracer(),
+		})
+	}
+}
+
+// restore - Starts a restore job for the selected included recovery resources. Omitted request content selects all included
+// resources using policy defaults. Recovery point selections and policy overrides apply only to this request and do not modify
+// saved profiles.
+// If the operation fails it returns an *azcore.ResponseError type.
+func (client *RecoveryPlanActionsClient) restore(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginRestoreOptions) (*http.Response, error) {
+	var err error
+	const operationName = "RecoveryPlanActionsClient.BeginRestore"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.restoreCreateRequest(ctx, serviceGroupName, operationID, recoveryPlanName, options)
+	if err != nil {
+		return nil, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return nil, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted) {
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
+	}
+	return httpResp, nil
+}
+
+// restoreCreateRequest creates the restore request.
+func (client *RecoveryPlanActionsClient) restoreCreateRequest(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginRestoreOptions) (*policy.Request, error) {
+	urlPath := "/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/restore"
+	if serviceGroupName == "" {
+		return nil, errors.New("parameter serviceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{serviceGroupName}", url.PathEscape(serviceGroupName))
+	if recoveryPlanName == "" {
+		return nil, errors.New("parameter recoveryPlanName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{recoveryPlanName}", url.PathEscape(recoveryPlanName))
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -468,7 +630,7 @@ func (client *RecoveryPlanActionsClient) testFailoverCreateRequest(ctx context.C
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -545,7 +707,7 @@ func (client *RecoveryPlanActionsClient) testFailoverCleanupCreateRequest(ctx co
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -620,7 +782,7 @@ func (client *RecoveryPlanActionsClient) updateResourcesCreateRequest(ctx contex
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -697,7 +859,7 @@ func (client *RecoveryPlanActionsClient) validateForFailoverCreateRequest(ctx co
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -773,7 +935,7 @@ func (client *RecoveryPlanActionsClient) validateForFailoverCommitCreateRequest(
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -846,7 +1008,7 @@ func (client *RecoveryPlanActionsClient) validateForOperationCreateRequest(ctx c
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["operation-id"] = []string{operationID}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -921,7 +1083,90 @@ func (client *RecoveryPlanActionsClient) validateForReprotectCreateRequest(ctx c
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	req.Raw().Header["operation-id"] = []string{operationID}
+	if options != nil && options.Body != nil {
+		req.Raw().Header["Content-Type"] = []string{"application/json"}
+		if err := runtime.MarshalAsJSON(req, *options.Body); err != nil {
+			return nil, err
+		}
+		return req, nil
+	}
+	return req, nil
+}
+
+// BeginValidateForRestore - Starts a job to validate restore readiness for the selected included recovery resources. Returns
+// a job acknowledgement, not qualification results. Readiness failures are reported through the job, task, and job resource
+// error details. Omitted request content selects all included resources using policy defaults; request overrides do not modify
+// saved profiles.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - serviceGroupName - The name of the service group.
+//   - operationID - A GUID that represents the Long Running OperationId.
+//   - recoveryPlanName - The name of the recovery orchestration plan.
+//   - options - RecoveryPlanActionsClientBeginValidateForRestoreOptions contains the optional parameters for the RecoveryPlanActionsClient.BeginValidateForRestore
+//     method.
+func (client *RecoveryPlanActionsClient) BeginValidateForRestore(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginValidateForRestoreOptions) (*runtime.Poller[RecoveryPlanActionsClientValidateForRestoreResponse], error) {
+	if options == nil || options.ResumeToken == "" {
+		resp, err := client.validateForRestore(ctx, serviceGroupName, operationID, recoveryPlanName, options)
+		if err != nil {
+			return nil, err
+		}
+		poller, err := runtime.NewPoller(resp, client.internal.Pipeline(), &runtime.NewPollerOptions[RecoveryPlanActionsClientValidateForRestoreResponse]{
+			Tracer: client.internal.Tracer(),
+		})
+		return poller, err
+	} else {
+		return runtime.NewPollerFromResumeToken(options.ResumeToken, client.internal.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[RecoveryPlanActionsClientValidateForRestoreResponse]{
+			Tracer: client.internal.Tracer(),
+		})
+	}
+}
+
+// validateForRestore - Starts a job to validate restore readiness for the selected included recovery resources. Returns a
+// job acknowledgement, not qualification results. Readiness failures are reported through the job, task, and job resource
+// error details. Omitted request content selects all included resources using policy defaults; request overrides do not modify
+// saved profiles.
+// If the operation fails it returns an *azcore.ResponseError type.
+func (client *RecoveryPlanActionsClient) validateForRestore(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginValidateForRestoreOptions) (*http.Response, error) {
+	var err error
+	const operationName = "RecoveryPlanActionsClient.BeginValidateForRestore"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.validateForRestoreCreateRequest(ctx, serviceGroupName, operationID, recoveryPlanName, options)
+	if err != nil {
+		return nil, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return nil, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusOK, http.StatusAccepted) {
+		err = runtime.NewResponseError(httpResp)
+		return nil, err
+	}
+	return httpResp, nil
+}
+
+// validateForRestoreCreateRequest creates the validateForRestore request.
+func (client *RecoveryPlanActionsClient) validateForRestoreCreateRequest(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *RecoveryPlanActionsClientBeginValidateForRestoreOptions) (*policy.Request, error) {
+	urlPath := "/providers/Microsoft.Management/serviceGroups/{serviceGroupName}/providers/Microsoft.AzureResilienceManagement/recoveryPlans/{recoveryPlanName}/validateForRestore"
+	if serviceGroupName == "" {
+		return nil, errors.New("parameter serviceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{serviceGroupName}", url.PathEscape(serviceGroupName))
+	if recoveryPlanName == "" {
+		return nil, errors.New("parameter recoveryPlanName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{recoveryPlanName}", url.PathEscape(recoveryPlanName))
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -1001,7 +1246,7 @@ func (client *RecoveryPlanActionsClient) validateForTestFailoverCreateRequest(ct
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}
@@ -1077,7 +1322,7 @@ func (client *RecoveryPlanActionsClient) validateForTestFailoverCleanupCreateReq
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20261130Preview)
+	reqQP.Set("api-version", version20261231Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["operation-id"] = []string{operationID}

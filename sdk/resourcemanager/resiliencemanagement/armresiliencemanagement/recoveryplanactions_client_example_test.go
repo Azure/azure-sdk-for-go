@@ -8,11 +8,12 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement/v2"
 	"log"
+	"time"
 )
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_CheckReadiness_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_CheckReadiness_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginCheckReadiness() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -38,7 +39,7 @@ func ExampleRecoveryPlanActionsClient_BeginCheckReadiness() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_Failover_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_Failover_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginFailover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -80,7 +81,7 @@ func ExampleRecoveryPlanActionsClient_BeginFailover() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_FailoverCommit_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_FailoverCommit_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginFailoverCommit() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -109,7 +110,94 @@ func ExampleRecoveryPlanActionsClient_BeginFailoverCommit() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_Finalize_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_FetchRecoveryPoints_MaximumSet.json
+func ExampleRecoveryPlanActionsClient_BeginFetchRecoveryPoints_fetchRecoveryPointsWithPlanRecoveryGroupAndRecoveryResourcePolicyOverrides() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armresiliencemanagement.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewRecoveryPlanActionsClient().BeginFetchRecoveryPoints(ctx, "sampleServiceGroupName", "d02c569b-7362-4815-a215-f92a17865f33", "samplePlanName", &armresiliencemanagement.RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions{
+		Body: &armresiliencemanagement.FetchRecoveryPointsRequest{
+			RecoveryPointPolicy: &armresiliencemanagement.RecoveryPointPolicy{
+				Type: to.Ptr(armresiliencemanagement.RecoveryPointPolicyTypeLatest),
+				BackupType: []*armresiliencemanagement.BackupType{
+					to.Ptr(armresiliencemanagement.BackupTypeSnapshot),
+				},
+				RecoveryPointHealthStatus: to.Ptr(armresiliencemanagement.RecoveryPointHealthStatusHealthyAndUnknown),
+			},
+			RecoveryGroups: []*armresiliencemanagement.RecoveryGroupsInput{
+				{
+					RecoveryGroupID: to.Ptr("82647166-048a-4914-9b48-90514eb8de4e"),
+					RecoveryPointPolicy: &armresiliencemanagement.RecoveryPointPolicy{
+						Type:             to.Ptr(armresiliencemanagement.RecoveryPointPolicyTypeRandom),
+						LookbackDuration: to.Ptr("P7D"),
+						BackupType: []*armresiliencemanagement.BackupType{
+							to.Ptr(armresiliencemanagement.BackupTypeSnapshot),
+						},
+						RecoveryPointHealthStatus: to.Ptr(armresiliencemanagement.RecoveryPointHealthStatusHealthyOnly),
+					},
+				},
+			},
+			RecoveryResources: []*armresiliencemanagement.RecoveryResourcePolicySet{
+				{
+					RecoveryResourceIDs: []*string{
+						to.Ptr("23456789-0123-4567-8901-234567890123"),
+					},
+					RecoveryPointPolicy: &armresiliencemanagement.RecoveryPointPolicy{
+						Type: to.Ptr(armresiliencemanagement.RecoveryPointPolicyTypeLatest),
+						BackupType: []*armresiliencemanagement.BackupType{
+							to.Ptr(armresiliencemanagement.BackupTypeFullDifferential),
+						},
+					},
+				},
+			},
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armresiliencemanagement.RecoveryPlanActionsClientFetchRecoveryPointsResponse{
+	// }
+}
+
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_FetchRecoveryPoints_MinimumSet.json
+func ExampleRecoveryPlanActionsClient_BeginFetchRecoveryPoints_fetchRecoveryPointsForAllIncludedRecoveryResourcesUsingPolicyDefaults() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armresiliencemanagement.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewRecoveryPlanActionsClient().BeginFetchRecoveryPoints(ctx, "sampleServiceGroupName", "d02c569b-7362-4815-a215-f92a17865f33", "samplePlanName", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armresiliencemanagement.RecoveryPlanActionsClientFetchRecoveryPointsResponse{
+	// }
+}
+
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_Finalize_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginFinalize() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -130,7 +218,7 @@ func ExampleRecoveryPlanActionsClient_BeginFinalize() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_Reprotect_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_Reprotect_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginReprotect() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -166,7 +254,97 @@ func ExampleRecoveryPlanActionsClient_BeginReprotect() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_TestFailover_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_Restore_MaximumSet.json
+func ExampleRecoveryPlanActionsClient_BeginRestore_restoreSelectedRecoveryResourcesWithRecoveryGroupAndOperationPolicies() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armresiliencemanagement.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewRecoveryPlanActionsClient().BeginRestore(ctx, "sampleServiceGroupName", "d02c569b-7362-4815-a215-f92a17865f33", "samplePlanName", &armresiliencemanagement.RecoveryPlanActionsClientBeginRestoreOptions{
+		Body: &armresiliencemanagement.RecoveryPlanRestoreContent{
+			ResourceFilter: &armresiliencemanagement.RestoreResourceFilter{
+				FilterType: to.Ptr(armresiliencemanagement.RestoreFilterTypeInclude),
+				RecoveryResources: []*armresiliencemanagement.RecoveryResourcesInput{
+					{
+						RecoveryResourceID: to.Ptr("12345678-9012-3456-7890-123456789012"),
+						RecoveryPointID:    to.Ptr("recovery-point-001"),
+					},
+					{
+						RecoveryResourceID: to.Ptr("23456789-0123-4567-8901-234567890123"),
+						PointInTime:        to.Ptr(time.Date(2026, time.December, 29, 8, 30, 0, 0, time.UTC)),
+					},
+				},
+				WorkloadTypes: []*armresiliencemanagement.WorkloadType{
+					to.Ptr(armresiliencemanagement.WorkloadTypeAzureVM),
+				},
+				RecoveryGroups: []*armresiliencemanagement.RecoveryGroupsInput{
+					{
+						RecoveryGroupID: to.Ptr("82647166-048a-4914-9b48-90514eb8de4e"),
+						RecoveryPointPolicy: &armresiliencemanagement.RecoveryPointPolicy{
+							Type:             to.Ptr(armresiliencemanagement.RecoveryPointPolicyTypeRandom),
+							LookbackDuration: to.Ptr("P7D"),
+							BackupType: []*armresiliencemanagement.BackupType{
+								to.Ptr(armresiliencemanagement.BackupTypeSnapshot),
+							},
+							RecoveryPointHealthStatus: to.Ptr(armresiliencemanagement.RecoveryPointHealthStatusHealthyOnly),
+						},
+					},
+				},
+			},
+			RecoveryPointPolicy: &armresiliencemanagement.RecoveryPointPolicy{
+				Type: to.Ptr(armresiliencemanagement.RecoveryPointPolicyTypeLatest),
+				BackupType: []*armresiliencemanagement.BackupType{
+					to.Ptr(armresiliencemanagement.BackupTypeSnapshot),
+				},
+				RecoveryPointHealthStatus: to.Ptr(armresiliencemanagement.RecoveryPointHealthStatusAll),
+			},
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armresiliencemanagement.RecoveryPlanActionsClientRestoreResponse{
+	// }
+}
+
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_Restore_MinimumSet.json
+func ExampleRecoveryPlanActionsClient_BeginRestore_restoreAllIncludedRecoveryResourcesUsingPolicyDefaults() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armresiliencemanagement.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewRecoveryPlanActionsClient().BeginRestore(ctx, "sampleServiceGroupName", "d02c569b-7362-4815-a215-f92a17865f33", "samplePlanName", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armresiliencemanagement.RecoveryPlanActionsClientRestoreResponse{
+	// }
+}
+
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_TestFailover_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginTestFailover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -208,7 +386,7 @@ func ExampleRecoveryPlanActionsClient_BeginTestFailover() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_TestFailoverCleanup_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_TestFailoverCleanup_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginTestFailoverCleanup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -239,7 +417,7 @@ func ExampleRecoveryPlanActionsClient_BeginTestFailoverCleanup() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_UpdateResources_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_UpdateResources_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginUpdateResources() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -368,7 +546,7 @@ func ExampleRecoveryPlanActionsClient_BeginUpdateResources() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_ValidateForFailover_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForFailover_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginValidateForFailover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -514,7 +692,7 @@ func ExampleRecoveryPlanActionsClient_BeginValidateForFailover() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_ValidateForFailoverCommit_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForFailoverCommit_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginValidateForFailoverCommit() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -628,7 +806,7 @@ func ExampleRecoveryPlanActionsClient_BeginValidateForFailoverCommit() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_ValidateForOperation_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForOperation_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginValidateForOperation() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -651,7 +829,7 @@ func ExampleRecoveryPlanActionsClient_BeginValidateForOperation() {
 	}
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_ValidateForReprotect_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForReprotect_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginValidateForReprotect() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -772,7 +950,142 @@ func ExampleRecoveryPlanActionsClient_BeginValidateForReprotect() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_ValidateForTestFailover_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForRestore_ExcludeResources.json
+func ExampleRecoveryPlanActionsClient_BeginValidateForRestore_validateRestoreReadinessExcludingSelectedResourcesAndRecoveryGroups() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armresiliencemanagement.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewRecoveryPlanActionsClient().BeginValidateForRestore(ctx, "sampleServiceGroupName", "d02c569b-7362-4815-a215-f92a17865f33", "samplePlanName", &armresiliencemanagement.RecoveryPlanActionsClientBeginValidateForRestoreOptions{
+		Body: &armresiliencemanagement.RecoveryPlanRestoreContent{
+			ResourceFilter: &armresiliencemanagement.RestoreResourceFilter{
+				FilterType: to.Ptr(armresiliencemanagement.RestoreFilterTypeExclude),
+				RecoveryResources: []*armresiliencemanagement.RecoveryResourcesInput{
+					{
+						RecoveryResourceID: to.Ptr("12345678-9012-3456-7890-123456789012"),
+					},
+				},
+				WorkloadTypes: []*armresiliencemanagement.WorkloadType{
+					to.Ptr(armresiliencemanagement.WorkloadTypeAzureFileShare),
+				},
+				RecoveryGroups: []*armresiliencemanagement.RecoveryGroupsInput{
+					{
+						RecoveryGroupID: to.Ptr("82647166-048a-4914-9b48-90514eb8de4e"),
+					},
+				},
+			},
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armresiliencemanagement.RecoveryPlanActionsClientValidateForRestoreResponse{
+	// }
+}
+
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForRestore_MaximumSet.json
+func ExampleRecoveryPlanActionsClient_BeginValidateForRestore_validateRestoreReadinessWithResourceSelectionsAndRecoveryGroupPolicies() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armresiliencemanagement.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewRecoveryPlanActionsClient().BeginValidateForRestore(ctx, "sampleServiceGroupName", "d02c569b-7362-4815-a215-f92a17865f33", "samplePlanName", &armresiliencemanagement.RecoveryPlanActionsClientBeginValidateForRestoreOptions{
+		Body: &armresiliencemanagement.RecoveryPlanRestoreContent{
+			ResourceFilter: &armresiliencemanagement.RestoreResourceFilter{
+				FilterType: to.Ptr(armresiliencemanagement.RestoreFilterTypeInclude),
+				RecoveryResources: []*armresiliencemanagement.RecoveryResourcesInput{
+					{
+						RecoveryResourceID: to.Ptr("12345678-9012-3456-7890-123456789012"),
+						RecoveryPointID:    to.Ptr("recovery-point-001"),
+					},
+					{
+						RecoveryResourceID: to.Ptr("23456789-0123-4567-8901-234567890123"),
+						PointInTime:        to.Ptr(time.Date(2026, time.December, 29, 8, 30, 0, 0, time.UTC)),
+					},
+				},
+				WorkloadTypes: []*armresiliencemanagement.WorkloadType{
+					to.Ptr(armresiliencemanagement.WorkloadTypeAzureVM),
+				},
+				RecoveryGroups: []*armresiliencemanagement.RecoveryGroupsInput{
+					{
+						RecoveryGroupID: to.Ptr("82647166-048a-4914-9b48-90514eb8de4e"),
+						RecoveryPointPolicy: &armresiliencemanagement.RecoveryPointPolicy{
+							Type: to.Ptr(armresiliencemanagement.RecoveryPointPolicyTypeLatest),
+							BackupType: []*armresiliencemanagement.BackupType{
+								to.Ptr(armresiliencemanagement.BackupTypeSnapshot),
+							},
+							RecoveryPointHealthStatus: to.Ptr(armresiliencemanagement.RecoveryPointHealthStatusHealthyAndUnknown),
+						},
+					},
+				},
+			},
+			RecoveryPointPolicy: &armresiliencemanagement.RecoveryPointPolicy{
+				Type:      to.Ptr(armresiliencemanagement.RecoveryPointPolicyTypeRandom),
+				StartTime: to.Ptr(time.Date(2026, time.December, 20, 0, 0, 0, 0, time.UTC)),
+				EndTime:   to.Ptr(time.Date(2026, time.December, 27, 0, 0, 0, 0, time.UTC)),
+				BackupType: []*armresiliencemanagement.BackupType{
+					to.Ptr(armresiliencemanagement.BackupTypeSnapshot),
+				},
+				RecoveryPointHealthStatus: to.Ptr(armresiliencemanagement.RecoveryPointHealthStatusHealthyOnly),
+			},
+		}})
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armresiliencemanagement.RecoveryPlanActionsClientValidateForRestoreResponse{
+	// }
+}
+
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForRestore_MinimumSet.json
+func ExampleRecoveryPlanActionsClient_BeginValidateForRestore_validateRestoreReadinessForAllIncludedRecoveryResources() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	clientFactory, err := armresiliencemanagement.NewClientFactory("<subscriptionID>", cred, nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	poller, err := clientFactory.NewRecoveryPlanActionsClient().BeginValidateForRestore(ctx, "sampleServiceGroupName", "d02c569b-7362-4815-a215-f92a17865f33", "samplePlanName", nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	res, err := poller.PollUntilDone(ctx, nil)
+	if err != nil {
+		log.Fatalf("failed to poll the result: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = armresiliencemanagement.RecoveryPlanActionsClientValidateForRestoreResponse{
+	// }
+}
+
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForTestFailover_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginValidateForTestFailover() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -893,7 +1206,7 @@ func ExampleRecoveryPlanActionsClient_BeginValidateForTestFailover() {
 	// }
 }
 
-// Generated from example definition: 2026-11-30-preview/RecoveryPlanActions_ValidateForTestFailoverCleanup_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-31-preview/RecoveryPlanActions_ValidateForTestFailoverCleanup_MaximumSet_Gen.json
 func ExampleRecoveryPlanActionsClient_BeginValidateForTestFailoverCleanup() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

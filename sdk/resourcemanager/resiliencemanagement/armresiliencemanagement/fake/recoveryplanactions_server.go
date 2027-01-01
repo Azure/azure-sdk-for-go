@@ -11,7 +11,7 @@ import (
 	azfake "github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resiliencemanagement/armresiliencemanagement/v2"
 	"net/http"
 	"net/url"
 	"reflect"
@@ -33,6 +33,10 @@ type RecoveryPlanActionsServer struct {
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginFailoverCommit func(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *armresiliencemanagement.RecoveryPlanActionsClientBeginFailoverCommitOptions) (resp azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFailoverCommitResponse], errResp azfake.ErrorResponder)
 
+	// BeginFetchRecoveryPoints is the fake for method RecoveryPlanActionsClient.BeginFetchRecoveryPoints
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
+	BeginFetchRecoveryPoints func(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *armresiliencemanagement.RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions) (resp azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFetchRecoveryPointsResponse], errResp azfake.ErrorResponder)
+
 	// BeginFinalize is the fake for method RecoveryPlanActionsClient.BeginFinalize
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginFinalize func(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *armresiliencemanagement.RecoveryPlanActionsClientBeginFinalizeOptions) (resp azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFinalizeResponse], errResp azfake.ErrorResponder)
@@ -40,6 +44,10 @@ type RecoveryPlanActionsServer struct {
 	// BeginReprotect is the fake for method RecoveryPlanActionsClient.BeginReprotect
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginReprotect func(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *armresiliencemanagement.RecoveryPlanActionsClientBeginReprotectOptions) (resp azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientReprotectResponse], errResp azfake.ErrorResponder)
+
+	// BeginRestore is the fake for method RecoveryPlanActionsClient.BeginRestore
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
+	BeginRestore func(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *armresiliencemanagement.RecoveryPlanActionsClientBeginRestoreOptions) (resp azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientRestoreResponse], errResp azfake.ErrorResponder)
 
 	// BeginTestFailover is the fake for method RecoveryPlanActionsClient.BeginTestFailover
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
@@ -69,6 +77,10 @@ type RecoveryPlanActionsServer struct {
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginValidateForReprotect func(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *armresiliencemanagement.RecoveryPlanActionsClientBeginValidateForReprotectOptions) (resp azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForReprotectResponse], errResp azfake.ErrorResponder)
 
+	// BeginValidateForRestore is the fake for method RecoveryPlanActionsClient.BeginValidateForRestore
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
+	BeginValidateForRestore func(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, options *armresiliencemanagement.RecoveryPlanActionsClientBeginValidateForRestoreOptions) (resp azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForRestoreResponse], errResp azfake.ErrorResponder)
+
 	// BeginValidateForTestFailover is the fake for method RecoveryPlanActionsClient.BeginValidateForTestFailover
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
 	BeginValidateForTestFailover func(ctx context.Context, serviceGroupName string, operationID string, recoveryPlanName string, body armresiliencemanagement.FailoverRequest, options *armresiliencemanagement.RecoveryPlanActionsClientBeginValidateForTestFailoverOptions) (resp azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForTestFailoverResponse], errResp azfake.ErrorResponder)
@@ -87,8 +99,10 @@ func NewRecoveryPlanActionsServerTransport(srv *RecoveryPlanActionsServer) *Reco
 		beginCheckReadiness:                 newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientCheckReadinessResponse]](),
 		beginFailover:                       newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFailoverResponse]](),
 		beginFailoverCommit:                 newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFailoverCommitResponse]](),
+		beginFetchRecoveryPoints:            newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFetchRecoveryPointsResponse]](),
 		beginFinalize:                       newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFinalizeResponse]](),
 		beginReprotect:                      newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientReprotectResponse]](),
+		beginRestore:                        newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientRestoreResponse]](),
 		beginTestFailover:                   newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientTestFailoverResponse]](),
 		beginTestFailoverCleanup:            newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientTestFailoverCleanupResponse]](),
 		beginUpdateResources:                newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientUpdateResourcesResponse]](),
@@ -96,6 +110,7 @@ func NewRecoveryPlanActionsServerTransport(srv *RecoveryPlanActionsServer) *Reco
 		beginValidateForFailoverCommit:      newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForFailoverCommitResponse]](),
 		beginValidateForOperation:           newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForOperationResponse]](),
 		beginValidateForReprotect:           newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForReprotectResponse]](),
+		beginValidateForRestore:             newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForRestoreResponse]](),
 		beginValidateForTestFailover:        newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForTestFailoverResponse]](),
 		beginValidateForTestFailoverCleanup: newTracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForTestFailoverCleanupResponse]](),
 	}
@@ -108,8 +123,10 @@ type RecoveryPlanActionsServerTransport struct {
 	beginCheckReadiness                 *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientCheckReadinessResponse]]
 	beginFailover                       *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFailoverResponse]]
 	beginFailoverCommit                 *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFailoverCommitResponse]]
+	beginFetchRecoveryPoints            *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFetchRecoveryPointsResponse]]
 	beginFinalize                       *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientFinalizeResponse]]
 	beginReprotect                      *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientReprotectResponse]]
+	beginRestore                        *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientRestoreResponse]]
 	beginTestFailover                   *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientTestFailoverResponse]]
 	beginTestFailoverCleanup            *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientTestFailoverCleanupResponse]]
 	beginUpdateResources                *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientUpdateResourcesResponse]]
@@ -117,6 +134,7 @@ type RecoveryPlanActionsServerTransport struct {
 	beginValidateForFailoverCommit      *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForFailoverCommitResponse]]
 	beginValidateForOperation           *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForOperationResponse]]
 	beginValidateForReprotect           *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForReprotectResponse]]
+	beginValidateForRestore             *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForRestoreResponse]]
 	beginValidateForTestFailover        *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForTestFailoverResponse]]
 	beginValidateForTestFailoverCleanup *tracker[azfake.PollerResponder[armresiliencemanagement.RecoveryPlanActionsClientValidateForTestFailoverCleanupResponse]]
 }
@@ -148,10 +166,14 @@ func (r *RecoveryPlanActionsServerTransport) dispatchToMethodFake(req *http.Requ
 				res.resp, res.err = r.dispatchBeginFailover(req)
 			case "RecoveryPlanActionsClient.BeginFailoverCommit":
 				res.resp, res.err = r.dispatchBeginFailoverCommit(req)
+			case "RecoveryPlanActionsClient.BeginFetchRecoveryPoints":
+				res.resp, res.err = r.dispatchBeginFetchRecoveryPoints(req)
 			case "RecoveryPlanActionsClient.BeginFinalize":
 				res.resp, res.err = r.dispatchBeginFinalize(req)
 			case "RecoveryPlanActionsClient.BeginReprotect":
 				res.resp, res.err = r.dispatchBeginReprotect(req)
+			case "RecoveryPlanActionsClient.BeginRestore":
+				res.resp, res.err = r.dispatchBeginRestore(req)
 			case "RecoveryPlanActionsClient.BeginTestFailover":
 				res.resp, res.err = r.dispatchBeginTestFailover(req)
 			case "RecoveryPlanActionsClient.BeginTestFailoverCleanup":
@@ -166,6 +188,8 @@ func (r *RecoveryPlanActionsServerTransport) dispatchToMethodFake(req *http.Requ
 				res.resp, res.err = r.dispatchBeginValidateForOperation(req)
 			case "RecoveryPlanActionsClient.BeginValidateForReprotect":
 				res.resp, res.err = r.dispatchBeginValidateForReprotect(req)
+			case "RecoveryPlanActionsClient.BeginValidateForRestore":
+				res.resp, res.err = r.dispatchBeginValidateForRestore(req)
 			case "RecoveryPlanActionsClient.BeginValidateForTestFailover":
 				res.resp, res.err = r.dispatchBeginValidateForTestFailover(req)
 			case "RecoveryPlanActionsClient.BeginValidateForTestFailoverCleanup":
@@ -322,6 +346,60 @@ func (r *RecoveryPlanActionsServerTransport) dispatchBeginFailoverCommit(req *ht
 	return resp, nil
 }
 
+func (r *RecoveryPlanActionsServerTransport) dispatchBeginFetchRecoveryPoints(req *http.Request) (*http.Response, error) {
+	if r.srv.BeginFetchRecoveryPoints == nil {
+		return nil, &nonRetriableError{errors.New("fake for method BeginFetchRecoveryPoints not implemented")}
+	}
+	beginFetchRecoveryPoints := r.beginFetchRecoveryPoints.get(req)
+	if beginFetchRecoveryPoints == nil {
+		const regexStr = `/providers/Microsoft\.Management/serviceGroups/(?P<serviceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.AzureResilienceManagement/recoveryPlans/(?P<recoveryPlanName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/fetchRecoveryPoints`
+		regex := regexp.MustCompile(regexStr)
+		matches := regex.FindStringSubmatch(req.URL.EscapedPath())
+		if len(matches) < 3 {
+			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
+		}
+		body, err := server.UnmarshalRequestAsJSON[armresiliencemanagement.FetchRecoveryPointsRequest](req)
+		if err != nil {
+			return nil, err
+		}
+		serviceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("serviceGroupName")])
+		if err != nil {
+			return nil, err
+		}
+		recoveryPlanNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("recoveryPlanName")])
+		if err != nil {
+			return nil, err
+		}
+		var options *armresiliencemanagement.RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions
+		if !reflect.ValueOf(body).IsZero() {
+			options = &armresiliencemanagement.RecoveryPlanActionsClientBeginFetchRecoveryPointsOptions{
+				Body: &body,
+			}
+		}
+		respr, errRespr := r.srv.BeginFetchRecoveryPoints(req.Context(), serviceGroupNameParam, getHeaderValue(req.Header, "operation-id"), recoveryPlanNameParam, options)
+		if respErr := server.GetError(errRespr, req); respErr != nil {
+			return nil, respErr
+		}
+		beginFetchRecoveryPoints = &respr
+		r.beginFetchRecoveryPoints.add(req, beginFetchRecoveryPoints)
+	}
+
+	resp, err := server.PollerResponderNext(beginFetchRecoveryPoints, req)
+	if err != nil {
+		return nil, err
+	}
+
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted, http.StatusNoContent}, resp.StatusCode) {
+		r.beginFetchRecoveryPoints.remove(req)
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted, http.StatusNoContent", resp.StatusCode)}
+	}
+	if !server.PollerResponderMore(beginFetchRecoveryPoints) {
+		r.beginFetchRecoveryPoints.remove(req)
+	}
+
+	return resp, nil
+}
+
 func (r *RecoveryPlanActionsServerTransport) dispatchBeginFinalize(req *http.Request) (*http.Response, error) {
 	if r.srv.BeginFinalize == nil {
 		return nil, &nonRetriableError{errors.New("fake for method BeginFinalize not implemented")}
@@ -415,6 +493,60 @@ func (r *RecoveryPlanActionsServerTransport) dispatchBeginReprotect(req *http.Re
 	}
 	if !server.PollerResponderMore(beginReprotect) {
 		r.beginReprotect.remove(req)
+	}
+
+	return resp, nil
+}
+
+func (r *RecoveryPlanActionsServerTransport) dispatchBeginRestore(req *http.Request) (*http.Response, error) {
+	if r.srv.BeginRestore == nil {
+		return nil, &nonRetriableError{errors.New("fake for method BeginRestore not implemented")}
+	}
+	beginRestore := r.beginRestore.get(req)
+	if beginRestore == nil {
+		const regexStr = `/providers/Microsoft\.Management/serviceGroups/(?P<serviceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.AzureResilienceManagement/recoveryPlans/(?P<recoveryPlanName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/restore`
+		regex := regexp.MustCompile(regexStr)
+		matches := regex.FindStringSubmatch(req.URL.EscapedPath())
+		if len(matches) < 3 {
+			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
+		}
+		body, err := server.UnmarshalRequestAsJSON[armresiliencemanagement.RecoveryPlanRestoreContent](req)
+		if err != nil {
+			return nil, err
+		}
+		serviceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("serviceGroupName")])
+		if err != nil {
+			return nil, err
+		}
+		recoveryPlanNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("recoveryPlanName")])
+		if err != nil {
+			return nil, err
+		}
+		var options *armresiliencemanagement.RecoveryPlanActionsClientBeginRestoreOptions
+		if !reflect.ValueOf(body).IsZero() {
+			options = &armresiliencemanagement.RecoveryPlanActionsClientBeginRestoreOptions{
+				Body: &body,
+			}
+		}
+		respr, errRespr := r.srv.BeginRestore(req.Context(), serviceGroupNameParam, getHeaderValue(req.Header, "operation-id"), recoveryPlanNameParam, options)
+		if respErr := server.GetError(errRespr, req); respErr != nil {
+			return nil, respErr
+		}
+		beginRestore = &respr
+		r.beginRestore.add(req, beginRestore)
+	}
+
+	resp, err := server.PollerResponderNext(beginRestore, req)
+	if err != nil {
+		return nil, err
+	}
+
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted, http.StatusNoContent}, resp.StatusCode) {
+		r.beginRestore.remove(req)
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted, http.StatusNoContent", resp.StatusCode)}
+	}
+	if !server.PollerResponderMore(beginRestore) {
+		r.beginRestore.remove(req)
 	}
 
 	return resp, nil
@@ -753,6 +885,60 @@ func (r *RecoveryPlanActionsServerTransport) dispatchBeginValidateForReprotect(r
 	}
 	if !server.PollerResponderMore(beginValidateForReprotect) {
 		r.beginValidateForReprotect.remove(req)
+	}
+
+	return resp, nil
+}
+
+func (r *RecoveryPlanActionsServerTransport) dispatchBeginValidateForRestore(req *http.Request) (*http.Response, error) {
+	if r.srv.BeginValidateForRestore == nil {
+		return nil, &nonRetriableError{errors.New("fake for method BeginValidateForRestore not implemented")}
+	}
+	beginValidateForRestore := r.beginValidateForRestore.get(req)
+	if beginValidateForRestore == nil {
+		const regexStr = `/providers/Microsoft\.Management/serviceGroups/(?P<serviceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.AzureResilienceManagement/recoveryPlans/(?P<recoveryPlanName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/validateForRestore`
+		regex := regexp.MustCompile(regexStr)
+		matches := regex.FindStringSubmatch(req.URL.EscapedPath())
+		if len(matches) < 3 {
+			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
+		}
+		body, err := server.UnmarshalRequestAsJSON[armresiliencemanagement.RecoveryPlanRestoreContent](req)
+		if err != nil {
+			return nil, err
+		}
+		serviceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("serviceGroupName")])
+		if err != nil {
+			return nil, err
+		}
+		recoveryPlanNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("recoveryPlanName")])
+		if err != nil {
+			return nil, err
+		}
+		var options *armresiliencemanagement.RecoveryPlanActionsClientBeginValidateForRestoreOptions
+		if !reflect.ValueOf(body).IsZero() {
+			options = &armresiliencemanagement.RecoveryPlanActionsClientBeginValidateForRestoreOptions{
+				Body: &body,
+			}
+		}
+		respr, errRespr := r.srv.BeginValidateForRestore(req.Context(), serviceGroupNameParam, getHeaderValue(req.Header, "operation-id"), recoveryPlanNameParam, options)
+		if respErr := server.GetError(errRespr, req); respErr != nil {
+			return nil, respErr
+		}
+		beginValidateForRestore = &respr
+		r.beginValidateForRestore.add(req, beginValidateForRestore)
+	}
+
+	resp, err := server.PollerResponderNext(beginValidateForRestore, req)
+	if err != nil {
+		return nil, err
+	}
+
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted, http.StatusNoContent}, resp.StatusCode) {
+		r.beginValidateForRestore.remove(req)
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted, http.StatusNoContent", resp.StatusCode)}
+	}
+	if !server.PollerResponderMore(beginValidateForRestore) {
+		r.beginValidateForRestore.remove(req)
 	}
 
 	return resp, nil

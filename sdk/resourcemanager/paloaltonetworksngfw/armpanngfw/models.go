@@ -385,8 +385,18 @@ type FirewallDeploymentProperties struct {
 	// Panorama Configuration
 	PanoramaConfig *PanoramaConfig
 
+	// Time in minutes to keep serving existing traffic during scale-in or upgrade events before removing a firewall instance.
+	// Can only be set on PUT, not updatable via PATCH, Default will be 15.
+	SessionDrainTimeoutInMinutes *int32
+
 	// Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected.
 	StrataCloudManagerConfig *StrataCloudManagerConfig
+
+	// READ-ONLY; The firewall mode this resource provisions, derived by the service from the Marketplace plan.
+	// This property is read-only: any caller-supplied value is discarded and replaced with the mode
+	// derived from the plan. It is absent on firewalls stored before this property was introduced,
+	// and a reader must treat an absent value as CNGFW.
+	FirewallMode *FirewallMode
 
 	// READ-ONLY; Provisioning state of the resource.
 	ProvisioningState *ProvisioningState
@@ -612,6 +622,15 @@ type FrontendSetting struct {
 
 	// REQUIRED; Protocol Type
 	Protocol *ProtocolType
+
+	// Time in minutes an inbound session can stay inactive before termination, Default will be 4.
+	IdleTimeoutInMinutes *int32
+
+	// Hash algorithm used to distribute inbound traffic, Default will be a five-tuple hash.
+	LoadDistribution *LoadDistribution
+
+	// Send a TCP reset when an inactive inbound session is terminated, Default will be Disabled.
+	TCPReset *TCPReset
 }
 
 // GlobalRulestackInfo - PAN Rulestack Describe Object
@@ -946,6 +965,35 @@ type MarketplaceDetails struct {
 	MarketplaceSubscriptionID *string
 }
 
+// MarketplaceOffersResult - The Marketplace offers available to the subscription, each carrying the plans visible to the
+// caller.
+type MarketplaceOffersResult struct {
+	// REQUIRED; The offer groups. An empty catalogue is returned as an empty list.
+	Value []*OfferPlanGroup
+
+	// The link to the next page of offer groups. The catalogue is returned in a single page today,
+	// so this is not populated; it is declared so that pagination can be introduced later without a
+	// breaking change. Clients must follow it when present and stop when it is absent.
+	NextLink *string
+}
+
+// MarketplacePlanInfo - A single Marketplace plan, enriched with the firewall mode it provisions.
+type MarketplacePlanInfo struct {
+	// REQUIRED; The Marketplace plan identifier.
+	PlanID *string
+
+	// The plan description.
+	Description *string
+
+	// The plan display name shown to the customer. The property is omitted when the Marketplace
+	// catalogue does not publish a display name for the plan.
+	DisplayName *string
+
+	// The firewall mode this plan provisions. The property is omitted when the plan cannot be
+	// classified into exactly one mode, in which case the mode is left out rather than guessed.
+	FirewallMode *FirewallMode
+}
+
 // MetricsObject - Config for Metrics for firewall metrics
 type MetricsObject struct {
 	// REQUIRED; Connection string of application insights resource
@@ -1047,6 +1095,12 @@ type NetworkProfile struct {
 	// Egress nat IP to use
 	EgressNatIP []*IPAddress
 
+	// Time in minutes an outbound source NAT session can stay inactive before termination, Default will be 4.
+	OutboundIdleTimeoutInMinutes *int32
+
+	// Send a TCP reset when an inactive outbound source NAT session is terminated, Default will be Enabled.
+	OutboundTCPReset *TCPReset
+
 	// Array of ipv4 destination address for which source NAT is to be performed
 	PrivateSourceNatRulesDestination []*string
 
@@ -1058,6 +1112,37 @@ type NetworkProfile struct {
 
 	// Vwan configurations
 	VwanConfiguration *VwanConfiguration
+}
+
+// OfferPlanGroup - A single Marketplace offer and the plans it exposes to the caller. The entry carries the standard
+// Azure Resource Manager proxy-resource identity.
+type OfferPlanGroup struct {
+	// The resource-specific properties for this resource.
+	Properties *OfferPlanGroupProperties
+
+	// READ-ONLY; Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
+	ID *string
+
+	// READ-ONLY; The name of the resource
+	Name *string
+
+	// READ-ONLY; Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData *SystemData
+
+	// READ-ONLY; The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
+	Type *string
+}
+
+// OfferPlanGroupProperties - The plans belonging to a single Marketplace offer.
+type OfferPlanGroupProperties struct {
+	// REQUIRED; The Marketplace offer identifier.
+	OfferID *string
+
+	// REQUIRED; The plans visible to the caller for this offer. The list may be empty.
+	Plans []*MarketplacePlanInfo
+
+	// REQUIRED; The Marketplace publisher identifier.
+	PublisherID *string
 }
 
 // Operation - REST API Operation
@@ -1478,6 +1563,12 @@ type RulestackProperties struct {
 	ProvisioningState *ProvisioningState
 }
 
+// SCMLinkCodeRequest - The Strata Cloud Manager link code to resolve.
+type SCMLinkCodeRequest struct {
+	// REQUIRED; The Strata Cloud Manager link code supplied by the customer.
+	SCMLinkCode *string
+}
+
 // SecurityServices - security services
 type SecurityServices struct {
 	// Anti spyware Profile data
@@ -1554,6 +1645,10 @@ type StorageAccount struct {
 type StrataCloudManagerConfig struct {
 	// REQUIRED; Strata Cloud Manager name which is intended to manage the policy for this firewall.
 	CloudManagerName *string
+
+	// The Strata Cloud Manager link code supplied by the customer and validated through the
+	// resolveStrataCloudManager provider action.
+	SCMLinkCode *string
 }
 
 // StrataCloudManagerInfo - Strata Cloud Manager Info
@@ -1563,6 +1658,13 @@ type StrataCloudManagerInfo struct {
 
 	// URL for Strata Cloud Manager
 	HubURL *string
+}
+
+// StrataCloudManagerInstance - The Strata Cloud Manager instance a link code is bound to.
+type StrataCloudManagerInstance struct {
+	// REQUIRED; The resolved Strata Cloud Manager instance name. This value feeds
+	// properties.strataCloudManagerConfig.cloudManagerName on the firewall create payload.
+	CloudManagerTenantName *string
 }
 
 // SupportInfo - Support information for the resource

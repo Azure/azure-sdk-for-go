@@ -20,7 +20,7 @@ import (
 // group.
 // Don't use this type directly, use NewCustomCaptureConfigurationsFirewallResourcesClient() instead.
 //
-// Generated from API version 2026-07-29-preview
+// Generated from API version 2026-09-25-preview
 type CustomCaptureConfigurationsFirewallResourcesClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -92,7 +92,7 @@ func (client *CustomCaptureConfigurationsFirewallResourcesClient) createOrUpdate
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260729Preview)
+	reqQP.Set("api-version", version20260925Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -162,7 +162,7 @@ func (client *CustomCaptureConfigurationsFirewallResourcesClient) deleteCreateRe
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260729Preview)
+	reqQP.Set("api-version", version20260925Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -213,7 +213,7 @@ func (client *CustomCaptureConfigurationsFirewallResourcesClient) getCreateReque
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20260729Preview)
+	reqQP.Set("api-version", version20260925Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -290,7 +290,7 @@ func (client *CustomCaptureConfigurationsFirewallResourcesClient) listByFirewall
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20260729Preview)
+		reqQP.Set("api-version", version20260925Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}

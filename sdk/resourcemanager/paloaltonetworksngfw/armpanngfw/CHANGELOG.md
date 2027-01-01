@@ -1,5 +1,36 @@
 # Release History
 
+## 3.0.0-beta.1 (2026-12-16)
+### Breaking Changes
+
+- Field `ProductSerialNumberStatus` of struct `PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse` has been removed
+
+### Features Added
+
+- Package API version: PaloAltoNetworks.Cloudngfw to `2026-09-25-preview`.
+- New enum type `FirewallMode` with values `FirewallModeAIRSM`, `FirewallModeCNGFW`
+- New enum type `LoadDistribution` with values `LoadDistributionDefault`, `LoadDistributionSourceIP`
+- New enum type `TCPReset` with values `TCPResetDisabled`, `TCPResetEnabled`
+- New function `*ClientFactory.NewMarketplaceOffersClient() *MarketplaceOffersClient`
+- New function `*ClientFactory.NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient() *PaloAltoNetworksCloudngfwOperationsOperationGroupClient`
+- New function `NewMarketplaceOffersClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*MarketplaceOffersClient, error)`
+- New function `*MarketplaceOffersClient.Get(ctx context.Context, offerName string, options *MarketplaceOffersClientGetOptions) (MarketplaceOffersClientGetResponse, error)`
+- New function `*MarketplaceOffersClient.NewListBySubscriptionPager(options *MarketplaceOffersClientListBySubscriptionOptions) *runtime.Pager[MarketplaceOffersClientListBySubscriptionResponse]`
+- New function `NewPaloAltoNetworksCloudngfwOperationsOperationGroupClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*PaloAltoNetworksCloudngfwOperationsOperationGroupClient, error)`
+- New function `*PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager(ctx context.Context, body SCMLinkCodeRequest, options *PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions) (PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerResponse, error)`
+- New struct `MarketplaceOffersResult`
+- New struct `MarketplacePlanInfo`
+- New struct `OfferPlanGroup`
+- New struct `OfferPlanGroupProperties`
+- New struct `SCMLinkCodeRequest`
+- New struct `StrataCloudManagerInstance`
+- New field `FirewallMode`, `SessionDrainTimeoutInMinutes` in struct `FirewallDeploymentProperties`
+- New field `IdleTimeoutInMinutes`, `LoadDistribution`, `TCPReset` in struct `FrontendSetting`
+- New field `OutboundIdleTimeoutInMinutes`, `OutboundTCPReset` in struct `NetworkProfile`
+- New field `ProductSerialNumberStatus` in struct `PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusResponse`
+- New field `SCMLinkCode` in struct `StrataCloudManagerConfig`
+
+
 ## 2.1.0-beta.1 (2026-12-15)
 ### Features Added
 

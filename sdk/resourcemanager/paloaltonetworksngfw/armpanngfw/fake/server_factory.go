@@ -48,6 +48,9 @@ type ServerFactory struct {
 	// LogIngestionSettingsResourcesServer contains the fakes for client LogIngestionSettingsResourcesClient
 	LogIngestionSettingsResourcesServer LogIngestionSettingsResourcesServer
 
+	// MarketplaceOffersServer contains the fakes for client MarketplaceOffersClient
+	MarketplaceOffersServer MarketplaceOffersServer
+
 	// MetricsObjectFirewallServer contains the fakes for client MetricsObjectFirewallClient
 	MetricsObjectFirewallServer MetricsObjectFirewallServer
 
@@ -56,6 +59,9 @@ type ServerFactory struct {
 
 	// PaloAltoNetworksCloudngfwOperationsServer contains the fakes for client PaloAltoNetworksCloudngfwOperationsClient
 	PaloAltoNetworksCloudngfwOperationsServer PaloAltoNetworksCloudngfwOperationsServer
+
+	// PaloAltoNetworksCloudngfwOperationsOperationGroupServer contains the fakes for client PaloAltoNetworksCloudngfwOperationsOperationGroupClient
+	PaloAltoNetworksCloudngfwOperationsOperationGroupServer PaloAltoNetworksCloudngfwOperationsOperationGroupServer
 
 	// PostRulesServer contains the fakes for client PostRulesClient
 	PostRulesServer PostRulesServer
@@ -82,26 +88,28 @@ func NewServerFactoryTransport(srv *ServerFactory) *ServerFactoryTransport {
 // ServerFactoryTransport connects instances of armpanngfw.ClientFactory to instances of ServerFactory.
 // Don't use this type directly, use NewServerFactoryTransport instead.
 type ServerFactoryTransport struct {
-	srv                                                  *ServerFactory
-	trMu                                                 sync.Mutex
-	trCertificateObjectGlobalRulestackServer             *CertificateObjectGlobalRulestackServerTransport
-	trCertificateObjectLocalRulestackServer              *CertificateObjectLocalRulestackServerTransport
-	trCustomCaptureConfigurationsFirewallResourcesServer *CustomCaptureConfigurationsFirewallResourcesServerTransport
-	trFirewallStatusServer                               *FirewallStatusServerTransport
-	trFirewallsServer                                    *FirewallsServerTransport
-	trFqdnListGlobalRulestackServer                      *FqdnListGlobalRulestackServerTransport
-	trFqdnListLocalRulestackServer                       *FqdnListLocalRulestackServerTransport
-	trGlobalRulestackServer                              *GlobalRulestackServerTransport
-	trLocalRulesServer                                   *LocalRulesServerTransport
-	trLocalRulestacksServer                              *LocalRulestacksServerTransport
-	trLogIngestionSettingsResourcesServer                *LogIngestionSettingsResourcesServerTransport
-	trMetricsObjectFirewallServer                        *MetricsObjectFirewallServerTransport
-	trOperationsServer                                   *OperationsServerTransport
-	trPaloAltoNetworksCloudngfwOperationsServer          *PaloAltoNetworksCloudngfwOperationsServerTransport
-	trPostRulesServer                                    *PostRulesServerTransport
-	trPreRulesServer                                     *PreRulesServerTransport
-	trPrefixListGlobalRulestackServer                    *PrefixListGlobalRulestackServerTransport
-	trPrefixListLocalRulestackServer                     *PrefixListLocalRulestackServerTransport
+	srv                                                       *ServerFactory
+	trMu                                                      sync.Mutex
+	trCertificateObjectGlobalRulestackServer                  *CertificateObjectGlobalRulestackServerTransport
+	trCertificateObjectLocalRulestackServer                   *CertificateObjectLocalRulestackServerTransport
+	trCustomCaptureConfigurationsFirewallResourcesServer      *CustomCaptureConfigurationsFirewallResourcesServerTransport
+	trFirewallStatusServer                                    *FirewallStatusServerTransport
+	trFirewallsServer                                         *FirewallsServerTransport
+	trFqdnListGlobalRulestackServer                           *FqdnListGlobalRulestackServerTransport
+	trFqdnListLocalRulestackServer                            *FqdnListLocalRulestackServerTransport
+	trGlobalRulestackServer                                   *GlobalRulestackServerTransport
+	trLocalRulesServer                                        *LocalRulesServerTransport
+	trLocalRulestacksServer                                   *LocalRulestacksServerTransport
+	trLogIngestionSettingsResourcesServer                     *LogIngestionSettingsResourcesServerTransport
+	trMarketplaceOffersServer                                 *MarketplaceOffersServerTransport
+	trMetricsObjectFirewallServer                             *MetricsObjectFirewallServerTransport
+	trOperationsServer                                        *OperationsServerTransport
+	trPaloAltoNetworksCloudngfwOperationsServer               *PaloAltoNetworksCloudngfwOperationsServerTransport
+	trPaloAltoNetworksCloudngfwOperationsOperationGroupServer *PaloAltoNetworksCloudngfwOperationsOperationGroupServerTransport
+	trPostRulesServer                                         *PostRulesServerTransport
+	trPreRulesServer                                          *PreRulesServerTransport
+	trPrefixListGlobalRulestackServer                         *PrefixListGlobalRulestackServerTransport
+	trPrefixListLocalRulestackServer                          *PrefixListLocalRulestackServerTransport
 }
 
 // Do implements the policy.Transporter interface for ServerFactoryTransport.
@@ -168,6 +176,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewLogIngestionSettingsResourcesServerTransport(&s.srv.LogIngestionSettingsResourcesServer)
 		})
 		resp, err = s.trLogIngestionSettingsResourcesServer.Do(req)
+	case "MarketplaceOffersClient":
+		initServer(&s.trMu, &s.trMarketplaceOffersServer, func() *MarketplaceOffersServerTransport {
+			return NewMarketplaceOffersServerTransport(&s.srv.MarketplaceOffersServer)
+		})
+		resp, err = s.trMarketplaceOffersServer.Do(req)
 	case "MetricsObjectFirewallClient":
 		initServer(&s.trMu, &s.trMetricsObjectFirewallServer, func() *MetricsObjectFirewallServerTransport {
 			return NewMetricsObjectFirewallServerTransport(&s.srv.MetricsObjectFirewallServer)
@@ -181,6 +194,11 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 			return NewPaloAltoNetworksCloudngfwOperationsServerTransport(&s.srv.PaloAltoNetworksCloudngfwOperationsServer)
 		})
 		resp, err = s.trPaloAltoNetworksCloudngfwOperationsServer.Do(req)
+	case "PaloAltoNetworksCloudngfwOperationsOperationGroupClient":
+		initServer(&s.trMu, &s.trPaloAltoNetworksCloudngfwOperationsOperationGroupServer, func() *PaloAltoNetworksCloudngfwOperationsOperationGroupServerTransport {
+			return NewPaloAltoNetworksCloudngfwOperationsOperationGroupServerTransport(&s.srv.PaloAltoNetworksCloudngfwOperationsOperationGroupServer)
+		})
+		resp, err = s.trPaloAltoNetworksCloudngfwOperationsOperationGroupServer.Do(req)
 	case "PostRulesClient":
 		initServer(&s.trMu, &s.trPostRulesServer, func() *PostRulesServerTransport { return NewPostRulesServerTransport(&s.srv.PostRulesServer) })
 		resp, err = s.trPostRulesServer.Do(req)

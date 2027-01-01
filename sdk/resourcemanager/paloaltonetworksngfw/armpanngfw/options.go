@@ -447,6 +447,17 @@ type LogIngestionSettingsResourcesClientListByFirewallOptions struct {
 	// placeholder for future optional parameters
 }
 
+// MarketplaceOffersClientGetOptions contains the optional parameters for the MarketplaceOffersClient.Get method.
+type MarketplaceOffersClientGetOptions struct {
+	// placeholder for future optional parameters
+}
+
+// MarketplaceOffersClientListBySubscriptionOptions contains the optional parameters for the MarketplaceOffersClient.NewListBySubscriptionPager
+// method.
+type MarketplaceOffersClientListBySubscriptionOptions struct {
+	// placeholder for future optional parameters
+}
+
 // MetricsObjectFirewallClientBeginCreateOrUpdateOptions contains the optional parameters for the MetricsObjectFirewallClient.BeginCreateOrUpdate
 // method.
 type MetricsObjectFirewallClientBeginCreateOrUpdateOptions struct {
@@ -498,6 +509,12 @@ type PaloAltoNetworksCloudngfwOperationsClientListProductSerialNumberStatusOptio
 // PaloAltoNetworksCloudngfwOperationsClientListSupportInfoOptions contains the optional parameters for the PaloAltoNetworksCloudngfwOperationsClient.ListSupportInfo
 // method.
 type PaloAltoNetworksCloudngfwOperationsClientListSupportInfoOptions struct {
+	// placeholder for future optional parameters
+}
+
+// PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions contains the optional parameters
+// for the PaloAltoNetworksCloudngfwOperationsOperationGroupClient.ResolveStrataCloudManager method.
+type PaloAltoNetworksCloudngfwOperationsOperationGroupClientResolveStrataCloudManagerOptions struct {
 	// placeholder for future optional parameters
 }
 

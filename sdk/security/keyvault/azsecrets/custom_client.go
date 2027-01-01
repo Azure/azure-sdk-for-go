@@ -6,9 +6,17 @@ package azsecrets
 // this file contains handwritten additions to the generated code
 
 import (
+	"cmp"
+	"errors"
+	"net/http"
+	"net/netip"
+	"net/url"
+	"strings"
+
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
 	"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal"
 )
 
@@ -22,9 +30,14 @@ type ClientOptions struct {
 	DisableChallengeResourceVerification bool
 }
 
-// NewClient creates a client that accesses a Key Vault's secrets. You should validate that
-// vaultURL references a valid Key Vault. See https://aka.ms/azsdk/blog/vault-uri for details.
+// NewClient creates a client that accesses a Key Vault's secrets. vaultURL must be an absolute
+// HTTPS URL without user information. You should validate that it references a valid Key Vault.
+// See https://aka.ms/azsdk/blog/vault-uri for details.
 func NewClient(vaultURL string, credential azcore.TokenCredential, options *ClientOptions) (*Client, error) {
+	endpoint, err := url.Parse(vaultURL)
+	if err != nil || endpoint.Scheme != "https" || endpoint.Hostname() == "" || endpoint.User != nil {
+		return nil, errors.New("vaultURL must be an absolute HTTPS URL without user information")
+	}
 	if options == nil {
 		options = &ClientOptions{}
 	}
@@ -39,7 +52,7 @@ func NewClient(vaultURL string, credential azcore.TokenCredential, options *Clie
 			Location: runtime.APIVersionLocationQueryParam,
 			Name:     "api-version",
 		},
-		PerRetry: []policy.Policy{authPolicy},
+		PerRetry: []policy.Policy{vaultOriginPolicy{endpoint}, authPolicy},
 		Tracing: runtime.TracingOptions{
 			Namespace: "Microsoft.KeyVault",
 		},
@@ -48,6 +61,43 @@ func NewClient(vaultURL string, credential azcore.TokenCredential, options *Clie
 		return nil, err
 	}
 	return &Client{vaultBaseUrl: vaultURL, internal: azcoreClient}, nil
+}
+
+// Check the resolved URL before challenge authentication, even on pages fetched
+// before the client has received its first challenge.
+type vaultOriginPolicy struct {
+	endpoint *url.URL
+}
+
+func (p vaultOriginPolicy) Do(req *policy.Request) (*http.Response, error) {
+	u := req.Raw().URL
+	if u.Scheme != p.endpoint.Scheme || u.User != nil ||
+		!sameVaultHost(u.Hostname(), p.endpoint.Hostname()) ||
+		effectivePort(u) != effectivePort(p.endpoint) {
+		return nil, errorinfo.NonRetriableError(errors.New("request URL does not match the configured vault origin"))
+	}
+	return req.Next()
+}
+
+func sameVaultHost(a, b string) bool {
+	if strings.EqualFold(a, b) {
+		return true
+	}
+	// IPv6 literals may use different spellings of the same address.
+	addr, err := netip.ParseAddr(a)
+	if err != nil {
+		return false
+	}
+	other, err := netip.ParseAddr(b)
+	return err == nil && addr == other
+}
+
+func effectivePort(u *url.URL) string {
+	port := u.Port()
+	if port == "" {
+		return "443"
+	}
+	return cmp.Or(strings.TrimLeft(port, "0"), "0")
 }
 
 // ID is a secret's unique ID, containing its name and version.

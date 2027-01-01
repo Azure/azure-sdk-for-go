@@ -105,7 +105,9 @@ func (s *Sanitizer) GetSanitizedURLString(str string, u *url.URL) string {
 		return str
 	}
 
-	urlIndex := strings.Index(strings.ToLower(str), strings.ToLower(u.String()))
+	// lowercase only ASCII so that byte offsets in the lowercased copy match str.
+	// strings.ToLower can change the length of non-ASCII text, e.g. invalid UTF-8.
+	urlIndex := strings.Index(asciiLower(str), asciiLower(u.String()))
 	if urlIndex < 0 {
 		// the URL isn't in the string, so nothing to redact
 		return str
@@ -116,6 +118,18 @@ func (s *Sanitizer) GetSanitizedURLString(str string, u *url.URL) string {
 	str = str[:urlIndex] + sanitizedURL + str[urlIndex+len(u.String()):]
 
 	return str
+}
+
+// asciiLower returns s with only the ASCII letters A-Z lowercased,
+// so the result has the same length and byte offsets as s.
+func asciiLower(s string) string {
+	b := []byte(s)
+	for i, c := range b {
+		if 'A' <= c && c <= 'Z' {
+			b[i] = c + ('a' - 'A')
+		}
+	}
+	return string(b)
 }
 
 // getAllowedQueryParams merges the default set of allowed query parameters

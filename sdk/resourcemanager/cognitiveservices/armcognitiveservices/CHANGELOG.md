@@ -1,5 +1,16 @@
 # Release History
 
+## 5.0.0-beta.1 (2026-12-17)
+### Breaking Changes
+
+- Field `AttachedAksCluster` of struct `AttachedAKSClustersClientDeleteResponse` has been removed
+
+### Features Added
+
+- Package API version: Microsoft.CognitiveServices to `2026-11-15-preview`.
+- New field `AttachedAksCluster` in struct `AttachedAKSClustersClientDeleteResponse`
+
+
 ## 4.1.0-beta.1 (2026-11-17)
 ### Features Added
 

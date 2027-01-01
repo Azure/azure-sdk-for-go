@@ -44,6 +44,12 @@ type WorkspacesClientBeginDeleteOptions struct {
 	ResumeToken string
 }
 
+// WorkspacesClientBeginUpdateOptions contains the optional parameters for the WorkspacesClient.BeginUpdate method.
+type WorkspacesClientBeginUpdateOptions struct {
+	// Resumes the long-running operation from the provided token.
+	ResumeToken string
+}
+
 // WorkspacesClientCheckNameAvailabilityOptions contains the optional parameters for the WorkspacesClient.CheckNameAvailability
 // method.
 type WorkspacesClientCheckNameAvailabilityOptions struct {
@@ -64,10 +70,5 @@ type WorkspacesClientListByResourceGroupOptions struct {
 // WorkspacesClientListBySubscriptionOptions contains the optional parameters for the WorkspacesClient.NewListBySubscriptionPager
 // method.
 type WorkspacesClientListBySubscriptionOptions struct {
-	// placeholder for future optional parameters
-}
-
-// WorkspacesClientUpdateOptions contains the optional parameters for the WorkspacesClient.Update method.
-type WorkspacesClientUpdateOptions struct {
 	// placeholder for future optional parameters
 }

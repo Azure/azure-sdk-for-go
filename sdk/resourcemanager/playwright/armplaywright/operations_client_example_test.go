@@ -7,11 +7,11 @@ package armplaywright_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright/v2"
 	"log"
 )
 
-// Generated from example definition: 2026-02-01-preview/Operations_List.json
+// Generated from example definition: 2026-12-01-preview/Operations_List.json
 func ExampleOperationsClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -38,33 +38,39 @@ func ExampleOperationsClient_NewListPager() {
 		// 		Value: []*armplaywright.Operation{
 		// 			{
 		// 				Name: to.Ptr("Microsoft.LoadTestService/loadTests/Write"),
-		// 				IsDataAction: to.Ptr(false),
+		// 				IsDataAction: to.Ptr(true),
 		// 				Display: &armplaywright.OperationDisplay{
 		// 					Provider: to.Ptr("Microsoft.LoadTestService"),
 		// 					Resource: to.Ptr("loadTests"),
 		// 					Operation: to.Ptr("Creates or updates the LoadTests"),
 		// 					Description: to.Ptr("Set LoadTests"),
 		// 				},
+		// 				Origin: to.Ptr(armplaywright.OriginUser),
+		// 				ActionType: to.Ptr(armplaywright.ActionTypeInternal),
 		// 			},
 		// 			{
 		// 				Name: to.Ptr("Microsoft.LoadTestService/loadTests/Delete"),
-		// 				IsDataAction: to.Ptr(false),
+		// 				IsDataAction: to.Ptr(true),
 		// 				Display: &armplaywright.OperationDisplay{
 		// 					Provider: to.Ptr("Microsoft.LoadTestService"),
 		// 					Resource: to.Ptr("loadTests"),
 		// 					Operation: to.Ptr("Deletes the LoadTests"),
 		// 					Description: to.Ptr("Delete LoadTests"),
 		// 				},
+		// 				Origin: to.Ptr(armplaywright.OriginUser),
+		// 				ActionType: to.Ptr(armplaywright.ActionTypeInternal),
 		// 			},
 		// 			{
 		// 				Name: to.Ptr("Microsoft.LoadTestService/loadTests/Read"),
-		// 				IsDataAction: to.Ptr(false),
+		// 				IsDataAction: to.Ptr(true),
 		// 				Display: &armplaywright.OperationDisplay{
 		// 					Provider: to.Ptr("Microsoft.LoadTestService"),
 		// 					Resource: to.Ptr("loadTests"),
 		// 					Operation: to.Ptr("Reads the LoadTests"),
 		// 					Description: to.Ptr("Read LoadTests"),
 		// 				},
+		// 				Origin: to.Ptr(armplaywright.OriginUser),
+		// 				ActionType: to.Ptr(armplaywright.ActionTypeInternal),
 		// 			},
 		// 			{
 		// 				Name: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces/Write"),
@@ -75,6 +81,8 @@ func ExampleOperationsClient_NewListPager() {
 		// 					Operation: to.Ptr("Creates, updates or deletes Playwright workspace resource"),
 		// 					Description: to.Ptr("Creates, updates or deletes Playwright workspace resource"),
 		// 				},
+		// 				Origin: to.Ptr(armplaywright.OriginUser),
+		// 				ActionType: to.Ptr(armplaywright.ActionTypeInternal),
 		// 			},
 		// 			{
 		// 				Name: to.Ptr("Microsoft.LoadTestService/PlaywrightWorkspaces/Read"),
@@ -85,9 +93,10 @@ func ExampleOperationsClient_NewListPager() {
 		// 					Operation: to.Ptr("Reads Playwright workspace resource"),
 		// 					Description: to.Ptr("Reads Playwright workspace resource"),
 		// 				},
+		// 				Origin: to.Ptr(armplaywright.OriginUser),
+		// 				ActionType: to.Ptr(armplaywright.ActionTypeInternal),
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("http://nextlink.contoso.com"),
 		// 	},
 		// }
 	}

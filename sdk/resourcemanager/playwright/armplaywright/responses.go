@@ -69,7 +69,7 @@ type WorkspacesClientListBySubscriptionResponse struct {
 	WorkspaceListResult
 }
 
-// WorkspacesClientUpdateResponse contains the response from method WorkspacesClient.Update.
+// WorkspacesClientUpdateResponse contains the response from method WorkspacesClient.BeginUpdate.
 type WorkspacesClientUpdateResponse struct {
 	// Playwright workspace resource.
 	Workspace

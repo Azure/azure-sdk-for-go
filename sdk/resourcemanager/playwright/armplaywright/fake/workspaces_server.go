@@ -12,7 +12,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright/v2"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -29,6 +29,10 @@ type WorkspacesServer struct {
 	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted, http.StatusNoContent
 	BeginDelete func(ctx context.Context, resourceGroupName string, playwrightWorkspaceName string, options *armplaywright.WorkspacesClientBeginDeleteOptions) (resp azfake.PollerResponder[armplaywright.WorkspacesClientDeleteResponse], errResp azfake.ErrorResponder)
 
+	// BeginUpdate is the fake for method WorkspacesClient.BeginUpdate
+	// HTTP status codes to indicate success: http.StatusOK, http.StatusAccepted
+	BeginUpdate func(ctx context.Context, resourceGroupName string, playwrightWorkspaceName string, properties armplaywright.WorkspaceUpdate, options *armplaywright.WorkspacesClientBeginUpdateOptions) (resp azfake.PollerResponder[armplaywright.WorkspacesClientUpdateResponse], errResp azfake.ErrorResponder)
+
 	// CheckNameAvailability is the fake for method WorkspacesClient.CheckNameAvailability
 	// HTTP status codes to indicate success: http.StatusOK
 	CheckNameAvailability func(ctx context.Context, body armplaywright.CheckNameAvailabilityRequest, options *armplaywright.WorkspacesClientCheckNameAvailabilityOptions) (resp azfake.Responder[armplaywright.WorkspacesClientCheckNameAvailabilityResponse], errResp azfake.ErrorResponder)
@@ -44,10 +48,6 @@ type WorkspacesServer struct {
 	// NewListBySubscriptionPager is the fake for method WorkspacesClient.NewListBySubscriptionPager
 	// HTTP status codes to indicate success: http.StatusOK
 	NewListBySubscriptionPager func(options *armplaywright.WorkspacesClientListBySubscriptionOptions) (resp azfake.PagerResponder[armplaywright.WorkspacesClientListBySubscriptionResponse])
-
-	// Update is the fake for method WorkspacesClient.Update
-	// HTTP status codes to indicate success: http.StatusOK
-	Update func(ctx context.Context, resourceGroupName string, playwrightWorkspaceName string, properties armplaywright.WorkspaceUpdate, options *armplaywright.WorkspacesClientUpdateOptions) (resp azfake.Responder[armplaywright.WorkspacesClientUpdateResponse], errResp azfake.ErrorResponder)
 }
 
 // NewWorkspacesServerTransport creates a new instance of WorkspacesServerTransport with the provided implementation.
@@ -58,6 +58,7 @@ func NewWorkspacesServerTransport(srv *WorkspacesServer) *WorkspacesServerTransp
 		srv:                         srv,
 		beginCreateOrUpdate:         newTracker[azfake.PollerResponder[armplaywright.WorkspacesClientCreateOrUpdateResponse]](),
 		beginDelete:                 newTracker[azfake.PollerResponder[armplaywright.WorkspacesClientDeleteResponse]](),
+		beginUpdate:                 newTracker[azfake.PollerResponder[armplaywright.WorkspacesClientUpdateResponse]](),
 		newListByResourceGroupPager: newTracker[azfake.PagerResponder[armplaywright.WorkspacesClientListByResourceGroupResponse]](),
 		newListBySubscriptionPager:  newTracker[azfake.PagerResponder[armplaywright.WorkspacesClientListBySubscriptionResponse]](),
 	}
@@ -69,6 +70,7 @@ type WorkspacesServerTransport struct {
 	srv                         *WorkspacesServer
 	beginCreateOrUpdate         *tracker[azfake.PollerResponder[armplaywright.WorkspacesClientCreateOrUpdateResponse]]
 	beginDelete                 *tracker[azfake.PollerResponder[armplaywright.WorkspacesClientDeleteResponse]]
+	beginUpdate                 *tracker[azfake.PollerResponder[armplaywright.WorkspacesClientUpdateResponse]]
 	newListByResourceGroupPager *tracker[azfake.PagerResponder[armplaywright.WorkspacesClientListByResourceGroupResponse]]
 	newListBySubscriptionPager  *tracker[azfake.PagerResponder[armplaywright.WorkspacesClientListBySubscriptionResponse]]
 }
@@ -98,6 +100,8 @@ func (w *WorkspacesServerTransport) dispatchToMethodFake(req *http.Request, meth
 				res.resp, res.err = w.dispatchBeginCreateOrUpdate(req)
 			case "WorkspacesClient.BeginDelete":
 				res.resp, res.err = w.dispatchBeginDelete(req)
+			case "WorkspacesClient.BeginUpdate":
+				res.resp, res.err = w.dispatchBeginUpdate(req)
 			case "WorkspacesClient.CheckNameAvailability":
 				res.resp, res.err = w.dispatchCheckNameAvailability(req)
 			case "WorkspacesClient.Get":
@@ -106,8 +110,6 @@ func (w *WorkspacesServerTransport) dispatchToMethodFake(req *http.Request, meth
 				res.resp, res.err = w.dispatchNewListByResourceGroupPager(req)
 			case "WorkspacesClient.NewListBySubscriptionPager":
 				res.resp, res.err = w.dispatchNewListBySubscriptionPager(req)
-			case "WorkspacesClient.Update":
-				res.resp, res.err = w.dispatchUpdate(req)
 			default:
 				res.err = fmt.Errorf("unhandled API %s", method)
 			}
@@ -211,6 +213,54 @@ func (w *WorkspacesServerTransport) dispatchBeginDelete(req *http.Request) (*htt
 	}
 	if !server.PollerResponderMore(beginDelete) {
 		w.beginDelete.remove(req)
+	}
+
+	return resp, nil
+}
+
+func (w *WorkspacesServerTransport) dispatchBeginUpdate(req *http.Request) (*http.Response, error) {
+	if w.srv.BeginUpdate == nil {
+		return nil, &nonRetriableError{errors.New("fake for method BeginUpdate not implemented")}
+	}
+	beginUpdate := w.beginUpdate.get(req)
+	if beginUpdate == nil {
+		const regexStr = `/subscriptions/(?P<subscriptionId>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/resourceGroups/(?P<resourceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.LoadTestService/playwrightWorkspaces/(?P<playwrightWorkspaceName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)`
+		regex := regexp.MustCompile(regexStr)
+		matches := regex.FindStringSubmatch(req.URL.EscapedPath())
+		if len(matches) < 4 {
+			return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
+		}
+		body, err := server.UnmarshalRequestAsJSON[armplaywright.WorkspaceUpdate](req)
+		if err != nil {
+			return nil, err
+		}
+		resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
+		if err != nil {
+			return nil, err
+		}
+		playwrightWorkspaceNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("playwrightWorkspaceName")])
+		if err != nil {
+			return nil, err
+		}
+		respr, errRespr := w.srv.BeginUpdate(req.Context(), resourceGroupNameParam, playwrightWorkspaceNameParam, body, nil)
+		if respErr := server.GetError(errRespr, req); respErr != nil {
+			return nil, respErr
+		}
+		beginUpdate = &respr
+		w.beginUpdate.add(req, beginUpdate)
+	}
+
+	resp, err := server.PollerResponderNext(beginUpdate, req)
+	if err != nil {
+		return nil, err
+	}
+
+	if !slices.Contains([]int{http.StatusOK, http.StatusAccepted}, resp.StatusCode) {
+		w.beginUpdate.remove(req)
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK, http.StatusAccepted", resp.StatusCode)}
+	}
+	if !server.PollerResponderMore(beginUpdate) {
+		w.beginUpdate.remove(req)
 	}
 
 	return resp, nil
@@ -344,43 +394,6 @@ func (w *WorkspacesServerTransport) dispatchNewListBySubscriptionPager(req *http
 	}
 	if !server.PagerResponderMore(newListBySubscriptionPager) {
 		w.newListBySubscriptionPager.remove(req)
-	}
-	return resp, nil
-}
-
-func (w *WorkspacesServerTransport) dispatchUpdate(req *http.Request) (*http.Response, error) {
-	if w.srv.Update == nil {
-		return nil, &nonRetriableError{errors.New("fake for method Update not implemented")}
-	}
-	const regexStr = `/subscriptions/(?P<subscriptionId>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/resourceGroups/(?P<resourceGroupName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)/providers/Microsoft\.LoadTestService/playwrightWorkspaces/(?P<playwrightWorkspaceName>[a-zA-Z0-9._~%!$&'()*+,;=:@-]+)`
-	regex := regexp.MustCompile(regexStr)
-	matches := regex.FindStringSubmatch(req.URL.EscapedPath())
-	if len(matches) < 4 {
-		return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)
-	}
-	body, err := server.UnmarshalRequestAsJSON[armplaywright.WorkspaceUpdate](req)
-	if err != nil {
-		return nil, err
-	}
-	resourceGroupNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("resourceGroupName")])
-	if err != nil {
-		return nil, err
-	}
-	playwrightWorkspaceNameParam, err := url.PathUnescape(matches[regex.SubexpIndex("playwrightWorkspaceName")])
-	if err != nil {
-		return nil, err
-	}
-	respr, errRespr := w.srv.Update(req.Context(), resourceGroupNameParam, playwrightWorkspaceNameParam, body, nil)
-	if respErr := server.GetError(errRespr, req); respErr != nil {
-		return nil, respErr
-	}
-	respContent := server.GetResponseContent(respr)
-	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
-		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
-	}
-	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).Workspace, req)
-	if err != nil {
-		return nil, err
 	}
 	return resp, nil
 }

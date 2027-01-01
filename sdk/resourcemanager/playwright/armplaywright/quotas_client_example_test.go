@@ -7,11 +7,11 @@ package armplaywright_test
 import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/playwright/armplaywright/v2"
 	"log"
 )
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightQuotas_Get.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightQuotas_Get.json
 func ExampleQuotasClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -41,11 +41,19 @@ func ExampleQuotasClient_Get() {
 	// 			},
 	// 			ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
 	// 		},
+	// 		SystemData: &armplaywright.SystemData{
+	// 			CreatedBy: to.Ptr("userId1001"),
+	// 			CreatedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+	// 			CreatedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
+	// 			LastModifiedBy: to.Ptr("userId1001"),
+	// 			LastModifiedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+	// 			LastModifiedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
+	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-02-01-preview/PlaywrightQuotas_ListBySubscription.json
+// Generated from example definition: 2026-12-01-preview/PlaywrightQuotas_ListBySubscription.json
 func ExampleQuotasClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -80,6 +88,14 @@ func ExampleQuotasClient_NewListBySubscriptionPager() {
 		// 						State: to.Ptr(armplaywright.FreeTrialStateActive),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armplaywright.ProvisioningStateSucceeded),
+		// 				},
+		// 				SystemData: &armplaywright.SystemData{
+		// 					CreatedBy: to.Ptr("userId1001"),
+		// 					CreatedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+		// 					CreatedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
+		// 					LastModifiedBy: to.Ptr("userId1001"),
+		// 					LastModifiedByType: to.Ptr(armplaywright.CreatedByTypeUser),
+		// 					LastModifiedAt: to.Ptr(time.Date(2021, time.September, 28, 12, 32, 33, 0, time.UTC)),
 		// 				},
 		// 			},
 		// 		},

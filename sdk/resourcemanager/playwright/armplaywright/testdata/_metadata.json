@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "Playwright.Management": "2026-02-01-preview"
+    "Playwright.Management": "2026-12-01-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.LoadTestService",
-      "apiVersion": "2026-02-01-preview",
+      "apiVersion": "2026-12-01-preview",
       "resourceTypes": [
         "locations",
         "locations/playwrightQuotas",

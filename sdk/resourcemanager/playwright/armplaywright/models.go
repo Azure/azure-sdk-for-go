@@ -36,6 +36,16 @@ type FreeTrialProperties struct {
 	WorkspaceID *string
 }
 
+// ManagedIdentity - Managed identity properties for accessing Azure resources.
+type ManagedIdentity struct {
+	// The Azure Resource Manager resource ID of the user-assigned managed identity. Required when type is UserAssigned. Omit
+	// when type is SystemAssigned.
+	ResourceID *string
+
+	// The managed identity type: SystemAssigned or UserAssigned.
+	Type *IdentityType
+}
+
 // ManagedServiceIdentity - Managed service identity (system assigned and/or user assigned identities)
 type ManagedServiceIdentity struct {
 	// REQUIRED; The type of managed identity assigned to this resource.
@@ -169,6 +179,28 @@ type UserAssignedIdentity struct {
 	PrincipalID *string
 }
 
+// WebBotAuthSettings - The Web Bot Authentication settings for a workspace.
+type WebBotAuthSettings struct {
+	// The signing key used for Web Bot Authentication. If omitted, the service defaults to Microsoft.
+	SigningKey *WebBotAuthSigningKey
+
+	// Controls whether Web Bot Authentication is enabled for the workspace.
+	Status *EnablementStatus
+
+	// READ-ONLY; The URI of the public key directory used for HTTP message signature verification. This property is returned
+	// only when signingKey is Workspace.
+	PublicKeyDirectoryURI *string
+}
+
+// WebBotAuthSettingsUpdate - The Web Bot Authentication settings that can be updated for a workspace.
+type WebBotAuthSettingsUpdate struct {
+	// The signing key used for Web Bot Authentication. If omitted, the existing signing key selection is preserved.
+	SigningKey *WebBotAuthSigningKey
+
+	// Controls whether Web Bot Authentication is enabled for the workspace.
+	Status *EnablementStatus
+}
+
 // Workspace - Playwright workspace resource.
 type Workspace struct {
 	// REQUIRED; The geo-location where the resource lives
@@ -225,22 +257,41 @@ type WorkspaceListResult struct {
 
 // WorkspaceProperties - Playwright workspace resource properties.
 type WorkspaceProperties struct {
-	// Enables the workspace to use local authentication through service access tokens for operations.
+	// Specifies whether the browser profile is enabled for the workspace.
+	BrowserProfile *EnablementStatus
+
+	// Specifies whether the browser proxy is enabled for the workspace.
+	BrowserProxy *EnablementStatus
+
+	// Specifies whether service access tokens can be used to authenticate workspace operations.
 	LocalAuth *EnablementStatus
 
-	// Controls the connection region for client workers to cloud-hosted browsers. When enabled, workers connect to browsers in
-	// the closest Azure region for lower latency. When disabled, workers connect to browsers in the Azure region where the workspace
-	// was created.
+	// Specifies where client workers connect to cloud-hosted browsers. When Enabled, workers connect to browsers in the nearest
+	// Azure region to reduce latency. When Disabled, workers connect to browsers in the workspace's Azure region.
 	RegionalAffinity *EnablementStatus
 
-	// Indicates whether reporting is enabled for the workspace. When set to true, reports will be generated and available for
-	// the workspace.
+	// Specifies whether test reporting is enabled for the workspace.
 	Reporting *EnablementStatus
 
-	// The URI of the Azure storage account used to store workspace artifacts, test results, and reports.
+	// Specifies whether session artifact recording is enabled for the workspace.
+	SessionArtifacts *EnablementStatus
+
+	// The managed identity used to manage session artifacts in the storage account.
+	StorageIdentity *ManagedIdentity
+
+	// The URI of the Azure Storage account used to store workspace artifacts, test results, reports and browser profiles.
 	StorageURI *string
 
-	// READ-ONLY; The workspace data plane service API URI.
+	// The Azure Resource Manager resource ID of the subnet used for private network connectivity. Before creating the workspace,
+	// ensure the subnet meets the virtual network prerequisites at https://aka.ms/pww/docs/vnet. Regional affinity must be disabled
+	// when a subnet is configured. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.Network/virtualNetworks/{virtualNetwork}/subnets/{subnet}.
+	// To change or remove the subnet after workspace creation, use the PATCH operation.
+	SubnetID *string
+
+	// The Web Bot Authentication settings for the workspace.
+	WebBotAuth *WebBotAuthSettings
+
+	// READ-ONLY; The API endpoint for workspace data plane operations.
 	DataplaneURI *string
 
 	// READ-ONLY; The status of the last resource operation.
@@ -300,18 +351,37 @@ type WorkspaceUpdate struct {
 
 // WorkspaceUpdateProperties - The updatable properties of the PlaywrightWorkspace.
 type WorkspaceUpdateProperties struct {
-	// Enables the workspace to use local authentication through service access tokens for operations.
+	// Specifies whether the browser profile is enabled for the workspace.
+	BrowserProfile *EnablementStatus
+
+	// Specifies whether the browser proxy is enabled for the workspace.
+	BrowserProxy *EnablementStatus
+
+	// Specifies whether service access tokens can be used to authenticate workspace operations.
 	LocalAuth *EnablementStatus
 
-	// Controls the connection region for client workers to cloud-hosted browsers. When enabled, workers connect to browsers in
-	// the closest Azure region for lower latency. When disabled, workers connect to browsers in the Azure region where the workspace
-	// was created.
+	// Specifies where client workers connect to cloud-hosted browsers. When Enabled, workers connect to browsers in the nearest
+	// Azure region to reduce latency. When Disabled, workers connect to browsers in the workspace's Azure region.
 	RegionalAffinity *EnablementStatus
 
-	// Indicates whether reporting is enabled for the workspace. When set to true, reports will be generated and available for
-	// the workspace.
+	// Specifies whether test reporting is enabled for the workspace.
 	Reporting *EnablementStatus
 
-	// The URI of the Azure storage account used to store workspace artifacts, test results, and reports.
+	// Specifies whether session artifact recording is enabled for the workspace.
+	SessionArtifacts *EnablementStatus
+
+	// The managed identity used to manage session artifacts in the storage account.
+	StorageIdentity *ManagedIdentity
+
+	// The URI of the Azure Storage account used to store workspace artifacts, test results, reports and browser profiles.
 	StorageURI *string
+
+	// The Azure Resource Manager resource ID of the subnet used for private network connectivity. Set to null to disconnect the
+	// workspace from its subnet. If omitted, the existing subnet configuration is preserved. Before configuring a subnet, ensure
+	// it meets the virtual network prerequisites at https://aka.ms/pww/docs/vnet. Regional affinity must be disabled when a subnet
+	// is configured.
+	SubnetID *string
+
+	// The Web Bot Authentication settings for the workspace.
+	WebBotAuth *WebBotAuthSettingsUpdate
 }

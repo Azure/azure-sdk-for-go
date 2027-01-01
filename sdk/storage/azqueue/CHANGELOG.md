@@ -7,6 +7,7 @@
 #### Breaking Changes
 
 #### Bugs Fixed
+* Fixed `NewServiceClient` ignoring `ClientOptions.Audience`. It now requests tokens for the configured audience and handles storage bearer challenges, the same as `NewQueueClient`. Queue clients created from the service client get the same behavior.
 * Fixed SAS signing to convert `StartTime` and `ExpiryTime` values to UTC before encoding them, so non-UTC times keep the intended instant.
 
 #### Other Changes

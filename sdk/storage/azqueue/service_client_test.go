@@ -11,7 +11,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
+	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/recording"
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azqueue/v2"
 	"github.com/Azure/azure-sdk-for-go/sdk/storage/azqueue/v2/internal/shared"
@@ -738,4 +741,52 @@ func TestServiceClientGetSASURLNoTrailingSlashBeforeQuery(t *testing.T) {
 	_require.Contains(sasURL, "customparam=value&", "query value must not be corrupted with an appended slash: %s", sasURL)
 	_require.NotContains(sasURL, "customparam=value/", "query value must not have a trailing slash appended: %s", sasURL)
 	_require.True(strings.HasPrefix(sasURL, fmt.Sprintf("https://%s.queue.core.windows.net/?", accountName)), "trailing slash must be appended to the account path: %s", sasURL)
+}
+
+type scopeRecordingCredential struct {
+	scopes []string
+}
+
+func (c *scopeRecordingCredential) GetToken(_ context.Context, options policy.TokenRequestOptions) (azcore.AccessToken, error) {
+	c.scopes = append(c.scopes, strings.Join(options.Scopes, ","))
+	return azcore.AccessToken{Token: "fake-token", ExpiresOn: time.Now().Add(time.Hour)}, nil
+}
+
+func TestServiceClientUsesCustomAudience(t *testing.T) {
+	_require := require.New(t)
+	srv, closeSrv := mock.NewTLSServer(mock.WithTransformAllRequestsToTestServerUrl())
+	defer closeSrv()
+	srv.SetResponse(mock.WithStatusCode(201))
+
+	cred := &scopeRecordingCredential{}
+	svcClient, err := azqueue.NewServiceClient("https://fakestorageaccount.queue.core.windows.net/", cred, &azqueue.ClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: srv},
+		Audience:      "https://fakestorageaccount.queue.core.windows.net/",
+	})
+	_require.NoError(err)
+
+	_, err = svcClient.CreateQueue(context.Background(), "queue1", nil)
+	_require.NoError(err)
+	_, err = svcClient.NewQueueClient("queue2").Create(context.Background(), nil)
+	_require.NoError(err)
+
+	// the queue client shares the service client's pipeline, so the cached token is reused
+	_require.Equal([]string{"https://fakestorageaccount.queue.core.windows.net/.default"}, cred.scopes)
+}
+
+func TestServiceClientUsesDefaultAudience(t *testing.T) {
+	_require := require.New(t)
+	srv, closeSrv := mock.NewTLSServer(mock.WithTransformAllRequestsToTestServerUrl())
+	defer closeSrv()
+	srv.SetResponse(mock.WithStatusCode(201))
+
+	cred := &scopeRecordingCredential{}
+	svcClient, err := azqueue.NewServiceClient("https://fakestorageaccount.queue.core.windows.net/", cred, &azqueue.ClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: srv},
+	})
+	_require.NoError(err)
+
+	_, err = svcClient.CreateQueue(context.Background(), "queue1", nil)
+	_require.NoError(err)
+	_require.Equal([]string{"https://storage.azure.com/.default"}, cred.scopes)
 }

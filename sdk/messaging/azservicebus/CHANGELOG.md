@@ -10,6 +10,8 @@
 
 ### Bugs Fixed
 
+- Fixed senders and receivers remaining unusable when connection recovery fails while creating a session or link, and prevented retries from closing links recovered by another goroutine.
+
 ### Other Changes
 
 ## 1.11.0 (2026-10-06)

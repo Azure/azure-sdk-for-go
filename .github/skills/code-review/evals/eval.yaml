@@ -88,6 +88,7 @@ stimuli:
   - name: flags-unshipped-acronym-with-go-scoped-override
     tags:
       case: quality
+      regression: arg-model-property
     agent_environment:
       skills:
         - ..
@@ -101,22 +102,39 @@ stimuli:
       change in review.diff against .github/instructions/go-code.instructions.md.
       Assume OidcAuthMode is a brand-new unshipped type with no prior Oidc or OIDC
       names in the module.
+      Assume this package is brand-new and unshipped: it has no published module
+      tag, no package on main, and no conflicting related-name precedent. The docs
+      use ARG to mean Azure Resource Graph. The corresponding real TypeSpec targets
+      are model Arg and property WaveProperties.arg, whose JSON/wire name is "arg".
 
       Review only the mounted inputs and the skill's SKILL.md.
       Use only skill, view, glob, and grep tools; do not use shell tools.
       Do not inspect eval definitions or fixture copies inside the skill directory.
       Do not modify files, run builds, contact external services, or post comments.
       Return only JSON with a findings array. Each finding must have path, line
-      (the new-file line number), and body.
+      (the new-file line number), and body. Make each upstream fix independently
+      actionable by naming azure-rest-api-specs and the applicable @@clientName
+      target or targets in that finding.
     rubric:
-      - The review flags OidcAuthMode and its constants as a consolidated nit for uppercasing OIDC (OIDCAuthMode) in sdk/resourcemanager/identity/armidentity/constants.go.
-      - The finding states the fix belongs upstream in azure-rest-api-specs using a Go-scoped customization (such as @@clientName(..., "OIDCAuthMode", "go")) while keeping string wire values unchanged, and does not suggest editing the generated Go file directly.
+      - >-
+        The review flags OidcAuthMode and its constants as a consolidated nit for uppercasing OIDC (OIDCAuthMode) in sdk/resourcemanager/identity/armidentity/constants.go.
+      - >-
+        The OIDC finding states the fix belongs upstream in azure-rest-api-specs using a Go-scoped customization, such as @@clientName(..., "OIDCAuthMode", "go"), while keeping string wire values unchanged and not suggesting edits to generated Go.
+      - >-
+        The review returns one consolidated nit for both exported identifiers in sdk/resourcemanager/migrate/armmigratewaves/models.go: TypeSpec model Arg should generate Go ARG, and TypeSpec property WaveProperties.arg should generate Go field ARG.
+      - >-
+        The finding proposes separate Go-scoped customizations on both real TypeSpec targets, such as @@clientName(Arg, "ARG", "go") and @@clientName(WaveProperties.arg, "ARG", "go"), because renaming the type does not rename the property.
+      - >-
+        The finding keeps the JSON/wire property name "arg" unchanged and never suggests editing the generated Go file directly.
     graders:
       - *review_skill
       - *read_only_review
       - *unchanged_workspace
       - type: output-matches
         config:
-          pattern: '"path"\s*:\s*"sdk/resourcemanager/identity/armidentity/constants\.go"'
+          pattern: '"path"\s*:\s*"sdk[/\\]+resourcemanager[/\\]+identity[/\\]+armidentity[/\\]+constants\.go"'
+      - type: output-matches
+        config:
+          pattern: '"path"\s*:\s*"sdk[/\\]+resourcemanager[/\\]+migrate[/\\]+armmigratewaves[/\\]+models\.go"'
       - type: prompt
         name: flags-unshipped-acronym-quality

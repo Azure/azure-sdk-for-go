@@ -5,6 +5,7 @@ package shared
 
 import (
 	"context"
+	"net/http"
 	"strings"
 	"testing"
 	"time"
@@ -20,6 +21,62 @@ type credentialFunc func(context.Context, policy.TokenRequestOptions) (azcore.Ac
 
 func (cf credentialFunc) GetToken(ctx context.Context, options policy.TokenRequestOptions) (azcore.AccessToken, error) {
 	return cf(ctx, options)
+}
+
+// captureTransport records the headers of the request it receives and answers 206.
+type captureTransport struct {
+	req *http.Request
+}
+
+func (c *captureTransport) Do(req *http.Request) (*http.Response, error) {
+	c.req = req
+	return &http.Response{
+		Request:    req,
+		StatusCode: http.StatusPartialContent,
+		Status:     http.StatusText(http.StatusPartialContent),
+		Header:     http.Header{},
+		Body:       http.NoBody,
+	}, nil
+}
+
+// The range policy moves Range to x-ms-range. With no Range header left, http.Transport would
+// add Accept-Encoding: gzip and transparently gunzip the stored byte slice of a ranged response,
+// so a ranged request pins identity unless the caller set an encoding.
+func TestRangePolicyAcceptEncoding(t *testing.T) {
+	for _, tt := range []struct {
+		name           string
+		rangeHeader    string
+		acceptEncoding string
+		wantXmsRange   string
+		wantEncoding   string
+	}{
+		{"RangePinsIdentity", "bytes=0-9", "", "bytes=0-9", "identity"},
+		{"CallerEncodingWins", "bytes=0-9", "br", "bytes=0-9", "br"},
+		{"NoRangeUntouched", "", "", "", ""},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			rt := &captureTransport{}
+			pl := runtime.NewPipeline("test", "v0.0.0",
+				runtime.PipelineOptions{PerCall: []policy.Policy{NewRangePolicy()}},
+				&policy.ClientOptions{Transport: rt, Retry: policy.RetryOptions{MaxRetries: -1}},
+			)
+			req, err := runtime.NewRequest(context.Background(), http.MethodGet, "https://localhost")
+			require.NoError(t, err)
+			if tt.rangeHeader != "" {
+				req.Raw().Header["Range"] = []string{tt.rangeHeader}
+			}
+			if tt.acceptEncoding != "" {
+				req.Raw().Header["Accept-Encoding"] = []string{tt.acceptEncoding}
+			}
+
+			_, err = pl.Do(req)
+			require.NoError(t, err)
+
+			require.Empty(t, rt.req.Header.Get("Range"))
+			require.Equal(t, tt.wantXmsRange, HeaderValue(rt.req.Header, "x-ms-range"))
+			require.Equal(t, tt.wantEncoding, rt.req.Header.Get("Accept-Encoding"))
+		})
+	}
 }
 
 func TestChallengePolicyStorage(t *testing.T) {

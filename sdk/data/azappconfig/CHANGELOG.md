@@ -7,6 +7,7 @@
 ### Breaking Changes
 
 ### Bugs Fixed
+* Fixed `BeginCreateSnapshot` poller results losing the key and label of each `SettingFilter` in `Snapshot.Filters`.
 
 * Methods and pagers no longer panic when a response doesn't include a `Sync-Token` header. The response's `SyncToken` is empty instead ([#27978](https://github.com/Azure/azure-sdk-for-go/issues/27978)).
 * `BeginCreateSnapshot` now returns the key and label of each filter in `Snapshot.Filters` ([#27979](https://github.com/Azure/azure-sdk-for-go/issues/27979)).

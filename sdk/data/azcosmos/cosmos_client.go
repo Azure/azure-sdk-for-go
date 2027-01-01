@@ -631,7 +631,7 @@ func (c *Client) executeAndEnsureSuccessResponse(ctx context.Context, request *p
 
 	addPointOperationStatisticsFromResponse(response, response.Status, traceDatumKeyPointOperationStatistics)
 	finalizeRequestTrace()
-	return nil, azruntime.NewResponseErrorWithErrorCode(response, response.Status)
+	return nil, newCosmosResponseError(response)
 }
 
 func (c *Client) accountEndpointUrl() *url.URL {

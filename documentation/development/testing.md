@@ -365,6 +365,8 @@ func TestClient(t *testing.T) {
 If you have live tests that require Azure resources, you'll need to create a test resources config file for deployment during CI.
 Please see the [test resource][test_resources] documentation for more info.
 
+Go SDK pipelines use 1ES `DefaultDeny` network isolation by default. Internal live tests run as 1ES validation jobs so they can reach their test resources. These jobs publish test results and coverage, but not pipeline artifacts. Use `UsePermissiveNetworkIsolation: true` only if a pipeline needs an outbound connection that `DefaultDeny` blocks outside the live-test jobs.
+
 ### Committing/Updating Recordings
 
 Always inspect recordings for secrets before pushing them. The `assets.json` file located in your module directory is used by the Test Framework to figure out how to retrieve session records from the assets repo. In order to push new session records, you need to invoke:

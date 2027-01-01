@@ -39,9 +39,15 @@ parameters:
   - name: PersistOidcToken
     type: boolean
     default: false
+  - name: UseValidationJobs
+    type: boolean
+    default: false
 
 jobs:
   - job:
+    ${{ if parameters.UseValidationJobs }}:
+      templateContext:
+        type: validationJob
     displayName: Live Test on
     dependsOn: ${{ parameters.DependsOn }}
     condition: and(succeededOrFailed(), ne(variables['Skip.LiveTests'], 'true'), ne(${{ parameters.Matrix }}, '{}'))
@@ -62,6 +68,9 @@ jobs:
         vmImage: $(OSVmImage)
       ${{ else }}:
         image: $(OSVmImage)
+        # 1ES doesn't translate image to a demand for validation jobs.
+        ${{ if parameters.UseValidationJobs }}:
+          demands: ImageOverride -equals $(OSVmImage)
       os: ${{ parameters.OSName }}
 
     timeoutInMinutes: ${{ parameters.TimeoutInMinutes }}

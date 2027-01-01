@@ -147,6 +147,9 @@ type QueryParameters struct {
 	// private member used for startTime and expiryTime formatting.
 	stTimeFormat string
 	seTimeFormat string
+	// private member used for signedStart and signedExpiry formatting.
+	sktTimeFormat string
+	skeTimeFormat string
 }
 
 // ShareSnapshotTime returns shareSnapshotTime.
@@ -307,8 +310,8 @@ func (p *QueryParameters) Encode() string {
 	if p.signedOID != "" {
 		v.Add("skoid", p.signedOID)
 		v.Add("sktid", p.signedTID)
-		v.Add("skt", formatTime(&(p.signedStart), p.stTimeFormat))
-		v.Add("ske", formatTime(&(p.signedExpiry), p.seTimeFormat))
+		v.Add("skt", formatTime(&(p.signedStart), p.sktTimeFormat))
+		v.Add("ske", formatTime(&(p.signedExpiry), p.skeTimeFormat))
 		v.Add("sks", p.signedService)
 		v.Add("skv", p.signedVersion)
 	}
@@ -388,9 +391,9 @@ func NewQueryParameters(values url.Values, deleteSASParametersFromValues bool) Q
 		case "sktid":
 			p.signedTID = val
 		case "skt":
-			p.signedStart, p.stTimeFormat, _ = parseTime(val)
+			p.signedStart, p.sktTimeFormat, _ = parseTime(val)
 		case "ske":
-			p.signedExpiry, p.seTimeFormat, _ = parseTime(val)
+			p.signedExpiry, p.skeTimeFormat, _ = parseTime(val)
 		case "sks":
 			p.signedService = val
 		case "skv":

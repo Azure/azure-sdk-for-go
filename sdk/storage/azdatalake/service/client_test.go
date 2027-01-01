@@ -463,6 +463,61 @@ func (s *ServiceUnrecordedTestsSuite) TestSASServiceClient() {
 	_require.NoError(err)
 }
 
+// TestServiceGetSASURLAccountPermissions is a regression test for GetSASURL() dropping
+// some of the requested account permissions when it converts them to the azblob type.
+func TestServiceGetSASURLAccountPermissions(t *testing.T) {
+	_require := require.New(t)
+	const accountName = "fakestorageaccount"
+	// base64-encoded fake key; not a real secret.
+	cred, err := azdatalake.NewSharedKeyCredential(accountName, "ZmFrZS1rZXk=")
+	_require.NoError(err)
+
+	svcClient, err := service.NewClientWithSharedKeyCredential(fmt.Sprintf("https://%s.dfs.core.windows.net/", accountName), cred, nil)
+	_require.NoError(err)
+
+	testdata := []struct {
+		permissions sas.AccountPermissions
+		expected    string
+	}{
+		{permissions: sas.AccountPermissions{Read: true}, expected: "r"},
+		{permissions: sas.AccountPermissions{Write: true}, expected: "w"},
+		{permissions: sas.AccountPermissions{Delete: true}, expected: "d"},
+		{permissions: sas.AccountPermissions{DeletePreviousVersion: true}, expected: "x"},
+		{permissions: sas.AccountPermissions{PermanentDelete: true}, expected: "y"},
+		{permissions: sas.AccountPermissions{List: true}, expected: "l"},
+		{permissions: sas.AccountPermissions{Add: true}, expected: "a"},
+		{permissions: sas.AccountPermissions{Create: true}, expected: "c"},
+		{permissions: sas.AccountPermissions{Update: true}, expected: "u"},
+		{permissions: sas.AccountPermissions{Process: true}, expected: "p"},
+		{permissions: sas.AccountPermissions{FilterByTags: true}, expected: "f"},
+		{permissions: sas.AccountPermissions{Tag: true}, expected: "t"},
+		{permissions: sas.AccountPermissions{SetImmutabilityPolicy: true}, expected: "i"},
+		{permissions: sas.AccountPermissions{
+			Read:                  true,
+			Write:                 true,
+			Delete:                true,
+			DeletePreviousVersion: true,
+			PermanentDelete:       true,
+			List:                  true,
+			Add:                   true,
+			Create:                true,
+			Update:                true,
+			Process:               true,
+			FilterByTags:          true,
+			Tag:                   true,
+			SetImmutabilityPolicy: true,
+		}, expected: "rwdxylacupfti"},
+	}
+	for _, c := range testdata {
+		t.Run(c.expected, func(t *testing.T) {
+			_require := require.New(t)
+			sasURL, err := svcClient.GetSASURL(sas.AccountResourceTypes{Object: true}, c.permissions, time.Now().Add(time.Hour), nil)
+			_require.NoError(err)
+			_require.Contains(sasURL, "sp="+c.expected+"&")
+		})
+	}
+}
+
 func (s *ServiceRecordedTestsSuite) TestSASServiceClientNoKey() {
 	_require := require.New(s.T())
 	accountName := os.Getenv("AZURE_STORAGE_ACCOUNT_NAME")

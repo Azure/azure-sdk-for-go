@@ -114,14 +114,19 @@ func (o *GetSASURLOptions) format(resources sas.AccountResourceTypes, permission
 		Object:    resources.Object,
 	}
 	perms := blobSAS.AccountPermissions{
-		Read:    permissions.Read,
-		Write:   permissions.Write,
-		Delete:  permissions.Delete,
-		List:    permissions.List,
-		Add:     permissions.Add,
-		Create:  permissions.Create,
-		Update:  permissions.Update,
-		Process: permissions.Process,
+		Read:                  permissions.Read,
+		Write:                 permissions.Write,
+		Delete:                permissions.Delete,
+		DeletePreviousVersion: permissions.DeletePreviousVersion,
+		PermanentDelete:       permissions.PermanentDelete,
+		List:                  permissions.List,
+		Add:                   permissions.Add,
+		Create:                permissions.Create,
+		Update:                permissions.Update,
+		Process:               permissions.Process,
+		FilterByTags:          permissions.FilterByTags,
+		Tag:                   permissions.Tag,
+		SetImmutabilityPolicy: permissions.SetImmutabilityPolicy,
 	}
 	if o == nil {
 		return res, perms, nil

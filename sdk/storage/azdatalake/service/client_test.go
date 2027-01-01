@@ -463,6 +463,38 @@ func (s *ServiceUnrecordedTestsSuite) TestSASServiceClient() {
 	_require.NoError(err)
 }
 
+// TestServiceGetSASURLAccountPermissions is a regression test for GetSASURL() dropping
+// some of the requested account permissions when it converts them to the azblob type.
+func TestServiceGetSASURLAccountPermissions(t *testing.T) {
+	_require := require.New(t)
+	const accountName = "fakestorageaccount"
+	// base64-encoded fake key; not a real secret.
+	cred, err := azdatalake.NewSharedKeyCredential(accountName, "ZmFrZS1rZXk=")
+	_require.NoError(err)
+
+	svcClient, err := service.NewClientWithSharedKeyCredential(fmt.Sprintf("https://%s.dfs.core.windows.net/", accountName), cred, nil)
+	_require.NoError(err)
+
+	permissions := sas.AccountPermissions{
+		Read:                  true,
+		Write:                 true,
+		Delete:                true,
+		DeletePreviousVersion: true,
+		PermanentDelete:       true,
+		List:                  true,
+		Add:                   true,
+		Create:                true,
+		Update:                true,
+		Process:               true,
+		FilterByTags:          true,
+		Tag:                   true,
+		SetImmutabilityPolicy: true,
+	}
+	sasURL, err := svcClient.GetSASURL(sas.AccountResourceTypes{Object: true}, permissions, time.Now().Add(time.Hour), nil)
+	_require.NoError(err)
+	_require.Contains(sasURL, "sp=rwdxylacupfti&")
+}
+
 func (s *ServiceRecordedTestsSuite) TestSASServiceClientNoKey() {
 	_require := require.New(s.T())
 	accountName := os.Getenv("AZURE_STORAGE_ACCOUNT_NAME")

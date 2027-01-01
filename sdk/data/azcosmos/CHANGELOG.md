@@ -10,6 +10,8 @@
 
 ### Bugs Fixed
 
+* Retry failed initial account discovery with exponential backoff starting at one second instead of waiting the full refresh interval.
+
 ### Other Changes
 
 ## 1.6.0-beta.6 (2026-11-12)

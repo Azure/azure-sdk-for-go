@@ -7,7 +7,7 @@
 // preferred regions configured.
 //
 // These tests cover:
-//   F1: failed GEM Update is throttled to refreshTimeInterval (lastAttemptTime)
+//   F1: failed GEM Update is throttled (lastAttemptTime)
 //   F2: concurrent Update callers are coalesced into a single HTTP call
 //   F3: write-retry on 403/WriteForbidden force-refreshes the GEM per attempt
 //   F4: a failed initial bootstrap Update is retried on the next request
@@ -26,6 +26,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
@@ -97,8 +98,8 @@ func newGEMWithTransport(t *testing.T, preferred []string, transport policy.Tran
 }
 
 // ----------------------------------------------------------------------------
-// F1: a failed Update must throttle subsequent refresh attempts to
-// refreshTimeInterval. The bug had every subsequent caller re-issuing
+// F1: a failed Update must throttle subsequent refresh attempts.
+// The bug had every subsequent caller re-issuing
 // GetDatabaseAccount because lastUpdateTime was only set on success.
 // We still surface the cached error to callers (see F3b) but the HTTP call
 // must not repeat within the throttle window.
@@ -119,7 +120,38 @@ func TestFix1_FailedUpdateIsThrottled(t *testing.T) {
 		require.Error(t, err, "throttled Update must still surface the cached error so callers know the GEM is not populated")
 	}
 	require.Equal(t, int64(1), transport.count.Load(),
-		"a failed Update must be throttled exactly like a successful one")
+		"a failed Update must throttle immediate retries")
+}
+
+func TestGEMBootstrapBackoff(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		transport := &countingTransport{status: http.StatusBadRequest}
+		gem := newGEMWithTransport(t, []string{"West US"}, transport, 3*time.Second)
+		ctx := t.Context()
+		for i, wait := range []time.Duration{time.Second, 2 * time.Second, 3 * time.Second, 3 * time.Second} {
+			require.Error(t, gem.Update(ctx, false))
+			require.Equal(t, int64(i+1), transport.count.Load())
+			time.Sleep(wait - time.Millisecond)
+			require.Error(t, gem.Update(ctx, false))
+			require.Equal(t, int64(i+1), transport.count.Load(), "cached error should throttle retries")
+			time.Sleep(2 * time.Millisecond)
+		}
+
+		regions := []accountRegion{{Name: "West US", Endpoint: "https://west-us.documents.azure.com:443/"}}
+		body, err := json.Marshal(accountProperties{ReadRegions: regions, WriteRegions: regions})
+		require.NoError(t, err)
+		transport.status, transport.body = http.StatusOK, body
+		require.NoError(t, gem.Update(ctx, false))
+		require.True(t, gem.populated())
+		require.Equal(t, int64(5), transport.count.Load())
+
+		// A later failure with a usable topology keeps the normal interval.
+		transport.status = http.StatusBadRequest
+		require.Error(t, gem.Update(ctx, true))
+		time.Sleep(2 * time.Second)
+		require.NoError(t, gem.Update(ctx, false))
+		require.Equal(t, int64(6), transport.count.Load())
+	})
 }
 
 // ----------------------------------------------------------------------------
@@ -1040,7 +1072,7 @@ func TestFix3b_BootstrapFailureIsSurfacedOnEveryRequestUntilThrottleExpires(t *t
 
 // resettableOnce only latches on success, so the next caller retries the
 // bootstrap. Combined with F1, the retries are throttled to one per
-// refreshTimeInterval -- they don't fan out per request.
+// backoff interval -- they don't fan out per request.
 // ----------------------------------------------------------------------------
 func TestFix4_InitialBootstrapFailureIsRetriedAndThrottled(t *testing.T) {
 	transport := &countingTransport{status: http.StatusBadRequest, delay: 5 * time.Millisecond}

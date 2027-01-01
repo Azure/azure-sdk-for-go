@@ -31,9 +31,12 @@ type globalEndpointManager struct {
 	lastUpdateTime      time.Time
 	// lastAttemptTime records the most recent Update attempt regardless of
 	// outcome. shouldRefresh() honours it so a failed GetAccountProperties is
-	// throttled to refreshTimeInterval just like a successful one, preventing
+	// throttled even before the first successful refresh, preventing
 	// a failure-loop where every caller re-issues the HTTP call immediately.
 	lastAttemptTime time.Time
+	// bootstrapBackoff applies only until the first successful account read.
+	// Like lastAttemptTime, it is protected by gemMutex.
+	bootstrapBackoff time.Duration
 	// lastUpdateErr is the error from the most recent refresh attempt. It is
 	// returned to callers that hit the throttle window before the GEM has
 	// ever been successfully populated, so a chronic bootstrap failure is
@@ -205,7 +208,11 @@ func (gem *globalEndpointManager) shouldRefresh() bool {
 	if gem.lastAttemptTime.After(last) {
 		last = gem.lastAttemptTime
 	}
-	return time.Since(last) > gem.refreshTimeInterval
+	interval := gem.refreshTimeInterval
+	if gem.bootstrapBackoff > 0 {
+		interval = gem.bootstrapBackoff
+	}
+	return time.Since(last) > interval
 }
 
 func (gem *globalEndpointManager) ResolveServiceEndpoint(locationIndex int, resourceType resourceType, isWriteOperation, useWriteEndpoint bool) url.URL {
@@ -215,8 +222,9 @@ func (gem *globalEndpointManager) ResolveServiceEndpoint(locationIndex int, reso
 // Update refreshes the GEM cache by calling GetAccountProperties when needed.
 // Concurrent callers are coalesced via a single-in-flight pattern so at most
 // one HTTP call is in flight per client at any time. Both successes and
-// failures advance lastAttemptTime so the next refresh is throttled to
-// refreshTimeInterval, preventing a failure-storm.
+// failures advance lastAttemptTime. Before the first successful read, retry
+// after one second and double the delay up to refreshTimeInterval. Once a
+// topology is available, use the normal refresh interval even on failure.
 //
 // If the GEM has never been successfully populated and the throttle is
 // active, Update returns the cached error from the most recent failed
@@ -373,6 +381,14 @@ func (gem *globalEndpointManager) runLeaderFlight(ctx context.Context, flight *u
 			if err == nil {
 				gem.lastUpdateTime = gem.lastAttemptTime
 				gem.everPopulated.Store(true)
+				gem.bootstrapBackoff = 0
+			} else if !gem.everPopulated.Load() {
+				if gem.bootstrapBackoff == 0 {
+					gem.bootstrapBackoff = min(time.Second, gem.refreshTimeInterval)
+				} else {
+					// Cap the increment before adding to avoid duration overflow.
+					gem.bootstrapBackoff += min(gem.bootstrapBackoff, gem.refreshTimeInterval-gem.bootstrapBackoff)
+				}
 			}
 		}
 		// If invalidationGen changed, leave the timestamps untouched so

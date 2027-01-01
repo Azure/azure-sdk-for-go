@@ -1,0 +1,21 @@
+{
+  "apiVersions": {
+    "Microsoft.Migrate": "2026-08-01-preview"
+  },
+  "resourceProviders": [
+    {
+      "providerNamespace": "Microsoft.Migrate",
+      "apiVersion": "2026-08-01-preview",
+      "resourceTypes": [
+        "migrateProjects",
+        "migrateProjects/migrationEntities",
+        "migrateProjects/migrationEntityGroups",
+        "migrateProjects/runbooks",
+        "migrateProjects/runbooks/executions",
+        "migrateProjects/tasks",
+        "migrateProjects/waves"
+      ]
+    }
+  ],
+  "emitterVersion": "0.20.0"
+}

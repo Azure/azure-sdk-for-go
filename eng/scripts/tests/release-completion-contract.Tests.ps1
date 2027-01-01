@@ -215,10 +215,7 @@ Describe 'Go manual release-plan ID forwarding' -Tag 'UnitTest' {
     $review[0].inputs.azureSubscription | Should -BeExactly 'APIView prod deployment'
     $review[0].inputs.inlineScript | Should -Match '-MarkPackageAsShipped \$true'
     @($tagJob.steps)[-1].template | Should -BeExactly '/eng/common/pipelines/templates/steps/mark-release-completion.yml'
-    $versionGuard = '${{ if not(and(startsWith(parameters.ServiceDirectory, ''resourcemanager''), ne(parameters.ServiceDirectory, ''resourcemanager/internal''))) }}'
-    $guarded = @($releaseStage.jobs | Where-Object { $_.ContainsKey($versionGuard) })
-    $guarded.Count | Should -Be 1
-    $updates = @(Find-PipelineNode -Node $guarded[0][$versionGuard] -PropertyName 'job' -PropertyValue 'UpdatePackageVersion')
+    $updates = @($releaseStage.jobs | Where-Object { $_['job'] -eq 'UpdatePackageVersion' })
     $updates.Count | Should -Be 1
     $updates[0].dependsOn | Should -BeExactly 'TagRepository'
     $updates[0].condition | Should -BeExactly 'and(succeeded(), ne(variables[''Skip.UpdatePackageVersion''], ''true''))'

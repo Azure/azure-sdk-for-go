@@ -211,26 +211,28 @@ stages:
               PackageArtifactName: sdk/${{ parameters.ServiceDirectory }}
               ReleasePlanId: ${{ parameters.ReleasePlanId }}
 
-      - ${{ if not(and(startsWith(parameters.ServiceDirectory, 'resourcemanager'), ne(parameters.ServiceDirectory, 'resourcemanager/internal'))) }}:
-        - job: UpdatePackageVersion
-          displayName: "Update Package Version"
-          condition: and(succeeded(), ne(variables['Skip.UpdatePackageVersion'], 'true'))
-          dependsOn: TagRepository
+      - job: UpdatePackageVersion
+        displayName: "Update Package Version"
+        condition: and(succeeded(), ne(variables['Skip.UpdatePackageVersion'], 'true'))
+        dependsOn: TagRepository
 
-          pool:
-            name: $(LINUXPOOL)
-            image: $(LINUXVMIMAGE)
-            os: linux
+        pool:
+          name: $(LINUXPOOL)
+          image: $(LINUXVMIMAGE)
+          os: linux
 
-          steps:
-            - checkout: self
-            - pwsh: |
-                eng/scripts/Update-ModuleVersion.ps1 -ModulePath 'sdk/${{parameters.ServiceDirectory}}'
-              displayName: Increment package version
-            - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
-              parameters:
-                PRBranchName: increment-package-version-${{ parameters.ServiceDirectory }}-$(Build.BuildId)
-                CommitMsg: "Increment package version after release of ${{ parameters.ServiceDirectory }}"
-                PRTitle: "Increment version for ${{ parameters.ServiceDirectory }} releases"
-                CloseAfterOpenForTesting: '${{ parameters.TestPipeline }}'
-                AuthToken: ''
+        steps:
+          - checkout: self
+          - template: /eng/common/pipelines/templates/steps/login-to-github.yml
+          - pwsh: |
+              eng/scripts/Update-ModuleVersion.ps1 -ModulePath 'sdk/${{parameters.ServiceDirectory}}'
+            displayName: Increment package version
+            env:
+              GH_TOKEN: $(GH_TOKEN)
+          - template: /eng/common/pipelines/templates/steps/create-pull-request.yml
+            parameters:
+              PRBranchName: increment-package-version-${{ parameters.ServiceDirectory }}-$(Build.BuildId)
+              CommitMsg: "Increment package version after release of ${{ parameters.ServiceDirectory }}"
+              PRTitle: "Increment version for ${{ parameters.ServiceDirectory }} releases"
+              CloseAfterOpenForTesting: '${{ parameters.TestPipeline }}'
+              AuthToken: ''

@@ -443,7 +443,6 @@ generator release-v2 <azure-sdk-for-go directory> <azure-rest-api-specs director
 - `--sdk-repo`: SDK repository URL (default: https://github.com/Azure/azure-sdk-for-go)
 - `--spec-repo`: Spec repository URL (default: https://github.com/Azure/azure-rest-api-specs)
 - `--spec-rp-name`: Swagger spec RP name (default: same as rp-name)
-- `--release-date`: Release date for changelog
 - `--skip-create-branch`: Skip creating release branch
 - `--skip-generate-example`: Skip generating examples
 - `--package-config`: Additional package configuration
@@ -502,7 +501,6 @@ generator refresh-v2 <azure-sdk-for-go directory> <azure-rest-api-specs director
 
 - `--sdk-repo`: SDK repository URL
 - `--spec-repo`: Spec repository URL
-- `--release-date`: Release date for changelog
 - `--skip-create-branch`: Skip creating release branch
 - `--skip-generate-example`: Skip generating examples
 - `--rps`: Comma-separated list of RPs to refresh (default: all)
@@ -529,10 +527,6 @@ generator refresh-v2 /path/to/azure-sdk-for-go /path/to/azure-rest-api-specs \
 # Refresh without creating branches or examples
 generator refresh-v2 /path/to/azure-sdk-for-go /path/to/azure-rest-api-specs \
   --skip-create-branch --skip-generate-example
-
-# Refresh with custom release date
-generator refresh-v2 /path/to/azure-sdk-for-go /path/to/azure-rest-api-specs \
-  --release-date 2024-01-15
 ```
 
 #### The `template` command
@@ -557,7 +551,6 @@ generator template (<rpName> <packageName>) | <packagePath>
 - `--template-path`: Specifies the path of the template (default: "eng/tools/generator/template/rpName/packageName")
 - `--package-title`: Specifies the title of this package (required)
 - `--commit`: Specifies the commit hash of azure-rest-api-specs (required)
-- `--release-date`: Specifies the release date in changelog
 - `--package-config`: Additional config for package
 - `--package-version`: Specify the version number of this release
 
@@ -578,9 +571,9 @@ generator template compute armcompute --package-title "Compute" --commit abc123
 # Generate a template using package path format
 generator template compute/armcompute --package-title "Compute" --commit abc123
 
-# Generate with custom release date and version
+# Generate with custom version
 generator template network armnetwork --package-title "Network" --commit abc123 \
-  --release-date 2024-01-15 --package-version 1.0.0
+  --package-version 1.0.0
 
 # Generate with custom SDK folder path
 generator template storage armstorage --package-title "Storage" --commit abc123 \

@@ -46,6 +46,12 @@ type DefaultAzureCredentialOptions struct {
 	// the application responsible for ensuring the configured authority is valid and trustworthy.
 	DisableInstanceDiscovery bool
 
+	// DisableMTLSPoP prevents the chain's managed identity credential from acquiring certificate-bound tokens,
+	// even when requested by the caller. By default, eligible requests use attested mTLS PoP when the application
+	// imports github.com/Azure/azure-sdk-for-go/sdk/azidentity/attestation and the host supports KeyGuard.
+	// Other credentials in the chain don't acquire certificate-bound tokens.
+	DisableMTLSPoP bool
+
 	// RequireAzureTokenCredentials determines whether NewDefaultAzureCredential returns an error when the environment
 	// variable AZURE_TOKEN_CREDENTIALS has no value.
 	RequireAzureTokenCredentials bool
@@ -166,7 +172,8 @@ func NewDefaultAzureCredential(options *DefaultAzureCredentialOptions) (*Default
 	}
 	if selected&managedIdentity != 0 {
 		o := &ManagedIdentityCredentialOptions{
-			ClientOptions: options.ClientOptions,
+			ClientOptions:  options.ClientOptions,
+			DisableMTLSPoP: options.DisableMTLSPoP,
 			// enable special DefaultAzureCredential behavior (IMDS probing) only when the chain contains another credential
 			dac: selected^managedIdentity != 0,
 		}

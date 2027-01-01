@@ -12,16 +12,43 @@ import (
 	"mime"
 	"mime/multipart"
 	"net/http"
+	"net/http/httptest"
 	"regexp"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/shared"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func TestUnboundRedirectAfterClearingRequestBody(t *testing.T) {
+	var redirected atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		data, err := io.ReadAll(r.Body)
+		assert.NoError(t, err)
+		assert.Empty(t, data, "the current request has no body")
+		if r.URL.Path == "/" {
+			http.Redirect(w, r, "/next", http.StatusTemporaryRedirect)
+		} else {
+			redirected.Add(1)
+		}
+	}))
+	defer server.Close()
+	req, err := NewRequest(t.Context(), http.MethodPost, server.URL)
+	require.NoError(t, err)
+	require.NoError(t, req.SetBody(streaming.NopCloser(strings.NewReader("item")), "text/plain"))
+	require.NoError(t, req.SetBody(nil, ""))
+	p := NewPipeline("test", "v1.0.0", PipelineOptions{}, nil)
+	res, err := p.Do(req)
+	require.NoError(t, err)
+	require.NoError(t, res.Body.Close())
+	require.EqualValues(t, 1, redirected.Load())
+}
 
 type testJSON struct {
 	SomeInt    int

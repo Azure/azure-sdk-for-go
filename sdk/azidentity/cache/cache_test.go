@@ -96,7 +96,7 @@ func TestSeparation(t *testing.T) {
 				ClientOptions: policy.ClientOptions{
 					Transport: &mockSTS{
 						tokenRequestCallback: func(*http.Request) *http.Response {
-							body := fmt.Sprintf(`{"access_token":%q,"expires_in":3600}`, expected)
+							body := fmt.Sprintf(`{"access_token":%q,"token_type":"Bearer","expires_in":3600}`, expected)
 							return &http.Response{
 								StatusCode: 200,
 								Header:     http.Header{"Content-Type": []string{"application/json"}},

@@ -10,3 +10,5 @@ require (
 require golang.org/x/text v0.44.0 // indirect
 
 replace github.com/Azure/azure-sdk-for-go/sdk/azcore => ../../
+
+replace github.com/Azure/azure-sdk-for-go/sdk/internal => ../../../internal

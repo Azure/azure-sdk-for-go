@@ -8,12 +8,16 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"runtime"
+	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	azruntime "github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/azidentity/internal/attestation"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/log"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/transport"
 	msalerrors "github.com/AzureAD/microsoft-authentication-library-for-go/apps/errors"
@@ -36,20 +40,40 @@ const (
 	serviceFabricAPIVersion  = "2019-07-01-preview"
 )
 
-var imdsProbeTimeout = time.Second
+const (
+	imdsProbeTimeout = time.Second
+	// attestedIMDSProbeTimeout is the context deadline for a PoP-eligible DAC probe.
+	// On IMDSv2 the pinned MSAL can wait up to 10 seconds for a cross-process key lock
+	// and perform native provisioning that doesn't observe the context.
+	attestedIMDSProbeTimeout = 10 * time.Second
+	// MSAL doesn't expose whether a sub-KeyGuard result is definitive. Don't let a cache
+	// keep a bearer token for hours after IMDSv2 or the key provider recovers.
+	bindingRecheckInterval = 5 * time.Minute
+)
 
 type managedIdentityClient struct {
-	azClient                      *azcore.Client
+	azClient *azcore.Client
+	// MSAL uses this adapter, not net/http directly, for the pre-certificate IMDSv2 legs.
+	imdsPoPClient                 func() (*azcore.Client, error)
 	imds, probeIMDS, userAssigned bool
 	// chained indicates whether the client is part of a credential chain. If true, the client will return
 	// a credentialUnavailableError instead of an AuthenticationFailedError for an unexpected IMDS response.
 	chained    bool
 	msalClient msalManagedIdentityClient
-	// configurableClient is set when a source (Service Fabric today, mTLS later) requires MSAL to
+	// configurableClient is set when a source (Service Fabric or mTLS) requires MSAL to
 	// configure the transport. MSAL applies certificate pinning and the redirect policy via
 	// ConfigureClient, preserving the azcore pipeline's middleware. Its client field holds the
-	// caller-supplied base until ConfigureClient replaces it with the augmented client.
+	// source-specific base until ConfigureClient replaces it with the augmented client.
 	configurableClient configurableClient
+	clientOptions      azcore.ClientOptions
+	// ownsClient is true when ConfigureClient installed a client MSAL built, rather than a caller's base
+	// client that other code may share. Only an owned client's idle connections may be closed.
+	ownsClient           bool
+	attestationAvailable func() bool
+	disableMTLSPoP       bool
+	keyGuardPlatform     bool
+	// bindableTransport is whether MSAL can derive mTLS clients from the caller's transport
+	bindableTransport bool
 }
 
 // setIMDSRetryOptionDefaults sets zero-valued fields to default values appropriate for IMDS
@@ -97,7 +121,20 @@ func newManagedIdentityClient(options *ManagedIdentityCredentialOptions) (*manag
 		options = &ManagedIdentityCredentialOptions{}
 	}
 	cp := options.ClientOptions
-	c := managedIdentityClient{}
+	// NewMtlsClient builds pipelines from these options after construction, so they mustn't share
+	// slices the caller can modify
+	cp.PerCallPolicies = slices.Clone(cp.PerCallPolicies)
+	cp.PerRetryPolicies = slices.Clone(cp.PerRetryPolicies)
+	cp.Logging.AllowedHeaders = slices.Clone(cp.Logging.AllowedHeaders)
+	cp.Logging.AllowedQueryParams = slices.Clone(cp.Logging.AllowedQueryParams)
+	cp.Retry.StatusCodes = slices.Clone(cp.Retry.StatusCodes)
+	c := managedIdentityClient{
+		attestationAvailable: attestation.Registered,
+		bindableTransport:    mtlsTransportSupported(cp.Transport),
+		disableMTLSPoP:       options.DisableMTLSPoP,
+		// The supported attestation DLL is distributed for win-x64.
+		keyGuardPlatform: runtime.GOOS == "windows" && runtime.GOARCH == "amd64",
+	}
 	source, err := managedidentity.GetSource()
 	if err != nil {
 		return nil, err
@@ -109,6 +146,7 @@ func newManagedIdentityClient(options *ManagedIdentityCredentialOptions) (*manag
 		c.probeIMDS = options.dac
 		setIMDSRetryOptionDefaults(&cp.Retry)
 	}
+	c.clientOptions = cp
 
 	if source == managedidentity.ServiceFabric {
 		if cp.Transport != nil {
@@ -126,13 +164,20 @@ func newManagedIdentityClient(options *ManagedIdentityCredentialOptions) (*manag
 		cp.Transport = &c.configurableClient
 	}
 
-	c.azClient, err = azcore.NewClient(module, version, azruntime.PipelineOptions{
-		Tracing: azruntime.TracingOptions{
-			Namespace: traceNamespace,
-		},
-	}, &cp)
+	c.azClient, err = newManagedIdentityPipeline(&cp)
 	if err != nil {
 		return nil, err
+	}
+	if c.imds && c.bindableTransport {
+		c.imdsPoPClient = sync.OnceValues(func() (*azcore.Client, error) {
+			opts := c.clientOptions
+			client, err := imdsPoPHTTPClient(opts.Transport)
+			if err != nil {
+				return nil, err
+			}
+			opts.Transport = client
+			return newManagedIdentityPipeline(&opts)
+		})
 	}
 
 	id := managedidentity.SystemAssigned()
@@ -171,11 +216,83 @@ func newManagedIdentityClient(options *ManagedIdentityCredentialOptions) (*manag
 	return &c, nil
 }
 
-func (*managedIdentityClient) CloseIdleConnections() {
-	// do nothing
+func (c *managedIdentityClient) CloseIdleConnections() {
+	if c.ownsClient {
+		c.configurableClient.client.CloseIdleConnections()
+	}
+}
+
+// mtlsTransportSupported returns true when MSAL can derive clients for IMDSv2 mTLS requests from trans.
+// That requires a nil transport or an *http.Client whose Transport is nil or an *http.Transport without
+// custom TLS dialing, because MSAL can't install a client certificate on another transport without
+// bypassing it.
+func mtlsTransportSupported(trans policy.Transporter) bool {
+	if trans == nil {
+		return true
+	}
+	client, ok := trans.(*http.Client)
+	if !ok || client == nil {
+		return false
+	}
+	rt := client.Transport
+	if rt == nil {
+		rt = http.DefaultTransport
+	}
+	tr, ok := rt.(*http.Transport)
+	//nolint:staticcheck // Both hooks bypass TLSClientConfig.
+	return ok && tr != nil && tr.DialTLS == nil && tr.DialTLSContext == nil
+}
+
+type imdsPoPContextKey struct{}
+
+func newManagedIdentityPipeline(opts *azcore.ClientOptions) (*azcore.Client, error) {
+	return azcore.NewClient(module, version, azruntime.PipelineOptions{
+		Tracing: azruntime.TracingOptions{Namespace: traceNamespace},
+	}, opts)
+}
+
+func imdsPoPHTTPClient(trans policy.Transporter) (*http.Client, error) {
+	base := transport.DefaultHTTPClient
+	if trans != nil {
+		var ok bool
+		if base, ok = trans.(*http.Client); !ok || base == nil {
+			return nil, errors.New(credNameManagedIdentity + ": mTLS requires ClientOptions.Transport to be an *http.Client")
+		}
+	}
+	// Keep the caller's routing and timeouts, but return the first redirect
+	// response to MSAL. Neither discovery nor bound acquisition follows it.
+	client := *base
+	client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	return &client, nil
+}
+
+// NewMtlsClient gives MSAL a certificate-scoped pipeline without changing the shared
+// acquisition pipeline or the caller's transport.
+func (c *managedIdentityClient) NewMtlsClient() (managedidentity.ClientConfigurer, error) {
+	child := &managedIdentityClient{}
+	cp := c.clientOptions
+	base, err := imdsPoPHTTPClient(cp.Transport)
+	if err != nil {
+		return nil, err
+	}
+	child.configurableClient.client = base
+	cp.Transport = &child.configurableClient
+	client, err := newManagedIdentityPipeline(&cp)
+	if err != nil {
+		return nil, err
+	}
+	child.azClient = client
+	return child, nil
 }
 
 func (c *managedIdentityClient) Do(r *http.Request) (*http.Response, error) {
+	if c.imdsPoPClient != nil && r.Context().Value(imdsPoPContextKey{}) == true {
+		client, err := c.imdsPoPClient()
+		if err != nil {
+			return nil, err
+		}
+		return doForClient(client, r)
+	}
 	return doForClient(c.azClient, r)
 }
 
@@ -194,40 +311,63 @@ func (c *managedIdentityClient) ConfigureClient(augment func(*http.Client) (*htt
 		return err
 	}
 	c.configurableClient.client = client
+	c.ownsClient = client != nil && client != base
 	return nil
 }
 
 // authenticate acquires an access token
 func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRequestOptions) (azcore.AccessToken, error) {
-	// no need to synchronize around this value because it's true only when DefaultAzureCredential constructed the client,
-	// and in that case ChainedTokenCredential.GetToken synchronizes goroutines that would execute this block
-	if c.probeIMDS {
-		// send a malformed request (no Metadata header) to IMDS to determine whether the endpoint is available
-		cx, cancel := context.WithTimeout(ctx, imdsProbeTimeout)
-		defer cancel()
-		cx = policy.WithRetryOptions(cx, policy.RetryOptions{MaxRetries: -1})
-		req, err := azruntime.NewRequest(cx, http.MethodGet, imdsEndpoint)
-		if err != nil {
-			return azcore.AccessToken{}, fmt.Errorf("failed to create IMDS probe request: %s", err)
-		}
-		if _, err = c.azClient.Pipeline().Do(req); err != nil {
-			msg := err.Error()
-			if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
-				msg = "managed identity timed out. See https://aka.ms/azsdk/go/identity/troubleshoot#dac for more information"
-			}
-			return azcore.AccessToken{}, newCredentialUnavailableError(credNameManagedIdentity, msg)
-		}
-		// send normal token requests from now on because something responded
-		c.probeIMDS = false
+	requestPoP := tro.EnableMTLSPoP && c.imds && c.keyGuardPlatform && !c.disableMTLSPoP && c.attestationAvailable()
+	if requestPoP && !c.bindableTransport {
+		log.Write(EventAuthentication, credNameManagedIdentity+" won't request an mTLS PoP token because its transport can't present a binding certificate. "+
+			"PoP requires ClientOptions.Transport to be nil or an *http.Client whose Transport is nil or an *http.Transport without custom TLS dialing")
+		requestPoP = false
 	}
-
-	ar, err := c.msalClient.AcquireToken(ctx, tro.Scopes[0], managedidentity.WithClaims(tro.Claims))
+	opts := []managedidentity.AcquireTokenOption{managedidentity.WithClaims(tro.Claims)}
+	mtls := false
+	if c.probeIMDS || requestPoP {
+		discoveryCtx := ctx
+		if requestPoP {
+			discoveryCtx = context.WithValue(ctx, imdsPoPContextKey{}, true)
+		}
+		capabilities, err := c.discover(discoveryCtx, requestPoP)
+		if err != nil {
+			return azcore.AccessToken{}, err
+		}
+		if c.probeIMDS {
+			// Only DAC sets this flag, and the chain serializes its initial credential selection.
+			c.probeIMDS = false
+		}
+		// compare strength directly rather than calling IsMtlsPoPSupportedByHost, which is also true for
+		// software keys; MSAL binds only KeyGuard keys
+		mtls = capabilities.MaxSupportedBindingStrength >= managedidentity.MtlsBindingStrengthKeyGuard
+		if mtls {
+			ctx = discoveryCtx
+			opts = append(opts, managedidentity.WithMtlsProofOfPossession(), managedidentity.WithAttestationSupport(),
+				managedidentity.WithMtlsPoPMinStrength(managedidentity.MtlsBindingStrengthKeyGuard))
+		}
+	}
+	ar, err := c.msalClient.AcquireToken(ctx, tro.Scopes[0], opts...)
+	if requestPoP && ctx.Err() != nil {
+		return azcore.AccessToken{}, ctx.Err()
+	}
 	if err == nil {
 		msg := fmt.Sprintf(scopeLogFmt, credNameManagedIdentity, strings.Join(ar.GrantedScopes, ", "))
 		log.Write(EventAuthentication, msg)
-		return azcore.AccessToken{Token: ar.AccessToken, ExpiresOn: ar.ExpiresOn.UTC(), RefreshOn: ar.Metadata.RefreshOn.UTC()}, err
+		tk := azcore.AccessToken{
+			Token: ar.AccessToken, ExpiresOn: ar.ExpiresOn.UTC(), RefreshOn: ar.Metadata.RefreshOn.UTC(),
+			BindingCertificate: ar.BindingCertificate,
+		}
+		if requestPoP && !mtls {
+			// Even a successful v1 probe with an empty ErrorReason can follow a temporary v2 failure.
+			if limit := time.Now().UTC().Add(bindingRecheckInterval); tk.RefreshOn.IsZero() || limit.Before(tk.RefreshOn) {
+				tk.RefreshOn = limit
+				log.Writef(EventAuthentication, "%s acquired a bearer token below KeyGuard strength; refresh suggested within %s", credNameManagedIdentity, bindingRecheckInterval)
+			}
+		}
+		return tk, nil
 	}
-	if c.imds {
+	if c.imds && !mtls {
 		var ije msalerrors.InvalidJsonErr
 		if c.chained && errors.As(err, &ije) {
 			// an unmarshaling error implies the response is from something other than IMDS such as a proxy listening at
@@ -261,4 +401,64 @@ func (c *managedIdentityClient) GetToken(ctx context.Context, tro policy.TokenRe
 	return azcore.AccessToken{}, err
 }
 
+func (c *managedIdentityClient) discover(parent context.Context, requestPoP bool) (managedidentity.Capabilities, error) {
+	// A 404 from the IMDSv2 probe indicates a v1-only host, not a failed token request.
+	// Give MSAL each discovery response immediately. AcquireToken uses the original context and retries.
+	retry := policy.RetryOptions{MaxRetries: -1}
+	if requestPoP {
+		retry.TryTimeout = c.clientOptions.Retry.TryTimeout
+	}
+	// The single bearer probe has its own timeout, independent of token acquisition's TryTimeout.
+	ctx := policy.WithRetryOptions(parent, retry)
+	if c.probeIMDS {
+		timeout := imdsProbeTimeout
+		if requestPoP {
+			timeout = attestedIMDSProbeTimeout
+		}
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, timeout)
+		defer cancel()
+	}
+	var caps managedidentity.Capabilities
+	var err error
+	if requestPoP {
+		caps, err = c.msalClient.Capabilities(ctx)
+	} else {
+		// The pinned MSAL has no source-only network probe. Don't provision a key for a bearer request.
+		var req *policy.Request
+		req, err = azruntime.NewRequest(ctx, http.MethodGet, imdsEndpoint)
+		if err != nil {
+			return caps, fmt.Errorf("failed to create IMDS probe request: %s", err)
+		}
+		// This is the ordinary DAC reachability probe, not a token request. Any HTTP response,
+		// including a transient 503, lets acquisition proceed with its normal retries and error handling.
+		_, err = c.azClient.Pipeline().Do(req)
+	}
+	if parent.Err() != nil {
+		return caps, parent.Err()
+	}
+	if ctx.Err() != nil {
+		err = ctx.Err()
+	}
+	if err == nil && requestPoP && caps.Source == "" {
+		err = errors.New("no managed identity endpoint detected: " + caps.ErrorReason)
+	}
+	if err != nil {
+		if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+			if !c.probeIMDS || errors.Is(err, context.Canceled) {
+				return caps, err
+			}
+			err = errors.New("managed identity timed out. See https://aka.ms/azsdk/go/identity/troubleshoot#dac for more information")
+		} else if caps.Source != "" {
+			return caps, newAuthenticationFailedErrorFromMSAL(credNameManagedIdentity, err)
+		}
+		if c.probeIMDS || c.chained {
+			return caps, newCredentialUnavailableError(credNameManagedIdentity, err.Error())
+		}
+		return caps, newAuthenticationFailedErrorFromMSAL(credNameManagedIdentity, err)
+	}
+	return caps, nil
+}
+
 var _ managedidentity.ClientConfigurer = (*managedIdentityClient)(nil)
+var _ managedidentity.MtlsHTTPClientFactory = (*managedIdentityClient)(nil)

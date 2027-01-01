@@ -423,7 +423,12 @@ func TestManagedIdentityCredential_AzureMLLive(t *testing.T) {
 }
 
 func TestManagedIdentityCredential_CloudShell(t *testing.T) {
+	setManagedIdentityTestIMDS(t)
+	const endpoint = "http://localhost/cloudshell/token"
+	t.Setenv(msiEndpoint, endpoint)
 	validateReq := func(req *http.Request) *http.Response {
+		require.Equal(t, http.MethodPost, req.Method)
+		require.Equal(t, endpoint, req.URL.String())
 		err := req.ParseForm()
 		if err != nil {
 			t.Fatal(err)

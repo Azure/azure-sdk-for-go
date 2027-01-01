@@ -20,6 +20,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/shared"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/errorinfo"
+	internalexported "github.com/Azure/azure-sdk-for-go/sdk/internal/exported"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
 	"github.com/stretchr/testify/require"
 )
@@ -27,6 +28,43 @@ import (
 func testRetryOptions() *policy.RetryOptions {
 	return &policy.RetryOptions{
 		RetryDelay: time.Millisecond,
+	}
+}
+
+func TestRetryPolicy_ResponseClassifierError(t *testing.T) {
+	for _, nonRetriable := range []bool{false, true} {
+		t.Run(fmt.Sprint(nonRetriable), func(t *testing.T) {
+			srv, close := mock.NewServer()
+			defer close()
+			srv.SetResponse()
+			cause := errors.New("response body read failed")
+			classifications := 0
+			req, err := NewRequest(context.Background(), http.MethodGet, srv.URL())
+			require.NoError(t, err)
+			req.SetOperationValue(internalexported.ResponseClassifier(func(*http.Response) (bool, error) {
+				classifications++
+				if classifications == 1 {
+					if nonRetriable {
+						return false, errorinfo.NonRetriableError(cause)
+					}
+					return false, cause
+				}
+				return false, nil
+			}))
+			pl := NewPipeline("", "", PipelineOptions{}, &policy.ClientOptions{
+				Transport: srv, Retry: policy.RetryOptions{MaxRetries: 1, RetryDelay: -1},
+			})
+			res, err := pl.Do(req)
+			if nonRetriable {
+				require.ErrorIs(t, err, cause)
+				require.Nil(t, res)
+				require.Equal(t, 1, srv.Requests())
+			} else {
+				require.NoError(t, err)
+				require.Equal(t, http.StatusOK, res.StatusCode)
+				require.Equal(t, 2, srv.Requests())
+			}
+		})
 	}
 }
 
@@ -777,68 +815,145 @@ func TestPipelineRetryOn429(t *testing.T) {
 	require.Equal(t, 3, perRetryPolicy.count)
 }
 
-type readSeekerTracker struct {
-	readCalled bool
-	seekCalled bool
+type bodyRoundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f bodyRoundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) { return f(req) }
+
+type countedBody struct {
+	io.ReadSeekCloser
+	closes int
 }
 
-func (r *readSeekerTracker) Read([]byte) (int, error) {
-	r.readCalled = true
-	return 0, nil
+func (b *countedBody) Close() error {
+	b.closes++
+	return b.ReadSeekCloser.Close()
 }
 
-func (r *readSeekerTracker) Seek(int64, int) (int64, error) {
-	r.seekCalled = true
-	return 0, nil
+func TestRetryPolicyRedirectBody(t *testing.T) {
+	const payload = "redirect then retry"
+	for _, custom := range []bool{false, true} {
+		t.Run(fmt.Sprintf("custom_GetBody_%t", custom), func(t *testing.T) {
+			original := &countedBody{ReadSeekCloser: exported.NopCloser(strings.NewReader(payload))}
+			raw, err := http.NewRequestWithContext(t.Context(), http.MethodPost, "https://example.test/start", original)
+			require.NoError(t, err)
+			var replays []*countedBody
+			if custom {
+				raw.GetBody = func() (io.ReadCloser, error) {
+					b := &countedBody{ReadSeekCloser: exported.NopCloser(strings.NewReader(payload))}
+					replays = append(replays, b)
+					return b, nil
+				}
+			}
+			req, err := NewRequestFromRequest(raw)
+			require.NoError(t, err)
+			sends := 0
+			client := &http.Client{Transport: bodyRoundTripFunc(func(r *http.Request) (*http.Response, error) {
+				sends++
+				data, err := io.ReadAll(r.Body)
+				require.NoError(t, err)
+				require.Equal(t, payload, string(data))
+				require.NoError(t, r.Body.Close())
+				require.Zero(t, original.closes, "the operation still owns the source stream")
+				res := &http.Response{StatusCode: http.StatusOK, Header: http.Header{}, Body: http.NoBody}
+				switch sends {
+				case 1, 3:
+					require.Equal(t, "/start", r.URL.Path)
+					res.StatusCode = http.StatusTemporaryRedirect
+					res.Header.Set("Location", "/redirect")
+				case 2, 4:
+					require.Equal(t, "/redirect", r.URL.Path)
+					if sends == 2 {
+						res.StatusCode = http.StatusServiceUnavailable
+					}
+				}
+				return res, nil
+			})}
+			pl := exported.NewPipeline(nil, client, NewRetryPolicy(&policy.RetryOptions{MaxRetries: 1, RetryDelay: -1}))
+			res, err := pl.Do(req)
+			require.NoError(t, err)
+			require.Equal(t, http.StatusOK, res.StatusCode)
+			require.NoError(t, res.Body.Close())
+			require.Equal(t, 4, sends)
+			require.Equal(t, 1, original.closes)
+			if custom {
+				require.Len(t, replays, 2)
+				for _, b := range replays {
+					require.Equal(t, 1, b.closes)
+				}
+			}
+		})
+	}
 }
 
-func TestRetryableRequestBodyNoCloser(t *testing.T) {
-	tr := &readSeekerTracker{}
-	rr := &retryableRequestBody{tr}
-	_, err := rr.Read(nil)
+func TestRetryPolicyAttemptBody(t *testing.T) {
+	original := &countedBody{ReadSeekCloser: exported.NopCloser(strings.NewReader("original"))}
+	replacement := &countedBody{ReadSeekCloser: exported.NopCloser(strings.NewReader("replacement"))}
+	req, err := NewRequest(t.Context(), http.MethodPost, "https://example.test")
 	require.NoError(t, err)
-	_, err = rr.Seek(0, 0)
-	require.NoError(t, err)
-	require.NoError(t, rr.Close())
-	require.NoError(t, rr.realClose())
-	require.True(t, tr.readCalled)
-	require.True(t, tr.seekCalled)
+	require.NoError(t, req.SetBody(original, "text/plain"))
+	failure := errors.New("send failed")
+	tries := 0
+	pl := exported.NewPipeline(nil, nil, NewRetryPolicy(&policy.RetryOptions{MaxRetries: 1, RetryDelay: -1}), exported.PolicyFunc(func(r *policy.Request) (*http.Response, error) {
+		tries++
+		body := r.Body()
+		require.Same(t, original, body)
+		require.Equal(t, "text/plain", r.Raw().Header.Get("Content-Type"))
+		if tries == 1 {
+			require.NoError(t, r.SetBody(replacement, "test/replacement"))
+			require.NoError(t, r.RewindBody())
+			data, err := io.ReadAll(r.Raw().Body)
+			require.NoError(t, err)
+			require.Equal(t, "replacement", string(data))
+			require.Equal(t, "test/replacement", r.Raw().Header.Get("Content-Type"))
+			require.NoError(t, r.Raw().Body.Close())
+			require.Equal(t, 1, replacement.closes)
+		} else {
+			// A policy can remove and then restore the body during this try.
+			require.NoError(t, r.SetBody(nil, ""))
+			require.Nil(t, r.Body())
+			require.Nil(t, r.Raw().Body)
+			require.Nil(t, r.Raw().GetBody)
+			require.Empty(t, r.Raw().Header.Get("Content-Type"))
+			require.NoError(t, r.SetBody(body, "text/plain"))
+			require.NoError(t, r.RewindBody())
+			data, err := io.ReadAll(r.Raw().Body)
+			require.NoError(t, err)
+			require.Equal(t, "original", string(data))
+			require.NoError(t, r.Raw().Body.Close())
+		}
+		require.Zero(t, original.closes)
+		return nil, failure
+	}))
+	res, err := pl.Do(req)
+	require.ErrorIs(t, err, failure)
+	require.Nil(t, res)
+	require.Equal(t, 2, tries)
+	require.Equal(t, 1, original.closes)
+	require.Same(t, original, req.Body())
 }
 
-type readSeekCloseerTracker struct {
-	readCalled  bool
-	seekCalled  bool
-	closeCalled bool
-}
-
-func (r *readSeekCloseerTracker) Read([]byte) (int, error) {
-	r.readCalled = true
-	return 0, nil
-}
-
-func (r *readSeekCloseerTracker) Seek(int64, int) (int64, error) {
-	r.seekCalled = true
-	return 0, nil
-}
-
-func (r *readSeekCloseerTracker) Close() error {
-	r.closeCalled = true
-	return nil
-}
-
-func TestRetryableRequestBodyWithCloser(t *testing.T) {
-	tr := &readSeekCloseerTracker{}
-	rr := &retryableRequestBody{tr}
-	_, err := rr.Read(nil)
-	require.NoError(t, err)
-	_, err = rr.Seek(0, 0)
-	require.NoError(t, err)
-	require.NoError(t, rr.Close())
-	require.False(t, tr.closeCalled)
-	require.True(t, tr.readCalled)
-	require.True(t, tr.seekCalled)
-	require.NoError(t, rr.realClose())
-	require.True(t, tr.closeCalled)
+func TestRetryPolicyValueBody(t *testing.T) {
+	for _, tag := range []any{[]byte{}, math.NaN()} {
+		source := &countedBody{ReadSeekCloser: exported.NopCloser(strings.NewReader("body"))}
+		req, err := NewRequest(t.Context(), http.MethodPost, "https://example.test")
+		require.NoError(t, err)
+		// The body is a valid ReadSeekCloser even when Go equality can't identify it.
+		require.NoError(t, req.SetBody(struct {
+			io.ReadSeekCloser
+			tag any
+		}{source, tag}, "text/plain"))
+		pl := exported.NewPipeline(nil, nil, NewRetryPolicy(nil), exported.PolicyFunc(func(r *policy.Request) (*http.Response, error) {
+			saved := r.Body()
+			require.NoError(t, r.SetBody(nil, ""))
+			require.NoError(t, r.SetBody(saved, "text/plain"))
+			require.NoError(t, r.Raw().Body.Close())
+			require.Zero(t, source.closes)
+			return &http.Response{StatusCode: http.StatusOK, Body: http.NoBody}, nil
+		}))
+		_, err = pl.Do(req)
+		require.NoError(t, err)
+		require.Equal(t, 1, source.closes)
+	}
 }
 
 func TestRetryPolicySuccessWithRetryPreserveHeaders(t *testing.T) {

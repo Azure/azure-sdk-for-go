@@ -216,3 +216,65 @@ func TestQueueSignatureValues_SignWithUserDelegationNonUTCTimes(t *testing.T) {
 		})
 	}
 }
+
+func TestQueueSignatureValues_SignWithSharedKeyNewline(t *testing.T) {
+	cred, err := exported.NewSharedKeyCredential("fakeaccountname", "AKIAIOSFODNN7EXAMPLE")
+	require.NoError(t, err)
+
+	testdata := []struct {
+		desc string
+		set  func(*QueueSignatureValues)
+	}{
+		{"Identifier", func(v *QueueSignatureValues) { v.Identifier = "a\nb" }},
+		{"QueueName", func(v *QueueSignatureValues) { v.QueueName = "a\nb" }},
+	}
+
+	for _, c := range testdata {
+		t.Run(c.desc, func(t *testing.T) {
+			v := QueueSignatureValues{
+				ExpiryTime:  time.Date(2026, 10, 15, 11, 0, 0, 0, time.UTC),
+				Permissions: "r",
+				QueueName:   "fakestoragequeue",
+			}
+			c.set(&v)
+			_, err := v.SignWithSharedKey(cred)
+			require.ErrorIs(t, err, errNewlineInSigningField)
+		})
+	}
+}
+
+func TestQueueSignatureValues_SignWithUserDelegationNewline(t *testing.T) {
+	start := time.Date(2026, 10, 15, 10, 0, 0, 0, time.UTC)
+	expiry := start.Add(time.Hour)
+	oid, tid, svc, ver, val := "fakeoid", "faketid", "q", "2020-02-10", "AKIAIOSFODNN7EXAMPLE"
+	udc := exported.NewUserDelegationCredential("fakeaccountname", exported.UserDelegationKey{
+		SignedOID:     &oid,
+		SignedTID:     &tid,
+		SignedStart:   &start,
+		SignedExpiry:  &expiry,
+		SignedService: &svc,
+		SignedVersion: &ver,
+		Value:         &val,
+	})
+
+	testdata := []struct {
+		desc string
+		set  func(*QueueSignatureValues)
+	}{
+		{"QueueName", func(v *QueueSignatureValues) { v.QueueName = "a\nb" }},
+		{"SignedDelegatedUserObjectID", func(v *QueueSignatureValues) { v.SignedDelegatedUserObjectID = "a\nb" }},
+	}
+
+	for _, c := range testdata {
+		t.Run(c.desc, func(t *testing.T) {
+			v := QueueSignatureValues{
+				ExpiryTime:  time.Date(2026, 10, 15, 11, 0, 0, 0, time.UTC),
+				Permissions: "r",
+				QueueName:   "fakestoragequeue",
+			}
+			c.set(&v)
+			_, err := v.SignWithUserDelegation(udc)
+			require.ErrorIs(t, err, errNewlineInSigningField)
+		})
+	}
+}

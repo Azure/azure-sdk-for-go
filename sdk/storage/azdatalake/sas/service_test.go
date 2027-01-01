@@ -298,7 +298,8 @@ func TestFormatSignedRequestHeaders(t *testing.T) {
 	}
 	for _, c := range testdata {
 		t.Run(c.desc, func(t *testing.T) {
-			names, canonicalized := formatSignedRequestHeaders(c.input)
+			names, canonicalized, err := formatSignedRequestHeaders(c.input)
+			require.NoError(t, err)
 			require.Equal(t, c.expectedNames, names)
 			require.Equal(t, c.expectedCanonicalized, canonicalized)
 		})
@@ -307,7 +308,8 @@ func TestFormatSignedRequestHeaders(t *testing.T) {
 	// Multi-key test: we can't predict map iteration order, so validate both parts independently
 	t.Run("multiple headers", func(t *testing.T) {
 		input := map[string]string{"foo": "123", "bar": "456"}
-		names, canonicalized := formatSignedRequestHeaders(input)
+		names, canonicalized, err := formatSignedRequestHeaders(input)
+		require.NoError(t, err)
 
 		// names should contain both keys comma-separated
 		require.Contains(t, names, "foo")
@@ -348,7 +350,8 @@ func TestFormatSignedRequestQueryParameters(t *testing.T) {
 	}
 	for _, c := range testdata {
 		t.Run(c.desc, func(t *testing.T) {
-			names, canonicalized := formatSignedRequestQueryParameters(c.input)
+			names, canonicalized, err := formatSignedRequestQueryParameters(c.input)
+			require.NoError(t, err)
 			require.Equal(t, c.expectedNames, names)
 			require.Equal(t, c.expectedCanonicalized, canonicalized)
 		})
@@ -357,7 +360,8 @@ func TestFormatSignedRequestQueryParameters(t *testing.T) {
 	// Multi-key test: validate both parts independently due to map iteration order
 	t.Run("multiple params", func(t *testing.T) {
 		input := map[string]string{"hello": "world", "abra": "cadabra"}
-		names, canonicalized := formatSignedRequestQueryParameters(input)
+		names, canonicalized, err := formatSignedRequestQueryParameters(input)
+		require.NoError(t, err)
 
 		// names should contain both keys comma-separated
 		require.Contains(t, names, "hello")
@@ -463,6 +467,77 @@ func TestDatalakeSignatureValues_SignWithUserDelegationNonUTCTimes(t *testing.T)
 		t.Run(loc.String(), func(t *testing.T) {
 			actual := sign(t, loc)
 			require.Equal(t, expected.Encode(), actual.Encode())
+		})
+	}
+}
+
+func TestDatalakeSignatureValues_SignWithSharedKeyNewline(t *testing.T) {
+	cred, err := exported.NewSharedKeyCredential("fakeaccountname", "AKIAIOSFODNN7EXAMPLE")
+	require.NoError(t, err)
+
+	testdata := []struct {
+		desc string
+		set  func(*DatalakeSignatureValues)
+	}{
+		{"Identifier", func(v *DatalakeSignatureValues) { v.Identifier = "a\nb" }},
+		{"FilePath", func(v *DatalakeSignatureValues) { v.FilePath = "a\nb" }},
+		{"ContentType", func(v *DatalakeSignatureValues) { v.ContentType = "a\nb" }},
+	}
+
+	for _, c := range testdata {
+		t.Run(c.desc, func(t *testing.T) {
+			v := DatalakeSignatureValues{
+				ExpiryTime:     time.Date(2026, 10, 15, 11, 0, 0, 0, time.UTC),
+				Permissions:    "r",
+				FileSystemName: "fakestoragefilesystem",
+				FilePath:       "fakestoragefile",
+			}
+			c.set(&v)
+			_, err := v.SignWithSharedKey(cred)
+			require.ErrorIs(t, err, errNewlineInSigningField)
+		})
+	}
+}
+
+func TestDatalakeSignatureValues_SignWithUserDelegationNewline(t *testing.T) {
+	start := time.Date(2026, 10, 15, 10, 0, 0, 0, time.UTC)
+	expiry := start.Add(time.Hour)
+	oid, tid, svc, ver, val := "fakeoid", "faketid", "b", "2020-02-10", "AKIAIOSFODNN7EXAMPLE"
+	udc := exported.NewUserDelegationCredential("fakeaccountname", exported.UserDelegationKey{
+		SignedOID:     &oid,
+		SignedTID:     &tid,
+		SignedStart:   &start,
+		SignedExpiry:  &expiry,
+		SignedService: &svc,
+		SignedVersion: &ver,
+		Value:         &val,
+	})
+
+	testdata := []struct {
+		desc string
+		set  func(*DatalakeSignatureValues)
+	}{
+		{"FilePath", func(v *DatalakeSignatureValues) { v.FilePath = "a\nb" }},
+		{"CorrelationID", func(v *DatalakeSignatureValues) { v.CorrelationID = "a\nb" }},
+		{"EncryptionScope", func(v *DatalakeSignatureValues) { v.EncryptionScope = "a\nb" }},
+		{"ContentType", func(v *DatalakeSignatureValues) { v.ContentType = "a\nb" }},
+		{"SignedRequestHeaders name", func(v *DatalakeSignatureValues) { v.SignedRequestHeaders = map[string]string{"a\nb": "c"} }},
+		{"SignedRequestHeaders value", func(v *DatalakeSignatureValues) { v.SignedRequestHeaders = map[string]string{"a": "b\nc"} }},
+		{"SignedRequestQueryParameters name", func(v *DatalakeSignatureValues) { v.SignedRequestQueryParameters = map[string]string{"a\nb": "c"} }},
+		{"SignedRequestQueryParameters value", func(v *DatalakeSignatureValues) { v.SignedRequestQueryParameters = map[string]string{"a": "b\nc"} }},
+	}
+
+	for _, c := range testdata {
+		t.Run(c.desc, func(t *testing.T) {
+			v := DatalakeSignatureValues{
+				ExpiryTime:     time.Date(2026, 10, 15, 11, 0, 0, 0, time.UTC),
+				Permissions:    "r",
+				FileSystemName: "fakestoragefilesystem",
+				FilePath:       "fakestoragefile",
+			}
+			c.set(&v)
+			_, err := v.SignWithUserDelegation(udc)
+			require.ErrorIs(t, err, errNewlineInSigningField)
 		})
 	}
 }

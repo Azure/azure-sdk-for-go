@@ -38,6 +38,19 @@ const (
 	ProtocolHTTPSandHTTP Protocol = "https,http"
 )
 
+var errNewlineInSigningField = errors.New("SAS fields cannot contain newline characters")
+
+// joinSigningFields joins the fields of a string-to-sign with newlines. Because a newline separates the fields,
+// it returns an error if any of them contains one.
+func joinSigningFields(fields ...string) (string, error) {
+	for _, field := range fields {
+		if strings.Contains(field, "\n") {
+			return "", errNewlineInSigningField
+		}
+	}
+	return strings.Join(fields, "\n"), nil
+}
+
 // FormatTimesForSigning converts a time.Time to a snapshotTimeFormat string suitable for a
 // Field's StartTime or ExpiryTime fields. Returns "" if value.IsZero().
 func formatTimesForSigning(startTime, expiryTime time.Time) (string, string) {

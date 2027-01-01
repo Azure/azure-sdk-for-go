@@ -5,6 +5,7 @@ package azqueue
 
 import (
 	"context"
+	"errors"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -174,6 +175,9 @@ func (q *QueueClient) DequeueMessage(ctx context.Context, o *DequeueMessageOptio
 // UpdateMessage updates a message from the queue with the given popReceipt.
 // For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/update-message.
 func (q *QueueClient) UpdateMessage(ctx context.Context, messageID string, popReceipt string, content string, o *UpdateMessageOptions) (UpdateMessageResponse, error) {
+	if messageID == "." || messageID == ".." {
+		return UpdateMessageResponse{}, errors.New("parameter messageID cannot be '.' or '..'")
+	}
 	visibilityTimeout := int32(0)
 	if o != nil && o.VisibilityTimeout != nil {
 		visibilityTimeout = *o.VisibilityTimeout
@@ -185,6 +189,9 @@ func (q *QueueClient) UpdateMessage(ctx context.Context, messageID string, popRe
 // DeleteMessage deletes message from queue with the given popReceipt.
 // For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/delete-message2.
 func (q *QueueClient) DeleteMessage(ctx context.Context, messageID string, popReceipt string, o *DeleteMessageOptions) (DeleteMessageResponse, error) {
+	if messageID == "." || messageID == ".." {
+		return DeleteMessageResponse{}, errors.New("parameter messageID cannot be '.' or '..'")
+	}
 	return q.queueClient().DeleteMessage(ctx, messageID, popReceipt, o.format())
 }
 

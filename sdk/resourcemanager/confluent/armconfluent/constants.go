@@ -5,7 +5,7 @@
 package armconfluent
 
 const (
-	version20261021Preview string = "2026-10-21-preview"
+	version20261210Preview string = "2026-12-10-preview"
 )
 
 // AuthType - Kafka Connector Auth Type

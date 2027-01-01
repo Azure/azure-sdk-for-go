@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-21-preview/MonitorTagRules_CreateOrUpdate_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorTagRules_CreateOrUpdate_MaximumSet_Gen.json
 func ExampleMonitorTagRulesClient_CreateOrUpdate_monitorTagRulesCreateOrUpdateMaximumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -79,7 +79,7 @@ func ExampleMonitorTagRulesClient_CreateOrUpdate_monitorTagRulesCreateOrUpdateMa
 	// }
 }
 
-// Generated from example definition: 2026-10-21-preview/MonitorTagRules_CreateOrUpdate_MinimumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorTagRules_CreateOrUpdate_MinimumSet_Gen.json
 func ExampleMonitorTagRulesClient_CreateOrUpdate_monitorTagRulesCreateOrUpdateMinimumSet() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -111,7 +111,7 @@ func ExampleMonitorTagRulesClient_CreateOrUpdate_monitorTagRulesCreateOrUpdateMi
 	// }
 }
 
-// Generated from example definition: 2026-10-21-preview/MonitorTagRules_Delete_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorTagRules_Delete_MaximumSet_Gen.json
 func ExampleMonitorTagRulesClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -133,7 +133,7 @@ func ExampleMonitorTagRulesClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2026-10-21-preview/MonitorTagRules_Get_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorTagRules_Get_MaximumSet_Gen.json
 func ExampleMonitorTagRulesClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -175,7 +175,7 @@ func ExampleMonitorTagRulesClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-21-preview/MonitorTagRules_ListByMonitor_MaximumSet_Gen.json
+// Generated from example definition: 2026-12-10-preview/MonitorTagRules_ListByMonitor_MaximumSet_Gen.json
 func ExampleMonitorTagRulesClient_NewListByMonitorPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

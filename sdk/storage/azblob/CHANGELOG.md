@@ -1,5 +1,12 @@
 # Release History
 
+## 1.9.0 (Unreleased)
+
+### Features Added
+* With sessions enabled, Get Blob requests that use Structured Message CRC64 validation
+  (`TransferValidationTypeComputeStructuredMessageCRC64`) are now authenticated with a session. Previously they fell
+  back to the bearer token.
+
 ## 1.9.0-beta.1 (2026-11-12)
 
 ### Features Added

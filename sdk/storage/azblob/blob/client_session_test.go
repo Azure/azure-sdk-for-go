@@ -118,6 +118,103 @@ func (s *BlobRecordedTestsSuite) TestBlobDownloadWithSessionOptions() {
 	_require.Equal(uploadData, downloadedData)
 }
 
+// structuredGetTracker counts Get Blob requests that ask for a structured message body, by the
+// scheme that authenticated them. Create Session and every other request are ignored.
+type structuredGetTracker struct {
+	mu sync.Mutex
+	// sessionOK counts structured Get Blob requests signed with a session that succeeded with a
+	// structured message response.
+	sessionOK int
+	bearer    int
+}
+
+func (p *structuredGetTracker) Do(req *policy.Request) (*http.Response, error) {
+	raw := req.Raw()
+	isStructuredGet := raw.Method == http.MethodGet && !raw.URL.Query().Has("comp") && !raw.URL.Query().Has("restype") &&
+		raw.Header.Get("x-ms-structured-body") != ""
+	scheme, _, _ := strings.Cut(raw.Header.Get("Authorization"), " ")
+
+	resp, err := req.Next()
+
+	if isStructuredGet {
+		p.mu.Lock()
+		switch {
+		case scheme == "Session" && err == nil && resp.StatusCode >= 200 && resp.StatusCode < 300 &&
+			resp.Header.Get("x-ms-structured-body") != "":
+			p.sessionOK++
+		case scheme == "Bearer":
+			p.bearer++
+		}
+		p.mu.Unlock()
+	}
+	return resp, err
+}
+
+func (p *structuredGetTracker) counts() (sessionOK, bearer int) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	return p.sessionOK, p.bearer
+}
+
+// A download with Structured Message CRC64 validation is authenticated with a session: the
+// service supports sessions with x-ms-structured-body, and returns a structured message the
+// client decodes and validates.
+func (s *BlobRecordedTestsSuite) TestBlobDownloadWithSessionAndStructuredMessage() {
+	_require := require.New(s.T())
+	testName := s.T().Name()
+
+	accountName, accountKey := testcommon.GetGenericAccountInfo(testcommon.TestAccountDefault)
+	_require.Greater(len(accountName), 0)
+
+	cred, err := testcommon.GetGenericTokenCredential()
+	_require.NoError(err)
+
+	options := &service.ClientOptions{}
+	testcommon.SetClientOptions(s.T(), &options.ClientOptions)
+	serviceURL := fmt.Sprintf("https://%s.blob.core.windows.net/", accountName)
+	sharedKeyCred, err := service.NewSharedKeyCredential(accountName, accountKey)
+	_require.NoError(err)
+	svcClient, err := service.NewClientWithSharedKeyCredential(serviceURL, sharedKeyCred, options)
+	_require.NoError(err)
+
+	containerName := testcommon.GenerateContainerName(testName)
+	containerClient := testcommon.CreateNewContainer(context.Background(), _require, containerName, svcClient)
+	defer testcommon.DeleteContainer(context.Background(), _require, containerClient)
+
+	blobName := testcommon.GenerateBlobName(testName)
+	uploadData := bytes.Repeat([]byte("session structured message "), 40) // ~1KB
+	_, err = containerClient.NewBlockBlobClient(blobName).Upload(context.Background(),
+		streaming.NopCloser(bytes.NewReader(uploadData)), nil)
+	_require.NoError(err)
+
+	sessions := &authRequestTracker{}
+	structured := &structuredGetTracker{}
+	sessionOptions := &service.ClientOptions{
+		Session: azblob.SessionOptions{Enabled: to.Ptr(true), AccountName: accountName},
+	}
+	sessionOptions.PerRetryPolicies = append(sessionOptions.PerRetryPolicies, sessions, structured)
+	testcommon.SetClientOptions(s.T(), &sessionOptions.ClientOptions)
+	sessionSvcClient, err := service.NewClient(serviceURL, cred, sessionOptions)
+	_require.NoError(err)
+	sessionBlobClient := sessionSvcClient.NewContainerClient(containerName).NewBlobClient(blobName)
+
+	resp, err := sessionBlobClient.DownloadStream(context.Background(), &blob.DownloadStreamOptions{
+		TransactionalValidation: blob.TransferValidationTypeComputeStructuredMessageCRC64(0),
+	})
+	_require.NoError(err)
+	_require.NotNil(resp.StructuredBodyType, "the service must answer with a structured message body")
+	downloadedData, err := io.ReadAll(resp.Body)
+	_require.NoError(err, "the structured message must decode and its CRC64 validate")
+	_require.NoError(resp.Body.Close())
+	_require.Equal(uploadData, downloadedData)
+
+	createSessionCount, _, _ := sessions.counts()
+	_require.Equal(1, createSessionCount, "expected one Create Session request")
+	sessionOK, bearer := structured.counts()
+	_require.Equal(1, sessionOK, "the structured message Get Blob must be signed with a session and succeed")
+	_require.Equal(0, bearer, "no structured message Get Blob may fall back to the bearer token")
+}
+
 // AccountName is optional; when it is omitted it is derived from the client's URL.
 func (s *BlobRecordedTestsSuite) TestBlobDownloadWithSessionAccountNameDerivedFromURL() {
 	_require := require.New(s.T())

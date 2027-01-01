@@ -145,9 +145,10 @@ func (p *ContainerSessionProvider) invalidateSession(req *http.Request, used ses
 
 // isRequestEligible reports whether req is a Get Blob request, the only operation a session
 // authenticates: a GET addressed to a blob, with neither a comp nor a restype query parameter
-// (whatever their values), and not requesting a structured message body. Every other request,
-// including Get Blob Properties, Put Blob, Put Block, Put Block List, Get Layout and every
-// container- or service-level operation, is authenticated with the bearer token.
+// (whatever their values). A Get Blob that requests a structured message body is eligible too:
+// the service supports sessions with x-ms-structured-body. Every other request, including Get
+// Blob Properties, Put Blob, Put Block, Put Block List, Get Layout and every container- or
+// service-level operation, is authenticated with the bearer token.
 func (p *ContainerSessionProvider) isRequestEligible(req *http.Request) bool {
 	if req == nil || req.URL == nil || req.Method != http.MethodGet {
 		return false
@@ -156,13 +157,7 @@ func (p *ContainerSessionProvider) isRequestEligible(req *http.Request) bool {
 		return false
 	}
 	query := req.URL.Query()
-	if query.Has("comp") || query.Has("restype") {
-		return false
-	}
-	if shared.HeaderValue(req.Header, shared.HeaderXmsStructuredBody) != "" {
-		return false
-	}
-	return true
+	return !query.Has("comp") && !query.Has("restype")
 }
 
 // accountURL returns the request's URL addressed to the account it was sent for. Layout routing

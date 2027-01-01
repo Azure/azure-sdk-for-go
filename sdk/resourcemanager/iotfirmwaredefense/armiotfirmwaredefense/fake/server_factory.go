@@ -30,6 +30,9 @@ type ServerFactory struct {
 	// FirmwaresServer contains the fakes for client FirmwaresClient
 	FirmwaresServer FirmwaresServer
 
+	// LatestCvesServer contains the fakes for client LatestCvesClient
+	LatestCvesServer LatestCvesServer
+
 	// OperationsServer contains the fakes for client OperationsClient
 	OperationsServer OperationsServer
 
@@ -71,6 +74,7 @@ type ServerFactoryTransport struct {
 	trCryptoKeysServer          *CryptoKeysServerTransport
 	trCvesServer                *CvesServerTransport
 	trFirmwaresServer           *FirmwaresServerTransport
+	trLatestCvesServer          *LatestCvesServerTransport
 	trOperationsServer          *OperationsServerTransport
 	trPasswordHashesServer      *PasswordHashesServerTransport
 	trSbomComponentsServer      *SbomComponentsServerTransport
@@ -112,6 +116,9 @@ func (s *ServerFactoryTransport) Do(req *http.Request) (*http.Response, error) {
 	case "FirmwaresClient":
 		initServer(&s.trMu, &s.trFirmwaresServer, func() *FirmwaresServerTransport { return NewFirmwaresServerTransport(&s.srv.FirmwaresServer) })
 		resp, err = s.trFirmwaresServer.Do(req)
+	case "LatestCvesClient":
+		initServer(&s.trMu, &s.trLatestCvesServer, func() *LatestCvesServerTransport { return NewLatestCvesServerTransport(&s.srv.LatestCvesServer) })
+		resp, err = s.trLatestCvesServer.Do(req)
 	case "OperationsClient":
 		initServer(&s.trMu, &s.trOperationsServer, func() *OperationsServerTransport { return NewOperationsServerTransport(&s.srv.OperationsServer) })
 		resp, err = s.trOperationsServer.Do(req)

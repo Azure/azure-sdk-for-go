@@ -1,4 +1,4 @@
 directory: specification/fist/resource-manager/Microsoft.IoTFirmwareDefense/IoTFirmwareDefense
-commit: 4362bdee9aba8de72a82c14063e3bd5f3e55c3bf
+commit: a093d7c5ff483593dfbad0aa0e25f6ab03be0146
 repo: Azure/azure-rest-api-specs
 additionalDirectories: 

@@ -36,6 +36,19 @@ func TestParseURLIPStyle(t *testing.T) {
 	require.Equal(t, blobURLParts.BlobName, "fakeblob")
 }
 
+func TestParseURLVersionIDCaseInsensitive(t *testing.T) {
+	const versionID = "2021-10-25T05:41:32.5526810Z"
+	for _, key := range []string{"versionid", "versionId", "VersionId", "VERSIONID"} {
+		blobURLParts, err := ParseURL("https://account.blob.core.windows.net/container/blob?" + key + "=" + versionID)
+		require.NoError(t, err)
+		require.Equal(t, versionID, blobURLParts.VersionID)
+		require.Empty(t, blobURLParts.UnparsedParams, "the version ID must not also be kept as an unparsed parameter")
+
+		// the version ID is emitted exactly once, using the canonical parameter name
+		require.Equal(t, "https://account.blob.core.windows.net/container/blob?versionid="+versionID, blobURLParts.String())
+	}
+}
+
 func TestParseURL(t *testing.T) {
 	testStorageAccount := "fakestorageaccount"
 	host := fmt.Sprintf("%s.blob.core.windows.net", testStorageAccount)

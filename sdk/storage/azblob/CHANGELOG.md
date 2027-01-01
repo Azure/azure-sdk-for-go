@@ -1,5 +1,16 @@
 # Release History
 
+## 1.9.0-beta.2 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+* Fixed `sas.ParseURL` leaving a `versionid` query parameter in `URLParts.SAS` when its name used a casing other than `versionid` or `versionId` (e.g. `VersionId`), which made `URLParts.String()` emit the version ID twice.
+
+### Other Changes
+
 ## 1.9.0-beta.1 (2026-11-12)
 
 ### Features Added

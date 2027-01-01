@@ -19,7 +19,7 @@ import (
 // FileSystemsClient contains the methods for the FileSystems group.
 // Don't use this type directly, use NewFileSystemsClient() instead.
 //
-// Generated from API version 2025-03-21
+// Generated from API version 2026-03-01-preview
 type FileSystemsClient struct {
 	internal       *arm.Client
 	subscriptionID string
@@ -111,7 +111,7 @@ func (client *FileSystemsClient) createOrUpdateCreateRequest(ctx context.Context
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250321)
+	reqQP.Set("api-version", version20260301Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
@@ -186,7 +186,7 @@ func (client *FileSystemsClient) deleteCreateRequest(ctx context.Context, resour
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250321)
+	reqQP.Set("api-version", version20260301Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
@@ -234,7 +234,7 @@ func (client *FileSystemsClient) getCreateRequest(ctx context.Context, resourceG
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250321)
+	reqQP.Set("api-version", version20260301Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	return req, nil
@@ -248,6 +248,68 @@ func (client *FileSystemsClient) getHandleResponse(resp *http.Response, successC
 	}
 	if err := runtime.UnmarshalAsJSON(resp, &result.FileSystemResource); err != nil {
 		return FileSystemsClientGetResponse{}, err
+	}
+	return result, nil
+}
+
+// LatestLinkedSaaS - Returns the latest SaaS linked to the Dell Storage Resource.
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - resourceGroupName - The name of the resource group. The name is case insensitive.
+//   - filesystemName - Name of the filesystem resource
+//   - options - FileSystemsClientLatestLinkedSaaSOptions contains the optional parameters for the FileSystemsClient.LatestLinkedSaaS
+//     method.
+func (client *FileSystemsClient) LatestLinkedSaaS(ctx context.Context, resourceGroupName string, filesystemName string, options *FileSystemsClientLatestLinkedSaaSOptions) (FileSystemsClientLatestLinkedSaaSResponse, error) {
+	var err error
+	const operationName = "FileSystemsClient.LatestLinkedSaaS"
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, operationName)
+	ctx, endSpan := runtime.StartSpan(ctx, operationName, client.internal.Tracer(), nil)
+	defer func() { endSpan(err) }()
+	req, err := client.latestLinkedSaaSCreateRequest(ctx, resourceGroupName, filesystemName, options)
+	if err != nil {
+		return FileSystemsClientLatestLinkedSaaSResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return FileSystemsClientLatestLinkedSaaSResponse{}, err
+	}
+	resp, err := client.latestLinkedSaaSHandleResponse(httpResp, http.StatusOK)
+	return resp, err
+}
+
+// latestLinkedSaaSCreateRequest creates the LatestLinkedSaaS request.
+func (client *FileSystemsClient) latestLinkedSaaSCreateRequest(ctx context.Context, resourceGroupName string, filesystemName string, _ *FileSystemsClientLatestLinkedSaaSOptions) (*policy.Request, error) {
+	urlPath := "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Dell.Storage/filesystems/{filesystemName}/latestLinkedSaaS"
+	if client.subscriptionID == "" {
+		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
+	if resourceGroupName == "" {
+		return nil, errors.New("parameter resourceGroupName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
+	if filesystemName == "" {
+		return nil, errors.New("parameter filesystemName cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{filesystemName}", url.PathEscape(filesystemName))
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("api-version", version20260301Preview)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	return req, nil
+}
+
+// latestLinkedSaaSHandleResponse handles the LatestLinkedSaaS response.
+func (client *FileSystemsClient) latestLinkedSaaSHandleResponse(resp *http.Response, successCodes ...int) (FileSystemsClientLatestLinkedSaaSResponse, error) {
+	result := FileSystemsClientLatestLinkedSaaSResponse{}
+	if !runtime.HasStatusCode(resp, successCodes...) {
+		return result, runtime.NewResponseError(resp)
+	}
+	if err := runtime.UnmarshalAsJSON(resp, &result.LatestLinkedSaaSResponse); err != nil {
+		return FileSystemsClientLatestLinkedSaaSResponse{}, err
 	}
 	return result, nil
 }
@@ -305,7 +367,7 @@ func (client *FileSystemsClient) listByResourceGroupCreateRequest(ctx context.Co
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20250321)
+		reqQP.Set("api-version", version20260301Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -372,7 +434,7 @@ func (client *FileSystemsClient) listBySubscriptionCreateRequest(ctx context.Con
 	}
 	if firstPage {
 		reqQP := req.Raw().URL.Query()
-		reqQP.Set("api-version", version20250321)
+		reqQP.Set("api-version", version20260301Preview)
 		req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 		req.Raw().Header["Accept"] = []string{"application/json"}
 	}
@@ -435,7 +497,7 @@ func (client *FileSystemsClient) updateCreateRequest(ctx context.Context, resour
 		return nil, err
 	}
 	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", version20250321)
+	reqQP.Set("api-version", version20260301Preview)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}

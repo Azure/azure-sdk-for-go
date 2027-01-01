@@ -1,11 +1,11 @@
 {
   "apiVersions": {
-    "Dell.Storage": "2025-03-21"
+    "Dell.Storage": "2026-03-01-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Dell.Storage",
-      "apiVersion": "2025-03-21",
+      "apiVersion": "2026-03-01-preview",
       "resourceTypes": []
     }
   ],

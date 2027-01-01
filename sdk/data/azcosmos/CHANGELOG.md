@@ -10,6 +10,8 @@
 
 ### Bugs Fixed
 
+* Fixed invalid JSON in partition key headers when a string contains control characters or Unicode characters outside the Basic Multilingual Plane. See [PR 28324](https://github.com/Azure/azure-sdk-for-go/pull/28324).
+
 ### Other Changes
 
 ## 1.6.0-beta.6 (2026-11-12)

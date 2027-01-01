@@ -17,6 +17,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	azruntime "github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/internal/mock"
+	"github.com/stretchr/testify/require"
 )
 
 func TestContainerRead(t *testing.T) {
@@ -182,14 +183,15 @@ func TestContainerReadItem(t *testing.T) {
 
 	verifier := pipelineVerifier{}
 
-	internalClient, _ := azcore.NewClient("azcosmostest", "v1.0.0", azruntime.PipelineOptions{PerCall: []policy.Policy{&verifier}}, &policy.ClientOptions{Transport: srv})
+	internalClient, _ := azcore.NewClient("azcosmostest", "v1.0.0", azruntime.PipelineOptions{PerCall: []policy.Policy{&headerPolicies{}, &verifier}}, &policy.ClientOptions{Transport: srv})
 	gem := &globalEndpointManager{preferredLocations: []string{}}
 	client := &Client{endpoint: srv.URL(), endpointUrl: defaultEndpoint, internal: internalClient, gem: gem}
 
 	database, _ := newDatabase("databaseId", client)
 	container, _ := newContainer("containerId", database)
 
-	resp, err := container.ReadItem(context.TODO(), NewPartitionKeyString("1"), "doc1", nil)
+	const key = "smile \U0001f600\x01"
+	resp, err := container.ReadItem(context.TODO(), NewPartitionKeyString(key), "doc1", nil)
 	if err != nil {
 		t.Fatalf("Failed to read item: %v", err)
 	}
@@ -221,6 +223,11 @@ func TestContainerReadItem(t *testing.T) {
 	if verifier.requests[0].method != http.MethodGet {
 		t.Errorf("Expected method to be %s, but got %s", http.MethodGet, verifier.requests[0].method)
 	}
+
+	header := verifier.requests[0].headers.Get(cosmosHeaderPartitionKey)
+	var parts []string
+	require.NoError(t, json.Unmarshal([]byte(header), &parts))
+	require.Equal(t, []string{key}, parts)
 
 	if verifier.requests[0].url.RequestURI() != "/dbs/databaseId/colls/containerId/docs/doc1" {
 		t.Errorf("Expected url to be %s, but got %s", "/dbs/databaseId/colls/containerId/docs/doc1", verifier.requests[0].url.RequestURI())

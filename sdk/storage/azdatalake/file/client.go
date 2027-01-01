@@ -217,6 +217,9 @@ func (f *Client) BlobURL() string {
 
 // Create creates a new file.
 func (f *Client) Create(ctx context.Context, options *CreateOptions) (CreateResponse, error) {
+	if options != nil && options.Expiry.ExpiryType == "" && options.Expiry.ExpiresOn != "" {
+		return CreateResponse{}, errMissingExpiryType
+	}
 	resp, err := f.generatedFileClientWithDFS().Create(ctx, options.format())
 	err = exported.ConvertToDFSError(err)
 	return resp, err
@@ -337,6 +340,9 @@ func (f *Client) Rename(ctx context.Context, destinationPath string, options *Re
 
 // SetExpiry operation sets an expiry time on an existing file (blob2).
 func (f *Client) SetExpiry(ctx context.Context, expiryValues SetExpiryValues, o *SetExpiryOptions) (SetExpiryResponse, error) {
+	if expiryValues.ExpiryType == "" && expiryValues.ExpiresOn != "" {
+		return SetExpiryResponse{}, errMissingExpiryType
+	}
 	if reflect.ValueOf(expiryValues).IsZero() {
 		expiryValues.ExpiryType = SetExpiryTypeNeverExpire
 	}

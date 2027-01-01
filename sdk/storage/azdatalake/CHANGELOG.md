@@ -1,5 +1,16 @@
 # Release History
 
+## 1.8.0-beta.2 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+* `file.Client.Create` and `file.Client.SetExpiry` now return an error when `ExpiresOn` is set without an `ExpiryType`, instead of sending an empty `x-ms-expiry-option` header.
+
+### Other Changes
+
 ## 1.8.0-beta.1 (2026-11-13)
 
 ### Features Added

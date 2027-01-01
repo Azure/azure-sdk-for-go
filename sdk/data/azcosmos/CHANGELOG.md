@@ -10,6 +10,8 @@
 
 ### Bugs Fixed
 
+* Fixed database and container `_rid` and `_self`, transactional batch `operationType`, partition key range string fields, and patch `condition` being inserted into JSON without escaping. Values containing quotes, backslashes, or control characters now marshal as valid JSON. See [PR 28334](https://github.com/Azure/azure-sdk-for-go/pull/28334).
+
 ### Other Changes
 
 ## 1.6.0-beta.6 (2026-11-12)

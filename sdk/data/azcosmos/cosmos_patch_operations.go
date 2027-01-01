@@ -43,7 +43,11 @@ type PatchOperations struct {
 func (o PatchOperations) MarshalJSON() ([]byte, error) {
 	buffer := bytes.NewBufferString("{")
 	if o.condition != nil {
-		fmt.Fprintf(buffer, "\"condition\":\"%s\",", *o.condition)
+		condition, err := json.Marshal(*o.condition)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Fprintf(buffer, "\"condition\":%s,", condition)
 	}
 	fmt.Fprint(buffer, "\"operations\":[")
 	for i, operation := range o.operations {

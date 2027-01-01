@@ -39,7 +39,11 @@ func (tp DatabaseProperties) MarshalJSON() ([]byte, error) {
 	buffer.Write(id)
 
 	if tp.ResourceID != "" {
-		fmt.Fprintf(buffer, ",\"_rid\":\"%s\"", tp.ResourceID)
+		rid, err := json.Marshal(tp.ResourceID)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Fprintf(buffer, ",\"_rid\":%s", rid)
 	}
 
 	if tp.ETag != nil {
@@ -52,7 +56,11 @@ func (tp DatabaseProperties) MarshalJSON() ([]byte, error) {
 	}
 
 	if tp.SelfLink != "" {
-		fmt.Fprintf(buffer, ",\"_self\":\"%s\"", tp.SelfLink)
+		self, err := json.Marshal(tp.SelfLink)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Fprintf(buffer, ",\"_self\":%s", self)
 	}
 
 	if !tp.LastModified.IsZero() {

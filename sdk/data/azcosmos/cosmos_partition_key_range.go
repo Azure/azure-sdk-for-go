@@ -46,10 +46,18 @@ type partitionKeyRange struct {
 // MarshalJSON implements the json.Marshaler interface
 func (pkr partitionKeyRange) MarshalJSON() ([]byte, error) {
 	buffer := bytes.NewBufferString("{")
-	fmt.Fprintf(buffer, "\"id\":\"%s\"", pkr.ID)
+	id, err := json.Marshal(pkr.ID)
+	if err != nil {
+		return nil, err
+	}
+	fmt.Fprintf(buffer, "\"id\":%s", id)
 
 	if pkr.ResourceID != "" {
-		fmt.Fprintf(buffer, ",\"_rid\":\"%s\"", pkr.ResourceID)
+		rid, err := json.Marshal(pkr.ResourceID)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Fprintf(buffer, ",\"_rid\":%s", rid)
 	}
 
 	if pkr.ETag != nil {
@@ -62,23 +70,39 @@ func (pkr partitionKeyRange) MarshalJSON() ([]byte, error) {
 	}
 
 	if pkr.MinInclusive != "" {
-		fmt.Fprintf(buffer, ",\"minInclusive\":\"%s\"", pkr.MinInclusive)
+		minInclusive, err := json.Marshal(pkr.MinInclusive)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Fprintf(buffer, ",\"minInclusive\":%s", minInclusive)
 	}
 
 	if pkr.MaxExclusive != "" {
-		fmt.Fprintf(buffer, ",\"maxExclusive\":\"%s\"", pkr.MaxExclusive)
+		maxExclusive, err := json.Marshal(pkr.MaxExclusive)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Fprintf(buffer, ",\"maxExclusive\":%s", maxExclusive)
 	}
 
 	fmt.Fprintf(buffer, ",\"ridPrefix\":%d", pkr.ResourceIDPrefix)
 
 	if pkr.SelfLink != "" {
-		fmt.Fprintf(buffer, ",\"_self\":\"%s\"", pkr.SelfLink)
+		self, err := json.Marshal(pkr.SelfLink)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Fprintf(buffer, ",\"_self\":%s", self)
 	}
 
 	fmt.Fprintf(buffer, ",\"throughputFraction\":%f", pkr.ThroughputFraction)
 
 	if pkr.Status != "" {
-		fmt.Fprintf(buffer, ",\"status\":\"%s\"", pkr.Status)
+		status, err := json.Marshal(pkr.Status)
+		if err != nil {
+			return nil, err
+		}
+		fmt.Fprintf(buffer, ",\"status\":%s", status)
 	}
 
 	if pkr.Parents != nil {

@@ -135,7 +135,11 @@ func (b batchOperationCreate) MarshalJSON() ([]byte, error) {
 		return nil, errors.New("batch item body must be valid JSON")
 	}
 	buffer := bytes.NewBufferString("{")
-	fmt.Fprintf(buffer, "\"operationType\":\"%s\"", b.operationType)
+	operationType, err := json.Marshal(b.operationType)
+	if err != nil {
+		return nil, err
+	}
+	fmt.Fprintf(buffer, "\"operationType\":%s", operationType)
 	fmt.Fprint(buffer, ",\"resourceBody\":")
 	buffer.Write(b.resourceBody)
 	fmt.Fprint(buffer, "}")
@@ -159,7 +163,11 @@ func (b batchOperationDelete) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	buffer := bytes.NewBufferString("{")
-	fmt.Fprintf(buffer, "\"operationType\":\"%s\"", b.operationType)
+	operationType, err := json.Marshal(b.operationType)
+	if err != nil {
+		return nil, err
+	}
+	fmt.Fprintf(buffer, "\"operationType\":%s", operationType)
 	fmt.Fprint(buffer, ",\"id\":")
 	buffer.Write(id)
 	if b.ifMatch != nil {
@@ -196,7 +204,11 @@ func (b batchOperationReplace) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	buffer := bytes.NewBufferString("{")
-	fmt.Fprintf(buffer, "\"operationType\":\"%s\"", b.operationType)
+	operationType, err := json.Marshal(b.operationType)
+	if err != nil {
+		return nil, err
+	}
+	fmt.Fprintf(buffer, "\"operationType\":%s", operationType)
 	if b.ifMatch != nil {
 		fmt.Fprint(buffer, ",\"ifMatch\":")
 		etag, err := json.Marshal(b.ifMatch)
@@ -230,7 +242,11 @@ func (b batchOperationUpsert) MarshalJSON() ([]byte, error) {
 		return nil, errors.New("batch item body must be valid JSON")
 	}
 	buffer := bytes.NewBufferString("{")
-	fmt.Fprintf(buffer, "\"operationType\":\"%s\"", b.operationType)
+	operationType, err := json.Marshal(b.operationType)
+	if err != nil {
+		return nil, err
+	}
+	fmt.Fprintf(buffer, "\"operationType\":%s", operationType)
 	if b.ifMatch != nil {
 		fmt.Fprint(buffer, ",\"ifMatch\":")
 		etag, err := json.Marshal(b.ifMatch)
@@ -264,7 +280,11 @@ func (b batchOperationPatch) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	buffer := bytes.NewBufferString("{")
-	fmt.Fprintf(buffer, "\"operationType\":\"%s\"", b.operationType)
+	operationType, err := json.Marshal(b.operationType)
+	if err != nil {
+		return nil, err
+	}
+	fmt.Fprintf(buffer, "\"operationType\":%s", operationType)
 
 	if b.ifMatch != nil {
 		fmt.Fprint(buffer, ",\"ifMatch\":")
@@ -303,7 +323,11 @@ func (b batchOperationRead) MarshalJSON() ([]byte, error) {
 		return nil, err
 	}
 	buffer := bytes.NewBufferString("{")
-	fmt.Fprintf(buffer, "\"operationType\":\"%s\"", b.operationType)
+	operationType, err := json.Marshal(b.operationType)
+	if err != nil {
+		return nil, err
+	}
+	fmt.Fprintf(buffer, "\"operationType\":%s", operationType)
 	fmt.Fprint(buffer, ",\"id\":")
 	buffer.Write(id)
 	fmt.Fprint(buffer, "}")

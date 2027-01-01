@@ -4,8 +4,6 @@
 
 package armquota
 
-import "time"
-
 // ClientBeginCreateOrUpdateOptions contains the optional parameters for the Client.BeginCreateOrUpdate method.
 type ClientBeginCreateOrUpdateOptions struct {
 	// Resumes the long-running operation from the provided token.
@@ -180,12 +178,6 @@ type IncomingQuotaTransfersClientBeginApproveOptions struct {
 	// The content of the action request
 	Body *IncomingQuotaTransferApproveRequest
 
-	// Specifies the date and time at which the request was first created.
-	RepeatabilityFirstSent *time.Time
-
-	// An opaque, globally-unique, client-generated string identifier for the request.
-	RepeatabilityRequestID *string
-
 	// Resumes the long-running operation from the provided token.
 	ResumeToken string
 }
@@ -212,12 +204,6 @@ type IncomingQuotaTransfersClientListOptions struct {
 type IncomingQuotaTransfersClientRejectOptions struct {
 	// The content of the action request
 	Body *IncomingQuotaTransferRejectRequest
-
-	// Specifies the date and time at which the request was first created.
-	RepeatabilityFirstSent *time.Time
-
-	// An opaque, globally-unique, client-generated string identifier for the request.
-	RepeatabilityRequestID *string
 }
 
 // OperationClientListOptions contains the optional parameters for the OperationClient.NewListPager method.
@@ -259,12 +245,6 @@ type TransfersClientBeginCreateOrUpdateOptions struct {
 type TransfersClientCancelOptions struct {
 	// The content of the action request
 	Body *TransferCancelRequest
-
-	// Specifies the date and time at which the request was first created.
-	RepeatabilityFirstSent *time.Time
-
-	// An opaque, globally-unique, client-generated string identifier for the request.
-	RepeatabilityRequestID *string
 }
 
 // TransfersClientDeleteOptions contains the optional parameters for the TransfersClient.Delete method.

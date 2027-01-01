@@ -5,7 +5,7 @@
 package armquota
 
 const (
-	version20260901Preview string = "2026-09-01-preview"
+	version20261201Preview string = "2026-12-01-preview"
 )
 
 // CreatedByType - The kind of entity that created the resource.

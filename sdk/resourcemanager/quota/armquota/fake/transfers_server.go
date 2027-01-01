@@ -12,13 +12,12 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"net/http"
 	"net/url"
 	"reflect"
 	"regexp"
 	"slices"
-	"time"
 )
 
 // TransfersServer is a fake server for instances of the armquota.TransfersClient type.
@@ -188,17 +187,10 @@ func (t *TransfersServerTransport) dispatchCancel(req *http.Request) (*http.Resp
 	if err != nil {
 		return nil, err
 	}
-	repeatabilityRequestIDParam := getOptional(getHeaderValue(req.Header, "Repeatability-Request-ID"))
-	repeatabilityFirstSentParam, err := parseOptional(getHeaderValue(req.Header, "Repeatability-First-Sent"), func(v string) (time.Time, error) { return time.Parse(time.RFC1123, v) })
-	if err != nil {
-		return nil, err
-	}
 	var options *armquota.TransfersClientCancelOptions
-	if repeatabilityRequestIDParam != nil || repeatabilityFirstSentParam != nil || !reflect.ValueOf(body).IsZero() {
+	if !reflect.ValueOf(body).IsZero() {
 		options = &armquota.TransfersClientCancelOptions{
-			RepeatabilityRequestID: repeatabilityRequestIDParam,
-			RepeatabilityFirstSent: repeatabilityFirstSentParam,
-			Body:                   &body,
+			Body: &body,
 		}
 	}
 	respr, errRespr := t.srv.Cancel(req.Context(), targetProviderParam, regionParam, transferNameParam, options)

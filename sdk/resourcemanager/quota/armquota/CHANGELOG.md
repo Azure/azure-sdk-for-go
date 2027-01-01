@@ -1,5 +1,19 @@
 # Release History
 
+## 3.0.0-beta.1 (2026-12-24)
+### Breaking Changes
+
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `IncomingQuotaTransfersClientBeginApproveOptions` has been removed
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `IncomingQuotaTransfersClientRejectOptions` has been removed
+- Field `RepeatabilityFirstSent`, `RepeatabilityRequestID` of struct `TransfersClientCancelOptions` has been removed
+
+### Features Added
+
+- Package API version: Microsoft.Quota to `2026-12-01-preview`.
+- New field `Comment` in struct `Properties`
+- New field `Comment` in struct `SubRequest`
+
+
 ## 2.1.0-beta.1 (2026-11-19)
 ### Features Added
 

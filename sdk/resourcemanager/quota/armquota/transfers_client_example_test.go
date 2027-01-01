@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01-preview/QuotaTransfers/QuotaTransfers_CreateOrUpdate.json
+// Generated from example definition: 2026-12-01-preview/QuotaTransfers/QuotaTransfers_CreateOrUpdate.json
 func ExampleTransfersClient_BeginCreateOrUpdate_quotaTransfersCreateOrUpdateDonorSubmit() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -69,7 +69,7 @@ func ExampleTransfersClient_BeginCreateOrUpdate_quotaTransfersCreateOrUpdateDono
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/QuotaTransfers/QuotaTransfers_CreateOrUpdate_AutoApprove.json
+// Generated from example definition: 2026-12-01-preview/QuotaTransfers/QuotaTransfers_CreateOrUpdate_AutoApprove.json
 func ExampleTransfersClient_BeginCreateOrUpdate_quotaTransfersCreateOrUpdateAutoApproveSameTenant() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -127,7 +127,7 @@ func ExampleTransfersClient_BeginCreateOrUpdate_quotaTransfersCreateOrUpdateAuto
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/QuotaTransfers/QuotaTransfers_Cancel.json
+// Generated from example definition: 2026-12-01-preview/QuotaTransfers/QuotaTransfers_Cancel.json
 func ExampleTransfersClient_Cancel() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -179,7 +179,7 @@ func ExampleTransfersClient_Cancel() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/QuotaTransfers/QuotaTransfers_Delete.json
+// Generated from example definition: 2026-12-01-preview/QuotaTransfers/QuotaTransfers_Delete.json
 func ExampleTransfersClient_Delete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -201,7 +201,7 @@ func ExampleTransfersClient_Delete() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/QuotaTransfers/QuotaTransfers_Get.json
+// Generated from example definition: 2026-12-01-preview/QuotaTransfers/QuotaTransfers_Get.json
 func ExampleTransfersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -245,7 +245,7 @@ func ExampleTransfersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/QuotaTransfers/QuotaTransfers_List.json
+// Generated from example definition: 2026-12-01-preview/QuotaTransfers/QuotaTransfers_List.json
 func ExampleTransfersClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

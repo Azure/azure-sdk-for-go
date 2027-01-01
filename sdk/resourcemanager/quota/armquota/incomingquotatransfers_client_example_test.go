@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_Approve.json
+// Generated from example definition: 2026-12-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_Approve.json
 func ExampleIncomingQuotaTransfersClient_BeginApprove() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -64,7 +64,7 @@ func ExampleIncomingQuotaTransfersClient_BeginApprove() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_Get.json
+// Generated from example definition: 2026-12-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_Get.json
 func ExampleIncomingQuotaTransfersClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -104,7 +104,7 @@ func ExampleIncomingQuotaTransfersClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_ListBySubscription.json
+// Generated from example definition: 2026-12-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_ListBySubscription.json
 func ExampleIncomingQuotaTransfersClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -175,7 +175,7 @@ func ExampleIncomingQuotaTransfersClient_NewListBySubscriptionPager() {
 	}
 }
 
-// Generated from example definition: 2026-09-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_List.json
+// Generated from example definition: 2026-12-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_List.json
 func ExampleIncomingQuotaTransfersClient_NewListPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -224,7 +224,7 @@ func ExampleIncomingQuotaTransfersClient_NewListPager() {
 	}
 }
 
-// Generated from example definition: 2026-09-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_Reject.json
+// Generated from example definition: 2026-12-01-preview/IncomingQuotaTransfers/IncomingQuotaTransfers_Reject.json
 func ExampleIncomingQuotaTransfersClient_Reject() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

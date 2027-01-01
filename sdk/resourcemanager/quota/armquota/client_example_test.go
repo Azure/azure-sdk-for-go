@@ -8,11 +8,11 @@ import (
 	"context"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
-	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v2"
+	"github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/quota/armquota/v3"
 	"log"
 )
 
-// Generated from example definition: 2026-09-01-preview/putComputeOneSkuQuotaRequest.json
+// Generated from example definition: 2026-12-01-preview/putComputeOneSkuQuotaRequest.json
 func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -32,6 +32,7 @@ func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForCompute() {
 				LimitObjectType: to.Ptr(armquota.LimitTypeLimitValue),
 				Value:           to.Ptr[int32](10),
 			},
+			Comment: to.Ptr("Needed for a new production deployment in East US."),
 		},
 	}, nil)
 	if err != nil {
@@ -57,12 +58,13 @@ func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForCompute() {
 	// 				LimitObjectType: to.Ptr(armquota.LimitTypeLimitValue),
 	// 				Value: to.Ptr[int32](10),
 	// 			},
+	// 			Comment: to.Ptr("Needed for a new production deployment in East US."),
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/putMachineLearningServicesQuotaRequestLowPriority.json
+// Generated from example definition: 2026-12-01-preview/putMachineLearningServicesQuotaRequestLowPriority.json
 func ExampleClient_BeginCreateOrUpdate_quotasRequestForMachineLearningServicesLowPriorityResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -114,7 +116,7 @@ func ExampleClient_BeginCreateOrUpdate_quotasRequestForMachineLearningServicesLo
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/putNetworkOneSkuQuotaRequest.json
+// Generated from example definition: 2026-12-01-preview/putNetworkOneSkuQuotaRequest.json
 func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForNetwork() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -166,8 +168,8 @@ func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForNetwork() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/putNetworkOneSkuQuotaRequestStandardSkuPublicIpAddresses.json
-func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForNetworkStandardSkuPublicIPAddressesResource() {
+// Generated from example definition: 2026-12-01-preview/putNetworkOneSkuQuotaRequestStandardSkuPublicIpAddresses.json
+func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForNetworkStandardSkuPublicIpAddressesResource() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
 		log.Fatalf("failed to obtain a credential: %v", err)
@@ -218,7 +220,7 @@ func ExampleClient_BeginCreateOrUpdate_quotasPutRequestForNetworkStandardSkuPubl
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/patchComputeQuotaRequest.json
+// Generated from example definition: 2026-12-01-preview/patchComputeQuotaRequest.json
 func ExampleClient_BeginUpdate_quotasRequestPatchForCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -238,6 +240,7 @@ func ExampleClient_BeginUpdate_quotasRequestPatchForCompute() {
 				LimitObjectType: to.Ptr(armquota.LimitTypeLimitValue),
 				Value:           to.Ptr[int32](10),
 			},
+			Comment: to.Ptr("Needed for a new production deployment in East US."),
 		},
 	}, nil)
 	if err != nil {
@@ -264,12 +267,13 @@ func ExampleClient_BeginUpdate_quotasRequestPatchForCompute() {
 	// 				LimitObjectType: to.Ptr(armquota.LimitTypeLimitValue),
 	// 				Value: to.Ptr[int32](10),
 	// 			},
+	// 			Comment: to.Ptr("Needed for a new production deployment in East US."),
 	// 		},
 	// 	},
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/patchNetworkOneSkuQuotaRequest.json
+// Generated from example definition: 2026-12-01-preview/patchNetworkOneSkuQuotaRequest.json
 func ExampleClient_BeginUpdate_quotasRequestPatchForNetwork() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -321,7 +325,7 @@ func ExampleClient_BeginUpdate_quotasRequestPatchForNetwork() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/getComputeOneSkuQuotaLimit.json
+// Generated from example definition: 2026-12-01-preview/getComputeOneSkuQuotaLimit.json
 func ExampleClient_Get_quotasGetRequestForCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -361,7 +365,7 @@ func ExampleClient_Get_quotasGetRequestForCompute() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/getNetworkOneSkuQuotaLimit.json
+// Generated from example definition: 2026-12-01-preview/getNetworkOneSkuQuotaLimit.json
 func ExampleClient_Get_quotasUsagesRequestForNetwork() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -401,7 +405,7 @@ func ExampleClient_Get_quotasUsagesRequestForNetwork() {
 	// }
 }
 
-// Generated from example definition: 2026-09-01-preview/getComputeQuotaLimits.json
+// Generated from example definition: 2026-12-01-preview/getComputeQuotaLimits.json
 func ExampleClient_NewListPager_quotasListQuotaLimitsForCompute() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -637,7 +641,7 @@ func ExampleClient_NewListPager_quotasListQuotaLimitsForCompute() {
 	}
 }
 
-// Generated from example definition: 2026-09-01-preview/getMachineLearningServicesQuotaLimits.json
+// Generated from example definition: 2026-12-01-preview/getMachineLearningServicesQuotaLimits.json
 func ExampleClient_NewListPager_quotasListQuotaLimitsMachineLearningServices() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -702,7 +706,7 @@ func ExampleClient_NewListPager_quotasListQuotaLimitsMachineLearningServices() {
 	}
 }
 
-// Generated from example definition: 2026-09-01-preview/getNetworkQuotaLimits.json
+// Generated from example definition: 2026-12-01-preview/getNetworkQuotaLimits.json
 func ExampleClient_NewListPager_quotasListQuotaLimitsForNetwork() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {

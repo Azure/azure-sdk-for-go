@@ -1,5 +1,34 @@
 # Release History
 
+## 2.0.0-beta.2 (2026-12-30)
+### Features Added
+
+- Package API version: Microsoft.Mission to `2026-11-01-preview`.
+- New function `NewCatalogServicesClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*CatalogServicesClient, error)`
+- New function `*CatalogServicesClient.Get(ctx context.Context, catalogServiceName string, options *CatalogServicesClientGetOptions) (CatalogServicesClientGetResponse, error)`
+- New function `*CatalogServicesClient.NewListBySubscriptionPager(options *CatalogServicesClientListBySubscriptionOptions) *runtime.Pager[CatalogServicesClientListBySubscriptionResponse]`
+- New function `*ClientFactory.NewCatalogServicesClient() *CatalogServicesClient`
+- New function `*ClientFactory.NewServiceCatalogClient() *ServiceCatalogClient`
+- New function `NewServiceCatalogClient(subscriptionID string, credential azcore.TokenCredential, options *arm.ClientOptions) (*ServiceCatalogClient, error)`
+- New function `*ServiceCatalogClient.BeginCreateOrUpdate(ctx context.Context, resourceGroupName string, serviceCatalogName string, resource ServiceCatalogResource, options *ServiceCatalogClientBeginCreateOrUpdateOptions) (*runtime.Poller[ServiceCatalogClientCreateOrUpdateResponse], error)`
+- New function `*ServiceCatalogClient.BeginDelete(ctx context.Context, resourceGroupName string, serviceCatalogName string, options *ServiceCatalogClientBeginDeleteOptions) (*runtime.Poller[ServiceCatalogClientDeleteResponse], error)`
+- New function `*ServiceCatalogClient.Get(ctx context.Context, resourceGroupName string, serviceCatalogName string, options *ServiceCatalogClientGetOptions) (ServiceCatalogClientGetResponse, error)`
+- New function `*ServiceCatalogClient.NewListByResourceGroupPager(resourceGroupName string, options *ServiceCatalogClientListByResourceGroupOptions) *runtime.Pager[ServiceCatalogClientListByResourceGroupResponse]`
+- New function `*ServiceCatalogClient.NewListBySubscriptionPager(options *ServiceCatalogClientListBySubscriptionOptions) *runtime.Pager[ServiceCatalogClientListBySubscriptionResponse]`
+- New function `*ServiceCatalogClient.BeginUpdate(ctx context.Context, resourceGroupName string, serviceCatalogName string, properties ServiceCatalogPatchModel, options *ServiceCatalogClientBeginUpdateOptions) (*runtime.Poller[ServiceCatalogClientUpdateResponse], error)`
+- New struct `CatalogServiceProperties`
+- New struct `CatalogServiceResource`
+- New struct `CatalogServiceResourceListResult`
+- New struct `ServiceCatalogItem`
+- New struct `ServiceCatalogPatchModel`
+- New struct `ServiceCatalogPatchProperties`
+- New struct `ServiceCatalogProperties`
+- New struct `ServiceCatalogResource`
+- New struct `ServiceCatalogResourceListResult`
+- New field `DNSServers` in struct `VirtualEnclavePatchProperties`
+- New field `DNSServers` in struct `VirtualEnclaveProperties`
+
+
 ## 2.0.0-beta.1 (2026-12-04)
 ### Breaking Changes
 

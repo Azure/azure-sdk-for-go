@@ -1,18 +1,20 @@
 {
   "apiVersions": {
-    "Microsoft.Mission": "2026-10-01-preview"
+    "Microsoft.Mission": "2026-11-01-preview"
   },
   "resourceProviders": [
     {
       "providerNamespace": "Microsoft.Mission",
-      "apiVersion": "2026-10-01-preview",
+      "apiVersion": "2026-11-01-preview",
       "resourceTypes": [
         "approvals",
+        "catalogServices",
         "communities",
         "communities/communityEndpoints",
         "communities/dedicatedHubs",
         "communities/transitHubs",
         "enclaveConnections",
+        "serviceCatalogs",
         "virtualEnclaves",
         "virtualEnclaves/enclaveEndpoints",
         "virtualEnclaves/workloads"

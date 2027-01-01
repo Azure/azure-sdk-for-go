@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// Generated from example definition: 2026-10-01-preview/Approvals_CreateOrUpdate.json
+// Generated from example definition: 2026-11-01-preview/Approvals_CreateOrUpdate.json
 func ExampleApprovalClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -26,7 +26,7 @@ func ExampleApprovalClient_BeginCreateOrUpdate() {
 	}
 	poller, err := clientFactory.NewApprovalClient().BeginCreateOrUpdate(ctx, "subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/enclaveconnections/TestMyEnclaveConnection", "TestApprovals", armenclave.ApprovalResource{
 		Properties: &armenclave.ApprovalProperties{
-			ParentResourceID:      to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+			ParentResourceID:      to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 			GrandparentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
 			RequestMetadata: &armenclave.RequestMetadata{
 				ResourceAction:          to.Ptr("string"),
@@ -59,7 +59,7 @@ func ExampleApprovalClient_BeginCreateOrUpdate() {
 	// res = armenclave.ApprovalClientCreateOrUpdateResponse{
 	// 	ApprovalResource: armenclave.ApprovalResource{
 	// 		Properties: &armenclave.ApprovalProperties{
-	// 			ParentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+	// 			ParentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 	// 			GrandparentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
 	// 			RequestMetadata: &armenclave.RequestMetadata{
 	// 				ResourceAction: to.Ptr("string"),
@@ -111,7 +111,7 @@ func ExampleApprovalClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/Approvals_Delete.json
+// Generated from example definition: 2026-11-01-preview/Approvals_Delete.json
 func ExampleApprovalClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -132,7 +132,7 @@ func ExampleApprovalClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/Approvals_NotifyInitiator.json
+// Generated from example definition: 2026-11-01-preview/Approvals_NotifyInitiator.json
 func ExampleApprovalClient_BeginNotifyInitiator() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -163,7 +163,7 @@ func ExampleApprovalClient_BeginNotifyInitiator() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/Approvals_Update.json
+// Generated from example definition: 2026-11-01-preview/Approvals_Update.json
 func ExampleApprovalClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -176,7 +176,7 @@ func ExampleApprovalClient_BeginUpdate() {
 	}
 	poller, err := clientFactory.NewApprovalClient().BeginUpdate(ctx, "subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/enclaveconnections/TestMyEnclaveConnection", "TestApprovals", armenclave.ApprovalPatchModel{
 		Properties: &armenclave.ApprovalPatchProperties{
-			ParentResourceID:      to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+			ParentResourceID:      to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 			GrandparentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
 			RequestMetadata: &armenclave.RequestMetadataUpdatableProperties{
 				ResourceAction:          to.Ptr("string"),
@@ -209,7 +209,7 @@ func ExampleApprovalClient_BeginUpdate() {
 	// res = armenclave.ApprovalClientUpdateResponse{
 	// 	ApprovalResource: armenclave.ApprovalResource{
 	// 		Properties: &armenclave.ApprovalProperties{
-	// 			ParentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+	// 			ParentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 	// 			GrandparentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
 	// 			RequestMetadata: &armenclave.RequestMetadata{
 	// 				ResourceAction: to.Ptr("string"),
@@ -261,7 +261,7 @@ func ExampleApprovalClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/Approvals_Get.json
+// Generated from example definition: 2026-11-01-preview/Approvals_Get.json
 func ExampleApprovalClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -283,7 +283,7 @@ func ExampleApprovalClient_Get() {
 	// 	ApprovalResource: armenclave.ApprovalResource{
 	// 		Properties: &armenclave.ApprovalProperties{
 	// 			ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
-	// 			ParentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+	// 			ParentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 	// 			GrandparentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
 	// 			RequestMetadata: &armenclave.RequestMetadata{
 	// 				ResourceAction: to.Ptr("string"),
@@ -335,7 +335,7 @@ func ExampleApprovalClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/Approvals_ListByParent.json
+// Generated from example definition: 2026-11-01-preview/Approvals_ListByParent.json
 func ExampleApprovalClient_NewListByParentPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -363,7 +363,7 @@ func ExampleApprovalClient_NewListByParentPager() {
 		// 			{
 		// 				Properties: &armenclave.ApprovalProperties{
 		// 					ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
-		// 					ParentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/microsoft.mission/virtualenclaves/TestMyEnclave"),
+		// 					ParentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/TestMyRg/providers/Microsoft.Mission/virtualEnclaves/TestMyEnclave"),
 		// 					GrandparentResourceID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/testrg/providers/Microsoft.Mission/communities/TestMyCommunity"),
 		// 					RequestMetadata: &armenclave.RequestMetadata{
 		// 						ResourceAction: to.Ptr("string"),
@@ -413,7 +413,6 @@ func ExampleApprovalClient_NewListByParentPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}

@@ -12,7 +12,7 @@ import (
 	"log"
 )
 
-// Generated from example definition: 2026-10-01-preview/Community_CreateOrUpdate.json
+// Generated from example definition: 2026-11-01-preview/Community_CreateOrUpdate.json
 func ExampleCommunityClient_BeginCreateOrUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -33,7 +33,7 @@ func ExampleCommunityClient_BeginCreateOrUpdate() {
 		Properties: &armenclave.CommunityProperties{
 			AddressSpace: to.Ptr(""),
 			DNSServers: []*string{
-				to.Ptr("azure.net"),
+				to.Ptr("10.0.0.4"),
 			},
 			GovernedServiceList: []*armenclave.GovernedServiceItem{
 				{
@@ -208,7 +208,8 @@ func ExampleCommunityClient_BeginCreateOrUpdate() {
 				},
 				Justification: to.Ptr(armenclave.MaintenanceModeConfigurationModelJustificationOff),
 			},
-			FirewallSKU: to.Ptr(armenclave.FirewallSKUStandard),
+			FirewallSKU:          to.Ptr(armenclave.FirewallSKUStandard),
+			SubnetJoinPolicyMode: to.Ptr(armenclave.SubnetJoinPolicyModeDeny),
 			MonitoringSettings: &armenclave.MonitoringSettingsModel{
 				DiagnosticDestinations: []*armenclave.MonitoringDestination{
 					{
@@ -271,7 +272,7 @@ func ExampleCommunityClient_BeginCreateOrUpdate() {
 	// 		Properties: &armenclave.CommunityProperties{
 	// 			AddressSpace: to.Ptr(""),
 	// 			DNSServers: []*string{
-	// 				to.Ptr("azure.net"),
+	// 				to.Ptr("10.0.0.4"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 	// 			ResourceCollection: []*string{
@@ -506,6 +507,7 @@ func ExampleCommunityClient_BeginCreateOrUpdate() {
 	// 				Justification: to.Ptr(armenclave.MaintenanceModeConfigurationModelJustificationOff),
 	// 			},
 	// 			FirewallSKU: to.Ptr(armenclave.FirewallSKUStandard),
+	// 			SubnetJoinPolicyMode: to.Ptr(armenclave.SubnetJoinPolicyModeDeny),
 	// 			DedicatedHubList: []*armenclave.DedicatedHubResource{
 	// 				{
 	// 					ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/dedicatedHubs/TestDedicatedHub"),
@@ -556,7 +558,7 @@ func ExampleCommunityClient_BeginCreateOrUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/Community_Delete.json
+// Generated from example definition: 2026-11-01-preview/Community_Delete.json
 func ExampleCommunityClient_BeginDelete() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -577,7 +579,7 @@ func ExampleCommunityClient_BeginDelete() {
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/Community_Update.json
+// Generated from example definition: 2026-11-01-preview/Community_Update.json
 func ExampleCommunityClient_BeginUpdate() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -589,12 +591,18 @@ func ExampleCommunityClient_BeginUpdate() {
 		log.Fatalf("failed to create client: %v", err)
 	}
 	poller, err := clientFactory.NewCommunityClient().BeginUpdate(ctx, "rgopenapi", "TestMyCommunity", armenclave.CommunityPatchModel{
+		Identity: &armenclave.ManagedServiceIdentity{
+			Type: to.Ptr(armenclave.ManagedServiceIdentityTypeSystemAssignedUserAssigned),
+			UserAssignedIdentities: map[string]*armenclave.UserAssignedIdentity{
+				"/subscriptions/subid/resourceGroups/default-azurebatch-japaneast/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id1": {},
+			},
+		},
 		Tags: map[string]*string{
 			"sampletag": to.Ptr("samplevalue"),
 		},
 		Properties: &armenclave.CommunityPatchProperties{
 			DNSServers: []*string{
-				to.Ptr("azure.net"),
+				to.Ptr("10.0.0.4"),
 			},
 			GovernedServiceList: []*armenclave.GovernedServiceItem{
 				{
@@ -759,6 +767,7 @@ func ExampleCommunityClient_BeginUpdate() {
 					ApprovalPolicy: to.Ptr(armenclave.ApprovalPolicyNotRequired),
 				},
 			},
+			SubnetJoinPolicyMode: to.Ptr(armenclave.SubnetJoinPolicyModeDeny),
 			AddressSpaces: []*string{
 				to.Ptr("10.0.0.0/16"),
 				to.Ptr("10.1.0.0/16"),
@@ -791,7 +800,7 @@ func ExampleCommunityClient_BeginUpdate() {
 	// 		Properties: &armenclave.CommunityProperties{
 	// 			AddressSpace: to.Ptr(""),
 	// 			DNSServers: []*string{
-	// 				to.Ptr("azure.net"),
+	// 				to.Ptr("10.0.0.4"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 	// 			ResourceCollection: []*string{
@@ -1041,6 +1050,7 @@ func ExampleCommunityClient_BeginUpdate() {
 	// 					ApprovalPolicy: to.Ptr(armenclave.ApprovalPolicyNotRequired),
 	// 				},
 	// 			},
+	// 			SubnetJoinPolicyMode: to.Ptr(armenclave.SubnetJoinPolicyModeDeny),
 	// 			AddressSpaces: []*string{
 	// 				to.Ptr("10.0.0.0/16"),
 	// 				to.Ptr("10.1.0.0/16"),
@@ -1065,7 +1075,7 @@ func ExampleCommunityClient_BeginUpdate() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/Community_PostCheckAddressSpaceAvailability.json
+// Generated from example definition: 2026-11-01-preview/Community_PostCheckAddressSpaceAvailability.json
 func ExampleCommunityClient_CheckAddressSpaceAvailability() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1093,7 +1103,7 @@ func ExampleCommunityClient_CheckAddressSpaceAvailability() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/Community_Get.json
+// Generated from example definition: 2026-11-01-preview/Community_Get.json
 func ExampleCommunityClient_Get() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1127,7 +1137,7 @@ func ExampleCommunityClient_Get() {
 	// 		Properties: &armenclave.CommunityProperties{
 	// 			AddressSpace: to.Ptr(""),
 	// 			DNSServers: []*string{
-	// 				to.Ptr("azure.net"),
+	// 				to.Ptr("10.0.0.4"),
 	// 			},
 	// 			ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 	// 			ManagedOnBehalfOfConfiguration: &armenclave.ManagedOnBehalfOfConfiguration{
@@ -1323,6 +1333,7 @@ func ExampleCommunityClient_Get() {
 	// 				Justification: to.Ptr(armenclave.MaintenanceModeConfigurationModelJustificationOff),
 	// 			},
 	// 			FirewallSKU: to.Ptr(armenclave.FirewallSKUStandard),
+	// 			SubnetJoinPolicyMode: to.Ptr(armenclave.SubnetJoinPolicyModeDeny),
 	// 			DedicatedHubList: []*armenclave.DedicatedHubResource{
 	// 				{
 	// 					ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/dedicatedHubs/TestDedicatedHub"),
@@ -1399,7 +1410,7 @@ func ExampleCommunityClient_Get() {
 	// }
 }
 
-// Generated from example definition: 2026-10-01-preview/Community_ListByResourceGroup.json
+// Generated from example definition: 2026-11-01-preview/Community_ListByResourceGroup.json
 func ExampleCommunityClient_NewListByResourceGroupPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1439,7 +1450,7 @@ func ExampleCommunityClient_NewListByResourceGroupPager() {
 		// 				Properties: &armenclave.CommunityProperties{
 		// 					AddressSpace: to.Ptr("10.0.0.0/24"),
 		// 					DNSServers: []*string{
-		// 						to.Ptr("azure.net"),
+		// 						to.Ptr("10.0.0.4"),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 		// 					ResourceCollection: []*string{
@@ -1628,6 +1639,7 @@ func ExampleCommunityClient_NewListByResourceGroupPager() {
 		// 						Justification: to.Ptr(armenclave.MaintenanceModeConfigurationModelJustificationOff),
 		// 					},
 		// 					FirewallSKU: to.Ptr(armenclave.FirewallSKUStandard),
+		// 					SubnetJoinPolicyMode: to.Ptr(armenclave.SubnetJoinPolicyModeDeny),
 		// 					DedicatedHubList: []*armenclave.DedicatedHubResource{
 		// 						{
 		// 							ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/dedicatedHubs/TestDedicatedHub"),
@@ -1676,13 +1688,12 @@ func ExampleCommunityClient_NewListByResourceGroupPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}
 }
 
-// Generated from example definition: 2026-10-01-preview/Community_ListBySubscription.json
+// Generated from example definition: 2026-11-01-preview/Community_ListBySubscription.json
 func ExampleCommunityClient_NewListBySubscriptionPager() {
 	cred, err := azidentity.NewDefaultAzureCredential(nil)
 	if err != nil {
@@ -1722,7 +1733,7 @@ func ExampleCommunityClient_NewListBySubscriptionPager() {
 		// 				Properties: &armenclave.CommunityProperties{
 		// 					AddressSpace: to.Ptr("10.0.0.0/24"),
 		// 					DNSServers: []*string{
-		// 						to.Ptr("azure.net"),
+		// 						to.Ptr("10.0.0.4"),
 		// 					},
 		// 					ProvisioningState: to.Ptr(armenclave.ProvisioningStateSucceeded),
 		// 					ResourceCollection: []*string{
@@ -1911,6 +1922,7 @@ func ExampleCommunityClient_NewListBySubscriptionPager() {
 		// 						Justification: to.Ptr(armenclave.MaintenanceModeConfigurationModelJustificationOff),
 		// 					},
 		// 					FirewallSKU: to.Ptr(armenclave.FirewallSKUStandard),
+		// 					SubnetJoinPolicyMode: to.Ptr(armenclave.SubnetJoinPolicyModeDeny),
 		// 					DedicatedHubList: []*armenclave.DedicatedHubResource{
 		// 						{
 		// 							ID: to.Ptr("/subscriptions/c64f6eca-bdc5-4bc2-88d6-f8f1dc23f86c/resourceGroups/rgopenapi/providers/Microsoft.Mission/communities/TestMyCommunity/dedicatedHubs/TestDedicatedHub"),
@@ -1959,7 +1971,6 @@ func ExampleCommunityClient_NewListBySubscriptionPager() {
 		// 				},
 		// 			},
 		// 		},
-		// 		NextLink: to.Ptr("https://microsoft.com/a"),
 		// 	},
 		// }
 	}

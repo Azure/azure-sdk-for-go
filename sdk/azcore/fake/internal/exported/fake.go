@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync/atomic"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/internal/exported"
@@ -103,6 +104,7 @@ func (e ErrorResponder) GetError(req *http.Request) error {
 // Responses are replayed in the order in which they were added.
 type PagerResponder[T any] struct {
 	pages []any
+	id    string
 }
 
 // AddPage adds a page to the sequence of respones.
@@ -175,13 +177,27 @@ func (p *PagerResponder[T]) More() bool {
 	return len(p.pages) > 0
 }
 
-// nextLinkURLSuffix is the URL path suffix for a faked next page followed by one or more digits.
+var pagerIDCounter atomic.Uint64
+
+// ID returns the unique ID assigned to the pager responder.
+// This function is called by the fake server internals.
+func (p *PagerResponder[T]) ID() string {
+	if p.id == "" {
+		p.id = strconv.FormatUint(pagerIDCounter.Add(1), 10)
+	}
+	return p.id
+}
+
+// nextLinkURLSuffix is the URL path suffix for a faked next page. It's followed
+// by the unique pager ID and the page number, separated by an underscore.
 const nextLinkURLSuffix = "/fake_page_"
 
 // InjectNextLinks is used to populate the nextLink field.
 // The inject callback is executed for every T in the sequence except for the last one.
 // This function is called by the fake server internals.
 func (p *PagerResponder[T]) InjectNextLinks(req *http.Request, inject func(page *T, createLink func() string)) {
+	pagerID := p.ID()
+
 	// populate the next links, including pageResp[T] where the next
 	// "page" is an error response. this allows an error response to
 	// be returned when there are no subsequent pages.
@@ -204,8 +220,8 @@ func (p *PagerResponder[T]) InjectNextLinks(req *http.Request, inject func(page 
 		}
 
 		inject(&pageT.entry, func() string {
-			// NOTE: any changes to this path format MUST be reflected in SanitizePagerPath()
-			return fmt.Sprintf("%s://%s%s%s%d%s", req.URL.Scheme, req.URL.Host, req.URL.Path, nextLinkURLSuffix, pageNum, qp)
+			// NOTE: any changes to this path format MUST be reflected in SanitizePagerPath() and PagerID()
+			return fmt.Sprintf("%s://%s%s%s%s_%d%s", req.URL.Scheme, req.URL.Host, req.URL.Path, nextLinkURLSuffix, pagerID, pageNum, qp)
 		})
 		pageNum++
 
@@ -466,11 +482,22 @@ func NewResponse(content ResponseContent, req *http.Request) (*http.Response, er
 	}, nil
 }
 
-var pageSuffixRegex = regexp.MustCompile(nextLinkURLSuffix + `\d+$`)
+var pageSuffixRegex = regexp.MustCompile(nextLinkURLSuffix + `\d+(_\d+)?$`)
+var pagerIDRegex = regexp.MustCompile(nextLinkURLSuffix + `(\d+)_\d+$`)
 
 // SanitizePagerPath removes any fake-appended suffix from a URL's path.
 func SanitizePagerPath(path string) string {
 	return pageSuffixRegex.ReplaceAllLiteralString(path, "")
+}
+
+// PagerID returns the unique pager ID from a fake pager continuation URL path.
+// It returns an empty string if path isn't a pager continuation path.
+func PagerID(path string) string {
+	matches := pagerIDRegex.FindStringSubmatch(path)
+	if len(matches) == 2 {
+		return matches[1]
+	}
+	return ""
 }
 
 func newErrorResponse(statusCode int, errorCode string, req *http.Request) (*http.Response, error) {

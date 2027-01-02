@@ -248,6 +248,58 @@ func TestPagerResponder(t *testing.T) {
 	require.EqualValues(t, 1, iterations)
 }
 
+func TestPagerResponderUniqueID(t *testing.T) {
+	req := &http.Request{URL: &url.URL{}}
+	req.URL.Scheme = "http"
+	req.URL.Host = "fakehost.org"
+	req.URL.Path = "/lister"
+
+	newPager := func(id string) *PagerResponder[widgets] {
+		pagerResp := &PagerResponder[widgets]{}
+		pagerResp.AddPage(http.StatusOK, widgets{Widgets: []widget{{Name: id + "-1"}}}, nil)
+		pagerResp.AddPage(http.StatusOK, widgets{Widgets: []widget{{Name: id + "-2"}}}, nil)
+		pagerResp.InjectNextLinks(req, func(p *widgets, create func() string) {
+			p.NextPage = to.Ptr(create())
+		})
+		return pagerResp
+	}
+
+	pager1 := newPager("one")
+	pager2 := newPager("two")
+	require.NotEmpty(t, pager1.ID())
+	require.NotEqual(t, pager1.ID(), pager2.ID())
+
+	resp, err := pager1.Next(req)
+	require.NoError(t, err)
+	page1, err := unmarshal[widgets](resp)
+	require.NoError(t, err)
+	require.NotNil(t, page1.NextPage)
+	nextURL, err := url.Parse(*page1.NextPage)
+	require.NoError(t, err)
+	require.Equal(t, pager1.ID(), PagerID(nextURL.Path))
+	require.Equal(t, "/lister", SanitizePagerPath(nextURL.Path))
+	require.Contains(t, nextURL.Path, "/fake_page_"+pager1.ID()+"_1")
+
+	resp, err = pager2.Next(req)
+	require.NoError(t, err)
+	page2, err := unmarshal[widgets](resp)
+	require.NoError(t, err)
+	require.NotNil(t, page2.NextPage)
+	nextURL2, err := url.Parse(*page2.NextPage)
+	require.NoError(t, err)
+	require.Equal(t, pager2.ID(), PagerID(nextURL2.Path))
+	require.NotEqual(t, PagerID(nextURL.Path), PagerID(nextURL2.Path))
+}
+
+func TestSanitizePagerPath(t *testing.T) {
+	require.Equal(t, "/lister", SanitizePagerPath("/lister/fake_page_1"))
+	require.Equal(t, "/lister", SanitizePagerPath("/lister/fake_page_12_3"))
+	require.Equal(t, "/lister/fake_page_name", SanitizePagerPath("/lister/fake_page_name"))
+	require.Empty(t, PagerID("/lister/fake_page_1"))
+	require.Equal(t, "12", PagerID("/lister/fake_page_12_3"))
+	require.Empty(t, PagerID("/lister"))
+}
+
 func TestPollerResponder(t *testing.T) {
 	req := &http.Request{URL: &url.URL{}}
 	req.URL.Scheme = "http"

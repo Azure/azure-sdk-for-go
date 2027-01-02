@@ -216,6 +216,12 @@ func PagerResponderInjectNextLinks[T any](p *fake.PagerResponder[T], req *http.R
 	(*exported.PagerResponder[T])(p).InjectNextLinks(req, inject)
 }
 
+// PagerResponderID returns the unique ID assigned to the pager responder.
+// This function is called by the fake server internals.
+func PagerResponderID[T any](p *fake.PagerResponder[T]) string {
+	return (*exported.PagerResponder[T])(p).ID()
+}
+
 // PollerResponderMore returns true if there are more responses for consumption.
 // This function is called by the fake server internals.
 func PollerResponderMore[T any](p *fake.PollerResponder[T]) bool {
@@ -234,6 +240,13 @@ func SanitizePagerPollerPath(path string) string {
 	path = exported.SanitizePagerPath(path)
 	path = fakepoller.SanitizePollerPath(path)
 	return path
+}
+
+// PagerID returns the unique pager ID from a fake pager continuation URL path.
+// It returns an empty string if path isn't a pager continuation path.
+// This function is called by the fake server internals.
+func PagerID(path string) string {
+	return exported.PagerID(path)
 }
 
 // MarshalSSEResponder renders the events in an SSEResponder to a text/event-stream body.

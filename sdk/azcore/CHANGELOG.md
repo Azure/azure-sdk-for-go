@@ -4,6 +4,8 @@
 
 ### Features Added
 
+* Added `fake/server.PagerID` and `fake/server.PagerResponderID` helpers and unique pager IDs in fake pager continuation links so fake servers can route concurrent pagers.
+
 ### Breaking Changes
 
 ### Bugs Fixed

@@ -6,11 +6,15 @@ package server
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"encoding/xml"
 	"errors"
+	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
@@ -257,6 +261,17 @@ func TestPagerResponderHelpers(t *testing.T) {
 	require.Error(t, err)
 	require.Nil(t, resp)
 	PagerResponderInjectNextLinks(&pagerResp, nil, func(page *widget, createLink func() string) {})
+	require.NotEmpty(t, PagerResponderID(&pagerResp))
+}
+
+func TestPagerResponderID(t *testing.T) {
+	var pager1, pager2 fake.PagerResponder[widget]
+	id1 := PagerResponderID(&pager1)
+	require.NotEmpty(t, id1)
+	require.Equal(t, id1, PagerResponderID(&pager1))
+	id2 := PagerResponderID(&pager2)
+	require.NotEmpty(t, id2)
+	require.NotEqual(t, id1, id2)
 }
 
 func TestPollerResponderHelpers(t *testing.T) {
@@ -270,6 +285,192 @@ func TestPollerResponderHelpers(t *testing.T) {
 func TestSanitizePagerPollerPath(t *testing.T) {
 	const untouched = "/this/path/wont/change"
 	require.EqualValues(t, untouched, SanitizePagerPollerPath(untouched))
+	require.EqualValues(t, "/list", SanitizePagerPollerPath("/list/fake_page_1"))
+	require.EqualValues(t, "/list", SanitizePagerPollerPath("/list/fake_page_12_3"))
+	require.EqualValues(t, "/list", SanitizePagerPollerPath("/list/get/fake/status"))
+}
+
+func TestPagerID(t *testing.T) {
+	require.Empty(t, PagerID("/list"))
+	require.Empty(t, PagerID("/list/fake_page_1"))
+	require.Empty(t, PagerID("/list/get/fake/status"))
+	require.Equal(t, "12", PagerID("/list/fake_page_12_3"))
+}
+
+type fakePage struct {
+	Value    string
+	NextLink *string
+}
+
+type fakePagerServer struct {
+	mu      sync.Mutex
+	active  map[string]*fake.PagerResponder[fakePage]
+	created int
+}
+
+func newFakePagerServer() *fakePagerServer {
+	return &fakePagerServer{active: map[string]*fake.PagerResponder[fakePage]{}}
+}
+
+func (s *fakePagerServer) dispatch(req *http.Request) (*http.Response, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	pagerID := PagerID(req.URL.Path)
+	pager := s.active[pagerID]
+	if pager == nil {
+		if pagerID != "" {
+			return nil, fmt.Errorf("unknown pager ID %q", pagerID)
+		}
+		s.created++
+		id := s.created
+		resp := fake.PagerResponder[fakePage]{}
+		resp.AddPage(http.StatusOK, fakePage{Value: fmt.Sprintf("%d-1", id)}, nil)
+		resp.AddPage(http.StatusOK, fakePage{Value: fmt.Sprintf("%d-2", id)}, nil)
+		resp.AddPage(http.StatusOK, fakePage{Value: fmt.Sprintf("%d-3", id)}, nil)
+		pager = &resp
+		PagerResponderInjectNextLinks(pager, req, func(page *fakePage, createLink func() string) {
+			page.NextLink = to.Ptr(createLink())
+		})
+		pagerID = PagerResponderID(pager)
+		s.active[pagerID] = pager
+	}
+
+	resp, err := PagerResponderNext(pager, req)
+	if err != nil {
+		delete(s.active, pagerID)
+		return nil, err
+	}
+	if !PagerResponderMore(pager) {
+		delete(s.active, pagerID)
+	}
+	return resp, nil
+}
+
+func (s *fakePagerServer) get(t *testing.T, rawURL string) fakePage {
+	t.Helper()
+	req, err := http.NewRequest(http.MethodGet, rawURL, nil)
+	require.NoError(t, err)
+	resp, err := s.dispatch(req)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
+	defer func() {
+		require.NoError(t, resp.Body.Close())
+	}()
+	var page fakePage
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&page))
+	return page
+}
+
+func TestConcurrentFakePagers(t *testing.T) {
+	const initialURL = "http://fakehost/list?api-version=1"
+	srv := newFakePagerServer()
+
+	pager1Page1 := srv.get(t, initialURL)
+	require.Equal(t, "1-1", pager1Page1.Value)
+	require.NotNil(t, pager1Page1.NextLink)
+
+	// starting a second pager must invoke the fake handler again
+	pager2Page1 := srv.get(t, initialURL)
+	require.Equal(t, "2-1", pager2Page1.Value)
+	require.NotNil(t, pager2Page1.NextLink)
+	require.Equal(t, 2, srv.created)
+	require.NotEqual(t, *pager1Page1.NextLink, *pager2Page1.NextLink)
+
+	// continuations route to their own pager
+	pager1Page2 := srv.get(t, *pager1Page1.NextLink)
+	require.Equal(t, "1-2", pager1Page2.Value)
+	require.NotNil(t, pager1Page2.NextLink)
+
+	pager2Page2 := srv.get(t, *pager2Page1.NextLink)
+	require.Equal(t, "2-2", pager2Page2.Value)
+	require.NotNil(t, pager2Page2.NextLink)
+
+	pager1Page3 := srv.get(t, *pager1Page2.NextLink)
+	require.Equal(t, "1-3", pager1Page3.Value)
+	require.Nil(t, pager1Page3.NextLink)
+
+	pager2Page3 := srv.get(t, *pager2Page2.NextLink)
+	require.Equal(t, "2-3", pager2Page3.Value)
+	require.Nil(t, pager2Page3.NextLink)
+
+	require.Empty(t, srv.active)
+}
+
+func TestAbandonedFakePagerThenNewPager(t *testing.T) {
+	const initialURL = "http://fakehost/list"
+	srv := newFakePagerServer()
+
+	pager1Page1 := srv.get(t, initialURL)
+	require.Equal(t, "1-1", pager1Page1.Value)
+	require.NotNil(t, pager1Page1.NextLink)
+
+	// abandon pager1 mid-iteration; pager2 must get a fresh responder
+	pager2Page1 := srv.get(t, initialURL)
+	require.Equal(t, "2-1", pager2Page1.Value)
+	require.NotNil(t, pager2Page1.NextLink)
+	require.NotEqual(t, *pager1Page1.NextLink, *pager2Page1.NextLink)
+
+	pager2Page2 := srv.get(t, *pager2Page1.NextLink)
+	require.Equal(t, "2-2", pager2Page2.Value)
+	pager2Page3 := srv.get(t, *pager2Page2.NextLink)
+	require.Equal(t, "2-3", pager2Page3.Value)
+	require.Nil(t, pager2Page3.NextLink)
+
+	// pager1's continuation still routes to its own responder
+	pager1Page2 := srv.get(t, *pager1Page1.NextLink)
+	require.Equal(t, "1-2", pager1Page2.Value)
+	require.NotNil(t, pager1Page2.NextLink)
+}
+
+func TestFakePagerUnknownContinuationID(t *testing.T) {
+	srv := newFakePagerServer()
+	req, err := http.NewRequest(http.MethodGet, "http://fakehost/list/fake_page_999_1", nil)
+	require.NoError(t, err)
+	resp, err := srv.dispatch(req)
+	require.Error(t, err)
+	require.Nil(t, resp)
+	require.Zero(t, srv.created)
+}
+
+func TestLegacyGeneratedPagerTrackerCompatibility(t *testing.T) {
+	req, err := http.NewRequest(http.MethodGet, "http://fakehost/list?api-version=1", nil)
+	require.NoError(t, err)
+
+	var pager fake.PagerResponder[fakePage]
+	pager.AddPage(http.StatusOK, fakePage{Value: "1"}, nil)
+	pager.AddPage(http.StatusOK, fakePage{Value: "2"}, nil)
+	PagerResponderInjectNextLinks(&pager, req, func(page *fakePage, createLink func() string) {
+		page.NextLink = to.Ptr(createLink())
+	})
+
+	// legacy generated trackers key responders by the sanitized path
+	items := map[string]*fake.PagerResponder[fakePage]{
+		SanitizePagerPollerPath(req.URL.Path): &pager,
+	}
+
+	resp, err := PagerResponderNext(&pager, req)
+	require.NoError(t, err)
+	var page1 fakePage
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&page1))
+	require.NotNil(t, page1.NextLink)
+
+	nextURL, err := url.Parse(*page1.NextLink)
+	require.NoError(t, err)
+	key := SanitizePagerPollerPath(nextURL.Path)
+	require.Equal(t, "/list", key)
+	require.Same(t, &pager, items[key])
+	require.Equal(t, PagerResponderID(&pager), PagerID(nextURL.Path))
+
+	req2, err := http.NewRequest(http.MethodGet, *page1.NextLink, nil)
+	require.NoError(t, err)
+	resp, err = PagerResponderNext(items[key], req2)
+	require.NoError(t, err)
+	var page2 fakePage
+	require.NoError(t, json.NewDecoder(resp.Body).Decode(&page2))
+	require.Equal(t, "2", page2.Value)
+	require.Nil(t, page2.NextLink)
+	require.False(t, PagerResponderMore(items[key]))
 }
 
 type readFailer struct {

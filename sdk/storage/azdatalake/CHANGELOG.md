@@ -1,5 +1,16 @@
 # Release History
 
+## 1.8.0-beta.2 (Unreleased)
+
+### Features Added
+
+### Breaking Changes
+
+### Bugs Fixed
+* Fixed the blob and dfs endpoint URLs of clients being derived by rewriting the first `.blob.` or `.dfs.` anywhere in the URL, which changed paths containing those strings (e.g. a file named `report.blob.txt`). Only the host is rewritten now.
+
+### Other Changes
+
 ## 1.8.0-beta.1 (2026-11-13)
 
 ### Features Added
